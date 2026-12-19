@@ -4,7 +4,7 @@
 (function(){
   const K='wyrd_or_key',M='wyrd_or_model',MQ='wyrd_or_model_quick';
   const DEF='nvidia/nemotron-3-ultra-550b-a55b:free';
-  const MODELS=[['nvidia/nemotron-3-ultra-550b-a55b:free','Nemotron 3 Ultra (free)'],['z-ai/glm-5.3:free','GLM 5.3 (free)'],['nvidia/nemotron-3.5-super-vl:free','Nemotron 3.5 Super (free)']];
+  const MODELS=[['nvidia/nemotron-3-ultra-550b-a55b:free','Nemotron 3 Ultra (free)'],['z-ai/glm-5.3:free','GLM 5.3 (free)'],['google/gemma-4-31b-it:free','Gemma 4 31B (free)'],['nvidia/nemotron-3.5-super-vl:free','Nemotron 3.5 Super (free)']];
   const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
   const cfg=()=>({key:get(K),model:get(M)||DEF,quick:get(MQ)||get(M)||DEF});
   const err=(code,msg)=>{const e=new Error(msg);e.code=code;return e};
