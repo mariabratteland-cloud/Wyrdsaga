@@ -664,13 +664,17 @@ const pb=lv=>2+Math.floor(((lv||1)-1)/4);
 const profOf=(h,k)=>Array.isArray(h.skills)?h.skills.includes(k):(SKPROF[k].folk.includes(h.folk)||SKPROF[k].kl.includes(h.klasse));
 const skB=(h,k)=>{const sk=SKILLS.find(x=>x[0]===k);return mod(h.stats[sk[2]])+(profOf(h,k)?pb(h.level):0)};
 const heroMod=(h,k)=>h.stats[k]!=null?mod(h.stats[k]):SKILLS.some(x=>x[0]===k)?skB(h,k):null;
-const NAMES={woman:['Ragna','Sigrid','Astrid','Ingrid','Gudrun','Thora','Helga','Solveig','Ylva','Freydis','Gunnhild','Hallveig','Asa','Bergljot','Eydis','Ragnhild','Svanhild','Thordis','Alfhild','Brynja','Dagny','Estrid','Groa','Hervor','Jorunn','Liv','Runa','Sigrun','Tove','Unn','Vigdis','Aslaug','Halla','Hildr','Ingunn','Ketilrid'],
-man:['Bjorn','Ragnar','Leif','Erik','Harald','Sigurd','Ulf','Thorstein','Gunnar','Halvard','Arne','Eystein','Hakon','Ivar','Ketil','Orm','Skarde','Torvald','Vidar','Asmund','Brand','Egil','Finnr','Grim','Hrafn','Kari','Olaf','Rolf','Snorri','Steinar','Toke','Ulfar','Arnbjorn','Hallstein','Geir','Sveinn'],
-nb:['Rune','Ask','Frost','Storm','Ravn','Eld','Snær','Vind','Rún','Hrím','Bjørk','Kald','Fjell','Skye','Ember','Wren','Sól','Elg','Lind','Myrk','Saga','Haug','Fenn','Rimfrost']};
+const NAMES={woman:['Ragna','Sigrid','Astrid','Ingrid','Gudrun','Thora','Helga','Solveig','Ylva','Freydis','Gunnhild','Hallveig','Asa','Bergljot','Eydis','Ragnhild','Svanhild','Thordis','Alfhild','Brynja','Dagny','Estrid','Groa','Hervor','Jorunn','Liv','Runa','Sigrun','Tove','Unn','Vigdis','Aslaug','Halla','Hildr','Ingunn','Ketilrid',
+ /* more (Mawk 2026-12-19): Viking-age names, some that sound cool today */ 'Embla','Idunn','Nanna','Signy','Thyra','Alva','Frida','Gyda','Aud','Disa','Edda','Gro','Inga','Sif','Sigyn','Tora','Yrsa','Ylfa','Dagrun','Eira','Hulda','Ronja','Freya','Hedda','Valdis','Rannveig','Torunn','Hjordis','Sunna','Kelda','Mista','Gerd'],
+man:['Bjorn','Ragnar','Leif','Erik','Harald','Sigurd','Ulf','Thorstein','Gunnar','Halvard','Arne','Eystein','Hakon','Ivar','Ketil','Orm','Skarde','Torvald','Vidar','Asmund','Brand','Egil','Finnr','Grim','Hrafn','Kari','Olaf','Rolf','Snorri','Steinar','Toke','Ulfar','Arnbjorn','Hallstein','Geir','Sveinn',
+ 'Alrik','Arvid','Birger','Dag','Einar','Frode','Gorm','Halfdan','Ingvar','Knut','Odd','Ottar','Ragnvald','Sindre','Sten','Tor','Torbjorn','Trygve','Yngve','Agnar','Alvar','Asbjorn','Bard','Eilif','Kolbein','Njal','Orvar','Starkad','Sølve','Varg'],
+nb:['Rune','Ask','Frost','Storm','Ravn','Eld','Snær','Vind','Rún','Hrím','Bjørk','Kald','Fjell','Skye','Ember','Wren','Sól','Elg','Lind','Myrk','Saga','Haug','Fenn','Rimfrost',
+ 'Alv','Eir','Isa','Linn','Kai','Bryn','Ari','Lumi','Máni','Nótt','Rime','Elv','Teja','Nord','Vale']};
+const NB_SHARE=0.2; /* some names fit both: woman/man also draw from the shared list now and then */
 const PAR=['Harald','Bjorn','Sigurd','Thorstein','Gunnar','Ulf','Erik','Ketil','Orm','Hakon','Ragnhild','Astrid','Thora','Gudrun','Asa','Helga'];
 const BYN=['Ashborn','the Wanderer','Ironhand','Ravenhair','Stormborn','Frostheart','the Bold','Fjordwalker','Wolfsbane','Silvertongue','Shieldbreaker','Runeseeker','the Quiet','Emberheart','Grey-cloak','Seaborn'];
 const pickA=a=>a[Math.floor(Math.random()*a.length)];
-function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const first=pickA(NAMES[k]);
+function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const first=pickA(k!=='nb'&&Math.random()<NB_SHARE?NAMES.nb:NAMES[k]);
   if(Math.random()<.5)return first+' '+pickA(BYN);
   const p=pickA(PAR);return first+' '+p+(k==='woman'?'sdóttir':k==='man'?'sson':'sbur');}
 const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
