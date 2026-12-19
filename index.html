@@ -180,6 +180,66 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .apbox{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:10px}.apbox small{display:block;margin:2px 0 6px}
 .keep{background:var(--card);border-radius:10px;padding:8px 12px;margin:6px 0}.keep summary{cursor:pointer}.keep p{margin:6px 0 0;font-style:italic;line-height:1.5}
 .vil li,.vil li b{font-style:normal}
+/* ===== VIKING LOOK (Mawk 2026-12-19): Granskog green, Dyp lyng menus, parchment cards, wood buttons ===== */
+:root{color-scheme:light;--bg:#1F3A2E;--bg2:#F1E3C2;--card:#E7D4AC;--line:#B08A5A;--ink:#2E2216;--mute:#6B5640;--acc:#A8432A;--acc2:#C0583B;--frost:#2F6B4F;--bad:#A3322A;--gold:#8A5A1E;--wood:#7A4A26;--wood2:#5E3719;--parch:#F6EBD2;--lyng:#263B33}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+body{background:var(--bg)}
+/* header: the fjord banner */
+.hero{background:#3c5a44 url(img/ui/banner.webp) center 62%/cover no-repeat;box-shadow:inset 0 -56px 40px -18px #000a;border-bottom:3px solid var(--wood2)}
+.hero svg{display:none}
+.hero h1{color:var(--parch);text-shadow:0 2px 3px #000c,0 0 14px #000a}
+.hero p{color:var(--parch);text-shadow:0 1px 3px #000}
+/* parchment cards with a carved wooden frame */
+.panel{background:url(img/ui/c_tl.webp) left 3px top 3px/22px no-repeat,url(img/ui/c_tr.webp) right 3px top 3px/22px no-repeat,url(img/ui/c_bl.webp) left 3px bottom 3px/22px no-repeat,url(img/ui/c_br.webp) right 3px bottom 3px/22px no-repeat,url(img/ui/linen.webp) var(--bg2);color:var(--ink);border:3px solid var(--wood2);border-radius:14px;box-shadow:inset 0 0 0 2px #C9A36A,0 3px 10px #0007}
+.panel{padding:24px 18px 20px}
+@media(max-width:480px){.panel{padding:22px 12px 16px}}
+.panel .panel,.modal .panel .panel{background:var(--card);box-shadow:none;border:1px solid var(--line)}
+.panel h2,.panel h3{color:var(--wood2)}
+.box h3{color:var(--frost)}
+.sec{background:#EFDDB8;border:1px solid var(--line)}
+.sec>h3 span,.die{color:var(--parch)}
+.chip.on{color:var(--parch)}
+.chip.mega.on{color:var(--parch)}
+/* the story page */
+.log{background:var(--parch);border:1px solid var(--line);box-shadow:inset 0 0 18px #8a5a2a33}
+.e.me{background:#EAD8B2;color:#7A2E18;border-left-color:var(--acc)}
+.dicebox,.roll{background:#EAD8B2!important}
+.bar,.mor .t{background:#D8C29A}
+.ren .t i{box-shadow:0 0 0 2px var(--wood2)}
+input,select,textarea{background:#FBF4E3;border-color:var(--line);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#9A8468}
+/* wooden buttons */
+button{background:linear-gradient(#8A5A32,#6A4123);border-color:#4A2B13;color:var(--parch);box-shadow:inset 0 1px 0 #ffffff26,0 1px 2px #0004}
+button:hover{border-color:#2E1A0A;filter:brightness(1.06)}
+button.pri,.opts button.adv{background:linear-gradient(#B64A2C,#8E3520);border-color:#5A1E0E;color:#FFF3E0;box-shadow:inset 0 1px 0 #ffffff30,0 1px 3px #0005}
+button.pri:hover,.opts button.adv:hover{background:linear-gradient(#C4573A,#9A3C25)}
+.opts button.exp{background:#F3E4C3;color:var(--ink);border:1px dashed var(--wood);box-shadow:none}
+/* small and quiet buttons stay parchment */
+.chip,.otab,.ctab,.ptab,.lorebtn,.ngrid .bbtn,.bbtn{background:#F3E4C3;color:var(--ink);border-color:var(--line);box-shadow:none}
+.chip.on,.sec .chip.on{background:var(--frost);border-color:var(--frost);color:var(--parch)}
+.ngrid .bbtn.on,.otab.on{background:#E2C995;border-color:var(--wood);color:var(--ink)}
+.ctab.on,.ptab.on{border-color:var(--wood);color:var(--wood2);background:#E7D4AC}
+#bTime.set{color:var(--parch)}
+#bSpeak.on{color:var(--parch);background:var(--frost)}
+.lore .lh{background:transparent;color:var(--ink);box-shadow:none}
+.save,.list li,.rum li,.keep,.apbox,.stat{background:var(--card)}
+/* left menu: Dyp lyng */
+.rail{background:var(--lyng);border:2px solid var(--wood2);border-radius:14px;padding:6px 4px}
+.rail button{background:transparent;box-shadow:none;color:#D9CBA8;border-color:transparent}
+.rail button:hover{color:var(--parch);border-color:#6a8a76}
+.rail button.on{background:#F1E3C2;border-color:var(--wood);color:var(--wood2)}
+@media(max-width:640px){.rail{background:#263B33f2;border:2px solid var(--wood2);border-left:none}}
+.cfoot{background:#EAD8B2f2;border-top:1px solid var(--line)}
+.modal{background:#0b140fcc}
+/* icons from the icon sheet */
+img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:inline-block}
+.rail .ti img.ic{width:30px;height:30px}
+@media(max-width:640px){.rail .ti img.ic{width:26px;height:26px}}
+.bbtn span img.ic{width:26px;height:26px}
+.opts .optrow img.ic{width:20px;height:20px;margin-right:2px}
+.tools img.ic{width:22px;height:22px;margin:-3px 4px -3px 0}
+/* braided divider */
+.divider{height:22px;background:url(img/ui/divider.webp) center/contain no-repeat;margin:6px 0;border:0}
 </style>
 </head>
 <body>
@@ -292,10 +352,10 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 <div class="game">
 <nav class="rail" id="tabs" aria-label="Character sheet"></nav>
 <div class="story panel">
-<div class="ghead"><h2 id="gTitle" style="font-size:28px"></h2><span id="chOn" class="note" style="color:var(--gold)"></span><div class="row tools"><button id="bMenu">☰ Menu</button><button id="bUndo" title="Undo last move">↶ Undo</button></div></div>
+<div class="ghead"><h2 id="gTitle" style="font-size:28px"></h2><span id="chOn" class="note" style="color:var(--gold)"></span><div class="row tools"><button id="bMenu"><img class="ic" src="img/ic/menu.webp" alt="">Menu</button><button id="bUndo" title="Undo last move">↶ Undo</button></div></div>
 <div class="log" id="log" aria-live="polite"></div>
 <div class="act">
-<div class="row tools"><button id="bTime" class="chip" aria-expanded="false">⏳ Time: Now</button><button id="bSpeak" class="chip hide" aria-label="Read the story aloud">🔊 Listen</button></div>
+<div class="row tools"><button id="bTime" class="chip" aria-expanded="false"><img class="ic" src="img/ic/time.webp" alt="">Time: Now</button><button id="bSpeak" class="chip hide" aria-label="Read the story aloud"><img class="ic" src="img/ic/listen.webp" alt="">Listen</button></div>
 <p class="note hide" id="ttsHint" style="margin:0">🔊 This app window has no built-in reading voice, so the narrator cannot speak here. It works in a web browser such as Chrome.</p>
 <div class="row hide" id="timeRow"><span class="note" style="flex-basis:100%">How long should your next action take? Pick a period, then choose an option or write your own action.</span><button class="chip on" data-dur="">Now</button><button class="chip" data-dur="a week">1 week</button><button class="chip" data-dur="a month">1 month</button><button class="chip" data-dur="six months">6 months</button><button class="chip" data-dur="a year" data-y="1">1 year</button><button class="chip" data-dur="five years" data-y="5">5 years</button><button class="chip hide" id="bPass" style="flex-basis:100%">…or just let the time pass</button></div>
 <p class="note hide" id="addHint" style="margin:0;color:var(--gold)">✎ What you wrote below will be added to the choice you tap. Or press "Do it" to do only what you wrote.</p>
@@ -510,10 +570,10 @@ const tMax=()=>cr.tAdmin?12:5,mMax=()=>cr.tAdmin?12:3,megaN=()=>[...cr.traits].f
 const partsOf=n=>{const m=megaOf(n);return m?m[1]:[n]};
 const clash=n=>{const mine=[...cr.traits].flatMap(partsOf),add=partsOf(n);return EXCL.some(([a,b])=>(add.includes(a)&&mine.includes(b))||(add.includes(b)&&mine.includes(a)))};
 function fuseTraits(){for(const m of MEGA)if(m[1].every(x=>cr.traits.has(x))&&megaN()<mMax()){m[1].forEach(x=>cr.traits.delete(x));cr.traits.add(m[0])}}
-const MK={trauma:['💔','#d98c8c'],fear:['😨','#d98c8c'],scar:['🩹','#c9b08a'],habit:['🔁','#9fb8c9'],oath:['🗡️','#e0c070'],grudge:['🔥','#e09070'],bond:['🤝','#8fd0b0'],growth:['🌱','#8fd0b0'],reputation:['📣','#c9b08a']};
-const mkOf=k=>MK[lc(k)]||['✎','#b8b0d0'];
+const MK={trauma:['💔','#A04040'],fear:['😨','#A04040'],scar:['🩹','#8A6A3A'],habit:['🔁','#4A6A80'],oath:['🗡️','#8A6A10'],grudge:['🔥','#A8502A'],bond:['🤝','#2F6B4F'],growth:['🌱','#2F6B4F'],reputation:['📣','#8A6A3A']};
+const mkOf=k=>MK[lc(k)]||['✎','#5E557A'];
 const isCurseMk=x=>/trauma|fear|curse/i.test(String(x.kind||''));
-function condHtml(name){return(S&&S.conds||[]).filter(x=>lc(x.who)===lc(name)).map(x=>`<small style="color:#b8a0e0">🧪 <b>${esc(x.name)}</b>${x.effect?': '+esc(x.effect):''}${x.cause?`<span class="note" style="display:block;margin-left:22px;font-style:italic">${esc(x.cause)}</span>`:''}</small>`).join('')}
+function condHtml(name){return(S&&S.conds||[]).filter(x=>lc(x.who)===lc(name)).map(x=>`<small style="color:#6A4E9A">🧪 <b>${esc(x.name)}</b>${x.effect?': '+esc(x.effect):''}${x.cause?`<span class="note" style="display:block;margin-left:22px;font-style:italic">${esc(x.cause)}</span>`:''}</small>`).join('')}
 const condN=n=>(S&&S.conds||[]).filter(x=>lc(x.who)===lc(n)).length;
 function markHtml(name,full,only){const m=(S&&S.marks||[]).filter(x=>lc(x.who)===lc(name)&&(only==null||isCurseMk(x)===(only==='curse')));return m.map(x=>{const [i,c]=mkOf(x.kind);return`<small style="color:${c}" title="${esc(x.origin||'')}">${i} ${esc(x.name)}: ${esc(x.effect)}${full&&x.origin?`<span class="note" style="display:block;margin-left:22px;font-style:italic">${esc(x.origin)}${x.day?' (day '+esc(x.day)+')':''}</span>`:''}</small>`}).join('')}
 function blessHtml(name,noMarks,only){const b=(S&&S.blessings||[]).filter(x=>lc(x.who)===lc(name)&&(only==null||(x.kind==='curse')===(only==='curse')));return (b.length?b.map(x=>`<small style="color:${x.kind==='curse'?'var(--bad)':'var(--gold)'}">${x.kind==='curse'?'☠ ':'✦ '}${esc(x.name)}: ${esc(x.effect)}</small>`).join(''):'')+(noMarks?'':markHtml(name))}
@@ -804,7 +864,8 @@ $('#bBegin').onclick=()=>{
 let famView='own';
 $('#sFam').addEventListener('click',e=>{const v=e.target.dataset.fv;if(v){famView=v;renderSide()}});
 const TABS=['Hero','Party','Compass','People','Family','Quests','Gear','Saga','Lore'];let tab='Hero';
-const TICON={Home:'🌾',Hero:'🛡️',Party:'👥',Compass:'🧭',People:'🗣️',Family:'🏠',Quests:'📜',Gear:'🎒',Saga:'📖',Lore:'ᚱ'};
+const ICO=n=>`<img class="ic" src="img/ic/${n}.webp" alt="">`;
+const TICON={Home:ICO('home'),Hero:ICO('hero'),Party:ICO('party'),Compass:ICO('compass'),People:ICO('people'),Family:ICO('family'),Quests:ICO('quests'),Gear:ICO('gear'),Saga:ICO('saga'),Lore:ICO('lore')};
 const homeOn=()=>!!S&&(ordRel()||!!S.home||(S.village||[]).length>0||(S.keepsakes||[]).length>0);
 const tabsNow=()=>homeOn()?[...TABS.slice(0,5),'Home',...TABS.slice(5)]:TABS;
 function renderTabs(){if(!tabsNow().includes(tab))tab='Hero';$('#tabs').innerHTML=tabsNow().map(t=>`<button class="${t===tab?'on':''}" data-t="${t}" aria-pressed="${t===tab}"><span class="ti">${TICON[t]||'•'}</span><span class="tl">${t}</span></button>`).join('');document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===tab));if(tab==='Lore')renderLore()}
@@ -1051,9 +1112,9 @@ function entryHtml(e,i){
 }
 function renderLog(){const L=$('#log');L.innerHTML=S.log.map((e,i)=>entryHtml(e,i)).join('');const g=[...L.querySelectorAll('.e.gm')].pop(),last=L.lastElementChild;L.style.scrollBehavior='auto';L.scrollTop=g&&last===g?Math.max(0,g.offsetTop-8):L.scrollHeight;L.style.scrollBehavior=''}
 const optT=o=>typeof o==='string'?o:String(o&&o.t||'');
-const BK=[['fight','⚔','Fight'],['charm','💋','Charm'],['run','🏃','Run'],['look','🔍','Look']];
+const BK=[['fight','<img class="ic" src="img/ic/fight.webp" alt="">','Fight'],['charm','<img class="ic" src="img/ic/charm.webp" alt="">','Charm'],['run','<img class="ic" src="img/ic/run.webp" alt="">','Run'],['look','<img class="ic" src="img/ic/look.webp" alt="">','Look']];
 const optK=o=>o&&(o.k==='adv'||o.k==='fight'||o.k==='charm'||o.k==='run')?'adv':'exp';
-const NK=[['adv','➜','Forward'],['exp','🔍','Look'],['talk','💬','Talk'],['do','✋','Do']];
+const NK=[['adv','<img class="ic" src="img/ic/forward.webp" alt="">','Forward'],['exp','<img class="ic" src="img/ic/look.webp" alt="">','Look'],['talk','<img class="ic" src="img/ic/talk.webp" alt="">','Talk'],['do','<img class="ic" src="img/ic/do.webp" alt="">','Do']];
 const nkOf=o=>o&&(o.k==='talk'||o.k==='do'||o.k==='adv')?o.k:'exp';
 const isBattle=()=>(S.options||[]).some(o=>o&&BK.some(b=>b[0]===o.k));
 function battleOpts(b){const ar=x=>Array.isArray(x)?x.map(String).filter(Boolean):[];return BK.flatMap(([k])=>ar(b[k]).slice(0,k==='run'?2:4).map(t=>({t,k})))}
@@ -1066,7 +1127,7 @@ function renderOpts(){if(isBattle())return renderBattle();const O=S.options||[];
   $('#opts').innerHTML=`<div class="bgrid ngrid">${NK.map(([k2,e2,l2])=>{const n=ix(k2).length;return`<button type="button" class="bbtn n-${k2}${k2===optTab?' on':''}" data-mt="${k2}" aria-pressed="${k2===optTab}"${n?'':' disabled'}><span>${e2}</span>${l2}<i>${n}</i></button>`}).join('')}</div><div class="optrow">${ix(k).map(i=>`<button class="${k==='adv'?'adv':'exp'}" data-o="${i}">${e} ${esc(optT(O[i]))}</button>`).join('')}</div>`}
 let optTab='adv';
 function renderBattle(){const O=S.options||[];const ix=k=>O.map((o,i)=>i).filter(i=>O[i].k===k);
-  if(!battleTab||!ix(battleTab).length){battleTab='';$('#opts').innerHTML=`<p class="optlab">⚔ Battle</p><div class="bgrid">${BK.map(([k,e,l])=>{const n=ix(k).length;return`<button type="button" class="bbtn b-${k}" data-bt="${k}"${n?'':' disabled'}><span>${e}</span>${l}<i>${n}</i></button>`}).join('')}</div>`;return}
+  if(!battleTab||!ix(battleTab).length){battleTab='';$('#opts').innerHTML=`<p class="optlab"><img class="ic" src="img/ic/fight.webp" alt=""> Battle</p><div class="bgrid">${BK.map(([k,e,l])=>{const n=ix(k).length;return`<button type="button" class="bbtn b-${k}" data-bt="${k}"${n?'':' disabled'}><span>${e}</span>${l}<i>${n}</i></button>`}).join('')}</div>`;return}
   const [k,e,l]=BK.find(b=>b[0]===battleTab);
   $('#opts').innerHTML=`<div class="otabs"><button type="button" class="otab" data-bt="">‹ Back</button><span class="optlab" style="align-self:center;margin:0 0 0 4px">${e} ${l}</span></div><div class="optrow">${ix(k).map(i=>`<button class="${k==='look'?'exp':'adv'} bmove" data-o="${i}">${e} ${esc(optT(O[i]))}</button>`).join('')}</div>`}
 document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b)return;e.stopPropagation();battleTab=b.dataset.bt;renderBattle()},true);
@@ -1345,7 +1406,7 @@ let ttsIdx=null,ttsQ=[];
 const lsg=(k,d)=>{try{return localStorage.getItem('wyrdsaga.'+k)??d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem('wyrdsaga.'+k,v)}catch(e){}};
 function chunksOf(t){const ss=String(t||'').replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g)||[];const out=[];let cur='';
  for(const x of ss){if(cur&&(cur+x).length>220){out.push(cur.trim());cur=''}cur+=x}if(cur.trim())out.push(cur.trim());return out}
-function ttsMark(){const b=$('#bSpeak');if(!b)return;const on=ttsIdx!=null&&ttsIdx>=0;b.classList.toggle('on',on);b.textContent=on?'⏹ Stop reading':'🔊 Listen'}
+function ttsMark(){const b=$('#bSpeak');if(!b)return;const on=ttsIdx!=null&&ttsIdx>=0;b.classList.toggle('on',on);b.innerHTML=on?'⏹ Stop reading':'<img class="ic" src="img/ic/listen.webp" alt="">Listen'}
 function ttsStop(){ttsQ=[];if(DEV)try{speechSynthesis.cancel()}catch(e){}const was=ttsIdx;ttsIdx=null;if(was!=null)ttsMark()}
 function devVoices(){if(!DEV)return[];const v=speechSynthesis.getVoices();const en=v.filter(x=>/^en/i.test(x.lang));return(en.length?en:v).sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(b.localService-a.localService))}
 function ttsSay(text,idx){if(!DEV)return;speechSynthesis.cancel();ttsIdx=idx;ttsMark();ttsQ=chunksOf(text);
@@ -1476,7 +1537,7 @@ function apply(text,d20){
 }
 let dur={p:'',y:0};
 const DURL={'':'Now','a week':'1 week','a month':'1 month','six months':'6 months','a year':'1 year','five years':'5 years'};
-function setDur(p,y){dur={p:p||'',y:+y||0};document.querySelectorAll('[data-dur]').forEach(x=>x.classList.toggle('on',x.dataset.dur===dur.p));const T=$('#bTime');T.textContent='⏳ Time: '+DURL[dur.p];T.classList.toggle('on',!!dur.p||!$('#timeRow').classList.contains('hide'));T.classList.toggle('set',!!dur.p);const P=$('#bPass');P.classList.toggle('hide',!dur.p);P.textContent='…or just let '+DURL[dur.p]+' pass';}
+function setDur(p,y){dur={p:p||'',y:+y||0};document.querySelectorAll('[data-dur]').forEach(x=>x.classList.toggle('on',x.dataset.dur===dur.p));const T=$('#bTime');T.innerHTML='<img class="ic" src="img/ic/time.webp" alt="">Time: '+DURL[dur.p];T.classList.toggle('on',!!dur.p||!$('#timeRow').classList.contains('hide'));T.classList.toggle('set',!!dur.p);const P=$('#bPass');P.classList.toggle('hide',!dur.p);P.textContent='…or just let '+DURL[dur.p]+' pass';}
 document.querySelectorAll('[data-dur]').forEach(b=>b.onclick=()=>setDur(b.dataset.dur,b.dataset.y));
 $('#bPass').onclick=()=>{if(!dur.p||busy)return;const d=dur,plan=$('#inp').value.trim();$('#inp').value='';setDur('');skipTurn(d.p,d.y,plan,false)};
 function send(){const t=$('#inp').value.trim();if(!t||busy)return;$('#inp').value='';updAddHint();if(dur.p){const d=dur;setDur('');skipTurn(d.p,d.y,t,true)}else turn(t,t)}
