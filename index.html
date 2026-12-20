@@ -236,6 +236,8 @@ img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:i
 .rail .ti img.ic{width:30px;height:30px}
 @media(max-width:640px){.rail .ti img.ic{width:26px;height:26px}}
 .bbtn span img.ic{width:26px;height:26px}
+.bbtn span{flex:0 0 auto;display:inline-flex}
+@media (max-width:480px){.bbtn{gap:5px;padding:8px 8px;font-size:13.5px}.bbtn span img.ic{width:22px;height:22px}.bbtn i{display:none}}
 .opts .optrow img.ic{width:20px;height:20px;margin-right:2px}
 .tools img.ic{width:22px;height:22px;margin:-3px 4px -3px 0}
 .qfoc{outline:2px solid var(--gold)}.qfoc .lr{background:var(--gold);color:var(--parch)}
@@ -500,7 +502,7 @@ const FOLK_GIFT={
 'Jötunn-blooded':['Giant\'s might','+1 to lift, break, endure and frighten','huge, rough and loud; feared and blamed for rockfalls and lost sheep','Thor\'s thunder and loud clanging iron unsettle them; fine, quiet work is hard'],
 'Hulder':['Huldrelokk (hulder-allure)','+1 to charm, seduce, persuade or fool mortals (Charisma and Cunning)','a cow\'s tail and a hollow, bark-like back, hidden under her clothes; if seen, tongues wag for weeks and jealous women talk her down','steel thrown over her, or a wedding to a mortal, breaks her power; a wronged hulder is feared'],
 'Valkyrie-born':['Chooser\'s eye','+1 in battle and against fear, and to sense who is close to death','a cold, far-seeing gaze; warriors take her for an omen of death','battle and death draw her; the living keep away from her watching'],
-'Wolf-kin':['Wolf\'s nose','+1 to track, smell, hear in the wild and move by night','yellow-tinged eyes; dogs bark at them, and folk grow uneasy at the full moon','wolf-rage when badly hurt or cornered; sheep-farmers blame them for every lost lamb'],
+'Wolf-kin':['Wolf\'s nose','+1 to track, smell, hear in the wild and move by night','yellow-tinged eyes; dogs bark at them, and folk whisper that they can put on the wolf-skin (ulfhamr)','wolf-rage when badly hurt or cornered; sheep-farmers blame them for every lost lamb'],
 'Changeling':['Hidden-folk sight','+1 to see through glamours, spot beings in disguise and play tricks','odd ways since the cradle (eyes too old, eats like three, never cried); people whisper "bytting"','steel and fire make them uneasy, and their true kin under the hill may come to claim them'],
 'Hidden-folk-born':['Under-hill ways','+1 to go unseen, find hidden doors and deal with vetter, tusser and nisser','small, grey-clad and quiet, there one moment and gone the next; farmers set out porridge and steel','steel and fire make them uneasy; they must keep peace with their hill-kin'],
 'Sea-born':['Sea-blood','+1 to swim, sail, read weather and tides, and sometimes glimpse what is to come (like the marmæle)','sea-green eyes and cool, faintly webbed fingers; fishermen fear the bad luck of sea-folk','they long for the sea when far from it (not bound to it), and those wronged by sea-folk distrust them'],
@@ -570,7 +572,6 @@ const lvl=k=>(S&&S.cheats&&S.cheats[k])||'normal';
 /* FOES GROW WITH THE SAGA (Mawk 2026-12-19): foes follow the hero's NATURAL level (XP earned without Loki's XP boost) */
 const xpTotal=L=>50*(L-1)*L;
 function natLevel(){if(!S||!S.hero)return 1;if(S.xpRaw==null)return S.hero.level||1;let L=1,r=S.xpRaw;while(r>=L*100){r-=L*100;L++}return L}
-const GENTLE_CALLS=/^(An ordinary life|Admired from afar|The village sleuth)$/;
 function foeRule(){const n=natLevel(),h=S.hero.level||1,gentle=ordRel();
  if(gentle)return "- FOES (Mawk's rule for this everyday-life story): dangers stay everyday and small for the whole saga, whatever the hero's level: a drunk brawler, a wolf at the sheep, a thief, a rude suitor, a storm. No growing threats, armies or monsters to fight.\n";
  const T=n<=2?["the starting lands near home: weak, beatable foes (a hungry wolf, a drunk brawler, one or two ragged outlaws, a small draug-sighting that is mostly fear); a fresh hero with ordinary luck can win; foe DC 10–12, wounds 1–4","10–12"]:n<=5?["bandit bands of 3–5, a real draug, a young troll, raiders; foe DC 12–14, wounds 2–8","12–14"]:n<=9?["berserkers, a grown troll, organised war bands, cunning beings; foe DC 14–16, wounds 4–10","14–16"]:n<=14?["jötnar, a lindorm, a jarl's hird, dark seiðr; foe DC 16–18, wounds 6–14","16–18"]:["saga-legends: giants of Utgard, the beasts of the old tales, the gods' own enemies; foe DC 18–20, wounds 8–18","18–20"];
@@ -699,20 +700,20 @@ man:['Bjorn','Ragnar','Leif','Erik','Harald','Sigurd','Ulf','Thorstein','Gunnar'
 nb:['Rune','Ask','Frost','Storm','Ravn','Eld','Snær','Vind','Rún','Hrím','Bjørk','Kald','Fjell','Skye','Ember','Wren','Sól','Elg','Lind','Myrk','Saga','Haug','Fenn','Rimfrost',
  'Alv','Eir','Isa','Linn','Kai','Bryn','Ari','Lumi','Máni','Nótt','Rime','Elv','Teja','Nord','Vale']};
 const FOLK_NAMES={ /* names that fit the folk (Mawk 2026-12-19: hulder names more seductive, etc.) */
-'Hulder':{woman:['Mjöll','Svanhvit','Lofn','Sjöfn','Hulda','Ylva','Lindis','Fenja','Sølvi','Elfrid','Silja','Vårfrid'],man:['Kveld','Lokke','Fjalar','Alvin','Svarte','Myrkvid'],nb:['Mose','Lyng','Skoga','Dis']},
-'Huldrekall-born':{woman:['Huldis','Mose','Grima','Tussa'],man:['Haugbo','Grim','Kollr','Bergtor','Huld','Skrymir'],nb:['Haug','Mose','Berg']},
+'Hulder':{woman:['Mjöll','Svanhvit','Vilja','Sira','Hulda','Ylva','Lindis','Fenja','Sølvi','Elfrid','Silja','Vårfrid'],man:['Kveld','Lokke','Dimmar','Alvin','Svarte','Myrkvid'],nb:['Mose','Lyng','Skoga','Dis']},
+'Huldrekall-born':{woman:['Huldis','Mose','Grima','Tussa'],man:['Haugbo','Grim','Kollr','Bergtor','Huld','Haugtor'],nb:['Haug','Mose','Berg']},
 'Light elf':{woman:['Alfhild','Alfrun','Solrun','Gleda','Ljosa','Alvdis'],man:['Alfr','Alvar','Ljosvald','Solvi','Glaumr','Alfgeir'],nb:['Alv','Sól','Lys','Eir']},
 'Dark elf':{woman:['Dokka','Nattfrid','Myrka','Svartrun','Skuggi'],man:['Dokkalf','Nattmal','Svartr','Myrkvi','Skuggi'],nb:['Myrk','Nótt','Skygge']},
-'Dwarf':{woman:['Grima','Hledis','Bryndis','Steinvor','Jarnsaxa'],man:['Brokkr','Eitri','Dvalin','Durinn','Nali','Fjalarr','Gandalfr','Austri'],nb:['Stein','Malm','Berg']},
-'Jötunn-blooded':{woman:['Gerd','Skadi','Hyrrokkin','Jarnsaxa','Angrboda','Gunnlod'],man:['Thrym','Hrungnir','Ymir','Bergelmir','Gymir','Thjazi'],nb:['Rime','Hrím','Fjell']},
-'Troll-born':{woman:['Gyger','Grýla','Skrukka','Trolla','Bergfrid'],man:['Dovre','Jutul','Rimul','Skrymir','Kolbjorn'],nb:['Berg','Haug','Ur']},
-'Valkyrie-born':{woman:['Brynhild','Sigrdrifa','Hildr','Skögul','Göndul','Hrist','Mist','Svava','Eir','Gunnr'],man:['Hjalmar','Sigvald','Hildir','Gunnvald'],nb:['Mist','Gunn','Hild']},
+'Dwarf':{woman:['Grima','Hledis','Bryndis','Steinvor','Jarnvor'],man:['Smidr','Hamarr','Grjotar','Steinarr','Nali','Malmar','Brosi','Hledir'],nb:['Stein','Malm','Berg']},
+'Jötunn-blooded':{woman:['Grjotvor','Hrimvor','Bergdis','Isgerd','Fjellrun','Stormhild'],man:['Hrimgrim','Bergtor','Grjotulf','Isolf','Stormr','Jarnbjorn'],nb:['Rime','Hrím','Fjell']},
+'Troll-born':{woman:['Gyger','Skrubba','Skrukka','Trolla','Bergfrid'],man:['Dovre','Jutul','Rimul','Steinkall','Kolbjorn'],nb:['Berg','Haug','Ur']},
+'Valkyrie-born':{woman:['Brynhild','Sigrun','Hildr','Hervor','Geirhild','Svanhild','Randi','Svava','Eir','Gunnr'],man:['Hjalmar','Sigvald','Hildir','Gunnvald'],nb:['Mist','Gunn','Hild']},
 'Wolf-kin':{woman:['Ylva','Ulfhild','Ulfrun','Varga','Ylfa'],man:['Ulf','Ulfr','Ulfar','Varg','Kveldulf','Ulfhedinn'],nb:['Ulv','Varg','Grå']},
 'Changeling':{woman:['Bytta','Fenna','Mjöll','Ronja','Tuva'],man:['Bytting','Fenn','Kvist','Tuss','Ronn'],nb:['Kvist','Fenn','Mose']},
 'Hidden-folk-born':{woman:['Tussa','Vetla','Huldis','Grima','Mosa'],man:['Tusse','Vette','Haugbo','Grimr','Kollr'],nb:['Vette','Haug','Mose']},
-'Sea-born':{woman:['Hafrun','Sjøfrid','Bylgja','Hronn','Unn','Dröfn','Kolga','Ran'],man:['Hafgrim','Sjovald','Ægir','Havard','Bara','Sjur'],nb:['Bølge','Hav','Unn','Tare']},
+'Sea-born':{woman:['Hafrun','Sjøfrid','Bylgja','Hronn','Unn','Dröfn','Kolga','Sjorun'],man:['Hafgrim','Sjovald','Havbjorn','Havard','Bara','Sjur'],nb:['Bølge','Hav','Unn','Tare']},
 'Fossegrim-born':{woman:['Fossa','Strømfrid','Kvede','Lokka','Sølvi'],man:['Grim','Fosse','Strøm','Kvad','Lur'],nb:['Fosse','Strøm','Lur']},
-'God-blooded':{woman:['Thrud','Gersemi','Hnoss','Freydis','Thorhild','Sunna','Idunna'],man:['Magni','Modi','Vali','Ullr','Forseti','Thorgrim','Baldvin'],nb:['Saga','Máni','Ullr','Ask']}};
+'God-blooded':{woman:['Thorunn','Asdis','Asfrid','Freydis','Thorhild','Sunna','Gudny'],man:['Asmund','Thorvald','Asbjorn','Gudmund','Ingvar','Thorgrim','Baldvin'],nb:['Saga','Máni','Ás','Ask']}};
 const NB_SHARE=0.2; /* some names fit both: woman/man also draw from the shared list now and then */
 const PAR=['Harald','Bjorn','Sigurd','Thorstein','Gunnar','Ulf','Erik','Ketil','Orm','Hakon','Ragnhild','Astrid','Thora','Gudrun','Asa','Helga'];
 const BYN=['Ashborn','the Wanderer','Ironhand','Ravenhair','Stormborn','Frostheart','the Bold','Fjordwalker','Wolfsbane','Silvertongue','Shieldbreaker','Runeseeker','the Quiet','Emberheart','Grey-cloak','Seaborn'];
@@ -783,7 +784,7 @@ function capRel(){if(curAttack)return true;if((S.turnN||0)<4&&/caged|captiv|pris
 function compKl(p){const c=lc(String(p.calling||p.role||''));const k=Object.keys(KL).find(k=>c&&(c.includes(lc(k.split(' (')[0]))||lc(k).includes(c)));return k?KL[k]:null}
 function compHd(p){const k=compKl(p);if(k)return k.hd;const c=lc(String(p.calling||'')+' '+String(p.role||'')+' '+String(p.being||''));return /berserk|bear|wolf|warrior|guard|raider|champion|hird|troll|j[öo]tun|giant/.test(c)?12:/hunter|archer|scout|smith|sailor|seal|trapper|soldier|shield/.test(c)?10:/v[öo]lva|seer|seið|healer|skald|poet|merchant|steward|priest|godi|charm|witch|rune/.test(c)?6:8}
 function compPri(p){const k=compKl(p);if(k)return k.pri[0];const c=lc(String(p.calling||'')+' '+String(p.role||''));if(/warrior|berserk|bear|guard|smith|raider|carrier|hird/.test(c))return'STR';if(/hunter|archer|scout|thief|bow|nimble/.test(c))return'DEX';if(/v[öo]lva|seer|healer|witch|shepherd|wise/.test(c))return'WIS';if(/skald|poet|merchant|pedlar|talker|charm|lover/.test(c))return'CHA';if(/rune|law|lore|scholar/.test(c))return'INT';const st=p.stats||{};return STATS.map(x=>x[0]).sort((a,b)=>(num(st[b])||0)-(num(st[a])||0))[0]||'CON'}
-function compLvUp(p){p.level=(p.level||1)+1;const g=Math.max(1,Math.ceil(compHd(p)/2)+1+mod(num(p.stats&&p.stats.CON)||10));p.maxHp=(+p.maxHp||10)+g;p.hp=p.maxHp;compPts(p)}
+function compLvUp(p){p.level=(p.level||1)+1;const g=Math.max(1,Math.ceil(compHd(p)/2)+1+mod(num(p.stats&&p.stats.CON)||10));p.maxHp=(+p.maxHp||10)+g;p.hp=p.hp==null?p.maxHp:(+p.hp>0?Math.min(p.maxHp,+p.hp+g):+p.hp);compPts(p)}
 function compPts(p){const want=Math.floor((p.level||1)/5);p.ptsGot=p.ptsGot||0;if(p.stats&&typeof p.stats==='object')while(p.ptsGot<want){const k=compPri(p);p.stats[k]=Math.min(20,(num(p.stats[k])||10)+1);p.ptsGot++;p.lastPt=k}}
 function partyLevel(n){const h=S.hero;if(!n)return '';const out=[];for(const p of S.party){p.level=p.level||Math.max(1,h.level-n);for(let i=0;i<n;i++)compLvUp(p);out.push(p.name)}return out.length?'Your party grows with you: '+out.join(', ')+' reach level '+h.level:''}
 function partyXp(gain,lvUps){const h=S.hero,out=[];for(const p of S.party){if(!p.level){p.level=Math.max(1,h.level-lvUps);p.xp=0}p.xp=(+p.xp||0)+gain;const l0=p.level,s0=p.ptsGot||0;while(p.xp>=p.level*100){p.xp-=p.level*100;compLvUp(p)}compPts(p);if(p.level>l0)out.push(p.name+' reaches level '+p.level+((p.ptsGot||0)>s0?' (+1 '+(STATS.find(x=>x[0]===p.lastPt)||['',''])[1]+')':''))}return out.join(' · ')}
@@ -1520,17 +1521,19 @@ ${curAttack?`UNPROVOKED ATTACK THIS TURN (chosen by the game, Mawk's rule): duri
 /* OTHER BLOOD AMONG MORTALS (Mawk 2026-12-19): who is not fully human, so mortals can react */
 function otherBlood(){if(!S||!S.hero)return[];const o=[],hf=String(S.hero.folk||'');if(hf&&!/^mortal|^human/i.test(hf))o.push(S.hero.name+' (the hero; '+hf+(S.hero.god?', half-god, child of '+S.hero.god:'')+')');
  for(const p of [...(S.party||[]),...(S.family||[]),...(S.cfamily||[])]){const b=String(p.being||'');if(b&&!/^(mortal|human)\b/i.test(b))o.push(p.name+' ('+b+')')}
- if([...(S.people||[]),...(S.party||[])].some(p=>/toste/i.test(p.name||'')))o.push('Toste Fjallsmed (a stranger who never seems to age; old folk swear their grandparents met him looking the same)');
+ const tNear=(S.nearby||[]).some(n=>/toste|fjallsmed/i.test(String(n))),tLove=(S.lovers||[]).some(x=>[x.a,x.b].some(n=>/toste|fjallsmed/i.test(n||''))),adm=((S.hero.call||{}).name==='Admired from afar');
+ /* Toste only when he is in the scene; in Admired from afar only once he is openly the hero's (he hides before that) */
+ if(tNear&&(!adm||tLove)&&[...(S.people||[]),...(S.party||[])].some(p=>/toste/i.test(p.name||'')))o.push('Toste Fjallsmed (a stranger who never seems to age; old folk swear their grandparents met him looking the same)');
  return o.slice(0,6)}
 /* how mortals see each kind, from the folk tales (Mawk 2026-12-19: reactions must fit the lore of that being) */
 const BLOOD_LORE=[
-[/hulder|huldr/i,"HULDER-BLOOD: the hulder is breathtakingly beautiful despite her hidden cow's tail and the hollow, bark-like back, so men are strongly drawn to her and may lose their heads; but people also fear what she can do (lure a man into the mountain so he is never seen again, bewitch the cattle, bring bad luck to anyone who wrongs her). Jealous women talk her down and watch for the tail under her skirt; mothers warn their sons; a man who treats her badly is said to pay for it. Folk also say a hulder wife is strong as ten men, and that cattle thrive where she is kindly treated. A glimpse of the tail sets tongues wagging for weeks."],
+[/hulder|huldr(?!ekall)/i,"HULDER-BLOOD: the hulder is breathtakingly beautiful despite her hidden cow's tail and the hollow, bark-like back, so men are strongly drawn to her and may lose their heads; but people also fear what she can do (lure a man into the mountain so he is never seen again, bewitch the cattle, bring bad luck to anyone who wrongs her). Jealous women talk her down and watch for the tail under her skirt; mothers warn their sons; a man who treats her badly is said to pay for it. Folk also say a hulder wife is strong as ten men, and that cattle thrive where she is kindly treated. A glimpse of the tail sets tongues wagging for weeks."],
 [/huldrekall/i,"HULDREKALL: the hulder's menfolk are thought ugly and long-nosed, but rich in cattle and silver under the hill; people fear they steal mortal brides and leave bad luck on farms that slight them."],
 [/light elf|alfar|álfar|half-elf|\belf\b/i,"ELF-BLOOD: the álfar are fair and shining, and people honour them with offerings (álfablót), but they also blame them for sickness (elf-shot, sudden aches in man or beast). So people treat the elf-blooded with wary respect: admired for their beauty, asked to bless or heal, and blamed when a child or cow falls ill."],
 [/dark elf|dwarf|dverg|svartálf/i,"DWARF / DARK-ELF BLOOD: the dvergar are master smiths and keepers of hidden gold, but greedy, proud and quick to curse a bad bargain. People seek them for fine work and fear cheating them; whispers say their kin turn to stone in sunlight and count every coin twice."],
 [/jötun|jotun|troll|gyger|jutul/i,"JÖTUNN / TROLL-BLOOD: huge, strong and of the old giant-kin, enemies of the gods. People fear their strength and temper, blame them for rockfalls and lost sheep, whisper that trolls steal brides and that the sun or Thor's thunder can strike them; children dare each other to look; some still hire their strength for hard work."],
 [/valkyr/i,"VALKYRIE-BLOOD: kin of Odin's choosers of the slain. Warriors are drawn to and awed by her, but people fear she is an omen of death: they go quiet when she watches a fight, and some say whoever she looks at longest will fall in battle."],
-[/wolf|varulv|ulfhed|hamramm|shapeshift/i,"WOLF-KIN / SHAPESHIFTER: people fear the night and the full moon around them, blame them for killed sheep, keep dogs close, and hunters may test them with steel or a sudden call by their name; a few admire their courage and use them as guards."],
+[/wolf|varulv|ulfhed|hamramm|shapeshift/i,"WOLF-KIN / SHAPESHIFTER: people fear they may put on the wolf-skin (ulfhamr) at night, blame them for killed sheep, keep dogs close, and hunters may test them with steel or a sudden call by their name; a few admire their courage and use them as guards."],
 [/half-god|child of (thor|odin|freyja|freyr|loki|tyr|baldr|njord|frigg|heimdall)/i,"GOD-BLOOD: people are awed and expect great deeds, ask for blessings, and grow envious; proud warriors challenge them to prove it, and if things go wrong folk say the gods are angry. Loki's blood is trusted least."],
 [/nøkk|nokk|fossegrim/i,"WATER-SPIRIT BLOOD (nøkken, fossegrim): famed for music that can make people dance until they drop, and feared near water: mothers keep children from the river bank and people throw steel into the water."],
 [/toste/i,"TOSTE (the ageless stranger): that he never seems to age makes people uneasy; old folk whisper of trollskap or a bargain with the hidden folk, men are jealous of how women look at him, and some quietly ask him for help nonetheless."],
@@ -1619,7 +1622,7 @@ function apply(text,d20){
   dsRoll=0;h.silver=Math.max(0,h.silver+num(j.silver));const xpRaw=Math.max(0,num(j.xp));if(S.xpRaw==null)S.xpRaw=xpTotal(h.level)+(h.xp||0);S.xpRaw+=xpRaw;const xpGain=xpRaw*({'2':2,'5':5,'10':10}[String(lvl('xpboost'))]||1);h.xp+=xpGain;
   if(j.age&&num(j.age)>0)h.age=num(j.age);
   const ban=[];if(j.event)ban.push(String(j.event));
-  let lvUps=0;while(h.xp>=h.level*100){lvUps++;h.xp-=h.level*100;h.level++;if(h.level%5===0)ban.push('⭐ A new ability point to spend (Hero card)');const g=Math.max(1,Math.ceil(KL[h.klasse].hd/2)+1+mod(h.stats.CON));h.maxHp+=g;h.hp=h.maxHp;ban.push('Level '+h.level+'! +'+g+' max health')}
+  let lvUps=0;while(h.xp>=h.level*100){lvUps++;h.xp-=h.level*100;h.level++;if(h.level%5===0)ban.push('⭐ A new ability point to spend (Hero card)');const g=Math.max(1,Math.ceil(KL[h.klasse].hd/2)+1+mod(h.stats.CON));h.maxHp+=g;if(h.hp>0)h.hp=Math.min(h.maxHp,h.hp+g);ban.push('Level '+h.level+'! +'+g+' max health')}
   if(ban.length)e.b=ban.join(' · ');
   const arr=x=>Array.isArray(x)?x.map(String).filter(Boolean):[];
   S.items.push(...arr(j.gear_add));
