@@ -439,6 +439,8 @@ img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:i
 </div>
 <div class="chsec"><span class="note">🎁 Gifts (used at once)</span>
 <div class="chgifts"><button type="button" data-cb="silver">Odin's purse<small>+500 silver</small></button><button type="button" data-cb="heal">Eir's touch<small>Heal everyone</small></button><button type="button" data-cb="level">Valhalla's glory<small>+1 level</small></button><button type="button" data-cb="bond">Frigg's hearth<small>+20 bond with companions</small></button><button type="button" data-cb="uncurse">Baldr's light<small>Lift your hero's curses</small></button><button type="button" data-cb="fame">Bragi's praise<small>+20 renown</small></button><button type="button" data-cb="slander">Loki's whispers<small>&minus;20 renown</small></button></div>
+<span class="note">Sjöfn's warmth: +20 bond with someone nearby (not only companions)</span>
+<div class="chpick"><select id="chNear"></select><button type="button" data-cb="nbond">Give +20 bond</button></div>
 <div class="chpick"><select id="chBless"></select><button type="button" data-cb="bless">Grant blessing</button></div>
 <div class="chpick"><select id="chTrait"></select><button type="button" data-cb="trait">Grant trait</button></div>
 </div>
@@ -930,12 +932,14 @@ $('#cStats').addEventListener('change',e=>{const k=e.target.dataset.st;if(!k||!c
 $('#chTrait').innerHTML=TRAITS.map((t,i)=>`<option value="${i}">${megaOf(t[0])?'⚜ ':''}${esc(t[0])}</option>`).join('');
 $('#chBless').innerHTML=CH_BLESS.map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('');
 function renderCheats(){if(!S)return;const c=S.cheats||{};document.querySelectorAll('[data-ch]').forEach(el=>{const k=el.dataset.ch;if(el.type==='checkbox')el.checked=!!c[k];else el.value=c[k]||'normal'});
+  {const nb=(S.people||[]).filter(p=>p&&p.name&&!/dead/i.test(String(p.status||''))&&isNear(p));$('#chNear').innerHTML=nb.length?nb.map(p=>`<option value="${esc(p.name)}">${esc(p.name)} (bond ${num(p.bond)||0})</option>`).join(''):'<option value="">Nobody you know is nearby</option>';$('#chNear').disabled=!nb.length}
   $('#chSecrets').innerHTML=c.sight?'<b>Secrets:</b> '+((S.secrets||[]).map(esc).join(' · ')||'none')+'<br><b>Hidden pregnancies:</b> '+((S.preg||[]).filter(x=>!x.born).map(x=>esc(x.woman)+' by '+esc(x.man)+', '+esc(pregStage(x).txt)+(x.revealed?' (known)':' (secret)')).join(' · ')||'none'):''}
 document.querySelectorAll('[data-ch]').forEach(el=>el.onchange=()=>{S.cheats=S.cheats||{};S.cheats[el.dataset.ch]=el.type==='checkbox'?el.checked:el.value;renderCheats();save()});
 document.querySelectorAll('[data-cb]').forEach(el=>el.onclick=()=>{if(!S||busy)return;const h=S.hero,k=el.dataset.cb;let m='';
   if(k==='silver'){h.silver+=500;m='+500 silver.'}
   if(k==='heal'){h.hp=h.maxHp;for(const p of S.party)if(isNum(p.maxHp))p.hp=num(p.maxHp);m='Everyone is fully healed.'}
   if(k==='level'){h.level++;const g=Math.max(1,Math.ceil(KL[h.klasse].hd/2)+1+mod(h.stats.CON));h.maxHp+=g;h.hp=h.maxHp;m='Level '+h.level+'!'+(h.level%5===0?' ⭐ A new ability point to spend.':'');const pl=partyLevel(1);if(pl)m+=' '+pl+'.'}
+  if(k==='nbond'){const n=$('#chNear').value,p=n&&(S.people||[]).find(x=>x.name===n);if(p){p.bond=Math.min(100,(num(p.bond)||0)+20);m=p.name+' feels closer to you (bond '+p.bond+').';renderCheats()}else m='Nobody you know is nearby.'}
   if(k==='bond'){for(const p of S.party)p.bond=Math.min(100,(+p.bond||0)+20);m=S.party.length?'Your companions feel closer to you (+20 bond).':'You have no companions yet.'}
   if(k==='fame'||k==='slander'){const up=k==='fame';S.renown=Math.max(-100,Math.min(100,(S.renown||0)+(up?20:-20)));S.rumours=S.rumours||[];S.rumours.push({t:up?'Skalds sing of '+h.name+' at the feasts. A good name travels far.':'Whispers run from farm to farm: '+h.name+' is not to be trusted.',day:S.day||0});if(S.rumours.length>8)S.rumours=S.rumours.slice(-8);m='Renown: '+S.renown+' ('+renTier(S.renown)+').'}
   if(k==='uncurse'){const n0=(S.blessings||[]).length;S.blessings=(S.blessings||[]).filter(x=>!(lc(x.who)===lc(h.name)&&/curse/i.test(x.kind||'')));m=n0>S.blessings.length?'Your curses are lifted.':'Your hero carries no curse from the gods.'}
