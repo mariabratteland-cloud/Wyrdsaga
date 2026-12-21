@@ -1340,7 +1340,7 @@ function npcPic(p){if(!p||!p.name)return null;if(p.pic&&NPCS.some(x=>x[0]===p.pi
   if(hm){const w=hm[1];const want=/red|ginger|copper/.test(w)?'red':/blond|fair|golden|flaxen/.test(w)?'blond':/dark|black|raven/.test(w)?'dark':/brown/.test(w)?'brown':'grey';sc+=(want===hair||(want==='dark'&&/black|brown/.test(hair))||(want==='grey'&&hair==='white'))?5:-5}
   if(sc>bs){bs=sc;best=id}}
  if(best)p.pic=best;return best}
-const npcImg=p=>{const id=npcPic(p);if(id)return`<img class="npcpic" src="img/npc/${id}.webp" alt="">`;const L=p&&p.name&&loreFind(p.name+' '+(p.being||'')+' '+(p.role||'')+' '+(p.aka||[]).join(' '));return L&&L.img?`<img class="npcpic" src="${esc(L.img)}" alt="">`:''};
+const npcImg=p=>{const id=npcPic(p);if(id)return`<img class="npcpic" src="img/npc/${id}.webp" alt="">`;const L=p&&p.name&&loreFind(p.name+' '+(p.being||'')+' '+(p.role||'')+' '+(p.aka||[]).join(' '));return L&&L.img?`<img class="npcpic" src="${esc(L.img.replace(/^img\/(.+)\.jpg$/,'img/face/$1.webp'))}" alt="">`:''};
 const li=(arr,f,empty)=>arr.length?'<ul class="list">'+arr.map(f).join('')+'</ul>':`<p class="note">${empty}</p>`;
 const bondOf=p=>Math.max(0,+p.bond||0),enmOf=p=>Math.max(0,Math.min(100,Math.max(+p.enmity||0,(+p.bond||0)<0?-p.bond:0)));
 const bondBar=v=>{v=Math.max(0,+v||0);return`<div class="kv"><span class="note">Bond</span><span>${v>=60?'♥ ':''}${v}</span></div><div class="bar"><i style="width:${Math.min(100,v)}%;background:${v>=60?'var(--acc)':'var(--frost)'}"></i></div>`};
