@@ -6,6 +6,7 @@
 <title>Wyrdsaga</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3A2E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <script src="openrouter-shim.js"></script>
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('wyrdsaga.mode')||'dark'}catch(e){document.documentElement.dataset.mode='dark'}</script>
 <meta name="claude:search" content="A solo fantasy role-playing game set in Norse mythology with an AI game master: create a mortal or another being of the Nine Realms, write what you do, and the saga answers with dice rolls, battles, companions, romance, family and death. Like a tabletop RPG such as DnD, with a character sheet, party, quests and a moral compass beside the story. Dark northern-lights look with mountains and a longship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .stat small{color:var(--mute);font-size:13px}
 .saves{display:grid;gap:10px}
 .save{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px}
-.game{display:grid;grid-template-columns:72px 320px minmax(0,1fr);grid-template-areas:'rail side story';gap:16px;align-items:start}
+.game{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-areas:'side story';gap:16px;align-items:start}
 .story{grid-area:story;display:flex;flex-direction:column;align-self:start}
 .log{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;margin-bottom:12px;background:#0b1315;border:1px solid var(--line);border-radius:12px;scroll-behavior:smooth}
 .dicebox{margin-top:6px;padding:8px 10px 0;border:1px dashed var(--line);border-radius:10px;background:#0a1012;font-family:'Alegreya Sans',sans-serif;max-width:640px}
@@ -107,14 +108,14 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 /* FOLDABLES (Galaxy Z Fold): cover screen = narrow and short, inner screen = almost square */
 .log{height:clamp(320px,62dvh,760px)}
 @media(min-width:641px){.side,.rail{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain}}
-@media(max-width:900px) and (min-width:641px){.game{grid-template-columns:62px 250px minmax(0,1fr);gap:10px}.box{padding:12px}.box h3{font-size:19px}.stats{gap:5px}.stat b{font-size:20px}.stat small{font-size:12px}.log{height:clamp(320px,64dvh,900px)}.e.gm{font-size:17px}}
+@media(max-width:900px) and (min-width:641px){.game{grid-template-columns:290px minmax(0,1fr);gap:12px}.box{padding:12px}.box h3{font-size:19px}.stats{gap:5px}.stat b{font-size:20px}.stat small{font-size:12px}.log{height:clamp(320px,64dvh,900px)}.e.gm{font-size:17px}}
 @media(max-width:900px) and (max-height:760px) and (min-width:641px){.log{height:calc(100dvh - 300px);min-height:260px}}
 @media(max-width:640px){.log{height:clamp(300px,58dvh,640px)}}
 @media(max-height:720px),(max-width:480px){.hero{height:104px}.hero h1{font-size:clamp(30px,8vw,40px);bottom:20px}.hero p{font-size:12px;bottom:2px}.wrap{padding-top:12px}}
 @media(max-width:480px){.wrap{padding-left:8px;padding-right:8px}.panel{padding:12px;border-radius:12px}.log{padding:10px 12px}.e.gm{font-size:17px}.opts button{font-size:15px}.opts button.adv{font-size:15px}}
 @media(max-width:480px) and (max-height:700px){.log{height:calc(100dvh - 210px);min-height:240px}}
 /* dual-segment / hinge-aware layout where the browser reports the fold */
-@media(horizontal-viewport-segments:2){.wrap{max-width:none}.game{grid-template-columns:62px minmax(0,calc(env(viewport-segment-width 0 0,50vw) - max(4vw,14px) - 80px)) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0,50vw) - env(viewport-segment-right 0 0,50vw) + 18px)}.log{height:calc(100dvh - 330px);min-height:300px}}
+@media(horizontal-viewport-segments:2){.wrap{max-width:none}.game{grid-template-columns:minmax(0,calc(env(viewport-segment-width 0 0,50vw) - max(4vw,14px) - 80px)) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0,50vw) - env(viewport-segment-right 0 0,50vw) + 18px)}.log{height:calc(100dvh - 330px);min-height:300px}}
 /* SHEET MENU (rail): always on the left; the chosen page shows beside the story (wide) or below it (narrow) */
 :root{--lane:96px}
 .side .box{display:none}.side .box.show{display:block}
@@ -130,7 +131,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
  .rail{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:5;width:54px;padding:6px 4px;gap:4px;background:#0b1315ee;border:1px solid var(--line);border-left:none;border-radius:0 14px 14px 0;backdrop-filter:blur(6px)}
  .rail button{min-height:46px;padding:5px 1px}.rail .ti{font-size:18px}.rail .tl{font-size:9.5px}
  #vGame .wrap,#vGame{padding-left:0}
- .game .story,.game .side{margin-left:52px}
+ .game .story,.game .side{margin-left:0}
  .side{margin-top:12px}
 }
 
@@ -139,7 +140,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .chbox{display:grid;gap:12px;margin-top:10px;font-size:15px}.chsec{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--line)}.chtog,.chsel{display:flex;gap:10px;align-items:center;margin:0;color:var(--ink)}.chtog input{width:auto;flex:none;transform:scale(1.2)}.chtog span,.chsel span{display:flex;flex-direction:column;flex:1}.chtog small,.chsel small,.chgifts small{color:var(--mute);font-size:13px;line-height:1.3}.chsel{padding-left:29px}.chsel select{width:auto;max-width:55%}.chgifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.chgifts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.chpick{display:flex;gap:8px;flex-wrap:wrap}.chpick select{flex:1 1 180px;min-width:0}
 
 .chip.mega{border-color:var(--gold,#c9a45c)}.chip.mega.on{background:var(--gold,#c9a45c);border-color:var(--gold,#c9a45c);color:#1d1606}.chip.mega.near{box-shadow:0 0 0 2px var(--gold,#c9a45c)}.chip.fused{opacity:.7}.mnear{margin-top:6px}.tmega small{opacity:.8}.kgrp .note{display:block;font-size:12px;letter-spacing:.04em;margin:0 0 5px}
-@media(max-width:640px){body:has(#vGame:not(.hide)) .hero h1,body:has(#vGame:not(.hide)) .hero p{left:64px}}
+
 /* LORE CARDS */
 .lorel{gap:8px}.lore{padding:0!important;overflow:hidden}
 .lore .lh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;padding:10px;min-height:52px;border-radius:10px;color:var(--ink)}
@@ -265,6 +266,73 @@ img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:i
 #sQuest .lore .ln b{font-weight:600;line-height:1.3;font-size:15px}#sQuest .lore:not(.qfoc) .lr{font-size:15px}
 /* braided divider */
 .divider{height:22px;background:url(img/ui/divider.webp) center/contain no-repeat;margin:6px 0;border:0}
+
+/* ===== NEW GAME LAYOUT (Mawk 2026-12-22, ChatGPT ideas in design/ideas/) ===== */
+body:has(#vGame:not(.hide)){padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+#vGame .rail{position:fixed;left:0;right:0;bottom:0;top:auto;transform:none;z-index:30;width:auto;max-height:none;display:flex;flex-direction:row;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#2c4433,#18271d);border:0;border-top:3px solid var(--wood2);border-radius:0;box-shadow:0 -4px 14px #0009;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;backdrop-filter:none}
+#vGame .rail::-webkit-scrollbar{display:none}
+#vGame .rail button{flex:1 1 0;min-width:62px;max-width:86px;min-height:60px;padding:4px 2px 3px;gap:2px;border-radius:14px;border:2px solid transparent;background:transparent;color:#E3D0A4;box-shadow:none}
+#vGame .rail button.on{background:linear-gradient(#56723a,#34501f);border-color:#C9A36A;color:#FFE9B8;box-shadow:0 0 10px #e9c46a55}
+#vGame .rail .ti img.ic{width:30px;height:30px}#vGame .rail .tl{font-size:11.5px;letter-spacing:.02em}
+@media(max-width:640px){#vGame .rail{justify-content:flex-start}#vGame .rail button{flex:0 0 64px}
+ .game.tab-side .story{display:none}.game.tab-story .side{display:none}.side{margin-top:0}
+ .log{height:calc(100dvh - 520px);min-height:230px}}
+@media(min-width:641px){.side{max-height:calc(100dvh - 100px)}.log{height:clamp(300px,calc(100dvh - 440px),760px)}}
+/* saga title as a parchment banner */
+#gTitle{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;padding:7px 34px 8px;font-size:25px!important;text-align:center;color:#4A2A12;background:linear-gradient(#FBF1DA,#E8D2A2);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);filter:drop-shadow(0 2px 2px #0006)}
+.ghead{text-align:center}.ghead .tools{justify-content:flex-start}
+/* dice box */
+.dicebox{border:1px solid #B08A5A;border-radius:12px;padding:10px 12px 2px;background:#F1E3C2!important}
+.dicebox>.who{display:none}
+.dicebox .roll{background:transparent!important;border:0;padding:2px 0;font-size:14px;gap:10px;flex-wrap:nowrap;align-items:center}
+.die{width:38px;height:38px;flex:none;clip-path:none;border-radius:9px;background:linear-gradient(145deg,#FFF9EA,#DCC08A);color:#3A2412!important;border:1px solid #8A6A3A;box-shadow:inset -2px -3px 0 #C9A36A,0 2px 3px #0005;font-size:17px;font-weight:800}
+b.ok{color:#2F6B2F}b.no{color:#A3322A}
+/* green choice buttons with icon (Forward/Look/Talk/Do kept) */
+.optrow button.adv,.optrow button.exp{background:linear-gradient(#5E7B3C,#3D5925);border:2px solid #A88A4E;border-style:solid;color:#FFF6E0;font-weight:600;text-shadow:0 1px 1px #0007;box-shadow:inset 0 1px 0 #ffffff2e,0 2px 4px #0005}
+.optrow button.adv:hover,.optrow button.exp:hover{background:linear-gradient(#6A8946,#46652B)}
+/* green ribbon headings in the cards */
+.side .box>h3:not(.hname),.side .box .rib{display:block;width:fit-content;max-width:100%;margin:0 0 10px -6px;padding:4px 26px 5px 14px;font-size:19px!important;color:#FFF1D2!important;background:linear-gradient(#5E7B3C,#3D5925);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);text-shadow:0 1px 1px #0008}
+/* hero card */
+.hhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+#sHero .hav{float:none;flex:0 0 46%;max-width:180px;width:46%;height:auto;aspect-ratio:3/4;margin:0;border-radius:10px;box-shadow:0 3px 8px #0006}
+#sHero .hav.empty{min-height:120px}
+.hinfo{flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
+.hname{font-size:26px!important;line-height:1.05;color:var(--wood2)!important;margin:0 0 2px}
+.hlv{margin-top:6px;font-family:"Grenze Gotisch",Georgia,serif;font-size:19px;color:var(--wood2)}
+.xpbar{height:9px;border-radius:5px;background:#00000030;border:1px solid #8A6A3A;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(#F2C14E,#B9832A)}
+.hxp{font-size:12px;text-align:center;color:var(--mute)}
+.hrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+.hrow div{text-align:center;padding:2px 0;border-right:1px solid var(--line)}.hrow div:last-child{border-right:0}
+.hrow small{display:block;font-size:11px;color:var(--mute);letter-spacing:.02em}.hrow b{display:block;font-size:19px;line-height:1.1;color:var(--ink)}.hrow i{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.heq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin:4px 0 10px}
+.eqg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eqg button{aspect-ratio:1;padding:4px;min-height:0;border-radius:9px;border:1px solid var(--line);background:#00000014;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.eqg button img{width:100%;height:100%;object-fit:contain}.eqg button span{font-size:10px;line-height:1.1;color:var(--mute);text-align:center}
+.trl{list-style:none;margin:0;padding:0;display:grid;gap:5px}.trl li{display:flex;gap:6px;align-items:baseline;font-size:14.5px;line-height:1.25;color:var(--ink)}.trl li::before{content:"◈";color:#B9832A;font-size:12px}
+.hsub{font-family:"Grenze Gotisch",Georgia,serif;font-size:18px;color:var(--wood2);margin:0 0 6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+/* ===== DARK MODE (default; light mode in the Menu) ===== */
+:root[data-mode=dark]{color-scheme:dark;--bg:#15110D;--bg2:#231B14;--card:#2D241B;--line:#5C4832;--ink:#ECDDBE;--mute:#B7A07C;--gold:#D9A94E;--wood:#8A6A3A;--wood2:#E2BA6A;--frost:#86AC5F;--lyng:#1C1712}
+:root[data-mode=dark] .panel{background-color:#241C15;background-blend-mode:normal,normal,normal,normal,multiply;border-color:#4A2E17;box-shadow:inset 0 0 0 2px #6B5032,0 3px 12px #000a}
+:root[data-mode=dark] .panel .panel,:root[data-mode=dark] .modal .panel .panel{background:var(--card);border-color:var(--line)}
+:root[data-mode=dark] .log{background:#19140F;border-color:var(--line);box-shadow:inset 0 0 22px #000a}
+:root[data-mode=dark] .e.me{background:#2D241B;color:#F0A982}
+:root[data-mode=dark] .dicebox{background:#2A2119!important;border-color:var(--line)}
+:root[data-mode=dark] .dicebox .roll{background:transparent!important}
+:root[data-mode=dark] b.ok{color:#9BCB6C}:root[data-mode=dark] b.no{color:#F07A6A}
+:root[data-mode=dark] .sec{background:#2A2119}
+:root[data-mode=dark] .bar,:root[data-mode=dark] .mor .t{background:#3A2E22}
+:root[data-mode=dark] input,:root[data-mode=dark] select,:root[data-mode=dark] textarea{background:#1B1611;color:var(--ink);border-color:var(--line)}
+:root[data-mode=dark] input::placeholder,:root[data-mode=dark] textarea::placeholder{color:#8E7A5C}
+:root[data-mode=dark] .chip,:root[data-mode=dark] .otab,:root[data-mode=dark] .ctab,:root[data-mode=dark] .ptab,:root[data-mode=dark] .lorebtn,:root[data-mode=dark] .ngrid .bbtn,:root[data-mode=dark] .bbtn{background:#2D241B;color:var(--ink);border-color:var(--line)}
+:root[data-mode=dark] .ngrid .bbtn.on,:root[data-mode=dark] .otab.on,:root[data-mode=dark] .ctab.on,:root[data-mode=dark] .ptab.on{background:#4A3922;border-color:#C9A36A;color:#FFE9B8}
+:root[data-mode=dark] .chip.on,:root[data-mode=dark] .sec .chip.on{background:#4F6B33;border-color:#86AC5F;color:#FFF3D6}
+:root[data-mode=dark] .cfoot{background:#231B14f2}
+:root[data-mode=dark] .hav.empty{background:#3A2E22;color:var(--ink)}
+:root[data-mode=dark] .eqg button{background:#00000033}
+:root[data-mode=dark] .xpbar{background:#0006}
+:root[data-mode=dark] #vStart .panel{background:url(img/ui/c_tl.webp) left 3px top 3px/22px no-repeat,url(img/ui/c_tr.webp) right 3px top 3px/22px no-repeat,url(img/ui/c_bl.webp) left 3px bottom 3px/22px no-repeat,url(img/ui/c_br.webp) right 3px bottom 3px/22px no-repeat,linear-gradient(#231b14a8,#231b14c8 clamp(90px,15vh,150px),#231b14 calc(clamp(90px,15vh,150px) + 90px))}
+@media(max-width:600px){:root[data-mode=dark] #vStart .grid2>.panel+.panel{background-image:url(img/ui/c_tl.webp),url(img/ui/c_tr.webp),url(img/ui/c_bl.webp),url(img/ui/c_br.webp),linear-gradient(#231b14,#231b14)!important}}
 </style>
 </head>
 <body>
@@ -412,6 +480,7 @@ img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:i
 <div class="row" style="justify-content:space-between;align-items:center"><h2>Menu</h2><button id="bClose" aria-label="Close menu" style="min-width:44px">✕</button></div>
 <p class="note" id="saveState"></p>
 <label class="note" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="fast" style="width:auto"> Faster replies (shorter, quicker game master)</label>
+<label class="note" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="lightMode" style="width:auto"> ☀ Light mode (off = dark mode)</label>
 <details style="margin-top:12px" id="appBox"><summary style="cursor:pointer;color:var(--gold);font-family:'Grenze Gotisch',serif;font-size:22px">⚙ App settings</summary>
 <p class="note" style="margin:8px 0">The game master comes from OpenRouter. Your key and choices are kept only on this phone.</p>
 <label class="note">OpenRouter key<input id="apKey" type="password" autocomplete="off" placeholder="sk-or-..."></label>
@@ -1043,13 +1112,23 @@ $('#bBegin').onclick=()=>{
 /* ---------- render ---------- */
 let famView='own';
 $('#sFam').addEventListener('click',e=>{const v=e.target.dataset.fv;if(v){famView=v;renderSide()}});
-const TABS=['Hero','Party','Compass','People','Family','Quests','Gear','Saga','Lore'];let tab='Hero';
+const TABS=['Hero','Party','Quests','Gear','People','Family','Compass','Saga','Lore'];let tab='Hero';
+const narrow=()=>matchMedia('(max-width:640px)').matches;
 const ICO=n=>`<img class="ic" src="img/ic/${n}.webp" alt="">`;
-const TICON={Home:ICO('home'),Hero:ICO('hero'),Party:ICO('party'),Compass:ICO('compass'),People:ICO('people'),Family:ICO('family'),Quests:ICO('quests'),Gear:ICO('gear'),Saga:ICO('saga'),Lore:ICO('lore')};
+const TICON={Story:ICO('forward'),Home:ICO('home'),Hero:ICO('hero'),Party:ICO('party'),Compass:ICO('compass'),People:ICO('people'),Family:ICO('family'),Quests:ICO('quests'),Gear:ICO('gear'),Saga:ICO('saga'),Lore:ICO('lore')};
 const homeOn=()=>!!S&&(ordRel()||!!S.home||(S.village||[]).length>0||(S.keepsakes||[]).length>0);
-const tabsNow=()=>homeOn()?[...TABS.slice(0,5),'Home',...TABS.slice(5)]:TABS;
-function renderTabs(){if(!tabsNow().includes(tab))tab='Hero';$('#tabs').innerHTML=tabsNow().map(t=>`<button class="${t===tab?'on':''}" data-t="${t}" aria-pressed="${t===tab}"><span class="ti">${TICON[t]||'•'}</span><span class="tl">${t}</span></button>`).join('');document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===tab));if(tab==='Lore')renderLore()}
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderTabs();if(matchMedia('(max-width:640px)').matches){const x=document.querySelector('.side .box.show');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}};
+const tabsNow=()=>homeOn()?[...TABS.slice(0,6),'Home',...TABS.slice(6)]:TABS;
+const tabList=()=>narrow()?['Story',...tabsNow()]:tabsNow();
+/* BOTTOM BAR (Mawk 2026-12-22): folded = Story + every tab as its own page; unfolded = card left, story right */
+function renderTabs(){const L=tabList();if(!L.includes(tab)&&!(tab==='Story'))tab=narrow()?'Story':'Hero';const sideT=tab==='Story'?'Hero':tab,onT=narrow()?tab:sideT;
+ $('#tabs').innerHTML=L.map(t=>`<button class="${t===onT?'on':''}" data-t="${t}" aria-pressed="${t===onT}"><span class="ti">${TICON[t]||'•'}</span><span class="tl">${t}</span></button>`).join('');
+ document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===sideT));const g=document.querySelector('.game');if(g){g.classList.toggle('tab-story',onT==='Story');g.classList.toggle('tab-side',onT!=='Story')}
+ const on=$('#tabs .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest',inline:'center'});if(sideT==='Lore')renderLore()}
+matchMedia('(max-width:640px)').addEventListener('change',()=>{if(S&&!$('#vGame').classList.contains('hide'))renderTabs()});
+/* DARK / LIGHT MODE (Mawk 2026-12-22: dark by default, light as a choice) */
+{const lm=$('#lightMode');if(lm){lm.checked=document.documentElement.dataset.mode==='light';lm.onchange=()=>{const m=lm.checked?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('wyrdsaga.mode',m)}catch(e){}}}}
+$('#sHero').addEventListener('click',e=>{if(e.target.closest('[data-gt]')){tab='Gear';renderTabs();if(narrow()){const g=document.querySelector('.game');g&&g.scrollIntoView({block:'start'})}}});
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderTabs();if(narrow()){const g=document.querySelector('.game');g&&g.scrollIntoView({block:'start'})}};
 /* ---------- CODEX CARDS: gods and beings (art links open public-domain paintings) ---------- */
 const CM='https://commons.wikimedia.org/wiki/File:',MS=q=>'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(q);
 const CODEX=[
@@ -1271,8 +1350,8 @@ function renderQuests(){if(!S)return;const Q=S.quests||[],L=S.leads||[];
  const act=Q.map((x,i)=>[x,i]).filter(([x])=>!x.done),opn=L.map((x,i)=>[x,i]).filter(([x])=>!x.done);
  const fin=[...Q.map((x,i)=>['q',x,i]).filter(([,x])=>x.done),...L.map((x,i)=>['l',x,i]).filter(([,x])=>x.done&&x.gaveUp)].reverse();
  $('#sQuest').innerHTML=(S.mystery?`<p class="note" style="margin:0 0 12px;color:var(--gold)">🜏 Current mystery: <b>${esc(S.mystery.title)}</b>${S.mystery.where?' · '+esc(S.mystery.where):''}</p>`:'')
- +(S.arc&&S.arc.title?`<div class="qarc"><h3>${esc(S.arc.title)}</h3><p class="note" style="margin:0 0 4px">${S.arc.chapter?'Chapter '+esc(S.arc.chapter)+(S.arc.chapterTitle?': '+esc(S.arc.chapterTitle):''):''}</p>${S.arc.goal?`<p style="margin:0;font-size:15px">${esc(S.arc.goal)}</p>`:''}</div>`:'')
- +'<h3>Quests</h3>'+(act.length?'<ul class="list lorel">'+act.map(([x,i])=>qCard('q',i,x)).join('')+'</ul>':'<p class="note">No quest right now.</p>')
+ +(S.arc&&S.arc.title?`<h3>Main quest</h3><div class="qarc"><h3>${esc(S.arc.title)}</h3><p class="note" style="margin:0 0 4px">${S.arc.chapter?'Chapter '+esc(S.arc.chapter)+(S.arc.chapterTitle?': '+esc(S.arc.chapterTitle):''):''}</p>${S.arc.goal?`<p style="margin:0;font-size:15px">${esc(S.arc.goal)}</p>`:''}</div>`:'')
+ +'<h3>Current quests</h3>'+(act.length?'<ul class="list lorel">'+act.map(([x,i])=>qCard('q',i,x)).join('')+'</ul>':'<p class="note">No quest right now.</p>')
  +(opn.length?'<h3 style="margin-top:14px">Rumours and leads</h3><ul class="list lorel">'+opn.map(([x,i])=>qCard('l',i,x)).join('')+'</ul>':'')
  +(fin.length?`<details class="tgrp" style="margin-top:14px"><summary><b>Finished and set aside</b>&nbsp;(${fin.length})</summary><ul class="list" style="padding-bottom:10px">${fin.slice(0,20).map(([k,x,i])=>`<li class="qdone"><span>${x.gaveUp?'↷':'✓'} ${esc(x.t)}${x.gaveUp?' <small>(set aside)</small>':''}</span>${x.gaveUp?`<button class="chip" data-qr="${k+i}">Take it up again</button>`:''}</li>`).join('')}</ul></details>`:'');}
 function qGet(key){const k=key[0],i=+key.slice(1),x=(k==='q'?S.quests:S.leads)[i];return[k,x]}
@@ -1407,16 +1486,16 @@ const PLACES=[['p1_1',/longhouse|long-?house|by the hearth|hearth-?fire|home(ste
 ['p9_1',/yggdrasil|world-?tree|ash of the world|well of ur[dð]|ur[dð]arbrunn/i],['p9_2',/bifr[oö]st|rainbow bridge/i],['p9_3',/valh[oö]ll|valhalla|valhall|einherjar/i],['p9_4',/svart[aá]lfheim|ni[dð]avellir|dwarves'? (forge|hall|realm)|under the mountain/i]];
 function placePic(){if(!S||!S.world)return S&&S.placePic||null;const pl=String(S.world.place||''),g=[...(S.log||[])].reverse().find(e=>e.w==='gm'),tx=String(g&&g.t||'').slice(0,400);let best=null,bs=0;for(const [id,re] of PLACES){let sc=0;const a=pl.match(re);if(a)sc+=a[0].length*3+20;const b=tx.match(re);if(b)sc+=b[0].length-tx.search(re)/80;if(sc>bs){bs=sc;best=id}}if(best)S.placePic=best;return S.placePic||null}
 function renderPlace(){const id=placePic();document.documentElement.style.setProperty('--place',id?`url(img/place/${id}.webp)`:'url(img/ui/banner.webp)')}
-function renderSide(){setTimeout(hAvWire,0);try{renderPlace()}catch(e){};renderChOn();renderHome();if($('#tabs')&&$('#tabs').children.length!==tabsNow().length)renderTabs();
+function renderSide(){setTimeout(hAvWire,0);try{renderPlace()}catch(e){};renderChOn();renderHome();if($('#tabs')&&$('#tabs').children.length!==tabList().length)renderTabs();
   const h=S.hero,pct=Math.max(0,Math.min(100,h.hp/h.maxHp*100));
-  $('#sHero').innerHTML=(h.avatar?`<img class="hav" id="hAv" alt="Portrait of ${esc(h.name)}" title="Change portrait">`:`<button type="button" class="hav empty" id="hAv">＋ Portrait</button>`)+(hAvEd?`<div class="haved" id="hAvEd"><label>Portrait<select data-av="p"></select></label><label>Hair colour<select data-av="hair"></select></label><label>Eye colour<select data-av="eye"></select></label><button type="button" class="chip" id="hAvDone">Done</button></div>`:'')+`<h3>${esc(h.name)}</h3><div class="note">${esc(h.folk)} · ${esc(h.klasse)} · ${esc(h.gender)}, ${esc(h.age)} years</div>
-  ${h.background?`<div class="note" style="margin-top:6px"><b>${esc(h.background.title)}</b></div>`:''}
+  $('#sHero').innerHTML='<div class="hhead">'+(h.avatar?`<img class="hav" id="hAv" alt="Portrait of ${esc(h.name)}" title="Change portrait">`:`<button type="button" class="hav empty" id="hAv">＋ Portrait</button>`)+`<div class="hinfo"><h3 class="hname">${esc(h.name)}</h3><div class="note">${esc(h.folk)} · ${esc(h.klasse)}</div><div class="note">${esc(h.gender)}, ${esc(h.age)} years</div>${h.background?`<div class="note"><b>${esc(h.background.title)}</b></div>`:''}<div class="hlv">Level ${h.level}</div><div class="xpbar"><i style="width:${Math.max(0,Math.min(100,h.xp/(h.level*100)*100))}%"></i></div><div class="hxp">${h.xp} / ${h.level*100} XP</div></div></div>`+(hAvEd?`<div class="haved" id="hAvEd"><label>Portrait<select data-av="p"></select></label><label>Hair colour<select data-av="hair"></select></label><label>Eye colour<select data-av="eye"></select></label><button type="button" class="chip" id="hAvDone">Done</button></div>`:'')+`
   ${cardTabs('hero:'+h.name,[{k:'bg',l:'📜 Story',h:h.background&&h.background.text?`<small>${esc(h.background.text)}</small>`+(h.call?`<small><b>Call:</b> ${esc(h.call.name||'')}</small>`:''):''},{k:'tr',l:'🧬 Traits',n:(h.traits||[]).length,h:`<small><b>Heart</b>: ${esc(heartTxt(h.heart))}</small>`+(h.traits||[]).map(t=>{const m=String(t).match(/^([^(]+)\((.*)\)$/);return m?`<small><b>${esc(m[1].trim())}</b>: ${esc(m[2])}</small>`:`<small>${esc(t)}</small>`}).join('')},{k:'bl',l:'✦ Blessings',n:blessN(h.name),h:blessHtml(h.name,1,'bless')},{k:'cu',l:'☠ Curses',n:curseN(h.name),h:curseHtml(h.name)},{k:'cd',l:'🧪 State',n:condN(h.name),h:condHtml(h.name)},{k:'mk',l:'🜏 Marks',n:markN(h.name),h:markHtml(h.name,1,'mark')},{k:'lv',l:'♥ Romance',n:loveN(h.name),h:loveHtml(h.name)}])}
   <div class="kv" style="margin-top:8px"><span>Health</span><span>${h.hp} / ${h.maxHp}${S.dying?(S.dying.stable?' · stable, unconscious':' · 💀 dying ('+S.dying.s+'✓ '+Math.min(3,S.dying.f)+'✗)'):''}</span></div><div class="bar"><i style="width:${pct}%;background:${pct<30?'var(--bad)':'var(--frost)'}"></i></div>
-  <div class="kv"><span>Level</span><span>${h.level} (${h.xp}/${h.level*100} XP)</span></div><div class="kv"><span>Silver</span><span>${h.silver}</span></div>
+  <div class="kv"><span>Silver</span><span>${h.silver}</span></div>
   <div class="kv"><span>Place</span><span>${esc(S.world.place||'?')}</span></div><div class="kv"><span>Time</span><span>${esc(S.world.time||'')}</span></div>
   ${heroPts()>0?`<div class="apbox"><b>⭐ ${heroPts()} ability point${heroPts()>1?'s':''} to spend</b><small class="note">Earned every 5th level. Tap an ability to raise it by 1 (max 20).</small><div class="chips">${STATS.map(([k,n])=>`<button type="button" class="chip" data-ap="${k}"${h.stats[k]>=20?' disabled':''}>+1 ${n}</button>`).join('')}</div></div>`:''}
-  <div class="stats" style="margin-top:10px">${STATS.map(([k,n])=>`<div class="stat"><small>${n}</small><b>${h.stats[k]}</b><small>${sg(mod(h.stats[k]))}</small></div>`).join('')}</div>
+  <div class="hrow">${STATS.map(([k,n])=>`<div title="${n}"><small>${n.slice(0,3)}</small><b>${h.stats[k]}</b><i>${sg(mod(h.stats[k]))}</i></div>`).join('')}</div>
+  <div class="heq"><div><div class="hsub">Equipment</div><div class="eqg">${(S.items||[]).slice(0,6).map(i=>{const g=gearIco(i);return`<button type="button" data-gt="1" title="${esc(i)}" aria-label="${esc(i)}">${/<img/.test(g)?g:`<span>${esc(String(i).slice(0,18))}</span>`}</button>`}).join('')||'<span class="note">Empty</span>'}</div></div><div><div class="hsub">Traits</div><ul class="trl">${(h.traits||[]).map(t=>`<li>${esc(String(t).replace(/\s*\(.*$/,''))}</li>`).join('')||'<li>None</li>'}</ul></div></div>
   <div class="stats" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${SKILLS.map(([k,n,a])=>`<div class="stat"><small>${n}${profOf(h,k)?' ★':''}</small><b>${sg(skB(h,k))}</b><small>${k==='PER'?'passive '+(10+skB(h,k)):'from '+a}</small></div>`).join('')}</div>`;
   $('#sParty').innerHTML='<h3>Your party</h3>'+(S.leader?`<p class="note lead">🧭 You follow <b>${esc(S.leader.name)}</b>${S.leader.deal?' · '+esc(S.leader.deal):''}</p>`:'')+li(S.party,p=>{const hp=+p.maxHp?Math.max(0,Math.min(100,(+p.hp||0)/p.maxHp*100)):null;return`<li>${npcImg(p)}<b>${esc(p.name)}</b> <span class="note">${esc(p.being||'')}${p.gender?', '+esc(p.gender):''}${ageTxt(p.age)}${p.role?' · '+esc(p.role):''}</span>${loreBtn(p)}<small>Level ${esc(p.level||S.hero.level)} <span class="note">(${esc(+p.xp||0)}/${esc((p.level||S.hero.level)*100)} XP)</span> · ${p.calling?esc(p.calling)+' · ':''}${esc(p.status||'')}${p.note?' · '+esc(p.note):''}</small>${hp!=null?`<div class="kv"><span class="note">Health</span><span>${esc(p.hp)} / ${esc(p.maxHp)}</span></div><div class="bar"><i style="width:${hp}%;background:${hp<30?'var(--bad)':'var(--frost)'}"></i></div>`:''}${relBars(p)}${relTabs(p,[{k:'st',l:'📊 Stats',h:p.stats&&typeof p.stats==='object'?`<small>${STATS.map(([k])=>k+' '+esc(p.stats[k]??'?')).join(' · ')}${p.skills&&typeof p.skills==='object'?' · Perception '+esc(sg(num(p.skills.PER)))+' · History '+esc(sg(num(p.skills.HIS))):''}</small>`:''},{k:'tr',l:'🧬 Traits',n:(p.traits||[]).length,h:(p.heart?`<small><b>Heart</b>: ${esc(heartTxt(p.heart))}</small>`:'')+(Array.isArray(p.traits)&&p.traits.length?`<small>${p.traits.map(esc).join(', ')}</small>`:'')},{k:'pw',l:'⚡ Powers',n:(p.powers||[]).length,h:Array.isArray(p.powers)&&p.powers.length?`<small style="color:var(--gold)">${p.powers.map(esc).join(', ')}</small>`:''},{k:'jr',l:'📓 Journal',n:(p.journal||[]).length,h:(p.journal||[]).length?(p.journal||[]).slice().reverse().map(x=>`<small>${esc(x.t)} <span class="note">Day ${esc(x.day||0)}</span></small>`).join(''):''}])}</li>`},'No companions yet. Win someone’s trust and ask them to join you. Companions get their own character sheet, make their own choices and roll their own dice.');
   $('#sMoral').innerHTML='<h3>Moral compass</h3><div class="mor">'+MOR.map(([k,a,b])=>`<span>${k[0].toUpperCase()+k.slice(1)}</span><div class="t"><i style="left:${(S.moral[k]+10)*5}%"></i></div><div class="ends"><span>${a}</span><span>${b}</span></div>`).join('')+'</div>'+renHtml();
@@ -1446,7 +1525,7 @@ function openGame(){if(S&&Array.isArray(S.keepsakes)){const k=[];for(const x of 
   try{setDur('')}catch(e){}
   S.cfamily=S.cfamily||[];S.leads=S.leads||[];try{tidyPeople()}catch(e){}
   S.family=S.family.filter(f=>{const m=/(?:child|son|daughter|wife|husband|partner) of ([^,(]+)/i.exec(f.relation||'');const c=m&&S.party.find(x=>lc(x.name)===lc(m[1].trim()));if(c&&!new RegExp(S.hero.name,'i').test(f.parents||'')){S.cfamily.push({...f,of:c.name});return false}return true});
-  show('vGame');$('#gTitle').textContent='The saga of '+S.hero.name;renderTabs();renderLog();renderOpts();renderSide();if(S.dead)showDeath()}
+  show('vGame');$('#gTitle').textContent='The Saga of '+S.hero.name;if(narrow())tab='Story';renderTabs();renderLog();renderOpts();renderSide();if(S.dead)showDeath()}
 
 /* ---------- Claude as game master ---------- */
 const WED_RULE="- PROMISED AWAY (Mawk's rule, an arranged marriage): the families have promised the hero in marriage. The betrothed is ALWAYS of the other sex than the hero (the families arrange a match between a man and a woman), whatever the hero's heart. Make the betrothed a full, named person (add to people with status \"betrothed\") with an age, looks, personality, traits, wishes, secrets and a family of their own: they may be kind, cold, shy, ambitious, frightened, secretly in love with someone else, or just as unwilling as the hero. The match exists for a reason (an alliance, peace between feuding kin, land, a debt, a jarl's command) and has a date: the wedding feast in a set number of days (keep count and remind the player now and then). Show the customs of the age: the bride-price (mundr) and dowry (heimanfylgja) agreed by handshake before witnesses, the bridal ale (brúðöl), the bride's crown and the groom's ancestral sword, Thor's hammer laid in the bride's lap, the bridal bath, the feast and the witnessed walk to the marriage bed (fade to black). The PLAYER chooses the path, and can change it. MAKE IT WORK: spend time together, learn who they are (their fears, dreams, family, secrets), build bond and romantic moments with rolls; this betrothal was made by the families, so the PROPOSALS requirements do NOT apply (they are already betrothed: do not report it as a proposal); if the hero goes through with it, the wedding happens on the day (status \"married\"). GET OUT: flee (pursued by angry kin), find a lawful way at the Thing, make the other side break it, discredit the match, find a rival suitor or a better alliance, pay the families off, or strike a bargain with a being or god, always at a price true to their myth (Loki helps with mischief and wants a favour, the huldra or nøkk wants something back, Freyja asks a service, Frigg frowns on broken vows). The betrothed may become an ally in escaping, or a rival. Mix fun and danger: awkward family meals, meddling mothers and fathers, a jealous former lover, a rival who challenges to holmgang, gossip at the well, a drunken wedding-guest, rumours that the betrothed's family hides something; breaking the match shames both families and can bring a feud, fines, outlawry or pursuit. Never decide for the hero and never force the wedding or the escape: when the day comes, offer the choice. Romance between the hero and the betrothed follows HEARTS: if their hearts do not fit, they can still build trust and friendship, or agree on a marriage of convenience.\n  TWO SAGAS IN ONE (Mawk's rule): the hero's choice decides what kind of saga this becomes. When the hero clearly chooses to STAY (goes through with the wedding, or settles into the match for good), set \"wed_path\":\"stay\" in the JSON once: the saga then turns toward an ordinary life (home, marriage, family, village, small troubles; few villains and beings; dangers stay everyday). When the hero clearly chooses to GET OUT (flees, breaks the match, refuses at the feast), set \"wed_path\":\"flee\" once: the saga becomes an open-road saga with growing foes, beings, gods and adventure as usual. Report it only when the choice is real and clear, and again only if the hero later changes path.\n";
