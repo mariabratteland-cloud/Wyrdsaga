@@ -277,8 +277,8 @@ body:has(#vGame:not(.hide)){padding-bottom:calc(78px + env(safe-area-inset-botto
 #vGame .rail .ti img.ic{width:30px;height:30px}#vGame .rail .tl{font-size:11.5px;letter-spacing:.02em}
 @media(max-width:640px){#vGame .rail{justify-content:flex-start}#vGame .rail button{flex:0 0 64px}
  .side{margin-top:12px}
- .log{height:calc(100dvh - 520px);min-height:230px}}
-@media(min-width:641px){.side{max-height:calc(100dvh - 100px)}.log{height:clamp(300px,calc(100dvh - 440px),760px)}}
+ .log{height:clamp(200px,calc(100dvh - 620px),600px);min-height:200px}}
+@media(min-width:641px){.side{max-height:calc(100dvh - 100px)}.log{height:clamp(260px,calc(100dvh - 560px),760px)}}
 /* saga title as a parchment banner */
 #gTitle{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;padding:7px 34px 8px;font-size:25px!important;text-align:center;color:#4A2A12;background:linear-gradient(#FBF1DA,#E8D2A2);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);filter:drop-shadow(0 2px 2px #0006)}
 .ghead{text-align:center}.ghead .tools{justify-content:flex-start}
@@ -333,6 +333,16 @@ b.ok{color:#2F6B2F}b.no{color:#A3322A}
 :root[data-mode=dark] .xpbar{background:#0006}
 :root[data-mode=dark] #vStart .panel{background:url(img/ui/c_tl.webp) left 3px top 3px/22px no-repeat,url(img/ui/c_tr.webp) right 3px top 3px/22px no-repeat,url(img/ui/c_bl.webp) left 3px bottom 3px/22px no-repeat,url(img/ui/c_br.webp) right 3px bottom 3px/22px no-repeat,linear-gradient(#231b14a8,#231b14c8 clamp(90px,15vh,150px),#231b14 calc(clamp(90px,15vh,150px) + 90px))}
 @media(max-width:600px){:root[data-mode=dark] #vStart .grid2>.panel+.panel{background-image:url(img/ui/c_tl.webp),url(img/ui/c_tr.webp),url(img/ui/c_bl.webp),url(img/ui/c_br.webp),linear-gradient(#231b14,#231b14)!important}}
+
+/* STORY PAGE like the ChatGPT idea (Mawk 2026-12-22): place picture inside the story card, title banner over it, story text straight on the card, scrollable */
+body:has(#vGame:not(.hide)) .hero{display:none}
+.sband{position:relative;margin:-16px -16px 0;height:clamp(150px,24vh,210px);background:#3c5a44 var(--place,url(img/ui/banner.webp)) center 55%/cover no-repeat;border-radius:11px 11px 0 0;overflow:hidden}
+.sband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,var(--bg2))}
+.sband .logo{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(62%,300px);height:auto;filter:drop-shadow(0 2px 3px #000c) drop-shadow(0 0 10px #0008)}
+.story #gTitle{position:relative;z-index:2;margin-top:-30px}
+.story .log{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;padding:4px 6px 8px;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+.sdiv{height:22px;margin:0 0 10px;background:url(img/ui/divider.webp) center/auto 100% no-repeat;opacity:.9}
+
 </style>
 </head>
 <body>
@@ -447,8 +457,10 @@ b.ok{color:#2F6B2F}b.no{color:#A3322A}
 <div class="game">
 <nav class="rail" id="tabs" aria-label="Character sheet"></nav>
 <div class="story panel">
+<div class="sband" aria-hidden="true"><img class="logo" src="img/ui/logo.webp" alt=""></div>
 <div class="ghead"><h2 id="gTitle" style="font-size:28px"></h2><span id="chOn" class="note" style="color:var(--gold)"></span><div class="row tools"><button id="bMenu"><img class="ic" src="img/ic/menu.webp" alt="">Menu</button><button id="bUndo" title="Undo last move">↶ Undo</button></div></div>
 <div class="log" id="log" aria-live="polite"></div>
+<div class="sdiv" aria-hidden="true"></div>
 <div class="act">
 <div class="row tools"><button id="bTime" class="chip" aria-expanded="false"><img class="ic" src="img/ic/time.webp" alt="">Time: Now</button><button id="bSpeak" class="chip hide" aria-label="Read the story aloud"><img class="ic" src="img/ic/listen.webp" alt="">Listen</button></div>
 <p class="note hide" id="ttsHint" style="margin:0">🔊 This app window has no built-in reading voice, so the narrator cannot speak here. It works in a web browser such as Chrome.</p>
