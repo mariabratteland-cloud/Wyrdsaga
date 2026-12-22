@@ -247,7 +247,7 @@ button.pri:hover,.opts button.adv:hover{background:linear-gradient(#C4573A,#9A3C
 .rail button.on{background:#F1E3C2;border-color:var(--wood);color:var(--wood2)}
 @media(max-width:640px){.rail{background:#263B33f2;border:2px solid var(--wood2);border-left:none}}
 .cfoot{background:#EAD8B2f2;border-top:1px solid var(--line)}
-.modal{background:#0b140fcc}
+.modal{background:#0b140fcc;z-index:40}
 /* icons from the icon sheet */
 img.ic{width:24px;height:24px;object-fit:contain;vertical-align:middle;display:inline-block}
 .rail .ti img.ic{width:30px;height:30px}
@@ -276,7 +276,7 @@ body:has(#vGame:not(.hide)){padding-bottom:calc(78px + env(safe-area-inset-botto
 #vGame .rail button.on{background:linear-gradient(#56723a,#34501f);border-color:#C9A36A;color:#FFE9B8;box-shadow:0 0 10px #e9c46a55}
 #vGame .rail .ti img.ic{width:30px;height:30px}#vGame .rail .tl{font-size:11.5px;letter-spacing:.02em}
 @media(max-width:640px){#vGame .rail{justify-content:flex-start}#vGame .rail button{flex:0 0 64px}
- .game.tab-side .story{display:none}.game.tab-story .side{display:none}.side{margin-top:0}
+ .side{margin-top:12px}
  .log{height:calc(100dvh - 520px);min-height:230px}}
 @media(min-width:641px){.side{max-height:calc(100dvh - 100px)}.log{height:clamp(300px,calc(100dvh - 440px),760px)}}
 /* saga title as a parchment banner */
@@ -1119,16 +1119,16 @@ const TICON={Story:ICO('forward'),Home:ICO('home'),Hero:ICO('hero'),Party:ICO('p
 const homeOn=()=>!!S&&(ordRel()||!!S.home||(S.village||[]).length>0||(S.keepsakes||[]).length>0);
 const tabsNow=()=>homeOn()?[...TABS.slice(0,6),'Home',...TABS.slice(6)]:TABS;
 const tabList=()=>narrow()?['Story',...tabsNow()]:tabsNow();
-/* BOTTOM BAR (Mawk 2026-12-22): folded = Story + every tab as its own page; unfolded = card left, story right */
-function renderTabs(){const L=tabList();if(!L.includes(tab)&&!(tab==='Story'))tab=narrow()?'Story':'Hero';const sideT=tab==='Story'?'Hero':tab,onT=narrow()?tab:sideT;
+/* BOTTOM BAR (Mawk 2026-12-22): folded = story on top, the card below (scroll down; Story jumps back up); unfolded = card left, story right */
+function renderTabs(){const L=tabList();if(tab==='Story'||!tabsNow().includes(tab))tab='Hero';const sideT=tab,onT=tab;
  $('#tabs').innerHTML=L.map(t=>`<button class="${t===onT?'on':''}" data-t="${t}" aria-pressed="${t===onT}"><span class="ti">${TICON[t]||'•'}</span><span class="tl">${t}</span></button>`).join('');
  document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===sideT));const g=document.querySelector('.game');if(g){g.classList.toggle('tab-story',onT==='Story');g.classList.toggle('tab-side',onT!=='Story')}
  const on=$('#tabs .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest',inline:'center'});if(sideT==='Lore')renderLore()}
 matchMedia('(max-width:640px)').addEventListener('change',()=>{if(S&&!$('#vGame').classList.contains('hide'))renderTabs()});
 /* DARK / LIGHT MODE (Mawk 2026-12-22: dark by default, light as a choice) */
 {const lm=$('#lightMode');if(lm){lm.checked=document.documentElement.dataset.mode==='light';lm.onchange=()=>{const m=lm.checked?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('wyrdsaga.mode',m)}catch(e){}}}}
-$('#sHero').addEventListener('click',e=>{if(e.target.closest('[data-gt]')){tab='Gear';renderTabs();if(narrow()){const g=document.querySelector('.game');g&&g.scrollIntoView({block:'start'})}}});
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderTabs();if(narrow()){const g=document.querySelector('.game');g&&g.scrollIntoView({block:'start'})}};
+$('#sHero').addEventListener('click',e=>{if(e.target.closest('[data-gt]')){tab='Gear';renderTabs();if(narrow()){const x=document.querySelector('.side .box.show');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}});
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='Story'){const st=document.querySelector('.story');st&&st.scrollIntoView({behavior:'smooth',block:'start'});return}tab=b.dataset.t;renderTabs();if(narrow()){const x=document.querySelector('.side .box.show');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}};
 /* ---------- CODEX CARDS: gods and beings (art links open public-domain paintings) ---------- */
 const CM='https://commons.wikimedia.org/wiki/File:',MS=q=>'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(q);
 const CODEX=[
@@ -1525,7 +1525,7 @@ function openGame(){if(S&&Array.isArray(S.keepsakes)){const k=[];for(const x of 
   try{setDur('')}catch(e){}
   S.cfamily=S.cfamily||[];S.leads=S.leads||[];try{tidyPeople()}catch(e){}
   S.family=S.family.filter(f=>{const m=/(?:child|son|daughter|wife|husband|partner) of ([^,(]+)/i.exec(f.relation||'');const c=m&&S.party.find(x=>lc(x.name)===lc(m[1].trim()));if(c&&!new RegExp(S.hero.name,'i').test(f.parents||'')){S.cfamily.push({...f,of:c.name});return false}return true});
-  show('vGame');$('#gTitle').textContent='The Saga of '+S.hero.name;if(narrow())tab='Story';renderTabs();renderLog();renderOpts();renderSide();if(S.dead)showDeath()}
+  show('vGame');$('#gTitle').textContent='The Saga of '+S.hero.name;renderTabs();renderLog();renderOpts();renderSide();if(S.dead)showDeath()}
 
 /* ---------- Claude as game master ---------- */
 const WED_RULE="- PROMISED AWAY (Mawk's rule, an arranged marriage): the families have promised the hero in marriage. The betrothed is ALWAYS of the other sex than the hero (the families arrange a match between a man and a woman), whatever the hero's heart. Make the betrothed a full, named person (add to people with status \"betrothed\") with an age, looks, personality, traits, wishes, secrets and a family of their own: they may be kind, cold, shy, ambitious, frightened, secretly in love with someone else, or just as unwilling as the hero. The match exists for a reason (an alliance, peace between feuding kin, land, a debt, a jarl's command) and has a date: the wedding feast in a set number of days (keep count and remind the player now and then). Show the customs of the age: the bride-price (mundr) and dowry (heimanfylgja) agreed by handshake before witnesses, the bridal ale (brúðöl), the bride's crown and the groom's ancestral sword, Thor's hammer laid in the bride's lap, the bridal bath, the feast and the witnessed walk to the marriage bed (fade to black). The PLAYER chooses the path, and can change it. MAKE IT WORK: spend time together, learn who they are (their fears, dreams, family, secrets), build bond and romantic moments with rolls; this betrothal was made by the families, so the PROPOSALS requirements do NOT apply (they are already betrothed: do not report it as a proposal); if the hero goes through with it, the wedding happens on the day (status \"married\"). GET OUT: flee (pursued by angry kin), find a lawful way at the Thing, make the other side break it, discredit the match, find a rival suitor or a better alliance, pay the families off, or strike a bargain with a being or god, always at a price true to their myth (Loki helps with mischief and wants a favour, the huldra or nøkk wants something back, Freyja asks a service, Frigg frowns on broken vows). The betrothed may become an ally in escaping, or a rival. Mix fun and danger: awkward family meals, meddling mothers and fathers, a jealous former lover, a rival who challenges to holmgang, gossip at the well, a drunken wedding-guest, rumours that the betrothed's family hides something; breaking the match shames both families and can bring a feud, fines, outlawry or pursuit. Never decide for the hero and never force the wedding or the escape: when the day comes, offer the choice. Romance between the hero and the betrothed follows HEARTS: if their hearts do not fit, they can still build trust and friendship, or agree on a marriage of convenience.\n  TWO SAGAS IN ONE (Mawk's rule): the hero's choice decides what kind of saga this becomes. When the hero clearly chooses to STAY (goes through with the wedding, or settles into the match for good), set \"wed_path\":\"stay\" in the JSON once: the saga then turns toward an ordinary life (home, marriage, family, village, small troubles; few villains and beings; dangers stay everyday). When the hero clearly chooses to GET OUT (flees, breaks the match, refuses at the feast), set \"wed_path\":\"flee\" once: the saga becomes an open-road saga with growing foes, beings, gods and adventure as usual. Report it only when the choice is real and clear, and again only if the hero later changes path.\n";
