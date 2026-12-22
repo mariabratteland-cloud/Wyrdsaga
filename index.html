@@ -189,6 +189,7 @@ body{background:var(--bg)}
 /* header: the fjord banner */
 .hero{background:#3c5a44 url(img/ui/banner.webp) center 62%/cover no-repeat;box-shadow:inset 0 -56px 40px -18px #000a;border-bottom:3px solid var(--wood2)}
 .hero svg{display:none}
+body:has(#vGame:not(.hide)) .hero{background-image:var(--place,url(img/ui/banner.webp));background-position:center 55%}
 .hero h1{color:var(--parch);text-shadow:0 2px 3px #000c,0 0 14px #000a}
 .hero p{color:var(--parch);text-shadow:0 1px 3px #000}
 /* parchment cards with a carved wooden frame */
@@ -1381,7 +1382,19 @@ function renderHome(){const el=$('#sHome');if(!el||!S)return;const H=S.home,V=S.
 let hAvEd=false;
 function hAvWire(){const h=S&&S.hero;if(!h)return;const b=$('#hAv');if(b){b.onclick=()=>{hAvEd=!hAvEd;if(!h.avatar)h.avatar=avDefault(h.gender,h.folk);renderSide()};if(h.avatar)avURL(h.avatar).then(u=>{if(u&&$('#hAv'))$('#hAv').src=u})}
  const ed=$('#hAvEd');if(!ed)return;const av=h.avatar||avDefault(h.gender,h.folk);ed.querySelectorAll('select').forEach(sel=>{const k=sel.dataset.av;avFill(sel,k==='p'?avOpts(h.gender,h.folk):k==='hair'?HAIRC.map(x=>[x[0]]):EYEC.map(x=>[x[0]]),av[k]);if(k==='hair')sel.disabled=avLock(av.p);sel.onchange=()=>{h.avatar={...av,[k]:sel.value};if(avLock(h.avatar.p))h.avatar.hair=FAVD[h.avatar.p].hair;const old=avLooks(av),extra=String(h.looks||'').replace(old,'').replace(/^\.\s*/,'').trim();h.looks=[avLooks(h.avatar),extra].filter(Boolean).join('. ');save();renderSide()}});$('#hAvDone').onclick=()=>{hAvEd=false;save();renderSide()}}
-function renderSide(){setTimeout(hAvWire,0);renderChOn();renderHome();if($('#tabs')&&$('#tabs').children.length!==tabsNow().length)renderTabs();
+/* PLACE BANNERS (Mawk 2026-12-22, ChatGPT sheets design/place_src/ark1-9.png, cut by design/place_src/cut.py): the header banner shows the current place */
+const PLACES=[['p1_1',/longhouse|long-?house|by the hearth|hearth-?fire|home(stead)? inside|indoors at home|sleeping-?bench/i],['p1_2',/farm|homestead|steading|farmyard|village|hamlet|croft/i],['p1_3',/byre|stable|barn|cowshed|sheepfold|hayloft/i],['p1_4',/shieling|s[æa]ter|summer pasture|mountain pasture|upland farm/i],
+['p2_1',/jarl'?s? hall|great hall|mead-?hall|feast|king'?s hall|high seat|chieftain'?s hall|\bhall\b|\bjarl\b/i],['p2_2',/sacred grove|grove|\bhof\b|\bhov\b|temple|bl[oó]t|offering-?stone|holy place/i],['p2_3',/\bthing\b|thing-?(field|stead|place)|assembly|al(l)?thing|law-?rock/i],['p2_4',/rune-?stone|road|path|track|crossroads|trail|on the way|travel/i],
+['p3_1',/market|trading (town|post|place)|town|kaupang|birka|hedeby|haithabu|ribe|fair\b|merchant/i],['p3_2',/harbou?r|\bport\b|quay|pier|wharf|jetty|dock|landing-?place/i],['p3_3',/smithy|forge|smith'?s/i],['p3_4',/\binn\b|tavern|ale-?house|guest-?house|drinking-?hall/i],
+['p4_1',/\bfjord/i],['p4_2',/at sea|aboard|on the ship|longship|on deck|voyage|open sea|storm at sea|sailing/i],['p4_3',/shore|beach|coast|boathouse|naust|strand|seaside/i],['p4_4',/island|\bisle\b|skerr|holm\b/i],
+['p5_1',/forest|woods?\b|spruce|pine|thicket|clearing|charcoal/i],['p5_2',/birch|autumn|leaf-?fall/i],['p5_3',/\bbog\b|marsh|mire|\bfen\b|swamp|moor/i],['p5_4',/waterfall|\bfoss\b|\bfalls\b|cascade/i],
+['p6_1',/mountain|fell|mountain pass|high pass|peak|ridge|scree/i],['p6_2',/\bcave\b|cavern|troll'?s? (lair|cave|hole)|grotto/i],['p6_3',/winter|snow|northern lights|aurora|frost|yule/i],['p6_4',/frozen|\bice\b|icy lake|lake/i],
+['p7_1',/burial mound|grave-?mound|barrow|\bhaug\b|cairn|old grave/i],['p7_2',/hulder|huldr|hidden folk|underjordisk|elf-?mound|fairy mound/i],['p7_3',/\btarn\b|pond|black pool|n[øo]kk|still water/i],['p7_4',/meadow|elf-?dance|[aá]lfar|misty field|dawn mist/i],
+['p8_1',/[aá]sgar[dð]r?|asgard/i],['p8_2',/\bhel\b|helheim|hel'?s hall|realm of the dead|gj[oö]ll|underworld|niflhel/i],['p8_3',/j[oö]tunheim|land of (the )?giants|utgard|[uú]tgar[dð]/i],['p8_4',/[aá]lfheim|alfheim|light-?elves'? (land|realm)/i],
+['p9_1',/yggdrasil|world-?tree|ash of the world|well of ur[dð]|ur[dð]arbrunn/i],['p9_2',/bifr[oö]st|rainbow bridge/i],['p9_3',/valh[oö]ll|valhalla|valhall|einherjar/i],['p9_4',/svart[aá]lfheim|ni[dð]avellir|dwarves'? (forge|hall|realm)|under the mountain/i]];
+function placePic(){if(!S||!S.world)return S&&S.placePic||null;const pl=String(S.world.place||''),g=[...(S.log||[])].reverse().find(e=>e.w==='gm'),tx=String(g&&g.t||'').slice(0,400);let best=null,bs=0;for(const [id,re] of PLACES){let sc=0;const a=pl.match(re);if(a)sc+=a[0].length*3+20;const b=tx.match(re);if(b)sc+=b[0].length-tx.search(re)/80;if(sc>bs){bs=sc;best=id}}if(best)S.placePic=best;return S.placePic||null}
+function renderPlace(){const id=placePic();document.documentElement.style.setProperty('--place',id?`url(img/place/${id}.webp)`:'url(img/ui/banner.webp)')}
+function renderSide(){setTimeout(hAvWire,0);try{renderPlace()}catch(e){};renderChOn();renderHome();if($('#tabs')&&$('#tabs').children.length!==tabsNow().length)renderTabs();
   const h=S.hero,pct=Math.max(0,Math.min(100,h.hp/h.maxHp*100));
   $('#sHero').innerHTML=(h.avatar?`<img class="hav" id="hAv" alt="Portrait of ${esc(h.name)}" title="Change portrait">`:`<button type="button" class="hav empty" id="hAv">＋ Portrait</button>`)+(hAvEd?`<div class="haved" id="hAvEd"><label>Portrait<select data-av="p"></select></label><label>Hair colour<select data-av="hair"></select></label><label>Eye colour<select data-av="eye"></select></label><button type="button" class="chip" id="hAvDone">Done</button></div>`:'')+`<h3>${esc(h.name)}</h3><div class="note">${esc(h.folk)} · ${esc(h.klasse)} · ${esc(h.gender)}, ${esc(h.age)} years</div>
   ${h.background?`<div class="note" style="margin-top:6px"><b>${esc(h.background.title)}</b></div>`:''}
