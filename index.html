@@ -300,6 +300,7 @@ b.ok{color:#2F6B2F}b.no{color:#A3322A}
 .hlv{margin-top:6px;font-family:"Grenze Gotisch",Georgia,serif;font-size:19px;color:var(--wood2)}
 .xpbar{height:9px;border-radius:5px;background:#00000030;border:1px solid #8A6A3A;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(#F2C14E,#B9832A)}
 .hxp{font-size:12px;text-align:center;color:var(--mute)}
+.swarn{margin:10px 0;padding:9px 12px;border:1px solid var(--bad);border-left-width:4px;border-radius:8px;font-size:14px;color:var(--ink)}
 .stico{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:6px}.hxp .stico{width:16px;height:16px;vertical-align:-3px;margin-right:4px}.hrow .stico{display:block;width:34px;height:34px;margin:0 auto 3px}
 .hrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
 .hrow div{text-align:center;padding:2px 0;border-right:1px solid var(--line)}.hrow div:last-child{border-right:0}
@@ -458,6 +459,7 @@ body:has(#vGame:not(.hide)) .hero{display:none}
 <div class="story panel">
 <div class="sband" aria-hidden="true"><img class="logo" src="img/ui/logo.webp" alt=""></div>
 <div class="ghead"><h2 id="gTitle" style="font-size:28px"></h2><span id="chOn" class="note" style="color:var(--gold)"></span><div class="row tools"><button id="bMenu"><img class="ic" src="img/ic/menu.webp" alt="">Menu</button><button id="bUndo" title="Undo last move">↶ Undo</button></div></div>
+<p class="swarn hide" id="saveWarn" role="alert">⚠ Your saga could not be saved. Before you close the game, open Menu and tap “Copy save code”.</p>
 <div class="log" id="log" aria-live="polite"></div>
 <div class="sdiv" aria-hidden="true"></div>
 <div class="act">
@@ -834,7 +836,7 @@ const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
 /* ---------- storage ---------- */
 const LS='wyrdsaga.saves';
 const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
-const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
 const lsDel=id=>{try{const a=lsAll();delete a[id];localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
 let cloud={};
 /* SAFE SAVING (Mawk 2026-12-19: a saga must never disappear until the player deletes it).
@@ -844,7 +846,7 @@ let cloud={};
 const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('wyrdsaga',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async tx(mode,f){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv');let out;const q=f(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
  async get(k){try{return await this.tx('readonly',st=>st.get(k))}catch(e){try{return JSON.parse(localStorage.getItem('wyrdsaga.kv.'+k)||'null')}catch(x){return null}}},
- async set(k,v){try{await this.tx('readwrite',st=>st.put(v,k))}catch(e){if(String(k).startsWith('s_'))return;try{localStorage.setItem('wyrdsaga.kv.'+k,JSON.stringify(v))}catch(x){}}},
+ async set(k,v){try{await this.tx('readwrite',st=>st.put(v,k));return true}catch(e){if(String(k).startsWith('s_'))return false;try{localStorage.setItem('wyrdsaga.kv.'+k,JSON.stringify(v));return true}catch(x){return false}}},
  async del(k){try{await this.tx('readwrite',st=>st.delete(k))}catch(e){}try{localStorage.removeItem('wyrdsaga.kv.'+k)}catch(x){}},
  async keys(){try{return await this.tx('readonly',st=>st.getAllKeys())||[]}catch(e){return[]}}};
 let idbS={};
@@ -852,20 +854,24 @@ async function idbLoad(){try{for(const k of await IDB.keys()){if(!String(k).star
 async function ptsGet(id){const a=await IDB.get('p_'+id);return Array.isArray(a)?a:[]}
 /* The saga is copied at once, and points are written one at a time, so two quick save points never overwrite each other. */
 let ptsQ=Promise.resolve();
-function ptsAdd(label,auto){if(!S)return;const id=S.id,pt={at:Date.now(),label,auto:!!auto,day:S.day||0,place:(S.world&&S.world.place)||'',json:JSON.stringify(S)};return ptsQ=ptsQ.then(()=>ptsPut(id,pt)).catch(()=>{})}
+function ptsAdd(label,auto){if(!S)return;const id=S.id,pt={at:Date.now(),label,auto:!!auto,day:S.day||0,place:(S.world&&S.world.place)||'',json:JSON.stringify(S)};return ptsQ=ptsQ.then(()=>ptsPut(id,pt)).catch(()=>false)}
 async function ptsPut(id,pt){const a=await ptsGet(id);while(a.some(x=>x.at===pt.at))pt.at++;a.push(pt);
- const man=a.filter(x=>!x.auto).slice(-8),au=a.filter(x=>x.auto).slice(-3),keep=[...man,...au].sort((x,y)=>x.at-y.at);await IDB.set('p_'+id,keep);
- if(db&&me){try{await db.collection('data/users/'+me).doc('p_'+id).set({json:JSON.stringify(keep.slice(-3)),updated:Date.now()})}catch(e){}}return keep}
+ const man=a.filter(x=>!x.auto).slice(-8),au=a.filter(x=>x.auto).slice(-3),keep=[...man,...au].sort((x,y)=>x.at-y.at);let ok=await IDB.set('p_'+id,keep);
+ if(db&&me){try{await db.collection('data/users/'+me).doc('p_'+id).set({json:JSON.stringify(keep.slice(-3)),updated:Date.now()});ok=true}catch(e){}}return ok}
 async function ptsAll(id){let a=await ptsGet(id);if(!a.length&&db&&me){try{const d=await db.collection('data/users/'+me).doc('p_'+id).get();const j=d&&d.exists!==false&&d.data&&d.data();if(j&&j.json){a=JSON.parse(j.json);await IDB.set('p_'+id,a)}}catch(e){}}return a}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+let saveNo=0;
 async function save(){
-  if(!S)return; S.updated=Date.now();
+  if(!S)return false; const no=++saveNo; S.updated=Date.now();
   if(S.log.length>140)S.log=S.log.slice(-140);
   while(S.log.length>20&&JSON.stringify(S).length>230000)S.log=S.log.slice(10);
   if((S.turnN||0)-(S.autoPt||0)>=20){S.autoPt=S.turnN||0;ptsAdd('Automatic save point',true)}
-  lsPut(S);IDB.set('s_'+S.id,JSON.parse(JSON.stringify(S)));let ok=false;
+  const inLs=lsPut(S),inIdb=IDB.set('s_'+S.id,JSON.parse(JSON.stringify(S)));let ok=false;
   if(db&&me){try{await db.collection('data/users/'+me).doc('w_'+S.id).set({json:JSON.stringify(S),updated:S.updated});ok=true}catch(e){}}
-  $('#saveState').textContent=ok?'Saved on this phone.':'Saved in this browser.';
+  /* Only say "saved" when at least one of the three places really has it. */
+  const any=ok||inLs||await Promise.race([inIdb,new Promise(r=>setTimeout(()=>r(false),4000))]);
+  if(no===saveNo){$('#saveState').textContent=ok?'Saved on this phone.':any?'Saved in this browser.':'⚠ Not saved. Copy the save code below and keep it somewhere safe.';$('#saveWarn').classList.toggle('hide',any)}
+  return any;
 }
 function allSaves(){const a={...cloud};for(const[k,v]of [...Object.entries(idbS),...Object.entries(lsAll())])if(!a[k]||a[k].updated<v.updated)a[k]=v;return Object.values(a).sort((x,y)=>y.updated-x.updated)}
 function renderSaves(){
@@ -1971,7 +1977,7 @@ $('#bHome').onclick=()=>{$('#mMenu').classList.remove('open');renderSaves();show
 async function renderPts(){if(!S)return;const a=(await ptsAll(S.id)).slice().reverse();const l=$('#ptList');if(!l)return;
  l.innerHTML=a.length?a.map(x=>`<li class="qdone"><span>${x.auto?'⟳':'💾'} ${esc(x.label)}<small style="display:block">Day ${(x.day||0)+1}${x.place?' · '+esc(x.place):''} · ${new Date(x.at).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}</small></span><button class="chip" data-pt="${x.at}">Go back to this</button></li>`).join(''):'<p class="note">No save points yet. Tap “Save now”.</p>';
  const lb=S.lastBackup?Math.max(0,(S.turnN||0)-(S.lastBackupTurn||0)):null;$('#ptMsg').textContent=lb==null?'No backup file downloaded yet for this saga.':'Last backup file: '+(lb?lb+' moves ago.':'just now.')}
-$('#bPt').onclick=async()=>{if(!S)return;await save();await ptsAdd('Saved by you');$('#ptMsg').textContent='Saved! You can go back to this point any time.';renderPts()};
+$('#bPt').onclick=async()=>{if(!S)return;await save();const ok=await ptsAdd('Saved by you');await renderPts();$('#ptMsg').textContent=ok?'Saved! You can go back to this point any time.':'⚠ The save point could not be stored. Use “Copy save code” instead.'};
 $('#ptList').addEventListener('click',async e=>{const b=e.target.closest('[data-pt]');if(!b||!S)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure? Tap again';return}
  const a=await ptsAll(S.id),x=a.find(y=>String(y.at)===b.dataset.pt);if(!x)return;await ptsAdd('Before going back',false);
  try{S=JSON.parse(x.json);prev=null;S.log.push({w:'sys',t:'You went back to a save point (day '+((x.day||0)+1)+').'});await save();$('#mMenu').classList.remove('open');openGame()}catch(err){$('#ptMsg').textContent='That save point could not be loaded.'}});
@@ -1984,7 +1990,7 @@ $('#bFile').onclick=async()=>{if(!S)return;await save();const points={};for(cons
  catch(err){$('#ptMsg').textContent='This window cannot download files. Use “Copy save code” instead.'}};
 $('#saveBox').addEventListener('toggle',e=>{if(e.target.open)renderPts()});
 $('#impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const list=d&&d.kind==='wyrdsaga-backup'?d.sagas:(d&&d.hero?[d]:null);if(!list)throw 0;let n=0;const have=Object.fromEntries(allSaves().map(x=>[x.id,x]));
-  for(const g of list){if(!g||!g.hero||!g.log)continue;if(have[g.id]&&have[g.id].updated>=g.updated)continue;const keep=S;S=g;await save();S=keep;n++}
+  for(const g of list){if(!g||!g.hero||!g.log)continue;if(have[g.id]&&have[g.id].updated>=g.updated)continue;const keep=S;S=g;const ok=await save();S=keep;if(!ok)throw 0;n++}
   for(const[id,a]of Object.entries((d&&d.points)||{})){if(!Array.isArray(a))continue;const old=await ptsGet(id);const m=[...old];for(const x of a)if(!m.some(y=>y.at===x.at))m.push(x);await IDB.set('p_'+id,m.sort((x,y)=>x.at-y.at).slice(-11))}
   $('#impMsg').textContent=n?n+(n===1?' saga was':' sagas were')+' loaded.':'Nothing new: you already have these sagas.';renderSaves()}catch(err){$('#impMsg').textContent='That file did not work. Choose a Wyrdsaga backup file.'}e.target.value=''});
 $('#bCopy').onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(c);$('#bCopy').textContent='Copied!'}catch(e){$('#bCopy').textContent='Could not copy'}setTimeout(()=>$('#bCopy').textContent='Copy save code',2000)};
