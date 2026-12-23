@@ -37,13 +37,16 @@
     if(!r.ok){const t=(await r.text().catch(()=>'')).slice(0,300);window.wyrdApp.last=r.status+' '+t;throw err(r.status===429?'rate_limited':r.status===401?'app_badkey':r.status===402?'app_credits':'app_http',t)}
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',fin=null,sent=0,tm=0;
     const flush=()=>{tm=0;if(o.onText&&text.length>sent){const d=text.slice(sent);sent=text.length;o.onText({text,delta:d})}};
-    const eat=line=>{line=line.trim();if(!line.startsWith('data:'))return;const d=line.slice(5).trim();if(d==='[DONE]')return;
+    const eat=line=>{line=line.trim();if(!line.startsWith('data:'))return;const d=line.slice(5).trim();if(d==='[DONE]'){fin=fin||'stop';return}
       let j;try{j=JSON.parse(d)}catch(e){return}
       if(j.error){window.wyrdApp.last=String(j.error.message||'error');throw err('app_http',window.wyrdApp.last)}
       const ch=j.choices?.[0];const delta=ch?.delta?.content||'';if(ch?.finish_reason)fin=ch.finish_reason;
       if(delta){text+=delta;if(!tm)tm=setTimeout(flush,120)}};
-    try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
-      let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);eat(line)}}eat(buf)}
+    /* silence for 75 seconds = the line is dead: cut it, and call() asks again */
+    let stop;const stopped=new Promise((_,no)=>{stop=()=>{no(err('cancelled','cancelled'));rd.cancel().catch(()=>{})}});stopped.catch(()=>{});if(o.signal)o.signal.addEventListener('abort',stop,{once:true});
+    const next=()=>{let t;return Promise.race([stopped,rd.read(),new Promise((_,no)=>{t=setTimeout(()=>{no(new Error('silent for 75 seconds'));rd.cancel().catch(()=>{})},window.wyrdApp.quiet)})]).finally(()=>clearTimeout(t))};
+    try{for(;;){const{done,value}=await next();if(done)break;buf+=dec.decode(value,{stream:true});
+      let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);eat(line)}}eat(buf);if(text&&!fin)throw new Error('ended too early')}
     catch(e){if(tm)clearTimeout(tm);throw e.code&&typeof e.code==='string'?e:net(e,'the line was cut')}
     if(tm)clearTimeout(tm);flush();
     if(!text.trim())throw err('app_empty','empty answer');
@@ -51,7 +54,7 @@
   }
   const sample=Object.assign(call,{json:async(p,o)=>{const{text}=await call(p+'\n\nAnswer with JSON only, no other text.',o);const a=text.search(/[\[{]/),b=Math.max(text.lastIndexOf('}'),text.lastIndexOf(']'));return JSON.parse(text.slice(a,b+1))}});
   window.claude={use:async n=>n==='sample'?sample:null};
-  window.wyrdApp={cfg,MODELS,DEF,last:'',setKey:k=>localStorage.setItem(K,cleanKey(k)),setModel:m=>localStorage.setItem(M,m.trim()),setQuick:m=>localStorage.setItem(MQ,m.trim())};
+  window.wyrdApp={quiet:75000,cfg,MODELS,DEF,last:'',setKey:k=>localStorage.setItem(K,cleanKey(k)),setModel:m=>localStorage.setItem(M,m.trim()),setQuick:m=>localStorage.setItem(MQ,m.trim())};
   /* App settings panel in the menu */
   addEventListener('DOMContentLoaded',()=>{
     const $=s=>document.querySelector(s);if(!$('#appBox'))return;const c=cfg();

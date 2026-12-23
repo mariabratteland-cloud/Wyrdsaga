@@ -1801,18 +1801,20 @@ async function turn(action,shown,pre){inBattle=isBattle();try{ttsStop()}catch(e)
   if(pre)pre();
   if(shown)S.log.push({w:'me',t:shown});
   const d20=Array.from({length:4+S.party.length*2},()=>d(20));{const c=S.cheats||{};if(c.nat20){d20[0]=d20[1]=d20[3]=20}if(!inBattle&&allure(shown))d20[0]=d20[1]=20;if(c.eyes)d20[3]=20;if(c.party20)for(let i=4;i<d20.length;i++)d20[i]=20;dsRoll=(S.dying&&!S.dying.stable)?(c.nat20?20:d(20)):0}setBusy(true);S.options=[];S.optDur='';refLabel();renderOpts();
-  const L=$('#log');renderLog();const live=document.createElement('div');live.className='e gm';live.innerHTML='<p class="thinking">The game master is weaving fate …</p>';L.appendChild(live);L.scrollTop=L.scrollHeight;
+  const L=$('#log');renderLog();const live=document.createElement('div');live.className='e gm';live.innerHTML='<p class="thinking">The game master is weaving fate …</p>';live.style.minHeight=Math.max(0,L.clientHeight-24)+'px';L.appendChild(live);
+  /* the new scene starts at the top of the box and never pulls the reader along: they can scroll freely while it is written (Mawk 23.12) */
+  L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,live.offsetTop-8);L.style.scrollBehavior='';let shownTxt=null,readAt=null;
   ctl=new AbortController();
   try{
-    const {text}=await sample(buildPrompt(action,d20).replace(/\n{3,}/g,'\n\n'),{cache:false,signal:ctl.signal,modelTier:$('#fast').checked?'quick':'default',onText:({text})=>{live.innerHTML=paras(text.split('@@@')[0]);L.scrollTop=L.scrollHeight}});
-    apply(text,d20);if(prev)undoKeep({...prev,nextN:S.turnN});
+    const {text}=await sample(buildPrompt(action,d20).replace(/\n{3,}/g,'\n\n'),{cache:false,signal:ctl.signal,modelTier:$('#fast').checked?'quick':'default',onText:({text})=>{const p=text.split('@@@'),t=p[0]+(p.length>1?'@':'');if(t===shownTxt)return;shownTxt=t;live.innerHTML=paras(p[0])+(p.length>1?'<p class="thinking">You can read on. The choices are being written …</p>':'')}});
+    readAt=L.scrollTop-live.offsetTop;apply(text,d20);if(prev)undoKeep({...prev,nextN:S.turnN});
   }catch(e){
     S=prev;prev=null;skipDays=0;
     if(e.code!=='cancelled')S.log.push({w:'sys',t:ERR[e.code]||'Something went wrong with the connection. Please try again.'});
     if(shown)$('#inp').value=shown;
   }
-  setBusy(false);renderLog();renderOpts();renderSide();save();
-  if(S&&!S.dead&&!(S.options||[]).length&&sample)setTimeout(()=>{if(!busy&&S&&!(S.options||[]).length)$('#bRefresh').onclick()},60);
+  setBusy(false);renderLog();if(readAt!=null){const g=[...L.querySelectorAll('.e.gm')].pop();if(g){L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,g.offsetTop+readAt);L.style.scrollBehavior=''}}renderOpts();renderSide();save();
+  if(S&&!S.dead&&!(S.options||[]).length&&sample&&S.log.some(e=>e.w==='gm'))setTimeout(()=>{if(!busy&&S&&!(S.options||[]).length)$('#bRefresh').onclick()},60);
   try{if(localStorage.getItem('wyrdsaga.autoread')==='1'){const k=S.log.length-1;if(S.log[k]&&S.log[k].w==='gm')speakIdx(k)}}catch(e){}
   if(S.dead)showDeath();
 }
@@ -1997,11 +1999,13 @@ let dur={p:'',y:0};
 const DURL={'':'Now','a week':'1 week','a month':'1 month','six months':'6 months','a year':'1 year','five years':'5 years'};
 function setDur(p,y){dur={p:p||'',y:+y||0};document.querySelectorAll('[data-dur]').forEach(x=>x.classList.toggle('on',x.dataset.dur===dur.p));const T=$('#bTime');T.innerHTML='<img class="ic" src="img/ic/time.webp" alt="">Time: '+DURL[dur.p];T.classList.toggle('on',!!dur.p||!$('#timeRow').classList.contains('hide'));T.classList.toggle('set',!!dur.p);const P=$('#bPass');P.classList.toggle('hide',!dur.p);P.textContent='…or just let '+DURL[dur.p]+' pass';refLabel()}
 document.querySelectorAll('[data-dur]').forEach(b=>b.onclick=()=>setDur(b.dataset.dur,b.dataset.y));
-$('#bPass').onclick=()=>{if(!dur.p||busy)return;const d=dur,plan=$('#inp').value.trim();$('#inp').value='';setDur('');skipTurn(d.p,d.y,plan,false)};
-function send(){const t=$('#inp').value.trim();if(!t||busy)return;$('#inp').value='';updAddHint();if(dur.p){const d=dur;setDur('');skipTurn(d.p,d.y,t,true)}else turn(t,t)}
+/* waiting for new suggestions never blocks the player: acting cancels it */
+function freeRef(){if(!rctl)return;const c=rctl;rctl=null;busy=false;c.abort();$('#bRefresh').disabled=false;refLabel()}
+$('#bPass').onclick=()=>{if(dur.p)freeRef();if(!dur.p||busy)return;const d=dur,plan=$('#inp').value.trim();$('#inp').value='';setDur('');skipTurn(d.p,d.y,plan,false)};
+function send(){const t=$('#inp').value.trim();if(t)freeRef();if(!t||busy)return;$('#inp').value='';updAddHint();if(dur.p){const d=dur;setDur('');skipTurn(d.p,d.y,t,true)}else turn(t,t)}
 $('#bSend').onclick=send;
 $('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-$('#opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const cb=b.dataset.o==='charm',o=cb?{t:charmTxt(),k:'do'}:S.options[b.dataset.o];const t=optT(o);if(!t||busy)return;fateHint=optK(o)==='exp'?'exp':'';const add=$('#inp').value.trim();$('#inp').value='';updAddHint();const tt=add?t+' — and: '+add:t;
+$('#opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const cb=b.dataset.o==='charm',o=cb?{t:charmTxt(),k:'do'}:S.options[b.dataset.o];const t=optT(o);if(t)freeRef();if(!t||busy)return;fateHint=optK(o)==='exp'?'exp':'';const add=$('#inp').value.trim();$('#inp').value='';updAddHint();const tt=add?t+' — and: '+add:t;
   if(dur.p){const d=dur;setDur('');skipTurn(d.p,d.y,tt,true)}else turn((cb?t+charmAct():o.k==='talk'?t+' [The player chose to TALK: play out the conversation in the moment; time barely moves (days_passed 0) unless the choice says otherwise, and the scene stays where it was.]':o.k==='do'?t+' [The player chose an EVERYDAY ACTION: the hero does this with their own skills, gear, home or company; time passes as long as it naturally takes (an hour to a day), it does not by itself resolve the current situation, and any pay, result or roll follows the usual rules.]':o.k&&o.k!=='adv'&&o.k!=='exp'?t+' [BATTLE MOVE ('+o.k.toUpperCase()+'): play this move out in the fight right now with a fitting roll; it takes a heartbeat (days_passed 0). If it decides the fight, end the danger and return to normal options; otherwise end mid-danger with a fresh BATTLE MENU.]':optK(o)==='adv'?t+' [The player chose this as a SOLUTION: resolve the situation now and move the story forward. This is a bigger step and may take longer: hours, or days if it means a journey.]':t+' [The player chose to LOOK CLOSER. Let time pass exactly as long as the choice itself says or naturally takes: recalling a saga or myth, a glance, a question or a quick search takes only moments (the time of day barely changes, e.g. still early morning); if the choice says to spend a day (or longer) investigating, that time really passes. Unless the choice says otherwise, it is short, days_passed is 0, and the scene, the people and any danger stay exactly as they were at the END of the latest scene (anyone who left is gone).]')+(add?' [The player adds their own details to this choice, follow them: "'+add+'"]':''),tt)};
 function updAddHint(){const h=$('#addHint');if(h)h.classList.toggle('hide',!$('#inp').value.trim())}
 $('#inp').addEventListener('input',updAddHint);
@@ -2023,15 +2027,16 @@ const longRule=p=>`\n\nTHE PLAYER CHOSE HOW LONG THE NEXT ACTION TAKES: ${p.toUp
 - advance = 2 big plans that move the story on (example: "Travel to the jarl's hall over a month"). explore = 3 ways to learn, search or keep watch during this time (example: "Stay vigilant on the road and learn the land"). talk = getting to know someone present, by name, over this time (example: "Grow closer to your fellow travellers around the evening fires"). do = 3 ways to live, work, train or craft through this time.
 - Say the time only in one or two of them; the others should simply sound like something that takes that long. Do not decide how it ends.`;
 $('#bRefresh').onclick=async()=>{
-  if(busy||!S||!sample)return;busy=true;const b=$('#bRefresh');b.disabled=true;b.textContent='Thinking of new ideas …';rctl=new AbortController();
+  if(busy||!S||!sample)return;busy=true;const b=$('#bRefresh');b.disabled=true;b.textContent='Thinking of new ideas …';const my=rctl=new AbortController();
   const dp=isBattle()?'':dur.p,recent=recentLog(8,1500);
   try{
     let o=await sample.json(`You help a player of a Norse-mythology solo role-playing game. Hero: ${JSON.stringify({name:S.hero.name,folk:S.hero.folk,calling:S.hero.klasse,traits:S.hero.traits,party:S.party.map(p=>p.name+' ('+(p.being||'')+')'),place:S.world.place,time:S.world.time,present_now:S.nearby||[]})}.\nOpen threads the hero may still follow: ${JSON.stringify((S.leads||[]).filter(l=>!l.done).slice(-8).map(l=>l.t))}\nAlready FINISHED or left behind (never suggest going back to these): ${JSON.stringify([...(S.leads||[]).filter(l=>l.done).slice(-10).map(l=>l.t),...(S.quests||[]).filter(q=>q.done).slice(-5).map(q=>q.t),...(S.chronicle||[]).slice(-4)])}\nRecent story:\n${recent}\n\nSTRICT RULES: every suggestion must follow from the END of the LATEST SCENE: the place the hero is in now, the people who are there now, and what just happened. Use only people, things and places that appear in the recent story or in the open threads; never bring in anyone or anything the recent story does not mention. Do not suggest going back to people already healed, problems already solved, or places the hero has left, unless the latest scene itself points back there. A person who left the scene cannot be talked to.${dp?longRule(dp):''}\n\nSuggestions already shown (do NOT repeat them): ${JSON.stringify((S.options||[]).map(optT))}\n\n${'IF A FIGHT, ATTACK OR GRAB IS GOING ON RIGHT NOW at the end of the recent story'+(isBattle()?' (it is)':'')+', reply with only a JSON object {"battle":{"fight":[4 strings: 2 physical attacks true to the hero\'s gear and 2 defensive moves like screaming for help or shoving the foe away],"charm":[4 strings: ways to stop or stun the foe with looks, words and the hero\'s traits],"run":[2 strings: one way to slip away, and giving in],"look":[4 strings: quick recalls or split-second looks]}} of NEW, fresh, short (max 14 words) moves in English. '}Otherwise reply with only a JSON object {"advance":[2 strings],"explore":[3 strings],"talk":[up to 3 strings],"do":[3 strings]} of NEW, fresh, short (max 14 words) suggestions in English. advance = 2 decisive SOLUTIONS that resolve the current situation and move the story forward; explore = 3 ways to look closer (investigate, examine, search, recall lore); talk = ways to talk with someone actually present, by name (none if alone); do = 3 everyday or personal actions from the hero's own class, skills, gear, home or party.`,{modelTier:'default',cache:false,signal:rctl.signal});
+    if(rctl!==my)return;
     const ar=x=>Array.isArray(x)?x.map(String).filter(Boolean):[];o=normOpts(o);
     if(o&&o.battle&&typeof o.battle==='object'){S.options=addPanic(battleOpts(o.battle));S.optDur='';battleTab='';renderOpts();save()}
     else if(o&&!Array.isArray(o)&&(o.advance||o.explore)){S.options=[...ar(o.advance).slice(0,2).map(t=>({t,k:'adv'})),...ar(o.explore).slice(0,3).map(t=>({t,k:'exp'})),...ar(o.talk).slice(0,3).map(t=>({t,k:'talk'})),...ar(o.do).slice(0,3).map(t=>({t,k:'do'}))];S.optDur=dp;renderOpts();save()}
     else if(Array.isArray(o)&&o.length){S.options=ar(o).slice(0,5).map((t,i)=>({t,k:i<2?'adv':'exp'}));S.optDur=dp;renderOpts();save()}
-  }catch(e){if(e.code!=='cancelled'){rctl=null;b.textContent='Could not get new ideas, try again';busy=false;b.disabled=false;return}}
+  }catch(e){if(rctl!==my)return;if(e.code!=='cancelled'){rctl=null;b.textContent='Could not get new ideas, try again';busy=false;b.disabled=false;return}}
   rctl=null;busy=false;b.disabled=false;refLabel();
 };
 $('#bStop').onclick=()=>ctl?.abort();
