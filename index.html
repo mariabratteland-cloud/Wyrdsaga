@@ -128,8 +128,6 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 @media(max-width:640px){
  :root{--lane:92px}
  .game{display:block}
- .rail{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:5;width:54px;padding:6px 4px;gap:4px;background:#0b1315ee;border:1px solid var(--line);border-left:none;border-radius:0 14px 14px 0;backdrop-filter:blur(6px)}
- .rail button{min-height:46px;padding:5px 1px}.rail .ti{font-size:18px}.rail .tl{font-size:9.5px}
  #vGame .wrap,#vGame{padding-left:0}
  .game .story,.game .side{margin-left:0}
  .side{margin-top:12px}
@@ -1134,7 +1132,7 @@ const tabList=()=>narrow()?['Story',...tabsNow()]:tabsNow();
 /* BOTTOM BAR (Mawk 2026-12-22): folded = story on top, the card below (scroll down; Story jumps back up); unfolded = card left, story right */
 function renderTabs(){const L=tabList();if(tab==='Story'||!tabsNow().includes(tab))tab='Hero';const sideT=tab,onT=tab;
  $('#tabs').innerHTML=L.map(t=>`<button class="${t===onT?'on':''}" data-t="${t}" aria-pressed="${t===onT}"><span class="ti">${TICON[t]||'•'}</span><span class="tl">${t}</span></button>`).join('');
- document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===sideT));const g=document.querySelector('.game');if(g){g.classList.toggle('tab-story',onT==='Story');g.classList.toggle('tab-side',onT!=='Story')}
+ document.querySelectorAll('.side .box').forEach(b=>b.classList.toggle('show',b.dataset.t===sideT));
  const on=$('#tabs .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest',inline:'center'});if(sideT==='Lore')renderLore()}
 matchMedia('(max-width:640px)').addEventListener('change',()=>{if(S&&!$('#vGame').classList.contains('hide'))renderTabs()});
 /* DARK / LIGHT MODE (Mawk 2026-12-22: dark by default, light as a choice) */
