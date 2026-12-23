@@ -1,3 +1,134 @@
-/* WYRDSAGA LOOK
+/* WYRDSAGA LOOK: ROOTS AND PARCHMENT (chosen by Mawk 2026-12-23, design/ideas/VALGT_rotter_og_pergament.png)
    This file is loaded after the styles in index.html, so rules here win.
-   All new design work goes in this file. Read DESIGN.md first. */
+   All new design work goes in this file. Read DESIGN.md first.
+   Pictures: img/rot/ (frame, parch, label, sign, ribbon, btn, btn_on, sq, sq_on, arch, norns, i_*) */
+
+/* ---------- colours ---------- */
+:root[data-mode=dark]{--bg:#0E0C0B;--bg2:#17130F;--card:#241B13;--line:#5E4426;--ink:#F0DFBC;--mute:#BCA47A;--gold:#E2B04E;--wood2:#EBC677;--frost:#8FB45E}
+:root[data-mode]{--rope:18px;--glow:0 0 0 1px #F0B440,0 0 12px #E8951F99}
+:root[data-mode=dark] body{background:#0E0C0B radial-gradient(90% 50% at 50% 0,#1d2329,transparent) no-repeat}
+/* everything written on parchment uses dark ink, in both modes */
+.parch,.side .list>li,.side .rum>li,.side .qarc,.side .keep{--ink:#2B1D10;--mute:#5C4527;--card:#6b43160f;--line:#A47A42;--gold:#7A4810;--frost:#47682A;--acc:#8E2F1C;--acc2:#8E2F1C;--wood2:#4A2A12;--bad:#9C2B20;color:var(--ink)}
+
+/* ---------- cards: a frame of twisted roots ---------- */
+:root[data-mode] .panel{border:10px solid transparent;border-image:url(img/rot/frame.webp) 58/var(--rope)/4px round;border-radius:16px;box-shadow:none;background:url(img/ui/linen.webp) var(--bg2)}
+:root[data-mode=dark] .panel{background:radial-gradient(130% 420px at 50% 0,#252c32,transparent),#15110E;background-clip:border-box}
+:root[data-mode] .panel .panel,:root[data-mode] .modal .panel .panel{border:1px solid var(--line);border-image:none;border-radius:10px;background:var(--card)}
+:root[data-mode] #vStart .panel{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-mode=dark] #vStart .panel,:root[data-mode=dark] #vStart .grid2>.panel+.panel{background:linear-gradient(#15110ee0,#15110e 160px)!important}
+:root[data-mode=light] #vStart .panel,:root[data-mode=light] #vStart .grid2>.panel+.panel{background:linear-gradient(#f1e3c2e8,#f1e3c2 160px)!important}
+
+/* carved sign: the name of a card. dark red ribbon: a heading inside it */
+.tsign,:root[data-mode] .side .box>h3:first-child:not(.hname){display:block;width:fit-content;min-width:66%;max-width:100%;margin:-6px auto 14px;padding:9px 6px 11px;border:0 solid transparent;border-width:0 32px;border-image:url(img/rot/sign.webp) 0 64 fill/0 38px stretch;background:none;clip-path:none;font:500 23px/1.1 "Grenze Gotisch",Georgia,serif!important;text-align:center;color:#F4D797!important;text-shadow:0 2px 2px #000}
+:root[data-mode] .side .box>h3:not(.hname):not(:first-child),:root[data-mode] #sQuest>h3:first-child{display:block;width:fit-content;min-width:0;max-width:100%;margin:16px 0 4px -8px;padding:9px 12px 11px 6px;border:0 solid transparent;border-width:0 17px 0 44px;border-image:url(img/rot/ribbon.webp) 0 34 0 94 fill/0 17px 0 46px stretch;background:none;clip-path:none;font-size:20px!important;text-align:left;color:#F6DDA6!important;text-shadow:0 1px 2px #000}
+:root[data-mode] #sQuest>h3:first-child,:root[data-mode] #sQuest>.tsign+h3{margin-top:0}
+
+/* ---------- buttons: dark carved wood ---------- */
+:root[data-mode] button:not(.chip):not(.otab):not(.ctab):not(.ptab):not(.lorebtn):not(.lh):not(.hav):not(.bbtn):not(.rail button):not(.eqg button){border:7px solid transparent;border-image:url(img/rot/btn.webp) 22 fill/12px stretch;background:none;border-radius:12px;box-shadow:none;color:#F3DFB4;text-shadow:0 1px 2px #000;padding:6px 10px;min-height:46px;font-weight:600}
+:root[data-mode] button.pri:not(.chip):not(.bbtn){border-image-source:url(img/rot/btn_on.webp)!important;color:#FFE7AE!important}
+:root[data-mode] button:not(.lh):not(.hav):hover{filter:brightness(1.12)}
+:root[data-mode] .chip,:root[data-mode] .otab,:root[data-mode] .ctab,:root[data-mode] .ptab,:root[data-mode] .lorebtn{background:linear-gradient(#33241a,#20160f);color:#EFD9AC;border:1px solid #8A6233;border-radius:10px;box-shadow:inset 0 1px 0 #ffffff14}
+:root[data-mode] .chip.on,:root[data-mode] .sec .chip.on,:root[data-mode] .otab.on,:root[data-mode] .ctab.on,:root[data-mode] .ptab.on,:root[data-mode] #bSpeak.on,:root[data-mode] #bTime.set{background:linear-gradient(#5a3a16,#38230f);color:#FFE9B4;border-color:#F0B440;box-shadow:var(--glow)}
+:root[data-mode] .chip .note,:root[data-mode] .chip small{color:#CDB484}
+
+/* ---------- story card ---------- */
+:root[data-mode] .story.panel{padding:0}
+:root[data-mode] .sband{margin:-3px -3px 0;height:auto;aspect-ratio:890/500;max-height:300px;border-radius:12px 12px 0 0;background-size:cover}
+.sband::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 85% at 50% 78%,transparent 60%,#0c0a09e6 88%)}
+:root[data-mode] .sband::after{height:34%;background:linear-gradient(transparent,#15110E)}
+:root[data-mode=light] .sband::after{background:linear-gradient(transparent,var(--bg2))}
+.sband .arch{position:absolute;left:0;top:clamp(10px,3.5%,16px);width:100%;height:auto;z-index:1}
+:root[data-mode] .sband .logo{z-index:2;top:1px;width:48%;max-width:none;filter:brightness(1.18) drop-shadow(0 0 2px #000) drop-shadow(0 2px 5px #000) drop-shadow(0 0 12px #000c)}
+.parch{position:relative;z-index:2;margin:-58px 2px 2px;border:16px solid transparent;border-image:url(img/rot/parch.webp) 62 fill/36px stretch;padding:0 2px 6px}
+:root[data-mode] .story #gTitle{position:absolute;z-index:3;left:50%;bottom:62px;width:62%;max-width:none;margin:0;padding:6px 0;transform:translateX(-50%);background:radial-gradient(closest-side,#0c0a09b0,#0c0a0970 60%,transparent);clip-path:none;text-align:center;font-weight:600;line-height:1;color:#FFE9B8;text-shadow:0 0 2px #000,0 2px 3px #000,0 5px 12px #000,0 0 18px #E8951F66;animation:sagafloat 6s ease-in-out infinite;pointer-events:none}
+.story #gTitle small{display:block;font-size:17px;font-weight:500;color:#F0CF8E}
+.story #gTitle span{display:block;font-size:clamp(25px,7.4vw,36px);text-wrap:balance}
+.story #gTitle span.long{font-size:clamp(20px,5.6vw,28px)}
+@keyframes sagafloat{50%{transform:translate(-50%,-4px)}}
+@media(prefers-reduced-motion:reduce){:root[data-mode] .story #gTitle{animation:none}}
+:root[data-mode] .story .log{padding:4px 2px 8px;color:var(--ink)}
+.parch .e.gm{color:var(--ink)}
+:root[data-mode] .parch .e.me{background:#7a4a1a1c;color:#74240F;border-left-color:#8E2F1C}
+:root[data-mode] .parch .banner{border-color:#A47A42;color:#6B3D0C}
+:root[data-mode] .parch .dicebox{background:none!important;border:0;border-top:1px solid #A47A4288;border-radius:0;padding:10px 0 0;max-width:none}
+:root[data-mode] .parch .roll{background:none!important}
+:root[data-mode] .parch b.ok{color:#33611B}:root[data-mode] .parch b.no{color:#A3261A}
+:root[data-mode] .die{background:linear-gradient(145deg,#F3D48C,#B9803A);border-color:#6B4217;color:#2B1705!important}
+:root[data-mode] .parch textarea{background:#FFF5DB99;color:var(--ink);border-color:#A47A42}
+:root[data-mode] .parch textarea::placeholder{color:#6E5635}
+.parch .swarn{background:#FFF5DB99}
+
+/* Forward / Look / Talk / Do and the battle menu */
+:root[data-mode] .ngrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+:root[data-mode] .bbtn,:root[data-mode] .ngrid .bbtn{position:relative;flex-direction:column;justify-content:center;gap:2px;min-height:66px;padding:0;border:7px solid transparent;border-image:url(img/rot/sq.webp) 18 fill/11px stretch;background:none;box-shadow:none;color:#F3DFB4;font-size:13px;font-weight:600;line-height:1.1;text-align:center;text-shadow:0 1px 2px #000}
+:root[data-mode] .ngrid .bbtn.on{border-image-source:url(img/rot/sq_on.webp);background:none;color:#FFE9B4}
+:root[data-mode] .bbtn span img.ic{width:28px;height:28px}
+:root[data-mode] .bbtn i{display:block;position:absolute;right:-1px;top:-2px;margin:0;font-size:11px;line-height:1;color:#D9B774;font-style:normal;opacity:.9}
+:root[data-mode] .opts .optrow button{display:flex;align-items:center;gap:8px;text-align:left;min-height:52px}
+:root[data-mode] .opts .optrow img.ic{width:26px;height:26px;flex:none;margin:0}
+
+/* ---------- bottom bar ---------- */
+:root[data-mode] #vGame .rail{border:7px solid transparent;border-image:url(img/rot/frame.webp) 58/16px/0 round;background:linear-gradient(#211811,#120d0a);box-shadow:0 -6px 16px #000a;padding:3px 2px calc(3px + env(safe-area-inset-bottom))}
+:root[data-mode] #vGame .rail button{border:0;border-radius:30px;color:#E8CE98;min-height:58px}
+:root[data-mode] #vGame .rail button.on{background:radial-gradient(#6b4210,#2a190a 75%);color:#FFE7AE;box-shadow:inset 0 0 0 2px #F0B440,inset 0 0 12px #E8951F}
+:root[data-mode] #vGame .rail .ti img.ic{width:31px;height:31px;filter:drop-shadow(0 1px 1px #000)}
+
+/* ---------- hero card ---------- */
+:root[data-mode] #sHero .hhead{gap:0;margin:-6px -6px 6px}
+:root[data-mode] #sHero .hav:not(.empty){flex:0 0 58%;width:58%;max-width:230px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 72%,transparent),linear-gradient(transparent,#000 8%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 72%,transparent),linear-gradient(transparent,#000 8%,#000 78%,transparent);mask-composite:intersect}
+:root[data-mode] #sHero .hinfo{text-align:center;padding:14px 8px 0 0}
+:root[data-mode] #sHero .hrow{gap:4px;border:0;padding:0}
+:root[data-mode] #sHero .hrow div{border:6px solid transparent;border-image:url(img/rot/sq.webp) 18 fill/10px stretch;padding:0;color:#F3DFB4}
+:root[data-mode] #sHero .hrow b{color:#FFEBC0}:root[data-mode] #sHero .hrow small{color:#E4CB98}:root[data-mode] #sHero .hrow i{color:#CDB484}
+:root[data-mode] #sHero .hrow .stico{width:30px;height:30px}
+@media(min-width:641px) and (max-width:900px){:root[data-mode] #sHero .hrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root[data-mode] .eqg button{background:linear-gradient(#2c2018,#17100b);border:1px solid #8A6233;border-radius:8px}
+:root[data-mode] .hsub{text-align:center;color:#EBC677;background:linear-gradient(90deg,transparent,#3a2817 25%,#3a2817 75%,transparent);border:0;padding:3px 0 4px}
+:root[data-mode] #sHero .stat{background:#00000038;border:1px solid var(--line)}
+:root[data-mode=light] #sHero .stat{background:var(--card)}
+.norns{display:block;width:calc(100% + 12px);margin:10px -6px -12px;height:auto}
+:root[data-mode] .xpbar i{background:linear-gradient(#FFD36A,#C9821F);box-shadow:0 0 8px #E8951F}
+
+/* ---------- lists: sheets of parchment ---------- */
+:root[data-mode] .side .list{gap:6px}
+:root[data-mode] .side .list>li,:root[data-mode] .side .rum>li,:root[data-mode] .side .qarc,:root[data-mode] .side .keep{border:9px solid transparent;border-image:url(img/rot/parch.webp) 62 fill/22px stretch;border-radius:0;background:none;outline:0;padding:3px 6px 5px!important}
+:root[data-mode] .side .list>li.lore{padding:0!important}
+:root[data-mode] .side .lore .lh{padding:4px 6px;border:0;border-image:none;color:var(--ink);text-shadow:none}
+:root[data-mode] .lore .lr{border-color:#8A5A1E;background:#4A2A12;color:#F4D797}
+:root[data-mode] .side .bar{background:#0003}
+
+/* ---------- small things ---------- */
+:root[data-mode] .sdiv{opacity:1}
+:root[data-mode] .save{border:1px solid var(--line)}
+.parch textarea{min-height:78px}
+@media(max-width:480px){:root[data-mode] .ngrid .bbtn{font-size:12px}}
+body:has(#vStart:not(.hide)) .hero{border-bottom:0}
+:root[data-mode] .sband{margin:-5px -5px 0}
+@media(min-width:641px){.side{padding:5px;margin:-5px}}
+:root[data-mode] .side .box>h3 .rtier{color:#F0C98A}
+
+/* ---------- more room (Mawk 23.12) ---------- */
+:root[data-mode] .parch .ghead{margin:-2px 0 4px}
+:root[data-mode] .parch .ghead .tools{margin:0;gap:4px;flex-wrap:nowrap}
+:root[data-mode] .parch .ghead .tools button:not(.x){min-height:42px;padding:3px 6px;font-size:14px;white-space:nowrap;border:7px solid transparent;border-image:url(img/rot/btn.webp) 22 fill/12px stretch;background:none;box-shadow:none;color:#F3DFB4;font-weight:600}
+:root[data-mode] .parch #bSpeak.on{border-image-source:url(img/rot/btn_on.webp)!important}
+.parch .ghead .tools img.ic{width:18px;height:18px;margin-right:4px}
+:root[data-mode] .parch .banner{padding:6px 10px;margin:2px 0 8px;font-size:17px;line-height:1.3}
+.parch .sdiv{margin:2px auto 4px}
+.parch .act{gap:7px;padding-top:0}
+@media(max-width:640px){:root[data-mode] .story .log{height:clamp(220px,calc(100dvh - 570px),640px);margin-bottom:4px}}
+@media(min-width:641px){:root[data-mode] .story .log{height:clamp(280px,calc(100dvh - 590px),800px);margin-bottom:4px}}
+/* hero card: portrait and facts side by side, level on one line below */
+:root[data-mode] #sHero .hhead{display:grid;grid-template-columns:70px calc(56% - 70px) minmax(0,1fr);align-items:center;align-content:start;row-gap:2px}
+:root[data-mode] #sHero .hinfo{display:contents}
+:root[data-mode] #sHero .hav,:root[data-mode] #sHero .hav:not(.empty){grid-column:1/3;grid-row:1/7;width:100%;max-width:230px;align-self:start}
+#sHero .hinfo>.hname,#sHero .hinfo>.note{grid-column:3;text-align:center;margin:0}
+#sHero .hinfo>.hname{align-self:end;padding-top:10px}
+#sHero .hinfo>.hlv{grid-column:1;grid-row:7;margin:0;padding-left:6px;white-space:nowrap}
+#sHero .hinfo>.xpbar{grid-column:2;grid-row:7;margin:0 8px;width:auto}
+#sHero .hinfo>.hxp{grid-column:3;grid-row:7;margin:0;white-space:nowrap}
+.parch .banner{text-wrap:balance}
+@media(max-width:480px){:root[data-mode] .parch .ghead .tools{padding-right:78px;gap:3px}:root[data-mode] .parch .ghead .tools button:not(.x){flex:1 0 auto;padding:3px 2px}.parch .ghead .tools img.ic{margin-right:3px}}
+:root[data-mode] .parch .ghead .tools button:not(.x){height:46px}
+@media(max-width:480px){.parch textarea{min-height:104px}.story #gTitle span{font-size:27px}}
+@media(min-width:641px){:root[data-mode] .story #gTitle{bottom:80px}}
