@@ -40,10 +40,21 @@
 .sband .arch{position:absolute;left:0;top:clamp(10px,3.5%,16px);width:100%;height:auto;z-index:1}
 :root[data-mode] .sband .logo{z-index:2;top:1px;width:48%;max-width:none;filter:brightness(1.18) drop-shadow(0 0 2px #000) drop-shadow(0 2px 5px #000) drop-shadow(0 0 12px #000c)}
 .parch{position:relative;z-index:2;margin:-58px 2px 2px;border:16px solid transparent;border-image:url(img/rot/parch.webp) 62 fill/36px stretch;padding:0 2px 6px}
-:root[data-mode] .story #gTitle{position:absolute;z-index:3;left:50%;bottom:62px;width:62%;max-width:none;margin:0;padding:6px 0;transform:translateX(-50%);background:radial-gradient(closest-side,#0c0a09b0,#0c0a0970 60%,transparent);clip-path:none;text-align:center;font-weight:600;line-height:1;color:#FFE9B8;text-shadow:0 0 2px #000,0 2px 3px #000,0 5px 12px #000,0 0 18px #E8951F66;animation:sagafloat 6s ease-in-out infinite;pointer-events:none}
-.story #gTitle small{display:block;font-size:17px;font-weight:500;color:#F0CF8E}
+:root[data-mode] .story #gTitle{position:absolute;z-index:3;left:50%;bottom:62px;width:62%;max-width:none;margin:0;padding:6px 0;transform:translateX(-50%);background:none;clip-path:none;text-align:center;font-weight:600;line-height:1;color:#ffc66e;text-shadow:none;
+  filter:drop-shadow(-1px 0 #190c04) drop-shadow(1px 1px #190c04) drop-shadow(0 -1px #190c04) drop-shadow(0 2px 3px #100600);
+  animation:sagafloat 6s ease-in-out infinite;pointer-events:none}
+.story #gTitle small{display:block;font-size:17px;font-weight:500}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .story #gTitle :is(small,span){
+    background:#efab51 url(img/look/bronze.webp) center / 8em 100% repeat-x;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(-.45px -.55px #ffe596) drop-shadow(.65px .85px #692902);
+  }
+}
 .story #gTitle span{display:block;font-size:clamp(25px,7.4vw,36px);text-wrap:balance}
-.story #gTitle span.long{font-size:clamp(20px,5.6vw,28px)}
+.story #gTitle span.long{font-size:clamp(21px,5.4vw,26px)}
 @keyframes sagafloat{50%{transform:translate(-50%,-4px)}}
 @media(prefers-reduced-motion:reduce){:root[data-mode] .story #gTitle{animation:none}}
 :root[data-mode] .story .log{padding:4px 2px 8px;color:var(--ink)}
