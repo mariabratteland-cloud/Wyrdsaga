@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wyrdsaga</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3A2E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3A2E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyrdsaga"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="openrouter-shim.js"></script>
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('wyrdsaga.mode')||'dark'}catch(e){document.documentElement.dataset.mode='dark'}</script>
 <meta name="claude:search" content="A solo fantasy role-playing game set in Norse mythology with an AI game master: create a mortal or another being of the Nine Realms, write what you do, and the saga answers with dice rolls, battles, companions, romance, family and death. Like a tabletop RPG such as DnD, with a character sheet, party, quests and a moral compass beside the story. Dark northern-lights look with mountains and a longship.">
@@ -19,7 +19,7 @@
 :root{color-scheme:dark;--bg:#0f1719;--bg2:#162224;--card:#1d2d30;--line:#2f4a4e;--ink:#eef2ea;--mute:#9fb6b3;--acc:#e0603f;--acc2:#ffa27e;--frost:#7fe0c8;--bad:#ff6b6b;--gold:#e9c46a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:500;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px}
@@ -1784,8 +1784,10 @@ function rollBlood(){const o=otherBlood();if(!o.length||Math.random()>0.25)retur
 function setBusy(b){busy=b;$('#bSend').disabled=b;$('#bUndo').disabled=b;document.querySelectorAll('#opts button,[data-dur],#bPass,#bRefresh').forEach(x=>x.disabled=b);$('#bStop').classList.toggle('hide',!b)}
 const ERR={app_nokey:'Add your OpenRouter key first: Menu → ⚙ App settings.',app_badkey:'OpenRouter did not accept the key. Check it in Menu → ⚙ App settings.',app_credits:'This model needs credits on OpenRouter. Pick a free model in Menu → ⚙ App settings.',app_http:'The model did not answer. Try again, or pick another model in Menu → ⚙ App settings.',app_empty:'The model sent an empty answer. Try again, or pick another model in Menu → ⚙ App settings.',app_net:'No connection to OpenRouter. Check the internet and try again.',not_granted:'The game needs your permission to use the game master. Reload the page and press “Allow” when asked.',sampling_disabled:'The game master is not available right now.',rate_limited:'The game master needs a break (too many messages in a short time, or your usage limit was reached). Try again a bit later.',session_expired:'Check your OpenRouter key in ⚙ App settings.',refused:'The game master would not tell that part. Try phrasing your action a little differently.'};
 /* FREYJA'S ALLURE (cheat): the die itself is a 20 when the hero charms, flirts or seduces, so it can never fail again (Mawk 23.12) */
-const ALLURE=/\b(?<!\b(?:a|an|the|iron|rowan|steel|protective|carved?|carving|buy|good-luck|luck|rune)[ -])charm(s|ed|ing|er)?\b|\bflirt|\bseduc|\bwoo(s|ed|ing)?\b|\bcourt(s|ed|ing)\b|\bcourt (her|him|them)\b|\bkiss|\btempt(s|ed|ing)?\b|\ballur|\bromanc|\bmak(e|es|ing) love\b|\blove-?making\b|\bmade love\b|\bcaress|\bembrac|\bwin (her|his|their) heart|\bshar(e|es|ing) (a|her|his|the|their) (bed|night)|\bspend(s|ing)? the night with/i;
-const allure=t=>!!(S&&(S.cheats||{}).charm)&&ALLURE.test(String(t||''));
+/* (no regex look-behind: older iPhones cannot read it and the whole game would stop) */
+const CHARM_THING=/\b(a|an|the|iron|rowan|steel|protective|carved?|carving|buy|good-luck|luck|rune)[ -]charm(s|ed|ing|er)?\b/gi;
+const ALLURE=/\bcharm(s|ed|ing|er)?\b|\bflirt|\bseduc|\bwoo(s|ed|ing)?\b|\bcourt(s|ed|ing)\b|\bcourt (her|him|them)\b|\bkiss|\btempt(s|ed|ing)?\b|\ballur|\bromanc|\bmak(e|es|ing) love\b|\blove-?making\b|\bmade love\b|\bcaress|\bembrac|\bwin (her|his|their) heart|\bshar(e|es|ing) (a|her|his|the|their) (bed|night)|\bspend(s|ing)? the night with/i;
+const allure=t=>!!(S&&(S.cheats||{}).charm)&&ALLURE.test(String(t||'').replace(CHARM_THING,' '));
 /* Undo also works after the game was closed and opened again */
 let undoQ=Promise.resolve();
 const undoKeep=v=>{if(v&&v.id){const c=JSON.parse(JSON.stringify(v));undoQ=undoQ.then(()=>IDB.set('u_'+c.id,c)).catch(()=>{})}};
