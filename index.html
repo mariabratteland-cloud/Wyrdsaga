@@ -850,17 +850,20 @@ const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{cons
 let idbS={};
 async function idbLoad(){try{for(const k of await IDB.keys()){if(!String(k).startsWith('s_'))continue;const v=await IDB.get(k);if(v&&v.id&&v.hero)idbS[v.id]=v}}catch(e){}}
 async function ptsGet(id){const a=await IDB.get('p_'+id);return Array.isArray(a)?a:[]}
-async function ptsAdd(label,auto){if(!S)return;const a=await ptsGet(S.id);a.push({at:Date.now(),label,auto:!!auto,day:S.day||0,place:(S.world&&S.world.place)||'',json:JSON.stringify(S)});
- const man=a.filter(x=>!x.auto).slice(-8),au=a.filter(x=>x.auto).slice(-3),keep=[...man,...au].sort((x,y)=>x.at-y.at);await IDB.set('p_'+S.id,keep);
- if(db&&me){try{await db.collection('data/users/'+me).doc('p_'+S.id).set({json:JSON.stringify(keep.slice(-3)),updated:Date.now()})}catch(e){}}return keep}
+/* The saga is copied at once, and points are written one at a time, so two quick save points never overwrite each other. */
+let ptsQ=Promise.resolve();
+function ptsAdd(label,auto){if(!S)return;const id=S.id,pt={at:Date.now(),label,auto:!!auto,day:S.day||0,place:(S.world&&S.world.place)||'',json:JSON.stringify(S)};return ptsQ=ptsQ.then(()=>ptsPut(id,pt)).catch(()=>{})}
+async function ptsPut(id,pt){const a=await ptsGet(id);while(a.some(x=>x.at===pt.at))pt.at++;a.push(pt);
+ const man=a.filter(x=>!x.auto).slice(-8),au=a.filter(x=>x.auto).slice(-3),keep=[...man,...au].sort((x,y)=>x.at-y.at);await IDB.set('p_'+id,keep);
+ if(db&&me){try{await db.collection('data/users/'+me).doc('p_'+id).set({json:JSON.stringify(keep.slice(-3)),updated:Date.now()})}catch(e){}}return keep}
 async function ptsAll(id){let a=await ptsGet(id);if(!a.length&&db&&me){try{const d=await db.collection('data/users/'+me).doc('p_'+id).get();const j=d&&d.exists!==false&&d.data&&d.data();if(j&&j.json){a=JSON.parse(j.json);await IDB.set('p_'+id,a)}}catch(e){}}return a}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 async function save(){
   if(!S)return; S.updated=Date.now();
   if(S.log.length>140)S.log=S.log.slice(-140);
   while(S.log.length>20&&JSON.stringify(S).length>230000)S.log=S.log.slice(10);
-  lsPut(S);IDB.set('s_'+S.id,JSON.parse(JSON.stringify(S)));let ok=false;
   if((S.turnN||0)-(S.autoPt||0)>=20){S.autoPt=S.turnN||0;ptsAdd('Automatic save point',true)}
+  lsPut(S);IDB.set('s_'+S.id,JSON.parse(JSON.stringify(S)));let ok=false;
   if(db&&me){try{await db.collection('data/users/'+me).doc('w_'+S.id).set({json:JSON.stringify(S),updated:S.updated});ok=true}catch(e){}}
   $('#saveState').textContent=ok?'Saved on this phone.':'Saved in this browser.';
 }
@@ -1960,7 +1963,7 @@ $('#bRefresh').onclick=async()=>{
   busy=false;b.disabled=false;b.textContent='↻ New suggestions';
 };
 $('#bStop').onclick=()=>ctl?.abort();
-$('#bUndo').onclick=()=>{if(prev&&!busy){const ch=S.cheats;S=prev;S.cheats=ch;prev=null;S.log.push({w:'sys',t:'Your last move was undone.'});openGame();save()}else{$('#bUndo').textContent='Nothing to undo';setTimeout(()=>$('#bUndo').textContent='↶ Undo',1500)}};
+$('#bUndo').onclick=()=>{if(prev&&!busy){const ch=S.cheats,ap=S.autoPt;S=prev;S.cheats=ch;S.autoPt=ap;prev=null;S.log.push({w:'sys',t:'Your last move was undone.'});openGame();save()}else{$('#bUndo').textContent='Nothing to undo';setTimeout(()=>$('#bUndo').textContent='↶ Undo',1500)}};
 $('#bMenu').onclick=()=>{renderCheats();$('#mMenu').classList.add('open')};
 $('#bAppSet').onclick=()=>{try{renderCheats()}catch(e){}$('#mMenu').classList.add('open');$('#appBox').open=true};
 $('#bClose').onclick=()=>$('#mMenu').classList.remove('open');
@@ -1995,7 +1998,7 @@ function showDeath(){
     $('#cTitle').textContent='Continue as '+f.name;$('#worldBox').classList.add('hide');$('#cName').value=f.name;$('#cAge').value=num(f.age)>=14?num(f.age):18;cr.folk=FOLK.some(x=>x[0]===S.hero.folk)?S.hero.folk:'Mortal human';cr.rolls=Array.from({length:6},roll4);cr.buy={STR:8,DEX:8,CON:8,INT:8,WIS:8,CHA:8};cr.admin=false;$('#cAdmin').checked=false;cr.bgs=[];cr.bg=0;cr.page=1;renderBgs();renderCreate();setCPage(1);show('vCreate');genBgs()};
   $('#mDeath').classList.add('open');
 }
-$('#bDUndo').onclick=()=>{$('#mDeath').classList.remove('open');if(prev){const ch=S.cheats;S=prev;S.cheats=ch;prev=null;S.log.push({w:'sys',t:'You turned back before death.'});openGame();save()}else{S.dead=false;S.hero.hp=Math.max(1,S.hero.hp);S.log.push({w:'sys',t:'The Norns spin you another thread. You wake, wounded but alive.'});openGame();save()}};
+$('#bDUndo').onclick=()=>{$('#mDeath').classList.remove('open');if(prev){const ch=S.cheats,ap=S.autoPt;S=prev;S.cheats=ch;S.autoPt=ap;prev=null;S.log.push({w:'sys',t:'You turned back before death.'});openGame();save()}else{S.dead=false;S.hero.hp=Math.max(1,S.hero.hp);S.log.push({w:'sys',t:'The Norns spin you another thread. You wake, wounded but alive.'});openGame();save()}};
 $('#bDNew').onclick=()=>{$('#mDeath').classList.remove('open');renderSaves();show('vStart')};
 
 /* ---------- boot ---------- */
