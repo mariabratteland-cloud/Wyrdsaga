@@ -143,3 +143,15 @@ body:has(#vStart:not(.hide)) .hero{border-bottom:0}
 :root[data-mode] .parch .ghead .tools button:not(.x){height:46px}
 @media(max-width:480px){.parch textarea{min-height:104px}.story #gTitle span{font-size:27px}}
 @media(min-width:641px){:root[data-mode] .story #gTitle{bottom:80px}}
+
+/* ---------- night review 24.12: easier to read ---------- */
+/* light mode: calmer linen, darker small text and headings, visible tracks in the compass */
+:root[data-mode=light]{--mute:#5A4426;--gold:#7A4810}
+:root[data-mode=light] .panel{background:linear-gradient(#f3e6c8b8,#f3e6c8b8),url(img/ui/linen.webp) var(--bg2)}
+:root[data-mode=light] .panel .panel{background:var(--card)}
+:root[data-mode=light] .mor .t{background:#BFA067;box-shadow:inset 0 1px 2px #6b431680}
+/* the line under the logo on the start screen lies over a bright sky */
+body:has(#vStart:not(.hide)) .hero p{width:fit-content;max-width:92vw;margin:0 auto;padding:2px 12px;border-radius:12px;background:#15110eb8;color:#F6E4BC}
+/* creator, page 2: use the whole width instead of only the right half */
+#vCreate .cgrid:not(:has(>.ccol:first-child>.sec:not(.hide))){display:block}
+@media(min-width:641px){#vCreate .cgrid:not(:has(>.ccol:first-child>.sec:not(.hide))) #worldBox{padding-right:96px}} /* free lane for the thumb */
