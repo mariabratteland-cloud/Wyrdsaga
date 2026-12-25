@@ -94,3 +94,8 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - `ageless()` (Idunn's youth and the like) works from 18: a younger person grows up to 18 as usual (`grown()`), then stops ageing. The 18-year rules are unchanged.
 - `thorNow()` adds +2 Strength only during a fight or an attack. Outside named environments `rollFolk` uses only night and farm lore.
 - Splitting a mega trait needs one free slot; otherwise nothing changes and a message is shown.
+- Part A is closed (report 12). `LOVE_TXT` guards ready-made, generated and the player's own texts (`ownOk`) for heroes under 18; the wording may be extended, not removed.
+- A background the player picked is kept when new ones arrive (`bgPick`); leaving the hero page stops the writing (`bgStop`).
+- Someone the game master marks as plainly human or mortal gets no lore card (`loreTxt`), whatever their name or trade. "One-eyed" and "trickster" alone never point to a god.
+- Family names use the genitive table `PAR_GEN` in the game's simple spelling. "-bur" for non-binary heroes is on purpose.
+- `FOES`, `PLACES` and `GEAR` accept compound words written together, with a hyphen or with a space. Some starting items (tools, horses, staffs) have no picture yet; that is known.
