@@ -77,3 +77,9 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - Only a clear yes in the player's own words makes the hero engaged (`proposalSaid`); anything unclear leaves the proposal open.
 - `S.young` remembers when a young person's age was first known; they turn 18 only after enough story days.
 - Data that was started but is broken undoes the turn. If it happens three times in a row, the story is kept without the changes, on purpose, so weak models cannot leave the player stuck.
+- A short "yes" from the player counts as an engagement only when that person's proposal is open or was spoken of in the scene just before (`askedBy`); an answer that names the marriage counts by itself. The hero is recorded as the one proposing only when the player wrote it (`heroProposed`), but the other may answer an open proposal later.
+- `act0`, `ask0` and `eventDay` are the game's own fields; they are removed from every fresh answer.
+- A correction from adult to child always counts, and love and unborn pregnancy records with that person are removed. An unclear age never erases a known one.
+- `pregnancy_untracked` waits in `S.held` until both ages are known; more than 30 days along counts one year back, so an 18-year-old is then left out on purpose. An unknown father may stay unknown.
+- The game master cannot declare the hero dead; only failed death saves end the hero's life. There is no "dead" field.
+- A being in the game's own UNPROVOKED ATTACK may start a mystery.
