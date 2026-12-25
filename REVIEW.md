@@ -104,3 +104,6 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - `asYou()` reads the hero's own name as "you" in the player's texts; `LOVE_TXT.test` also covers "I" and "my" and curly apostrophes.
 - `ageGift()` is the one place for the young wording of god and folk gifts.
 - Part B is closed (report 13). Only checking claims against outside sources remains.
+- Outside sources were checked on 25 December (evening). Freyr is Freyja's brother, not her twin; Frigg spins with distaff and spindle (no cloud-spinning in the Eddas, no spinning wheels); Skaði is kept awake by the gulls.
+- `THE WAYS OF PEOPLE` in the prompt holds the customs (honour, wooing and kin, marriage and divorce, house and hall, guests, rank). It steers reactions only and never blocks the player's choice. Test: `ways_t.js`.
+- `HEARTS`: same-sex love is a matter of shame and honour (ergi, níð), not of sin or law. That wording is on purpose.
