@@ -53,3 +53,10 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - entries found, entries checked, and exactly what is left
 - every finding, most serious first. For each: a short exact quote to search for in index.html, what is wrong, how the player notices it, how sure you are (proved by running, sure from reading, unsure), and the exact new text or code you suggest
 - the names of all entries you marked as ok, in one compact list
+
+## Settled on 25 December (do not report again)
+- The saga is meant to be hard and passionate (THE SAGA HAS TEETH). Do not suggest milder drama, violence or villains.
+- Nobody under 18 has any romance, kiss, betrothal or marriage. This is final; report only ways around it.
+- A refusal always stands and costs no bond by itself, but the refused person may sulk, grow angry or become a rival by nature. That is wanted drama.
+- The story text is shown while it is being written. Holding it back would make the game feel slow; the rules and the state checks do the protecting.
+- Relationship reports about people whose age is unknown are held (S.held) until the game master sends the age.
