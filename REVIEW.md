@@ -69,3 +69,8 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - An age like "18 days" counts as 0 (known to be a child), not as unknown.
 - The opening fate counts as the first one: the next random fate waits at least 10 turns (3 on a time skip).
 - An answer that ends with `error` or has a damaged piece is asked for again by itself (up to 3 tries); `content_filter` stops at once with its own message (`app_filter`).
+- Heroes under 18 in the creator: "Promised away" is locked, and backgrounds and beginnings about love are swapped or left out (`fitAge`, `LOVE_TXT`, `crAdult`). A new hero must be 14 to 500 years old.
+- When two records turn out to be one person, a known age under 18 is always kept, and the travelling companion's sheet wins.
+- A save, save point, save code or backup made while the game master is writing holds the last finished turn (`stable()`).
+- Keepsakes: the same name with a clearly different origin is another keepsake; the same one told again in other words is still filtered when it is reported.
+- Some classes have no trained skills of their own; an empty list is then correct.
