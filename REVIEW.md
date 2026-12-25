@@ -99,3 +99,8 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - Someone the game master marks as plainly human or mortal gets no lore card (`loreTxt`), whatever their name or trade. "One-eyed" and "trickster" alone never point to a god.
 - Family names use the genitive table `PAR_GEN` in the game's simple spelling. "-bur" for non-binary heroes is on purpose.
 - `FOES`, `PLACES` and `GEAR` accept compound words written together, with a hyphen or with a space. Some starting items (tools, horses, staffs) have no picture yet; that is known.
+- The story "First love" (Mawk's wish, 25 December) is for heroes of 18 or older; every possible sweetheart is 18 or older too. It builds on the everyday rules (`ordRel`) and is locked under 18 (`LOVE_STORY`).
+- `loreFor()` decides who a person is: exact name, aliases, being, then role; kin and service ("son of Loki", "servant of Odin") never count. `loreKey()` lets the search take plain letters.
+- `asYou()` reads the hero's own name as "you" in the player's texts; `LOVE_TXT.test` also covers "I" and "my" and curly apostrophes.
+- `ageGift()` is the one place for the young wording of god and folk gifts.
+- Part B is closed (report 13). Only checking claims against outside sources remains.
