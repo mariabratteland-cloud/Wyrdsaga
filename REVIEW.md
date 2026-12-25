@@ -64,3 +64,6 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - A cut-off answer from the game master changes nothing: the turn is undone and the player tries again. An answer with the story but no data at all is still accepted on an ordinary turn (not on a long time skip).
 - Heirs must be at least 14 and keep their own age.
 - A held report (`S.held`) keeps the day it happened and the player's words from that day.
+- Heirs without a known age are offered only when the relation is clearly adult (spouse, parent, aunt, uncle, grandparent); the player then sets an age of at least 18. For other kin the game asks the game master for the age.
+- When an heir shares the fallen hero's first name, the fallen one becomes "<name> the Elder" in the love, pregnancy and family records.
+- An age like "18 days" counts as 0 (known to be a child), not as unknown.
