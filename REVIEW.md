@@ -74,3 +74,6 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - A save, save point, save code or backup made while the game master is writing holds the last finished turn (`stable()`).
 - Keepsakes: the same name with a clearly different origin is another keepsake; the same one told again in other words is still filtered when it is reported.
 - Some classes have no trained skills of their own; an empty list is then correct.
+- Only a clear yes in the player's own words makes the hero engaged (`proposalSaid`); anything unclear leaves the proposal open.
+- `S.young` remembers when a young person's age was first known; they turn 18 only after enough story days.
+- Data that was started but is broken undoes the turn. If it happens three times in a row, the story is kept without the changes, on purpose, so weak models cannot leave the player stuck.

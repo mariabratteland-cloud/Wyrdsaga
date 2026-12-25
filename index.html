@@ -1390,17 +1390,20 @@ const dgLook=d=>typeof d==='string'?d:String(d&&d.look||'');
 /* one card per person: disguises and other names live inside the true person's card */
 function mergeInto(dst,src){if(!dst||!src||dst===src)return dst;
  /* the travelling companion's own sheet is always the one that is kept */
- if(S.party.includes(src)&&!S.party.includes(dst)){const nm=dst.name,old=src.name;mergeInto(src,dst);src.name=nm;src.aka=[...new Set([...(src.aka||[]),old])].filter(a=>lc(a)!==lc(nm));sameRefs(old,nm);return src}
+ if(S.party.includes(src)&&!S.party.includes(dst)){const nm=dst.name,old=src.name;mergeInto(src,dst);src.name=nm;src.aka=[...new Set([...(src.aka||[]),old])].filter(a=>lc(a)!==lc(nm));sameRefs(old,nm);youngClean(src);return src}
  const ak=new Set([...(dst.aka||[]),...(src.aka||[])]);if(lc(src.name)!==lc(dst.name))ak.add(src.name);dst.aka=[...ak].filter(a=>lc(a)!==lc(dst.name));
  dst.disguises=[...(dst.disguises||[]),...(src.disguises||[]),...(lc(src.name)!==lc(dst.name)?[{look:src.name+(src.role?': '+String(src.role).replace(/\s*\([^)]*disguise[^)]*\)/i,''):''),when:''}]:[])].filter((d,i,a)=>a.findIndex(x=>lc(dgLook(x))===lc(dgLook(d)))===i).slice(-8);
  if(Math.abs(num(src.bond))>Math.abs(num(dst.bond)))dst.bond=num(src.bond);if(!dst.note&&src.note)dst.note=src.note;{/* a known age under 18 is never lost in a merge */const y=[dst,src].map(ageN).filter(a=>a!=null&&a<18);if(y.length)dst.age=Math.min(...y);else if(dst.age==null||dst.age===''||ageN(dst)==null&&ageN(src)!=null)dst.age=src.age}if(!dst.gender&&src.gender)dst.gender=src.gender;
- S.people=S.people.filter(x=>x!==src);S.party=S.party.filter(x=>x!==src);sameRefs(src.name,dst.name);return dst}
+ S.people=S.people.filter(x=>x!==src);S.party=S.party.filter(x=>x!==src);sameRefs(src.name,dst.name);youngClean(dst);return dst}
 /* love, children and kin follow the person to the name that is kept */
 function sameRefs(a,b){if(lc(a)===lc(b))return;const n=x=>lc(x)===lc(a)?b:x,L=[];for(const x of S.lovers||[]){const y={...x,a:n(x.a),b:n(x.b)};if(lc(y.a)===lc(y.b))continue;const o=L.find(z=>(lc(z.a)===lc(y.a)&&lc(z.b)===lc(y.b))||(lc(z.a)===lc(y.b)&&lc(z.b)===lc(y.a)));if(o){o.times=(o.times||0)+(y.times||0);o.moments=(o.moments||0)+(y.moments||0);o.engaged=o.engaged||y.engaged}else L.push(y)}
- if(S.lovers)S.lovers=L;for(const x of S.preg||[]){x.woman=n(x.woman);x.man=n(x.man)}for(const f of S.cfamily||[])if(f.of)f.of=n(f.of)}
+ if(S.lovers)S.lovers=L;for(const x of S.preg||[]){x.woman=n(x.woman);x.man=n(x.man)}for(const f of [...(S.family||[]),...(S.cfamily||[])]){if(f.of)f.of=n(f.of);if(f.parents)f.parents=String(f.parents).split(/(\s+and\s+|\s*&\s*|\s*,\s*)/i).map(n).join('')}
+ for(const L of [S.conds,S.blessings,S.marks])for(const x of L||[])if(x&&x.who)x.who=n(x.who);for(const x of S.held||[])for(const f of ['woman','man','a','b','from','to'])if(x.it&&x.it[f])x.it[f]=n(x.it[f]);if(S.leader&&S.leader.name)S.leader.name=n(S.leader.name)}
+/* two records were one person, and that person is under 18: no old romance follows along */
+function youngClean(p){const a=ageN(p);if(a==null||a>=18||!S.lovers)return;S.lovers=S.lovers.filter(L=>lc(L.a)!==lc(p.name)&&lc(L.b)!==lc(p.name))}
 const findP=n=>{n=lc(String(n||'').trim());return n?[...S.party,...S.people].find(x=>lc(x.name)===n||(x.aka||[]).some(a=>lc(a)===n)):null};
 function mergeSame(m){if(!m)return;const names=arrS(m.names);if(names.length<2)return;const keep=String(m.keep||names[names.length-1]);let dst=findP(keep);const others=names.map(findP).filter(Boolean);
- if(!dst){dst=others.find(x=>S.party.includes(x))||others[0];if(!dst)return;const old=dst.name;dst.name=keep;if(lc(old)!==lc(keep)){dst.aka=[...new Set([...(dst.aka||[]),old])];dst.disguises=[...(dst.disguises||[]),{look:old+(dst.role?': '+dst.role:''),when:''}]}}
+ if(!dst){dst=others.find(x=>S.party.includes(x))||others[0];if(!dst)return;const old=dst.name;dst.name=keep;if(lc(old)!==lc(keep)){sameRefs(old,keep);dst.aka=[...new Set([...(dst.aka||[]),old])];dst.disguises=[...(dst.disguises||[]),{look:old+(dst.role?': '+dst.role:''),when:''}]}}
  for(const o of others)dst=mergeInto(dst,o);if(m.look)dst.disguises=[...(dst.disguises||[]),{look:String(m.look),when:''}].filter((d,i,a)=>a.findIndex(x=>lc(dgLook(x))===lc(dgLook(d)))===i).slice(-8)}
 function tidyPeople(){if(!S)return;S.people=S.people||[];
  for(const p of [...S.people]){if(!S.people.includes(p))continue;const m=/^(.+?)\s*\((.+)\)\s*$/.exec(p.name||'');
@@ -1856,7 +1859,7 @@ async function undoLoad(){const id=S&&S.id,tn=S&&S.turnN,n=(S&&S.log||[]).length
 async function turn(action,shown,pre){inBattle=isBattle();try{ttsStop()}catch(e){}
   if(busy||!S)return;if(S.dead){showDeath();return}
   if(!sample){S.log.push({w:'sys',t:'The game master is not available here. Open the game on claude.ai while signed in.'});renderLog();return}
-  prev=JSON.parse(JSON.stringify(S));
+  const undo0=prev;prev=JSON.parse(JSON.stringify(S));
   curFate=rollFate(fateHint);fateHint='';curFolk=curFate?null:rollFolk(action);rollAttack(action);if(curAttack)curFolk=null;curBlood=curFate||curAttack?null:rollBlood();
   if(pre)pre();
   if(shown)S.log.push({w:'me',t:shown});
@@ -1871,11 +1874,11 @@ async function turn(action,shown,pre){inBattle=isBattle();try{ttsStop()}catch(e)
     readAt=L.scrollTop-live.offsetTop;apply(text,d20);if(prev)undoKeep({...prev,nextN:S.turnN});
   }catch(e){
     if(stale())return;
-    S=prev;prev=null;skipDays=0;
+    S=prev;prev=undo0;skipDays=0;/* a failed move does not use up the last Undo */
     if(e.code!=='cancelled')S.log.push({w:'sys',t:ERR[e.code]||'Something went wrong with the connection. Please try again.'});
     if(shown)$('#inp').value=shown;
   }
-  setBusy(false);renderLog();if(readAt!=null){const g=[...L.querySelectorAll('.e.gm')].pop();if(g){L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,g.offsetTop+readAt);L.style.scrollBehavior=''}}renderOpts();renderSide();save();
+  setBusy(false);if(!prev)undoLoad();renderLog();if(readAt!=null){const g=[...L.querySelectorAll('.e.gm')].pop();if(g){L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,g.offsetTop+readAt);L.style.scrollBehavior=''}}renderOpts();renderSide();save();
   if(S&&!S.dead&&!(S.options||[]).length&&sample&&S.log.some(e=>e.w==='gm'))setTimeout(()=>{if(!busy&&S&&!(S.options||[]).length)$('#bRefresh').onclick()},60);
   try{if(localStorage.getItem('wyrdsaga.autoread')==='1'){const k=S.log.length-1;if(S.log[k]&&S.log[k].w==='gm')speakIdx(k)}}catch(e){}
   if(S.dead)showDeath();
@@ -1976,10 +1979,23 @@ const ageTxt=a=>a==null||a===''?'':isNum(a)?', '+esc(a)+' years':', '+esc(a);
 const arr0=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];
 const num=x=>{x=Number(x);return isFinite(x)?Math.round(x):0};
 const lc=s=>String(s).toLowerCase();
+const lastMine=()=>String(([...S.log].reverse().find(x=>x&&x.w==='me')||{}).t||'');
+/* what the player answered to a proposal. Only a clear yes is a yes; when it is unclear the proposal stays open and is asked again */
+function proposalSaid(t){t=lc(String(t||'').replace(/\[[^\]]*\]/g,' ').replace(/[\u2018\u2019]/g,"'")).replace(/\bcan(?:not|'t) wait\b/g,' gladly ').replace(/\b(?:no doubt|not hesitate|without (?:a )?doubt|why not|no longer alone)\b/g,' ');
+ const V='(?:accept|agree|marry|wed|say yes|become (?:his|her|their|your)|be (?:his|her|their|your))';
+ if(new RegExp("\\b(?:not|don't|never|cannot|can't|won't|wouldn't|couldn't|refuse to|rather than|instead of)\\b(?:\\s+[\\w']+){0,4}?\\s+"+V+"\\b").test(t)||/\bmarry (?:someone|somebody|another|nobody|no one)\b/.test(t))return 'no';
+ const no=/\b(?:no|nay|refus\w*|declin\w*|reject\w*|never|cannot|can't|won't|turn (?:\w+ ){1,3}down)\b/.test(t),later=/\b(?:more time|need time|ask for time|think (?:about|it over)|consider\w*|not yet|wait|later|maybe|perhaps|if|unless|until|some ?day)\b|\?\s*$/.test(t),
+  yes=/\b(?:yes|aye|gladly|of course|agree\w*|say i will|(?:marry|wed) (?!off\b)\w+|become (?:his|her|their|your) (?:wife|husband|spouse)|be (?:his|her|their|your) (?:wife|husband|spouse)|take (?:his|her|their|the) (?:hand|ring))\b|\baccept(?:s|ed|ing)?\b(?!\s+(?:only|just)\b|\s+(?:the|his|her|their|a)\s+(?:gift|food|drink|ale|mead|help|cloak|silver)\b)|^\W*i (?:will|do)\W*$/.test(t);
+ return later?'later':no?(yes?'later':'no'):yes?'yes':'later'}
+/* suggestions for a hero under 18 never hold courtship or marriage (saying no to one is fine) */
+const ageSafe=L=>heroAdult()?L:(L||[]).filter(o=>{const t=optT(o);return !/\b(?:accept (?:\w+ ){0,2}?(?:marriage|proposal|betrothal|courtship)|propose (?:to|marriage)|marry|betroth\w*|kiss\w*|flirt\w*|seduce\w*|court (?:him|her|them)|sweetheart|make love)\b/i.test(t)||/\b(?:refuse|decline|turn down|say no|reject|avoid|escape)\b/i.test(t)});
+let badData=0;
 function apply(text,d20){
-  let i=text.indexOf('@@@'),cut=3;if(i<0){cut=0;const e=text.lastIndexOf('}');let k=e;while(e>0&&(k=text.lastIndexOf('{',k-1))>=0){if(k===0||/\n\s*(```[a-z]*\s*)?$/.test(text.slice(Math.max(0,k-16),k))){try{JSON.parse(text.slice(k,e+1));i=k;const f=text.lastIndexOf('```',k);if(f>=0&&f>k-16)i=f;break}catch(_){}}}}
+  let i=text.indexOf('@@@'),cut=3;if(i<0){cut=0;const e=text.lastIndexOf('}');let k=e;while(k>0&&(k=text.lastIndexOf('{',k-1))>=0){if(k===0||/\n\s*(```[a-z]*\s*)?$/.test(text.slice(Math.max(0,k-16),k))){try{JSON.parse(text.slice(k,e+1));i=k;const f=text.lastIndexOf('```',k);if(f>=0&&f>k-16)i=f;break}catch(_){}}}}
   const story=(i<0?text:text.slice(0,i)).trim();let j={};
-  if(i>=0){const raw=text.slice(i+cut),a=raw.indexOf('{'),b=raw.lastIndexOf('}');const jp=t=>{try{const x=JSON.parse(t);return x&&typeof x==='object'&&!Array.isArray(x)?x:null}catch(e){return null}},t=raw.slice(a,b+1);j=(a>=0&&b>a)&&(jp(t)||jp(t.replace(/,\s*([}\]])/g,'$1')))||null}
+  if(i>=0){const raw=text.slice(i+cut),a=raw.indexOf('{'),b=raw.lastIndexOf('}');const jp=t=>{try{const x=JSON.parse(t);return x&&typeof x==='object'&&!Array.isArray(x)?x:null}catch(e){return null}},t=raw.slice(a,b+1);j=(a>=0&&b>a)&&(jp(t)||jp(t.replace(/,\s*([}\]])/g,'$1'))||jp(t.replace(/[\u0000-\u001f]+/g,' ').replace(/,\s*([}\]])/g,'$1')))||null;
+   /* the data was started but is broken: undo the turn. If it happens three times in a row, keep the story, so nobody gets stuck */
+   if(!j&&a>=0){if(skipDays>0||++badData<3)throw {code:'cut'};S.log.push({w:'sys',t:'The game master could not send the changes of this move (health, silver, people). The story goes on.'})}badData=0}
   /* a long time skip without its data would lose a year of changes: undo it and let the player try again */
   if(!j||!Object.keys(j).length){if(skipDays>0)throw {code:'cut'};j={}}
   const h=S.hero,e={w:'gm',t:story};
@@ -2020,11 +2036,15 @@ function apply(text,d20){
   S.party=S.party.filter(p=>!p.left);
   up(S.people,j.people,['bond','enmity']);for(const m of Array.isArray(j.same_person)?j.same_person:[])mergeSame(m);tidyPeople();up(S.family,j.family,['age']);S.cfamily=S.cfamily||[];up(S.cfamily,j.companion_family,['age']);
   /* an age cannot jump past 18 in one answer, and nobody under 18 becomes a spouse or sweetheart through status, family or an old record */
-  if(prev){const yrs=1+Math.floor(Math.max(num(j.days_passed),skipDays||0)/365);for(const x of [h,...S.party,...S.people,...S.family,...S.cfamily]){const o=recsOf(x.name,prev).map(ageN).filter(a=>a!=null&&a<18);if(o.length&&ageN(x)>=18&&ageN(x)-Math.max(...o)>yrs)x.age=Math.max(...o)}}
+  /* S.young remembers when each young person's age was first known, so small steps cannot add up to 18 before the years have passed */
+  {const Y=S.young=S.young||{},el=Math.max(0,num(j.days_passed),skipDays||0),d0=prev?prev.day||0:S.day||0,now=d0+el;for(const x of [h,...S.party,...S.people,...S.family,...S.cfamily]){const k=pKey(x.name),a=ageN(x);if(a==null)continue;const o=prev?recsOf(x.name,prev).map(ageN).filter(b=>b!=null&&b<18):[],b=Y[k]||(o.length?{a:Math.max(...o),d:d0}:null);
+    if(a>=18&&o.length&&b&&a>b.a+Math.ceil(Math.max(0,now-b.d)/365)){x.age=Math.max(...o);Y[k]=b}else if(a>=18)delete Y[k];else if(!b||a<b.a)Y[k]={a,d:now};else Y[k]=b}}
   {const LOVE=/\b(married|marry|betroth\w*|engaged|fianc\w*|wife|husband|spouse|lover|sweetheart|partner|courting|in love)\b/i,hy=adultOf(h.name)==='no';
-   for(const p of [...S.party,...S.people])if(LOVE.test(p.status||'')&&(adultOf(p.name)==='no'||hy&&/hero|you\b/i.test(p.status)))p.status='friend';
-   const okF=f=>!(/\b(spouse|wife|husband|betrothed|lover|sweetheart|fianc\w*)\b/i.test(f.relation||'')&&(adultOf(f.name)==='no'||(f.of&&adultOf(f.of)==='no')));
-   S.family=S.family.filter(f=>okF(f)&&!(hy&&/\b(spouse|wife|husband|betrothed|lover|sweetheart)\b/i.test(f.relation||'')&&!/ of /i.test(f.relation||'')));S.cfamily=S.cfamily.filter(okF)}
+   /* does a text name a known young person (the hero too)? "Leif's sister" is somebody else */
+   const wd=(t,n)=>!!n&&n.length>1&&new RegExp('(^|[^\\p{L}])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+"(?![\\p{L}]|['’]s(?!\\s+(?:\\w+\\s+)?(?:wife|husband|spouse|betrothed|lover|sweetheart|partner|fianc)))",'u').test(pKey(t)),names=t=>(hy&&/\b(hero|you)\b/i.test(t))||[h,...S.party,...S.people,...S.family,...S.cfamily].some(x=>ageN(x)!=null&&ageN(x)<18&&(wd(t,pKey(x.name))||(x===h&&wd(t,nm1(x.name)))));
+   for(const p of [...S.party,...S.people])if(LOVE.test(p.status||'')&&(adultOf(p.name)==='no'||names(p.status)))p.status='friend';
+   const LF=/\b(spouse|wife|husband|betrothed|lover|sweetheart|partner|married|engaged|fianc\w*)\b/i,okF=f=>!(LF.test(f.relation||'')&&(adultOf(f.name)==='no'||(f.of&&adultOf(f.of)==='no')||names(String(f.relation||'').replace(/^.*?\b(of|to)\b/i,''))));
+   S.family=S.family.filter(f=>okF(f)&&!(hy&&LF.test(f.relation||'')&&!/ (of|to) /i.test(f.relation||'')));S.cfamily=S.cfamily.filter(okF)}
   S.leads=S.leads||[];for(const q of arr(j.leads_add))if(!S.leads.some(x=>x.t===q))S.leads.push({t:q,done:false,day:S.day||0});
   for(const q of arr(j.leads_done)){const o=bestOf(S.leads.filter(x=>!x.done),x=>x.t,q);if(o){o.done=true;if(S.focus&&S.focus.t===o.t)S.focus=null}}
   if(S.leads.length>30)S.leads=S.leads.filter(x=>!x.done).concat(S.leads.filter(x=>x.done).slice(-8)).slice(-30);
@@ -2051,7 +2071,7 @@ function apply(text,d20){
   if(j.rumours_add){S.rumours=S.rumours||[];for(const t of arr(j.rumours_add).slice(0,2))if(t&&!S.rumours.some(r=>r.t===String(t)))S.rumours.push({t:String(t).slice(0,220),day:S.day||0});if(S.rumours.length>8)S.rumours=S.rumours.slice(-8)}
   if(j.moral)for(const[k]of MOR)S.moral[k]=Math.max(-10,Math.min(10,S.moral[k]+num(j.moral[k])));
   S.chronicle.push(...arr(j.saga));if(S.chronicle.length>80)S.chronicle=S.chronicle.slice(-80);
-  const jo=normOpts(j.options);optTab='adv';battleTab='';S.options=jo&&jo.battle&&typeof jo.battle==='object'?addPanic(battleOpts(jo.battle)):jo&&!Array.isArray(jo)&&typeof jo==='object'?[...arr(jo.advance).slice(0,2).map(t=>({t,k:'adv'})),...arr(jo.explore).slice(0,3).map(t=>({t,k:'exp'})),...arr(jo.talk).slice(0,3).map(t=>({t,k:'talk'})),...arr(jo.do).slice(0,3).map(t=>({t,k:'do'}))]:arr(jo).slice(0,5).map((t,i)=>({t,k:i<2?'adv':'exp'}));
+  const jo=normOpts(j.options);optTab='adv';battleTab='';S.options=jo&&jo.battle&&typeof jo.battle==='object'?addPanic(battleOpts(jo.battle)):jo&&!Array.isArray(jo)&&typeof jo==='object'?[...arr(jo.advance).slice(0,2).map(t=>({t,k:'adv'})),...arr(jo.explore).slice(0,3).map(t=>({t,k:'exp'})),...arr(jo.talk).slice(0,3).map(t=>({t,k:'talk'})),...arr(jo.do).slice(0,3).map(t=>({t,k:'do'}))]:arr(jo).slice(0,5).map((t,i)=>({t,k:i<2?'adv':'exp'}));S.options=ageSafe(S.options);
   if(inBattle&&S.options.length&&!isBattle()&&!S.dead)bxGrow();
   if(isBattle()){if(j.foe&&typeof j.foe==='string'){const f=j.foe.slice(0,80);if(f!==S.foe){S.foe=f;S.foePic=null}}else if(!inBattle){S.foe=null;S.foePic=null}}else{S.foe=null;S.foePic=null}
   S.log.push(e);
@@ -2093,9 +2113,8 @@ function apply(text,d20){
    for(const x of held){const N=nmOf(x.it);if(N.some(n=>adultOf(n)==='no'))continue;if(N.every(n=>adultOf(n)==='yes')){/* they must have been 18 on the day it happened, and the hero's answer is the one given then */const days=(S.day||0)-(x.day??0),back=x.day==null?1:days>30?Math.ceil(days/365):0;if(N.some(n=>recsOf(n).some(p=>ageN(p)!=null&&ageN(p)-back<18)))continue;j[x.k].push(x.k==='proposals'?{...x.it,act0:x.act??null}:x.it)}else if(++x.n<=6)S.held.push(x)}
    S.held=S.held.slice(-20)}
   for(const rm of Array.isArray(j.romance)?j.romance:[]){if(!rm)continue;const A=String(rm.a||'').trim(),B=String(rm.b||'').trim();if(A&&B&&lc(A)!==lc(B)){const L=pairOf(A,B);L.moments=(L.moments||0)+Math.max(1,Math.min(10,num(rm.count)||1))}}
-  for(const pr of Array.isArray(j.proposals)?j.proposals:[]){if(!pr||!pr.from||!pr.to||lc(pr.from)===lc(pr.to))continue;const L=pairOf(String(pr.from),String(pr.to));if(lc(pr.to)===lc(S.hero.name)&&(pr.answer==='yes'||pr.accepted===true)){const a=String(pr.act0!==undefined?pr.act0||'':([...S.log].reverse().find(x=>x&&x.w==='me')||{}).t||'').replace(/\[[^\]]*\]/g,' ');if(pr.act0===null){pr.answer='later';pr.accepted=false}
-     if(!/\b(yes|accept\w*|agree\w*|say yes|marry (him|her|them)|gladly|of course)\b/i.test(a)){if(/\b(more time|need time|ask for time|think about it|not yet|wait|later)\b/i.test(a)){pr.answer='later';pr.accepted=false}else if(/\b(no|refuse\w*|decline\w*|reject\w*|never|turn (him|her|them|it) down|cannot marry|can't marry|will not marry|won't marry)\b/i.test(a)){pr.answer='no';pr.accepted=false}}else if(/\b(do not|don't|not|never) (accept|agree|marry|say yes)/i.test(a)){pr.answer='no';pr.accepted=false}}
-   const acc=pr.answer==='yes'||(pr.answer==null&&pr.accepted===true),was=!!L.asked;if(L.engaged&&acc)continue;if(!acc&&pr.answer!=='no'&&L.asked)continue;if(!acc&&pr.answer!=='no')L.asked=1;else L.asked=0;if(!was)L.proposed=(L.proposed||0)+1;if(acc)L.engaged='betrothed';S.log.push({w:'sys',t:'💍 '+pr.from+' proposed to '+pr.to+(acc?' — and the answer was yes!':pr.answer==='no'?', but the answer was no.':'.')})}
+  for(const pr of Array.isArray(j.proposals)?j.proposals:[]){if(!pr||!pr.from||!pr.to||lc(pr.from)===lc(pr.to))continue;const L=pairOf(String(pr.from),String(pr.to));if(lc(pr.to)===lc(S.hero.name)&&(pr.answer==='yes'||pr.accepted===true)){const D0=pr.act0===null?'later':proposalSaid(pr.act0!==undefined?pr.act0:lastMine());if(D0!=='yes'){pr.answer=D0;pr.accepted=false}}
+    const acc=pr.answer==='yes'||(pr.answer==null&&pr.accepted===true),was=!!L.asked;if(L.engaged&&acc)continue;if(!acc&&pr.answer!=='no'&&L.asked)continue;if(!acc&&pr.answer!=='no')L.asked=1;else L.asked=0;if(!was)L.proposed=(L.proposed||0)+1;if(acc)L.engaged='betrothed';S.log.push({w:'sys',t:'💍 '+pr.from+' proposed to '+pr.to+(acc?' — and the answer was yes!':pr.answer==='no'?', but the answer was no.':'.')})}
   for(const it of Array.isArray(j.intimacy)?j.intimacy:[]){if(!it)continue;{const A=String(it.woman||it.a||'').trim(),B=String(it.man||it.b||'').trim();if(A&&B){const tm=Math.max(1,Math.min(60,num(it.times)||1));const L=pairOf(A,B);L.times=(L.times||0)+tm;L.moments=(L.moments||0)+tm}}if(!it.woman||!it.man)continue;const w=String(it.woman),m=String(it.man);
     if(S.preg.some(x=>!x.born&&lc(x.woman)===lc(w)))continue;
     const fw=fertOf(w),fm=fertOf(m),cm=(S.cheats||{}).fertility||'normal';
@@ -2153,7 +2172,7 @@ $('#bRefresh').onclick=async()=>{
   try{
     let o=await sample.json(`You help a player of a Norse-mythology solo role-playing game. Hero: ${JSON.stringify({name:S.hero.name,age:S.hero.age,heart:S.hero.heart||'straight',folk:S.hero.folk,calling:S.hero.klasse,traits:S.hero.traits,party:S.party.map(p=>p.name+' ('+(p.being||'')+(p.age?', '+p.age+' years':'')+')'),place:S.world.place,time:S.world.time,present_now:S.nearby||[]})}.\nOpen threads the hero may still follow: ${JSON.stringify((S.leads||[]).filter(l=>!l.done).slice(-8).map(l=>l.t))}\nAlready FINISHED or left behind (never suggest going back to these): ${JSON.stringify([...(S.leads||[]).filter(l=>l.done).slice(-10).map(l=>l.t),...(S.quests||[]).filter(q=>q.done).slice(-5).map(q=>q.t),...(S.chronicle||[]).slice(-4)])}\nRecent story:\n${recent}\n\nSTRICT RULES: every suggestion must follow from the END of the LATEST SCENE: the place the hero is in now, the people who are there now, and what just happened. Use only people, things and places that appear in the recent story or in the open threads; never bring in anyone or anything the recent story does not mention. Do not suggest going back to people already healed, problems already solved, or places the hero has left, unless the latest scene itself points back there. A person who left the scene cannot be talked to. Romance only between adults (18 or older) whose hearts fit and who want it; if an age is unknown or someone is unwilling, suggest something else.${dp?longRule(dp):''}\n\nSuggestions already shown (do NOT repeat them): ${JSON.stringify((S.options||[]).map(optT))}\n\n${'IF A FIGHT, ATTACK OR GRAB IS GOING ON RIGHT NOW at the end of the recent story'+(isBattle()?' (it is)':'')+', reply with only a JSON object {"battle":{"fight":[4 strings: 2 physical attacks true to the hero\'s gear and 2 defensive moves like screaming for help or shoving the foe away],"charm":[4 strings: ways to stop or stun the foe with looks, words and the hero\'s traits'+(heroAdult()?'':' (innocent charm only)')+'],"run":[2 strings: one way to slip away, and giving in (surrender as a captive), or, if it is only unwanted attention, a firm plain no],"look":[4 strings: quick recalls or split-second looks]}} of NEW, fresh, short (max 14 words) moves in English. '}Otherwise reply with only a JSON object {"advance":[2 strings],"explore":[3 strings],"talk":[up to 3 strings],"do":[3 strings]} of NEW, fresh, short (max 14 words) suggestions in English. advance = 2 decisive SOLUTIONS that resolve the current situation and move the story forward; explore = 3 ways to look closer (investigate, examine, search, recall lore); talk = ways to talk with someone actually present, by name (none if alone); do = 3 everyday or personal actions from the hero's own class, skills, gear, home or party.`,{modelTier:'default',cache:false,signal:rctl.signal});
     if(rctl!==my)return;
-    const ar=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];o=normOpts(o);
+    const ar=x=>ageSafe(Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[]);o=normOpts(o);
     if(o&&o.battle&&typeof o.battle==='object'){S.options=addPanic(battleOpts(o.battle));S.optDur='';battleTab='';renderOpts();save()}
     else if(o&&!Array.isArray(o)&&(o.advance||o.explore)){S.options=[...ar(o.advance).slice(0,2).map(t=>({t,k:'adv'})),...ar(o.explore).slice(0,3).map(t=>({t,k:'exp'})),...ar(o.talk).slice(0,3).map(t=>({t,k:'talk'})),...ar(o.do).slice(0,3).map(t=>({t,k:'do'}))];S.optDur=dp;renderOpts();save()}
     else if(Array.isArray(o)&&o.length){S.options=ar(o).slice(0,5).map((t,i)=>({t,k:i<2?'adv':'exp'}));S.optDur=dp;renderOpts();save()}
@@ -2182,7 +2201,7 @@ $('#bFile').onclick=async()=>{if(!S)return;await save();const points={};for(cons
  catch(err){$('#ptMsg').textContent='This window cannot download files. Use “Copy save code” instead.'}};
 $('#saveBox').addEventListener('toggle',e=>{if(e.target.open)renderPts()});
 $('#impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const list=d&&d.kind==='wyrdsaga-backup'?d.sagas:(d&&d.hero?[d]:null);if(!list)throw 0;leaveTurn();let n=0;const have=Object.fromEntries(allSaves().map(x=>[x.id,x]));
-  for(const g0 of list){let g;try{g=mendSave(g0)}catch(x){continue}if(have[g.id]&&have[g.id].updated>=g.updated)continue;const keep=S;S=g;const w=save();S=keep;const ok=await w;if(!S||S.id!==g.id)undoDrop(g.id);if(!ok)throw 0;n++}
+  for(const g0 of list){let g;try{g=mendSave(g0)}catch(x){continue}if(have[g.id]&&have[g.id].updated>=g.updated)continue;const mine=S&&S.id===g.id;if(mine)await ptsAdd('Before loading a backup file');const keep=S;S=g;const w=save();S=keep;const ok=await w;/* the saga that was open is now the newer one, so the old copy can never be saved over it */if(ok&&mine){S=g;prev=null;undoDrop(g.id)}if(!S||S.id!==g.id)undoDrop(g.id);if(!ok)throw 0;n++}
   for(const[id,a]of Object.entries((d&&d.points)||{})){if(!Array.isArray(a))continue;const old=await ptsGet(id);const m=[...old];for(const x of a)if(!m.some(y=>y.at===x.at))m.push(x);await IDB.set('p_'+id,m.sort((x,y)=>x.at-y.at).slice(-11))}
   $('#impMsg').textContent=n?n+(n===1?' saga was':' sagas were')+' loaded.':'Nothing new: you already have these sagas.';renderSaves()}catch(err){$('#impMsg').textContent='That file did not work. Choose a Wyrdsaga backup file.'}e.target.value=''});
 $('#bCopy').onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(stable()))));try{await navigator.clipboard.writeText(c);$('#bCopy').textContent='Copied!'}catch(e){$('#bCopy').textContent='Could not copy'}setTimeout(()=>$('#bCopy').textContent='Copy save code',2000)};
