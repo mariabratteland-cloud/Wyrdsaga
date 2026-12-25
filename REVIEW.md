@@ -1,0 +1,55 @@
+# The big review of Wyrdsaga
+
+You are a very careful reviewer. Wyrdsaga is a solo Norse role-playing game with an AI game master. You will be told which part to do: A, B, C or D. Do only that part, but do all of it. There is plenty of time and quota, so depth matters more than speed.
+
+Do not change any files. Do not open a pull request. Work on the newest main.
+
+Almost everything is in index.html. The rules sent to the AI game master are in `buildPrompt` and in the constants and functions whose names end in RULE or Rule.
+
+## How to work, in every part
+1. First make a list of every single entry in your part, taken from the code with a script, so nothing is forgotten. Count them.
+2. Go through the list one by one. Read the whole entry and every place in the code that uses it. Never take samples. Mark each one as "ok" or with a finding.
+3. Then do a second round with fresh eyes: go through the whole list again and look for what you missed, especially clashes between two entries.
+4. Then try to prove each finding wrong. Read the code around it once more, and look for another place that already handles it. Keep only what survives. Mark the rest of your doubts as "unsure".
+5. If you run out of room, say exactly where you stopped, so the next task can go on from there. Never say that a part is complete if it is not.
+
+## Part A: everything the player can choose
+Traits, mega traits, what excludes what (`EXCL`), classes, backgrounds, starts, folk and folk gifts, blessings, charms, fears, calls, stories, tones and cheats.
+For each: does the code or a rule really do what the text says? Does it fit the Viking age? Does it clash with another choice that can be made at the same time? Are the numbers sensible beside the others?
+
+## Part B: lore and language
+All lore cards, gods, beings, folklore, events, names, places, foes, gear and people. For each:
+- Is it right in Norse myth or Scandinavian folk belief? Check against what the Eddas, the sagas and folk belief collections say, and name the source when you report a mistake.
+- Did it exist in the Viking age? Look for things, food, plants, words, money, clothes and customs that came later, and for Christian ideas used as if they were normal in the game world.
+- Is the English correct, and easy to understand for someone who reads English as a second language?
+- Does the lore card say the same as the rules sent to the game master?
+
+## Part C: the game master's rules
+Read every rule word by word, also the ones that are only sent sometimes. Compare every rule with every other rule that can be sent in the same turn. Look for:
+- two rules that say opposite things, or a rule that makes another one impossible
+- rules that are never sent, are sent at the wrong time, or are missing when they are needed
+- answers the rules ask for that the code never reads, and fields the code reads that no rule explains
+- rules that differ between the stories without a reason
+- long rules that could be shorter without losing any content. Write the shorter text.
+
+## Part D: the code
+Read all the code. Look for crashes, wrong numbers and lost data. Follow these from start to end: starting a saga, one turn, battle, damage and death, XP and levels, romance and pregnancy, birth, time skips, party, leader, heirs, Undo, saving, save points, save codes, old saves with missing fields, and strange or broken answers from the game master.
+Write small test scripts in a temporary folder and run them for everything you can. If a browser is available, also play some turns in the real game with a made-up game master, on 390x844 and 840x900. For each finding say if you proved it by running it or only by reading.
+
+## My own choices: do not report these
+- Toste Fjallsmed is my own character. He cannot die, and magic does not work on him.
+- A story's own rule wins over the general rules.
+- Cheats may break the normal rules, and are never mentioned in the story.
+- Later folk belief (nisse, hulder, nøkk, Lussi) is allowed beside the Viking age.
+- The look of the game. It is in DESIGN.md.
+
+Everyone in romance is 18 or older, and nothing happens against anyone's will. If you find any place where this can fail, put it first in the report.
+
+## The report
+Answer me in simple Norwegian: how many entries there were and how many you checked, what is not finished, and the three most important findings.
+
+Then give me ONE code block that I can copy to Claude, in English, with:
+- the part and the commit you read
+- entries found, entries checked, and exactly what is left
+- every finding, most serious first. For each: a short exact quote to search for in index.html, what is wrong, how the player notices it, how sure you are (proved by running, sure from reading, unsure), and the exact new text or code you suggest
+- the names of all entries you marked as ok, in one compact list
