@@ -60,3 +60,7 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - A refusal always stands and costs no bond by itself, but the refused person may sulk, grow angry or become a rival by nature. That is wanted drama.
 - The story text is shown while it is being written. Holding it back would make the game feel slow; the rules and the state checks do the protecting.
 - Relationship reports about people whose age is unknown are held (S.held) until the game master sends the age.
+- Saves are checked and filled in by `mendSave()` before they replace anything; a code older than the saga on the device becomes a saga of its own.
+- A cut-off answer from the game master changes nothing: the turn is undone and the player tries again. An answer with the story but no data at all is still accepted on an ordinary turn (not on a long time skip).
+- Heirs must be at least 14 and keep their own age.
+- A held report (`S.held`) keeps the day it happened and the player's words from that day.
