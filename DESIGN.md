@@ -42,7 +42,7 @@ Fonts: "Grenze Gotisch" for headings; keep the body font as it is.
 ## Pictures already in the game
 - `img/rot/`: the chosen look: `frame` (root border), `parch`, `sign`, `ribbon`, `btn btn_on` (wide button), `sq sq_on` (square button), `arch` (wolf and raven), `norns`, `label` (not used now), and golden icons `i_story i_hero i_party i_quests i_gear i_people i_family i_compass i_saga i_lore i_home i_menu i_forward i_look i_talk i_do`. Frames and buttons are used with `border-image`.
 - `img/ui/`: `logo`, `banner`, `divider`, `linen` (texture), corner knots `c_tl c_tr c_bl c_br`, `card_frame`, `button_frame`, `start_p`, `start_l` (all `.webp`)
-- `img/ic/`: menu and button icons. `img/stat/`: abilities, health, silver, XP. `img/gear/`: equipment.
+- `img/ic/`: menu and button icons. `img/stat/`: abilities, health, silver, XP. `img/gear.webp`: equipment, all in one picture.
 - `img/place/`: 36 places (set by the game in `--place`). `img/npc/`, `img/foe/`, `img/face/`, `img/av/`: people, foes, gods and heroes.
 
 ## Main parts of the page
