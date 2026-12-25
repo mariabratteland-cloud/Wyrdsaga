@@ -91,6 +91,6 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - "Royal lover" needs a hero of 18 or older (`klAge`). Under 18 the love traits use `YOUNG_TR` (`heroTraits()`, `crTraits()`); the saved hero keeps the adult text, which returns at 18.
 - `canSkip()` stops every time skip while a battle menu is open or the hero is unconscious; the Time button is hidden then.
 - A dead mother's pregnancy gets one turn in which a saved child may be reported, then the record is closed without a birth (`deadN`).
-- `ageless()` (Idunn's youth and the like) stops the body's years for that person; the 18-year rules are unchanged, so a young ageless hero stays young on purpose.
+- `ageless()` (Idunn's youth and the like) works from 18: a younger person grows up to 18 as usual (`grown()`), then stops ageing. The 18-year rules are unchanged.
 - `thorNow()` adds +2 Strength only during a fight or an attack. Outside named environments `rollFolk` uses only night and farm lore.
 - Splitting a mega trait needs one free slot; otherwise nothing changes and a message is shown.
