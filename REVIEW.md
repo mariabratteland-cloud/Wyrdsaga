@@ -83,3 +83,8 @@ Then give me ONE code block that I can copy to Claude, in English, with:
 - `pregnancy_untracked` waits in `S.held` until both ages are known; more than 30 days along counts one year back, so an 18-year-old is then left out on purpose. An unknown father may stay unknown.
 - The game master cannot declare the hero dead; only failed death saves end the hero's life. There is no "dead" field.
 - A being in the game's own UNPROVOKED ATTACK may start a mystery.
+- Every list of choices goes through `finOpts`: age, and no battle moves while the hero is unconscious (`DYING_OPTS`). While dying, no battle rules are sent.
+- `rollAttack` never starts inside a running fight and goes by `world.place`, not by talk of travelling. Everyday stories get no monster attacks unless the player set beings to high or always. The opening scene gets no extra folklore.
+- Toste leans in and the hero answers; between two who already share kisses, a hand or a light kiss may come naturally. That is wanted.
+- `giftNow`, `HULDER_YOUNG`, `ageFate` and the young part of `tosteText` hold the texts for heroes under 18.
+- After the choice in "Promised away" only the short continuation is sent (`wedNow`, `heroWed`).
