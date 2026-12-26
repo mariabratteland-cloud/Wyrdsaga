@@ -249,32 +249,32 @@ Each line starts with its line number in index.html.
 595: ['Troll-born','Half human, half troll of the mountains. +2 Strength, +1 Constitution',{STR:2,CON:1}],
 596: ['Huldrekall-born','Half human, child of a huldrekall, the hulder\'s menfolk under the hill. +2 Constitution, +1 Charisma',{CON:2,CHA:1}],
 597: ['God-blooded','Half human, child of one of the Æsir or Vanir; choose which god below. +1 Strength, +1 Wisdom, +1 Charisma',{STR:1,WIS:1,CHA:1}]];
-923: /* the Old Norse genitive of each parent name, in the game's simple spelling (Helga: Helguson, Hakon: Hakonarson) */
-924: const PAR_GEN={Bjorn:'Bjarnar',Sigurd:'Sigurdar',Hakon:'Hakonar',Ragnhild:'Ragnhildar',Astrid:'Astridar',Gudrun:'Gudrunar',Thora:'Thoru',Asa:'Asu',Helga:'Helgu'};
-925: const pickA=a=>a[Math.floor(Math.random()*a.length)];
-926: function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const fn=FOLK_NAMES[cr.folk],first=fn&&Math.random()<0.6?pickA(fn[k]||fn.nb):pickA(k!=='nb'&&Math.random()<NB_SHARE?NAMES.nb:NAMES[k]);
-927:   if(Math.random()<.5)return first+' '+pickA(BYN);
-928:   const p=pickA(PAR);return first+' '+(PAR_GEN[p]||p+'s')+(k==='woman'?'dóttir':k==='man'?'son':'bur');}
-929: const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
-930: const MOR=[['honor','Dishonorable','Honorable'],['mercy','Ruthless','Merciful'],['courage','Cowardly','Brave'],['loyalty','Treacherous','Loyal']];
-931: const mod=v=>Math.floor((v-10)/2), sg=n=>(n>=0?'+':'')+n, d=n=>1+Math.floor(Math.random()*n);
-932: const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-933: let S=null, prev=null, sample=null, db=null, me=null, busy=false, ctl=null, heirMode=null;
-934: const cr={folk:'Mortal human',klasse:'Shield-warrior',start:0,tone:new Set(['Romance','Battles']),rolls:[],traits:new Set()};
-935: const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
-936: 
-937: /* ---------- storage ---------- */
-938: const LS='wyrdsaga.saves';
-939: const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
-940: const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
-941: const lsDel=id=>{try{const a=lsAll();delete a[id];localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
-942: let cloud={};
-943: /* SAFE SAVING (Mawk 2026-12-19: a saga must never disappear until the player deletes it).
-944:    Every saga is kept in three places when possible: this browser (localStorage), a second store in the browser (IndexedDB),
-945:    and the Claude account (in Claude). Save points (manual "Save now" + one automatic every 20 moves) can be gone back to.
-946:    A backup FILE holds everything and can be loaded on any device. */
-947: const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('wyrdsaga',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
-948:  async tx(mode,f){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv');let out;const q=f(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
-949:  side(k){try{return JSON.parse(localStorage.getItem('wyrdsaga.kv.'+k)||'null')}catch(x){return null}},
+928: /* the Old Norse genitive of each parent name, in the game's simple spelling (Helga: Helguson, Hakon: Hakonarson) */
+929: const PAR_GEN={Bjorn:'Bjarnar',Sigurd:'Sigurdar',Hakon:'Hakonar',Ragnhild:'Ragnhildar',Astrid:'Astridar',Gudrun:'Gudrunar',Thora:'Thoru',Asa:'Asu',Helga:'Helgu'};
+930: const pickA=a=>a[Math.floor(Math.random()*a.length)];
+931: function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const fn=FOLK_NAMES[cr.folk],first=fn&&Math.random()<0.6?pickA(fn[k]||fn.nb):pickA(k!=='nb'&&Math.random()<NB_SHARE?NAMES.nb:NAMES[k]);
+932:   if(Math.random()<.5)return first+' '+pickA(BYN);
+933:   const p=pickA(PAR);return first+' '+(PAR_GEN[p]||p+'s')+(k==='woman'?'dóttir':k==='man'?'son':'bur');}
+934: const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
+935: const MOR=[['honor','Dishonorable','Honorable'],['mercy','Ruthless','Merciful'],['courage','Cowardly','Brave'],['loyalty','Treacherous','Loyal']];
+936: const mod=v=>Math.floor((v-10)/2), sg=n=>(n>=0?'+':'')+n, d=n=>1+Math.floor(Math.random()*n);
+937: const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+938: let S=null, prev=null, sample=null, db=null, me=null, busy=false, ctl=null, heirMode=null;
+939: const cr={folk:'Mortal human',klasse:'Shield-warrior',start:0,tone:new Set(['Romance','Battles']),rolls:[],traits:new Set()};
+940: const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
+941: 
+942: /* ---------- storage ---------- */
+943: const LS='wyrdsaga.saves';
+944: const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
+945: const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
+946: const lsDel=id=>{try{const a=lsAll();delete a[id];localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+947: let cloud={};
+948: /* SAFE SAVING (Mawk 2026-12-19: a saga must never disappear until the player deletes it).
+949:    Every saga is kept in three places when possible: this browser (localStorage), a second store in the browser (IndexedDB),
+950:    and the Claude account (in Claude). Save points (manual "Save now" + one automatic every 20 moves) can be gone back to.
+951:    A backup FILE holds everything and can be loaded on any device. */
+952: const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('wyrdsaga',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+953:  async tx(mode,f){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv');let out;const q=f(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
+954:  side(k){try{return JSON.parse(localStorage.getItem('wyrdsaga.kv.'+k)||'null')}catch(x){return null}},
 
 === END OF FILE 1 OF 4 (wednesday) ===
