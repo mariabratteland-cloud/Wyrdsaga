@@ -1,177 +1,177 @@
 WYRDSAGA REVIEW. SUNDAY, file 1 of 3. A turn from start to end: answers, health, XP, love, birth, time, death and heirs
 Each line starts with its line number in index.html.
 
-2187: /* ---------- narrator voice (the device's own speech synthesis; not available in every app) ---------- */
-2188: const DEV='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
-2189: let ttsIdx=null,ttsQ=[];
-2190: const lsg=(k,d)=>{try{return localStorage.getItem('wyrdsaga.'+k)??d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem('wyrdsaga.'+k,v)}catch(e){}};
-2191: function chunksOf(t){const ss=String(t||'').replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g)||[];const out=[];let cur='';
-2192:  for(const x of ss){if(cur&&(cur+x).length>220){out.push(cur.trim());cur=''}cur+=x}if(cur.trim())out.push(cur.trim());return out}
-2193: function ttsMark(){const b=$('#bSpeak');if(!b)return;const on=ttsIdx!=null&&ttsIdx>=0;b.classList.toggle('on',on);b.innerHTML=on?'⏹ Stop reading':'<img class="ic" src="img/ic/listen.webp" alt="">Listen'}
-2194: function ttsStop(){ttsQ=[];if(DEV)try{speechSynthesis.cancel()}catch(e){}const was=ttsIdx;ttsIdx=null;if(was!=null)ttsMark()}
-2195: function devVoices(){if(!DEV)return[];const v=speechSynthesis.getVoices();const en=v.filter(x=>/^en/i.test(x.lang));return(en.length?en:v).sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(b.localService-a.localService))}
-2196: function ttsSay(text,idx){if(!DEV)return;speechSynthesis.cancel();ttsIdx=idx;ttsMark();ttsQ=chunksOf(text);
-2197:  const name=lsg('voice',''),voice=devVoices().find(v=>v.name===name)||devVoices()[0],rate=+lsg('rate','1')||1;
-2198:  const next=()=>{if(ttsIdx!==idx)return;const t=ttsQ.shift();if(!t){ttsIdx=null;ttsMark();return}const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=rate;u.pitch=0.95;u.onend=next;u.onerror=()=>{if(ttsIdx===idx){ttsIdx=null;ttsMark()}};speechSynthesis.speak(u)};next()}
-2199: function ttsFill(){const s=$('#narrVoice');if(!s)return;const cur=lsg('voice','');s.innerHTML=devVoices().map(x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')||'<option value="">Default voice</option>'}
-2200: function speakIdx(i){const e=S&&S.log[i];if(!e)return;if(ttsIdx===i){ttsStop();return}ttsSay(String(e.t||''),i)}
-2201: const lastGm=()=>{if(!S)return-1;for(let k=S.log.length-1;k>=0;k--)if(S.log[k].w==='gm')return k;return-1};
-2202: $('#bSpeak').onclick=()=>{if(!DEV){$('#ttsHint').classList.toggle('hide');return}if(ttsIdx!=null&&ttsIdx>=0){ttsStop();return}const k=lastGm();if(k>=0)speakIdx(k)};
-2203: $('#bSpeak').classList.remove('hide');
-2204: try{if(!DEV){$('#narrNo').classList.remove('hide');$('#narrYes').classList.add('hide')}else{ttsFill();speechSynthesis.onvoiceschanged=ttsFill;
-2205:  $('#narrVoice').onchange=e=>{ttsStop();lss('voice',e.target.value)};
-2206:  const R=$('#narrRate');R.value=lsg('rate','1');R.onchange=()=>lss('rate',R.value);
-2207:  const A=$('#narrAuto');A.checked=lsg('autoread','0')==='1';A.onchange=()=>lss('autoread',A.checked?'1':'0');
-2208:  $('#narrTest').onclick=()=>{if(ttsIdx===-1){ttsStop();return}ttsSay('Hear me, traveller. The Norns have woven your thread, and the saga begins.',-1)};
-2209:  addEventListener('pagehide',ttsStop)}}catch(e){}
-2210: let skipDays=0;
-2211: const GEST=270;
-2212: function pregStage(x){const dd=Math.max(0,(S.day||0)-x.day),w=Math.floor(dd/7),m=Math.min(9,Math.floor(dd/30)+1),left=GEST-dd;return{dd,w,m,left,txt:dd+' days ('+w+' weeks), in month '+m+' of 9'+(left>0?', due in about '+Math.max(1,Math.round(left/7))+' weeks':left<-3?', OVERDUE by '+(-left)+' days':', DUE NOW')}}
-2213: /* WORD OF CHILDREN (Mawk 23.12): the game decides when a mother sends word to the father, spreads the messages out, and makes sure every birth is told.
-2214:    x.tell = days along when she tells, x.told = the father has been told, x.news = days after the due date before word of the birth arrives, x.mustN = turns the game master was told that the birth must happen */
-2215: const nm1=n=>lc(String(n||'').trim().split(/\s+/)[0]||'');
-2216: const isHeroN=n=>!!n&&(lc(String(n).trim())===lc(S.hero.name)||lc(String(n).trim())===nm1(S.hero.name));
-2217: const compOf=n=>S.party.find(p=>lc(p.name)===lc(String(n||'').trim()));
-2218: const ours=n=>isHeroN(n)||!!compOf(n);
-2219: const momHere=x=>isHeroN(x.woman)||!!compOf(x.woman)||isNear({name:x.woman});
-2220: const momDead=x=>[...(S.people||[]),...(S.party||[])].some(p=>lc(p.name)===lc(x.woman)&&/\b(dead|died|killed|slain)\b/i.test(p.status||''))||[...(S.family||[]),...(S.cfamily||[])].some(f=>lc(f.name)===lc(x.woman)&&(/^\s*(?:dead|died|fallen|killed|slain)\b/i.test(f.note||'')||/^\s*(?:dead|late)\b/i.test(f.relation||'')));
-2221: const waitsWord=x=>!x.born&&!x.told&&!isHeroN(x.woman)&&ours(x.man)&&!momDead(x);
-2222: const birthDue=x=>{const dd=pregStage(x).dd+(skipDays||0);if(skipDays&&dd>=GEST+7)return true;if(momHere(x)||!ours(x.man))return dd>=GEST+14;if(!x.news)x.news=10+d(50);if(inBattle)return false;return dd>=GEST+x.news};
-2223: function wordDue(){if(inBattle||curAttack)return [];const L=(S.preg||[]).filter(waitsWord).filter(x=>{if(!x.tell)x.tell=45+d(40);return !birthDue(x)&&pregStage(x).dd+(skipDays||0)>=x.tell}).sort((a,b)=>(momHere(b)-momHere(a))||a.day-b.day);
-2224:  if(skipDays>=30)return L.slice(0,6);if(S.wordTurn!=null&&(S.turnN||0)-S.wordTurn<3)return [];return L.slice(0,1)}
-2225: function pregLines(){const W=wordDue();dueNow=W.slice();return (S.preg||[]).filter(x=>!x.born).map(x=>{if(momDead(x)){x.deadN=(x.deadN||0)+1;return '- '+x.woman+' (who carried a child by '+x.man+') is DEAD: there is no more pregnancy to follow. ONLY if the story already showed that the child was saved, report it in births this turn; otherwise invent nothing.'}const g=pregStage(x),far=waitsWord(x)&&!momHere(x),due=birthDue(x)&&!momDead(x);let t='- '+x.woman+' is pregnant by '+x.man+': '+g.txt+(skipDays?' at the START of this time skip, '+(g.dd+skipDays)+' days at its end':'')+'; '+(x.revealed?'ALREADY KNOWN to the player (who else knows follows the story)':'NOT yet known to the player (someone in the story may have noticed, see WHO CAN TELL)');
-2226:  if(waitsWord(x))t+='; father NOT told yet';else if(x.told)t+='; father told';
-2227:  if(due){x.mustN=(x.mustN||0)+1;t+=momHere(x)||!ours(x.man)?'. THE BIRTH MUST HAPPEN THIS TURN: report it in births, and the child in family or companion_family.':'. SHE HAS GIVEN BIRTH, AND WORD OF IT MUST REACH '+x.man.toUpperCase()+' THIS TURN (see WORD OF A BIRTH): report it in births, and the child in family or companion_family.'}
-2228:  else if(W.includes(x))t+='. WORD MUST REACH '+x.man.toUpperCase()+' THIS TURN (see WORD TO THE FATHER): '+(momHere(x)?'she is here and tells him herself':'she is elsewhere, so a message or messenger arrives')+'; report it in word_of_child.';
-2229:  else if(far)t+=', no word this turn';
-2230:  else if(!x.revealed&&g.dd>=50)t+='. THIS MUST BE REVEALED TO THE PLAYER THIS TURN: say it clearly in the narration (she realises and tells, a healer or seer sees it, or word reaches the father; if she is in denial, the player must still clearly see it) and report it in pregnancy_revealed';
-2231:  if(!due&&g.dd>=GEST-10&&!far)t+='. The birth can happen any day now.';return t}).join('\n')||'(none)'}
-2232: const wordRule=()=>((S.preg||[]).some(x=>!x.born&&ours(x.man)&&!isHeroN(x.woman))?`- WORD TO THE FATHER (Mawk's rule): knowing by scent, by a healer or by guessing is NOT the same as being told. When the list says WORD MUST REACH a father, the mother or her kin tell him THIS turn. If she is here, she tells him face to face. If she is elsewhere, use what the Viking age had: a rune-stick or a spoken message carried by a trader, skipper, shepherd or paid messenger, a brother or father who has tracked him down, or talk in a harbour from someone who comes from her farm; a raven or a dream only when a being, god or seer is part of it. It must make sense how it found him (where he was last seen, whom he travelled with), and it has been days or weeks on the road. Let each woman be herself: glad, frightened, proud, ashamed, furious, practical, asking for marriage, for silver, for nothing at all, or only wanting him to know. Keep it to a few clear sentences, then go on with the scene; it must not take over the story. Give at least one option to answer (send word, silver, a gift or a promise back, or go to her). Report {"woman","to","how"} in word_of_child. A mother who is NOT marked sends no word yet.
-2233: `:'')+((S.preg||[]).some(x=>!x.born&&(ours(x.man)||ours(x.woman)))?`- WORD OF A BIRTH (Mawk's rule): every time a child of the hero or a companion is born, the player must ALWAYS be told clearly in the narration. If the father is there, show the birth briefly (no graphic detail). If the mother is elsewhere, word reaches him as above, days or weeks after: whether it is a girl or a boy, the child's name if it has one, how mother and child fare, whom it takes after, and what she wants or expects from him. Always report births with mother, child and gender (twins: one entry for each child), and add the child to family (the hero's) or companion_family (a companion's) with parents and home.`:'');
-2234: /* AGE AND CONSENT: who is a known adult. A known age counts, a word like "ancient" for gods and beings too; anything else is unknown (not adult) */
-2235: const pKey=n=>lc(String(n??'').normalize('NFKC').trim().replace(/\s+/g,' '));
-2236: /* years from an age written as text: units count (18 months = 1), a doubtful ending ("18 or younger") is no age at all */
-2237: function ageYrs(v){if(typeof v==='number')return isFinite(v)&&v>=0?Math.floor(v):null;const t=String(v??'').trim().replace(/(\d)[, ](?=\d{3}\b)/g,'$1'),m=/^(?:about|around|some|over|perhaps|~)?\s*(\d+)(?:\.\d+)?\s*(.*)$/i.exec(t);if(!m)return null;
-2238:  let n=+m[1],x=m[2].replace(/[.\s]+$/,''),u;if(u=/^[- ]?(?:(months?|mos?|moons?)|(?:weeks?|days?|nights?|hours?))\b(?:[- ]?old)?/i.exec(x)){n=u[1]?Math.floor(n/12):0;x=x.slice(u[0].length)}else x=x.replace(/^[- ]?(?:years?|yrs?|y|winters?|summers?)\b(?:[- ]?(?:old|of age))?/i,'');
-2239:  const g=/^\s*(?:-|–|to|or)\s*(\d+)\s*(?:years?(?: old)?)?$/i.exec(x);if(g)return Math.min(n,+g[1]);
-2240:  if(/\b(younger|less|under|below|almost|nearly|barely|not|soon|next|in|until|minus|months?|weeks?|days?|unknown|unsure|actually|really|possibly|maybe|perhaps|claims?|says|said|pretend\w*|lies|lying|child|kid)\b|[\d?]/i.test(x))return null;return !x||/^\s*[(,;+]/.test(x)?n:null}
-2241: /* "17 years" is stored as 17, so that it also grows with time */
-2242: const tidyAge=v=>typeof v==='string'&&/^\s*\d+[- ]*(years?|yrs?|winters?|summers?|months?|weeks?|days?)([- ]?(old|of age))?\s*$/i.test(v)?ageYrs(v)??v:v;
-2243: const KIDAGE=/\b(?:bab(?:y|ies)|infant|toddler|newborn|juvenile|underage|teen\w*|minor|kid|boy|girl|child(?! of))\b/i;
-2244: const ageN=x=>{const v=x&&x.age;if(v==null||v==='')return null;const n=ageYrs(v);if(n!=null)return n;const t=String(v).trim();if(KIDAGE.test(t))return null;return !/\d|\b(not|no|never|nearly|almost|soon|actually|really|possibly|maybe|perhaps|younger|under|un(?:known|sure|clear|certain))\b/i.test(t)&&/^(?:(?:very |an? )?(?:ancient|ageless|timeless|immortal|eternal)\b|(?:many |several |some )?(?:centuries|hundreds of (?:years|winters)|thousands of (?:years|winters))\b|(?:older than|as old as) (?:the )?(?:gods?|world|worlds|mountains?|hills?|stones?|rocks?|stars?|sea|trees?|forests?|time|memory|kings?|yggdrasil|anyone (?:can )?remembers?)\b|(?:an? )?(?:adult|grown[- ]?up|grown (?:man|woman)|grown)\s*(?:$|[(,;]))/i.test(t)?999:null};
-2245: const recsOf=(n,G=S)=>{const k=pKey(n);return k?[G.hero,...(G.party||[]),...(G.people||[]),...(G.family||[]),...(G.cfamily||[])].filter(x=>x&&(pKey(x.name)===k||(x.aka||[]).some(a=>pKey(a)===k))):[]};
-2246: const canonN=n=>{const L=recsOf(n);return L.length?String(L[0].name).trim():String(n??'').trim().replace(/\s+/g,' ')};
-2247: const KIDW=/\b(little|small|young) (boy|girl|child)|\bchild\b(?! of)|\b(infant|toddler|baby)\b/i;
-2248: const BABY=/^\s*(?:an? |the )?(?:newborn |little )?(?:infant|toddler|baby|newborn)(?:\s*$|\s+(?:boy|girl|son|daughter|child|of)\b|\s*[,;(])/i;
-2249: /* 'no' = known to be under 18, 'yes' = known adult, '' = the age is not known */
-2250: function adultOf(n){const L=recsOf(n),A=L.map(ageN);if(A.some(a=>a!=null&&a<18)||L.some(x=>ageN(x)==null&&KIDAGE.test(String(x.age??'')))||L.some(x=>ageN(x)==null&&KIDW.test((x.role||'')+' '+(x.status||''))))return 'no';/* an adult number on someone called a baby is a mistake: ask again */if(L.some(x=>BABY.test(x.role||'')))return '';return A.some(a=>a>=18)?'yes':''}
-2251: /* whose age the game master must send: people in a held report first, then family who could carry the saga on */
-2252: const agesAsk=()=>[...new Set([...(S.held||[]).flatMap(x=>[x.it.woman,x.it.man,x.it.a,x.it.b,x.it.from,x.it.to]).filter(n=>n&&!adultOf(n)),...(S.family||[]).filter(f=>ageN(f)==null&&!/\b(dead|died|late|fallen|unborn|expected|stillborn)\b/i.test([f.name,f.note,f.relation].join(' '))).map(f=>f.name)])].slice(0,6);
-2253: let dueNow=[];
-2254: /* find one entry by its text: the exact one first, else a partial match only when a single entry fits */
-2255: const bestOf=(L,f,q)=>{const k=pKey(q);if(!k)return null;const x=L.find(y=>pKey(f(y))===k);if(x!==undefined)return x;const p=L.filter(y=>{const t=pKey(f(y));return t&&(t.includes(k)||k.includes(t))});return p.length===1?p[0]:null};
-2256: /* which pregnancy a reported mother has: her full name, or one short name that can only mean her. Two different full names never match */
-2257: function pregOf(w){const k=pKey(w),A=(S.preg||[]).filter(x=>!x.born);if(!k)return null;const E=A.filter(x=>pKey(x.woman)===k||pKey(x.woman)===pKey(canonN(w)));if(E.length)return E.length===1?E[0]:null;
-2258:  const one=n=>!/\s/.test(pKey(n)),M=A.filter(x=>nm1(x.woman)===nm1(w)&&(one(w)||one(x.woman)));if(M.length!==1)return null;
-2259:  const ids=new Set([S.hero,...S.party,...S.people,...S.family,...(S.cfamily||[])].filter(x=>x&&nm1(x.name)===nm1(w)&&!one(x.name)).map(x=>pKey(x.name)));return ids.size<=1||pregStage(M[0]).dd>=GEST-30?M[0]:null}
-2260: /* a child is born: tidy the family list, make sure the child is there, and tell the player */
-2261: function bornNow(x,b0,before){const bs=[].concat(b0);x.born=true;x.told=true;const M=nm1(x.woman),mine=isHeroN(x.man)||isHeroN(x.woman),comp=compOf(x.man)||compOf(x.woman);
-2262:  /* the mother by her full name; a bare first name counts too, but "Liv Blue" is never "Liv Red" */
-2263:  const nz=t=>' '+lc(String(t||'').replace(/\([^)]*\)/g,' ')).replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ',W=nz(x.woman),bare=!/ /.test(W.trim()),hit=p=>{const t=nz(p);return t===W||t===' '+M+' '||(bare&&t.startsWith(' '+M+' '))};
-2264:  const mum=f=>!!M&&(String(f.parents||'').trim()?String(f.parents).split(/\s+and\s+|\s*&\s*|\s*[,;+]\s*/i).some(hit)||nz(f.parents).includes(W):nz(f.relation+' '+f.name).includes(W)||String((f.relation||'')+' of '+(f.name||'')).split(/\b(?:of|by|with|and)\b|['’]s\b|[,;]/i).some(hit)),unb=f=>/unborn|expected in/i.test([f.name,f.relation].join(' '));
-2265:  S.cfamily=S.cfamily||[];S.family=S.family.filter(f=>!(unb(f)&&mum(f)));S.cfamily=S.cfamily.filter(f=>!(unb(f)&&mum(f)));
-2266:  const same=(a,c)=>pKey(a)===pKey(c)||nm1(a)===nm1(c),old1=Math.max(0,Math.floor((pregStage(x).dd-GEST)/365))+1;
-2267:  /* only a new child counts: never the mother, the father, a sister or anyone too old */
-2268:  let kids=[...S.family,...S.cfamily].filter(f=>!before.has(lc(f.name))&&mum(f)&&pKey(f.name)!==pKey(x.woman)&&pKey(f.name)!==pKey(x.man)&&!/\b(sister|brother|sibling|mother|father|wife|husband|spouse|aunt|uncle|cousin|niece|nephew|betrothed|grand\w+)\b/i.test(f.relation||'')&&!(ageN(f)!=null&&ageN(f)>old1));
-2269:  /* twins and more: one report for each child */
-2270:  if(mine||comp){const free=kids.slice(),take=k=>{const i=free.indexOf(k);if(i>=0)free.splice(i,1);return i>=0},left=[];
-2271:   for(const b of bs){const n=String(b.child||'').trim();if(!n){left.push(b);continue}if(take(free.find(k=>same(k.name,n))))continue;const o=[...S.family,...S.cfamily].find(k=>pKey(k.name)===pKey(n)&&mum(k));if(o){kids.push(o);continue}left.push(b)}
-2272:   for(const b of left){if(take(free[0]))continue;const gd=/girl|woman|daughter|female/i.test(b.gender||'')?'girl':/boy|\bman|son|male/i.test(b.gender||'')?'boy':d(2)===1?'girl':'boy';
-2273:   const k={bond:0,name:String(b.child||'').trim()||(x.woman+"'s "+(gd==='girl'?'daughter':'son')+' (no name yet)'),relation:mine?(gd==='girl'?'daughter':'son'):'child of '+(comp?comp.name:x.man),gender:gd,age:Math.max(0,Math.floor((pregStage(x).dd-GEST)/365)),parents:x.woman+' and '+x.man,home:isHeroN(x.woman)||compOf(x.woman)?'With '+x.woman:'With '+x.woman+', the mother',note:''};
-2274:   if(mine)S.family.push(k);else S.cfamily.push({...k,of:comp?comp.name:x.man});kids.push(k)}}
-2275:  kids=[...new Set(kids)];
-2276:  if(mine||comp||x.revealed)S.log.push({w:'sys',t:'👶 '+x.woman+' has given birth to '+(kids.length?kids.map(k=>(/girl|woman/i.test(k.gender||'')?'a girl':/boy|\bman/i.test(k.gender||'')?'a boy':'a child')+(/no name yet/.test(k.name)?'':', '+k.name)).join(' and '):'a child')+'. The father is '+x.man+'.'})}
-2277: const isNum=v=>v!==''&&v!=null&&isFinite(Number(v));
-2278: const ageTxt=a=>a==null||a===''?'':isNum(a)?', '+esc(a)+' years':', '+esc(a);
-2279: const arr0=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];
-2280: const num=x=>{x=Number(x);return isFinite(x)?Math.round(x):0};
-2281: const lc=s=>String(s).toLowerCase();
-2282: const lastMine=()=>String(([...S.log].reverse().find(x=>x&&x.w==='me')||{}).t||'');
-2283: /* what the player answered to a proposal. Only a clear yes is a yes; when it is unclear the proposal stays open and is asked again */
-2284: const WEDW=/\b(?:marry|marries|marriage|wed|wedding|wife|husband|spouse|propos\w*|betroth\w*)\b/i;
-2285: /* has this person an open proposal to the hero? (recorded, or spoken of in the story just before the player answered) */
-2286: function askedBy(from){const h=S.hero.name,L=(S.lovers||[]).find(x=>x.asked&&[lc(x.a),lc(x.b)].includes(lc(from))&&[lc(x.a),lc(x.b)].includes(lc(h)));if(L&&!isHeroN(L.askBy||''))return true;let k=S.log.length-1;while(k>=0&&S.log[k].w!=='me')k--;for(k--;k>=0;k--)if(S.log[k].w==='gm')return WEDW.test(S.log[k].t||'');return false}
-2287: /* did the player choose to propose to this person? Never the game master on the hero's behalf */
-2288: const saysName=(t,n)=>{const e=x=>new RegExp('(^|[^\\p{L}])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?!\\p{L})','u').test(pKey(t));return [pKey(n),pKey(nm1(n))].some(x=>x.length>1&&e(x))};
-2289: function heroProposed(t,to){t=String(t||'').replace(/\[[^\]]*\]/g,' ').replace(/[\u2018\u2019]/g,"'");
-2290:  if(/\b(?:not|don't|never|refuse|won't|cannot|can't|instead of)\b/i.test(t.replace(/\bcan(?:not|'t) wait\b/gi,' ')))return false;
-2291:  if(!(/\bpropos(?:e|ing) (?:to|marriage)\b|\bpropose\W*$|\bmy proposal\b|\b(?:marry|wed) me\b|\b(?:be|become) my (?:wife|husband|spouse|betrothed)\b|\bask\w* (?:for )?[^.!?]{0,30}\bhand\b(?! with\b)|\bhand in marriage\b|\bdown on (?:one|my|a) knee\b|\boffer\w* [^.!?]{0,30}\b(?:marriage|betrothal|bride-price|mundr)\b|\b(?:want|wish|like|love) to marry\b/i.test(t)))return false;
-2292:  if(saysName(t,to)||recsOf(to).some(p=>(p.aka||[]).some(a=>saysName(t,a))))return true;
-2293:  return ![...(S.party||[]),...(S.people||[])].some(p=>p&&p.name&&saysName(t,p.name))}
-2294: function proposalSaid(t,asked=true,from=''){t=lc(String(t||'').replace(/\[[^\]]*\]/g,' ').replace(/[\u2018\u2019]/g,"'")).replace(/\bcan(?:not|'t) wait\b/g,' gladly ').replace(/\b(?:no doubt|not hesitate|without (?:a )?doubt|why not|no longer alone)\b/g,' ');
-2295:  const V='(?:accept|agree|marry|wed|say yes|become (?:his|her|their|your)|be (?:his|her|their|your))';
-2296:  if(new RegExp("\\b(?:not|don't|never|cannot|can't|won't|wouldn't|couldn't|refuse to|rather than|instead of)\\b(?:\\s+[\\w']+){0,4}?\\s+"+V+"\\b").test(t)||/\bmarry (?:someone|somebody|another|nobody|no one)\b/.test(t))return 'no';
-2297:  const no=/\b(?:no|nay|refus\w*|declin\w*|reject\w*|never|cannot|can't|won't|turn (?:\w+ ){1,3}down)\b/.test(t),later=/\b(?:more time|need time|ask for time|think (?:about|it over)|consider\w*|not yet|wait|later|maybe|perhaps|if|unless|until|some ?day)\b|\?\s*$/.test(t),
-2298:   who='(?:him|her|them|you'+(from?'|'+[...new Set([lc(from),lc(nm1(from))])].map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'):'')+')',
-2299:   /* clear by itself: the answer names the marriage */
-2300:   clear=new RegExp("\\b(?:marry|wed) "+who+"(?! off\\b)|\\b(?:become|be) (?:his|her|their|your) (?:wife|husband|spouse|betrothed)\\b|\\bhand in marriage\\b|\\b(?:yes|aye|accept\\w*|agree\\w*)\\b[^.!?;]{0,40}\\b(?:proposal|marriage|betrothal|marry|wed|offer of marriage)\\b").test(t),
-2301:   /* a short yes counts only when this person has asked */
-2302:   bare=asked&&/^\W*(?:(?:(?:i )?(?:say|tell (?:him|her|them|\w+)) )?(?:yes|aye)(?: to \w+)?|gladly|happily|of course|i (?:will|do|say i will)|(?:i )?(?:gladly |happily )?(?:accept|agree)(?: (?:him|her|them|gladly|happily))?|(?:i )?take (?:his|her|their|the) ring)\b(?:[\s,.!]*(?:(?:and |then )*(?:i )?(?:take|kiss|hug|embrace|squeeze|smile|laugh|weep|cry|say|tell (?:him|her|them)|yes|aye|gladly|happily|of course|i (?:will|do|accept)|with (?:a |all )?(?:my )?(?:\w+ )?(?:smile|laugh|joy|tears|kiss|heart))\b(?: (?:his|her|their|the|him|them|at))*(?: (?:hands?|ring|him|her|them))?))*\W*$/.test(t),yes=(clear&&!/\b(?:help|let|see|watch|make|have)\b[^.!?;,]{0,30}\b(?:marry|wed)\b/.test(t))||bare;
-2303:  return later?'later':no?(yes?'later':'no'):yes?'yes':'later'}
-2304: /* suggestions for a hero under 18 never hold courtship or marriage (saying no to one is fine) */
-2305: const onlyNo=t=>/^\W*(?:(?:politely|gently|firmly|kindly|calmly) )?(?:refuse|decline|reject|turn down|say no to|avoid|dodge|escape|flee|run from|break off)\b/i.test(t)&&!/\b(?:and|then|but|after|afterwards|before|with|to (?:marry|kiss|court|flirt|seduce|propose|get))\b|[;:,]/i.test(t);
-2306: const LOVE_OPT=/\b(?:accept (?:[\w']+ ){0,2}?(?:marriage|proposal|betrothal|courtship)|propose (?:to|marriage)|marry|betroth\w*|(?:get|getting|become|be) (?:engaged|married|wed|lovers)|engaged to|engagement|kiss\w*|flirt\w*|seduc\w*|(?:court|woo) (?:him|her|them)|sweethearts?|lovers?|make love|(?:wedding|marriage) (?:vows?|night|bed)|romances?|romantic(?:ally)?|boyfriend|girlfriend|bridegroom|newly-?weds?|(?:become|be) (?:his|her|their|my|your|[\w']+s) (?:wife|husband|spouse|bride|groom))\b/i,
-2307:  BED_OPT=/\b(?:[Ss]leep|[Ll]ie|[Ss]pend the night) with\b|\b[Ss]hare (?:a|the|your|his|her|their) (?:bed|furs)\b|\b(?:[Cc]ourt|[Ww]oo) (?=[A-ZÁÐÉÍÓÚÝÞÆÖØ])/;
-2308: /* a grown hero is never offered love with someone known to be under 18: the first name after the word of love decides, else the last name before it; with no name at all, the only known person present */
-2309: function youngAim(t){let m=LOVE_OPT.exec(t);const b=BED_OPT.exec(t);if(b&&(!m||b.index<m.index))m=b;if(!m||onlyNo(t)||/^\W*(?:refuse|decline) to (?:marry|kiss|court|flirt|seduce|wed)\b[^;:,]*$/i.test(t)&&!/\b(?:and|then|but)\b/i.test(t))return '';
-2310:  const P=[...(S.party||[]),...(S.people||[]),...(S.family||[]),...(S.cfamily||[])].filter(p=>p&&p.name),H=[];
-2311:  for(const p of P)for(const n of new Set([p.name,String(p.name).split(' ')[0],...(Array.isArray(p.aka)?p.aka:[])]))if(n&&String(n).length>1){const r=new RegExp('(^|[^\\p{L}])'+String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu');let x;while((x=r.exec(t)))H.push({i:x.index+x[1].length,e:r.lastIndex,p})}
-2312:  H.sort((a,b)=>a.i-b.i||b.e-a.e);const no=h=>adultOf(h.p.name)==='no',A=H.filter(h=>h.i>=m.index),B=H.filter(h=>h.i<m.index);let hit=null;
-2313:  if(A.length){let e=-1;for(const h of A){if(h.i<e)continue;if(e>=0&&!/^(?:\s*,|\s*&|\s*,?\s*(?:and|or))\s*$/i.test(t.slice(e,h.i)))break;if(no(h)){hit=h;break}e=h.e}}
-2314:  else if(B.length){if(no(B[B.length-1]))hit=B[B.length-1]}
-2315:  else if(/\b(?:him|her|them|his|their)\b/i.test(t)){const near=P.filter(isNear);if(near.length&&near.every(p=>adultOf(p.name)==='no'))hit={p:near[0]}}
-2316:  return hit?hit.p.name:''}
-2317: const ageSafe=L=>heroAdult()?(Array.isArray(L)?L.map(o=>{const n=youngAim(optT(o));if(!n)return o;const t='Talk with '+n+' as a friend';return typeof o==='string'?t:{...o,t}}):L):(L||[]).filter(o=>{const t=optT(o);return !LOVE_OPT.test(t)&&!BED_OPT.test(t)||onlyNo(t)});
-2318: let badData=0,badId=null;
-2319: function apply(text,d20){
-2320:   if(badId!==S.id){badId=S.id;badData=0}
-2321:   let i=text.indexOf('@@@'),cut=3;if(i<0){cut=0;const e=text.lastIndexOf('}');let k=e;while(k>0&&(k=text.lastIndexOf('{',k-1))>=0){if(k===0||/\n\s*(```[a-z]*\s*)?$/.test(text.slice(Math.max(0,k-16),k))){try{JSON.parse(text.slice(k,e+1));i=k;const f=text.lastIndexOf('```',k);if(f>=0&&f>k-16)i=f;break}catch(_){}}}}
-2322:   const story=(i<0?text:text.slice(0,i)).trim();let j={};
-2323:   if(i>=0){const raw=text.slice(i+cut),a=raw.indexOf('{'),b=raw.lastIndexOf('}');const jp=t=>{try{const x=JSON.parse(t);return x&&typeof x==='object'&&!Array.isArray(x)?x:null}catch(e){return null}},t=raw.slice(a,b+1);j=(a>=0&&b>a)&&(jp(t)||jp(t.replace(/,\s*([}\]])/g,'$1'))||jp(t.replace(/[\u0000-\u001f]+/g,' ').replace(/,\s*([}\]])/g,'$1')))||null;
-2324:    /* the data was started but is broken: undo the turn. If it happens three times in a row, keep the story, so nobody gets stuck */
-2325:    if(!j&&a>=0){if(skipDays>0||++badData<3)throw {code:'cut'};S.log.push({w:'sys',t:'The game master could not send the changes of this move (health, silver, people). The story goes on.'})}badData=0}
-2326:   /* a long time skip without its data would lose a year of changes: undo it and let the player try again */
-2327:   if(!j||!Object.keys(j).length){if(skipDays>0)throw {code:'cut'};j={}}
-2328:   if(i<0)badData=0;
-2329:   const h=S.hero,e={w:'gm',t:story};
-2330:   const pick=(a,b,adv)=>adv==='advantage'?Math.max(a,b):adv==='disadvantage'?Math.min(a,b):a;
-2331:   const advOf=x=>x==='advantage'||x==='disadvantage'?x:null;
-2332:   e.rs=[];
-2333:   const cat0=(st,a)=>catAdv(st,advOf(a)),r=j.roll,thor=!!r&&r.stat==='STR'&&thorNow();if(r&&r.stat&&heroMod(h,r.stat)!=null){const adv=cat0(r.stat,r.adv);e.rs.push({what:String(r.what||'Roll'),stat:r.stat,dc:num(r.dc)||12,d:pick(d20[0],d20[1],adv),dice:adv?[d20[0],d20[1]]:null,adv,m:(thor?mod(num(h.stats.STR)+2):heroMod(h,r.stat))+(r.gift&&giftOf(h.folk)?1:0),tr:[catTag(r.stat),thor?"Thor's might":'',r.trait?String(r.trait).slice(0,40):'',r.gift&&giftOf(h.folk)?giftOf(h.folk)[0].split(' (')[0]+' +1':''].filter(Boolean).join(' · ')})}
-2334:   /* the cheat also holds when only the game master's words show that it was a charm roll */
-2335:   if(!inBattle&&r&&(S.cheats||{}).charm)for(const x of e.rs)if(x.stat==='CHA'&&allure(x.what)){x.d=20;if(x.dice)x.dice=[20,20]}
-2336:   const pc=j.perception;if(pc&&pc.what){const adv=cat0('PER',pc.adv);e.rs.push({who:'Perception (background)',what:String(pc.what),stat:'PER',dc:num(pc.dc)||13,d:pick(d20[3],d20[1],adv),dice:adv?[d20[3],d20[1]]:null,adv,m:skB(h,'PER')+(pc.gift&&giftOf(h.folk)?1:0),tr:[catTag('PER'),pc.trait?String(pc.trait).slice(0,40):'',pc.gift&&giftOf(h.folk)?giftOf(h.folk)[0].split(' (')[0]+' +1':''].filter(Boolean).join(' · ')})}
-2337:   const party0=S.party.slice();
-2338:   for(const pr of Array.isArray(j.party_rolls)?j.party_rolls:[]){if(!pr||!pr.name||![...STATS,...SKILLS].some(([k])=>k===pr.stat))continue;let i=party0.findIndex(x=>lc(x.name)===lc(pr.name));const pm=party0[i]||(Array.isArray(j.party)?j.party.find(x=>x&&lc(x.name)===lc(pr.name)):null);if(!pm)continue;const a=i>=0?d20[4+i*2]:d(20),b=i>=0?d20[5+i*2]:d(20),adv=cat0(pr.stat,pr.adv);const sk=SKILLS.find(x=>x[0]===pr.stat);const m=sk?(pm.skills&&pm.skills[pr.stat]!=null?num(pm.skills[pr.stat]):mod(num(pm.stats&&pm.stats[sk[2]])||10)):mod(num(pm.stats&&pm.stats[pr.stat])||10);e.rs.push({who:String(pm.name),what:String(pr.what||'Roll'),stat:pr.stat,dc:num(pr.dc)||12,d:pick(a,b,adv),dice:adv?[a,b]:null,adv,m,tr:[catTag(pr.stat),pr.trait?String(pr.trait).slice(0,40):''].filter(Boolean).join(' · ')})}
-2339:   S.secrets=S.secrets||[];
-2340:   for(const x of arr0(j.secrets_revealed)){const o=bestOf(S.secrets,y=>y,x);if(o!=null)S.secrets=S.secrets.filter(y=>y!==o)}
-2341:   S.secrets.push(...arr0(j.secrets));if(S.secrets.length>30)S.secrets=S.secrets.slice(-30);
-2342:   h.maxHp=Math.max(1,h.maxHp+num(j.maxHp));h.hp=Math.max(0,Math.min(h.maxHp,h.hp+wound(num(j.hp))));
-2343:   /* a stable hero who is hurt again is dying again */
-2344:   if(S.dying&&S.dying.stable&&h.hp<=0&&num(j.hp)<0){S.dying={s:0,f:0};S.log.push({w:'sys',t:'💀 '+h.name+' is hurt again and no longer stable: death saves start anew.'})}
-2345:   /* a companion stops the bleeding: a WIS roll of 10+ (this turn's own die) ends the death saves without giving health */
-2346:   if(S.dying&&!S.dying.stable&&h.hp<=0&&j.stabilize){const w=lc(String((j.stabilize&&j.stabilize.who)||j.stabilize)),x=dsRoll===20?null:e.rs.find(x=>x.who&&lc(x.who)===w&&x.stat==='WIS'&&/stabil|sta(u)?nch|bleed|blood|heal|tend|treat|wound|bandag|bind|save|breath|reviv/i.test(x.what));
-2347:    if(x){x.dc=10;if(x.d===20||(x.d!==1&&x.d+x.m>=10)){S.dying.stable=true;S.log.push({w:'sys',t:'🌿 '+x.who+' stops the bleeding: '+h.name+' is stable, but still unconscious.'})}}}
-2348:   if(S.dying&&!S.dying.stable&&dsRoll&&h.hp<=0){const r=dsRoll,dy=S.dying;let t;if(r===20){h.hp=1;S.dying=null;t='Death save: 20! '+h.name+' gasps back to life with 1 health.'}else{const need=diff().save;if(r>=need)dy.s++;else dy.f+=(r===1?2:1);t='Death save: '+r+(r>=need?' (success)':' (failure)')+' · successes '+dy.s+'/3 · failures '+Math.min(3,dy.f)+'/3';if(dy.f>=3&&!(S.cheats&&S.cheats.immortal)){S.dead=true;t+=' · '+h.name+' has died.'}else if(dy.s>=3){dy.stable=true;t+=' · '+h.name+' is stable, but still unconscious.'}}S.log.push({w:'sys',t:'💀 '+t})}
-2349:   if(h.hp>0)S.dying=null;else if(!S.dying&&!S.dead&&!(S.cheats&&S.cheats.immortal)){S.dying={s:0,f:0};S.log.push({w:'sys',t:'💀 '+h.name+' falls, unconscious and dying. Death saves are rolled each turn until help comes: 3 successes and you are stable, 3 failures and you die.'})}
-2350:   dsRoll=0;h.silver=Math.max(0,h.silver+num(j.silver));const xpRaw=Math.max(0,num(j.xp));if(S.xpRaw==null)S.xpRaw=xpTotal(h.level)+(h.xp||0);S.xpRaw+=xpRaw;const xpGain=xpRaw*({'2':2,'5':5,'10':10}[String(lvl('xpboost'))]||1);h.xp+=xpGain;
-2351:   if(isNum(j.age)&&num(j.age)>0)h.age=num(j.age)>num(h.age)?grown(h.name,h.age,Math.floor(num(j.age))-num(h.age)):Math.floor(Number(j.age));
-2352:   catApply(j,e,story);if(curPesta&&/\b(?:broom|rake)/i.test(story))S.pesta=true;curPesta=false;
-2353:   const ban=[];if(j.event)ban.push(String(j.event));
-2354:   let lvUps=0;while(h.xp>=h.level*100){lvUps++;h.xp-=h.level*100;h.level++;if(h.level%5===0)ban.push('⭐ A new ability point to spend (Hero card)');const g=Math.max(1,Math.ceil(KL[h.klasse].hd/2)+1+mod(h.stats.CON));h.maxHp+=g;if(h.hp>0)h.hp=Math.min(h.maxHp,h.hp+g);ban.push('Level '+h.level+'! +'+g+' max health')}
-2355:   if(ban.length)e.b=ban.join(' · ');
-2356:   const arr=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];
-2357:   S.items.push(...arr(j.gear_add));
-2358:   for(const t of arr(j.gear_remove)){let k=S.items.findIndex(x=>lc(x)===lc(t));if(k<0)k=S.items.findIndex(x=>lc(x).includes(lc(t)));if(k>=0)S.items.splice(k,1)}
+2189: /* ---------- narrator voice (the device's own speech synthesis; not available in every app) ---------- */
+2190: const DEV='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+2191: let ttsIdx=null,ttsQ=[];
+2192: const lsg=(k,d)=>{try{return localStorage.getItem('wyrdsaga.'+k)??d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem('wyrdsaga.'+k,v)}catch(e){}};
+2193: function chunksOf(t){const ss=String(t||'').replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g)||[];const out=[];let cur='';
+2194:  for(const x of ss){if(cur&&(cur+x).length>220){out.push(cur.trim());cur=''}cur+=x}if(cur.trim())out.push(cur.trim());return out}
+2195: function ttsMark(){const b=$('#bSpeak');if(!b)return;const on=ttsIdx!=null&&ttsIdx>=0;b.classList.toggle('on',on);b.innerHTML=on?'⏹ Stop reading':'<img class="ic" src="img/ic/listen.webp" alt="">Listen'}
+2196: function ttsStop(){ttsQ=[];if(DEV)try{speechSynthesis.cancel()}catch(e){}const was=ttsIdx;ttsIdx=null;if(was!=null)ttsMark()}
+2197: function devVoices(){if(!DEV)return[];const v=speechSynthesis.getVoices();const en=v.filter(x=>/^en/i.test(x.lang));return(en.length?en:v).sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(b.localService-a.localService))}
+2198: function ttsSay(text,idx){if(!DEV)return;speechSynthesis.cancel();ttsIdx=idx;ttsMark();ttsQ=chunksOf(text);
+2199:  const name=lsg('voice',''),voice=devVoices().find(v=>v.name===name)||devVoices()[0],rate=+lsg('rate','1')||1;
+2200:  const next=()=>{if(ttsIdx!==idx)return;const t=ttsQ.shift();if(!t){ttsIdx=null;ttsMark();return}const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=rate;u.pitch=0.95;u.onend=next;u.onerror=()=>{if(ttsIdx===idx){ttsIdx=null;ttsMark()}};speechSynthesis.speak(u)};next()}
+2201: function ttsFill(){const s=$('#narrVoice');if(!s)return;const cur=lsg('voice','');s.innerHTML=devVoices().map(x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')||'<option value="">Default voice</option>'}
+2202: function speakIdx(i){const e=S&&S.log[i];if(!e)return;if(ttsIdx===i){ttsStop();return}ttsSay(String(e.t||''),i)}
+2203: const lastGm=()=>{if(!S)return-1;for(let k=S.log.length-1;k>=0;k--)if(S.log[k].w==='gm')return k;return-1};
+2204: $('#bSpeak').onclick=()=>{if(!DEV){$('#ttsHint').classList.toggle('hide');return}if(ttsIdx!=null&&ttsIdx>=0){ttsStop();return}const k=lastGm();if(k>=0)speakIdx(k)};
+2205: $('#bSpeak').classList.remove('hide');
+2206: try{if(!DEV){$('#narrNo').classList.remove('hide');$('#narrYes').classList.add('hide')}else{ttsFill();speechSynthesis.onvoiceschanged=ttsFill;
+2207:  $('#narrVoice').onchange=e=>{ttsStop();lss('voice',e.target.value)};
+2208:  const R=$('#narrRate');R.value=lsg('rate','1');R.onchange=()=>lss('rate',R.value);
+2209:  const A=$('#narrAuto');A.checked=lsg('autoread','0')==='1';A.onchange=()=>lss('autoread',A.checked?'1':'0');
+2210:  $('#narrTest').onclick=()=>{if(ttsIdx===-1){ttsStop();return}ttsSay('Hear me, traveller. The Norns have woven your thread, and the saga begins.',-1)};
+2211:  addEventListener('pagehide',ttsStop)}}catch(e){}
+2212: let skipDays=0;
+2213: const GEST=270;
+2214: function pregStage(x){const dd=Math.max(0,(S.day||0)-x.day),w=Math.floor(dd/7),m=Math.min(9,Math.floor(dd/30)+1),left=GEST-dd;return{dd,w,m,left,txt:dd+' days ('+w+' weeks), in month '+m+' of 9'+(left>0?', due in about '+Math.max(1,Math.round(left/7))+' weeks':left<-3?', OVERDUE by '+(-left)+' days':', DUE NOW')}}
+2215: /* WORD OF CHILDREN (Mawk 23.12): the game decides when a mother sends word to the father, spreads the messages out, and makes sure every birth is told.
+2216:    x.tell = days along when she tells, x.told = the father has been told, x.news = days after the due date before word of the birth arrives, x.mustN = turns the game master was told that the birth must happen */
+2217: const nm1=n=>lc(String(n||'').trim().split(/\s+/)[0]||'');
+2218: const isHeroN=n=>!!n&&(lc(String(n).trim())===lc(S.hero.name)||lc(String(n).trim())===nm1(S.hero.name));
+2219: const compOf=n=>S.party.find(p=>lc(p.name)===lc(String(n||'').trim()));
+2220: const ours=n=>isHeroN(n)||!!compOf(n);
+2221: const momHere=x=>isHeroN(x.woman)||!!compOf(x.woman)||isNear({name:x.woman});
+2222: const momDead=x=>[...(S.people||[]),...(S.party||[])].some(p=>lc(p.name)===lc(x.woman)&&/\b(dead|died|killed|slain)\b/i.test(p.status||''))||[...(S.family||[]),...(S.cfamily||[])].some(f=>lc(f.name)===lc(x.woman)&&(/^\s*(?:dead|died|fallen|killed|slain)\b/i.test(f.note||'')||/^\s*(?:dead|late)\b/i.test(f.relation||'')));
+2223: const waitsWord=x=>!x.born&&!x.told&&!isHeroN(x.woman)&&ours(x.man)&&!momDead(x);
+2224: const birthDue=x=>{const dd=pregStage(x).dd+(skipDays||0);if(skipDays&&dd>=GEST+7)return true;if(momHere(x)||!ours(x.man))return dd>=GEST+14;if(!x.news)x.news=10+d(50);if(inBattle)return false;return dd>=GEST+x.news};
+2225: function wordDue(){if(inBattle||curAttack)return [];const L=(S.preg||[]).filter(waitsWord).filter(x=>{if(!x.tell)x.tell=45+d(40);return !birthDue(x)&&pregStage(x).dd+(skipDays||0)>=x.tell}).sort((a,b)=>(momHere(b)-momHere(a))||a.day-b.day);
+2226:  if(skipDays>=30)return L.slice(0,6);if(S.wordTurn!=null&&(S.turnN||0)-S.wordTurn<3)return [];return L.slice(0,1)}
+2227: function pregLines(){const W=wordDue();dueNow=W.slice();return (S.preg||[]).filter(x=>!x.born).map(x=>{if(momDead(x)){x.deadN=(x.deadN||0)+1;return '- '+x.woman+' (who carried a child by '+x.man+') is DEAD: there is no more pregnancy to follow. ONLY if the story already showed that the child was saved, report it in births this turn; otherwise invent nothing.'}const g=pregStage(x),far=waitsWord(x)&&!momHere(x),due=birthDue(x)&&!momDead(x);let t='- '+x.woman+' is pregnant by '+x.man+': '+g.txt+(skipDays?' at the START of this time skip, '+(g.dd+skipDays)+' days at its end':'')+'; '+(x.revealed?'ALREADY KNOWN to the player (who else knows follows the story)':'NOT yet known to the player (someone in the story may have noticed, see WHO CAN TELL)');
+2228:  if(waitsWord(x))t+='; father NOT told yet';else if(x.told)t+='; father told';
+2229:  if(due){x.mustN=(x.mustN||0)+1;t+=momHere(x)||!ours(x.man)?'. THE BIRTH MUST HAPPEN THIS TURN: report it in births, and the child in family or companion_family.':'. SHE HAS GIVEN BIRTH, AND WORD OF IT MUST REACH '+x.man.toUpperCase()+' THIS TURN (see WORD OF A BIRTH): report it in births, and the child in family or companion_family.'}
+2230:  else if(W.includes(x))t+='. WORD MUST REACH '+x.man.toUpperCase()+' THIS TURN (see WORD TO THE FATHER): '+(momHere(x)?'she is here and tells him herself':'she is elsewhere, so a message or messenger arrives')+'; report it in word_of_child.';
+2231:  else if(far)t+=', no word this turn';
+2232:  else if(!x.revealed&&g.dd>=50)t+='. THIS MUST BE REVEALED TO THE PLAYER THIS TURN: say it clearly in the narration (she realises and tells, a healer or seer sees it, or word reaches the father; if she is in denial, the player must still clearly see it) and report it in pregnancy_revealed';
+2233:  if(!due&&g.dd>=GEST-10&&!far)t+='. The birth can happen any day now.';return t}).join('\n')||'(none)'}
+2234: const wordRule=()=>((S.preg||[]).some(x=>!x.born&&ours(x.man)&&!isHeroN(x.woman))?`- WORD TO THE FATHER (Mawk's rule): knowing by scent, by a healer or by guessing is NOT the same as being told. When the list says WORD MUST REACH a father, the mother or her kin tell him THIS turn. If she is here, she tells him face to face. If she is elsewhere, use what the Viking age had: a rune-stick or a spoken message carried by a trader, skipper, shepherd or paid messenger, a brother or father who has tracked him down, or talk in a harbour from someone who comes from her farm; a raven or a dream only when a being, god or seer is part of it. It must make sense how it found him (where he was last seen, whom he travelled with), and it has been days or weeks on the road. Let each woman be herself: glad, frightened, proud, ashamed, furious, practical, asking for marriage, for silver, for nothing at all, or only wanting him to know. Keep it to a few clear sentences, then go on with the scene; it must not take over the story. Give at least one option to answer (send word, silver, a gift or a promise back, or go to her). Report {"woman","to","how"} in word_of_child. A mother who is NOT marked sends no word yet.
+2235: `:'')+((S.preg||[]).some(x=>!x.born&&(ours(x.man)||ours(x.woman)))?`- WORD OF A BIRTH (Mawk's rule): every time a child of the hero or a companion is born, the player must ALWAYS be told clearly in the narration. If the father is there, show the birth briefly (no graphic detail). If the mother is elsewhere, word reaches him as above, days or weeks after: whether it is a girl or a boy, the child's name if it has one, how mother and child fare, whom it takes after, and what she wants or expects from him. Always report births with mother, child and gender (twins: one entry for each child), and add the child to family (the hero's) or companion_family (a companion's) with parents and home.`:'');
+2236: /* AGE AND CONSENT: who is a known adult. A known age counts, a word like "ancient" for gods and beings too; anything else is unknown (not adult) */
+2237: const pKey=n=>lc(String(n??'').normalize('NFKC').trim().replace(/\s+/g,' '));
+2238: /* years from an age written as text: units count (18 months = 1), a doubtful ending ("18 or younger") is no age at all */
+2239: function ageYrs(v){if(typeof v==='number')return isFinite(v)&&v>=0?Math.floor(v):null;const t=String(v??'').trim().replace(/(\d)[, ](?=\d{3}\b)/g,'$1'),m=/^(?:about|around|some|over|perhaps|~)?\s*(\d+)(?:\.\d+)?\s*(.*)$/i.exec(t);if(!m)return null;
+2240:  let n=+m[1],x=m[2].replace(/[.\s]+$/,''),u;if(u=/^[- ]?(?:(months?|mos?|moons?)|(?:weeks?|days?|nights?|hours?))\b(?:[- ]?old)?/i.exec(x)){n=u[1]?Math.floor(n/12):0;x=x.slice(u[0].length)}else x=x.replace(/^[- ]?(?:years?|yrs?|y|winters?|summers?)\b(?:[- ]?(?:old|of age))?/i,'');
+2241:  const g=/^\s*(?:-|–|to|or)\s*(\d+)\s*(?:years?(?: old)?)?$/i.exec(x);if(g)return Math.min(n,+g[1]);
+2242:  if(/\b(younger|less|under|below|almost|nearly|barely|not|soon|next|in|until|minus|months?|weeks?|days?|unknown|unsure|actually|really|possibly|maybe|perhaps|claims?|says|said|pretend\w*|lies|lying|child|kid)\b|[\d?]/i.test(x))return null;return !x||/^\s*[(,;+]/.test(x)?n:null}
+2243: /* "17 years" is stored as 17, so that it also grows with time */
+2244: const tidyAge=v=>typeof v==='string'&&/^\s*\d+[- ]*(years?|yrs?|winters?|summers?|months?|weeks?|days?)([- ]?(old|of age))?\s*$/i.test(v)?ageYrs(v)??v:v;
+2245: const KIDAGE=/\b(?:bab(?:y|ies)|infant|toddler|newborn|juvenile|underage|teen\w*|minor|kid|boy|girl|child(?! of))\b/i;
+2246: const ageN=x=>{const v=x&&x.age;if(v==null||v==='')return null;const n=ageYrs(v);if(n!=null)return n;const t=String(v).trim();if(KIDAGE.test(t))return null;return !/\d|\b(not|no|never|nearly|almost|soon|actually|really|possibly|maybe|perhaps|younger|under|un(?:known|sure|clear|certain))\b/i.test(t)&&/^(?:(?:very |an? )?(?:ancient|ageless|timeless|immortal|eternal)\b|(?:many |several |some )?(?:centuries|hundreds of (?:years|winters)|thousands of (?:years|winters))\b|(?:older than|as old as) (?:the )?(?:gods?|world|worlds|mountains?|hills?|stones?|rocks?|stars?|sea|trees?|forests?|time|memory|kings?|yggdrasil|anyone (?:can )?remembers?)\b|(?:an? )?(?:adult|grown[- ]?up|grown (?:man|woman)|grown)\s*(?:$|[(,;]))/i.test(t)?999:null};
+2247: const recsOf=(n,G=S)=>{const k=pKey(n);return k?[G.hero,...(G.party||[]),...(G.people||[]),...(G.family||[]),...(G.cfamily||[])].filter(x=>x&&(pKey(x.name)===k||(x.aka||[]).some(a=>pKey(a)===k))):[]};
+2248: const canonN=n=>{const L=recsOf(n);return L.length?String(L[0].name).trim():String(n??'').trim().replace(/\s+/g,' ')};
+2249: const KIDW=/\b(little|small|young) (boy|girl|child)|\bchild\b(?! of)|\b(infant|toddler|baby)\b/i;
+2250: const BABY=/^\s*(?:an? |the )?(?:newborn |little )?(?:infant|toddler|baby|newborn)(?:\s*$|\s+(?:boy|girl|son|daughter|child|of)\b|\s*[,;(])/i;
+2251: /* 'no' = known to be under 18, 'yes' = known adult, '' = the age is not known */
+2252: function adultOf(n){const L=recsOf(n),A=L.map(ageN);if(A.some(a=>a!=null&&a<18)||L.some(x=>ageN(x)==null&&KIDAGE.test(String(x.age??'')))||L.some(x=>ageN(x)==null&&KIDW.test((x.role||'')+' '+(x.status||''))))return 'no';/* an adult number on someone called a baby is a mistake: ask again */if(L.some(x=>BABY.test(x.role||'')))return '';return A.some(a=>a>=18)?'yes':''}
+2253: /* whose age the game master must send: people in a held report first, then family who could carry the saga on */
+2254: const agesAsk=()=>[...new Set([...(S.held||[]).flatMap(x=>[x.it.woman,x.it.man,x.it.a,x.it.b,x.it.from,x.it.to]).filter(n=>n&&!adultOf(n)),...(S.family||[]).filter(f=>ageN(f)==null&&!/\b(dead|died|late|fallen|unborn|expected|stillborn)\b/i.test([f.name,f.note,f.relation].join(' '))).map(f=>f.name)])].slice(0,6);
+2255: let dueNow=[];
+2256: /* find one entry by its text: the exact one first, else a partial match only when a single entry fits */
+2257: const bestOf=(L,f,q)=>{const k=pKey(q);if(!k)return null;const x=L.find(y=>pKey(f(y))===k);if(x!==undefined)return x;const p=L.filter(y=>{const t=pKey(f(y));return t&&(t.includes(k)||k.includes(t))});return p.length===1?p[0]:null};
+2258: /* which pregnancy a reported mother has: her full name, or one short name that can only mean her. Two different full names never match */
+2259: function pregOf(w){const k=pKey(w),A=(S.preg||[]).filter(x=>!x.born);if(!k)return null;const E=A.filter(x=>pKey(x.woman)===k||pKey(x.woman)===pKey(canonN(w)));if(E.length)return E.length===1?E[0]:null;
+2260:  const one=n=>!/\s/.test(pKey(n)),M=A.filter(x=>nm1(x.woman)===nm1(w)&&(one(w)||one(x.woman)));if(M.length!==1)return null;
+2261:  const ids=new Set([S.hero,...S.party,...S.people,...S.family,...(S.cfamily||[])].filter(x=>x&&nm1(x.name)===nm1(w)&&!one(x.name)).map(x=>pKey(x.name)));return ids.size<=1||pregStage(M[0]).dd>=GEST-30?M[0]:null}
+2262: /* a child is born: tidy the family list, make sure the child is there, and tell the player */
+2263: function bornNow(x,b0,before){const bs=[].concat(b0);x.born=true;x.told=true;const M=nm1(x.woman),mine=isHeroN(x.man)||isHeroN(x.woman),comp=compOf(x.man)||compOf(x.woman);
+2264:  /* the mother by her full name; a bare first name counts too, but "Liv Blue" is never "Liv Red" */
+2265:  const nz=t=>' '+lc(String(t||'').replace(/\([^)]*\)/g,' ')).replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ',W=nz(x.woman),bare=!/ /.test(W.trim()),hit=p=>{const t=nz(p);return t===W||t===' '+M+' '||(bare&&t.startsWith(' '+M+' '))};
+2266:  const mum=f=>!!M&&(String(f.parents||'').trim()?String(f.parents).split(/\s+and\s+|\s*&\s*|\s*[,;+]\s*/i).some(hit)||nz(f.parents).includes(W):nz(f.relation+' '+f.name).includes(W)||String((f.relation||'')+' of '+(f.name||'')).split(/\b(?:of|by|with|and)\b|['’]s\b|[,;]/i).some(hit)),unb=f=>/unborn|expected in/i.test([f.name,f.relation].join(' '));
+2267:  S.cfamily=S.cfamily||[];S.family=S.family.filter(f=>!(unb(f)&&mum(f)));S.cfamily=S.cfamily.filter(f=>!(unb(f)&&mum(f)));
+2268:  const same=(a,c)=>pKey(a)===pKey(c)||nm1(a)===nm1(c),old1=Math.max(0,Math.floor((pregStage(x).dd-GEST)/365))+1;
+2269:  /* only a new child counts: never the mother, the father, a sister or anyone too old */
+2270:  let kids=[...S.family,...S.cfamily].filter(f=>!before.has(lc(f.name))&&mum(f)&&pKey(f.name)!==pKey(x.woman)&&pKey(f.name)!==pKey(x.man)&&!/\b(sister|brother|sibling|mother|father|wife|husband|spouse|aunt|uncle|cousin|niece|nephew|betrothed|grand\w+)\b/i.test(f.relation||'')&&!(ageN(f)!=null&&ageN(f)>old1));
+2271:  /* twins and more: one report for each child */
+2272:  if(mine||comp){const free=kids.slice(),take=k=>{const i=free.indexOf(k);if(i>=0)free.splice(i,1);return i>=0},left=[];
+2273:   for(const b of bs){const n=String(b.child||'').trim();if(!n){left.push(b);continue}if(take(free.find(k=>same(k.name,n))))continue;const o=[...S.family,...S.cfamily].find(k=>pKey(k.name)===pKey(n)&&mum(k));if(o){kids.push(o);continue}left.push(b)}
+2274:   for(const b of left){if(take(free[0]))continue;const gd=/girl|woman|daughter|female/i.test(b.gender||'')?'girl':/boy|\bman|son|male/i.test(b.gender||'')?'boy':d(2)===1?'girl':'boy';
+2275:   const k={bond:0,name:String(b.child||'').trim()||(x.woman+"'s "+(gd==='girl'?'daughter':'son')+' (no name yet)'),relation:mine?(gd==='girl'?'daughter':'son'):'child of '+(comp?comp.name:x.man),gender:gd,age:Math.max(0,Math.floor((pregStage(x).dd-GEST)/365)),parents:x.woman+' and '+x.man,home:isHeroN(x.woman)||compOf(x.woman)?'With '+x.woman:'With '+x.woman+', the mother',note:''};
+2276:   if(mine)S.family.push(k);else S.cfamily.push({...k,of:comp?comp.name:x.man});kids.push(k)}}
+2277:  kids=[...new Set(kids)];
+2278:  if(mine||comp||x.revealed)S.log.push({w:'sys',t:'👶 '+x.woman+' has given birth to '+(kids.length?kids.map(k=>(/girl|woman/i.test(k.gender||'')?'a girl':/boy|\bman/i.test(k.gender||'')?'a boy':'a child')+(/no name yet/.test(k.name)?'':', '+k.name)).join(' and '):'a child')+'. The father is '+x.man+'.'})}
+2279: const isNum=v=>v!==''&&v!=null&&isFinite(Number(v));
+2280: const ageTxt=a=>a==null||a===''?'':isNum(a)?', '+esc(a)+' years':', '+esc(a);
+2281: const arr0=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];
+2282: const num=x=>{x=Number(x);return isFinite(x)?Math.round(x):0};
+2283: const lc=s=>String(s).toLowerCase();
+2284: const lastMine=()=>String(([...S.log].reverse().find(x=>x&&x.w==='me')||{}).t||'');
+2285: /* what the player answered to a proposal. Only a clear yes is a yes; when it is unclear the proposal stays open and is asked again */
+2286: const WEDW=/\b(?:marry|marries|marriage|wed|wedding|wife|husband|spouse|propos\w*|betroth\w*)\b/i;
+2287: /* has this person an open proposal to the hero? (recorded, or spoken of in the story just before the player answered) */
+2288: function askedBy(from){const h=S.hero.name,L=(S.lovers||[]).find(x=>x.asked&&[lc(x.a),lc(x.b)].includes(lc(from))&&[lc(x.a),lc(x.b)].includes(lc(h)));if(L&&!isHeroN(L.askBy||''))return true;let k=S.log.length-1;while(k>=0&&S.log[k].w!=='me')k--;for(k--;k>=0;k--)if(S.log[k].w==='gm')return WEDW.test(S.log[k].t||'');return false}
+2289: /* did the player choose to propose to this person? Never the game master on the hero's behalf */
+2290: const saysName=(t,n)=>{const e=x=>new RegExp('(^|[^\\p{L}])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?!\\p{L})','u').test(pKey(t));return [pKey(n),pKey(nm1(n))].some(x=>x.length>1&&e(x))};
+2291: function heroProposed(t,to){t=String(t||'').replace(/\[[^\]]*\]/g,' ').replace(/[\u2018\u2019]/g,"'");
+2292:  if(/\b(?:not|don't|never|refuse|won't|cannot|can't|instead of)\b/i.test(t.replace(/\bcan(?:not|'t) wait\b/gi,' ')))return false;
+2293:  if(!(/\bpropos(?:e|ing) (?:to|marriage)\b|\bpropose\W*$|\bmy proposal\b|\b(?:marry|wed) me\b|\b(?:be|become) my (?:wife|husband|spouse|betrothed)\b|\bask\w* (?:for )?[^.!?]{0,30}\bhand\b(?! with\b)|\bhand in marriage\b|\bdown on (?:one|my|a) knee\b|\boffer\w* [^.!?]{0,30}\b(?:marriage|betrothal|bride-price|mundr)\b|\b(?:want|wish|like|love) to marry\b/i.test(t)))return false;
+2294:  if(saysName(t,to)||recsOf(to).some(p=>(p.aka||[]).some(a=>saysName(t,a))))return true;
+2295:  return ![...(S.party||[]),...(S.people||[])].some(p=>p&&p.name&&saysName(t,p.name))}
+2296: function proposalSaid(t,asked=true,from=''){t=lc(String(t||'').replace(/\[[^\]]*\]/g,' ').replace(/[\u2018\u2019]/g,"'")).replace(/\bcan(?:not|'t) wait\b/g,' gladly ').replace(/\b(?:no doubt|not hesitate|without (?:a )?doubt|why not|no longer alone)\b/g,' ');
+2297:  const V='(?:accept|agree|marry|wed|say yes|become (?:his|her|their|your)|be (?:his|her|their|your))';
+2298:  if(new RegExp("\\b(?:not|don't|never|cannot|can't|won't|wouldn't|couldn't|refuse to|rather than|instead of)\\b(?:\\s+[\\w']+){0,4}?\\s+"+V+"\\b").test(t)||/\bmarry (?:someone|somebody|another|nobody|no one)\b/.test(t))return 'no';
+2299:  const no=/\b(?:no|nay|refus\w*|declin\w*|reject\w*|never|cannot|can't|won't|turn (?:\w+ ){1,3}down)\b/.test(t),later=/\b(?:more time|need time|ask for time|think (?:about|it over)|consider\w*|not yet|wait|later|maybe|perhaps|if|unless|until|some ?day)\b|\?\s*$/.test(t),
+2300:   who='(?:him|her|them|you'+(from?'|'+[...new Set([lc(from),lc(nm1(from))])].map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'):'')+')',
+2301:   /* clear by itself: the answer names the marriage */
+2302:   clear=new RegExp("\\b(?:marry|wed) "+who+"(?! off\\b)|\\b(?:become|be) (?:his|her|their|your) (?:wife|husband|spouse|betrothed)\\b|\\bhand in marriage\\b|\\b(?:yes|aye|accept\\w*|agree\\w*)\\b[^.!?;]{0,40}\\b(?:proposal|marriage|betrothal|marry|wed|offer of marriage)\\b").test(t),
+2303:   /* a short yes counts only when this person has asked */
+2304:   bare=asked&&/^\W*(?:(?:(?:i )?(?:say|tell (?:him|her|them|\w+)) )?(?:yes|aye)(?: to \w+)?|gladly|happily|of course|i (?:will|do|say i will)|(?:i )?(?:gladly |happily )?(?:accept|agree)(?: (?:him|her|them|gladly|happily))?|(?:i )?take (?:his|her|their|the) ring)\b(?:[\s,.!]*(?:(?:and |then )*(?:i )?(?:take|kiss|hug|embrace|squeeze|smile|laugh|weep|cry|say|tell (?:him|her|them)|yes|aye|gladly|happily|of course|i (?:will|do|accept)|with (?:a |all )?(?:my )?(?:\w+ )?(?:smile|laugh|joy|tears|kiss|heart))\b(?: (?:his|her|their|the|him|them|at))*(?: (?:hands?|ring|him|her|them))?))*\W*$/.test(t),yes=(clear&&!/\b(?:help|let|see|watch|make|have)\b[^.!?;,]{0,30}\b(?:marry|wed)\b/.test(t))||bare;
+2305:  return later?'later':no?(yes?'later':'no'):yes?'yes':'later'}
+2306: /* suggestions for a hero under 18 never hold courtship or marriage (saying no to one is fine) */
+2307: const onlyNo=t=>/^\W*(?:(?:politely|gently|firmly|kindly|calmly) )?(?:refuse|decline|reject|turn down|say no to|avoid|dodge|escape|flee|run from|break off)\b/i.test(t)&&!/\b(?:and|then|but|after|afterwards|before|with|to (?:marry|kiss|court|flirt|seduce|propose|get))\b|[;:,]/i.test(t);
+2308: const LOVE_OPT=/\b(?:accept (?:[\w']+ ){0,2}?(?:marriage|proposal|betrothal|courtship)|propose (?:to|marriage)|marry|betroth\w*|(?:get|getting|become|be) (?:engaged|married|wed|lovers)|engaged to|engagement|kiss\w*|flirt\w*|seduc\w*|(?:court|woo) (?:him|her|them)|sweethearts?|lovers?|make love|(?:wedding|marriage) (?:vows?|night|bed)|romances?|romantic(?:ally)?|boyfriend|girlfriend|bridegroom|newly-?weds?|(?:become|be) (?:his|her|their|my|your|[\w']+s) (?:wife|husband|spouse|bride|groom))\b/i,
+2309:  BED_OPT=/\b(?:[Ss]leep|[Ll]ie|[Ss]pend the night) with\b|\b[Ss]hare (?:a|the|your|his|her|their) (?:bed|furs)\b|\b(?:[Cc]ourt|[Ww]oo) (?=[A-ZÁÐÉÍÓÚÝÞÆÖØ])/;
+2310: /* a grown hero is never offered love with someone known to be under 18: the first name after the word of love decides, else the last name before it; with no name at all, the only known person present */
+2311: function youngAim(t){let m=LOVE_OPT.exec(t);const b=BED_OPT.exec(t);if(b&&(!m||b.index<m.index))m=b;if(!m||onlyNo(t)||/^\W*(?:refuse|decline) to (?:marry|kiss|court|flirt|seduce|wed)\b[^;:,]*$/i.test(t)&&!/\b(?:and|then|but)\b/i.test(t))return '';
+2312:  const P=[...(S.party||[]),...(S.people||[]),...(S.family||[]),...(S.cfamily||[])].filter(p=>p&&p.name),H=[];
+2313:  for(const p of P)for(const n of new Set([p.name,String(p.name).split(' ')[0],...(Array.isArray(p.aka)?p.aka:[])]))if(n&&String(n).length>1){const r=new RegExp('(^|[^\\p{L}])'+String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu');let x;while((x=r.exec(t)))H.push({i:x.index+x[1].length,e:r.lastIndex,p})}
+2314:  H.sort((a,b)=>a.i-b.i||b.e-a.e);const no=h=>adultOf(h.p.name)==='no',A=H.filter(h=>h.i>=m.index),B=H.filter(h=>h.i<m.index);let hit=null;
+2315:  if(A.length){let e=-1;for(const h of A){if(h.i<e)continue;if(e>=0&&!/^(?:\s*,|\s*&|\s*,?\s*(?:and|or))\s*$/i.test(t.slice(e,h.i)))break;if(no(h)){hit=h;break}e=h.e}}
+2316:  else if(B.length){if(no(B[B.length-1]))hit=B[B.length-1]}
+2317:  else if(/\b(?:him|her|them|his|their)\b/i.test(t)){const near=P.filter(isNear);if(near.length&&near.every(p=>adultOf(p.name)==='no'))hit={p:near[0]}}
+2318:  return hit?hit.p.name:''}
+2319: const ageSafe=L=>heroAdult()?(Array.isArray(L)?L.map(o=>{const n=youngAim(optT(o));if(!n)return o;const t='Talk with '+n+' as a friend';return typeof o==='string'?t:{...o,t}}):L):(L||[]).filter(o=>{const t=optT(o);return !LOVE_OPT.test(t)&&!BED_OPT.test(t)||onlyNo(t)});
+2320: let badData=0,badId=null;
+2321: function apply(text,d20){
+2322:   if(badId!==S.id){badId=S.id;badData=0}
+2323:   let i=text.indexOf('@@@'),cut=3;if(i<0){cut=0;const e=text.lastIndexOf('}');let k=e;while(k>0&&(k=text.lastIndexOf('{',k-1))>=0){if(k===0||/\n\s*(```[a-z]*\s*)?$/.test(text.slice(Math.max(0,k-16),k))){try{JSON.parse(text.slice(k,e+1));i=k;const f=text.lastIndexOf('```',k);if(f>=0&&f>k-16)i=f;break}catch(_){}}}}
+2324:   const story=(i<0?text:text.slice(0,i)).trim();let j={};
+2325:   if(i>=0){const raw=text.slice(i+cut),a=raw.indexOf('{'),b=raw.lastIndexOf('}');const jp=t=>{try{const x=JSON.parse(t);return x&&typeof x==='object'&&!Array.isArray(x)?x:null}catch(e){return null}},t=raw.slice(a,b+1);j=(a>=0&&b>a)&&(jp(t)||jp(t.replace(/,\s*([}\]])/g,'$1'))||jp(t.replace(/[\u0000-\u001f]+/g,' ').replace(/,\s*([}\]])/g,'$1')))||null;
+2326:    /* the data was started but is broken: undo the turn. If it happens three times in a row, keep the story, so nobody gets stuck */
+2327:    if(!j&&a>=0){if(skipDays>0||++badData<3)throw {code:'cut'};S.log.push({w:'sys',t:'The game master could not send the changes of this move (health, silver, people). The story goes on.'})}badData=0}
+2328:   /* a long time skip without its data would lose a year of changes: undo it and let the player try again */
+2329:   if(!j||!Object.keys(j).length){if(skipDays>0)throw {code:'cut'};j={}}
+2330:   if(i<0)badData=0;
+2331:   const h=S.hero,e={w:'gm',t:story};
+2332:   const pick=(a,b,adv)=>adv==='advantage'?Math.max(a,b):adv==='disadvantage'?Math.min(a,b):a;
+2333:   const advOf=x=>x==='advantage'||x==='disadvantage'?x:null;
+2334:   e.rs=[];
+2335:   const cat0=(st,a)=>catAdv(st,advOf(a)),r=j.roll,thor=!!r&&r.stat==='STR'&&thorNow();if(r&&r.stat&&heroMod(h,r.stat)!=null){const adv=cat0(r.stat,r.adv);e.rs.push({what:String(r.what||'Roll'),stat:r.stat,dc:num(r.dc)||12,d:pick(d20[0],d20[1],adv),dice:adv?[d20[0],d20[1]]:null,adv,m:(thor?mod(num(h.stats.STR)+2):heroMod(h,r.stat))+(r.gift&&giftOf(h.folk)?1:0),tr:[catTag(r.stat),thor?"Thor's might":'',r.trait?String(r.trait).slice(0,40):'',r.gift&&giftOf(h.folk)?giftOf(h.folk)[0].split(' (')[0]+' +1':''].filter(Boolean).join(' · ')})}
+2336:   /* the cheat also holds when only the game master's words show that it was a charm roll */
+2337:   if(!inBattle&&r&&(S.cheats||{}).charm)for(const x of e.rs)if(x.stat==='CHA'&&allure(x.what)){x.d=20;if(x.dice)x.dice=[20,20]}
+2338:   const pc=j.perception;if(pc&&pc.what){const adv=cat0('PER',pc.adv);e.rs.push({who:'Perception (background)',what:String(pc.what),stat:'PER',dc:num(pc.dc)||13,d:pick(d20[3],d20[1],adv),dice:adv?[d20[3],d20[1]]:null,adv,m:skB(h,'PER')+(pc.gift&&giftOf(h.folk)?1:0),tr:[catTag('PER'),pc.trait?String(pc.trait).slice(0,40):'',pc.gift&&giftOf(h.folk)?giftOf(h.folk)[0].split(' (')[0]+' +1':''].filter(Boolean).join(' · ')})}
+2339:   const party0=S.party.slice();
+2340:   for(const pr of Array.isArray(j.party_rolls)?j.party_rolls:[]){if(!pr||!pr.name||![...STATS,...SKILLS].some(([k])=>k===pr.stat))continue;let i=party0.findIndex(x=>lc(x.name)===lc(pr.name));const pm=party0[i]||(Array.isArray(j.party)?j.party.find(x=>x&&lc(x.name)===lc(pr.name)):null);if(!pm)continue;const a=i>=0?d20[4+i*2]:d(20),b=i>=0?d20[5+i*2]:d(20),adv=cat0(pr.stat,pr.adv);const sk=SKILLS.find(x=>x[0]===pr.stat);const m=sk?(pm.skills&&pm.skills[pr.stat]!=null?num(pm.skills[pr.stat]):mod(num(pm.stats&&pm.stats[sk[2]])||10)):mod(num(pm.stats&&pm.stats[pr.stat])||10);e.rs.push({who:String(pm.name),what:String(pr.what||'Roll'),stat:pr.stat,dc:num(pr.dc)||12,d:pick(a,b,adv),dice:adv?[a,b]:null,adv,m,tr:[catTag(pr.stat),pr.trait?String(pr.trait).slice(0,40):''].filter(Boolean).join(' · ')})}
+2341:   S.secrets=S.secrets||[];
+2342:   for(const x of arr0(j.secrets_revealed)){const o=bestOf(S.secrets,y=>y,x);if(o!=null)S.secrets=S.secrets.filter(y=>y!==o)}
+2343:   S.secrets.push(...arr0(j.secrets));if(S.secrets.length>30)S.secrets=S.secrets.slice(-30);
+2344:   h.maxHp=Math.max(1,h.maxHp+num(j.maxHp));h.hp=Math.max(0,Math.min(h.maxHp,h.hp+wound(num(j.hp))));
+2345:   /* a stable hero who is hurt again is dying again */
+2346:   if(S.dying&&S.dying.stable&&h.hp<=0&&num(j.hp)<0){S.dying={s:0,f:0};S.log.push({w:'sys',t:'💀 '+h.name+' is hurt again and no longer stable: death saves start anew.'})}
+2347:   /* a companion stops the bleeding: a WIS roll of 10+ (this turn's own die) ends the death saves without giving health */
+2348:   if(S.dying&&!S.dying.stable&&h.hp<=0&&j.stabilize){const w=lc(String((j.stabilize&&j.stabilize.who)||j.stabilize)),x=dsRoll===20?null:e.rs.find(x=>x.who&&lc(x.who)===w&&x.stat==='WIS'&&/stabil|sta(u)?nch|bleed|blood|heal|tend|treat|wound|bandag|bind|save|breath|reviv/i.test(x.what));
+2349:    if(x){x.dc=10;if(x.d===20||(x.d!==1&&x.d+x.m>=10)){S.dying.stable=true;S.log.push({w:'sys',t:'🌿 '+x.who+' stops the bleeding: '+h.name+' is stable, but still unconscious.'})}}}
+2350:   if(S.dying&&!S.dying.stable&&dsRoll&&h.hp<=0){const r=dsRoll,dy=S.dying;let t;if(r===20){h.hp=1;S.dying=null;t='Death save: 20! '+h.name+' gasps back to life with 1 health.'}else{const need=diff().save;if(r>=need)dy.s++;else dy.f+=(r===1?2:1);t='Death save: '+r+(r>=need?' (success)':' (failure)')+' · successes '+dy.s+'/3 · failures '+Math.min(3,dy.f)+'/3';if(dy.f>=3&&!(S.cheats&&S.cheats.immortal)){S.dead=true;t+=' · '+h.name+' has died.'}else if(dy.s>=3){dy.stable=true;t+=' · '+h.name+' is stable, but still unconscious.'}}S.log.push({w:'sys',t:'💀 '+t})}
+2351:   if(h.hp>0)S.dying=null;else if(!S.dying&&!S.dead&&!(S.cheats&&S.cheats.immortal)){S.dying={s:0,f:0};S.log.push({w:'sys',t:'💀 '+h.name+' falls, unconscious and dying. Death saves are rolled each turn until help comes: 3 successes and you are stable, 3 failures and you die.'})}
+2352:   dsRoll=0;h.silver=Math.max(0,h.silver+num(j.silver));const xpRaw=Math.max(0,num(j.xp));if(S.xpRaw==null)S.xpRaw=xpTotal(h.level)+(h.xp||0);S.xpRaw+=xpRaw;const xpGain=xpRaw*({'2':2,'5':5,'10':10}[String(lvl('xpboost'))]||1);h.xp+=xpGain;
+2353:   if(isNum(j.age)&&num(j.age)>0)h.age=num(j.age)>num(h.age)?grown(h.name,h.age,Math.floor(num(j.age))-num(h.age)):Math.floor(Number(j.age));
+2354:   catApply(j,e,story);if(curPesta&&/\b(?:broom|rake)/i.test(story))S.pesta=e.pesta=true;curPesta=false;
+2355:   const ban=[];if(j.event)ban.push(String(j.event));
+2356:   let lvUps=0;while(h.xp>=h.level*100){lvUps++;h.xp-=h.level*100;h.level++;if(h.level%5===0)ban.push('⭐ A new ability point to spend (Hero card)');const g=Math.max(1,Math.ceil(KL[h.klasse].hd/2)+1+mod(h.stats.CON));h.maxHp+=g;if(h.hp>0)h.hp=Math.min(h.maxHp,h.hp+g);ban.push('Level '+h.level+'! +'+g+' max health')}
+2357:   if(ban.length)e.b=ban.join(' · ');
+2358:   const arr=x=>Array.isArray(x)?x.filter(y=>y!=null).map(String).filter(Boolean):[];
+2359:   S.items.push(...arr(j.gear_add));
+2360:   for(const t of arr(j.gear_remove)){let k=S.items.findIndex(x=>lc(x)===lc(t));if(k<0)k=S.items.findIndex(x=>lc(x).includes(lc(t)));if(k>=0)S.items.splice(k,1)}
 
 === END OF FILE 1 OF 3 (sunday) ===
