@@ -1,52 +1,52 @@
 WYRDSAGA REVIEW. SATURDAY, file 4 of 4. The game master's rules, second half, and the stories' own rules
 Each line starts with its line number in index.html.
 
-2123: [/unborn|child of an? /i,"A CHILD OF A MORTAL AND A BEING: before and after the birth people whisper; midwives and old women look for a tail, strange eyes or a caul; some fear a changeling (bytting) and hang steel over the cradle; others bring gifts to win the hidden folk's favour."]];
-2124: const HULDER_YOUNG="HULDER-BLOOD (young): people notice an unusual, eerie fairness and fear the hidden nature behind it: they whisper about a cow's tail and a hollow, bark-like back, watch their cattle, and wonder what powers she will grow into (bewitching the herd, bad luck to anyone who wrongs her). Other children dare each other to look for the tail; some farmers are glad to have her near, for cattle thrive where she is kindly treated.";
-2125: /* the lore follows the blood, never the name (a dwarf called Wolf is no Wolf-kin) */
-2126: function bloodLore(){const L=bloodList(),t=L.map(x=>x.kind).join(' ; ').replace(/dark[- ]?(elf|elves|alf\w*)|svart[aá]lf\w*/gi,'dverg'),H=/hulder|huldr(?!ekall)/i,hu=L.filter(x=>H.test(x.kind)),yg=hu.filter(x=>x.young);
-2127:  return BLOOD_LORE.filter(([r])=>r.test(t)).map(x=>x[1].startsWith('HULDER-BLOOD')&&yg.length?(yg.length===hu.length?HULDER_YOUNG:x[1]+' (Only for the grown: around '+yg.map(x=>x.name).join(' and ')+', who is young, nobody is drawn, only curious or wary.)'):x[1]).join(' ')}
-2128: let curBlood=null;
-2129: function rollBlood(){const o=otherBlood();if(!o.length||Math.random()>0.25)return null;return o[Math.floor(Math.random()*o.length)]}
-2130: function setBusy(b){busy=b;$('#bSend').disabled=b;$('#bUndo').disabled=b;document.querySelectorAll('#opts button,[data-dur],#bPass,#bRefresh').forEach(x=>x.disabled=b);$('#bStop').classList.toggle('hide',!b)}
-2131: const ERR={cut:'The answer was cut off before it was finished, so nothing was changed. Please try again.',not_granted:'The game needs your permission to use Claude. Reload the page and press “Allow” when asked.',sampling_disabled:'Claude is not available for your account right now.',rate_limited:'Claude needs a break (too many messages in a short time, or your usage limit was reached). Try again a bit later.',session_expired:'Please sign in to Claude again.',refused:'The game master would not tell that part. Try phrasing your action a little differently.'};
-2132: /* FREYJA'S ALLURE (cheat): the die itself is a 20 when the hero charms, flirts or seduces, so it can never fail again (Mawk 23.12) */
-2133: /* (no regex look-behind: older iPhones cannot read it and the whole game would stop) */
-2134: const CHARM_THING=/\b(a|an|the|iron|rowan|steel|protective|carved?|carving|buy|good-luck|luck|rune)[ -]charm(s|ed|ing|er)?\b/gi;
-2135: const ALLURE=/\bcharm(s|ed|ing|er)?\b|\bflirt|\bseduc|\bwoo(s|ed|ing)?\b|\bcourt(s|ed|ing)\b|\bcourt (her|him|them)\b|\bkiss|\btempt(s|ed|ing)?\b|\ballur|\bromanc|\bmak(e|es|ing) love\b|\blove-?making\b|\bmade love\b|\bcaress|\bembrac|\bwin (her|his|their) heart|\bshar(e|es|ing) (a|her|his|the|their) (bed|night)|\bspend(s|ing)? the night with/i;
-2136: const allure=t=>!!(S&&(S.cheats||{}).charm)&&ALLURE.test(String(t||'').replace(CHARM_THING,' '));
-2137: /* Undo also works after the game was closed and opened again */
-2138: let undoQ=Promise.resolve();
-2139: const undoKeep=v=>{if(v&&v.id){const c=JSON.parse(JSON.stringify(v));undoQ=undoQ.then(()=>IDB.set('u_'+c.id,c)).catch(()=>{})}};
-2140: const undoDrop=id=>{undoQ=undoQ.then(()=>IDB.del('u_'+id)).catch(()=>{})};
-2141: async function undoLoad(){const id=S&&S.id,tn=S&&S.turnN,n=(S&&S.log||[]).length;if(!id)return;const u=[await IDB.get('u_'+id),IDB.side('u_'+id)].find(u=>u&&u.nextN===tn);if(u&&S&&S.id===id&&!prev&&!busy&&S.turnN===tn&&(S.log||[]).length===n&&u.hero&&u.log&&u.nextN===tn)prev=u}
-2142: async function turn(action,shown,pre){inBattle=isBattle();try{ttsStop()}catch(e){}
-2143:   if(busy||!S)return;if(S.dead){showDeath();return}
-2144:   if(!sample){S.log.push({w:'sys',t:'The game master (Claude) is not available here. Open the game on claude.ai while signed in.'});renderLog();return}
-2145:   const undo0=prev;prev=JSON.parse(JSON.stringify(S));
-2146:   curFate=rollFate(fateHint);fateHint='';curFolk=curFate?null:rollFolk(action);rollAttack(action);fylWarn=!!(curAttack&&S.hero.fylgja&&Math.random()<.35);if(curAttack)curFolk=null;curBlood=curFate||curAttack?null:rollBlood();if(skipDays>1)S.catboon=[];curCat=curFate||curFolk||curAttack||curBlood?null:rollCat(action);
-2147:   if(pre)pre();
-2148:   if(shown)S.log.push({w:'me',t:shown});
-2149:   const d20=Array.from({length:4+S.party.length*2},()=>d(20));{const c=S.cheats||{};if(c.nat20){d20[0]=d20[1]=d20[3]=20}if(!inBattle&&allure(shown))d20[0]=d20[1]=20;if(fylWarn)d20[3]=Math.max(d20[3],d(20));if(c.eyes)d20[3]=20;if(c.party20)for(let i=4;i<d20.length;i++)d20[i]=20;dsRoll=(S.dying&&!S.dying.stable)?(c.nat20?20:d(20)):0}setBusy(true);S.options=[];S.optDur='';refLabel();renderOpts();
-2150:   const L=$('#log');renderLog();const live=document.createElement('div');live.className='e gm';live.innerHTML='<p class="thinking">The game master is weaving fate …</p>';live.style.minHeight=Math.max(0,L.clientHeight-24)+'px';L.appendChild(live);
-2151:   /* the new scene starts at the top of the box and never pulls the reader along: they can scroll freely while it is written (Mawk 23.12) */
-2152:   L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,live.offsetTop-8);L.style.scrollBehavior='';let shownTxt=null,readAt=null;
-2153:   ctl=new AbortController();const rev=++turnRev,stale=()=>rev!==turnRev;
-2154:   try{
-2155:     const {text,truncated}=await sample(buildPrompt(action,d20).replace(/\n{3,}/g,'\n\n'),{cache:false,signal:ctl.signal,modelTier:$('#fast').checked?'quick':'default',onText:({text})=>{if(stale())return;const p=text.split('@@@'),t=p[0]+(p.length>1?'@':'');if(t===shownTxt)return;shownTxt=t;live.innerHTML=paras(p[0])+(p.length>1?'<p class="thinking">You can read on. The choices are being written …</p>':'')}});
-2156:     if(stale())return;if(truncated)throw {code:'cut'};
-2157:     readAt=L.scrollTop-live.offsetTop;apply(text,d20);if(prev)undoKeep({...prev,nextN:S.turnN});
-2158:   }catch(e){
-2159:     if(stale())return;
-2160:     prev.diff=S.diff;S=prev;prev=undo0;skipDays=0;/* a failed move does not use up the last Undo */
-2161:     if(e.code!=='cancelled')S.log.push({w:'sys',t:ERR[e.code]||'Something went wrong with the connection. Please try again.'});
-2162:     if(shown)$('#inp').value=shown;
-2163:   }
-2164:   setBusy(false);if(!prev)undoLoad();renderLog();if(readAt!=null){const g=[...L.querySelectorAll('.e.gm')].pop();if(g){L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,g.offsetTop+readAt);L.style.scrollBehavior=''}}renderOpts();renderSide();save();
-2165:   if(S&&!S.dead&&!(S.options||[]).length&&sample&&S.log.some(e=>e.w==='gm'))setTimeout(()=>{if(!busy&&S&&!(S.options||[]).length)$('#bRefresh').onclick()},60);
-2166:   try{if(localStorage.getItem('wyrdsaga.autoread')==='1'){const k=S.log.length-1;if(S.log[k]&&S.log[k].w==='gm')speakIdx(k)}}catch(e){}
-2167:   if(S.dead)showDeath();
-2168: }
-2169: 
+2135: [/unborn|child of an? /i,"A CHILD OF A MORTAL AND A BEING: before and after the birth people whisper; midwives and old women look for a tail, strange eyes or a caul; some fear a changeling (bytting) and hang steel over the cradle; others bring gifts to win the hidden folk's favour."]];
+2136: const HULDER_YOUNG="HULDER-BLOOD (young): people notice an unusual, eerie fairness and fear the hidden nature behind it: they whisper about a cow's tail and a hollow, bark-like back, watch their cattle, and wonder what powers she will grow into (bewitching the herd, bad luck to anyone who wrongs her). Other children dare each other to look for the tail; some farmers are glad to have her near, for cattle thrive where she is kindly treated.";
+2137: /* the lore follows the blood, never the name (a dwarf called Wolf is no Wolf-kin) */
+2138: function bloodLore(){const L=bloodList(),t=L.map(x=>x.kind).join(' ; ').replace(/dark[- ]?(elf|elves|alf\w*)|svart[aá]lf\w*/gi,'dverg'),H=/hulder|huldr(?!ekall)/i,hu=L.filter(x=>H.test(x.kind)),yg=hu.filter(x=>x.young);
+2139:  return BLOOD_LORE.filter(([r])=>r.test(t)).map(x=>x[1].startsWith('HULDER-BLOOD')&&yg.length?(yg.length===hu.length?HULDER_YOUNG:x[1]+' (Only for the grown: around '+yg.map(x=>x.name).join(' and ')+', who is young, nobody is drawn, only curious or wary.)'):x[1]).join(' ')}
+2140: let curBlood=null;
+2141: function rollBlood(){const o=otherBlood();if(!o.length||Math.random()>0.25)return null;return o[Math.floor(Math.random()*o.length)]}
+2142: function setBusy(b){busy=b;$('#bSend').disabled=b;$('#bUndo').disabled=b;document.querySelectorAll('#opts button,[data-dur],#bPass,#bRefresh').forEach(x=>x.disabled=b);$('#bStop').classList.toggle('hide',!b)}
+2143: const ERR={app_filter:'The model stopped this answer with its own content filter, so nothing was changed. Try other words, or choose another model in Menu → ⚙ App settings.',app_nokey:'Add your OpenRouter key first: Menu → ⚙ App settings.',app_badkey:'OpenRouter did not accept the key. Check it in Menu → ⚙ App settings.',app_credits:'This model needs credits on OpenRouter. Pick a free model in Menu → ⚙ App settings.',app_http:'The model did not answer. Try again, or pick another model in Menu → ⚙ App settings.',app_empty:'The model sent an empty answer. Try again, or pick another model in Menu → ⚙ App settings.',app_net:'No connection to OpenRouter (tried 3 times). Keep the game open and the screen on while it writes. If it happens again: Menu → ⚙ App settings → Test the model.',cut:'The answer was cut off before it was finished, so nothing was changed. Please try again.',not_granted:'The game needs your permission to use the game master. Reload the page and press “Allow” when asked.',sampling_disabled:'The game master is not available right now.',rate_limited:'The game master needs a break (too many messages in a short time, or your usage limit was reached). Try again a bit later.',session_expired:'Check your OpenRouter key in ⚙ App settings.',refused:'The game master would not tell that part. Try phrasing your action a little differently.'};
+2144: /* FREYJA'S ALLURE (cheat): the die itself is a 20 when the hero charms, flirts or seduces, so it can never fail again (Mawk 23.12) */
+2145: /* (no regex look-behind: older iPhones cannot read it and the whole game would stop) */
+2146: const CHARM_THING=/\b(a|an|the|iron|rowan|steel|protective|carved?|carving|buy|good-luck|luck|rune)[ -]charm(s|ed|ing|er)?\b/gi;
+2147: const ALLURE=/\bcharm(s|ed|ing|er)?\b|\bflirt|\bseduc|\bwoo(s|ed|ing)?\b|\bcourt(s|ed|ing)\b|\bcourt (her|him|them)\b|\bkiss|\btempt(s|ed|ing)?\b|\ballur|\bromanc|\bmak(e|es|ing) love\b|\blove-?making\b|\bmade love\b|\bcaress|\bembrac|\bwin (her|his|their) heart|\bshar(e|es|ing) (a|her|his|the|their) (bed|night)|\bspend(s|ing)? the night with/i;
+2148: const allure=t=>!!(S&&(S.cheats||{}).charm)&&ALLURE.test(String(t||'').replace(CHARM_THING,' '));
+2149: /* Undo also works after the game was closed and opened again */
+2150: let undoQ=Promise.resolve();
+2151: const undoKeep=v=>{if(v&&v.id){const c=JSON.parse(JSON.stringify(v));undoQ=undoQ.then(()=>IDB.set('u_'+c.id,c)).catch(()=>{})}};
+2152: const undoDrop=id=>{undoQ=undoQ.then(()=>IDB.del('u_'+id)).catch(()=>{})};
+2153: async function undoLoad(){const id=S&&S.id,tn=S&&S.turnN,n=(S&&S.log||[]).length;if(!id)return;const u=[await IDB.get('u_'+id),IDB.side('u_'+id)].find(u=>u&&u.nextN===tn);if(u&&S&&S.id===id&&!prev&&!busy&&S.turnN===tn&&(S.log||[]).length===n&&u.hero&&u.log&&u.nextN===tn)prev=u}
+2154: async function turn(action,shown,pre){inBattle=isBattle();try{ttsStop()}catch(e){}
+2155:   if(busy||!S)return;if(S.dead){showDeath();return}
+2156:   if(!sample){S.log.push({w:'sys',t:'The game master is not available here. Open the game on claude.ai while signed in.'});renderLog();return}
+2157:   const undo0=prev;prev=JSON.parse(JSON.stringify(S));
+2158:   curFate=rollFate(fateHint);fateHint='';curFolk=curFate?null:rollFolk(action);rollAttack(action);fylWarn=!!(curAttack&&S.hero.fylgja&&Math.random()<.35);if(curAttack)curFolk=null;curBlood=curFate||curAttack?null:rollBlood();if(skipDays>1)S.catboon=[];curCat=curFate||curFolk||curAttack||curBlood?null:rollCat(action);
+2159:   if(pre)pre();
+2160:   if(shown)S.log.push({w:'me',t:shown});
+2161:   const d20=Array.from({length:4+S.party.length*2},()=>d(20));{const c=S.cheats||{};if(c.nat20){d20[0]=d20[1]=d20[3]=20}if(!inBattle&&allure(shown))d20[0]=d20[1]=20;if(fylWarn)d20[3]=Math.max(d20[3],d(20));if(c.eyes)d20[3]=20;if(c.party20)for(let i=4;i<d20.length;i++)d20[i]=20;dsRoll=(S.dying&&!S.dying.stable)?(c.nat20?20:d(20)):0}setBusy(true);S.options=[];S.optDur='';refLabel();renderOpts();
+2162:   const L=$('#log');renderLog();const live=document.createElement('div');live.className='e gm';live.innerHTML='<p class="thinking">The game master is weaving fate …</p>';live.style.minHeight=Math.max(0,L.clientHeight-24)+'px';L.appendChild(live);
+2163:   /* the new scene starts at the top of the box and never pulls the reader along: they can scroll freely while it is written (Mawk 23.12) */
+2164:   L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,live.offsetTop-8);L.style.scrollBehavior='';let shownTxt=null,readAt=null;
+2165:   ctl=new AbortController();const rev=++turnRev,stale=()=>rev!==turnRev;
+2166:   try{
+2167:     const {text,truncated}=await sample(buildPrompt(action,d20).replace(/\n{3,}/g,'\n\n'),{cache:false,signal:ctl.signal,modelTier:$('#fast').checked?'quick':'default',onText:({text})=>{if(stale())return;const p=text.split('@@@'),t=p[0]+(p.length>1?'@':'');if(t===shownTxt)return;shownTxt=t;live.innerHTML=paras(p[0])+(p.length>1?'<p class="thinking">You can read on. The choices are being written …</p>':'')}});
+2168:     if(stale())return;if(truncated)throw {code:'cut'};
+2169:     readAt=L.scrollTop-live.offsetTop;apply(text,d20);if(prev)undoKeep({...prev,nextN:S.turnN});
+2170:   }catch(e){
+2171:     if(stale())return;
+2172:     prev.diff=S.diff;S=prev;prev=undo0;skipDays=0;/* a failed move does not use up the last Undo */
+2173:     if(e.code!=='cancelled')S.log.push({w:'sys',t:ERR[e.code]||'Something went wrong with the connection. Please try again.'});
+2174:     if(shown)$('#inp').value=shown;
+2175:   }
+2176:   setBusy(false);if(!prev)undoLoad();renderLog();if(readAt!=null){const g=[...L.querySelectorAll('.e.gm')].pop();if(g){L.style.scrollBehavior='auto';L.scrollTop=Math.max(0,g.offsetTop+readAt);L.style.scrollBehavior=''}}renderOpts();renderSide();save();
+2177:   if(S&&!S.dead&&!(S.options||[]).length&&sample&&S.log.some(e=>e.w==='gm'))setTimeout(()=>{if(!busy&&S&&!(S.options||[]).length)$('#bRefresh').onclick()},60);
+2178:   try{if(localStorage.getItem('wyrdsaga.autoread')==='1'){const k=S.log.length-1;if(S.log[k]&&S.log[k].w==='gm')speakIdx(k)}}catch(e){}
+2179:   if(S.dead)showDeath();
+2180: }
+2181: 
 
 === END OF FILE 4 OF 4 (saturday) ===
