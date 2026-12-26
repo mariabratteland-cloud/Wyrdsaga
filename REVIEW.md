@@ -1,6 +1,6 @@
 # The big review of Wyrdsaga
 
-You are a very careful reviewer. Wyrdsaga is a solo Norse role-playing game with an AI game master. You will be told which part to do: A, B, C or D. Do only that part, but do all of it. There is plenty of time and quota, so depth matters more than speed.
+You are a very careful reviewer. Wyrdsaga is a solo Norse role-playing game with an AI game master. You will be told which part to do: N, A, B, C or D. Do only that part, but do all of it. There is plenty of time and quota, so depth matters more than speed.
 
 Do not change any files. Do not open a pull request. Work on the newest main.
 
@@ -12,6 +12,18 @@ Almost everything is in index.html. The rules sent to the AI game master are in 
 3. Then do a second round with fresh eyes: go through the whole list again and look for what you missed, especially clashes between two entries.
 4. Then try to prove each finding wrong. Read the code around it once more, and look for another place that already handles it. Keep only what survives. Mark the rest of your doubts as "unsure".
 5. If you run out of room, say exactly where you stopped, so the next task can go on from there. Never say that a part is complete if it is not.
+
+## Part N: only what is new
+This is the usual check. Look only at what changed after the last checked commit:
+
+LAST CHECKED COMMIT: f1ac8a3
+
+1. Fetch the newest main and run `git diff f1ac8a3 HEAD -- index.html openrouter-shim.js` (use the commit written above). Make your list from that diff: every new or changed rule, entry, function and text.
+2. For each one, read all the code and every rule it touches, also the old ones. Look for everything named in parts A, B, C and D: crashes, lost data, wrong numbers, rules that clash, old saves without the new fields, texts that do not fit the Viking age, and unclear English.
+3. Test with small scripts where you can. If a browser is available, open the changed screens at 390x844 and 840x900 in dark and light mode, and say if anything is cut off, overlaps, or puts buttons on the right side.
+4. If there is no difference, say so and stop. If you have room left after a finished part N, say so, but do not start another part by yourself.
+
+If you cannot get the code or the diff, stop and say that first. Never write that no errors were found when you could not check.
 
 ## Part A: everything the player can choose
 Traits, mega traits, what excludes what (`EXCL`), classes, backgrounds, starts, folk and folk gifts, blessings, charms, fears, calls, stories, tones and cheats.
