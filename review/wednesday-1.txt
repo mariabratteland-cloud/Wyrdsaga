@@ -1,0 +1,279 @@
+WYRDSAGA REVIEW. WEDNESDAY, file 1 of 4. The creator, backgrounds and beginnings, menus and help texts, saving
+Each line starts with its line number in index.html.
+
+348: <link rel="stylesheet" href="look.css">
+349: </head>
+350: <body>
+351: <header class="hero">
+352: <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+353: <defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0c8" stop-opacity="0"/><stop offset=".5" stop-color="#7fe0c8" stop-opacity=".45"/><stop offset="1" stop-color="#5ab8e0" stop-opacity="0"/></linearGradient>
+354: <radialGradient id="fi"><stop offset="0" stop-color="#ffa27e"/><stop offset="1" stop-color="#e0603f" stop-opacity="0"/></radialGradient></defs>
+355: <g class="aur" style="transform-origin:600px 40px"><path d="M100 70C300 0 480 90 700 30S1050 10 1200 50V110C1000 60 860 120 680 80S320 60 100 120z" fill="url(#au)"/><path d="M300 40C500 -10 650 60 850 20S1100 0 1200 20V60C1000 40 900 80 720 50S460 40 300 80z" fill="url(#au)" opacity=".6"/></g>
+356: <g fill="#eef2ea" opacity=".7"><circle cx="120" cy="20" r="1.4"/><circle cx="260" cy="48" r="1"/><circle cx="520" cy="12" r="1.3"/><circle cx="760" cy="40" r="1"/><circle cx="1080" cy="18" r="1.3"/><circle cx="1150" cy="70" r="1"/><circle cx="420" cy="64" r="1"/></g>
+357: <path d="M0 160V100l80-50 60 30 100-65 90 60 80-30 110 60 100-55 110 40 90-50 130 55 100-35 110 45 140-20v75z" fill="#1c3035"/>
+358: <path d="M0 160v-34l150-24 110 18 160-28 140 26 130-16 150 20 120-14 120 12 120-8v48z" fill="#13232a"/>
+359: <g transform="translate(860 118)" fill="#0b1416"><path d="M0 14h120l18-14-6 20c-30 10-110 10-140 0l-10-20z"/><rect x="58" y="-46" width="3" height="56"/><path d="M61-44c22 6 22 34 0 40z" fill="#e0603f" opacity=".75"/></g>
+360: <circle cx="640" cy="140" r="38" fill="url(#fi)" class="flick" style="transform-origin:640px 150px"/>
+361: <path d="M632 150l8-22 8 22z" fill="#ffa27e" class="flick" style="transform-origin:640px 150px"/>
+362: <path d="M0 160v-10h1200v10z" fill="#0f1719"/>
+363: </svg>
+364: <h1><img class="logo" src="img/ui/logo.webp" alt="Wyrdsaga"></h1>
+365: <p>A solo saga of the Nine Realms, with Claude as your game master</p>
+366: </header>
+367: 
+368: <main class="wrap">
+369: <section id="vStart">
+370: <div class="grid2">
+371: <div class="panel">
+372: <h2>Hail, wanderer</h2>
+373: <p>Create a hero of the Nine Realms and Claude tells the saga. Write what you want to do, like at a gaming table. Anything can happen: oaths and friendships, love, children, war, battles and death. You may meet gods and legends on the road, but you and your companions are your own people. Intimate or bloody moments are mentioned, never described in graphic detail.</p>
+374: <button class="pri" id="bNew">Begin a new saga</button>
+375: <p class="note" id="noAI"></p>
+376: </div>
+377: <div class="panel"><h2>Your saved sagas</h2><div class="saves" id="saves" style="margin-top:12px"></div>
+378: <details style="margin-top:12px"><summary class="note">Load a saga from a save code</summary>
+379: <textarea id="impTxt" rows="3" placeholder="Paste the code here"></textarea><button id="bImp" style="margin-top:8px">Load</button></details>
+380: <details style="margin-top:8px"><summary class="note">Load a backup file</summary><p class="note" style="margin:6px 0">Choose a Wyrdsaga backup file (.json). Sagas in it are added; a newer copy you already have is kept.</p><input type="file" id="impFile" accept=".json,application/json"><p class="note" id="impMsg"></p></details></div>
+381: </div>
+382: </section>
+383: 
+384: <section id="vCreate" class="hide">
+385: <div class="panel">
+386: <div class="ctop"><h2 id="cTitle">Create your hero</h2>
+387: <details class="panel" style="padding:10px 14px;margin:10px 0 0;background:var(--card)"><summary style="cursor:pointer;color:var(--frost)">❔ What do all these things mean?</summary><div style="font-size:14px;line-height:1.55;margin-top:8px">
+388: <p><b>Abilities</b> are your hero's natural talents, from 3 (terrible) to 20 (legendary). 10–11 is an ordinary person. Each gives a bonus to dice rolls: 12–13 gives +1, 14–15 gives +2, 16–17 gives +3, 18–19 gives +4, 20 gives +5 (below 10 gives a minus).</p>
+389: <p><b>Strength:</b> lifting, fighting with heavy weapons, wrestling, impressing warriors. <b>Dexterity:</b> agility, sneaking, archery, quick hands. <b>Constitution:</b> toughness, health, endurance, holding your mead. <b>Cunning:</b> cleverness, memory, knowledge, spotting lies in arguments. <b>Wisdom:</b> intuition, reading people, noticing things, willpower. <b>Charisma:</b> charm, persuasion, leadership, seduction.</p>
+390: <p><b>Perception</b> is how good you are at noticing hidden things; the game rolls it secretly for you. <b>History</b> is what you remember from the sagas about gods, monsters and places. A ★ means you are trained in it (extra bonus).</p>
+391: <p><b>Traits</b> are personality quirks. Good ones give <i>advantage</i> (roll two dice, keep the best); bad ones give <i>disadvantage</i> (keep the worst). <b>Background</b> is your hero's past and gives +2 to abilities. <b>Health</b> is how much harm you can take before you fall.</p>
+392: <p><b>Useful Norse words:</b> <i>Seiðr</i>: Norse magic of fate and visions. <i>Völva</i>: a seeress who works seiðr. <i>Runes</i>: the old Norse letters, also used for magic. <i>The Thing</i>: the assembly where free people make laws and settle disputes. <i>Jarl</i>: a chieftain or earl. <i>Thrall</i>: a slave. <i>Blót</i>: a sacrifice or offering to the gods. <i>Wyrd</i>: fate. <i>The Norns</i>: three women at the roots of the World Tree who spin everyone's fate. <i>Yggdrasil</i>: the World Tree connecting the Nine Realms. <i>Valhalla</i>: Odin's hall for warriors who die bravely.</p>
+393: <p><b>Beings of folk belief</b> (people in the old North truly believed in them): <i>Nøkken</i>: a shapeshifting water spirit who lures people into lakes with music, sometimes as a white horse. <i>Huldra</i>: a beautiful woman of the forest with a cow's tail; the <i>huldrekall</i> is her male kin. <i>Fossegrimen</i>: a waterfall spirit who teaches the fiddle. <i>Troll</i> and <i>gyger</i>: huge, ancient and dangerous; sunlight can turn them to stone. <i>Underjordiske, tusser, vetter</i>: the hidden folk living under hills and farms. <i>Nisse</i>: the farm's little guardian, who wants porridge with butter at Yule. <i>Mara</i>: a night spirit who rides sleepers. <i>Lussi</i>: a dark, troll-like woman of the longest winter night, the start of the wild Yule-tide; she punishes unfinished work and naughty children, and her ride, the <i>Lussiferda</i>, roams until Yule (much later blended with Saint Lucia). <i>Draug</i>: a restless dead person. <i>Varulv</i>: a werewolf. <i>Lindorm</i>: a great serpent. <i>Bytting</i>: a changeling child. <i>Bergtatt</i>: taken into the mountain by trolls or hidden folk. Steel, rowan, salt and runes protect against them.</p>
+394: </div></details></div>
+395: <div class="cgrid">
+396: <div class="ccol">
+397: <div class="sec"><h3><span>1</span> Who you are</h3>
+398: <label for="cName" style="margin-top:0">Name</label><div class="row"><input id="cName" maxlength="40" placeholder="E.g. Ragna Ashborn" style="flex:1 1 140px"><button id="bRName" type="button" title="Random name">🎲 Random</button></div>
+399: <label for="cPro">Gender</label><select id="cPro"><option value="woman">Woman</option><option value="man">Man</option><option value="non-binary">Non-binary</option></select>
+400: <div id="nbBox" class="hide"><label for="cBody">Body</label><select id="cBody"><option value="carry">Can carry a child</option><option value="father">Can father a child</option></select></div>
+401: <label for="cAge">Age</label><input id="cAge" type="number" min="14" max="500" value="24">
+402: <label>What are you?</label><div class="chips" id="cFolk"></div>
+403: <p class="note" id="cFolkInfo" style="margin:8px 0 0;line-height:1.5"></p>
+404: </div>
+405: <div class="sec"><h3><span>2</span> Traits and class</h3>
+406: <label style="margin-top:0">Traits <span class="note" id="cTraitCount" style="font-weight:400">0 of 5 chosen</span></label><div id="cTraits"></div>
+407: <div id="cTraitInfo"></div>
+408: <label class="note" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="cTAdmin" style="width:auto"> Administrator mode (unlock more traits and mega traits)</label>
+409: <label>Class</label><div id="cKlasse"></div>
+410: <div id="cKlasseInfo" class="note" style="background:var(--card);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.5"></div>
+411: <label for="cBx">Battle experience</label><select id="cBx"><option value="0">Never fought</option><option value="1">A few scuffles</option><option value="2">Seasoned</option><option value="3">Veteran</option></select>
+412: <p class="note" id="cBxInfo" style="margin:6px 0 0"></p>
+413: </div>
+414: </div>
+415: <div class="ccol">
+416: <div class="sec"><h3><span>3</span> Abilities</h3>
+417: <div class="row" style="margin-bottom:8px" id="cMode"><button type="button" class="chip on" data-mode="roll">🎲 Roll dice</button><button type="button" class="chip" data-mode="buy">✋ Spend points</button></div>
+418: <p class="note hide" id="buyInfo"></p>
+419: <div class="stats" id="cStats"></div>
+420: <p class="note" id="cSkills" style="margin:8px 0 0"></p>
+421: <div class="row" style="margin-top:8px"><button id="bReroll">Roll again</button><label class="note" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="cAdmin" style="width:auto"> Administrator mode (set every stat yourself, max 20)</label></div>
+422: </div>
+423: <div class="sec"><h3><span>4</span> Your past</h3>
+424: <label style="margin-top:0">Background</label>
+425: <div id="cBgs" class="chips"></div>
+426: <div id="bgDetail" style="background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px;line-height:1.5"></div>
+427: <div class="row" style="margin-top:8px"><button id="bBgNew" type="button">↻ New backgrounds</button><span class="note" id="bgNote"></span></div>
+428: <div id="bgOwn" class="hide" style="margin-top:8px"><textarea id="cBgText" rows="3" maxlength="400" placeholder="E.g. The village's charming man, used to talking his way out of anything. He once lost a fight to a blacksmith after charming the blacksmith's wife."></textarea>
+429: <div class="row" style="margin-top:6px"><span class="note">Bonus:</span><select id="cBgB1" style="width:auto"></select><select id="cBgB2" style="width:auto"></select></div><p class="note">Pick the same ability twice for +2, or two different ones for +1 each.</p></div>
+430: <div class="grid2" style="gap:10px;margin-top:4px">
+431: <div><label for="cCharm">Keepsake charm</label><select id="cCharm"></select></div>
+432: <div><label for="cFear">Childhood fear</label><select id="cFear"></select></div>
+433: </div>
+434: <div class="grid2" style="gap:10px;margin-top:4px">
+435: <div><label for="cFyl">Fylgja (follower-spirit)</label><select id="cFyl"></select></div>
+436: <div id="kinBox"><label for="cKin">Your family</label><select id="cKin"></select></div>
+437: </div>
+438: <label for="cSec">A secret you carry</label><select id="cSec"></select>
+439: <textarea id="cSecText" class="hide" rows="2" maxlength="200" placeholder="E.g. I know who set fire to the jarl's ship, because I was holding the torch." style="margin-top:6px"></textarea>
+440: <p class="note" id="cExtraInfo" style="margin:6px 0 0">Everyone in the North carries some protection, and everyone grew up with tales that frightened them.</p>
+441: <label for="cHeart">Heart (who your hero is drawn to)</label><select id="cHeart"><option value="straight">Straight: drawn to the other sex</option><option value="bisexual">Bisexual: drawn to both</option><option value="same-sex">Gay or lesbian: drawn to the same sex</option></select>
+442: <p class="note" style="margin:6px 0 0">In the old North, love between two men or two women was a matter of shame and honour, not of sin (that came with the Church). To call a man unmanly (ergi) was an insult men killed for. Such lovers kept it hidden; it is found more among wanderers and outlaws.</p>
+443: <label>Looks</label><div class="avrow"><img id="cAvImg" class="avimg" alt="Your hero's portrait"><div class="avsel"><label for="cAvP" id="cAvPL" style="margin-top:0">Portrait</label><select id="cAvP"></select><label for="cHair">Hair colour <i class="note" id="cHairN" hidden>(as painted)</i></label><select id="cHair"></select><label for="cEyes">Eye colour</label><select id="cEyes"></select></div></div>
+444: <label for="cLook">Anything else? (optional)</label><textarea id="cLook" rows="2" maxlength="300" placeholder="A scar over one eye, freckles, stubborn but kind"></textarea>
+445: </div>
+446: <div id="worldBox" class="sec"><h3><span>✦</span> Your saga</h3>
+447: <label style="margin-top:0">Story</label><div id="cStory"></div><p class="note" id="cStoryInfo" style="margin:6px 0 0"></p>
+448: <div id="callBox"><label for="cCall">What draws you out into the world?</label><select id="cCall"></select>
+449: <textarea id="cCallText" class="hide" rows="2" maxlength="300" placeholder="E.g. A fox spoke to me in my father's voice the night he died, and told me to go north." style="margin-top:6px"></textarea>
+450: <p class="note" id="cCallInfo" style="margin:6px 0 0"></p>
+451: </div>
+452: <label>Where does your saga begin?</label><div class="chips vlist" id="cStart"></div>
+453: <div class="row" style="margin-top:8px"><button type="button" class="chip" id="bStartNew">↻ Other beginnings</button><span class="note" id="startNote"></span></div>
+454: <textarea id="cStartOwn" rows="2" maxlength="300" class="hide" placeholder="Describe your own beginning"></textarea>
+455: <label>What do you want plenty of? (pick any)</label><div class="chips" id="cTone"></div>
+456: <label>How hard should it be?</label><div class="chips vlist diffs" data-diffs="c"></div>
+457: <p class="note" style="margin:6px 0 0">You can change this later in the Menu.</p>
+458: </div>
+459: </div>
+460: </div>
+461: <div class="cfoot"><button class="pri" id="bBegin">Begin the saga</button><button id="bBack">Back</button></div>
+462: </div>
+463: </section>
+464: 
+465: <section id="vGame" class="hide">
+466: <div class="game">
+467: <nav class="rail" id="tabs" aria-label="Character sheet"></nav>
+468: <div class="story panel">
+469: <div class="sband"><img class="arch" src="img/rot/arch.webp" alt=""><img class="logo" src="img/ui/logo.webp" alt=""><h2 id="gTitle"></h2></div>
+470: <div class="parch">
+471: <div class="ghead"><span id="chOn" class="note" style="color:var(--gold)"></span><div class="row tools"><button id="bMenu"><img class="ic" src="img/rot/i_menu.webp" alt="">Menu</button><button id="bUndo" title="Undo last move">↶ Undo</button><button id="bSpeak" class="chip hide" aria-label="Read the story aloud"><img class="ic" src="img/ic/listen.webp" alt="">Listen</button></div></div>
+472: <p class="swarn hide" id="saveWarn" role="alert">⚠ Your saga could not be saved. Before you close the game, open Menu and tap “Copy save code”.</p>
+473: <div class="log" id="log" aria-live="polite"></div>
+474: <div class="sdiv" aria-hidden="true"></div>
+475: <div class="act">
+476: <p class="note hide" id="ttsHint" style="margin:0">🔊 This app window has no built-in reading voice, so the narrator cannot speak here. It works in a web browser such as Chrome.</p>
+477: <p class="note hide" id="addHint" style="margin:0;color:var(--gold)">✎ What you wrote below will be added to the choice you tap. Or press "Do it" to do only what you wrote.</p>
+478: <p class="note hide" id="gameBar"></p>
+479: <div class="opts" id="opts"></div>
+480: <div class="row tools"><button id="bRefresh" class="chip">↻ New suggestions</button><button id="bTime" class="chip" aria-expanded="false"><img class="ic" src="img/ic/time.webp" alt="">Time: Now</button></div>
+481: <div class="row hide" id="timeRow"><span class="note" style="flex-basis:100%">How long should your next action take? Pick a period, then choose an option or write your own action.</span><button class="chip on" data-dur="">Now</button><button class="chip" data-dur="a week">1 week</button><button class="chip" data-dur="a month">1 month</button><button class="chip" data-dur="six months">6 months</button><button class="chip" data-dur="a year" data-y="1">1 year</button><button class="chip" data-dur="five years" data-y="5">5 years</button><button class="chip hide" id="bPass" style="flex-basis:100%">…or just let the time pass</button></div>
+482: 
+483: <div class="row"><textarea id="inp" placeholder="Write your own action, or add details here and then tap a choice above" maxlength="800"></textarea><button class="pri" id="bSend">Do it</button><button id="bStop" class="hide">Stop</button></div>
+484: </div>
+485: </div>
+486: </div>
+487: <aside class="side">
+488: <div class="box panel" data-t="Hero" id="sHero"></div>
+489: <div class="box panel" data-t="Party" id="sParty"></div>
+490: <div class="box panel" data-t="Compass" id="sMoral"></div>
+491: <div class="box panel" data-t="People" id="sPeople"></div>
+492: <div class="box panel" data-t="Family" id="sFam"></div>
+493: <div class="box panel" data-t="Home" id="sHome"></div>
+494: <div class="box panel" data-t="Quests" id="sQuest"></div>
+495: <div class="box panel" data-t="Gear" id="sItems"></div>
+496: <div class="box panel" data-t="Saga" id="sChron"></div>
+497: <div class="box panel" data-t="Lore" id="sLore"></div>
+498: </aside>
+499: </div>
+500: </section>
+501: </main>
+502: 
+503: <div class="modal" id="mMenu"><div class="panel">
+504: <div class="row" style="justify-content:space-between;align-items:center"><h2>Menu</h2><button id="bClose" aria-label="Close menu" style="min-width:44px">✕</button></div>
+505: <p class="note" id="saveState"></p>
+506: <label class="note" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="fast" style="width:auto"> Faster replies (shorter, quicker game master)</label>
+507: <label class="note" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="lightMode" style="width:auto"> ☀ Light mode (off = dark mode)</label>
+508: <details style="margin-top:12px" id="diffBox"><summary style="cursor:pointer;color:var(--gold);font-family:'Grenze Gotisch',serif;font-size:22px">Difficulty: <span id="diffNow">Normal</span></summary><div class="chips vlist diffs" data-diffs="m" style="margin-top:10px"></div></details>
+509: <details style="margin-top:12px" id="narrBox"><summary style="cursor:pointer;color:var(--gold);font-family:'Grenze Gotisch',serif;font-size:22px">🔊 Narrator voice</summary>
+510: <p class="note hide" id="narrNo" style="margin:8px 0">This app window has no built-in reading voice, so the narrator cannot speak here. It works in a web browser such as Chrome.</p>
+511: <div id="narrYes"><p class="note" style="margin:8px 0">Tap 🔊 Listen above the choices to hear the latest part of the story read aloud.</p>
+512: <label class="note">Voice<select id="narrVoice"></select></label>
+513: <label class="note" style="display:block;margin-top:8px">Speed<select id="narrRate"><option value="0.85">Slow and grave</option><option value="1" selected>Normal</option><option value="1.15">A little faster</option></select></label>
+514: <label class="note" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="narrAuto" style="width:auto"> Read new story parts aloud automatically</label>
+515: <div class="row" style="margin-top:10px"><button class="chip" id="narrTest">Test the voice</button></div></div></details>
+516: <details style="margin-top:12px" id="cheatBox"><summary style="cursor:pointer;color:var(--gold);font-family:'Grenze Gotisch',serif;font-size:22px">Loki's tricks (cheats)</summary>
+517: <div class="chbox">
+518: <div class="chsec"><span class="note">🎲 Dice</span>
+519: <label class="chtog"><input type="checkbox" data-ch="nat20"><span><b>Norns' favour</b><small>You always roll a natural 20</small></span></label>
+520: <label class="chtog"><input type="checkbox" data-ch="party20"><span><b>Norns' kindness</b><small>Companions always roll a natural 20</small></span></label>
+521: <label class="chtog"><input type="checkbox" data-ch="eyes"><span><b>Heimdall's eyes</b><small>You notice everything hidden, and always spot Toste when he is near</small></span></label>
+522: </div>
+523: <div class="chsec"><span class="note">⭐ Growth</span>
+524: <label class="chsel"><span><b>Einherjar training</b><small>Like Odin's chosen warriors, who train every day in Valhalla. XP boost: the hero and companions learn faster. Foes still grow at the normal pace of the saga</small></span><select data-ch="xpboost"><option value="normal" selected>Off</option><option value="2">2× XP</option><option value="5">5× XP</option><option value="10">10× XP</option></select></label></div>
+525: <div class="chsec"><span class="note">🛡 Life and danger</span>
+526: <label class="chtog"><input type="checkbox" data-ch="immortal"><span><b>Idunn's apples</b><small>Your hero cannot die</small></span></label>
+527: <label class="chsel"><span><b>Vættir</b><small>How often you meet beings</small></span><select data-ch="beings"><option value="always">Always</option><option value="high">High chance</option><option value="normal" selected>Normal</option><option value="low">Low chance</option><option value="never">Never</option></select></label>
+528: <label class="chsel"><span><b>Skógarmenn</b><small>How often bandits, robbers and other human dangers appear</small></span><select data-ch="villains"><option value="always">Always</option><option value="high">High chance</option><option value="normal" selected>Normal</option><option value="low">Low chance</option><option value="never">Never</option></select></label>
+529: <label class="chtog"><input type="checkbox" data-ch="safe"><span><b>Tyr's peace</b><small>No ambushes, abductions or captivity</small></span></label>
+530: </div>
+531: <div class="chsec"><span class="note">♥ Love</span>
+532: <label class="chtog"><input type="checkbox" data-ch="charm"><span><b>Freyja's allure</b><small>Every romance and seduction succeeds (hearts still decide who can love whom)</small></span></label>
+533: <label class="chsel"><span><b>Frigg's hand</b><small>Pregnancy</small></span><select data-ch="fertility"><option value="always">Always</option><option value="high">High chance</option><option value="normal" selected>Normal</option><option value="low">Low chance</option><option value="never">Never</option></select></label>
+534: </div>
+535: <div class="chsec"><span class="note">👁 Knowledge</span>
+536: <label class="chtog"><input type="checkbox" data-ch="sight"><span><b>Mímir's well</b><small>See the game master's secrets and hidden pregnancies</small></span></label>
+537: <div id="chSecrets" class="note"></div>
+538: </div>
+539: <div class="chsec"><span class="note">🎁 Gifts (used at once)</span>
+540: <div class="chgifts"><button type="button" data-cb="silver">Odin's purse<small>+500 silver</small></button><button type="button" data-cb="heal">Eir's touch<small>Heal everyone</small></button><button type="button" data-cb="level">Valhalla's glory<small>+1 level</small></button><button type="button" data-cb="bond">Frigg's hearth<small>+20 bond with companions</small></button><button type="button" data-cb="uncurse">Baldr's light<small>Lift your hero's curses</small></button><button type="button" data-cb="fame">Bragi's praise<small>+20 renown</small></button><button type="button" data-cb="slander">Loki's whispers<small>&minus;20 renown</small></button></div>
+541: <span class="note">Sjöfn's warmth: +20 bond with someone nearby (not only companions)</span>
+542: <div class="chpick"><select id="chNear"></select><button type="button" data-cb="nbond">Give +20 bond</button></div>
+543: <div class="chpick"><select id="chBless"></select><button type="button" data-cb="bless">Grant blessing</button></div>
+544: <div class="chpick"><select id="chTrait"></select><button type="button" data-cb="trait">Grant trait</button></div>
+545: </div>
+546: <button type="button" class="pri" id="bChDone">✓ Done: activate cheats</button>
+547: <p class="note" id="chMsg"></p>
+548: </div></details>
+549: <details style="margin-top:12px" id="saveBox"><summary style="cursor:pointer;color:var(--gold);font-family:'Grenze Gotisch',serif;font-size:22px">💾 Saving</summary>
+550: <p class="note" style="margin:8px 0">Your saga saves itself after every move, and it stays until you delete it yourself. Every 20 moves an automatic save point is made too.</p>
+551: <div class="row"><button class="chip" id="bPt">Save now</button><button class="chip" id="bFile">Download backup file</button></div>
+552: <p class="note" id="ptMsg" style="margin:8px 0 0"></p>
+553: <h4 style="margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">Save points</h4>
+554: <ul class="list" id="ptList"></ul></details>
+555: <div class="grid2" style="margin-top:12px"><button id="bHome">Back to start</button><button id="bCopy">Copy save code</button></div>
+556: <p class="note">The save code and the backup file are extra copies you can load again on the start screen, also on another device.</p>
+557: </div></div>
+558: 
+559: <div class="modal" id="mDeath"><div class="panel">
+560: <h2 style="color:var(--bad)">Your hero has fallen</h2>
+561: <p id="dTxt"></p>
+562: <div id="heirs" class="saves" style="margin:12px 0"></div>
+563: <div class="grid2"><button id="bDUndo">Turn back one move</button><button id="bDNew">Start a whole new saga</button></div>
+564: </div></div>
+565: 
+566: <script>
+567: {
+568: const $=s=>document.querySelector(s);
+569: const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+570: const STATS=[['STR','Strength'],['DEX','Dexterity'],['CON','Constitution'],['INT','Cunning'],['WIS','Wisdom'],['CHA','Charisma']];
+571: const FOLK=[['Mortal human','Born in Midgard, short-lived and stubborn. +1 to everything',{STR:1,DEX:1,CON:1,INT:1,WIS:1,CHA:1}],
+572: ['Dwarf','Stone-born smith of Svartalfheim. +2 Constitution, +1 Cunning',{CON:2,INT:1}],
+573: ['Light elf','Bright folk of Alfheim, fair and far-sighted. +2 Charisma, +1 Wisdom',{CHA:2,WIS:1}],
+574: ['Dark elf','Shadow-dwellers who know hidden paths. +2 Dexterity, +1 Cunning',{DEX:2,INT:1}],
+575: ['Jötunn-blooded','Giant blood runs in you; huge and feared. +2 Strength, +1 Constitution',{STR:2,CON:1}],
+576: ['Hulder','Forest folk with a hidden tail, enchanting and wild. +2 Charisma, +1 Dexterity',{CHA:2,DEX:1}],
+577: ['Valkyrie-born','A chooser of the slain, cast out to walk Midgard alone. +2 Wisdom, +1 Strength',{WIS:2,STR:1}],
+578: ['Wolf-kin','Shapeshifter who can put on a wolf\'s shape (hamr), as in the old sagas. +2 Dexterity, +1 Strength',{DEX:2,STR:1}],
+579: ['Changeling','Swapped into a mortal cradle by the hidden folk and raised by humans; half of each world. +2 Cunning, +1 Dexterity',{INT:2,DEX:1}],
+580: ['Hidden-folk-born','Half human, half underjordisk (the hidden folk under hills and farms). +2 Wisdom, +1 Dexterity',{WIS:2,DEX:1}],
+581: ['Sea-born','Half human, child of a havfrue or havmann of the deep. +2 Constitution, +1 Wisdom',{CON:2,WIS:1}],
+582: ['Fossegrim-born','Half human, child of the fossegrim, the fiddler of the waterfalls. +2 Charisma, +1 Dexterity',{CHA:2,DEX:1}],
+583: ['Troll-born','Half human, half troll of the mountains. +2 Strength, +1 Constitution',{STR:2,CON:1}],
+584: ['Huldrekall-born','Half human, child of a huldrekall, the hulder\'s menfolk under the hill. +2 Constitution, +1 Charisma',{CON:2,CHA:1}],
+585: ['God-blooded','Half human, child of one of the Æsir or Vanir; choose which god below. +1 Strength, +1 Wisdom, +1 Charisma',{STR:1,WIS:1,CHA:1}]];
+911: /* the Old Norse genitive of each parent name, in the game's simple spelling (Helga: Helguson, Hakon: Hakonarson) */
+912: const PAR_GEN={Bjorn:'Bjarnar',Sigurd:'Sigurdar',Hakon:'Hakonar',Ragnhild:'Ragnhildar',Astrid:'Astridar',Gudrun:'Gudrunar',Thora:'Thoru',Asa:'Asu',Helga:'Helgu'};
+913: const pickA=a=>a[Math.floor(Math.random()*a.length)];
+914: function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const fn=FOLK_NAMES[cr.folk],first=fn&&Math.random()<0.6?pickA(fn[k]||fn.nb):pickA(k!=='nb'&&Math.random()<NB_SHARE?NAMES.nb:NAMES[k]);
+915:   if(Math.random()<.5)return first+' '+pickA(BYN);
+916:   const p=pickA(PAR);return first+' '+(PAR_GEN[p]||p+'s')+(k==='woman'?'dóttir':k==='man'?'son':'bur');}
+917: const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
+918: const MOR=[['honor','Dishonorable','Honorable'],['mercy','Ruthless','Merciful'],['courage','Cowardly','Brave'],['loyalty','Treacherous','Loyal']];
+919: const mod=v=>Math.floor((v-10)/2), sg=n=>(n>=0?'+':'')+n, d=n=>1+Math.floor(Math.random()*n);
+920: const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+921: let S=null, prev=null, sample=null, db=null, me=null, busy=false, ctl=null, heirMode=null;
+922: const cr={folk:'Mortal human',klasse:'Shield-warrior',start:0,tone:new Set(['Romance','Battles']),rolls:[],traits:new Set()};
+923: const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
+924: 
+925: /* ---------- storage ---------- */
+926: const LS='wyrdsaga.saves';
+927: const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
+928: const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
+929: const lsDel=id=>{try{const a=lsAll();delete a[id];localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+930: let cloud={};
+931: /* SAFE SAVING (Mawk 2026-12-19: a saga must never disappear until the player deletes it).
+932:    Every saga is kept in three places when possible: this browser (localStorage), a second store in the browser (IndexedDB),
+933:    and the Claude account (in Claude). Save points (manual "Save now" + one automatic every 20 moves) can be gone back to.
+934:    A backup FILE holds everything and can be loaded on any device. */
+935: const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('wyrdsaga',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+936:  async tx(mode,f){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv');let out;const q=f(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
+937:  side(k){try{return JSON.parse(localStorage.getItem('wyrdsaga.kv.'+k)||'null')}catch(x){return null}},
+938:  async get(k){try{return await this.tx('readonly',st=>st.get(k))??this.side(k)}catch(e){return this.side(k)}},
+939:  async set(k,v){try{await this.tx('readwrite',st=>st.put(v,k));/* what was kept aside while this store was down is now out of date */try{localStorage.removeItem('wyrdsaga.kv.'+k)}catch(x){}return true}catch(e){if(String(k).startsWith('s_'))return false;try{localStorage.setItem('wyrdsaga.kv.'+k,JSON.stringify(v));return true}catch(x){return false}}},
+940:  async del(k){try{await this.tx('readwrite',st=>st.delete(k))}catch(e){}try{localStorage.removeItem('wyrdsaga.kv.'+k)}catch(x){}},
+941:  async keys(){try{return await this.tx('readonly',st=>st.getAllKeys())||[]}catch(e){return[]}}};
+942: let idbS={};
+943: async function idbLoad(){try{for(const k of await IDB.keys()){if(!String(k).startsWith('s_'))continue;const v=await IDB.get(k);if(v&&v.id&&v.hero)idbS[v.id]=v}}catch(e){}}
+944: async function ptsGet(id){const m=new Map();for(const a of [IDB.side('p_'+id),await IDB.get('p_'+id)])if(Array.isArray(a))for(const p of a)if(p&&p.at&&typeof p.json==='string')m.set(p.at,p);return [...m.values()].sort((x,y)=>x.at-y.at)}
+945: /* The saga is copied at once, and points are written one at a time, so two quick save points never overwrite each other. */
+946: let ptsQ=Promise.resolve();
+
+=== END OF FILE 1 OF 4 (wednesday) ===

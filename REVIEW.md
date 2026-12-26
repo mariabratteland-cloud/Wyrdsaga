@@ -25,6 +25,9 @@ LAST CHECKED COMMIT: f1ac8a3
 
 If you cannot get the code or the diff, stop and say that first. Never write that no errors were found when you could not check.
 
+## The nightly check
+The nightly task reads the files for its weekday in `review/` (made from index.html at every update) and uses parts A, B, C and D as its checklist. Each finding is marked FIX NOW (the game crashes, a saga or data is lost, the game cannot go on, or the age and consent rule can fail) or MONDAY (everything else). The report says which files were read to the end. If the files could not be opened, that is the report.
+
 ## Part A: everything the player can choose
 Traits, mega traits, what excludes what (`EXCL`), classes, backgrounds, starts, folk and folk gifts, blessings, charms, fears, calls, stories, tones and cheats.
 For each: does the code or a rule really do what the text says? Does it fit the Viking age? Does it clash with another choice that can be made at the same time? Are the numbers sensible beside the others?
