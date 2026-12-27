@@ -1614,19 +1614,21 @@ function mergeInto(dst,src){if(!dst||!src||dst===src)return dst;
  if(Math.abs(num(src.bond))>Math.abs(num(dst.bond)))dst.bond=num(src.bond);if(!dst.note&&src.note)dst.note=src.note;{/* a known age under 18 is never lost in a merge */const y=[dst,src].map(ageN).filter(a=>a!=null&&a<18);if(y.length)dst.age=Math.min(...y);else if(dst.age==null||dst.age===''||ageN(dst)==null&&ageN(src)!=null)dst.age=src.age}if(!dst.gender&&src.gender)dst.gender=src.gender;
  S.people=S.people.filter(x=>x!==src);S.party=S.party.filter(x=>x!==src);sameRefs(src.name,dst.name);youngClean(dst);return dst}
 /* love, children and kin follow the person to the name that is kept */
-function sameRefs(a,b){if(lc(a)===lc(b))return;if(S.sworn)S.sworn=[...new Set(S.sworn.map(n=>lc(n)===lc(a)?b:n))];const n=x=>lc(x)===lc(a)?b:x,L=[];for(const x of S.lovers||[]){const y={...x,a:n(x.a),b:n(x.b)};if(lc(y.a)===lc(y.b))continue;const o=L.find(z=>(lc(z.a)===lc(y.a)&&lc(z.b)===lc(y.b))||(lc(z.a)===lc(y.b)&&lc(z.b)===lc(y.a)));if(o){o.times=(o.times||0)+(y.times||0);o.moments=(o.moments||0)+(y.moments||0);o.engaged=o.engaged||y.engaged}else L.push(y)}
+function sameRefs(a,b){if(lc(a)===lc(b))return;/* the remembered age follows too; the one who turns 18 last counts */if(S.young){const A=pKey(a),B=pKey(b),x=S.young[A],y=S.young[B],due=v=>v.d+(18-v.a)*365;if(A!==B&&x){if(!y||due(x)>due(y))S.young[B]=x;delete S.young[A]}}if(S.sworn)S.sworn=[...new Set(S.sworn.map(n=>lc(n)===lc(a)?b:n))];const n=x=>lc(x)===lc(a)?b:x,L=[];for(const x of S.lovers||[]){const y={...x,a:n(x.a),b:n(x.b)};if(lc(y.a)===lc(y.b))continue;const o=L.find(z=>(lc(z.a)===lc(y.a)&&lc(z.b)===lc(y.b))||(lc(z.a)===lc(y.b)&&lc(z.b)===lc(y.a)));if(o){o.times=(o.times||0)+(y.times||0);o.moments=(o.moments||0)+(y.moments||0);o.engaged=o.engaged||y.engaged}else L.push(y)}
  if(S.lovers)S.lovers=L;for(const x of S.preg||[]){x.woman=n(x.woman);x.man=n(x.man)}for(const f of [...(S.family||[]),...(S.cfamily||[])]){if(f.of)f.of=n(f.of);if(f.parents)f.parents=String(f.parents).split(/(\s+and\s+|\s*&\s*|\s*,\s*)/i).map(n).join('')}
  for(const L of [S.conds,S.blessings,S.marks])for(const x of L||[])if(x&&x.who)x.who=n(x.who);for(const x of S.held||[])for(const f of ['woman','man','a','b','from','to'])if(x.it&&x.it[f])x.it[f]=n(x.it[f]);if(S.leader&&S.leader.name)S.leader.name=n(S.leader.name)}
 /* two records were one person, and that person is under 18: no old romance follows along */
-function youngClean(p){const a=ageN(p);if(a==null||a>=18||!S.lovers)return;S.lovers=S.lovers.filter(L=>lc(L.a)!==lc(p.name)&&lc(L.b)!==lc(p.name))}
+function youngClean(p){const a=ageN(p);if(a==null||a>=18)return;const kid=n=>pKey(n)===pKey(p.name);S.lovers=(S.lovers||[]).filter(L=>!kid(L.a)&&!kid(L.b));S.preg=(S.preg||[]).filter(x=>x.born||!(kid(x.woman)||kid(x.man)))}
 const findP=n=>{n=lc(String(n||'').trim());return n?[...S.party,...S.people].find(x=>lc(x.name)===n||(x.aka||[]).some(a=>lc(a)===n)):null};
 function mergeSame(m){if(!m)return;const names=arrS(m.names);if(names.length<2)return;const keep=String(m.keep||names[names.length-1]);let dst=findP(keep);const others=names.map(findP).filter(Boolean);
  if(!dst){dst=others.find(x=>S.party.includes(x))||others[0];if(!dst)return;const old=dst.name;dst.name=keep;if(lc(old)!==lc(keep)){sameRefs(old,keep);dst.aka=[...new Set([...(dst.aka||[]),old])];dst.disguises=[...(dst.disguises||[]),{look:old+(dst.role?': '+dst.role:''),when:''}]}}
  for(const o of others)dst=mergeInto(dst,o);if(m.look)dst.disguises=[...(dst.disguises||[]),{look:String(m.look),when:''}].filter((d,i,a)=>a.findIndex(x=>lc(dgLook(x))===lc(dgLook(d)))===i).slice(-8)}
+/* "Erik (the smith)" is only the Erik we know when the words say so: the same trade, a disguise, or a god or Toste. A shared first name proves nothing */
+const sameMan=(q,p,al)=>!!q&&q!==p&&(CODEX.some(L=>loreKey(L.n).trim()===loreKey(q.name).trim())||/disguis|glamou?r|in the shape of|true form/i.test(al+' '+(p.role||''))||!(ageN(q)!=null&&ageN(p)!=null&&Math.abs(ageN(q)-ageN(p))>3)&&!!String(q.role||'').trim()&&(lc(q.role).includes(lc(al).replace(/^(?:the|a|an) /,''))||lc(q.role)===lc(p.role)));
 function tidyPeople(){if(!S)return;S.people=S.people||[];
  for(const p of [...S.people]){if(!S.people.includes(p))continue;const m=/^(.+?)\s*\((.+)\)\s*$/.exec(p.name||'');
   if(m&&!/\b(child|son|daughter|wife|husband|elder|younger|the elder|the younger)\b/i.test(m[2])){const base=m[1].trim(),alias=m[2].trim(),other=findP(alias);
-   if(other&&other!==p){p.name=base;mergeInto(p,other)}else if(findP(base)&&findP(base)!==p){mergeInto(findP(base),p)}else if(CODEX.some(L=>lc(L.n)===lc(base))){p.name=base;p.aka=[...new Set([...(p.aka||[]),alias])]}}}
+   if(other&&other!==p){p.name=base;mergeInto(p,other)}else if(sameMan(findP(base),p,alias)){mergeInto(findP(base),p)}else if(CODEX.some(L=>lc(L.n)===lc(base))){p.name=base;p.aka=[...new Set([...(p.aka||[]),alias])]}}}
  for(const p of [...S.people]){if(!S.people.includes(p))continue;const m=/\(?\b([A-ZÆØÅÞÐ][\wæøåöäþð' -]{1,30}?)\s+in disguise\b/.exec((p.role||'')+' '+(p.note||'')+' '+(p.status||''));if(!m)continue;const t=findP(m[1]);if(t&&t!==p)mergeInto(t,p)}}
 function disgInner(p){const ak=(p.aka||[]).filter(a=>lc(a)!==lc(p.name)),dg=p.disguises||[];if(!ak.length&&!dg.length)return'';return (ak.length?`<small><b>Also known as:</b> ${ak.map(esc).join(', ')}</small>`:'')+(dg.length?'<ul>'+dg.map(d=>`<li>${esc(dgLook(d))}${d&&d.when?` <span class="note">· ${esc(d.when)}</span>`:''}</li>`).join('')+'</ul>':'')}
 function disgN(p){return Math.max((p.aka||[]).filter(a=>lc(a)!==lc(p.name)).length,(p.disguises||[]).length)}
@@ -1687,7 +1689,7 @@ function entryHtml(e,i){
   if(e.w==='me')return`<div class="e me"><span class="who">You</span>${esc(e.t)}</div>`;
   if(e.w==='sys')return`<div class="e sys">${esc(e.t)}</div>`;
   let h='<div class="e gm">',dice='';
-  for(const r of [...(e.r?[e.r]:[]),...(e.rs||[])]){const tot=r.d+r.m,win=r.d===20||(r.d!==1&&tot>=r.dc),res=r.d===20?'Natural 20!':r.d===1?'Natural 1!':win?'Success':'Failure';
+  /* a damaged die never hides the story */const okR=r=>r&&typeof r==='object'&&[r.d,r.m,r.dc].every(v=>v!=null&&v!==''&&isFinite(Number(v)));for(const r of [e.r,...(Array.isArray(e.rs)?e.rs:[e.rs])].filter(okR).map(r=>({...r,d:Number(r.d),m:Number(r.m),dc:Number(r.dc),dice:Array.isArray(r.dice)?r.dice:null}))){const tot=r.d+r.m,win=r.d===20||(r.d!==1&&tot>=r.dc),res=r.d===20?'Natural 20!':r.d===1?'Natural 1!':win?'Success':'Failure';
     const adv=r.adv&&r.dice?` <span class="note">(${r.adv}: ${r.dice.join(' & ')})</span>`:'';
     dice+=`<div class="roll"><span class="die">${r.d}</span><span>${r.who?'<b>'+esc(r.who)+'</b> · ':''}${esc(r.what)}: rolled ${r.d} ${r.m<0?'−':'+'} ${Math.abs(r.m)} ${esc(((STATS.concat(SKILLS)).find(x=>x[0]===r.stat)||[0,r.stat])[1])} bonus = <b>${tot}</b> vs difficulty ${r.dc}${adv} <b class="${win?'ok':'no'}">${res}</b>${r.tr?` <span class="trtag">${esc(r.tr)}</span>`:''}</span></div>`}
   const kc=(e.cats||[]).filter(k=>CATS[k]);if(kc.length>1)h+='<div class="cats2">';for(const k of kc)h+=`<span role="button" tabindex="0" class="catpic" data-lorelink="${CATS[k].n}"><img src="img/face/cat-${k}.webp" alt=""><i>🐾 ${CATS[k].n}</i></span>`;if(kc.length>1)h+='</div>';
@@ -2388,7 +2390,7 @@ function apply(text,d20){
  for(const p of S.party)if(p.stats&&typeof p.stats==='object')for(const[k]of STATS)if(p.stats[k]!=null)p.stats[k]=num(p.stats[k]);
   for(const p of S.party.filter(p=>p.left)){if(!S.people.some(x=>lc(x.name)===lc(p.name)))S.people.push({name:p.name,role:(p.being||'')+(p.role?', '+p.role:''),bond:p.bond,status:p.status||'left the party',note:p.note||'',...(p.age?{age:p.age}:{}),...(p.gender?{gender:p.gender}:{}),...(p.heart?{heart:p.heart}:{}),...(p.aka?{aka:p.aka}:{})})}
   S.party=S.party.filter(p=>!p.left);
-  up(S.people,j.people,['bond','enmity']);for(const m of Array.isArray(j.same_person)?j.same_person:[])mergeSame(m);tidyPeople();up(S.family,j.family,['age']);S.cfamily=S.cfamily||[];up(S.cfamily,j.companion_family,['age']);
+  up(S.people,j.people,['bond','enmity']);for(const m of Array.isArray(j.same_person)?j.same_person:[])mergeSame(m);tidyPeople();/* a companion who also stands among the people: one person, the companion's sheet and bond stay, and an age under 18 is never lost */for(const p of [...S.people]){const c=S.party.find(x=>pKey(x.name)===pKey(p.name));if(c&&c!==p){const b=c.bond;mergeInto(c,p);if(b!=null)c.bond=b}}up(S.family,j.family,['age']);S.cfamily=S.cfamily||[];up(S.cfamily,j.companion_family,['age']);
   /* an age cannot jump past 18 in one answer, and nobody under 18 becomes a spouse or sweetheart through status, family or an old record */
   /* S.young remembers when each young person's age was first known, so small steps cannot add up to 18 before the years have passed */
   {const Y=S.young=S.young||{},el=skipDays>0?skipDays:Math.max(0,num(j.days_passed)),d0=prev?prev.day||0:S.day||0,now=d0+el;for(const x of [h,...S.party,...S.people,...S.family,...S.cfamily]){const k=pKey(x.name),a=ageN(x);if(a==null)continue;const o=prev?recsOf(x.name,prev).map(ageN).filter(b=>b!=null&&b<18):[],b=Y[k]||(o.length?{a:Math.max(...o),d:d0}:null);
@@ -2405,7 +2407,6 @@ function apply(text,d20){
   S.leads=S.leads||[];for(const q of arr(j.leads_add))if(!S.leads.some(x=>x.t===q))S.leads.push({t:q,done:false,day:S.day||0});
   for(const q of arr(j.leads_done)){const o=bestOf(S.leads.filter(x=>!x.done),x=>x.t,q);if(o){o.done=true;if(S.focus&&S.focus.t===o.t)S.focus=null}}
   if(S.leads.length>30)S.leads=roomFor(S.leads,30,8);
-  for(const p of S.people){const c=S.party.find(x=>pKey(x.name)===pKey(p.name));if(c&&ageN(c)==null&&ageN(p)!=null)c.age=p.age}
   S.people=S.people.filter(p=>!S.party.some(x=>lc(x.name)===lc(p.name)));
   for(const q of arr(j.quests_add))if(!S.quests.some(x=>x.t===q))S.quests.push({t:q,done:false,day:S.day||0,steps:[],todo:[]});
   const qFind=q=>bestOf(S.quests.filter(x=>!x.done),x=>x.t,q);

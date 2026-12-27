@@ -147,3 +147,7 @@ Fixed 27 December (Tuesday report), do not report again:
 Fixed 27 December (Wednesday report; test `saves2_t.js`), do not report again:
 - `openGame()` runs `finOpts()` on restored options. `allSaves()` picks the newest copy that can be read. The backup file always holds the open saga. A new hero is saved before the first scene; `S.open0` keeps the opening until it is told, and "Begin the story" asks for it again.
 - Freyja's cat-hair amulet is shown and sent as a friendship token while the hero is under 18 (`itemNow()`); the stored text is unchanged on purpose.
+
+Fixed 27 December (Thursday report; test `people2_t.js`), do not report again:
+- A companion who also stands among the people is merged with `mergeInto()` before the age checks (sheet and bond kept). `youngClean()` also clears unborn pregnancies, and `sameRefs()` moves `S.young`.
+- "Erik (the smith)" is merged with Erik only through `sameMan()`: the same trade, a disguise, or a god or Toste. Damaged dice in a log entry are skipped.
