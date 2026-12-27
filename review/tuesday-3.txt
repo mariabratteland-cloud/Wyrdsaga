@@ -1,12 +1,14 @@
 WYRDSAGA REVIEW. TUESDAY, file 3 of 4. What the player can choose: gods, classes, folk, stories, foes, the cats, traits
 Each line starts with its line number in index.html.
 
+786: function catApply(j,e,story){/* a human who bears a cat's name stays */const is=x=>x&&!(typeof x==='object'&&(/\b(?:human|mortal|man|woman|boy|girl)\b/i.test(String(x.being||'')+' '+String(x.gender||''))&&!/\bcat\b/i.test(String(x.being||'')+' '+String(x.role||''))||S.people.concat(S.party).some(p=>p&&lc(p.name)===lc(x.name))))&&Object.values(CATS).some(c=>loreKey(typeof x==='string'?x:x.name).replace(/^the cat | the cat$/g,'').trim()===loreKey(c.n));for(const k of ['people','party','gear_add','family'])if(Array.isArray(j[k]))j[k]=j[k].filter(x=>!is(x));
+787:  const t=S.turnN||0,said=catNamed(story),L=x=>(Array.isArray(x)?x:x?[x]:[]).map(y=>catNamed(typeof y==='string'?y:y&&y.name)[0]).filter(Boolean),say=x=>{e.catlog=(e.catlog||[]).concat('🐾 '+x)};S.cats=S.cats||{};
 788:  if(curCat){const seen=curCat.filter(k=>said.includes(k));for(const k of seen){const c=S.cats[k]=S.cats[k]||{n:0,day:S.day||0};c.n=num(c.n)+1;c.at=t}if(seen.length)e.cats=seen;else S.lastCat=t-24;/* the game master forgot: try again soon */}
 789:  else for(const k of said)if(catHere(k))S.cats[k].at=t;
 790:  for(const k of new Set(L(j.cat_boon))){const c=S.cats[k];if(!c||!c.n||!said.includes(k)||!(catHere(k)||catFriend(k)))continue;
 791:   const was=catFriend(k);if(!was){c.t=num(c.t)+1;say(catFriend(k)?CATS[k].n+' is your friend now, and will find you again.':CATS[k].n+' is starting to trust you.')}
 792:   if(c.boon!=null&&t-c.boon<10)continue;c.boon=t;S.catboon=[...catBoons().filter(x=>x.id!==k),{id:k,until:t+7}];
-793:   if(k==='smula'){const up=o=>{const m=num(o.maxHp),v=num(o.hp);if(m>0&&v>0&&v<m)o.hp=Math.min(m,v+Math.max(2,Math.round(m*.15)))};up(S.hero);S.party.forEach(up)}
+793:   if(k==='smula'){const up=o=>{const m=num(o.maxHp),v=num(o.hp);if(m>0&&v>0&&v<m)o.hp=Math.min(m,v+Math.max(2,Math.round(m*.15)))};up(S.hero);e.catHeal=true/* the companions are healed after their own report, see apply */}
 794:   say(CATS[k].b+': '+CATS[k].e+' for you'+(S.party.length?' and your companions':'')+', for the next 6 moves.')}
 795:  for(const k of new Set(L(j.cat_home)))if(catFriend(k)&&!catOwn(k)&&S.home){S.cats[k].own=true;say(CATS[k].n+' has moved in with you.')}
 796:  curCat=null}
@@ -64,29 +66,23 @@ Each line starts with its line number in index.html.
 848: const condN=n=>catFor(n).length+(S&&S.conds||[]).filter(x=>lc(x.who)===lc(n)).length;
 849: function markHtml(name,full,only){const m=(S&&S.marks||[]).filter(x=>lc(x.who)===lc(name)&&(only==null||isCurseMk(x)===(only==='curse')));return m.map(x=>{const [i,c]=mkOf(x.kind);return`<small style="color:${c}" title="${esc(x.origin||'')}">${i} ${esc(x.name)}: ${esc(x.effect)}${full&&x.origin?`<span class="note" style="display:block;margin-left:22px;font-style:italic">${esc(x.origin)}${x.day?' (day '+esc(x.day)+')':''}</span>`:''}</small>`}).join('')}
 850: function blessHtml(name,noMarks,only){const b=(S&&S.blessings||[]).filter(x=>lc(x.who)===lc(name)&&(only==null||(x.kind==='curse')===(only==='curse')));return (b.length?b.map(x=>`<small style="color:${x.kind==='curse'?'var(--bad)':'var(--gold)'}">${x.kind==='curse'?'☠ ':'✦ '}${esc(x.name)}: ${esc(x.effect)}</small>`).join(''):'')+(noMarks?'':markHtml(name))}
-851: const CH_BLESS=[['Freyja\'s blessing','Freyja','very fertile and alluring; advantage when seducing'],['Thor\'s might','Thor','+2 Strength in battle; protected from lightning and storms'],['Odin\'s raven-sight','Odin','advantage on History and Perception'],['Heimdall\'s watch','Heimdall','advantage on Perception; cannot be surprised'],['Idunn\'s youth','Idunn','does not age once grown (a hero under 18 grows up to 18 first) and recovers health quickly'],['Njord\'s fair winds','Njord','safe sea journeys; extra silver from trade'],['Eir\'s mercy','Eir','wounds heal fast; advantage when healing others'],['Bragi\'s tongue','Bragi','advantage on all persuasion and poetry'],['Tyr\'s courage','Tyr','advantage against fear; honourable foes respect you'],['Frigg\'s protection','Frigg','safe pregnancies and childbirth for you and your family']];
-852: const LORE={'Mortal human':'People of Midgard, the middle world. Short lives and big hearts; the gods love to meddle with them.',
-853: 'Dwarf':'Master smiths from Svartalfheim under the mountains. They forged the gods\' greatest treasures, like Thor\'s hammer. Proud, tough and hard to fool.',
-854: 'Light elf':'Shining beings from Alfheim, the realm of light ruled by the god Freyr. Beautiful, wise and a little distant.',
-855: 'Dark elf':'Elves of the deep places and shadows. Quiet, quick and good at going unseen.',
-856: 'Jötunn-blooded':'Part giant. The jötnar are huge, ancient beings from Jotunheim, often enemies of the gods, but sometimes their lovers and even parents of gods.',
-857: 'Hulder':'A forest being from Norwegian folklore: beautiful from the front, with a cow\'s tail and a hollow back like a tree. Enchanting, wild and dangerous to cross.',
-858: 'Valkyrie-born':'Valkyries are Odin\'s shieldmaidens who choose which warriors die in battle and carry them to Valhalla. You were born of their kind but walk Midgard on your own.',
-859: 'Wolf-kin':'Shapeshifters who can take the form of a wolf, like the wolf-skinned warriors (úlfheðnar) of the sagas.',
-860: 'Changeling':'A bytting: the hidden folk took a human baby and left their own in the cradle. You grew up among mortals, but you were never quite like them.',
-861: 'Hidden-folk-born':'Child of a mortal and one of the underjordiske, the hidden folk who live under hills, rocks and farms. You walk freely in both worlds.',
-862: 'Sea-born':'Child of a mortal and a havfrue or havmann, the sea-folk of the deep who know the weather and the future. You can live anywhere, but you love the sea.',
-863: 'Fossegrim-born':'Child of a mortal and the fossegrim, the fiddler who plays in waterfalls. You have his music, but you are free to wander where you like.',
-864: 'Troll-born':'Child of a mortal and a troll of the mountains. Strong and tough; the sun stings, but you do not turn to stone.',
-865: 'Huldrekall-born':'Child of a mortal and a huldrekall, the menfolk of the hulder, rich in cattle under the hill. You carry a small hidden tail.',
-866: 'God-blooded':'Child of a mortal and one of the gods. You carry a spark of your divine parent: people expect great things of you, and the gods keep an eye on you.',
-867: 'Shield-warrior':'A trained fighter who stands in the shield wall with axe and round shield. Tough and dependable.',
-868: 'Berserker':'A warrior who falls into a wild battle-trance, feeling little pain or fear. Terrifying in battle and hard to control.',
-869: 'Völva':'A wandering seeress who works seiðr, a Norse magic of fate, visions and the mind. Respected and feared; sometimes she sees the future.',
-870: 'Runecarver':'Carves runes, the old Norse letters, into wood, stone and bone. Runes can heal, protect, curse or bind.',
-871: 'Skald':'A poet who composes verses for jarls and kings. Words are power: a skald can make someone famous or shame them forever.',
-872: 'Hunter':'Lives off the forest and mountains with bow and traps. Great at tracking and noticing things.',
-873: 'Farmer':'Ploughs fields and keeps animals. Tough and practical, and more used to a plough than a shield wall.',
-874: 'Fisher':'Lives off the sea in a small boat. Knows weather, tides and knots, not war.',
+851: /* a hero under 18 gets the friendly side of Freyja's gift */
+852: const blessFx=t=>!heroAdult()&&/fertil|seduc|allur/i.test(t)?'people like the hero at first sight; advantage when making friends and calming anger':t;
+853: const CH_BLESS=[['Freyja\'s blessing','Freyja','very fertile and alluring; advantage when seducing'],['Thor\'s might','Thor','+2 Strength in battle; protected from lightning and storms'],['Odin\'s raven-sight','Odin','advantage on History and Perception'],['Heimdall\'s watch','Heimdall','advantage on Perception; cannot be surprised'],['Idunn\'s youth','Idunn','does not age once grown (a hero under 18 grows up to 18 first) and recovers health quickly'],['Njord\'s fair winds','Njord','safe sea journeys; extra silver from trade'],['Eir\'s mercy','Eir','wounds heal fast; advantage when healing others'],['Bragi\'s tongue','Bragi','advantage on all persuasion and poetry'],['Tyr\'s courage','Tyr','advantage against fear; honourable foes respect you'],['Frigg\'s protection','Frigg','safe pregnancies and childbirth for you and your family']];
+854: const LORE={'Mortal human':'People of Midgard, the middle world. Short lives and big hearts; the gods love to meddle with them.',
+855: 'Dwarf':'Master smiths from Svartalfheim under the mountains. They forged the gods\' greatest treasures, like Thor\'s hammer. Proud, tough and hard to fool.',
+856: 'Light elf':'Shining beings from Alfheim, the realm of light ruled by the god Freyr. Beautiful, wise and a little distant.',
+857: 'Dark elf':'Elves of the deep places and shadows. Quiet, quick and good at going unseen.',
+858: 'Jötunn-blooded':'Part giant. The jötnar are huge, ancient beings from Jotunheim, often enemies of the gods, but sometimes their lovers and even parents of gods.',
+859: 'Hulder':'A forest being from Norwegian folklore: beautiful from the front, with a cow\'s tail and a hollow back like a tree. Enchanting, wild and dangerous to cross.',
+860: 'Valkyrie-born':'Valkyries are Odin\'s shieldmaidens who choose which warriors die in battle and carry them to Valhalla. You were born of their kind but walk Midgard on your own.',
+861: 'Wolf-kin':'Shapeshifters who can take the form of a wolf, like the wolf-skinned warriors (úlfheðnar) of the sagas.',
+862: 'Changeling':'A bytting: the hidden folk took a human baby and left their own in the cradle. You grew up among mortals, but you were never quite like them.',
+863: 'Hidden-folk-born':'Child of a mortal and one of the underjordiske, the hidden folk who live under hills, rocks and farms. You walk freely in both worlds.',
+864: 'Sea-born':'Child of a mortal and a havfrue or havmann, the sea-folk of the deep who know the weather and the future. You can live anywhere, but you love the sea.',
+865: 'Fossegrim-born':'Child of a mortal and the fossegrim, the fiddler who plays in waterfalls. You have his music, but you are free to wander where you like.',
+866: 'Troll-born':'Child of a mortal and a troll of the mountains. Strong and tough; the sun stings, but you do not turn to stone.',
+867: 'Huldrekall-born':'Child of a mortal and a huldrekall, the menfolk of the hulder, rich in cattle under the hill. You carry a small hidden tail.',
+868: 'God-blooded':'Child of a mortal and one of the gods. You carry a spark of your divine parent: people expect great things of you, and the gods keep an eye on you.',
 
 === END OF FILE 3 OF 4 (tuesday) ===
