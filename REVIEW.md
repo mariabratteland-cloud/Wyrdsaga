@@ -143,3 +143,7 @@ Fixed 27 December (Tuesday report), do not report again:
 - A human who shares a cat's name stays in the game. Smula heals companions after their own report. An overdue cat (25 scenes) goes before folk belief and blood events. A cat the hero owns gives no "A CAT IS NEAR" rule.
 - A hero of the class Völva counts as the seer in the Pesta vision.
 - Names (Mawk's wish, 27 December; test `names_t.js`): `COOL` holds bold film-style Viking names, drawn about 70% of the time; the plain `NAMES` stay. Names from other lands or later ages (Raven, Ash, Lagertha as a parent) and film-style bynames are on purpose. `namesRule()` sends a few unused ones for new people each turn. No name may match a god, a being or a lore card.
+
+Fixed 27 December (Wednesday report; test `saves2_t.js`), do not report again:
+- `openGame()` runs `finOpts()` on restored options. `allSaves()` picks the newest copy that can be read. The backup file always holds the open saga. A new hero is saved before the first scene; `S.open0` keeps the opening until it is told, and "Begin the story" asks for it again.
+- Freyja's cat-hair amulet is shown and sent as a friendship token while the hero is under 18 (`itemNow()`); the stored text is unchanged on purpose.
