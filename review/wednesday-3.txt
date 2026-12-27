@@ -1,6 +1,7 @@
 WYRDSAGA REVIEW. WEDNESDAY, file 3 of 4. The creator, backgrounds and beginnings, menus and help texts, saving
 Each line starts with its line number in index.html.
 
+1104: const ORD_STARTS=["An ordinary spring morning on your family's farm by the fjord: cows to milk, gossip at the well, and the market fair three days away","Your small workshop in a busy market village on a sunny day, with chores to finish, customers to please and the midsummer feast coming","A lazy summer day in a fishing hamlet, where your mother wants you married by autumn and the whole village has an opinion about it","The first frost on a valley farm, as the household readies for the slaughter-month and the young folk eye each other at the autumn blót"];
 1105: const FOOL_STARTS=["The jarl's hall on your first evening as his fool, the benches full of hirdmen who have not yet decided whether to laugh at your jokes or at you","A jarl's wedding feast where you were hired to make the guests laugh, and the bride's sour father has already sworn to see you thrown in the fjord"];
 1106: const LOKIFAV_STARTS=["A muddy market day where everything has gone wrong for you before noon, and a red-haired stranger with a crooked grin has been laughing at you since dawn","Your village's midsummer feast, where your mishaps have just set the bonfire off too early, and a voice in the smoke whispers that you are delightful"];
 1107: const SLEUTH_STARTS=["An ordinary morning in your village, when the miller's best goat has vanished from a locked pen and everyone blames the hidden folk","A quiet autumn day on the farms, when the cows of three neighbours suddenly give no milk and the old women mutter about the underjordiske"];
@@ -117,8 +118,5 @@ Each line starts with its line number in index.html.
 1218:   document.querySelectorAll('#cMode [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===cr.mode));
 1219:   const left=POINTS-STATS.reduce((a,[k])=>a+COST[cr.buy[k]],0);$('#buyInfo').classList.toggle('hide',cr.mode!=='buy'||cr.admin);$('#buyInfo').innerHTML=`<b style="color:${left?'var(--gold)':'var(--frost)'}">Points left: ${left} of ${POINTS}</b>. Every ability starts at 8. Raising to 9–13 costs 1 point per step, 14 and 15 cost 2 each (max 15 before bonuses). Bonuses from your being and background are added on top.`;
 1220: }
-1221: $('#sHero').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b||!S||heroPts()<1)return;const k=b.dataset.ap,h=S.hero;if(h.stats[k]>=20)return;h.stats[k]++;h.ptsSpent=(h.ptsSpent||0)+1;S.log.push({w:'sys',t:'⭐ '+h.name+' grows: +1 '+STATS.find(x=>x[0]===k)[1]+' (now '+h.stats[k]+').'});save();renderSide();renderLog()});
-1222: $('#cBgB1').innerHTML=$('#cBgB2').innerHTML=STATS.map(([k,n])=>`<option value="${k}">+1 ${n}</option>`).join('');$('#cBgB2').value='CHA';$('#cBgB1').value='CHA';
-1223: $('#cBgs').onclick=e=>{const t=e.target.closest('[data-bg]');if(!t)return;cr.bg=t.dataset.bg==='own'?'own':+t.dataset.bg;cr.bgPick=true;renderBgs();renderCreate()};
 
 === END OF FILE 3 OF 4 (wednesday) ===

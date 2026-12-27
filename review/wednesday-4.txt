@@ -1,6 +1,9 @@
 WYRDSAGA REVIEW. WEDNESDAY, file 4 of 4. The creator, backgrounds and beginnings, menus and help texts, saving
 Each line starts with its line number in index.html.
 
+1221: $('#sHero').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b||!S||heroPts()<1)return;const k=b.dataset.ap,h=S.hero;if(h.stats[k]>=20)return;h.stats[k]++;h.ptsSpent=(h.ptsSpent||0)+1;S.log.push({w:'sys',t:'⭐ '+h.name+' grows: +1 '+STATS.find(x=>x[0]===k)[1]+' (now '+h.stats[k]+').'});save();renderSide();renderLog()});
+1222: $('#cBgB1').innerHTML=$('#cBgB2').innerHTML=STATS.map(([k,n])=>`<option value="${k}">+1 ${n}</option>`).join('');$('#cBgB2').value='CHA';$('#cBgB1').value='CHA';
+1223: $('#cBgs').onclick=e=>{const t=e.target.closest('[data-bg]');if(!t)return;cr.bg=t.dataset.bg==='own'?'own':+t.dataset.bg;cr.bgPick=true;renderBgs();renderCreate()};
 1224: $('#cBgB1').onchange=$('#cBgB2').onchange=()=>renderCreate();
 1225: $('#bBgNew').onclick=()=>{const p=cr.bgPick&&cr.bg!=='own'?curBg():null;drawReady(p&&cr.ready.includes(p)?p:null);if(cr.bg!=='own')cr.bg=p?Math.max(0,bgList().findIndex(b=>b.text===p.text)):0;renderBgs();renderCreate();genBgs()};
 1226: $('#cStory').onclick=e=>{const b=e.target.closest('[data-story]');if(!b)return;const st=STORIES.find(x=>x[0]===b.dataset.story);if(!st)return;if(storyLocked(st)){cr.lockMsg=st[0];renderStories();return}setCall(st[1]||(STORIES.some(x=>x[1]===curCallName())?'A new life':curCallName()));renderCreate();startsSoon()};

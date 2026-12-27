@@ -24,7 +24,7 @@ Each line starts with its line number in index.html.
 976:  if(s.sworn!=null)s.sworn=Array.isArray(s.sworn)?s.sworn.filter(y=>typeof y==='string'&&y):[];if(!s.game||typeof s.game!=='object'||!s.game.name)s.game=null;
 977:  for(const k of ['fylgja','kin']){const v=s.hero[k];if(v!=null&&!(typeof v==='object'&&typeof v.n==='string'&&v.n))s.hero[k]=null;else if(v&&typeof v.t!=='string')v.t=''}if(typeof s.hero.secret!=='string')s.hero.secret='';if(s.hero.bx!=null&&!(s.hero.bx!==''&&[0,1,2,3].includes(Number(s.hero.bx))))s.hero.bx=null;
 978:  for(const k of ['party','people','family','cfamily','log','preg','lovers'])s[k]=s[k].filter(y=>y&&typeof y==='object');
-979:  for(const k of ['party','people','family','cfamily'])s[k]=s[k].filter(y=>y.name).map(y=>y.age==null?y:{...y,age:tidyAge(y.age)});
+979:  for(const k of ['party','people','family','cfamily'])s[k]=s[k].filter(y=>y.name).map(y=>({...y,...(y.age==null?{}:{age:tidyAge(y.age)}),...(y.aka==null?{}:{aka:akaL(y.aka)}),...(y.disguises==null?{}:{disguises:dgL(y.disguises)})}));{const H=s.hero,L=Math.max(1,Math.min(1000,Math.floor(Number(H.level))||1));H.level=L;const x=Number(H.xp);H.xp=isFinite(x)&&x>=0?Math.min(x,L*100+100000):0;if(s.xpRaw!=null){const y=Number(s.xpRaw);s.xpRaw=isFinite(y)&&y>=0?Math.min(y,5e7):null}}
 980:  if(!s.world||typeof s.world!=='object')s.world={};s.world={start:'',tone:[],place:'',time:'Day 1',...s.world};s.moral={honor:0,mercy:0,courage:0,loyalty:0,...(s.moral||{})};s.cheats=s.cheats||{};if(!DIFFS.hasOwnProperty(s.diff))s.diff='normal';
 981:  const h=s.hero,n=(k,v)=>{if(h[k]==null||!isFinite(Number(h[k])))h[k]=v;else h[k]=Number(h[k])};for(const [k] of STATS)if(!isFinite(Number(h.stats[k]))||h.stats[k]==null)h.stats[k]=10;n('maxHp',10);n('hp',h.maxHp);n('level',1);n('xp',0);n('silver',0);if(!Array.isArray(h.traits))h.traits=[];if(!KL[h.klasse])h.klasse='Shield-warrior';if(!h.folk)h.folk='Mortal human';if(!Array.isArray(h.skills)||!h.skills.length)h.skills=SKILLS.map(x=>x[0]).filter(k=>SKPROF[k].folk.includes(h.folk)||SKPROF[k].kl.includes(h.klasse));
 982:  s.id=String(s.id||uid());s.day=Number(s.day)||0;const at=Number(s.updated);s.updated=isFinite(at)&&at>0?at:0;/* no date = never counted as newer */return s}
@@ -149,6 +149,5 @@ Each line starts with its line number in index.html.
 1101: /* a class that IS a love story needs a grown hero */
 1102: const klAge=k=>k!=='Royal lover (frilla)'||crAdult();
 1103: const curCallName=()=>{const k=CALLS[+(($('#cCall')||{}).value||0)];return k?k[0]:''};
-1104: const ORD_STARTS=["An ordinary spring morning on your family's farm by the fjord: cows to milk, gossip at the well, and the market fair three days away","Your small workshop in a busy market village on a sunny day, with chores to finish, customers to please and the midsummer feast coming","A lazy summer day in a fishing hamlet, where your mother wants you married by autumn and the whole village has an opinion about it","The first frost on a valley farm, as the household readies for the slaughter-month and the young folk eye each other at the autumn blót"];
 
 === END OF FILE 2 OF 4 (wednesday) ===
