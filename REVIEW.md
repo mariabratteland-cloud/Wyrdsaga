@@ -54,7 +54,7 @@ Write small test scripts in a temporary folder and run them for everything you c
 ## My own choices: do not report these
 - Toste Fjallsmed is my own character. He cannot die, and magic does not work on him.
 - A story's own rule wins over the general rules.
-- Cheats may break the normal rules, and are never mentioned in the story.
+- Cheats are meant to override the normal rules and make the game easier. Never suggest weakening them, limiting them to "ordinary" checks or removing them (Mawk, 27 December). Freyja's allure must work on flirting and courting: that is its whole point. Only the age and consent rule stands above a cheat. Cheats are never mentioned in the story.
 - Later folk belief (nisse, hulder, nøkk, Lussi) is allowed beside the Viking age.
 - The look of the game. It is in DESIGN.md.
 
