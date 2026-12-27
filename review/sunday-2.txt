@@ -92,7 +92,7 @@ Each line starts with its line number in index.html.
 2472:    j.pregnancy_untracked=(Array.isArray(j.pregnancy_untracked)?j.pregnancy_untracked:[]).filter(u=>u&&typeof u==='object'&&u.woman).map(u=>({woman:canonN(u.woman),man:/^\W*(?:unknown|none|nobody|someone|unsure|not known|a stranger)?\W*$/i.test(String(u.man??''))?'':canonN(u.man),days_along:preDays(u),known:u.known})).filter(u=>nmOf(u).every(n=>adultOf(n)!=='no'&&!(preDays(u)>30&&recsOf(n).some(p=>ageN(p)!=null&&ageN(p)-1<18)))&&!(S.held||[]).some(x=>x.k==='pregnancy_untracked'&&lc(x.it.woman)===lc(u.woman)));
 2473:    /* the story mentions a night but nothing was reported: never guess, ask the game master next turn (askNight) */
 2474:    const nm=S.hero.name,hasH=j.intimacy.some(it=>nmOf(it).includes(canonN(nm)));
-2475:    S.askNight=!hasH&&adultOf(nm)==='yes'&&!hazy(canonN(nm))&&!young0(canonN(nm))&&/\bmak(?:e|es|ing) love\b|\bmade love\b/i.test(story)?Math.max(1,Math.min(60,dPass||1)):0;
+2475:    S.askNight=!hasH&&adultOf(nm)==='yes'&&!hazy(canonN(nm))&&!young0(canonN(nm))&&/\bmak(?:e|es|ing) love\b|\bmade love\b|\bhooked up\b(?! (?:to|with a rope))/i.test(story)?Math.max(1,Math.min(60,dPass||1)):0;
 2476:    /* someone's age is not known yet: keep the report aside and ask for the age; it counts only once everyone is a known adult */
 2477:    const held=[...(S.held||[]),...['romance','intimacy','proposals','pregnancy_untracked'].flatMap(k=>j[k].filter(it=>nmOf(it).some(n=>!adultOf(n))).map(it=>({k,it,n:0,day:S.day||0,act:lastMe(),...(k==='proposals'?{ask:askedBy(it.from)}:{})})))];
 2478:    for(const k of ['romance','intimacy','proposals','pregnancy_untracked'])j[k]=j[k].filter(it=>nmOf(it).every(n=>adultOf(n)==='yes'));S.held=[];
