@@ -61,7 +61,7 @@ The last cow lowers its head beside your ear. "Steinvor. Ferry keeper. Cut the r
       -> effects: xp: 10, next: dark
 
 [step dark] 
-The shadow mouths the name Steinvor. Above the meadow a strip of daylight grows thin. From outside comes Rota's voice. "Your fiddler walked straight out of here. I should have asked how he did it."
+The shadow mouths the name Steinvor. She lays a ferry oar in the grass between you. Above the meadow a strip of daylight grows thin. From outside comes Rota's voice. "Your fiddler walked straight out of here. I should have asked how he did it."
   * Hold the opening with the oar   (roll: stat: CON, dc: 15)
     goes well: You wedge the blade into daylight and lean back until the shaft bends. Steinvor drags her shadow through the gap. Outside she stands on bare feet with a cowhide in her hands. "He went to the ash with iron roots. Take me home past it."
       -> effects: flags: [th_ferry_saved; th_hollow_done], hp: -1, people: [id: steinvor, bond: 12]
@@ -103,13 +103,13 @@ Iron runs down the trunk of the great ash and into the ground. A man in a broad 
 The raven opens its beak. Your grandmother's voice comes out, singing the line about the broken nose.
 "I have looked in every dream of him," says the man. "There is nobody there. What have you seen with your own eyes?"
   * Tell him what the pool left out   (roll: stat: WIS, dc: 12)
-    goes well: You speak of your grandmother's hand reaching into empty air. The man puts down his food at the mention of her name. "She gave me a story once. She kept the last word." The raven begins to tug a thread from his sleeve.
+    goes well: You tell him that Yngva looked for the singer in her pool and came up with white hair. When you say your grandmother's name the man puts down his food. "She gave me a story once. She kept the last word." The raven begins to tug a thread from his sleeve.
       -> effects: xp: 15, next: price
     goes wrong: You say you saw nothing. The man asks you to lean closer and the ground opens between his boots. You drop among roots hard as iron. A hand catches your sleeve before you slide deeper. Bard calls for help from the other end of the hand.
-      -> effects: hp: -2, next: roots
+      -> effects: hp: -2, flags: [th_roots], next: roots
   * Look at the ground beneath the raven   (roll: stat: PER, dc: 12)
     goes well: Every crumb that drops turns to a little iron nail. A root has grown round a ferry pole and a dark purse. A man's voice under the soil offers to sell you a path out. Even through the ground Bard sounds expensive.
-      -> effects: xp: 10, next: roots
+      -> effects: xp: 10, flags: [th_roots], next: roots
     goes wrong: The raven comes down on your shoulder and puts its claws through your tunic. You miss the moment when the food becomes a heap of iron. The man offers you a nail. "For a tale. You may fasten a single memory wherever you wish."
       -> effects: hp: -1, next: price
   * Ask why he wants a man he cannot command
@@ -123,8 +123,8 @@ The raven opens its beak. Your grandmother's voice comes out, singing the line a
       -> effects: xp: 15, next: wit
     goes wrong: You call him by a name he has never used and he gives it to the raven. The bird repeats it in your voice until even the roots begin to laugh. The man pushes the nail into your palm. A black river opens under the tree.
       -> effects: renown: -2, next: iron
-  * Offer him the joke about the priest
-    then: You tell him about the priest on his knees and the man who brought a cushion. The raven falls off his shoulder laughing in a voice like an old door hinge. "A joke will do," Odin says. "But I should like to make you work for it."
+  * Offer him the joke about the wooden mouth and the stew
+    then: You tell him about the man who confessed to a temple door that he had put all his onions into a stew, to hide the taste of the stew. The raven falls off his shoulder laughing in a voice like an old door hinge. "A joke will do," Odin says. "But I should like to make you work for it."
       -> effects: xp: 10, next: wit
   * Ask to hear the voice under the tree first
     then: He draws his cloak aside and the iron opens just far enough for a human mouth to show. "I was owed a crossing," the mouth says. Odin looks down at the lips. "I keep every oath that people drop. They wake when somebody is willing to pay."
@@ -149,6 +149,11 @@ Bard crawls out between the roots with an iron ring round his ankle. "I promised
 
 [step wit] 
 Odin lays a nail across his knee. "The fiddler asked me this. What can walk home long after its feet are dust? Give me a better answer than mine and I will let the river have its due."
+(extra)
+  1:
+    not: th_roots
+    first: 1
+    text: A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. "I promised my father I would carry the sick without taking silver," he says. "I had hoped everybody had forgotten."
   * Answer with your grandmother's song   (roll: stat: CHA, dc: 12)
     goes well: You sing her tune with the last line missing. The raven supplies it in her own voice. Iron uncoils and a wet ferry pole rolls down the slope. Odin points to a tent of red sailcloth in the valley. "Tell the players you beat me by a nose."
       -> effects: flags: [th_rhyme; th_release; th_price_done], moral: honor: 2
@@ -165,18 +170,23 @@ Odin lays a nail across his knee. "The fiddler asked me this. What can walk home
 
 [step iron] 
 Through the roots you see Steinvor standing knee deep in a black river. The iron holds every crossing Bard owes. Odin offers you a hammer. "Whose name goes on the head of the nail?"
+(extra)
+  1:
+    not: th_roots
+    first: 1
+    text: A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. "I promised my father I would carry the sick without taking silver," he says. "I had hoped everybody had forgotten."
   * Strike Bard's mark beside the ferry mark   (roll: stat: DEX, dc: 12)
     goes well: You cut the marks together and drive the nail into the wood. The black river clears. Steinvor steps onto the bank and throws Bard a coil of rope. "Tomorrow. Before dawn." Odin waves you downhill. A red tent has opened its sides to the sound of a fiddle.
-      -> effects: flags: [th_release; th_ferry_due; th_price_done], moral: honor: 2
+      -> effects: flags: [th_steinvor_free; th_release; th_ferry_due; th_price_done], moral: honor: 2
     goes wrong: The nail twists under the hammer. You catch a whole winter of river cold in your fingers. Steinvor steps out of the dark and wraps your hands under her cloak. Odin gives her the pole. "Take this one to the red tent. The singer owes me a warm tune."
-      -> effects: flags: [th_iron; th_price_done], hp: -3
+      -> effects: flags: [th_steinvor_free; th_iron; th_price_done], hp: -3
   * Hold the hammer until Bard speaks for himself   (roll: stat: CON, dc: 12)
     goes well: Your arm goes dead with the weight. Bard cracks before you do. "Put mine. I will row." The ferryman's daughter takes a long step out of the roots and names the landing. The old man points towards red sailcloth below. "Ask there for the man who refused my orders."
-      -> effects: flags: [th_release; th_price_done], people: [id: bard, bond: 12]
+      -> effects: flags: [th_steinvor_free; th_release; th_price_done], people: [id: bard, bond: 12]
     goes wrong: You drop the hammer. The nail goes through the hem of your cloak and holds you there till night. When you tear free the old man is gone. Steinvor sits by the path with a lamp, pointing at a red glow below. "Players. He went there."
-      -> effects: flags: [th_oath; th_price_done], hp: -4
+      -> effects: flags: [th_steinvor_free; th_oath; th_price_done], hp: -4
   * Pin your first memory of the hunt to the tree
     then: You give up the sound of your grandmother singing. The words stay. When you try to put her voice to them a raven coughs in the leaves. Steinvor walks free of the tree. She leads you down to the red tent where somebody is playing your tune.
-      -> effects: flags: [th_lost_voice; th_price_done], moral: mercy: 3
+      -> effects: flags: [th_steinvor_free; th_lost_voice; th_price_done], moral: mercy: 3
 
 === END OF FILE tostehunt-3.txt

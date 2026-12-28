@@ -71,9 +71,13 @@ On high ground Vala lights a fire. The old woman sets the boards in a ring. Each
 
 [step bank] 
 The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. "All here. So who in the wide world is carrying those?" From the gravel comes your grandmother's voice calling you home.
+(alt)
+  1:
+    flag: th_lost_voice
+    text: The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. "All here. So who in the wide world is carrying those?" From the gravel a woman calls you home, by the name that only your grandmother used. You gave away the sound of her voice under the iron ash. You cannot tell if this is it.
   * Pick out the voice beneath the echo   (roll: stat: WIS, dc: 12)
     goes well: You hear a catch in the high notes that your grandmother never had. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. "You've got her ears," she says. She takes you home to meet the rest.
-      -> effects: flags: [th_end; th_living_voice; th_lamps_done], xp: 25
+      -> effects: flags: [th_end; th_living_voice; th_lamps_done], xp: 25, alt: flag: th_lost_voice, from: You hear a catch, text: You cannot remember how your grandmother sounded. But you remember where she stopped for breath, and this woman sings straight through every pause. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. "You've got her ears," she says. She sings you the first verse again, slowly, in the way your grandmother used to. Then she takes you home to meet the rest.
     goes wrong: The voice draws you waist deep before Vala hauls you back. The lights go under. All winter you hear that voice in your sleep. Each morning you teach Vala a little more of the song your grandmother never lived to finish.
       -> effects: flags: [th_end; th_bog_song; th_lamps_done], hp: -3
   * Call back with the rhyme about Toste

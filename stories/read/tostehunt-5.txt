@@ -25,7 +25,7 @@ The player lifts the mask. His eyes look light brown in the firelight. "Toste Fj
       -> effects: xp: 5, next: priest
 
 [step fish] 
-The silver fish lifts its head above the boards and speaks with the voice of a woman. "Cut me loose and I will tell you what the stranger dreams." Toste stops smiling. The hall goes still.
+The silver fish lifts its head above the boards and speaks with the voice of a woman. A gold ring shines round its tail, held fast by a fine line. "I gave that ring to the river," calls Hrolleif. "I would like it back now." "Cut me loose and I will tell you what the stranger dreams." Toste stops smiling. The hall goes still.
   * Cut the line at the tail   (roll: stat: DEX, dc: 12)
     goes well: You slip the edge under the line. The ring comes off against your palm. Free in the current the fish turns in a slow circle. "There is a step missing on the road to him," it says. "I cannot get into his sleep." The boards begin to lift.
       -> effects: moral: mercy: 2, next: water
@@ -56,8 +56,8 @@ Hrolleif wants his ring back. He shows you the line to the fish under the boards
 
 [step water] 
 The river climbs the posts. Toste holds a plank against the gap. "A suggestion from the defence would be welcome." The fish calls for a gift that stays given.
-  * Hold the plank until Hrolleif cuts the line   (roll: stat: CON, dc: 12)
-    goes well: The water beats against your arms until the priest lets the gold go for good. The floor settles. Outside Toste wrings a stream out of his tunic and asks you to walk to Vala's camp. "I told her the play was dry in places. I shall have to correct that."
+  * Hold the plank until the river gets its gold   (roll: stat: CON, dc: 12)
+    goes well: The water beats against your arms until Hrolleif shouts that the river may keep the ring. The gold slips away into the current, and the floor settles. Outside Toste wrings a stream out of his tunic and asks you to walk to Vala's camp. "I told her the play was dry in places. I shall have to correct that."
       -> effects: flags: [th_ring; th_feast_done; th_met], moral: mercy: 2
     goes wrong: The plank breaks free. You go through the gap up to your waist and lose your belt pouch in the current. The fish takes it and the water falls. Toste walks you to Vala's camp in a borrowed cloak that barely comes down to his knees.
       -> effects: flags: [th_soaked; th_feast_done; th_met], hp: -3
@@ -93,6 +93,11 @@ People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wande
 Under a willow on the island a man whistles into a reed. The river whistles back a little lower. He cuts a sliver off the reed, tries again and nods when the notes meet.
 "Toste Fjallsmed," he says without turning. "Unless you have spent all that time hunting someone else. In which case I can offer you a warm turnip."
 A round bronze brooch holds his heavy fur cloak clear of the mud. He has tucked his dark blond hair behind his ears to hear better. Across the water Embla stands in a boat beside Steinvor. Both women are waving their arms. Something under the boat waves back.
+(extra)
+  1:
+    flag: th_ferry_debt
+    not: th_steinvor_free
+    text: An empty red cowhide hangs over the rail of the boat. "Rota let me out!" Steinvor shouts across to you. "She got tired of hearing what I thought of her singing!"
   * Count the hands in the water   (roll: stat: PER, dc: 12)
     goes well: Every wave from a living hand brings an answer from a grey one below. You see a long net dragging under the hull. A pale wrist comes up tangled in the mesh. Steinvor points down and shouts over the water. "That is my father's ring."
       -> effects: xp: 15, next: net
@@ -114,7 +119,7 @@ Steinvor says her father sank a net across the river to stop people stealing a c
       -> effects: moral: mercy: 2, next: father
     goes wrong: The hook drives through the mesh and sticks under the planks. A grey hand closes on your wrist until your fingers let go. The pole sinks into deep water. A little rain of silver falls across the grass in front of your knees.
       -> effects: hp: -2, next: price
-  * Ask Steinvor why her father points at her   (roll: stat: WIS, dc: 12)
+  * Ask Steinvor what her father wants her to do with the knot   (roll: stat: WIS, dc: 12)
     goes well: You see her hand close round the knife at her belt. "I gave him the net. I thought it would keep the boat safe." She sets the knife on the rail and the dead hand opens below it. Toste plays a little lower.
       -> effects: people: [id: steinvor, bond: 8], next: father
     goes wrong: You ask if she helped him bind the dead. She lets go of the line and gives you a look colder than the water. Embla takes her place. A grey arm climbs over the rail and drops a fistful of coins into your lap.
@@ -133,7 +138,7 @@ The head in the water sings your grandmother's rhyme up to the word "skin". Wher
       -> effects: xp: 15, next: father
     goes wrong: You hold the note until the whole bank turns black before your eyes. When you sit up a grey face is grinning inches from your nose. Silver pours over your knees. The last coin slips down the neck of your tunic.
       -> effects: hp: -2, next: price
-  * Sing the verse from the inn   (req: flags: [th_ladle_done])
+  * Sing the verse from the inn   (req: flags: [th_bard_verse])
     then: You sing of salt and a torn sleeve, working the words round the tune until they fit. A grey hand rises with a piece of torn cloth full of silver. Toste tilts his head. "That was a dearer tune than I expected."
       -> effects: xp: 10, next: price
   * Ask Embla to give the low note to her fiddle
@@ -160,7 +165,7 @@ Steinvor's father touches his daughter's cheek. The net rises behind him full of
       -> effects: flags: [th_hook; th_willow_done; th_met], moral: mercy: 1
 
 [step price] 
-Silver lies in the wet grass. Each piece carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.
+Silver lies in the wet grass. You gather it into a piece of cloth. Each coin carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.
   * Match the coins to the mouths   (roll: stat: INT, dc: 12)
     goes well: You fit the coins into gaps in a row of teeth cut into the rail. The net parts at every knot. Steinvor picks up a loose coin with a milk tooth mark. Later at Vala's fire Toste carves a little box for her to keep it in.
       -> effects: flags: [th_passage; th_willow_done; th_met], xp: 20

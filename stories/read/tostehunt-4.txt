@@ -77,7 +77,7 @@ The hidden mark admits the bearer to a seat at the players' table. Leik offers y
 [step hill] 
 A torn cloak lies by the road. A dark drop falls from the grass knot. Vala hears steel striking stone up on the ridge. Far below, lamps move in a line across the bog.
   * Push through the thorns towards the steel   (roll: stat: CON, dc: 12)
-    goes well: You get through with strips of wool hanging from every thorn behind you. A man runs down the path with an empty knife sheath at his belt. Beyond him a familiar voice says, "I would come down to meet you. Part of me has other ideas."
+    goes well: Vala pushes a bundle of linen into your arms before you go. "I will bring the cart." You get through with strips of wool hanging from every thorn behind you. A man runs down the path with an empty knife sheath at his belt. Beyond him a familiar voice says, "I would come down to meet you. Part of me has other ideas."
       -> effects: flags: [th_to_wound; th_game_done], moral: courage: 2
     goes wrong: Your strength gives out below the ridge. By the time you crawl back to the road the sound of steel has moved away. A passing wagon takes you aboard. The driver says a fiddler turned the robbers off with a loud account of arriving spears.
       -> effects: flags: [th_to_road; th_game_done], hp: -3
@@ -89,9 +89,9 @@ A torn cloak lies by the road. A dark drop falls from the grass knot. Vala hears
       -> effects: flags: [th_to_wound; th_game_done], moral: honor: 1
 
 [step water] 
-The ford splits round a long island. A branch carries the sound of a fiddle along the water. The other runs close beneath a road where somebody has drawn a tongue in the dust.
+The river splits in two round a long island. A loose branch drifts down one side, and the sound of a fiddle comes with it. The other side runs close beneath a road where somebody has drawn a tongue in the dust.
   * Read the current before crossing   (roll: stat: INT, dc: 12)
-    goes well: The eddy turns the branch round and sends it upstream. You cross above the bend, where the stones stand high and dry. Under a willow a man with thin braids whistles into the hollow end of a reed. He has his back to you.
+    goes well: The current turns the branch round and sends it upstream. You cross above the bend, where the stones stand high and dry. Under a willow a man with thin braids whistles into the hollow end of a reed. He has his back to you.
       -> effects: flags: [th_to_river; th_game_done], xp: 10
     goes wrong: The current sweeps your feet away and rolls you onto a shoal. By the time your clothes stop dripping the willow bank is empty. A dry cloak hangs on a mile of thorn along the road. Somebody has whistled a dog back from the bend.
       -> effects: flags: [th_to_road; th_game_done], hp: -2
@@ -128,9 +128,9 @@ The wounded man nods towards your bundle. "Toste Fjallsmed. I hope that is linen
 
 [step guide] 
 Bard has his fist closed round a twist of blue wool. Toste says the robbers wore blue round their wrists. "They were meant to steal a song," Bard shouts. "He was never meant to bleed."
-  * Get Bard to name the buyer   (roll: stat: CHA, dc: 12)
+  * Ask Bard why anybody would pay to steal a song   (roll: stat: CHA, dc: 12)
     goes well: You ask how much anyone would pay for a song they could hear at supper. Bard looks at the blood. "A man who thinks the words will save his life. I told him Toste had a tune against death." He opens his hand and the wool blows free.
-      -> effects: people: [id: bard, bond: -5], next: truth
+      -> effects: people: [id: bard, bond: -5], flags: [th_bard_told], next: truth
     goes wrong: He bites the wool and refuses to speak. You slide the axe away and set him free to help with the wounded man. Vala climbs the last few feet behind you. Bard offers her silver to forget she ever saw him on the ridge.
       -> effects: people: [id: bard, bond: -6], next: carry
   * Break the axe shaft before freeing him   (roll: stat: STR, dc: 12)
@@ -145,19 +145,26 @@ Bard has his fist closed round a twist of blue wool. Toste says the robbers wore
 [step cloth] 
 A little charm has been sewn inside the bandage. The red thread goes dull where it touches his skin. He asks for yarrow from the pouch and a clean strip without stitching.
   * Bind the linen so he can move   (roll: stat: DEX, dc: 12)
-    goes well: You ease the cloth under his leg and bring the ends round over a pad. He tests the knot and lets his head fall back. "I have had worse. Usually after asking someone to go a little tighter." A cart rattles towards the bend below.
+    goes well: You ease the cloth under his leg and bring the ends round over a pad. He tests the knot and lets his head fall back. "I have had worse. Usually after asking someone to go a little tighter." A cart stops at the bend below, and Vala climbs up to you. She takes the axe away and works the fiddle bow out of Bard's belt. "Good," she says. "Another pair of hands."
       -> effects: people: [id: toste, bond: 10], next: carry
     goes wrong: The knot slips and a fresh line of blood runs over your thumb. Toste holds the pad himself and asks you to wait a little. When he lifts the corner the long cut has already closed at the edges. "I shall still need the yarrow."
-      -> effects: people: [id: toste, bond: -2], next: truth
+      -> effects: people: [id: toste, bond: -2], flags: [th_charm], next: truth
   * Ask about the thread going dull
     then: He picks the charm out of the cloth with a fingernail. "It made a fine show at the last farm. Cured the farmer's blind cow. She went straight for the cabbages." He wraps it for Vala and reaches for the ordinary herbs.
-      -> effects: xp: 10, next: truth
+      -> effects: xp: 10, flags: [th_charm], next: truth
   * Call Vala and keep the pressure steady
     then: Vala comes up the bank with a pair of cart shafts and a wide strip of sailcloth. Bard shouts for help from under the root. She turns him loose after taking the axe. "If either of you tries walking away I shall charge for the climb."
       -> effects: moral: mercy: 2, next: carry
 
 [step truth] 
 Vala arrives and takes the cloth off. She counts a few breaths. "This is healing like a cut from last week." Toste asks for water. "It still hurts like this afternoon."
+(extra)
+  1:
+    not: th_bard_told
+    text: Bard cannot take his eyes off the closing wound. "I told a sick man that your song could keep him alive," he says. "He paid me to bring it back."
+  2:
+    not: th_charm
+    text: Vala finds a small charm that somebody has sewn into the linen. The red thread has gone quite dull. She pulls it out and puts it in your hand while she looks for the yarrow.
   * Ask whether his song could save another life   (roll: stat: WIS, dc: 12)
     goes well: You tell him of the story Bard has been selling. Toste stops drinking. "I cannot give that man a cure. I can carry him to somebody who knows more than I do." Vala raises an eyebrow at the blood. "You can start by sitting in my cart."
       -> effects: flags: [th_care; th_confided; th_stitch_done; th_met], people: [id: toste, bond: 12]

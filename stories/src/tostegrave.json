@@ -173,7 +173,7 @@
      "pic": "p2_1"
     },
     "play": {
-     "text": "The drum beats faster. It is played by Drifa, a thrall who is saving silver to buy her freedom. \"Good people!\" she shouts. \"Here is the man you all came to hear! Toste Fjallsmed!\"\n\nThe stranger comes out from behind the curtain, dressed as a temple priest. His white robe is far too long, and he wears a mask with a huge, crooked nose. In one hand he holds a stick with a big wooden hand on the end. People start to laugh before he has said a word.\n\n\"Sneezing is a sin!\" he shouts. \"But I can forgive you. For silver.\"\n\nHe walks along the tables and points the wooden hand at one guest after another. An old man pays him with a fish. A child sneezes on purpose. Then the wooden hand stops right in front of your face, and the whole hall turns to look at you.",
+     "text": "The drum beats faster. It is played by Drifa, a thrall who is saving silver to buy her freedom. \"Good people!\" she shouts. \"Here is the man you all came to hear! Toste Fjallsmed!\"\n\nThe stranger comes out from behind the curtain, dressed as a temple priest. His white robe is far too long, and he wears a mask with a huge, crooked nose. In one hand he holds a stick with a big wooden hand on the end. People start to laugh before he has said a word.\n\n\"Every sneeze is an insult to the gods!\" he shouts. \"Luckily for you, they have asked me to collect the fine.\"\n\nHe walks along the tables and points the wooden hand at one guest after another. An old man pays him with a fish. A child sneezes on purpose. Then the wooden hand stops right in front of your face, and the whole hall turns to look at you.",
      "choices": [
       {
        "t": "Sneeze, and demand your silver back",
@@ -184,7 +184,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You sneeze as loudly as you can. Then you hold out your hand and say that you paid last year, and that the sin has clearly come back. You want your silver returned.\n\nFor a moment nobody moves. Then Toste laughs so hard that the mask slides down over his mouth. The whole hall laughs with him. Drifa beats the drum and shouts, \"The priest has lost!\" He takes the fish and gives it to you with a deep bow. When he stands up again, you can see his eyes through the holes in the mask. They look light brown in the firelight, and very happy.",
+        "text": "You sneeze as loudly as you can. Then you hold out your hand and say that you paid last year, and that the sneeze has clearly come back. You want your silver returned.\n\nFor a moment nobody moves. Then Toste laughs so hard that the mask slides down over his mouth. The whole hall laughs with him. Drifa beats the drum and shouts, \"The priest has lost!\" He takes the fish and gives it to you with a deep bow. When he stands up again, you can see his eyes through the holes in the mask. They look light brown in the firelight, and very happy.",
         "effects": {
          "renown": 3,
          "people": [
@@ -571,7 +571,14 @@
       }
      ],
      "pic": "p1_3",
-     "fx": "rain"
+     "fx": "rain",
+     "extra": [
+      {
+       "flag": "tb_guest_law",
+       "after": "run past with torches.",
+       "text": "Runolf himself has kept his seat. The old law says that they may not touch Toste before the sun comes up. It does not say that they may not follow him."
+      }
+     ]
     }
    }
   },
@@ -752,7 +759,14 @@
        "lose": null
       }
      ],
-     "pic": "p1_2"
+     "pic": "p1_2",
+     "extra": [
+      {
+       "flag": "tb_guest_law",
+       "after": "Flour and blankets lie in the mud.",
+       "text": "Nobody has been hurt. Runolf kept his promise until the sun came up. But the old law says nothing about doors and flour."
+      }
+     ]
     },
     "plan": {
      "text": "In the smithy it is dark and warm. Your aunt keeps watch at the door. Drifa talks fast and quietly.\n\n\"He asked me to look after the chest,\" she says. \"I looked inside once. I know I should not have done it. There are masks and robes for his plays. But at the bottom lies a wooden doll with a jarl's ring around its neck. The ring has Hergrim's mark on it. Toste did not steal it. The jarl's own daughter gave it to him the night he died.\"\n\nShe swallows. \"If Runolf finds that ring, the jarl will know that his daughter helped Toste out of the grave. He will kill her.\"\n\nOutside, the sun is already on its way down. Two soldiers are stacking wood around the chest. One of them is yawning. In the forest behind the village you hear a fiddle play three soft notes, and then stop.",
@@ -814,24 +828,30 @@
         "dc": 12
        },
        "win": {
-        "text": "You ask Drifa how heavy the chest is. Then you ask your aunt how well she can faint. She begins to smile.\n\nWhen the soldiers change guard, your aunt faints loudly right in front of them. She falls like a tree. While both men try to lift her, the smith and his son turn the chest over, find a loose board and pull out the doll with the ring. Then they turn the chest back again.\n\nOnly the smith's son has left his lunch inside. \"I only hope they do not smell it,\" he whispers. \"It was a very old fish.\"",
+        "text": "You ask Drifa how heavy the chest is. Then you ask your aunt how well she can faint. She begins to smile.\n\nWhen the soldiers change guard, your aunt faints loudly right in front of them. She falls like a tree. While both men try to lift her, the smith and his son turn the chest over, find a loose board and pull out the doll with the ring. Then they turn the chest back again.\n\nBack in the smithy the smith puts the doll in your hands. \"I would rather not be the one who owns this,\" he says. Only his son has left his lunch inside the chest. \"I only hope they do not smell it,\" he whispers. \"It was a very old fish.\"",
         "effects": {
          "xp": 25,
          "flags": [
           "tb_ring_safe",
           "tb_old_fish"
          ],
-         "renown": 2
+         "renown": 2,
+         "gear_add": [
+          "Wooden doll with the jarl's ring"
+         ]
         },
         "next": "sunset"
        },
        "lose": {
-        "text": "You think of a clever plan. You will carry a big basket of dried fish past the soldiers and drop it, so that they look the other way. But the basket breaks too early, and forty fish slide out over Runolf's boots.\n\nHe looks at the fish. He looks at you. \"Why?\" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on.",
+        "text": "You think of a clever plan. You will carry a big basket of dried fish past the soldiers and drop it, so that they look the other way. But the basket breaks too early, and forty fish slide out over Runolf's boots.\n\nHe looks at the fish. He looks at you. \"Why?\" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on. In the smithy your aunt puts the doll in your hands. \"Keep it somewhere dry,\" she says. \"It smells of fish already.\"",
         "effects": {
          "renown": -2,
          "flags": [
           "tb_ring_safe",
           "tb_suspect"
+         ],
+         "gear_add": [
+          "Wooden doll with the jarl's ring"
          ]
         },
         "next": "sunset"
@@ -890,7 +910,7 @@
        "req": null,
        "roll": null,
        "win": {
-        "text": "He looks down at his bare foot. \"Slowly,\" he says. \"First you think that you have overslept. Then you try to sit up.\" He touches a small mark on his forehead.\n\n\"I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe.\" He looks at you. \"He thinks I am hiding a treasure. But I would have given it to my brother, if I had one to give.\" He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.",
+        "text": "He looks down at his bare foot. \"Slowly,\" he says. \"First you think that you have overslept. Then you try to sit up.\" He touches a small mark on his forehead.\n\n\"I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe.\" He looks at you. \"He thinks I am hiding a treasure. If I knew how to give somebody a second life, my brother would have had it.\" He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.",
         "effects": {
          "people": [
           {
@@ -991,7 +1011,7 @@
        "req": null,
        "roll": null,
        "win": {
-        "text": "You walk up to him, so close that his men cannot hear. You ask him what he will do when his jarl orders him to cut a living man open.\n\nRunolf looks into the fire for a long time. \"I carried him to that grave,\" he says at last. \"I cried. He once sang my son to sleep when the boy had a fever.\" He throws the torch into the well. \"I will search the forest tomorrow. I will begin in the wrong end.\" It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.",
+        "text": "You walk up to him, so close that his men cannot hear. You speak as quietly as you can.\n\nYou ask him what his jarl means to do with Toste. \"Cut him open,\" says Runolf, \"and find out why he lived.\" You ask him if he is going to hold the knife. Runolf looks into the fire for a long time. \"I carried him to that grave,\" he says at last. \"I cried. He once sang my son to sleep when the boy had a fever.\" He throws the torch into the well. \"I will search the forest tomorrow. I will begin at the wrong end.\" It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.",
         "effects": {
          "people": [
           {
@@ -1003,7 +1023,12 @@
           "tb_nine_days_done",
           "tb_runolf_doubts"
          ],
-         "xp": 20
+         "xp": 20,
+         "alt": {
+          "flag": "tb_knows_jarl",
+          "from": "Cut him open",
+          "text": "You ask him what he will do when his jarl orders him to cut a living man open. Runolf looks into the fire for a long time. \"I carried him to that grave,\" he says at last. \"I cried. He once sang my son to sleep when the boy had a fever.\" He throws the torch into the well. \"I will search the forest tomorrow. I will begin at the wrong end.\" It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames."
+         }
         },
         "next": null
        },
@@ -1026,6 +1051,45 @@
           {
            "id": "bergny",
            "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Press the loose board, and get the doll with the ring out before the fire takes it",
+       "k": "do",
+       "req": {
+        "flags": [
+         "tb_chest_secret"
+        ],
+        "not_flags": [
+         "tb_ring_safe"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Everybody is looking at the rider. You drop to your knees beside the chest, reach in under it and press the loose board. It is already hot. Your fingers find cloth, and something that must be a wooden ear, and then a small round head. You pull out the doll and push it up under your tunic, just as the first flame comes through the lid.\n\nDrifa sees the shape under your clothes. She closes her eyes, and breathes out for what must be the first time that day. The fire takes the rest: the masks, the robes, and the letters that somebody cut so neatly along the edge. But it does not get the ring, and nobody is going to kill the jarl's daughter for it.\n\nThat night there is something lying on your doorstep, on a strip of birch bark. It is a wooden ear, black along one side. \"You saved the right thing,\" it says on the bark. \"I found this one myself.\"",
+        "effects": {
+         "flags": [
+          "tb_nine_days_done",
+          "tb_ring_safe",
+          "tb_chest_lost"
+         ],
+         "gear_add": [
+          "Wooden doll with the jarl's ring"
+         ],
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 12
+          },
+          {
+           "id": "drifa",
+           "bond": 10
           }
          ]
         },

@@ -78,4 +78,18 @@ t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>addMore(
  r.push(!/Leif/.test(JSON.stringify([sc('ho_e_peas'),sc('ho_e_race')])));r.push(fx('ta_cap','road','Ask him to come in').flags.includes('ta_logs'));
  flags.clear();keep.forEach(F);W.bond=bond;W.spouse=sp;delete W.did.ta_goodbye;S=null;return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
 T(!t.length,'report 7: '+t);
+t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>P.flatMap(p=>p.scenes).find(s=>s.id===i),st=(i,k)=>sc(i).steps[k],ch=(i,k,t)=>st(i,k).choices.find(c=>c.t.startsWith(t)),keep=[...flags],all_=(i,k,...f)=>{f.forEach(F);const x=st(i,k),o=withExtra({...x,...((x.alt||[]).find(holds)||{})});f.forEach(X);return o};flags.clear();
+ r.push(!ch('th_love','light','Say no to a kiss').win.effects.people&&!ch('th_love','walk','Take his offered').win.effects.romance);
+ r.push(/red cowhide/.test(all_('th_willow','reed','th_ferry_debt'))&&!/cowhide/.test(all_('th_willow','reed','th_ferry_debt','th_steinvor_free'))&&!/cowhide/.test(all_('th_willow','reed')));
+ r.push(/cannot tell if this is it/.test(all_('th_lamps','bank','th_lost_voice'))&&/grandmother's voice/.test(all_('th_lamps','bank')));
+ const w=ch('th_lamps','bank','Pick out').win;r.push(/catch in the high/.test(outText(w)));F('th_lost_voice');r.push(!/catch in the high/.test(outText(w))&&/stopped for breath/.test(outText(w)));X('th_lost_voice');
+ r.push(/^A root lifts/.test(all_('th_price','wit'))&&!/A root lifts/.test(all_('th_price','wit','th_roots')));
+ r.push(/sick man that your song/.test(all_('th_stitch','truth'))&&!/sick man that your song/.test(all_('th_stitch','truth','th_bard_told'))&&!/small charm/.test(all_('th_stitch','truth','th_charm')));
+ r.push(/^Out in the court/.test(all_('th_tongue','court','th_from_screen'))&&!/Out in the court/.test(all_('th_tongue','court')));
+ const v=ch('th_willow','song','Sing the verse').req;F('th_ladle_done');r.push(!fits(v));F('th_bard_verse');r.push(fits(v));
+ const d=ch('tb_nine_days','sunset','Press the loose').req;r.push(!fits(d));F('tb_chest_secret');r.push(fits(d));F('tb_ring_safe');r.push(!fits(d));
+ const k=ch('tb_nine_days','sunset','Ask Runolf').win;r.push(/"Cut him open," says/.test(outText(k)));F('tb_knows_jarl');r.push(!/"Cut him open," says/.test(outText(k))&&/orders him to cut/.test(outText(k)));
+ r.push(/old law/.test(all_('tb_nine_days','square','tb_guest_law'))&&/old law/.test(all_('tb_empty_grave','escape','tb_guest_law'))&&!/old law/.test(all_('tb_nine_days','square')));
+ flags.clear();keep.forEach(F);return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
+T(!t.length,'report 8: '+t);
 await p.screenshot({path:`/tmp/cg_${w}.png`});console.log(w,'bad',JSON.stringify(bad))}));await b.close()})();

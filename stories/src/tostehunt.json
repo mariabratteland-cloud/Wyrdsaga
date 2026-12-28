@@ -228,6 +228,9 @@
            "id": "bard",
            "bond": 5
           }
+         ],
+         "flags": [
+          "th_bard_verse"
          ]
         },
         "next": "fare"
@@ -360,7 +363,7 @@
      ]
     },
     "fare": {
-     "text": "Asgerda makes Bard set up his scales. A piece of horsehair trails from the pan to his knee. \"The singer caught him doing this. Charged him for a lesson in playing the string.\"",
+     "text": "Asgerda makes Bard set up his scales. A piece of horsehair trails from the pan to his knee. \"The singer caught him doing this. Charged him for a lesson in playing the string. Then he went along with the poor sick man Bard was cheating, to see him safely down the mountain.\"",
      "choices": [
       {
        "t": "Hold the pan level while Asgerda cuts the hair",
@@ -1105,7 +1108,7 @@
      ]
     },
     "seam": {
-     "text": "Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. A newer hand has added a line. Bard offers to read it for you.",
+     "text": "Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. Below it she has added a line, many years later and not so deep. Bard offers to read it for you.",
      "choices": [
       {
        "t": "Read it from the reflection",
@@ -1259,7 +1262,7 @@
      "text": "Embla admits the sale would pay her winter rent. The owner lives up the pass. A stranger puts a bundle of silver on the sill and asks for the loan of the fiddle until sunset.",
      "choices": [
       {
-       "t": "Recognise the voice from the pass",
+       "t": "Listen closely to the stranger's voice",
        "k": "exp",
        "req": null,
        "roll": {
@@ -1267,7 +1270,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You catch the rise of the last note. He gives Embla a little bow. \"If Yngva asks, I went up the river. She will have to ask.\" He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.",
+        "text": "He hums while he waits, and you catch the rise of the last note. It is the tune your grandmother taught you. He gives Embla a little bow. \"If Yngva asks, I went up the river. She will have to ask.\" He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.",
         "effects": {
          "flags": [
           "th_glimpse",
@@ -1433,7 +1436,7 @@
         "dc": 12
        },
        "win": {
-        "text": "She points to a strip of woven cloth round your wrist. \"I saw your grandmother tie that. I saw you come up the hill. I have seen everybody in this tale except the man it belongs to.\" She lays a dark cloth over her eyes.",
+        "text": "She points to a strip of woven cloth round your wrist. \"I saw your grandmother tie that. I saw you come up the hill. I have seen everybody in this tale except the man it belongs to.\"",
         "effects": {
          "xp": 15
         },
@@ -1547,7 +1550,7 @@
      ]
     },
     "dream": {
-     "text": "In the pool your grandmother reaches towards the empty stool. Her hand meets air. Then she turns to a man in temple robes and says, \"You were the one who called the curse down.\"",
+     "text": "Yngva lays a dark cloth over her eyes. In the pool your grandmother reaches towards an empty stool. Her hand meets air. Then she turns to a man in temple robes and says, \"You were the one who called the curse down.\"",
      "choices": [
       {
        "t": "Read the priest's lips",
@@ -1592,7 +1595,7 @@
        "lose": null
       },
       {
-       "t": "Reach for the place where the player ought to be",
+       "t": "Reach for the empty stool where the fiddler ought to be sitting",
        "k": "do",
        "req": null,
        "roll": null,
@@ -1948,7 +1951,10 @@
        "lose": {
         "text": "The screen falls off its hooks. A wooden tooth catches your cheek on the way down. Hrolleif sends you out to the court with a wet cloth and a warning to keep clear of the black stones. A man beyond the crowd calls for a cushion.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "th_from_screen"
+         ]
         },
         "next": "court"
        }
@@ -1964,7 +1970,10 @@
        "win": {
         "text": "The old words warn a speaker that every curse needs a resting place. A newer hand has added a line below. \"Mine landed in the washing.\" Hrolleif tears down the screen. \"He added that while I was still wearing the thing.\"",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "th_from_screen"
+         ]
         },
         "next": "court"
        },
@@ -2115,7 +2124,7 @@
         "dc": 12
        },
        "win": {
-        "text": "He looks down. \"I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it.\" He opens his hand. The little tongue inside the bell is tied down tight.",
+        "text": "He looks down. \"I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it.\" He opens his hand. The little tongue inside the bell is tied down tight. You turn it over. It rings all the same. He takes a step back.",
         "effects": {
          "flags": [
           "th_rota",
@@ -2243,6 +2252,13 @@
         "next": null
        },
        "lose": null
+      }
+     ],
+     "extra": [
+      {
+       "flag": "th_from_screen",
+       "first": 1,
+       "text": "Out in the court Hrolleif has stopped inside a circle of black stones. A bowl of river water shakes on a post beside him. At his feet lies the ring he threw his curse with."
       }
      ]
     }
@@ -2544,7 +2560,7 @@
      ]
     },
     "dark": {
-     "text": "The shadow mouths the name Steinvor. Above the meadow a strip of daylight grows thin. From outside comes Rota's voice. \"Your fiddler walked straight out of here. I should have asked how he did it.\"",
+     "text": "The shadow mouths the name Steinvor. She lays a ferry oar in the grass between you. Above the meadow a strip of daylight grows thin. From outside comes Rota's voice. \"Your fiddler walked straight out of here. I should have asked how he did it.\"",
      "choices": [
       {
        "t": "Hold the opening with the oar",
@@ -2811,7 +2827,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You speak of your grandmother's hand reaching into empty air. The man puts down his food at the mention of her name. \"She gave me a story once. She kept the last word.\" The raven begins to tug a thread from his sleeve.",
+        "text": "You tell him that Yngva looked for the singer in her pool and came up with white hair. When you say your grandmother's name the man puts down his food. \"She gave me a story once. She kept the last word.\" The raven begins to tug a thread from his sleeve.",
         "effects": {
          "xp": 15
         },
@@ -2820,7 +2836,10 @@
        "lose": {
         "text": "You say you saw nothing. The man asks you to lean closer and the ground opens between his boots. You drop among roots hard as iron. A hand catches your sleeve before you slide deeper. Bard calls for help from the other end of the hand.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "th_roots"
+         ]
         },
         "next": "roots"
        }
@@ -2836,7 +2855,10 @@
        "win": {
         "text": "Every crumb that drops turns to a little iron nail. A root has grown round a ferry pole and a dark purse. A man's voice under the soil offers to sell you a path out. Even through the ground Bard sounds expensive.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "th_roots"
+         ]
         },
         "next": "roots"
        },
@@ -2893,12 +2915,12 @@
        }
       },
       {
-       "t": "Offer him the joke about the priest",
+       "t": "Offer him the joke about the wooden mouth and the stew",
        "k": "talk",
        "req": null,
        "roll": null,
        "win": {
-        "text": "You tell him about the priest on his knees and the man who brought a cushion. The raven falls off his shoulder laughing in a voice like an old door hinge. \"A joke will do,\" Odin says. \"But I should like to make you work for it.\"",
+        "text": "You tell him about the man who confessed to a temple door that he had put all his onions into a stew, to hide the taste of the stew. The raven falls off his shoulder laughing in a voice like an old door hinge. \"A joke will do,\" Odin says. \"But I should like to make you work for it.\"",
         "effects": {
          "xp": 10
         },
@@ -3100,6 +3122,13 @@
        },
        "lose": null
       }
+     ],
+     "extra": [
+      {
+       "not": "th_roots",
+       "first": 1,
+       "text": "A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. \"I promised my father I would carry the sick without taking silver,\" he says. \"I had hoped everybody had forgotten.\""
+      }
      ]
     },
     "iron": {
@@ -3117,6 +3146,7 @@
         "text": "You cut the marks together and drive the nail into the wood. The black river clears. Steinvor steps onto the bank and throws Bard a coil of rope. \"Tomorrow. Before dawn.\" Odin waves you downhill. A red tent has opened its sides to the sound of a fiddle.",
         "effects": {
          "flags": [
+          "th_steinvor_free",
           "th_release",
           "th_ferry_due",
           "th_price_done"
@@ -3131,6 +3161,7 @@
         "text": "The nail twists under the hammer. You catch a whole winter of river cold in your fingers. Steinvor steps out of the dark and wraps your hands under her cloak. Odin gives her the pole. \"Take this one to the red tent. The singer owes me a warm tune.\"",
         "effects": {
          "flags": [
+          "th_steinvor_free",
           "th_iron",
           "th_price_done"
          ],
@@ -3151,6 +3182,7 @@
         "text": "Your arm goes dead with the weight. Bard cracks before you do. \"Put mine. I will row.\" The ferryman's daughter takes a long step out of the roots and names the landing. The old man points towards red sailcloth below. \"Ask there for the man who refused my orders.\"",
         "effects": {
          "flags": [
+          "th_steinvor_free",
           "th_release",
           "th_price_done"
          ],
@@ -3167,6 +3199,7 @@
         "text": "You drop the hammer. The nail goes through the hem of your cloak and holds you there till night. When you tear free the old man is gone. Steinvor sits by the path with a lamp, pointing at a red glow below. \"Players. He went there.\"",
         "effects": {
          "flags": [
+          "th_steinvor_free",
           "th_oath",
           "th_price_done"
          ],
@@ -3184,6 +3217,7 @@
         "text": "You give up the sound of your grandmother singing. The words stay. When you try to put her voice to them a raven coughs in the leaves. Steinvor walks free of the tree. She leads you down to the red tent where somebody is playing your tune.",
         "effects": {
          "flags": [
+          "th_steinvor_free",
           "th_lost_voice",
           "th_price_done"
          ],
@@ -3194,6 +3228,13 @@
         "next": null
        },
        "lose": null
+      }
+     ],
+     "extra": [
+      {
+       "not": "th_roots",
+       "first": 1,
+       "text": "A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. \"I promised my father I would carry the sick without taking silver,\" he says. \"I had hoped everybody had forgotten.\""
       }
      ]
     }
@@ -3602,7 +3643,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You get through with strips of wool hanging from every thorn behind you. A man runs down the path with an empty knife sheath at his belt. Beyond him a familiar voice says, \"I would come down to meet you. Part of me has other ideas.\"",
+        "text": "Vala pushes a bundle of linen into your arms before you go. \"I will bring the cart.\" You get through with strips of wool hanging from every thorn behind you. A man runs down the path with an empty knife sheath at his belt. Beyond him a familiar voice says, \"I would come down to meet you. Part of me has other ideas.\"",
         "effects": {
          "flags": [
           "th_to_wound",
@@ -3669,7 +3710,7 @@
      ]
     },
     "water": {
-     "text": "The ford splits round a long island. A branch carries the sound of a fiddle along the water. The other runs close beneath a road where somebody has drawn a tongue in the dust.",
+     "text": "The river splits in two round a long island. A loose branch drifts down one side, and the sound of a fiddle comes with it. The other side runs close beneath a road where somebody has drawn a tongue in the dust.",
      "choices": [
       {
        "t": "Read the current before crossing",
@@ -3680,7 +3721,7 @@
         "dc": 12
        },
        "win": {
-        "text": "The eddy turns the branch round and sends it upstream. You cross above the bend, where the stones stand high and dry. Under a willow a man with thin braids whistles into the hollow end of a reed. He has his back to you.",
+        "text": "The current turns the branch round and sends it upstream. You cross above the bend, where the stones stand high and dry. Under a willow a man with thin braids whistles into the hollow end of a reed. He has his back to you.",
         "effects": {
          "flags": [
           "th_to_river",
@@ -3875,7 +3916,7 @@
      "text": "Bard has his fist closed round a twist of blue wool. Toste says the robbers wore blue round their wrists. \"They were meant to steal a song,\" Bard shouts. \"He was never meant to bleed.\"",
      "choices": [
       {
-       "t": "Get Bard to name the buyer",
+       "t": "Ask Bard why anybody would pay to steal a song",
        "k": "talk",
        "req": null,
        "roll": {
@@ -3890,6 +3931,9 @@
            "id": "bard",
            "bond": -5
           }
+         ],
+         "flags": [
+          "th_bard_told"
          ]
         },
         "next": "truth"
@@ -3962,7 +4006,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You ease the cloth under his leg and bring the ends round over a pad. He tests the knot and lets his head fall back. \"I have had worse. Usually after asking someone to go a little tighter.\" A cart rattles towards the bend below.",
+        "text": "You ease the cloth under his leg and bring the ends round over a pad. He tests the knot and lets his head fall back. \"I have had worse. Usually after asking someone to go a little tighter.\" A cart stops at the bend below, and Vala climbs up to you. She takes the axe away and works the fiddle bow out of Bard's belt. \"Good,\" she says. \"Another pair of hands.\"",
         "effects": {
          "people": [
           {
@@ -3981,6 +4025,9 @@
            "id": "toste",
            "bond": -2
           }
+         ],
+         "flags": [
+          "th_charm"
          ]
         },
         "next": "truth"
@@ -3994,7 +4041,10 @@
        "win": {
         "text": "He picks the charm out of the cloth with a fingernail. \"It made a fine show at the last farm. Cured the farmer's blind cow. She went straight for the cabbages.\" He wraps it for Vala and reaches for the ordinary herbs.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "th_charm"
+         ]
         },
         "next": "truth"
        },
@@ -4112,6 +4162,16 @@
         "next": null
        },
        "lose": null
+      }
+     ],
+     "extra": [
+      {
+       "not": "th_bard_told",
+       "text": "Bard cannot take his eyes off the closing wound. \"I told a sick man that your song could keep him alive,\" he says. \"He paid me to bring it back.\""
+      },
+      {
+       "not": "th_charm",
+       "text": "Vala finds a small charm that somebody has sewn into the linen. The red thread has gone quite dull. She pulls it out and puts it in your hand while she looks for the yarrow."
       }
      ]
     },
@@ -4343,7 +4403,7 @@
      ]
     },
     "fish": {
-     "text": "The silver fish lifts its head above the boards and speaks with the voice of a woman. \"Cut me loose and I will tell you what the stranger dreams.\" Toste stops smiling. The hall goes still.",
+     "text": "The silver fish lifts its head above the boards and speaks with the voice of a woman. A gold ring shines round its tail, held fast by a fine line. \"I gave that ring to the river,\" calls Hrolleif. \"I would like it back now.\" \"Cut me loose and I will tell you what the stranger dreams.\" Toste stops smiling. The hall goes still.",
      "choices": [
       {
        "t": "Cut the line at the tail",
@@ -4475,7 +4535,7 @@
      "text": "The river climbs the posts. Toste holds a plank against the gap. \"A suggestion from the defence would be welcome.\" The fish calls for a gift that stays given.",
      "choices": [
       {
-       "t": "Hold the plank until Hrolleif cuts the line",
+       "t": "Hold the plank until the river gets its gold",
        "k": "do",
        "req": null,
        "roll": {
@@ -4483,7 +4543,7 @@
         "dc": 12
        },
        "win": {
-        "text": "The water beats against your arms until the priest lets the gold go for good. The floor settles. Outside Toste wrings a stream out of his tunic and asks you to walk to Vala's camp. \"I told her the play was dry in places. I shall have to correct that.\"",
+        "text": "The water beats against your arms until Hrolleif shouts that the river may keep the ring. The gold slips away into the current, and the floor settles. Outside Toste wrings a stream out of his tunic and asks you to walk to Vala's camp. \"I told her the play was dry in places. I shall have to correct that.\"",
         "effects": {
          "flags": [
           "th_ring",
@@ -4779,6 +4839,13 @@
         "next": "song"
        }
       }
+     ],
+     "extra": [
+      {
+       "flag": "th_ferry_debt",
+       "not": "th_steinvor_free",
+       "text": "An empty red cowhide hangs over the rail of the boat. \"Rota let me out!\" Steinvor shouts across to you. \"She got tired of hearing what I thought of her singing!\""
+      }
      ]
     },
     "net": {
@@ -4810,7 +4877,7 @@
        }
       },
       {
-       "t": "Ask Steinvor why her father points at her",
+       "t": "Ask Steinvor what her father wants her to do with the knot",
        "k": "exp",
        "req": null,
        "roll": {
@@ -4907,7 +4974,7 @@
        "k": "exp",
        "req": {
         "flags": [
-         "th_ladle_done"
+         "th_bard_verse"
         ]
        },
        "roll": null,
@@ -5060,7 +5127,7 @@
      ]
     },
     "price": {
-     "text": "Silver lies in the wet grass. Each piece carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.",
+     "text": "Silver lies in the wet grass. You gather it into a piece of cloth. Each coin carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.",
      "choices": [
       {
        "t": "Match the coins to the mouths",
@@ -5238,7 +5305,7 @@
         "dc": 12
        },
        "win": {
-        "text": "Through the opening you see a man asleep on the hillside. It takes a moment to follow the whole length of him up from the foot beside the road. A small pine grows in his beard. He has a deep splinter under his great toe.",
+        "text": "Through the opening you see a man asleep on the hillside. It takes a moment to follow the whole length of him up from the foot beside the road. A small pine grows in his beard. A long black nail is buried under his great toe.",
         "effects": {
          "xp": 10
         },
@@ -5349,7 +5416,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You feed masks through the split until Toste has a whole audience sitting in a row along the road. Leik wriggles out after them. The giant lifts his bare toes and a barbed length of wood catches the light underneath. He groans in his sleep.",
+        "text": "You feed masks through the split until Toste has a whole audience sitting in a row along the road. Leik wriggles out after them. The giant lifts his bare toes and a barbed iron nail catches the light underneath. He groans in his sleep.",
         "effects": {
          "people": [
           {
@@ -5385,7 +5452,7 @@
      ]
     },
     "giant": {
-     "text": "The giant opens an eye. \"A nail from the tree of the one-eyed god. Nobody living can draw it.\" Toste gives the nail a polite look. \"I have a pair of tongs with very little life in them.\"",
+     "text": "The giant opens an eye. \"A nail from the tree of the one-eyed god. Nobody living can draw it while it talks.\" Toste gives the nail a polite look. \"I have a pair of tongs with very little life in them.\"",
      "choices": [
       {
        "t": "Work out how to lift the iron",
@@ -5468,7 +5535,7 @@
         "next": null
        },
        "lose": {
-        "text": "The nail bites through the cord and a flying end catches your jaw. The giant pulls the last bit out himself with a roar that shakes cones loose from the pines. Toste walks with you to Vala's fire. You hear the roar in one ear till morning.",
+        "text": "The nail bites through the cord and a flying end catches your jaw. But with its teeth full of rope it cannot say a word. The giant pulls it out himself with a roar that shakes cones loose from the pines. Toste walks with you to Vala's fire. You hear the roar in one ear till morning.",
         "effects": {
          "flags": [
           "th_nail_cost",
@@ -5540,7 +5607,7 @@
      "text": "Leik begins the story of a man no curse can touch. The giant puts an ear to the road. \"I know that one. The man is always just behind you.\" Toste quietly moves in front of you.",
      "choices": [
       {
-       "t": "Give the tale your grandmother's voice",
+       "t": "Sing the tale to the slow tune your grandmother taught you",
        "k": "talk",
        "req": null,
        "roll": {
@@ -5703,7 +5770,7 @@
    ],
    "steps": {
     "camp": {
-     "text": "Vala's camp smells of boiled wool. Beside the hearth a jarl with a swollen jaw holds a basin while Toste washes the feet of a man who belongs to the jarl. Then they change places. Toste gives them both the same warning about the cold floor.\n\nLeik has found a dry place for the masks. Embla has hung the fiddle well above the steam. Through the smoke hole you can see a strip of clear night sky.\n\nWhen the last basin goes out Toste sits opposite you. His beard looks almost black by the fire except at the chin.\n\n\"I am flattered. I am also very curious. What did you come all that way to ask?\"",
+     "text": "Vala's camp smells of boiled wool. Beside the hearth a jarl with a swollen jaw holds a basin while Toste washes the feet of a man who belongs to the jarl. Then they change places. Toste gives them both the same warning about the cold floor.\n\nLeik has found a dry place for the masks. Embla has hung the fiddle well above the steam. Through the smoke hole you can see a strip of clear night sky.\n\nWhen the last patient has gone back to bed Toste sits down opposite you with the empty basins at his feet. His beard looks almost black by the fire except at the chin.\n\n\"I am flattered. I am also very curious. What did you come all that way to ask?\"",
      "choices": [
       {
        "t": "Ask what he is and why nothing finds him",
@@ -5915,7 +5982,7 @@
         "dc": 12
        },
        "win": {
-        "text": "You stay until the shaking eases and the man opens his eyes to ask for water. Toste takes the empty seat beside you at dawn. \"If a story brings you here to do this, I can forgive it for getting my nose wrong.\"",
+        "text": "You stay until the shaking eases and the man opens his eyes to ask for water. The fire has burned low when Toste takes the empty seat beside you. \"If a story brings you here to do this, I can forgive it for getting my nose wrong.\"",
         "effects": {
          "flags": [
           "th_watch"
@@ -6898,7 +6965,7 @@
    ],
    "steps": {
     "bow": {
-     "text": "You have spent a season helping Vala. There is a new roof over the beds and a new room for travellers. Toste comes and goes with the players. Every time he comes back he asks you to walk with him after supper. Lately the walks have grown so long that Vala leaves a lamp on the landing.\n\nTonight he gives you his bow to hold. His hands have started to shake.\n\n\"I like the woman who came looking for me. I like her so much I have begun making up errands just to come home. I have taken the same hinge to the smith all summer.\"\n\nHe looks at you. \"Would you let me court you?\"",
+     "text": "You have spent a season helping Vala. There is a new roof over the beds and a new room for travellers. Toste comes and goes with the players. Every time he comes back he asks you to walk with him after supper. Lately the walks have grown so long that Vala leaves a lamp on the landing.\n\nTonight he gives you his bow to hold. His hands have started to shake.\n\n\"I like you. I have liked you since you came looking for me. I like you so much I have begun making up errands just to come home. I have taken the same hinge to the smith all summer.\"\n\nHe looks at you. \"Would you let me court you?\"",
      "choices": [
       {
        "t": "Say yes and ask about the blacksmith",
@@ -6990,7 +7057,6 @@
        "win": {
         "text": "His fingers close round yours. You tell him you want him to court you and he looks back at the rock. \"Sorry. Another time.\" When you reach the lamp he asks if you would like him to stay in the valley through the first frost.",
         "effects": {
-         "romance": "toste",
          "people": [
           {
            "id": "toste",
@@ -7186,14 +7252,7 @@
        "roll": null,
        "win": {
         "text": "He nods and leaves his hands in his lap. \"Then I shall ask about your day because I want to know.\" You tell him. By the time you reach the trouble with the roof he is lying back on the boards laughing at the stars.",
-        "effects": {
-         "people": [
-          {
-           "id": "toste",
-           "bond": 10
-          }
-         ]
-        },
+        "effects": {},
         "next": "home"
        },
        "lose": null
@@ -7286,7 +7345,7 @@
        "req": null,
        "roll": null,
        "win": {
-        "text": "The first time somebody asks what you are to each other Toste says, \"Friends. I carry the fiddle. She carries the verses I lose.\" Soon the innkeepers know to set out both bowls. You come and go through the changing years as the closest of companions.",
+        "text": "The first time somebody asks what you are to each other Toste says, \"Friends. I carry the fiddle. My friend here carries the verses I lose.\" Soon the innkeepers know to set out both bowls. You come and go through the changing years as the closest of companions.",
         "effects": {
          "flags": [
           "th_end",
@@ -7901,7 +7960,12 @@
           "th_living_voice",
           "th_lamps_done"
          ],
-         "xp": 25
+         "xp": 25,
+         "alt": {
+          "flag": "th_lost_voice",
+          "from": "You hear a catch",
+          "text": "You cannot remember how your grandmother sounded. But you remember where she stopped for breath, and this woman sings straight through every pause. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. \"You've got her ears,\" she says. She sings you the first verse again, slowly, in the way your grandmother used to. Then she takes you home to meet the rest."
+         }
         },
         "next": null
        },
@@ -7974,6 +8038,12 @@
         },
         "next": null
        }
+      }
+     ],
+     "alt": [
+      {
+       "flag": "th_lost_voice",
+       "text": "The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. \"All here. So who in the wide world is carrying those?\" From the gravel a woman calls you home, by the name that only your grandmother used. You gave away the sound of her voice under the iron ash. You cannot tell if this is it."
       }
      ]
     }

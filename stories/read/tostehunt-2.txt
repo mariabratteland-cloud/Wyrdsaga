@@ -16,7 +16,7 @@ Down at the landing a rope gives a sharp crack. Steinvor runs. Yngva looks at th
     goes wrong: The rope lashes your arm and pulls you off your feet. Steinvor takes the loose end and orders you back to Yngva for a cold cloth. The seer has it waiting on the bench. Your own face looks up from the pool with its eyes shut.
       -> effects: hp: -2, next: dream
   * Ask how she knows the question   (roll: stat: WIS, dc: 12)
-    goes well: She points to a strip of woven cloth round your wrist. "I saw your grandmother tie that. I saw you come up the hill. I have seen everybody in this tale except the man it belongs to." She lays a dark cloth over her eyes.
+    goes well: She points to a strip of woven cloth round your wrist. "I saw your grandmother tie that. I saw you come up the hill. I have seen everybody in this tale except the man it belongs to."
       -> effects: xp: 15, next: dream
     goes wrong: She mistakes your question for a charge of lying. "You went down to the ferry and put your own head in the water." She folds her arms. The rope cracks again below. Steinvor calls for someone to reach the pole under the landing.
       -> effects: people: [id: yngva, bond: -4], next: ferry
@@ -42,7 +42,7 @@ Steinvor gets the boat against the bank. "A drowned man keeps walking across it.
       -> effects: xp: 10, next: deep
 
 [step dream] 
-In the pool your grandmother reaches towards the empty stool. Her hand meets air. Then she turns to a man in temple robes and says, "You were the one who called the curse down."
+Yngva lays a dark cloth over her eyes. In the pool your grandmother reaches towards an empty stool. Her hand meets air. Then she turns to a man in temple robes and says, "You were the one who called the curse down."
   * Read the priest's lips   (roll: stat: PER, dc: 12)
     goes well: The lips form the name Hrolleif. A line of foam cuts across his mouth. Your grandmother holds out a pair of dripping shoes. Behind the cloth Yngva says, "I told the ferryman to give them back. I saw what his kin would do."
       -> effects: xp: 15, next: wake
@@ -51,7 +51,7 @@ In the pool your grandmother reaches towards the empty stool. Her hand meets air
   * Ask why the stool stands empty
     then: Yngva takes your hand. "I tried a dream. I tried a blessing. I even asked a god. I saw the god have a very bad afternoon." She lifts her chin towards the landing. "Look there. A dead man is asking for his shoes."
       -> effects: people: [id: yngva, bond: 6], next: wake
-  * Reach for the place where the player ought to be
+  * Reach for the empty stool where the fiddler ought to be sitting
     then: Your hand passes straight through the image and meets a cold palm below. It closes hard. Yngva shouts that the ferry passenger has found a way into her pool. The whole bench tips forward and the light above you turns green.
       -> effects: hp: -1, next: deep
 
@@ -118,10 +118,10 @@ Behind the wooden mouth hangs a robe scorched right through at the breast. A man
     goes well: You catch a strip of wool and hold the gap open. The speaker looks straight at you. His eyes are green-grey in the light from the door. The priest shouts, "Fjallsmed!" A crowd comes running through the gap and carries the man away towards the river.
       -> effects: flags: [th_priest_seen], next: cloth
     goes wrong: The screen falls off its hooks. A wooden tooth catches your cheek on the way down. Hrolleif sends you out to the court with a wet cloth and a warning to keep clear of the black stones. A man beyond the crowd calls for a cushion.
-      -> effects: hp: -2, next: court
+      -> effects: hp: -2, flags: [th_from_screen], next: court
   * Read the warning cut round the mouth   (roll: stat: HIS, dc: 12)
     goes well: The old words warn a speaker that every curse needs a resting place. A newer hand has added a line below. "Mine landed in the washing." Hrolleif tears down the screen. "He added that while I was still wearing the thing."
-      -> effects: xp: 15, next: court
+      -> effects: xp: 15, flags: [th_from_screen], next: court
     goes wrong: The carving runs round a corner. You lean on the lip for a better look and the great jaw shuts on your sleeve. A man frees you from outside with a plain knife. By the time the priest brings a lamp only the scorched robe swings beside you.
       -> effects: hp: -1, next: cloth
   * Ask to handle the burned robe
@@ -153,7 +153,7 @@ Inside the robe a piece of green thread moves under your thumb. Bard calls it a 
     goes wrong: You pay Bard to follow the thread. He leads you to a green sheep tether and vanishes with the silver. At dusk a woman calls her cows above Hollow Ridge. The little bell answers from your hand and every sheep turns to stare.
       -> effects: flags: [th_bard_lie; th_tongue_done], silver: -5
   * Ask the priest why he kept it   (roll: stat: WIS, dc: 12)
-    goes well: He looks down. "I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it." He opens his hand. The little tongue inside the bell is tied down tight.
+    goes well: He looks down. "I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it." He opens his hand. The little tongue inside the bell is tied down tight. You turn it over. It rings all the same. He takes a step back.
       -> effects: flags: [th_rota; th_tongue_done], xp: 15
     goes wrong: You ask if he keeps it to try another curse. The priest throws the robe into the water and bars the temple door. Bard points up to Hollow Ridge. "Rota gave him that. If she asks, I said you were good with cattle."
       -> effects: flags: [th_priest_angry; th_tongue_done], renown: -2
@@ -163,6 +163,11 @@ Inside the robe a piece of green thread moves under your thumb. Bard calls it a 
 
 [step court] 
 The wet stain reaches Hrolleif's mouth. When he opens it a voice from the river says, "Send us the man you promised." The priest claws at the ring.
+(extra)
+  1:
+    flag: th_from_screen
+    first: 1
+    text: Out in the court Hrolleif has stopped inside a circle of black stones. A bowl of river water shakes on a post beside him. At his feet lies the ring he threw his curse with.
   * Break the circle of stones   (roll: stat: STR, dc: 15)
     goes well: You roll a heavy stone aside. Water pours through the gap and down the slope to the ford. Hrolleif spits a handful of sand into his palm. "Rota on Hollow Ridge tried her best song on him. Go there. Let me have the cushion."
       -> effects: flags: [th_ring; th_tongue_done], moral: courage: 3

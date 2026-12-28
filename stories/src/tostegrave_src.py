@@ -37,10 +37,10 @@ When you can see clearly again, the stranger has picked the thing up and put it 
 
 The stranger comes out from behind the curtain, dressed as a temple priest. His white robe is far too long, and he wears a mask with a huge, crooked nose. In one hand he holds a stick with a big wooden hand on the end. People start to laugh before he has said a word.
 
-"Sneezing is a sin!" he shouts. "But I can forgive you. For silver."
+"Every sneeze is an insult to the gods!" he shouts. "Luckily for you, they have asked me to collect the fine."
 
 He walks along the tables and points the wooden hand at one guest after another. An old man pays him with a fish. A child sneezes on purpose. Then the wooden hand stops right in front of your face, and the whole hall turns to look at you.""","choices":[
-c("Sneeze, and demand your silver back","talk",o("""You sneeze as loudly as you can. Then you hold out your hand and say that you paid last year, and that the sin has clearly come back. You want your silver returned.
+c("Sneeze, and demand your silver back","talk",o("""You sneeze as loudly as you can. Then you hold out your hand and say that you paid last year, and that the sneeze has clearly come back. You want your silver returned.
 
 For a moment nobody moves. Then Toste laughs so hard that the mask slides down over his mouth. The whole hall laughs with him. Drifa beats the drum and shouts, "The priest has lost!" He takes the fish and gives it to you with a deep bow. When he stands up again, you can see his eyes through the holes in the mask. They look light brown in the firelight, and very happy.""","men",renown=3,people=b("toste",10)),
 o("""You try to sneeze, but nothing comes. You stand there with your nose in the air while the whole hall waits. It takes a very long time. Someone in the back starts to clap slowly.
@@ -166,10 +166,10 @@ c("Think of a way to trick Runolf","exp",o("""You ask Drifa how heavy the chest 
 
 When the soldiers change guard, your aunt faints loudly right in front of them. She falls like a tree. While both men try to lift her, the smith and his son turn the chest over, find a loose board and pull out the doll with the ring. Then they turn the chest back again.
 
-Only the smith's son has left his lunch inside. "I only hope they do not smell it," he whispers. "It was a very old fish.\"""","sunset",xp=25,flags=["tb_ring_safe","tb_old_fish"],renown=2),
+Back in the smithy the smith puts the doll in your hands. "I would rather not be the one who owns this," he says. Only his son has left his lunch inside the chest. "I only hope they do not smell it," he whispers. "It was a very old fish.\"""","sunset",xp=25,flags=["tb_ring_safe","tb_old_fish"],renown=2),
 o("""You think of a clever plan. You will carry a big basket of dried fish past the soldiers and drop it, so that they look the other way. But the basket breaks too early, and forty fish slide out over Runolf's boots.
 
-He looks at the fish. He looks at you. "Why?" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on.""","sunset",renown=-2,flags=["tb_ring_safe","tb_suspect"]),("INT",12))]},
+He looks at the fish. He looks at you. "Why?" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on. In the smithy your aunt puts the doll in your hands. "Keep it somewhere dry," she says. "It smells of fish already." ""","sunset",renown=-2,flags=["tb_ring_safe","tb_suspect"]),("INT",12))]},
 "forest":{"text":"""Toste is standing behind an ash tree, with his fiddle in one hand and one bare foot. He is trying to look at the village and hide at the same time. He does not hear you.
 
 "There you are," you say.
@@ -185,7 +185,7 @@ o("""You try to stop him, but you choose the wrong words. You tell him that he i
 "Yes," he says. "That is why I never stay." He starts to walk down towards the village. You have to run after him and hold him by the cloak. In the end he promises to wait until sunset, and not one moment longer. "Under the chest there is a loose board," he says. "If you want to save someone, save her.\"""","sunset",people=b("toste",-2),flags=["tb_chest_secret","tb_he_waits"]),("WIS",12)),
 c("Ask how you wake up in a grave","talk",o("""He looks down at his bare foot. "Slowly," he says. "First you think that you have overslept. Then you try to sit up." He touches a small mark on his forehead.
 
-"I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe." He looks at you. "He thinks I am hiding a treasure. But I would have given it to my brother, if I had one to give." He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.""","sunset",people=b("toste",10),flags=["tb_brother","tb_chest_secret"])),
+"I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe." He looks at you. "He thinks I am hiding a treasure. If I knew how to give somebody a second life, my brother would have had it." He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.""","sunset",people=b("toste",10),flags=["tb_brother","tb_chest_secret"])),
 c("Give him your shoes, and hurry back","do",o("""You take off your shoes and give them to him. They are too small. He puts them on anyway and stands there with his heels outside, looking at them as if they were made of gold.
 
 "Nobody has ever," he begins, and then he cannot finish. He clears his throat. "There is a loose board under the chest. Press on the left side." You run back barefoot over the cold ground. Behind you he plays the three soft notes again. This time he adds a fourth, and it sounds like hope.""","sunset",people=b("toste",15),flags=["tb_shoes","tb_chest_secret"],moral={"mercy":2}))]},
@@ -204,14 +204,27 @@ Runolf could stop you. He does not. "Nine days," he says quietly, just to you. "
 o("""You grab the iron handle, but it burns your hand, and you have to let go. The fire takes the chest. One by one the masks turn black. From the forest you hear nothing at all, not one note.
 
 Late that night you see him. He is on his knees in the ashes, searching with his fingers. He finds one single mask, the priest with the crooked nose. He sees you in the doorway and lifts it a little, as if to say that it could have been worse. Then he walks back into the dark. He has nine days.""",hp=-3,flags=["tb_nine_days_done","tb_chest_lost"],people=b("toste",8)),("CON",12)),
-c("Ask Runolf whose side he is on","talk",o("""You walk up to him, so close that his men cannot hear. You ask him what he will do when his jarl orders him to cut a living man open.
+c("Ask Runolf whose side he is on","talk",o("""You walk up to him, so close that his men cannot hear. You speak as quietly as you can.
 
-Runolf looks into the fire for a long time. "I carried him to that grave," he says at last. "I cried. He once sang my son to sleep when the boy had a fever." He throws the torch into the well. "I will search the forest tomorrow. I will begin in the wrong end." It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.""",people=b("runolf",12),flags=["tb_nine_days_done","tb_runolf_doubts"],xp=20)),
+You ask him what his jarl means to do with Toste. "Cut him open," says Runolf, "and find out why he lived." You ask him if he is going to hold the knife. Runolf looks into the fire for a long time. "I carried him to that grave," he says at last. "I cried. He once sang my son to sleep when the boy had a fever." He throws the torch into the well. "I will search the forest tomorrow. I will begin at the wrong end." It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.""",people=b("runolf",12),flags=["tb_nine_days_done","tb_runolf_doubts"],xp=20)),
 c("Call the village together for a secret meeting","talk",o("""You go from door to door in the dark. When midnight comes, the smithy is so full that people are sitting on each other. You tell them that sixty men are coming, and that you need their help.
 
 It is quiet for a moment. Then the smith's son stands up, looks at you, and falls over a bucket. "I am in," he says from the floor. "Me too," says his father. One by one they put a hand on the anvil. In the dark outside the window hatch you hear someone who has been listening. He is blowing his nose.""",renown=4,flags=["tb_nine_days_done","tb_village_helps"],people=b("bergny",6)))]}}}
 V={"feast":{"pic":"p2_1"},"play":{"pic":"p2_1"},"men":{"pic":"p2_1"},"trapped":{"pic":"p2_1","fx":"fire"},"escape":{"pic":"p1_3","fx":"rain"},"square":{"pic":"p1_2"},"plan":{"pic":"p3_3"},"forest":{"pic":"p5_1"},"sunset":{"pic":"p4_3","fx":"fire"}}
 for S in(S1,S2):
     for k,v in S["steps"].items(): v.update(V[k])
+# ---- after ChatGPT's report, part 8
+E,F,N=S1["steps"]["escape"],S2["steps"]["square"],S2["steps"]
+E["extra"]=[{"flag":"tb_guest_law","after":"run past with torches.","text":"Runolf himself has kept his seat. The old law says that they may not touch Toste before the sun comes up. It does not say that they may not follow him."}]
+F["extra"]=[{"flag":"tb_guest_law","after":"Flour and blankets lie in the mud.","text":"Nobody has been hurt. Runolf kept his promise until the sun came up. But the old law says nothing about doors and flour."}]
+for x in N["plan"]["choices"][2]["win"],N["plan"]["choices"][2]["lose"]: x["effects"]["gear_add"]=["Wooden doll with the jarl's ring"]
+w=N["sunset"]["choices"][1]["win"]
+assert "Cut him open" in w["text"]
+w["effects"]["alt"]={"flag":"tb_knows_jarl","from":"Cut him open","text":"You ask him what he will do when his jarl orders him to cut a living man open. Runolf looks into the fire for a long time. "+w["text"].split("Runolf looks into the fire for a long time. ")[1]}
+N["sunset"]["choices"].append(c("Press the loose board, and get the doll with the ring out before the fire takes it","do",o("""Everybody is looking at the rider. You drop to your knees beside the chest, reach in under it and press the loose board. It is already hot. Your fingers find cloth, and something that must be a wooden ear, and then a small round head. You pull out the doll and push it up under your tunic, just as the first flame comes through the lid.
+
+Drifa sees the shape under your clothes. She closes her eyes, and breathes out for what must be the first time that day. The fire takes the rest: the masks, the robes, and the letters that somebody cut so neatly along the edge. But it does not get the ring, and nobody is going to kill the jarl's daughter for it.
+
+That night there is something lying on your doorstep, on a strip of birch bark. It is a wooden ear, black along one side. "You saved the right thing," it says on the bark. "I found this one myself." """,None,flags=["tb_nine_days_done","tb_ring_safe","tb_chest_lost"],gear_add=["Wooden doll with the jarl's ring"],xp=25,people=b("toste",12)+b("drifa",10)),req={"flags":["tb_chest_secret"],"not_flags":["tb_ring_safe"]}))
 d={"pack":"tostegrave","version":1,"scenes":[S1,S2]}
 json.dump(d,open('/mnt/project-files/dnd-spill/design/scenes/tostegrave.json','w'),ensure_ascii=False,indent=1)

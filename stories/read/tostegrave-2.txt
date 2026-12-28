@@ -10,6 +10,11 @@ You wake up because somebody is hitting a shield outside. When you come out, the
 Runolf's men have searched every house during the night. Doors hang open. Flour and blankets lie in the mud. In the middle of it all stands an old wooden chest with iron bands. It belongs to Toste. Beside it Drifa sits on the ground with her hands tied. There is a red mark on her cheek.
 "This woman says she has never seen the singer," says Runolf. "But his chest was under her bed." He looks as if he has not slept. "At sunset I will burn the chest. And I will take her with me to the jarl, if nobody tells me where he is. Until then she can sit in the smithy."
 Drifa looks up and sees you. "Good morning," she says. "I have had better ones." She is trying to smile, but her hands are shaking.
+(extra)
+  1:
+    flag: tb_guest_law
+    after: Flour and blankets lie in the mud.
+    text: Nobody has been hurt. Runolf kept his promise until the sun came up. But the old law says nothing about doors and flour.
   * Tell Runolf to take off the ropes. She has done nothing   (roll: stat: CHA, dc: 12)
     goes well: You walk straight through the crowd and stop in front of Runolf. You do not shout. You ask him if his jarl is so afraid of a drummer that he needs three armed men to tie her up.
       Somebody laughs. Then more people do. Runolf's ears turn red. He bends down and cuts the ropes himself. "She stays in the village," he says. "If she runs, I take somebody else." Drifa rubs her wrists. When she walks past you, she whispers, "There is something in that chest that he must not find. Come to the smithy."
@@ -48,11 +53,11 @@ Outside, the sun is already on its way down. Two soldiers are stacking wood arou
   * Think of a way to trick Runolf   (roll: stat: INT, dc: 12)
     goes well: You ask Drifa how heavy the chest is. Then you ask your aunt how well she can faint. She begins to smile.
       When the soldiers change guard, your aunt faints loudly right in front of them. She falls like a tree. While both men try to lift her, the smith and his son turn the chest over, find a loose board and pull out the doll with the ring. Then they turn the chest back again.
-      Only the smith's son has left his lunch inside. "I only hope they do not smell it," he whispers. "It was a very old fish."
-      -> effects: xp: 25, flags: [tb_ring_safe; tb_old_fish], renown: 2, next: sunset
+      Back in the smithy the smith puts the doll in your hands. "I would rather not be the one who owns this," he says. Only his son has left his lunch inside the chest. "I only hope they do not smell it," he whispers. "It was a very old fish."
+      -> effects: xp: 25, flags: [tb_ring_safe; tb_old_fish], renown: 2, gear_add: [Wooden doll with the jarl's ring], next: sunset
     goes wrong: You think of a clever plan. You will carry a big basket of dried fish past the soldiers and drop it, so that they look the other way. But the basket breaks too early, and forty fish slide out over Runolf's boots.
-      He looks at the fish. He looks at you. "Why?" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on.
-      -> effects: renown: -2, flags: [tb_ring_safe; tb_suspect], next: sunset
+      He looks at the fish. He looks at you. "Why?" he asks. You have no good answer. But while everyone is laughing, your aunt gets her hand in under the chest and finds the doll with the ring. She hides it in her clothes and walks away as if nothing has happened. Runolf lets you go with a warning. He will watch you from now on. In the smithy your aunt puts the doll in your hands. "Keep it somewhere dry," she says. "It smells of fish already."
+      -> effects: renown: -2, flags: [tb_ring_safe; tb_suspect], gear_add: [Wooden doll with the jarl's ring], next: sunset
 
 [step forest] pic: p5_1
 Toste is standing behind an ash tree, with his fiddle in one hand and one bare foot. He is trying to look at the village and hide at the same time. He does not hear you.
@@ -68,7 +73,7 @@ You tell him about Drifa, the chest and the fire. He stops smiling. "There is a 
       -> effects: people: [id: toste, bond: -2], flags: [tb_chest_secret; tb_he_waits], next: sunset
   * Ask how you wake up in a grave
     then: He looks down at his bare foot. "Slowly," he says. "First you think that you have overslept. Then you try to sit up." He touches a small mark on his forehead.
-      "I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe." He looks at you. "He thinks I am hiding a treasure. But I would have given it to my brother, if I had one to give." He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.
+      "I do not know why it happens. I do not know if it will happen the next time either. That is what the jarl will not believe." He looks at you. "He thinks I am hiding a treasure. If I knew how to give somebody a second life, my brother would have had it." He tells you about a loose board under the chest. Then he goes quiet, and you run back to the village alone.
       -> effects: people: [id: toste, bond: 10], flags: [tb_brother; tb_chest_secret], next: sunset
   * Give him your shoes, and hurry back
     then: You take off your shoes and give them to him. They are too small. He puts them on anyway and stands there with his heels outside, looking at them as if they were made of gold.
@@ -89,12 +94,17 @@ Runolf reads it, and his face turns grey. "The jarl will not wait," he says. "He
       Late that night you see him. He is on his knees in the ashes, searching with his fingers. He finds one single mask, the priest with the crooked nose. He sees you in the doorway and lifts it a little, as if to say that it could have been worse. Then he walks back into the dark. He has nine days.
       -> effects: hp: -3, flags: [tb_nine_days_done; tb_chest_lost], people: [id: toste, bond: 8]
   * Ask Runolf whose side he is on
-    then: You walk up to him, so close that his men cannot hear. You ask him what he will do when his jarl orders him to cut a living man open.
-      Runolf looks into the fire for a long time. "I carried him to that grave," he says at last. "I cried. He once sang my son to sleep when the boy had a fever." He throws the torch into the well. "I will search the forest tomorrow. I will begin in the wrong end." It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.
-      -> effects: people: [id: runolf, bond: 12], flags: [tb_nine_days_done; tb_runolf_doubts], xp: 20
+    then: You walk up to him, so close that his men cannot hear. You speak as quietly as you can.
+      You ask him what his jarl means to do with Toste. "Cut him open," says Runolf, "and find out why he lived." You ask him if he is going to hold the knife. Runolf looks into the fire for a long time. "I carried him to that grave," he says at last. "I cried. He once sang my son to sleep when the boy had a fever." He throws the torch into the well. "I will search the forest tomorrow. I will begin at the wrong end." It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.
+      -> effects: people: [id: runolf, bond: 12], flags: [tb_nine_days_done; tb_runolf_doubts], xp: 20, alt: flag: tb_knows_jarl, from: Cut him open, text: You ask him what he will do when his jarl orders him to cut a living man open. Runolf looks into the fire for a long time. "I carried him to that grave," he says at last. "I cried. He once sang my son to sleep when the boy had a fever." He throws the torch into the well. "I will search the forest tomorrow. I will begin at the wrong end." It is not a promise, but it is something. Behind you, two neighbours pull what is left of the chest out of the flames.
   * Call the village together for a secret meeting
     then: You go from door to door in the dark. When midnight comes, the smithy is so full that people are sitting on each other. You tell them that sixty men are coming, and that you need their help.
       It is quiet for a moment. Then the smith's son stands up, looks at you, and falls over a bucket. "I am in," he says from the floor. "Me too," says his father. One by one they put a hand on the anvil. In the dark outside the window hatch you hear someone who has been listening. He is blowing his nose.
       -> effects: renown: 4, flags: [tb_nine_days_done; tb_village_helps], people: [id: bergny, bond: 6]
+  * Press the loose board, and get the doll with the ring out before the fire takes it   (req: flags: [tb_chest_secret], not_flags: [tb_ring_safe])
+    then: Everybody is looking at the rider. You drop to your knees beside the chest, reach in under it and press the loose board. It is already hot. Your fingers find cloth, and something that must be a wooden ear, and then a small round head. You pull out the doll and push it up under your tunic, just as the first flame comes through the lid.
+      Drifa sees the shape under your clothes. She closes her eyes, and breathes out for what must be the first time that day. The fire takes the rest: the masks, the robes, and the letters that somebody cut so neatly along the edge. But it does not get the ring, and nobody is going to kill the jarl's daughter for it.
+      That night there is something lying on your doorstep, on a strip of birch bark. It is a wooden ear, black along one side. "You saved the right thing," it says on the bark. "I found this one myself."
+      -> effects: flags: [tb_nine_days_done; tb_ring_safe; tb_chest_lost], gear_add: [Wooden doll with the jarl's ring], xp: 25, people: [id: toste, bond: 12; id: drifa, bond: 10]
 
 === END OF FILE tostegrave-2.txt

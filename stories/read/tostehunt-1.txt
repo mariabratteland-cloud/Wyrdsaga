@@ -48,7 +48,7 @@ Bard draws a road in soot on a log. It ends in a black lake. "There he is. Livin
       -> effects: silver: -4, next: fare
   * Ask him to sing his ending   (roll: stat: CHA, dc: 12)
     goes well: He sings, "Salt in his shoe and a rent in his sleeve, ask the strings where he means to leave." He loses the tune on the last word. "My mother remembers it better. She remembers most of my mistakes too." He holds the door for you.
-      -> effects: people: [id: bard, bond: 5], next: fare
+      -> effects: people: [id: bard, bond: 5], flags: [th_bard_verse], next: fare
     goes wrong: Bard hears a challenge in your voice. He shoves the log off the pile and tells you to get your tales from the wall. The log splits when it lands. The inner face of the wood carries a row of tiny feet in heavy shoes.
       -> effects: people: [id: bard, bond: -4], next: wood
   * Pay for a name alone
@@ -72,7 +72,7 @@ The beam shows a line of feet walking into a fiddle. Asgerda hands you a loose p
       -> effects: flags: [th_kind_inn; th_ladle_done; th_started], silver: -3, people: [id: asgerda, bond: 12]
 
 [step fare] 
-Asgerda makes Bard set up his scales. A piece of horsehair trails from the pan to his knee. "The singer caught him doing this. Charged him for a lesson in playing the string."
+Asgerda makes Bard set up his scales. A piece of horsehair trails from the pan to his knee. "The singer caught him doing this. Charged him for a lesson in playing the string. Then he went along with the poor sick man Bard was cheating, to see him safely down the mountain."
   * Hold the pan level while Asgerda cuts the hair   (roll: stat: DEX, dc: 12)
     goes well: The pan jumps as the hair parts. Bard curses and his mother takes the spare weights away. She presses the hair into your palm. "Embla mended his fiddle on Reed Lake. Give her this for the bow. My son has finished with it."
       -> effects: flags: [th_hair; th_ladle_done; th_started], people: [id: bard, bond: -5; id: asgerda, bond: 8]
@@ -216,7 +216,7 @@ Embla comes out for the bridge and compares it with her own. "He swears a fiddle
       -> effects: xp: 10, next: lake
 
 [step seam] 
-Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. A newer hand has added a line. Bard offers to read it for you.
+Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. Below it she has added a line, many years later and not so deep. Bard offers to read it for you.
   * Read it from the reflection   (roll: stat: INT, dc: 12)
     goes well: You follow the marks from the wrong end. "Mended beside the place where Yngva sleeps awake." Bard takes his hand off the door. Embla hums and says, "That is my mother's writing. Yngva was scarcely tall enough to reach the latch then."
       -> effects: xp: 15, next: lake
@@ -247,8 +247,8 @@ The strip carries directions to Yngva's pool. Embla says her mother once led Tos
 
 [step buyer] 
 Embla admits the sale would pay her winter rent. The owner lives up the pass. A stranger puts a bundle of silver on the sill and asks for the loan of the fiddle until sunset.
-  * Recognise the voice from the pass   (roll: stat: PER, dc: 12)
-    goes well: You catch the rise of the last note. He gives Embla a little bow. "If Yngva asks, I went up the river. She will have to ask." He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.
+  * Listen closely to the stranger's voice   (roll: stat: PER, dc: 12)
+    goes well: He hums while he waits, and you catch the rise of the last note. It is the tune your grandmother taught you. He gives Embla a little bow. "If Yngva asks, I went up the river. She will have to ask." He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.
       -> effects: flags: [th_glimpse; th_seen_fiddle; th_fiddle_done]
     goes wrong: Bard steps between you and the sill and offers his services as a singer. When you get outside the tune is coming from a boat far out on Reed Lake. Embla shuts the shutter against his voice. "Try Yngva's pool above the ferry. Go on foot."
       -> effects: flags: [th_late; th_fiddle_done], people: [id: bard, bond: -3]
