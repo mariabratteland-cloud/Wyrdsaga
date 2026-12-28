@@ -1,7 +1,27 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 7 of 26
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 7 of 22
+
+--- talks / hjalmar
+p: id: hjalmar, name: Hjalmar Driftwood, gender: man, age: 33, being: sea-born, role: Finds things on the beach, pv: [av; sea_mb]
+where: [at: harbour]
+greet:
+  1: text: Hjalmar is holding a piece of wood up to the light. "What do you think that it wants to be?" he asks. "Firewood," you say. He looks deeply hurt.
+  2: text: "Look!" says Hjalmar. He has found a shoe. He has now found a hundred and four shoes, and no two of them match.
+  3: text: Hjalmar comes walking along the edge of the water with his boots around his neck and seaweed on his shoulder like a fine cloak.
+topics:
+  1:
+    id: hjalmar1
+    t: Ask him what the best thing he has found is
+    text: He pulls out a small wooden bird from under his shirt. It has been in the water so long that it has almost no features left. "Somebody carved it for somebody," says Hjalmar. "And then it travelled the whole world and came to me. I think about that when I feel useless."
+    effects: people: [id: hjalmar, bond: 6]
+  2:
+    id: hjalmar2
+    t: Ask where he lives
+    text: "In that," he says. It is an upturned boat with a chimney. Inside, everything is made of things that somebody else has lost. It is one of the nicest rooms you have seen. "Nothing in here was wanted," says Hjalmar. "Now it is."
+    effects: people: [id: hjalmar, bond: 6]
+more: "Was there anything else?"
 
 --- talks / gunnvor
-p: id: gunnvor, name: Gunnvor Ringbreaker, gender: woman, age: 34, being: valkyrie-born, role: Has never lost at arm wrestling, pv: [av; valk_wa]
+p: id: gunnvor, name: Gunnvor Ringbreaker, gender: woman, age: 34, being: valkyrie-born, role: Says that she has never lost at arm wrestling, pv: [av; valk_wa]
 where: [at: hall]
 greet:
   1: text: Gunnvor puts her elbow on the table and looks at you. It is her way of saying good evening.
@@ -44,14 +64,14 @@ more: "Was there anything else?"
 p: id: sindri, name: Sindri Goldtongue, gender: man, age: 28, being: light elf, role: Sings too beautifully, pv: [av; lelf_mb]
 where: [at: hall, part: evening; at: grove, part: day]
 greet:
-  1: text: The room is full of people who are crying into their ale. "I only said good evening," says Sindri helplessly.
+  1: text: The room is full of people who are crying into their ale. "I only said good evening," says Sindri helplessly., needs: at: hall
   2: text: Sindri whispers. He always whispers. "If I speak normally, people begin to give me things," he explains. He has a hen in his lap.
   3: text: "Please, do not ask me to sing," says Sindri. "The last time a man left his wife. For a tree I had described."
 topics:
   1:
     id: sindri1
     t: Ask if it is hard to have such a voice
-    text: "Nobody hears what I SAY," says Sindri. "I told a man that his house was on fire. He said that it was the most beautiful thing he had ever heard." He sighs, and three people at the next table sigh as well.
+    text: "Nobody hears what I SAY," says Sindri. "I told a man that his house was on fire. He said that it was the most beautiful thing he had ever heard." He sighs, and three people nearby sigh as well.
     effects: people: [id: sindri, bond: 6]
   2:
     id: sindri2
@@ -86,11 +106,11 @@ topics:
 more: "Was there anything else?"
 
 --- talks / bodvar
-p: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, being: human, role: A berserker who knits, pv: [foe; f2_1]
+p: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, being: human, role: A berserker who makes woollen socks, pv: [foe; f2_1]
 where: [at: hall]
 greet:
-  1: text: Bodvar is growling. You take a step back. "Dropped a stitch," he says through his teeth.
-  2: text: Bodvar has scars, a bearskin, and a very small pair of socks on his needles. "They are for a hen," he says. "She is cold."
+  1: text: Bodvar is growling. You take a step back. "I lost a loop," he says through his teeth.
+  2: text: Bodvar has scars, a bearskin, and a bone needle with a very small sock on it. "It is for a hen," he says. "She is cold."
   3: text: Three warriors get up and give Bodvar the bench. He sits down, takes out his yarn, and thanks them nicely.
 topics:
   1:
@@ -100,7 +120,7 @@ topics:
     effects: flags: [ho_q_poem_on], people: [id: bodvar, bond: 4]
   2:
     id: bodvar1
-    t: Ask how a berserker begins to knit
+    t: Ask how a berserker begins to make socks
     text: "One must do something with the hands," says Bodvar. "Before, I bit my shield. It was expensive." He holds up a sleeve. "The rage goes into the wool. That is why my mittens are so warm."
     effects: people: [id: bodvar, bond: 6]
   3:
@@ -155,7 +175,9 @@ p: id: svala, name: Svala Stringfinger, gender: woman, age: 25, being: fossegrim
 where: [at: hall, part: evening; at: forest, part: day]
 greet:
   1: text: Svala's foot is tapping. So is yours. So is the table.
-  2: text: "One, two, three, FALL," says Svala. Across the room a man falls off his chair. "He does that every time I play the high note," she explains.
+  2:
+    text: "One, two, three, FALL," says Svala. Across the room a man falls off his chair. "He does that every time I play the high note," she explains.
+    needs: at: hall
   3: text: Svala has a string in her mouth, a bow behind her ear and a bite of cheese stuck on a tuning peg.
 topics:
   1:
@@ -186,7 +208,7 @@ topics:
   1:
     id: q_scare
     t: Ask what is wrong now
-    text: "It is my scarecrow," says Arnkel. "I put it in the north field on Monday. On Tuesday it was in the south field. This morning it was standing outside my window." He bites his nails. "With its hat off. As if it wanted to be polite. I have tied it up. It had untied itself. Can you sit with me tonight and see what it does? I have a pitchfork. It is broken."
+    text: "It is my scarecrow," says Arnkel. "I put it in the north field on Monday. On Tuesday it was in the south field. This morning it was standing outside my window." He bites his nails. "With its hat off. As if it wanted to be polite. I tied it up. It untied itself. Can you sit with me tonight and see what it does? I have a pitchfork. It is broken."
     effects: flags: [ho_q_scare_on], people: [id: arnkel, bond: 4]
   2:
     id: arnkel1
@@ -224,7 +246,7 @@ more: "Was there anything else?"
 p: id: halla, name: Halla Stonelifter, gender: woman, age: 38, being: troll-born, role: Farms the steepest field in the bay, pv: [av; trl_wb]
 where: [at: pasture, part: day; at: hall, part: evening]
 greet:
-  1: text: Halla is ploughing. She has no ox. "It was tired," she says.
+  1: text: Halla is ploughing. She has no ox. "It was tired," she says., needs: at: pasture
   2: text: "Look at that!" says Halla and holds up a turnip-shaped stone. "Handsome, is it not?"
   3: text: Halla shakes the earth off her hands and hugs you. Something in your back falls into place.
 topics:
@@ -265,7 +287,7 @@ p: id: alfdis, name: Alfdis Dewbright, gender: woman, age: ancient, being: light
 where: [at: grove]
 greet:
   1: text: Alfdis is listening to a tree. She holds up a hand. "It has just come to the exciting part," she says.
-  2: text: "You were here just now," says Alfdis. It was two weeks ago.
+  2: text: "Have we met already?" asks Alfdis. "Or is that tomorrow? It is so difficult when people live so quickly."
   3: text: There is dew on Alfdis, although it is the middle of the day.
 topics:
   1:
@@ -380,8 +402,10 @@ more: "Was there anything else?"
 p: id: eilif, name: Eilif Mosscloak, gender: man, age: ancient, being: hidden, role: Guards the door of the mound, pv: [av; hid_mb]
 where: [at: mound]
 greet:
-  1: text: "Halt," says a stone. It is Eilif. He has been standing there for so long that the moss has grown over him.
-  2: text: "Nobody may enter," says Eilif. "Good," you say. "Nobody has tried for ninety years," he says. "I was glad when you came."
+  1: text: "Halt," says a stone. It is Eilif. He has been standing there for so long that the moss has grown over him., needs: not_flags: [ho_q_dream_done]
+  2:
+    text: "Nobody may enter," says Eilif. "Good," you say. "Nobody has tried for ninety years," he says. "I was glad when you came."
+    needs: not_flags: [ho_q_dream_done]
   3: text: A bird has built a nest on Eilif's shoulder. He is standing very, very still.
 topics:
   1:
@@ -393,6 +417,7 @@ topics:
     id: eilif2
     t: Ask if he never sits down
     text: "Can one do that?" says Eilif. You show him. He lowers himself down on the grass, joint by joint, and it sounds like an old door. "Oh," he says. "OH." He has tears in his eyes. "Six hundred years," says Eilif.
+    needs: not_flags: [ho_q_dream_done]
     effects: people: [id: eilif, bond: 6]
 more: "Was there anything else?"
 
@@ -454,31 +479,6 @@ topics:
     t: Ask if he has ever been cheated
     text: "By your aunt," says Torkel. He turns pale at the thought. "She got eleven cheeses and my good belt, for one bowl of soup. I still do not know what happened."
     effects: people: [id: torkel, bond: 6]
-more: "Was there anything else?"
-
---- talks / rannulf
-p: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, being: human, role: Was an outlaw, and shoots well, pv: [foe; f1_2]
-where: [at: forest]
-greet:
-  1: text: An arrow hits the tree beside your head. "Sorry!" calls Rannulf. "I was aiming at that tree. So it went well, really."
-  2: text: Rannulf comes out from between the trees without a sound. "I counted three people on the path," he says. "One of them is a goose."
-  3: text: Rannulf is sharing his bread with a fox. "She was here first," he says.
-topics:
-  1:
-    id: q_mother
-    t: Ask why he never goes home
-    text: "She thinks that I am dead," says Rannulf. He is breaking a stick into small pieces. "My mother. The one I stole the sheep for. I am free now, I could just go. But I stood outside once, and I saw her set the table for one. And I could not make myself knock." He looks up. "She comes to the well in Alder Bay on market days. Could you stand beside me? Only so that I cannot run?"
-    effects: flags: [ho_q_mother_on], people: [id: rannulf, bond: 4]
-  2:
-    id: rannulf1
-    t: Ask why he became an outlaw
-    text: "I stole a sheep," he says. "For my mother. It was winter." He pulls a feather through his fingers. "They gave me three years in the forest. They are over now. I have only forgotten how one goes back."
-    effects: people: [id: rannulf, bond: 6]
-  3:
-    id: rannulf2
-    t: Ask what he misses most
-    text: "Doors," says Rannulf. "One can shut them, and somebody can knock on them." He looks embarrassed. "And salt."
-    effects: people: [id: rannulf, bond: 6]
 more: "Was there anything else?"
 
 === END OF FILE hearth-people-7.txt

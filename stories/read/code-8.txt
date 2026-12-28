@@ -1,4 +1,18 @@
 WYRDSAGA: STORIES. The game code, file 8 of 9
+141: ['aslak',.6,{flags:['ho_aslak1_done'],not_flags:['ho_with_aslak','ho_aslak_love','ho_night_aslak']},'Aslak sang for a jarl, and came home with a silver ring and a torn coat. The jarl had asked for a song about his own courage, and Aslak had asked to hear an example. He says that it was worth the coat.',[]],
+142: ['rurik',.7,{flags:['ho_rurik1_done'],not_flags:['ho_with_rurik','ho_rurik_love','ho_night_rurik']},'Rurik won first prize for his cheese at the market. He was so embarrassed that he gave the prize away. It was a pig. The pig has come back to him three times.',[]],
+143: ['tora',1,{flags:['ho_rurik1_done']},'Tora has got a goat of her own at last. She has called it Little Aunt. Bergny does not know if she ought to be offended. The two goats have met, and people are worried.',['ho_tora_goat'],'Tora got a goat of her own, and called it Little Aunt.'],
+144: ['tora',4,{flags:['ho_rurik1_done']},'Tora is not a small child any more. She has long legs and a short temper, and she knows the hills better than anybody. When a lamb is missing in the fog, it is Tora they send. She still never stops asking questions, but now they are so difficult that people cross the street.',[]],
+145: ['tora',10,{flags:['ho_rurik1_done']},'Tora has become a hunter and a guide. She walks alone over the mountains with traders who are twice as old as she is, and tells them to hurry up. In the evenings she still comes in without knocking and asks what you are eating.',[],'Little Tora grew up, and guides grown traders over the mountains.'],
+146: ['leif',1,{flags:['ho_leif_home']},'Leif has stopped asking if he may take bread. It happened on a quite ordinary morning. He simply took it, and went on talking. You and your aunt looked at each other across the table, and neither of you could say anything for a while.',[],'Leif stopped asking if he could take bread.'],
+147: ['leif',4,{flags:['ho_leif_home']},'Leif has begun to work for the smith. Hroar shouts at him, and Leif shouts back, and they are both very happy. He has made a door handle for your house. "So that it is easy to get in," he said.',['ho_leif_smith'],'Leif became a smith\'s apprentice, and made a handle for your door.'],
+148: ['leif',10,{flags:['ho_leif_home']},'Leif is a grown man with a smithy of his own by the crossroads. The door is always open. Over it he has hung a sign with a cheese on it, and if a hungry child stands there, he goes in to fetch something, and is careful to turn his back for a while.',[],'Leif opened his own smithy, with a door that is never locked.'],
+149: ['yusuf',.5,{not_flags:['ho_with_yusuf','ho_night_yusuf']},'Yusuf has built a new room on the hall, for travellers. He has written a welcome over the door in four languages. In one of them, it turns out, it says "beware of the soup".',[]],
+150: ['yusuf',2,{},'A letter carved in wood came to Yusuf, from his sister in the south. It had taken four years to get here. He read it aloud in the hall, and stopped after every line to tell people what it meant. In the end they were all crying, also those who had come in for something else.',[],'Yusuf got a letter from his sister. It had travelled for four years.'],
+151: ['njal',1.5,{},'Njal has met the big one again. He told it in the hall, and this time he told it as it was: that he had the spear in his hand and put it down. It became quite silent. Then Torgrim got up and bought him an ale, and nobody has ever laughed at him since.',[],'Njal told the truth about the big fish.'],
+152: ['grelod',.4,{},'Grelod has a new gate with three locks. The goat has been seen with a key.',[]],
+153: ['grelod',3,{},'Grelod and the goat have made peace. It came quite suddenly, after a hard frost, when the goat lay down on the last cabbages and kept them warm the whole night. Grelod has not told anybody. But you have seen her scratch it behind the ear, when she thinks that she is alone.',[],'Grelod and the goat made peace.'],
+154: ['torgrim',1.2,{facts:['torgrim_son']},'Torgrim has begun to say his son\'s name out loud. The first time was in the boatyard. "Eirik would have done it like that, too," he said to a young apprentice. Then he went on planing, as if nothing had happened, and all the others went on planing, too.',[],'Torgrim said his son\'s name out loud.'],
 155: ['bergny',.8,{},'A widower from the next bay has begun to walk past your aunt\'s gate. It is not on his way to anything. He stops and says something about the weather. "He is after my soup," says Bergny. She has bought a new scarf.',['ho_b1']],
 156: ['bergny',2,{flags:['ho_b1']},'Your aunt has said no to the widower. "I have had one husband," she said, "and I have a full house." But she plays board games with him every seventh night, for silver, and she cheats. He knows it. He keeps coming back.',[],'Your aunt said no to a widower, and has won his silver ever since.'],
 157: ['thorolf',1.8,{},'Thorolf fell asleep in the middle of the great spring offering, standing up. Nobody dared to wake him. When he opened his eyes, a raven was sitting on his staff, looking at him. "At last," said Thorolf. He has not told anybody what it said, but he smiles all the time.',[],'Thorolf got his sign from the gods.'],
@@ -90,7 +104,7 @@ WYRDSAGA: STORIES. The game code, file 8 of 9
 17: const mate=g=>{const k=W.kin;return{id:'gs',name:k.name,gender:g.girl?'man':'woman',age:g.c.age>30?30:Math.max(20,g.c.age),being:'human',role:g.girl?'boat builder':'weaver',pic:g.girl?'a9_4':'a4_2',fixed:1}};
 18: const tsteps=(id,title,cast,steps)=>({id,title,adult:true,where:['farm'],needs:{},cast:[...cast,person('bergny')],start:Object.keys(steps)[0],steps});
 19: const to=(o,next)=>{o.win.next=next;return o};
-20: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
+20: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return flags.has('ho_wind_declined')?null:HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
 21:  if(!W.kin)W.kin={name:freeName(g.girl?['Sigurd','Ottar','Hallvard','Kjartan']:['Solveig','Asta','Ingrid','Thyra']),day:W.day,i:g.i};
 22:  if(g.own&&!flags.has('ho_tl_match'))return matchScene(g);if(W.kin.wed&&W.day<W.kin.wed+480)return null;return grandScene(g)}
 23: /* the child brings somebody home. Both of them are grown up */
@@ -151,38 +165,5 @@ WYRDSAGA: STORIES. The game code, file 8 of 9
 78:   hold(ch('Ask what the child is going to be called',`"{gb.name}," say {gk.name} and {gs.name} at the same time. They look at each other. It is plain to see that they have quarrelled about it all winter, and that both of them believe that they have won.
 79: 
 80: "{gb.name}," you say to the bundle. It sneezes. Your aunt leans over your shoulder. She has held every single child in this family, and she looks this one over from top to toe. "Good," says Bergny. "That one we will keep."`,{xp:20}))]},
-81:  fire:{pic:'p4_3',day:false,fx:'fire',text:`Late in the evening, when all the others have fallen asleep where they were sitting, you and Toste make a fire down by the water. It is a clear, quiet night. You share a log, and a blanket, and what is left of the honey cake.
-82: 
-83: "Grandfather," says Toste. He tastes the word. "Grandfather Toste. It sounds like somebody with a bad back."
-84: 
-85: "Have you got a bad back?" you ask. He moves his shoulders, and listens. "No," he says. He sounds almost disappointed.
-86: 
-87: You look at him in the light from the fire. There are the fair braids and the crooked nose, and there is not one line in his face that was not there on the day you were married. He is looking at you in the same way.
-88: 
-89: "Grelod asked me today what you wash your face with," he says. "And {gk.name} has got a wrinkle. Here." He points between his eyebrows. "I have carried {gk.him} on my shoulders. And now {gk.he} has got a wrinkle, and you have not."
-90: 
-91: For a while there is only the sound of the fire. "We are never going to grow old, are we?" you say.
-92: 
-93: "No," says Toste. "I do not think that we are."`,choices:[
-94:   to(ch('Say that he must learn to walk with a stick, or people will talk',`He gets up at once. He finds a piece of driftwood, bends his back and limps around the fire. "Oh, my knee," he groans. "In my day the herring was much bigger!" He steps on the end of the blanket, and sits down in the water.
-95: 
-96: Then you have to show him how it is really done. You take the other stick. Two people who will never grow old hobble around a fire in the middle of the night, and complain about the young, and each time one of you manages to stop laughing, the other one says "Oh, my knee" again.`,{people:[{id:'toste',bond:20}],xp:30},'do'),'end'),
-97:   to(ch('Ask him if he has ever been sorry that he shared it with you',`"Once," says Toste. Your heart stops. "It was the winter when you wanted to learn to play the fiddle."
-98: 
-99: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
-100:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
-101: 
-102: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
-103:  end:{pic:'p4_3',day:false,text:'',parts:[
-104:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
-105:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
-106: 
-107: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
-108: 
-109: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
-110: 
-111: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
-112:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
-113: 
 
 === END OF FILE code-8.txt

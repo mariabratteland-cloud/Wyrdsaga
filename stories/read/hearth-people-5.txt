@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 5 of 26
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 5 of 22
 
 --- nights / aslak
 bond: 28
@@ -115,7 +115,7 @@ hold:
 3:
   id: ts32
   t: Ask him to say something in his handsome voice
-  text: "I do not have it any more," says your husband, thick and crooked. "It went away with the cold, thank the gods." You say that you thought it was rather nice. He looks hurt. "You can have it back on your name day," he says at last. "But then somebody has to pour a bucket of water over me the night before."
+  text: "I do not have it any more," says your husband, thick and crooked. "It went away with the cold, thank the gods." You say that you thought it was rather nice. He looks hurt. "You can have it back on your birthday," he says at last. "But then somebody has to pour a bucket of water over me the night before."
   needs: married: toste, flags: [ho_tl_cold_done]
   effects: people: [id: toste, bond: 8]
 4:
@@ -143,6 +143,24 @@ hold:
   needs: married: toste, flags: [ho_true_love]
   effects: people: [id: toste, bond: 9]
 8:
+  id: ts38
+  t: Ask him if he is sad that you said no to the gift
+  text: "No," says Toste. He thinks about it, because you asked him properly. "I am sad that there will be a last day. But I was always sad about that. Now I am also happy, every morning, before I remember to be anything else." He looks at your hair, first on one side and then on the other. "I have thought of some names," he says. "The first one is going to be called Thorhild."
+  needs: married: toste, flags: [ho_wind_declined]
+  effects: people: [id: toste, bond: 8]
+9:
+  id: ts39
+  t: Tell him that you have changed your mind, and that you want the gift
+  text: Toste puts down what he has in his hands. "You must not do it for my sake," he says. "It is for mine," you say. "I have thought about it for a long time. I want to have all of it, together with you." He looks at you until he is quite sure. Then he takes your hand and shuts his eyes.
+    A warm wind comes in through the door, and it smells of grass and honey, and it is full of gold. It goes around the two of you, around and around, until your hair is flying. Something in you that has been running since the day you were born becomes still. "It waited," says Toste. His voice breaks in the middle. "I said that it would." Outside, the goat sneezes. "Poor Thorhild," he says then. "Now she will never be born."
+  needs: married: toste, flags: [ho_wind_declined]
+  effects:
+    people: [id: toste, bond: 20]
+    flags: [ho_true_love]
+    drop: [ho_wind_declined]
+    xp: 20
+    log: You changed your mind, and the golden wind came back. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
+10:
   id: ts37
   t: Ask him if he can feel any difference
   text: "Yes," says Toste at once. "Before, when I saw something beautiful, I used to think: remember this. Now I think: I must show you this." He stops. "Or I think: is there any soup left. It is not beautiful all the time." He puts his arm around you. "It used to be so long, all of it," he says. "Now I am afraid that we will not have time for everything."
@@ -165,7 +183,7 @@ hold:
 4:
   text: Grelod puts both arms around her cabbages. "I know every one of them by name," she says. "If one of them is gone tonight, I will know whose door to knock on."
   once: 1
-  needs: folk: [Dark elf]
+  needs: folk: [Dark elf], not_flags: [ho_f2_delf_done]
 5:
   text: "I left the stall open last night," says Grelod. "On purpose. This morning everything was there. And somebody had sorted the onions by size." She is still angry, but she does not know at whom.
   once: 1
@@ -177,7 +195,7 @@ hold:
 7:
   text: Grelod's dog barks at you, falls over and shows you its stomach. "He has never done that for me," says Grelod. "I feed him."
   once: 1
-  needs: folk: [Wolf-kin]
+  needs: folk: [Wolf-kin], not_flags: [ho_f2_wolf_done]
 8:
   text: "There has not been one dead sheep all month," says Grelod. "And no thieves. And no goat in my cabbages." She gives you a bone wrapped in a leaf. "It is for soup," she says quickly. "Naturally."
   once: 1
@@ -198,7 +216,7 @@ hold:
 13:
   text: "Your people are rich under there," says Grelod. "Silver doors, I have heard. And still you want a better price on turnips." You smile at her. "That is why we are rich," you say.
   once: 1
-  needs: folk: [Huldrekall-born]
+  needs: folk: [Huldrekall-born], not_flags: [ho_f2_hk_done]
 14:
   text: "A gentleman with silver buttons bought all my turnips," says Grelod. "ALL of them. He talked me down to half, and then he paid double, because he had enjoyed himself so much." She is still quite dizzy. "Is he married?"
   once: 1
@@ -232,7 +250,7 @@ hold:
 6:
   text: It thunders far away. You and Thorolf both duck. "Why do YOU do that?" you ask him. "Habit," says Thorolf. "I have been struck twice."
   once: 1
-  needs: folk: [Troll-born]
+  needs: folk: [Troll-born], not_flags: [ho_f2_trl_done]
 7:
   text: "Your aunt was here," says Thorolf. "The big one. She wanted to know what I was doing to the trees. I said that I was praying. She sat down to listen." He shakes his head in wonder. "She is the first person who has stayed awake to the end. Including me."
   once: 1
@@ -240,7 +258,7 @@ hold:
 8:
   text: Thorolf drops his staff, picks it up and drops it again. "Do THEY say anything about me?" he whispers, with a look at the sky. You think quickly. "They say that you try," you say. He is happy for the rest of the week.
   once: 1
-  needs: folk: [God-blooded]
+  needs: folk: [God-blooded], not_flags: [ho_f2_god_done]
 9:
   text: "There was an apple core on the offering stone this morning," says Thorolf. "I have been praying for a sign for fifty years." He has it in a small box, with wool around it. "It is a bit brown. But what a sign!"
   once: 1
@@ -254,7 +272,7 @@ hold:
 2:
   text: Yusuf puts a silver coin on the table. "Is it real?" You ring it with your nail. It is not. Yusuf closes his eyes. "I like you," he says. "I do not like today."
   once: 1
-  needs: folk: [Dwarf]
+  needs: folk: [Dwarf], not_flags: [ho_f2_dwarf_done]
 3:
   text: "Hroar says that you made silver grow together," says Yusuf. "He says it to everybody who orders ale. And to those who do not." He leans closer. "I have an earring that is lonely. We shall talk about the price."
   once: 1
@@ -274,9 +292,9 @@ hold:
 7:
   text: "I threw hot water out of the door on Thursday," says Yusuf. "Since then I have not found my left shoe. Could you say to them that I am sorry?" You could. They will think about it.
   once: 1
-  needs: folk: [Hidden-folk-born]
+  needs: folk: [Hidden-folk-born], not_flags: [ho_f2_hid_done]
 8:
-  text: "My shoe has come back!" says Yusuf. "It has been mended. And there was a small bill in it." He shows you a leaf with scratches on it. "Two spoons of honey. It is a fair price."
+  text: "Your family has sent my left shoe back!" says Yusuf. "I did not know that they had it. It has been mended. And there was a small bill in it." He shows you a leaf with scratches on it. "Two spoons of honey. It is a fair price."
   once: 1
   needs: folk: [Hidden-folk-born], flags: [ho_f2_hid_done]
 9:
@@ -289,9 +307,12 @@ hold:
   needs: folk: [Troll-born]
 
 --- extra_greet / njal
-1: text: "Just people, are you?" says Njal. "So am I. We do not live long, so I start fishing early.", once: 1, needs: folk: [Mortal human]
+1:
+  text: "Just people, are you?" says Njal. "So am I. We do not live long, so I start fishing early."
+  once: 1
+  needs: folk: [Mortal human], not_flags: [ho_f2_hum_done]
 2:
-  text: Njal is sitting on your bench with a fish on each side of him. "My father sat on a stone," he says. "My grandfather stood. I tell you, things are getting better."
+  text: "I tried your bench by the well this morning," says Njal, "with a fish on each side of me. My father sat on a stone." "My grandfather stood. I tell you, things are getting better."
   once: 1
   needs: folk: [Mortal human], flags: [ho_f2_hum_done]
 3: text: "I see you at night," says Njal. "Everybody else walks into my nets. You walk around them. I like that in a neighbour.", once: 1, needs: folk: [Dark elf]
@@ -360,7 +381,10 @@ hold:
   text: Oddveig squints up at the sun, and then at you. "You are supposed to turn to stone," she says. "I have been waiting all morning."
   once: 1
   needs: folk: [Dwarf]
-2: text: "You shine," says Oddveig, and it is not praise. "I have not slept since you walked past my window. Put a hat on.", once: 1, needs: folk: [Light elf]
+2:
+  text: "You shine," says Oddveig, and it is not praise. "I have not slept since you walked past my window. Put a hat on."
+  once: 1
+  needs: folk: [Light elf], not_flags: [ho_f2_lelf_done]
 3:
   text: "There was a man on the road last night who shone like a lamp," says Oddveig. "He asked me what one gives an aunt." She spits out a fish bone. "I said leeks. It is always leeks."
   once: 1
@@ -380,7 +404,7 @@ hold:
 7:
   text: Oddveig holds out a pair of iron scissors. "Take these," she says. You take them. Nothing happens. "Hm," says Oddveig, rather disappointed. "Then you may as well cut my thread."
   once: 1
-  needs: folk: [Changeling]
+  needs: folk: [Changeling], not_flags: [ho_f2_chg_done]
 8:
   text: "I have seen two of you now," says Oddveig. "One who walks on the grass as if it was ice, and one who steals my scissors." She holds out her hand. You give the scissors back. "Good," she says. "So I am not getting old."
   once: 1
@@ -405,7 +429,7 @@ hold:
 1:
   text: Alva pulls you behind a barrel and whispers. "Your skirt, or whatever it is. Something is sticking out at the back." She tucks it in for you, quickly and kindly. "I saw nothing," she says. "It is a very fine one."
   once: 1
-  needs: folk: [Hulder]
+  needs: folk: [Hulder], not_flags: [ho_f2_hul_done]
 2:
   text: "Four girls have asked me where they can buy a tail," says Alva. "I told them that you have to be born with it." She sighs a little. "I asked first."
   once: 1
@@ -415,9 +439,9 @@ hold:
   once: 1
   needs: folk: [Changeling]
 4:
-  text: "They play in the forest on Thursdays now," says Alva. "Two of them. Ubbe and I sit on the step and listen." She becomes a little red. "He has only stepped on me twice."
+  text: "Somebody plays in the forest in the evenings now," says Alva. "Ubbe and I sit on the step and listen." She becomes a little red. "He has only stepped on me twice."
   once: 1
-  needs: folk: [Fossegrim-born], flags: [ho_f2_fos_done]
+  needs: folk: [Fossegrim-born], flags: [ho_f2_fos_done; ho_ubbe_told]
 5:
   text: "You are not ugly," says Alva firmly, although nobody has said anything. She has the soup ladle in her hand. "If anybody says it in here, they can eat somewhere else." You have to look at the ceiling for a while.
   once: 1
@@ -447,60 +471,10 @@ hold:
 1:
   text: Torgrim Oakhand looks at your fingers, at the thin skin between them. His face closes. "The sea took my son," he says. "It has not said sorry." He goes back to his planks. It is not you he is angry with. But you are the one who is standing there.
   once: 1
-  needs: folk: [Sea-born]
+  needs: folk: [Sea-born], not_flags: [ho_f2_sea_done]
 2:
   text: Torgrim Oakhand has carved something on the new ship, right at the front. It is a figure with a big beard and shells in it. "So that he will know that it is one of ours," he says, without looking at you. "Did I get the nose right?"
   once: 1
   needs: folk: [Sea-born], flags: [ho_f2_sea_done]
-
---- quests / 1
-title: Leave something behind that people will remember
-start: ho_f1_hum_done
-end: ho_f2_hum_done
-folk: Mortal human
-log: You built a bench by the well, and people have sat on it ever since.
-steps:
-  1: [ho_f1_hum_done; In the village, in the daytime: build the bench by the well.]
-  2: [ho_f2_hum_done; You built a bench by the well, and people have sat on it ever since.]
-
---- quests / 2
-title: Finish the ring your father never finished
-start: ho_f1_dwarf_done
-end: ho_f2_dwarf_done
-folk: Dwarf
-log: You finished what your father had begun in silver.
-steps:
-  1: [ho_f1_dwarf_done; In the village, in the daytime: finish your father's ring in the smithy.]
-  2: [ho_f2_dwarf_done; You finished what your father had begun in silver.]
-
---- quests / 3
-title: Meet the light that has been waiting for you in the grove
-start: ho_f1_lelf_done
-end: ho_f2_lelf_done
-folk: Light elf
-log: You met your father in the grove, and he learned to knock on a door.
-steps:
-  1: [ho_f1_lelf_done; In the grove, in the evening: follow the light in the grove.]
-  2: [ho_f2_lelf_done; You met your father in the grove, and he learned to knock on a door.]
-
---- quests / 4
-title: Find the hidden door that only you can see
-start: ho_f1_delf_done
-end: ho_f2_delf_done
-folk: Dark elf
-log: You opened a hidden door, and lost things found their way home.
-steps:
-  1: [ho_f1_delf_done; In the forest, in the evening: look for the door that only you can see.]
-  2: [ho_f2_delf_done; You opened a hidden door, and lost things found their way home.]
-
---- quests / 5
-title: Find out why the hill is shaking
-start: ho_f1_jot_done
-end: ho_f2_jot_done
-folk: Jötunn-blooded
-log: You met your uncle, who is a hill, and Alder Bay is still standing.
-steps:
-  1: [ho_f1_jot_done; On the hill with the sheep, in the daytime: go up and see why the hill is shaking.]
-  2: [ho_f2_jot_done; You met your uncle, who is a hill, and Alder Bay is still standing.]
 
 === END OF FILE hearth-people-5.txt

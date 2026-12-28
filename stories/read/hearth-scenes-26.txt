@@ -42,7 +42,7 @@ It becomes very quiet. Slowly, from the bottom of his neck and all the way up to
       -> effects: people: [id: toste, bond: 24], flags: [ho_tl_white_done; ho_tl_box], romance: toste
   * Give him the knife, and cut a mark in the doorpost for each of you
     then: You stand with your backs against the doorpost, first you and then him, as one does with children. You cut a line for each of you. "What is it for?" asks Toste. "Every year on this day, we do it again," you say. "Then we can see it with our own eyes. If both of the lines stay where they are, you are not allowed to be afraid any more."
-      He strokes the two lines with his thumb. "Mine has always been in the same place," he says. "It was a lonely sort of line." He has to go out and look at the stars for a while. When he comes in again, he has a new song in his head. It is the first one he has ever made that is not about leaving.
+      He strokes the two lines with his thumb. "Mine has always been in the same place," he says. "It was a lonely sort of line." He has to go out and look at the stars for a while. When he comes in again, he has a new song in his head. It begins with two marks on a doorpost, and nobody in it goes anywhere.
       -> effects: xp: 15, people: [id: toste, bond: 24], flags: [ho_tl_white_done; ho_tl_marks]
   * Say that you want a new comb
     then: He stares at you. You think about the eel, and the step in the sun, and all the times he has combed your hair this summer. "Every day?" you ask. "First her, and then me?" Toste does not answer. He does not have to.
@@ -57,7 +57,7 @@ It becomes very quiet. Slowly, from the bottom of his neck and all the way up to
 
 ======================================================================
 SCENE ho_true_love: It Was Not the Weather
-label: Toste is not in bed, k: talk, who: toste, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_true_love], min_age: 18, start: wake
+label: Toste is not in bed, k: talk, who: toste, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_true_love; ho_wind_declined], min_age: 18, start: wake
 People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.
 
 [step wake] pic: p1_2, day: False, fx: swirl
@@ -69,10 +69,10 @@ Then the night is dark again. "That," says Toste, "was not the weather."
 (alt)
   1:
     flag: ho_glitter
-    text: You wake up in the middle of the night, and the bed beside you is empty. The door is standing open. Toste is sitting on the step in his shirt, with a blanket around his shoulders. He is turning his new ring around and around on his finger.
+    text: You wake up in the middle of the night, and the bed beside you is empty. The door is standing open. Toste is sitting on the step in his shirt, with a blanket around his shoulders. He is turning his ring around and around on his finger.
       "It was not the weather," he says, without turning his head.
       You sit down beside him, and he lifts the blanket so that you can get under it. It is quite still outside. There is no wind at all now, and no gold.
-      "I have walked through all the weather there is," says Toste. "I have been rained on by fish, once. But the wind that came today, when I gave you the ring, and when you kissed me, that is not weather. There is nobody who sells it, and nobody who can call on it." He looks at you quickly, and then he looks at his feet. "They all thought that it was so pretty," he says. "Frost in the sun. And you looked so happy that I did not know how to say it."
+      "I have walked through all the weather there is," says Toste. "I have been rained on by fish, once. But that wind on our wedding day, when I gave you the ring, and when you kissed me, that was not weather. There is nobody who sells it, and nobody who can call on it." He looks at you quickly, and then he looks at his feet. "They all thought that it was so pretty," he says. "Frost in the sun. And you looked so happy that I did not know how to say it."
     choices:
       1:
         t: Say that you felt it too, all the way down to your feet
@@ -86,11 +86,11 @@ Then the night is dark again. "That," says Toste, "was not the weather."
         t: Ask him straight out what it was
         k: talk
         win:
-          text: "I do not know what it is called," he says slowly. "I only know what I was told. And I know that I ought to have said it before, and not after. I am good at songs. I am not so good at saying things in the right order." He moves closer under the blanket.
+          text: "I do not know how it works," he says slowly. "I only know what I was told. And I know that I ought to have said it before, and not after. I am good at songs. I am not so good at saying things in the right order." He moves closer under the blanket.
           effects: xp: 10, people: [id: toste, bond: 6]
           next: told
   * Ask him what it was
-    then: He does not answer at once. A dog is barking down by the harbour. "I do not know what it is called," he says slowly. "I only know what I was told."
+    then: He does not answer at once. A dog is barking down by the harbour. "I do not know how it works," he says slowly. "I only know what I was told."
       -> next: told
   + extra choice: Lean against him, and say that he can take as long as he needs   (same result as choice 1)
     then: "As long as I need," says Toste. He laughs, a little crookedly. "You don't know what you are saying. That is just it." He pulls the blanket around you both. Somewhere down by the harbour a dog barks, and then stops. He breathes in, and out, and in. You can feel his heart against your arm.
@@ -106,15 +106,21 @@ He takes both your hands. His own are shaking. "I have loved the road more than 
       He does not say anything. He puts his forehead against yours, and he breathes out, and it sounds as if he had been holding his breath for several hundred years. High above you, where there is no wind, something glitters for a moment and is gone.
       You sit there until the sun comes up over the bay. It is the first morning. There is no last one. "Are you hungry?" asks Toste after a while. You are. It turns out that one can live for ever, and still have to have breakfast.
       -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], romance: toste, log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
-  * Kiss him instead of answering
+  * Say yes with a kiss
     then: You take his face between your hands and kiss him, and he understands the answer, because it goes on for a long time. When you let go of him, there is a grain of gold in his beard. It goes out slowly, like a spark.
       "Was that a yes?" he asks, to be quite sure. "It was a yes," you say. Toste looks out over the dark bay, and the hills, and the road that goes up between them. He has walked on it for longer than anybody can remember. "Then I will not have to sing the sad ones any more," he says. He thinks about it. "Perhaps one. On your birthday."
       -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], romance: toste, log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
-  * Ask him what one does with that much time
+  * Say yes, and ask him what one does with that much time
     then: "I have wondered about that, too," says Toste honestly. "I have had a very great deal of it, and I still burn the porridge." You begin to laugh, and he does, too, and you have to hold the blanket over your mouths so as not to wake your aunt.
       "We can learn all the songs," you say. "We can mend the roof." "Eleven times," says Toste. "We can go and see where the geese fly to." He has stopped shaking. "Is that a yes?" he asks. "It is a yes," you say. "But I am making the porridge." He lies down with his head in your lap, right there on the step, the happiest man in the world. He will be for a very long time.
       -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
-  + extra choice: Ask if the goat gets some of it, too   (same result as choice 3)
+  * Say that you love him, but that you do not want the gift
+    then: "I love you," you say. "But I want to grow old. I want to have a bad back, and complain about it."
+      Toste is quiet for a moment. Then he nods. "Thank you for telling me," he says. He takes your hand, and a little gold rises from the ring. It goes around the two of you once, and then it goes back and lies down in his own ring, like a cat that has found its place. And in you, something very small begins to run again, like water under ice.
+      "Are you sorry?" you ask.
+      "That I asked you? No." He pulls the blanket around you both. "I should have asked you sooner. It will lie there, if you ever want it. And if you never do, then I will count your grey hairs, and I will give every one of them a name."
+      -> effects: xp: 30, flags: [ho_wind_declined], log: Toste offered to share his long life with you, and you chose to keep your own years. He is still your husband, and he has promised to give your grey hairs names.
+  + extra choice: Say yes, and ask if the goat gets some of it, too   (same result as choice 3)
     then: Toste opens his mouth. He looks towards the roof. There is a shadow up there, with horns, against the stars. One tiny grain of gold is sitting on the tip of her nose. She sneezes. It goes out. "I THINK not," says Toste. But he does not sound quite sure.
       You begin to laugh, both of you, with the blanket over your mouths, the way one laughs in a place where one ought to be serious. When it has passed, you still have your hands in his. "Yes," you say. "I want to. All of it. With you, and with whatever THAT is." He leans his forehead against yours. High up there, something glitters, just once. The goat lies down.
   + extra choice: Say that you are frightened by how big it is, and that you want it all the same   (same result as choice 1)
@@ -130,6 +136,12 @@ People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short
 You are helping your aunt to beat the dust out of the blankets when a small wooden horse falls out of one of them. It has three legs.
 "Your grandfather carved that," says Bergny. "He made one for every child in the village. He was no hero. He never killed anything bigger than a hen." She blows the dust off it. "Elves live until they are bored. We get eighty summers, if we are lucky. So we have to choose what to leave behind us."
 She puts the horse in your hand. "He left this. What are you going to leave?" 
+(alt)
+  1:
+    flag: ho_true_love
+    text: You are helping your aunt to beat the dust out of the blankets when a small wooden horse falls out of one of them. It has three legs.
+      "Your grandfather carved that," says Bergny. "He made one for every child in the village. He was no hero. He never killed anything bigger than a hen." She blows the dust off it. "Elves live until they are bored. Most of us get eighty summers, if we are lucky. You may get rather more than that. You still have to choose what to do with them."
+      She puts the horse in your hand. "He left this. What are you going to leave?" 
   * Say that you want to make something the whole village can use
     then: "Good," says Bergny. "Not a big stone with your name on it, then. Those only get moss." She thinks about it. "Oddveig sits on a fish barrel all day because there is no bench by the well. She is seventy-nine. I am only mentioning it."
       -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_hum_done; ho_f_open]
@@ -137,7 +149,7 @@ She puts the horse in your hand. "He left this. What are you going to leave?"
     then: Bergny is quiet for a moment. "That is harder," she says. "You cannot do that with a hammer." Then she smiles. "Although Oddveig sits on a fish barrel all day because there is no bench by the well. You could begin with her."
       -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_hum_done; ho_f_quiet]
   + extra choice: Say that you want to leave behind a really good joke   (same result as choice 1)
-    then: "Grandfather did that," says Bergny. "He once told Thorolf that the moon was a cheese. Thorolf was fifty." She smiles down into the blanket. "People still laugh about it, and he has been dead for thirty years. That's not a bad thing to leave." She shakes out the last of the dust.
+    then: "Grandfather did that," says Bergny. "He once told Thorolf that the moon was a cheese. Thorolf was thirty." She smiles down into the blanket. "People still laugh about it, and he has been dead for thirty years. That's not a bad thing to leave." She shakes out the last of the dust.
       "But you can't SIT on a joke," she adds. "Oddveig is sitting on a fish barrel by the well, because nobody has ever made a bench. She is seventy-nine, and smells of herring all the way up her back."
   + extra choice: Say that it frightens you that it is so short   (same result as choice 2)
     then: Your aunt does not say that it will be all right. She sits down on the pile of blankets and pats the place beside her. "Me too," says Bergny. "I was twenty yesterday." You sit there for a while with a three-legged horse between you.
@@ -149,9 +161,15 @@ repeat: False, adult: False, where: [village], label: Build the bench by the wel
 People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.
 
 [step a] pic: p1_2, day: True
-You have oak planks, a saw and your grandfather's wooden horse in your pocket. By midday half the village is standing around you, giving advice.
+You have brought oak planks and a saw, and your grandfather's little wooden horse is in your pocket. By midday half the village is standing around you, giving advice.
 "Higher," says Hroar. "Lower," says Oddveig from her fish barrel. "I am the one who is going to sit on it, and I am getting shorter."
 When only the last plank is left, you see that you could cut something into it. There is room for a few words, or for a small picture. A hundred people will sit here every summer, long after you are gone. They will rub it smooth with their backs.
+(alt)
+  1:
+    flag: ho_true_love
+    text: You have brought oak planks and a saw, and your grandfather's little wooden horse is in your pocket. By midday half the village is standing around you, giving advice.
+      "Higher," says Hroar. "Lower," says Oddveig from her fish barrel. "I am the one who is going to sit on it, and I am getting shorter."
+      When only the last plank is left, you see that you could cut something into it. There is room for a few words, or for a small picture. A hundred people will sit here every summer, long after they have forgotten who made it. They will rub it smooth with their backs.
   * Carve the three-legged horse
     then: You carve it slowly, with its three legs. The children ask why one is missing. "So that somebody will ask," you say.
       Oddveig sits down first. She strokes the little horse with her thumb. "I had one of those," she says. "He gave it to me when I was six." She does not say anything more that day, and nobody else gets to sit there until the evening.

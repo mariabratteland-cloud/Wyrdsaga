@@ -1,14 +1,64 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 6 of 26
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 6 of 22
+
+--- quests / 1
+title: Leave something behind that people will remember
+start: ho_f1_hum_done
+end: ho_f2_hum_done
+folk: Mortal human
+log: You built a bench by the well, and people have sat on it ever since.
+steps:
+  1: [ho_f1_hum_done; In the village, in the daytime: build the bench by the well.]
+  2: [ho_f2_hum_done; You built a bench by the well, and people have sat on it ever since.]
+
+--- quests / 2
+title: Finish the ring your father never finished
+start: ho_f1_dwarf_done
+end: ho_f2_dwarf_done
+folk: Dwarf
+log: You finished what your father had begun in silver.
+steps:
+  1: [ho_f1_dwarf_done; In the village, in the daytime: finish your father's ring in the smithy.]
+  2: [ho_f2_dwarf_done; You finished what your father had begun in silver.]
+
+--- quests / 3
+title: Meet the light that has been waiting for you in the grove
+start: ho_f1_lelf_done
+end: ho_f2_lelf_done
+folk: Light elf
+log: You met your father in the grove, and he learned to knock on a door.
+steps:
+  1: [ho_f1_lelf_done; In the grove, in the evening: follow the light in the grove.]
+  2: [ho_f2_lelf_done; You met your father in the grove, and he learned to knock on a door.]
+
+--- quests / 4
+title: Find the hidden door that only you can see
+start: ho_f1_delf_done
+end: ho_f2_delf_done
+folk: Dark elf
+log: You opened a hidden door, and lost things found their way home.
+steps:
+  1: [ho_f1_delf_done; In the forest, in the evening: look for the door that only you can see.]
+  2: [ho_f2_delf_done; You opened a hidden door, and lost things found their way home.]
+
+--- quests / 5
+title: Find out why the hill is shaking
+start: ho_f1_jot_done
+end: ho_f2_jot_done
+folk: Jötunn-blooded
+log: You met your uncle, who is a hill, and Alder Bay is still standing.
+steps:
+  1: [ho_f1_jot_done; On the hill with the sheep, in the daytime: go up and see why the hill is shaking.]
+  2: [ho_f2_jot_done; You met your uncle, who is a hill, and Alder Bay is still standing.]
 
 --- quests / 6
 title: Follow the call from the birches
 start: ho_f1_hul_done
 end: ho_f2_hul_done
 folk: Hulder
-log: You danced with your sister in the forest and stopped being ashamed.
+log: You met your sister among the birches, and you stood beside her when the young men came.
 steps:
   1: [ho_f1_hul_done; In the forest, in the daytime: follow the call into the forest.]
-  2: [ho_f2_hul_done; You danced with your sister in the forest and stopped being ashamed.]
+  2: [ho_f2_hul_done; You met your sister among the birches, and you stood beside her when the young men came.]
 
 --- quests / 7
 title: Find the one whose thread is about to break
@@ -87,7 +137,7 @@ steps:
   2: [ho_f2_hk_done; You bargained with your father and came home with something better than silver.]
 
 --- quests / 15
-title: Decide if you want to know whose child you are
+title: Find out what the stranger in the grove wants from you
 start: ho_f1_god_done
 end: ho_f2_god_done
 folk: God-blooded
@@ -258,7 +308,7 @@ craft:
   l: Dig where the hill tells you
   at: forest
   text: Your tail twitches. It does that when there is silver near. You dig under a root and find three old coins and a very offended mole.
-    You give one coin back to the hill, as one should. The mole keeps the hole.
+    You give one coin back to the hill, as one should. The other two are old and heavy, and worth twice as much as new ones. The mole keeps the hole.
   e: silver: 4
   s: Silver
 goal: Strike a bargain with your father in the hill
@@ -269,11 +319,11 @@ gift: [A spark of the gods; [STR; WIS; CHA]; You win your next Strength, Wisdom 
 craft:
   l: Bless those who come to the grove
   at: grove
-  text: There is a queue. There is always a queue. You lay your hand on a sick child, two boats and a pig. You do not know if it helps. But they walk away with their backs a little straighter.
+  text: There is a queue. There is always a queue. You lay your hand on a sick child, two boats and a pig. You do not know if it helps. But the child walks away a little straighter, and so does the pig. The men who own the boats look pleased.
     The last one in the queue is Thorolf. He only wants to hold your hand for a while.
   e: hp: 6, xp: 5, people: [id: thorolf, bond: 3; id: oddveig, bond: 1]
   s: Health, and people think well of you
-goal: Decide if you want to know whose child you are
+goal: Find out what the stranger in the grove wants from you
 
 --- talks / skorri
 p: id: skorri, name: Skorri Coppernose, gender: man, age: 52, being: dwarf, role: Mends pots and pans, pv: [av; dwarf_ma]
@@ -296,7 +346,7 @@ topics:
   3:
     id: skorri3
     t: Ask what the best thing he ever made is
-    text: He thinks for so long that you believe he has fallen asleep. "A spoon," he says. "For my mother. She said that it was a bit big." He dries his nose, and it squeaks. "She used it every day for sixty years."
+    text: He thinks for so long that you believe he has fallen asleep. "A spoon," he says. "For my mother. She said that it was a bit big." He dries his nose, and it squeaks. "She used it every day for thirty years."
     effects: people: [id: skorri, bond: 6]
 more: "Was there anything else?"
 
@@ -395,7 +445,7 @@ more: "Was there anything else?"
 p: id: eyvind, name: Eyvind Honeyhand, gender: man, age: 38, being: human, role: Beekeeper, pv: [av; hum_mb]
 where: [at: well, part: day; at: pasture, part: day]
 greet:
-  1: text: There is a bee walking on Eyvind's eyebrow. "That is Gudrun," he says calmly. "She likes the view."
+  1: text: There is a bee walking on Eyvind's eyebrow. "That is Gudrun," he says calmly. "She likes the view.", needs: flags: [ho_q_swarm_done]
   2: text: "Speak slowly," says Eyvind, "and not about bears."
   3: text: Eyvind holds out a finger with honey on it. "Heather," he says. "From the south side. Taste. You can taste that it was a Tuesday."
 topics:
@@ -494,6 +544,7 @@ topics:
     id: q_eye
     t: Ask what happened to the hen
     text: Kolbein looks around, and leans closer. "She is still alive," he says. "Thirty years later. That is no ordinary hen. She lives behind Arnkel's barn now, and lays black eggs." He turns his patch around on its string. "I have steered through the Maelstrom. I dream about that hen. I would like to look her in the eyes once more, before I die. Only I have just the one, and I would not want to lose it. Come with me."
+    needs: heard: [kolbein1]
     effects: flags: [ho_q_eye_on], people: [id: kolbein, bond: 4]
   2:
     id: kolbein1
@@ -525,26 +576,6 @@ topics:
     t: Ask how long she can hold her breath
     text: "As long as I am happy," she says. "It is strange, but it is like that. If I get sad, I have to come up at once." She looks at you. "I can stay down for quite a long time these days."
     effects: people: [id: aud, bond: 6]
-more: "Was there anything else?"
-
---- talks / hjalmar
-p: id: hjalmar, name: Hjalmar Driftwood, gender: man, age: 33, being: sea-born, role: Finds things on the beach, pv: [av; sea_mb]
-where: [at: harbour]
-greet:
-  1: text: Hjalmar is holding a piece of wood up to the light. "What do you think that it wants to be?" he asks. "Firewood," you say. He looks deeply hurt.
-  2: text: "Look!" says Hjalmar. He has found a shoe. He has now found a hundred and four shoes, and no two of them match.
-  3: text: Hjalmar comes walking along the edge of the water with his boots around his neck and seaweed on his shoulder like a fine cloak.
-topics:
-  1:
-    id: hjalmar1
-    t: Ask him what the best thing he has found is
-    text: He pulls out a small wooden bird from under his shirt. It has been in the water so long that it has almost no features left. "Somebody carved it for somebody," says Hjalmar. "And then it travelled the whole world and came to me. I think about that when I feel useless."
-    effects: people: [id: hjalmar, bond: 6]
-  2:
-    id: hjalmar2
-    t: Ask where he lives
-    text: "In that," he says. It is an upturned boat with a chimney. Inside, everything is made of things that somebody else has lost. It is one of the nicest rooms you have seen. "Nothing in here was wanted," says Hjalmar. "Now it is."
-    effects: people: [id: hjalmar, bond: 6]
 more: "Was there anything else?"
 
 === END OF FILE hearth-people-6.txt

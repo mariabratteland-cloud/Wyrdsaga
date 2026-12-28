@@ -39,15 +39,19 @@ The woman walks around you once and looks at you from all sides. "You are going 
       -> effects: flags: [ho_hid_porridge; ho_mound_done], gear_add: [A warm silver spoon], xp: 25
   * Try to bargain for something better   (roll: stat: CHA, dc: 12)
     goes well: "Porridge every other year," you say, "and you stop hiding my aunt's knives." The woman stares at you. Then she laughs, and all the birds in the field fly up. "How did you know that it was us?"
-      She gives you her hand. "I like you," she says. "You are cheeky. When you need it most, come here and knock. Once. I will come once." When you get home, there are eleven knives lying in a neat row on the doorstep. Bergny looks at them for a long time and decides not to ask.
+      She gives you her hand. "I like you," she says. "You are cheeky. When you need me most, knock three times on the ground, wherever you are. I will come to you once. And when there is a child in your house, you may hear me singing beside the cradle. Do not turn around." When you get home, there are eleven knives lying in a neat row on the doorstep. Bergny looks at them for a long time and decides not to ask.
       -> effects: flags: [ho_hid_favour; ho_hid_porridge; ho_mound_done], people: [id: bergny, bond: 5], xp: 35
     goes wrong: "Porridge every other year," you try. Her smile disappears. The wind stops. "Do you think that I am selling fish?" she says softly.
-      You say quickly that every year is quite all right. With extra butter. "Extra butter," she repeats, and writes it down on something you cannot see. When you get home, you find that you are wearing both of your shoes on the wrong feet, and it takes you all evening to get them off.
+      You say quickly that every year is quite all right. With extra butter. "Extra butter," she repeats, and writes it down on something you cannot see. "Then I will sing beside your cradle, when there is a child in it. Do not turn around when you hear me." When you get home, you find that you are wearing both of your shoes on the wrong feet, and it takes you all evening to get them off.
       -> effects: flags: [ho_hid_porridge; ho_mound_done], xp: 15
   * Say thank you, but that you want to be neighbours without a bargain
     then: She puts her head to one side. "That is the most expensive answer," she says, "because now I have to be nice for no reason at all." But she does not look angry. She picks a small, blue flower and puts it behind your ear.
       "It will not fade as long as you keep good peace with those who live around you," she says. "Above and below." Then you are alone. The flower is still there. It smells of rain.
       -> effects: flags: [ho_hid_flower; ho_mound_done], gear_add: [A blue flower that does not fade], xp: 20
+  * Give her the memory: one day of your life
+    then: "Which day will you take?" you ask. "You will not know that," she says. "That is what it costs." She lays a cool finger on your forehead, and it is over before you have time to be afraid. "It was a lovely day," she says. She sounds almost sorry. "When you need me most, knock three times on the ground, wherever you are. I will come to you once."
+      When you get home, your aunt has taken a tiny red cloak out of the chest. "Do you remember when you wore this to the market?" she asks. "You ate nine honey cakes, and you were sick in the jarl's hat!" She laughs so much that she has to sit down. You laugh too. You do not remember any of it. But you ask her to tell it again, from the beginning, and she does.
+      -> effects: flags: [ho_hid_favour; ho_hid_memory; ho_mound_done], people: [id: bergny, bond: 8], xp: 30
   + extra choice: Say that you do not dare to promise anything for a whole life   (same result as choice 3)
     then: "That is wise," says the woman, and it does not sound as if she says that very often. "Most people promise away their firstborn before they have heard the price." She thinks about it for a while. You can hear water running deep down in the hill.
       "Then I will give you something small," she says, "for a small thing. You did not lie to me." She breaks off a blue flower and puts it behind your ear. "It will stay fresh as long as you keep the peace with your neighbours, above and below." When you blink, she is gone. The flower smells of rain.
@@ -61,7 +65,7 @@ label: Scrape the moss off the old rune stone, k: exp, at: grove, repeat: False,
 People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
 
 [step moss] pic: p2_2
-In the grove outside the village, where people bring gifts to the gods, there stands a tall stone. It leans to one side and is completely covered with moss. Everybody walks past it. Nobody can say who put it there.
+In the grove outside the village, where people bring gifts to the gods, there stands a tall stone. It leans to one side and is completely covered with moss. Everybody walks past it. Most people have forgotten why it stands there.
 You take a stick and start to scrape. Under the moss there are lines. They are runes, cut deep into the stone, and there is still a little red paint left in the bottom of them.
 An old man in a clean cloak comes over. He is the goði, the man who leads the offerings to the gods here. "My teacher told me to leave that one alone," he says. "He said that it was a sad stone. But he could not read, so I do not know how he knew it."
 You can see that somebody has written a long text. At the bottom there is a picture of a house, with a line of small people in front of it. One of them has been scratched out.
@@ -79,7 +83,7 @@ You can see that somebody has written a long text. At the bottom there is a pict
   * Leave a gift at the stone, and let it be
     then: You put down the best thing you have in your pocket, which is a piece of cheese. The goði nods, as if that was quite right.
       When you look back from the edge of the grove, there is a small boy standing by the stone. He is thin, and his clothes are too big. He looks around, takes the cheese and eats it in two bites. Then he sees you, and is gone like a hare. You have never seen him in the village before.
-      -> effects: flags: [ho_boy_seen; ho_stone_done], silver: -1, xp: 20
+      -> effects: flags: [ho_boy_seen; ho_stone_done], silver: -1, xp: 20, alt: flag: ho_boy_done, text: When you look back from the edge of the grove, Leif is standing beside the stone with the cheese in his hand. "I thought that somebody ought to eat it," he says. You break it in two, and you eat it there together, with your backs against the stone.
   + extra choice: Ask the old people of the village what they remember about the stone   (same result as choice 1)
     then: You go from bench to bench. Nobody remembers anything, until you come to Oddveig. She puts down her knife. "Asa," she says. "That is Asa's stone. She was Bergny's aunt. She took in nine children whom nobody wanted, in that big house of yours. I used to play with them."
       She comes with you, although it is a long walk for her. She puts her finger in the lowest rune, and does not need to be able to read. "The little one at the end," she says. "That was my best friend." You both stand there for a while. Then you scrape off the last of the moss.

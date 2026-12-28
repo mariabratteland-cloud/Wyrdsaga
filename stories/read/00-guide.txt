@@ -34,7 +34,8 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 
 ## Toste Fjallsmed
 - The owner's own character. A wandering singer who looks about 40 and is far older than that. No curse can touch him and he cannot die. Humble, dry, kind, young at heart, fond of graves and eerie things, with a crooked nose and a warm, slightly nasal voice. His jokes about his age vary.
-- A hero who marries him does not grow older after the true love: a golden wind comes when the ring goes on. Never write that this hero grows old.
+- A hero who marries him does not grow older after the true love: a golden wind comes when the ring goes on. Never write that this hero grows old, unless the hero has said no to the gift (`ho_wind_declined`, in `ho_true_love`). Then they are still married, and the hero can change their mind later (topic `ts39`).
+- His eyes are grey-green. In firelight they look light brown.
 
 ## Wanted, so do not report it
 - Cheats override the normal rules and make the game easier. Never suggest weakening them. Only the age and consent rule stands above a cheat.
@@ -42,6 +43,16 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - A save made in the middle of a scene is from just before the scene.
 - Some packs (folktales, everyday, love, manylovers, firstmeetings, tostehunt, tostegrave) are single scenes without the village menu for now, and `tostegrave` is not finished.
 - Nobody dies of old age yet.
+- The game itself counts how old people are and changes ages that are named in a text (Oddveig, Njal, Bergny, Yusuf).
+- Texts with a cradle or `{child…}` disappear by themselves when the first child is two years old. Births come from `preg.js`; `ho_child` is only for a foster child after `ho_winter`.
+- In every invitation at the hero's home, the game first says that all the children are sleeping at Oddveig's or Grelod's. The buttons always say "Say yes to a night together" or "Say yes, and make love", and "Say no, not tonight".
+- Saying no never changes a bond.
+- `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.
+- "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
+- Alva's offer is lost when the seven days are over. That is meant to be strict.
+- Bergny hides far too many hams. That is the joke.
+- Thorgils (49) is new in the village.
+- Mittens and socks are made with one bone needle (nålebinding). Never write "knit".
 
 ## When you check
 Read each file from the first line to the last. Look for:

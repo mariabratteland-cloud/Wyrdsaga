@@ -292,6 +292,11 @@ for s in SC:
     for f in s['needs']['flags']+[x['flag'] for x in s['steps']['a'].get('extra',[])]:assert chk(f),f
 used={f for L in GR.values() for g in L for f in g['needs'].get('flags',[])}|{x['flag'] for s in SC for x in s['steps']['a'].get('extra',[])}
 print('memories without a follow-up:',sorted(f for f in MEM if f.startswith('ta_m') and f not in used))
-out={'pack':'hearth9','scenes':SC,'extra_greet':GR,'glance':{'at':GL,'trace':TR}}
+# greetings after ChatGPT's report 4. They stand last, so that the numbers of the older greetings in saved games stay the same
+def last(who,text,once=1,**n): GR.setdefault(who,[]).append({'text':text,'needs':n,**({'once':1} if once else {})})
+last('eyvind','Eyvind touches his eyebrow, and finds nobody there. "She usually sits just here," he says.',0,not_flags=['ho_q_swarm_done'])
+last('eilif','Eilif is sitting on a stone with his spear across his knees. "My watch is over," he says. "I only came back to look at the gate. I can go away whenever I like." He gets up, walks three steps, and comes back, smiling.',0,flags=['ho_q_dream_done'])
+last('isolf','"Your aunt\'s back?" says Isolf. "The hole in your shoe? The hen?" You had told him about your day, and you thought that he was asleep. He has remembered every single thing.',heard=['isolf2'])
+out={'pack':'hearth9','extra_topics':{'eilif':[{'id':'eilif3','t':'Ask what the best thing about being off duty is','text':'"Getting up," says Eilif. You look at him. "Because now I know that I can sit down again," he explains. He shows you, twice.','needs':{'flags':['ho_q_dream_done']},'effects':{'people':[{'id':'eilif','bond':6}]}}]},'scenes':SC,'extra_greet':GR,'glance':{'at':GL,'trace':TR}}
 json.dump(out,open(R+'hearth9.json','w'),ensure_ascii=False,indent=1)
 print(len(SC),'scenes',sum(map(len,GR.values())),'greetings',sum(map(len,GL.values()))+len(TR),'glances',len(json.dumps(out).split()),'words')

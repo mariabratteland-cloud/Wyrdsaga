@@ -18,7 +18,7 @@ From the forest you hear a call, long and high. All the cows in the village lift
       The call comes again. "That is for you," she says. "Go some day when you are ready."
       -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_hul_done; ho_f_quiet]
   + extra choice: Go straight out into the yard, and wag it   (same result as choice 1)
-    then: It is so EASY. It goes from side to side, and it has wanted to do that for more than twenty years. The goat stares. Grelod is walking past on the road with a basket on her arm. She stops. She looks. "Hm," says Grelod. "I've got a cow with one just like that. It's a very good cow." Then she walks on.
+    then: It is so EASY. It goes from side to side, and it has wanted to do that for as long as you can remember. The goat stares. Grelod is walking past on the road with a basket on her arm. She stops. She looks. "Hm," says Grelod. "I've got a cow with one just like that. It's a very good cow." Then she walks on.
       You stand there with your mouth open. "Was that ALL?" you say. Behind you Bergny has sat down on the step. "I sewed fourteen pockets," she says. "Fourteen." The call comes from the forest again. Your tail answers before you do. "There, there," says your aunt. "Go, some day when you're ready. And take the comb."
   + extra choice: Say that it hurt, but that you understand why she did it   (same result as choice 2)
     then: She goes on sewing for a bit. The needle goes in, and out. "Did it?" says Bergny. "When I sat down," you say. "And when it was cold. And in another way." She bites off the thread. Then she puts down the shirt, comes over, and does something that she has not done since you were small. She strokes it. With the hair, all the way down.
@@ -32,7 +32,7 @@ People: id: huldsister, name: Lind, gender: woman, age: ancient, role: Your half
 [step a] pic: p5_1, day: True
 The birches stand in a ring, and a woman is leaning against one of them. When she turns, her back is a hollow tree with moss in it. Her tail swings like a happy cow's. She has your eyes.
 "There you are!" says your sister. "You walk like them. Up here." She pulls her shoulders up to her ears, and you have to laugh. "Father told me about you. I have come to see if you still know how to dance."
-Then you hear steps on the path. Three young men from the village have followed your song. They stand there with their mouths open. One of them points at your sister's back, and his face becomes hard. He bends down and picks up a stone.
+Then you hear steps on the path. Three young men from the village have followed the sound of the singing. They stand there with their mouths open. One of them points at your sister's back, and his face becomes hard. He bends down and picks up a stone.
   * Step in front of her, turn round, and show them your own back   (roll: stat: CHA, dc: 12)
     goes well: You pull down the cloth over your shoulders. There is bark, and moss, and one small white flower. It becomes very quiet.
       "You ate at my table last week," you say to the one with the stone. He looks at the stone as if somebody else had put it there. He drops it. "I did not know," he says. "Now you know," you say. The one behind him asks, very red in the face, if it hurts when it rains.
@@ -136,19 +136,24 @@ The scent goes from the last dead sheep, over the stream and up among the rocks.
 In a cave you find her. She is a she-wolf, grey around the mouth and as thin as a fence. One front leg is caught in a broken iron trap. She cannot hunt anything that runs. Behind her there are three small pairs of eyes.
 You growl, low in your throat. She answers. *Mine,* she says. *Hungry. Mine.*
 Then you hear breathing behind you. Asgrim, the farmer who has lost six sheep, is standing in the mouth of the cave with a spear. His hands are shaking. He looks from her yellow eyes to yours. "Two of you," he whispers.
+(extra)
+  1:
+    flag: ho_f_quiet
+    after: and something else: pain.
+    text: (You said that you did not need the skin. But before you left, you took the key out of your pocket and opened the chest after all. It is lying over your arm.)
   * Turn your back on the spear, and take the trap off her leg
     then: It is the bravest thing you have ever done, and you do it slowly. The iron opens. She could take your throat now. She licks your wrist instead.
       Asgrim sees the trap. He goes white. "That is mine," he says. "I set it in the autumn and forgot it." The spear sinks. It is quiet in there, except for three pups who have found his bootlace. "I have an old ewe who would have died this winter anyway," he says at last. "I will put her by the stream."
       -> effects: xp: 35, people: [id: rurik, bond: 6; id: bergny, bond: 8], flags: [ho_f2_wolf_done], gear_add: [Your father's wolfskin]
   * Talk him down: "Ask first this time"   (roll: stat: CHA, dc: 12)
-    goes well: "Twenty years ago you came with spears," you say. "You did not ask first. It was a dog." Asgrim was a boy then. You can see that he remembers.
-      He looks at the pups. He looks at you. "So who are you now?" he asks. "The one who came to find out," you say. He sits down on a stone, because his legs will not carry him, and begins to cry. The she-wolf comes and lies down, a little way off, with her head on her paws.
+    goes well: "Twenty years ago you came with spears," you say. "You did not ask first. It was a dog." Asgrim was a young man then. You can see that he remembers.
+      He looks at the pups. He looks at you. "So who are you now?" he asks. "The one who came to find out," you say. He sits down on a stone, because his legs will not carry him, and begins to cry. Then he gets up again, and the two of you prise the iron jaws apart. She licks her paw, and lies down, a little way off, with her head on it.
       -> effects: xp: 35, people: [id: bergny, bond: 12], flags: [ho_f2_wolf_done], gear_add: [Your father's wolfskin]
     goes wrong: He throws the spear. You catch it in the air, and that surprises both of you. You break it over your knee.
-      "Now we talk," you say, and there is still a little growl in your voice. Asgrim talks. He talks very fast. By dawn you have agreed: you will guard his flock until the pups are big, and she will get what the sea throws up. He tells everybody in the hall that he fought a wolf. He does not say how it went.
+      "Now we talk," you say, and there is still a little growl in your voice. Asgrim talks. He talks very fast. First of all the two of you take the trap off her leg. By dawn you have agreed: you will guard his flock until the pups are big, and she will get what the sea throws up. He tells everybody in the hall that he fought a wolf. He does not say how it went.
       -> effects: xp: 30, hp: -1, people: [id: bergny, bond: 8], flags: [ho_f2_wolf_done], gear_add: [Your father's wolfskin]
   * Put on the skin, and lead her and the pups away over the mountain
-    then: You walk in front the whole night, on four legs, with a pup in your mouth. She limps behind you. By dawn you come to a valley with no smoke and no fences.
+    then: First you open the trap, and ease her paw out of it. Then you put on the skin, and you walk in front the whole night, on four legs, with a pup in your mouth. She limps behind you. By dawn you come to a valley with no smoke and no fences.
       She stands there for a while, forehead against forehead. Then you are the only one who goes back. When you come down to the village, there is nobody with a spear. There is a bowl of milk on Asgrim's step. He says that it is for the cat. He has no cat.
       -> effects: xp: 35, hp: -2, people: [id: rurik, bond: 5; id: bergny, bond: 6], flags: [ho_f2_wolf_done], gear_add: [Your father's wolfskin]
   + extra choice: Tell Asgrim, very quietly, to look at her foot   (same result as choice 1)

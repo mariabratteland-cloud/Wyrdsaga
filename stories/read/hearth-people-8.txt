@@ -1,4 +1,29 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 8 of 26
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 8 of 22
+
+--- talks / rannulf
+p: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, being: human, role: Was an outlaw, and shoots well, pv: [foe; f1_2]
+where: [at: forest]
+greet:
+  1: text: An arrow hits the tree beside your head. "Sorry!" calls Rannulf. "I was aiming at that tree. So it went well, really."
+  2: text: Rannulf comes out from between the trees without a sound. "I counted three people on the path," he says. "One of them is a goose."
+  3: text: Rannulf is sharing his bread with a fox. "She was here first," he says.
+topics:
+  1:
+    id: q_mother
+    t: Ask why he never goes home
+    text: "She thinks that I am dead," says Rannulf. He is breaking a stick into small pieces. "My mother. The one I stole the sheep for. I am free now, I could just go. But I stood outside once, and I saw her set the table for one. And I could not make myself knock." He looks up. "She comes to the well in Alder Bay on market days. Could you stand beside me? Only so that I cannot run?"
+    effects: flags: [ho_q_mother_on], people: [id: rannulf, bond: 4]
+  2:
+    id: rannulf1
+    t: Ask why he became an outlaw
+    text: "I stole a sheep," he says. "For my mother. It was winter." He pulls a feather through his fingers. "They gave me three years in the forest. They are over now. I have only forgotten how one goes back."
+    effects: people: [id: rannulf, bond: 6]
+  3:
+    id: rannulf2
+    t: Ask what he misses most
+    text: "Doors," says Rannulf. "One can shut them, and somebody can knock on them." He looks embarrassed. "And salt."
+    effects: people: [id: rannulf, bond: 6]
+more: "Was there anything else?"
 
 --- talks / brenna
 p: id: brenna, name: Brenna Charcoal, gender: woman, age: 33, being: human, role: Burns charcoal in the forest, pv: [foe; f1_3]
@@ -6,7 +31,7 @@ where: [at: forest, part: day; at: hall, part: evening]
 greet:
   1: text: All of Brenna is black, except for her eyes and her teeth. "Good day," says the smile.
   2: text: "Do not touch anything," says Brenna. Too late. You have left a hand mark on yourself.
-  3: text: Brenna pokes at a smoking pile of earth. "It has to burn for nine days without catching fire," she says. "I know how it feels."
+  3: text: Brenna pokes at a smoking pile of earth. "It has to burn for nine days without catching fire," she says. "I know how it feels.", needs: at: forest
 topics:
   1:
     id: q_fire
@@ -41,7 +66,7 @@ topics:
   2:
     id: isolf2
     t: Tell him about your day
-    text: You talk for half an hour. He does not say a word. But the next time you meet him, he asks about your aunt's back, the hole in your shoe, and what became of the hen. He has remembered every single thing.
+    text: You talk for half an hour. He does not say a word. He looks at you the whole time, and once he puts another log on the fire. When you have finished, he nods. "Good day, that," says Isolf.
     effects: people: [id: isolf, bond: 6]
 more: Isolf waits. He is good at that.
 
@@ -51,7 +76,7 @@ where: [at: forest, part: evening; at: hall, part: evening]
 greet:
   1: text: "Your belt is open," says Myrk. It was not, a moment ago.
   2: text: Myrk is counting his fingers. "Still nine," he says. "One can never be sure."
-  3: text: You hear a click. All the doors in the hall swing open. "Force of habit," says Myrk.
+  3: text: You hear a click. All the doors in the hall swing open. "Force of habit," says Myrk., needs: at: hall
 topics:
   1:
     id: myrk1
@@ -141,7 +166,7 @@ topics:
   2:
     id: leidolf2
     t: Ask him if he likes it here
-    text: "I am on duty," says Leidolf stiffly. Then his shoulders sink a finger's breadth. "In the jarl's hall nobody knew my name," he says. "Here an old woman has knitted me a hat. It has my name in it. I wear it under the helmet."
+    text: "I am on duty," says Leidolf stiffly. Then his shoulders sink a finger's breadth. "In the jarl's hall nobody knew my name," he says. "Here an old woman has made me a woollen hat. It has my name in it. I wear it under the helmet."
     effects: people: [id: leidolf, bond: 6]
 more: "Was there anything else?"
 
@@ -255,16 +280,16 @@ more: "Was there anything else?"
 1:
   text: Something is snoring under Brenna's charcoal pile. "Do not tell the smith," she says. "He thinks that I have got better at my job."
   once: 1
-  needs: flags: [ho_q_fire_done]
+  needs: flags: [ho_q_fire_done], not_flags: [ho_fire_home]
 
 --- quests / 1
 title: The Weaver's Lost Shuttle
 start: ho_q_shuttle_on
 end: ho_q_shuttle_done
-log: You got the weaver's shuttle back from a crow with very high thoughts about himself.
+log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
 steps:
   1: [ho_q_shuttle_on; In the forest, in the daytime: find the crow that steals shining things.]
-  2: [ho_q_shuttle_done; You got the weaver's shuttle back from a crow with very high thoughts about himself.]
+  2: [ho_q_shuttle_done; You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.]
 
 --- quests / 2
 title: Gudrun Has Moved Out
@@ -279,10 +304,10 @@ steps:
 title: The Barrel Nobody Ordered
 start: ho_q_cargo_on
 end: ho_q_cargo_done
-log: You opened a barrel that had been knocking for eleven years. It was only a mother.
+log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
 steps:
   1: [ho_q_cargo_on; At the harbour, in the evening: go aboard the Red Hen and look at the barrel.]
-  2: [ho_q_cargo_done; You opened a barrel that had been knocking for eleven years. It was only a mother.]
+  2: [ho_q_cargo_done; You helped Sigrun find out what her mother had been trying to send her for eleven years.]
 
 --- quests / 4
 title: The Hen That Took an Eye
@@ -360,10 +385,10 @@ steps:
 title: The Fire That Will Not Go Out
 start: ho_q_fire_on
 end: ho_q_fire_done
-log: You and Brenna put out a fire in the forest. It had far too big feet, and it was called Spark.
+log: You and Brenna put out a fire in the forest. It turned out to be a newly hatched lindworm with far too big feet.
 steps:
   1: [ho_q_fire_on; In the forest, in the daytime: go with Brenna to the strange fire.]
-  2: [ho_q_fire_done; You and Brenna put out a fire in the forest. It had far too big feet, and it was called Spark.]
+  2: [ho_q_fire_done; You and Brenna put out a fire in the forest. It turned out to be a newly hatched lindworm with far too big feet.]
 
 --- nights / skorri
 bond: 18
@@ -382,37 +407,21 @@ asks:
     no: "Not tonight," you say. Skorri nods, and gives you the apple anyway. "It was yours all along," he says. You sit on the gate for a while and look at the stars.
   3:
     lvl: casual
-    ask: Your aunt has put out one bowl too many. "That one is for the person behind the woodpile," she says, and goes to Oddveig's. Skorri comes out with bark in his hair. "I was waiting for a good moment," he says. "There has not been one for an hour. Do you want company tonight?"
-    yes: "This one is a good moment," you say.
-      In the morning you both eat from the same bowl. The other one was so far away.
-    no: "Only for supper," you say. "I am hungry as well," says Skorri, and he is not offended at all. There is a lot of laughter, and you are both in bed early, each in your own.
-  4:
-    lvl: casual
     ask: It is raining sideways when there is a knock at the door. Skorri is standing there, wet to the skin and smiling. "I got halfway home," he says. "Then I turned round. I thought that if I am going to be wet anyway, I would rather be wet here." He wrings out a sleeve. "Can I stay with you tonight?"
     yes: "Come in and get dry," you say. It takes a long time to get dry, and nobody is in a hurry.
     no: "You can have a towel and a place by the fire," you say. "That was half of what I asked for," says Skorri, "and the most important half." He falls asleep with his feet almost in the embers.
+  4:
+    lvl: love
+    ask: Skorri puts something very small on the table. It is a spoon. "It is the second one I have ever made for somebody I love," he says. "The first one was a bit big." He has polished his nose, so that you can see the fire in it, and yourself, upside down. "Would you like me to stay tonight?"
+    yes: "It is exactly the right size," you say. All the pots on his belt go quiet.
+      In the morning he eats his porridge with his fingers, because you are using the spoon, and he will not have it any other way.
+    no: "I want the spoon," you say, "but tonight I want to sleep." "A spoon can wait," says Skorri. He shows you how to polish it, and he hums all the way home.
   5:
     lvl: love
-    ask: Skorri is waiting by your gate when you come home. He has brought two apples, and has already eaten one of them, out of nerves. "I was only walking past," he says. You live at the end of the road. Nobody walks past. "Well," says Skorri. "Then I will say it as it is. I miss you when it gets dark. May I stay tonight?"
-    yes: "I miss you too," you say, and share the last apple. It is a good evening, and a better night.
-    no: "Not tonight," you say. Skorri nods, and gives you the apple anyway. "It was yours all along," he says. You sit on the gate for a while and look at the stars.
-  6:
-    lvl: love
     ask: Your aunt has put out one bowl too many. "That one is for the person behind the woodpile," she says, and goes to Oddveig's. Skorri comes out with bark in his hair. "I was waiting for a good moment," he says. "There has not been one for an hour. Do you want company tonight?"
     yes: "This one is a good moment," you say.
       In the morning you both eat from the same bowl. The other one was so far away.
     no: "Only for supper," you say. "I am hungry as well," says Skorri, and he is not offended at all. There is a lot of laughter, and you are both in bed early, each in your own.
-  7:
-    lvl: love
-    ask: It is raining sideways when there is a knock at the door. Skorri is standing there, wet to the skin and smiling. "I got halfway home," he says. "Then I turned round. I thought that if I am going to be wet anyway, I would rather be wet here." He wrings out a sleeve. "Can I stay with you tonight?"
-    yes: "Come in and get dry," you say. It takes a long time to get dry, and nobody is in a hurry.
-    no: "You can have a towel and a place by the fire," you say. "That was half of what I asked for," says Skorri, "and the most important half." He falls asleep with his feet almost in the embers.
-  8:
-    lvl: love
-    ask: Something is ringing outside your door. It is Skorri. He is so nervous that his pots are rattling. "I had a speech," he says. "It was about how two metals can be stronger together. Then I heard how it sounded." He takes a deep breath. "Would you like to spend the night with me? I have warmed up the wagon. I have eleven blankets."
-    yes: "Yes," you say, and all the pots go quiet at once.
-      In the morning he has made you breakfast in nine different pans, so that you can choose which one you like best.
-    no: "Not tonight," you say. "That was a clear answer," says Skorri. "I like that. Most people hum." He mends the hole in your aunt's kettle before he goes, since he is here anyway.
 
 --- nights / jorunn
 bond: 18
@@ -426,41 +435,25 @@ asks:
     no: "Not tonight, Jorunn," you say. She nods. "Then you will get the shirt instead," she says. She measures you, and she sticks you with only one pin.
   2:
     lvl: casual
-    ask: Jorunn is waiting by your gate when you come home. She has brought two apples, and has already eaten one of them, out of nerves. "I was only walking past," she says. You live at the end of the road. Nobody walks past. "Well," says Jorunn. "Then I will say it as it is. I miss you when it gets dark. May I stay tonight?"
-    yes: "I miss you too," you say, and share the last apple. It is a good evening, and a better night.
-    no: "Not tonight," you say. Jorunn nods, and gives you the apple anyway. "It was yours all along," she says. You sit on the gate for a while and look at the stars.
+    ask: Your aunt has put out one bowl too many. "That one is for the person behind the woodpile," she says, and goes to Oddveig's. Jorunn comes out with bark in her hair. "I was waiting for a good moment," she says. "There has not been one for an hour. Do you want company tonight?"
+    yes: "This one is a good moment," you say.
+      In the morning you both eat from the same bowl. The other one was so far away.
+    no: "Only for supper," you say. "I am hungry as well," says Jorunn, and she is not offended at all. There is a lot of laughter, and you are both in bed early, each in your own.
   3:
     lvl: casual
-    ask: Your aunt has put out one bowl too many. "That one is for the person behind the woodpile," she says, and goes to Oddveig's. Jorunn comes out with bark in her hair. "I was waiting for a good moment," she says. "There has not been one for an hour. Do you want company tonight?"
-    yes: "This one is a good moment," you say.
-      In the morning you both eat from the same bowl. The other one was so far away.
-    no: "Only for supper," you say. "I am hungry as well," says Jorunn, and she is not offended at all. There is a lot of laughter, and you are both in bed early, each in your own.
-  4:
-    lvl: casual
-    ask: It is raining sideways when there is a knock at the door. Jorunn is standing there, wet to the skin and smiling. "I got halfway home," she says. "Then I turned round. I thought that if I am going to be wet anyway, I would rather be wet here." She wrings out a sleeve. "Can I stay with you tonight?"
-    yes: "Come in and get dry," you say. It takes a long time to get dry, and nobody is in a hurry.
-    no: "You can have a towel and a place by the fire," you say. "That was half of what I asked for," says Jorunn, "and the most important half." She falls asleep with her feet almost in the embers.
-  5:
-    lvl: love
     ask: Jorunn is waiting by your gate when you come home. She has brought two apples, and has already eaten one of them, out of nerves. "I was only walking past," she says. You live at the end of the road. Nobody walks past. "Well," says Jorunn. "Then I will say it as it is. I miss you when it gets dark. May I stay tonight?"
     yes: "I miss you too," you say, and share the last apple. It is a good evening, and a better night.
     no: "Not tonight," you say. Jorunn nods, and gives you the apple anyway. "It was yours all along," she says. You sit on the gate for a while and look at the stars.
-  6:
+  4:
     lvl: love
-    ask: Your aunt has put out one bowl too many. "That one is for the person behind the woodpile," she says, and goes to Oddveig's. Jorunn comes out with bark in her hair. "I was waiting for a good moment," she says. "There has not been one for an hour. Do you want company tonight?"
-    yes: "This one is a good moment," you say.
-      In the morning you both eat from the same bowl. The other one was so far away.
-    no: "Only for supper," you say. "I am hungry as well," says Jorunn, and she is not offended at all. There is a lot of laughter, and you are both in bed early, each in your own.
-  7:
+    ask: "I have had to move you in the hanging," says Jorunn. She is standing in the door with blue wool in her hair. "You came in from the left, and I stand by the loom, and there was a whole wall between us. I could not look at it any more." She holds up two threads, twisted together. "I would like you just as close tonight. Would you?"
+    yes: "Move over, then," you say.
+      In the morning she counts the threads in your blanket, half asleep. She gets to eleven, loses count, and laughs. That has never happened to her before.
+    no: "Let us stay side by side in the hanging tonight," you say. "That one is very patient," says Jorunn. She kisses you on the forehead and takes a loose thread home with her.
+  5:
     lvl: love
     ask: It is raining sideways when there is a knock at the door. Jorunn is standing there, wet to the skin and smiling. "I got halfway home," she says. "Then I turned round. I thought that if I am going to be wet anyway, I would rather be wet here." She wrings out a sleeve. "Can I stay with you tonight?"
     yes: "Come in and get dry," you say. It takes a long time to get dry, and nobody is in a hurry.
     no: "You can have a towel and a place by the fire," you say. "That was half of what I asked for," says Jorunn, "and the most important half." She falls asleep with her feet almost in the embers.
-  8:
-    lvl: love
-    ask: Jorunn is standing outside with a roll of cloth under her arm. "I came to measure you for a shirt," she says. Then she laughs at herself. "No. That is not true. I came because I wove your face today, and I got your mouth wrong three times, because I sat there thinking about it." She has red cheeks. "Will you spend the night with me?"
-    yes: "I should probably check that the mouth is right," you say. She agrees that this is important work.
-      In the morning she goes straight to the loom, with her hair loose, and unpicks the whole face. "It smiles," she says. "I had not known that."
-    no: "Not tonight, Jorunn," you say. She nods. "Then you will get the shirt instead," she says. She measures you, and she sticks you with only one pin.
 
 === END OF FILE hearth-people-8.txt

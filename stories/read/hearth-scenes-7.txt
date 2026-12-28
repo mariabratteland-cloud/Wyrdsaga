@@ -2,11 +2,11 @@ WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 7 of 35
 
 ======================================================================
 SCENE ho_winter: The Longest Night
-label: Winter has come. A storm is building up, k: adv, at: home, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_winter_done], min_age: 18, season: winter, start: storm
+label: Winter has come. A storm is building up, k: adv, at: home, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_winter_done], min_age: 18, season: winter, start: storm
 People: id: partner; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: alvild, name: Alvild, gender: woman, age: 26, role: A neighbour from Birch Farm who lost her house in a fire.
 
 [step storm] pic: p1_1, fx: fire, day: False
-The first winter as a married couple is a hard one. The snow lies up to the edge of the roof. Tonight is the longest night of the year, and the storm is so strong that the house is groaning like a ship.
+Winter has been hard on Alder Bay this year. The snow lies up to the edge of the roof. Tonight is the longest night of the year, and the storm is so strong that the house is groaning like a ship.
 You are sitting close together around the fire: you, {partner.name} and your aunt. The food is running out. There is one sack of barley left, half a cheese, and a ham that Bergny has hidden and thinks that nobody knows about.
 Then somebody knocks on the door. It is hardly a knock, more of a scratching. "Do not open," says your aunt. "Nobody is out in this weather. Nobody living."
 It scratches again, lower down. Then you hear a voice, almost gone in the wind. It is asking for shelter. You cannot hear if it is a man, a woman or something else. {partner.name} has got up, and has taken the axe from the wall. {partner.He} looks at you. It is your house now. It is your door.
@@ -30,13 +30,13 @@ It scratches again, lower down. Then you hear a voice, almost gone in the wind. 
       -> effects: people: [id: partner, bond: 12; id: bergny, bond: 8], flags: [ho_porridge_paid], xp: 35, next: guest
   + extra choice: Tie a rope around your waist and go out to look   (same result as choice 1)
     then: {partner.name} takes hold of the other end without asking. You bend your head and go. Three steps from the door you can no longer see the house. You feel your way forward with your hands, and then there is something under the snow that is not snow. It is a shoulder.
-      The rope pulls you home, all three of you: you, a woman, and a tiny bundle under her cloak that is still warm. "I had her on the rope the whole time," {partner.name} says again and again, although it is you {partner.he} is holding on to. The woman's name is Alvild. Your aunt has taken out the hidden ham.
+      The rope pulls you home, all three of you: you, a woman, and a tiny bundle under her cloak that is still warm. "I never let go of the rope," {partner.name} says again and again, although it is you {partner.he} is holding on to. The woman's name is Alvild. Your aunt has taken out the hidden ham.
   + extra choice: Call out: "If you are dead, you must wipe your feet!"   (same result as choice 1)
     then: It becomes quiet outside. Then comes a sound that is half a sob and half a laugh. "I am not dead yet," says a woman's voice. "But I have no feeling in my feet." "That is not a ghost," says your aunt, who has already lifted the bar. "They have no sense of humour."
       The storm throws her in over the doorstep, with a baby under her cloak. Her name is Alvild, and her house has burned down. Bergny takes the ham out of its hiding place and does not look at anybody. Alvild wipes her feet. It takes a long time before anyone understands why that makes the two of you cry.
 
 [step guest] pic: p1_1, fx: fire, day: False
-Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. {partner.name} is singing something, very softly. You did not know that {partner.he} could sing.
+Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. The baby gives a small hiccup, and then another. {partner.name} is singing something, very softly. You did not know that {partner.he} could sing.
 "You two ought to have one," says Alvild. She smiles, and then she looks a little frightened. "I am sorry. That was not my business."
 Nobody says anything. Your aunt becomes extremely busy with a kettle. {partner.name} looks up from the child, and meets your eyes across the fire. It is not a question that anybody has said out loud before.
 Later, when the others are asleep, {partner.name} lies awake beside you. "I have been thinking about it," {partner.he} whispers. "About a child in this house. I do not know if you have. You can say no. You can say later. I just want to know what you are thinking."
@@ -64,7 +64,7 @@ Later, when the others are asleep, {partner.name} lies awake beside you. "I have
           effects: people: [id: partner, bond: 20], flags: [ho_want_child; ho_winter_done], xp: 20
   2:
     flag: ho_toste_yes
-    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in Toste's arms. He is singing to it. He has sung the same verse eleven times, because the child laughs at the end of it every time.
+    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in Toste's arms. He is singing to it. He has sung the same verse eleven times, because the child has the hiccups, and laughs at the end of it every time.
       "He has done this before," says Alvild.
       "Never," says Toste. He does not take his eyes off the little face. "I am only making it up as I go along."
       Later, when the others are asleep, he lies awake beside you. You can hear it by his breathing. "She held on to my finger," he whispers at last. "With her whole hand. It only reached halfway around." He is quiet for a while. "I have thought that I ought to stop talking about it. You must be tired of hearing it. We have the cradle, and we have time." He turns towards you in the dark. "But I still want it. Do you?"
@@ -73,9 +73,9 @@ Later, when the others are asleep, {partner.name} lies awake beside you. "I have
         t: Say yes, and put your arms around him
         k: talk
         win:
-          text: "Yes," you say, and you feel his whole body let go of something. He pulls you close, and you kiss for a long time, quietly, so as not to wake the others. The storm shakes the house. Under the blanket it is as warm as in summer.
-            "We need more chairs," he whispers much later. "We have six," you say. "SEVEN!" shouts your aunt from the other side of the wall. "I have mended the one that the goat broke! And go to sleep!"
-          effects: intimacy: partner, people: [id: partner, bond: 22], xp: 20, flags: [ho_winter_done]
+          text: "Yes," you say. You feel his whole body let go of something, and he puts his arms around you. For a long time neither of you says anything. Then the baby makes a little noise on the other side of the wall, and you both lift your heads to listen until it is quiet again.
+            "We need more chairs," he whispers. "We still have seven," you say. "Seven BIG ones!" says your aunt from the other side of the wall. "And go to sleep!"
+          effects: people: [id: partner, bond: 22], xp: 20, flags: [ho_winter_done]
       2:
         t: Tell him that he will be a wonderful father
         k: talk
@@ -83,9 +83,15 @@ Later, when the others are asleep, {partner.name} lies awake beside you. "I have
           text: He does not answer. You think that he has fallen asleep, until you feel that your shoulder is wet. "Nobody has ever said that about me," he says at last. "They say that I sing well. They say that I ought to eat more."
             He puts his hand on your stomach, very lightly, as if he was knocking on a door. "I will learn all of it," he says. "I will learn the thing with the braids, too." Outside it has begun to drip from the roof. The winter has turned.
           effects: people: [id: partner, bond: 25], xp: 20, flags: [ho_winter_done]
+  3:
+    kids: 1
+    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. The baby gives a small hiccup, and then another. {partner.name} is singing something, very softly. You did not know that {partner.he} could sing.
+      "It is a good house for children, this one," says Alvild. "You two ought to have one more." She smiles, and then she looks a little frightened. "I am sorry. That was not my business."
+      Nobody says anything. Your aunt becomes extremely busy with a kettle. {partner.name} looks up from the child, and meets your eyes across the fire. It is not a question that anybody has said out loud before.
+      Later, when the others are asleep, {partner.name} lies awake beside you. "I have been thinking about it," {partner.he} whispers. "About one more child in this house. I do not know if you have. You can say no. You can say later. I just want to know what you are thinking."
   * Say: "I want it too"
     then: It is quiet for a moment. Then you feel that {partner.he} is shaking, and you think that something is wrong, until you understand that {partner.name} is laughing, silently, with {partner.his} whole body, so as not to wake the others.
-      "We need more chairs," {partner.he} whispers. "We have six," you say. "SEVEN!" shouts your aunt from the other side of the wall. "I have mended the one that the goat broke!"
+      "We need more chairs," {partner.he} whispers. "We still have seven," you say. "Seven BIG ones!" shouts your aunt from the other side of the wall. "And go to sleep!"
       -> effects: flags: [ho_want_child; ho_winter_done], people: [id: partner, bond: 20], xp: 20
   * Say that you want it, but that you are afraid
     then: "So am I," says {partner.name} at once. "I am so afraid that I have a stomach ache." You lie there, side by side, and take turns to say what you are afraid of. The list is long. It gets smaller when you say it out loud.
@@ -94,10 +100,10 @@ Later, when the others are asleep, {partner.name} lies awake beside you. "I have
   * Say that you do not want children now
     then: {partner.name} is quiet for a while. "Thank you for saying it," {partner.he} says. "I would rather have you and no child, than a child and you being unhappy." {partner.He} pulls the blanket up around your ears. "We have the goat," {partner.he} adds.
       You lie there and listen to the storm, which is moving away. The house is not empty. It creaks and breathes and snores, and it smells of ham. If you change your mind one day, you know that you can say it.
-      -> effects: flags: [ho_later_child; ho_winter_done], people: [id: partner, bond: 14], xp: 20
+      -> effects: flags: [ho_later_child; ho_winter_done], xp: 20
   + extra choice: Say: "Yes. I want one with you. Tomorrow, if it can be arranged"   (same result as choice 1)
     then: There is a silence in the dark. "Tomorrow is a Thursday," says {partner.name}, and you can hear the smile. "One gets married on Thursdays. For children there are no rules, as far as I know."
-      "Then there is nothing to wait for," you say. "There are three people and a baby on the other side of that wall," whispers {partner.name}. "FOUR," says your aunt. "You forgot the goat. And I shall mend the seventh chair, so you had better mean it." You lie there with your hands over your mouths and laugh until your stomachs hurt.
+      "Then there is nothing to wait for," you say. "Alvild and your aunt are on the other side of that wall," whispers {partner.name}. "And the baby." "AND THE GOAT," says your aunt. "And I know where there is a very small chair, so you had better mean it." You lie there with your hands over your mouths and laugh until your stomachs hurt.
   + extra choice: Ask {partner.him} what {partner.he} wants, before you answer   (same result as choice 3)
     then: {partner.name} is quiet for a while. "I do not quite know," {partner.he} says. "When I held that little one, I wanted ten. Now that she has started to scream, I think that I want a goat." You both listen. She screams very well.
       "Then we shall not decide it tonight," you say. You feel {partner.him} breathe out, long and slowly. "I was so afraid that you would be sad," says {partner.name}. "I was afraid that YOU would," you say. You fall asleep with your foreheads against each other. If one of you begins to long for it, you know now that it can be said.

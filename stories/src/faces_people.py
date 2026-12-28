@@ -36,4 +36,8 @@ for who,m in M.items():
             else:s=' '.join(w)
             L.append([s,g])
     F[who]=L;print(who,len(L),{g:len(x.split()) for g,x in m.items()})
+# texts that were changed or added after the pieces were made
+for who,a,g in(('toste','There are seven of them. You can make out','flirty'),('toste','You can have it back on your birthday','sad'),('toste','It begins with two marks on a doorpost, and nobody','happy'),('toste','his shoulders. He is turning his ring around','calm'),('toste','Toste is quiet for a moment. Then he nods','calm'),('toste','"That I asked you? No." He pulls','happy'),('toste','Toste puts down what he has in his hands','surprised'),
+ ('ylva','You point at the fog, but you think that it is','happy'),('rurik','"It was only a lamb," he whispers. "And I let','sad'),('rurik','"I had meant to ask you something before the well','shy'),('rurik','He nods slowly, as if somebody had given him something heavy','happy'),('rurik','"I am not asking," he says at once','shy'),
+ ('bergny','Your aunt gives you a pleased smile','happy'),('oddveig','Oddveig is the oldest woman in Alder Bay, and','calm'),('grelod',"Grelod lays Rannveig's silver beside",'happy')):F[who].append([plain(a),g])
 json.dump(F,open(D+'tester/faces.json','w'),ensure_ascii=False,separators=(',',':'))
