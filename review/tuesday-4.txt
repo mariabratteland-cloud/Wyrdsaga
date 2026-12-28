@@ -1,72 +1,78 @@
 WYRDSAGA REVIEW. TUESDAY, file 4 of 4. What the player can choose: gods, classes, folk, stories, foes, the cats, traits
 Each line starts with its line number in index.html.
 
-869: 'Shield-warrior':'A trained fighter who stands in the shield wall with axe and round shield. Tough and dependable.',
-870: 'Berserker':'A warrior who falls into a wild battle-trance, feeling little pain or fear. Terrifying in battle and hard to control.',
-871: 'Völva':'A wandering seeress who works seiðr, a Norse magic of fate, visions and the mind. Respected and feared; sometimes she sees the future.',
-872: 'Runecarver':'Carves runes, the old Norse letters, into wood, stone and bone. Runes can heal, protect, curse or bind.',
-873: 'Skald':'A poet who composes verses for jarls and kings. Words are power: a skald can make someone famous or shame them forever.',
-874: 'Hunter':'Lives off the forest and mountains with bow and traps. Great at tracking and noticing things.',
-875: 'Farmer':'Ploughs fields and keeps animals. Tough and practical, and more used to a plough than a shield wall.',
-876: 'Fisher':'Lives off the sea in a small boat. Knows weather, tides and knots, not war.',
-877: 'Blacksmith':'Works iron at the forge. Strong arms; can repair and make weapons and armour.',
-878: 'Merchant':'Travels and trades goods and silver. Good at talking, bargaining and judging people.',
-879: 'Herb-healer':'Knows plants and remedies, sets bones and helps at births. Knowledge, not magic.',
-880: 'Brewer':'Makes ale and mead, the drink of every feast. Welcome in every hall.',
-881: 'Shepherd':'Watches sheep in the hills. Patient, watchful, good with animals and a sling.',
-882: 'Woodcarver':'Carves and builds in wood: tools, boats, toys and decorations. Clever hands.',
-883: 'Outlaw':'Declared outside the law at the Thing (the people\'s assembly). Anyone may harm you without punishment, so you live by your wits.',
-884: 'Freed thrall':'A thrall was a slave in Viking society. You are free now, but start with almost nothing.',
-885: 'Hirdman':'A member of a jarl\'s or king\'s hird, the sworn household guard. You eat at your lord\'s table, receive gifts of rings and weapons, and owe your life in return.',
-886: 'Viking raider':'"Going viking" meant setting out on a raid, though the same crew might trade along the way. You have pulled an oar, stormed a shore and come home with silver, and maybe a bad conscience.',
-887: 'Varangian mercenary':'Norsemen who travelled east along the rivers to Miklagard (Constantinople) and served the emperor as his famous Varangian guard. You came home rich in stories.',
-888: 'Cunning folk':'The village wise woman or wise man (klok kone / klok mann): knows protective charms, galdr-songs, cures and how to deal with the hidden folk. Not a völva, but respected and a little feared.',
-889: 'Lawspeaker':'The lawspeaker recited the laws from memory at the Thing, the people\'s assembly, and helped settle disputes. Respected by jarls and farmers alike.',
-890: 'Silversmith':'Makes fine jewellery, brooches, arm-rings and Thor\'s-hammer amulets. Close to wealthy customers and their secrets.',
-891: 'Shipwright':'Builds the longships that carry the North across the sea. Strong, clever and always in demand.',
-892: 'Weaver':'Weaving was vital work: sails, clothes and tapestries. In the myths the Norns weave fate itself, and some say good weavers catch glimpses of it.',
-893: 'Steward':'A bryte or steward runs a great estate for a jarl or king: stores, servants, rents and feasts. Powerful behind the scenes.',
-894: 'Hall servant':'You serve food and drink in a jarl\'s or king\'s hall. Nobody notices you, so you hear everything: plots, love affairs and secrets.',
-895: 'Royal lover (frilla)':'A frilla was the openly recognised lover of a jarl or king. Not a wife, but often powerful and protected, and her children could even inherit. Jealous spouses and rivals are never far away.',
-896: 'Love-charmer':'Carves love-runes and brews love-draughts for the lovesick. In Egil\'s saga a young man\'s badly carved love-runes made a woman ill, and Egil had to destroy them and carve healing runes instead. People pay well and whisper behind your back: a charm gone wrong can bring a feud, a curse or a very unwanted admirer.',
-897: 'Matchmaker':'Marriages in the North are deals between families: bride-price, dowry, land and alliances. A matchmaker knows every family, every grudge and every secret love, and is welcome at every feast until a match goes wrong.',
-898: 'Messenger':'Carries messages, summons and the war-arrow between farms and halls. Knows every road and every gossip along it.'};
-899: const SKILLS=[['PER','Perception','WIS'],['HIS','History','INT']];
-900: const SKPROF={PER:{folk:['Light elf','Dark elf','Wolf-kin','Changeling','Hidden-folk-born'],kl:['Hunter','Völva','Berserker','Shepherd','Fisher','Outlaw','Outlaw-hunter','Caravan guard','Former bandit','Úlfheðinn (wolf-coat)','Steersman','Seal-hunter','Fur-trapper','Wandering beggar','Trickster-juggler (trúðr)','Falconer','Ferryman','Bear-tamer']},HIS:{folk:['Dwarf','Valkyrie-born'],kl:['Love-charmer','Matchmaker','Skald','Runecarver','Völva','Merchant','Woodcarver','Herb-healer','Godi','Musician','Midwife','Jarl\'s heir','Bead-maker','Grave-tender','Salt-boiler']}};
-901: const pb=lv=>2+Math.floor(((lv||1)-1)/4);
-902: const profOf=(h,k)=>Array.isArray(h.skills)?h.skills.includes(k):(SKPROF[k].folk.includes(h.folk)||SKPROF[k].kl.includes(h.klasse));
-903: const skB=(h,k)=>{const sk=SKILLS.find(x=>x[0]===k);return mod(h.stats[sk[2]])+(profOf(h,k)?pb(h.level):0)};
-904: /* Thor's might: +2 Strength while a fight goes on */
-905: const thorNow=()=>(inBattle||!!curAttack||isBattle())&&(S.blessings||[]).some(b=>b.kind!=='curse'&&lc(b.who)===lc(S.hero.name)&&/thor's might|\+2 strength in battle/i.test(b.name+' '+(b.effect||'')));
-906: const heroMod=(h,k)=>h.stats[k]!=null?mod(h.stats[k]):SKILLS.some(x=>x[0]===k)?skB(h,k):null;
-907: const NAMES={woman:['Ragna','Sigrid','Astrid','Ingrid','Gudrun','Thora','Helga','Solveig','Ylva','Freydis','Gunnhild','Hallveig','Asa','Bergljot','Eydis','Ragnhild','Svanhild','Thordis','Alfhild','Brynja','Dagny','Estrid','Groa','Hervor','Jorunn','Liv','Runa','Sigrun','Tove','Unn','Vigdis','Aslaug','Halla','Hildr','Ingunn','Ketilrid',
-908:  /* more (Mawk 2026-12-19): Viking-age names, some that sound cool today */ 'Embla','Signy','Thyra','Alva','Frida','Gyda','Aud','Disa','Edda','Gro','Inga','Tora','Yrsa','Ylfa','Dagrun','Eira','Hulda','Ragnfrid','Hedda','Valdis','Rannveig','Torunn','Hjordis','Sunna','Kelda','Mista'],
-909: man:['Bjorn','Ragnar','Leif','Erik','Harald','Sigurd','Ulf','Thorstein','Gunnar','Halvard','Arne','Eystein','Hakon','Ivar','Ketil','Orm','Skarde','Torvald','Vidar','Asmund','Brand','Egil','Finnr','Grim','Hrafn','Kari','Olaf','Rolf','Snorri','Steinar','Toke','Ulfar','Arnbjorn','Hallstein','Geir','Sveinn',
-910:  'Alrik','Arvid','Birger','Dag','Einar','Frode','Gorm','Halfdan','Ingvar','Knut','Odd','Ottar','Ragnvald','Sindre','Sten','Torbjorn','Trygve','Yngve','Agnar','Alvar','Asbjorn','Bard','Eilif','Kolbein','Njal','Orvar','Starkad','Sølve','Varg'],
-911: nb:['Rune','Ask','Frost','Storm','Ravn','Eld','Snær','Vind','Rún','Hrím','Bjørk','Kald','Fjell','Skye','Ember','Wren','Elg','Lind','Myrk','Saga','Haug','Fenn','Rimfrost',
-912:  'Alv','Isa','Linn','Kai','Bryn','Ari','Lumi','Rime','Elv','Teja','Nord','Vale']};
-913: /* Mawk's wish, 27 December: bold names, the way films and series tell of the Viking age. Drawn more often than the plain ones above */
-914: const COOL={
-915: woman:'Lagertha Valka Torvi Alvilda Brynhildr Hrafna Hrafnhild Ravnhild Skjalda Stormdis Valdra Freydra Thyri Eldrid Astryd Svala Kaldra Ulfdis Isdis Ragnara Runhild Valgerd Vigrid Gunnvara Hervara Thornbjorg Drifa Brenna Nyra Asvara Skarra Tyra Vigga Sigrith Arnora Eydra Ylvara Thorra Hallgerd Solva Rusla Visna Bera Fjola Geirdis Eldis Hildra Aslog Siv Vala Yrja Svanna Halldis Ravka Asta Stigra'.split(' '),
-916: man:'Floki Rollo Ubbe Hvitserk Kalf Rurik Ragnulf Skarn Kjartan Hrolf Skallagrim Sigtrygg Ulfrik Eirik Hroar Hrothgar Vagn Styrbjorn Styrkar Thorkell Haldor Varik Eldgrim Vigmund Wulfgar Ravnulf Hrafnkel Stigandr Sverre Valgard Vargr Ormar Skorri Thormod Torgrim Hedin Haki Jokul Jorund Kormak Kraki Sigmund Skjold Bersi Bork Brynjar Viggo Ulfgar Bjornulf Thorolf Geirmund Gunnulf Drakk Eldar Isgrim Svarthofdi Halvar Hogni Ragnvar Torvar'.split(' '),
-917: nb:'Raven Thorn Flint Talon Ash Slate Vetr Falk Hawk Ravnir Drift Cinder Skerry Brim Skarn Rowan Kyr Sleet Glod Varr Isen Brann'.split(' ')};
-918: const FOLK_NAMES={ /* names that fit the folk (Mawk 2026-12-19: hulder names more seductive, etc.) */
-919: 'Hulder':{woman:['Mjöll','Svanhvit','Vilja','Sira','Hulda','Ylva','Lindis','Fenja','Sølvi','Elfrid','Silja','Vårfrid','Lyngdis','Skogrun','Villdis','Honeyra','Skogar','Villmar'],man:['Kveld','Lokke','Dimmar','Alvin','Svarte','Myrkvid','Skogar','Villmar'],nb:['Mose','Lyng','Skoga','Dis']},
-920: 'Huldrekall-born':{woman:['Huldis','Mose','Grima','Tussa','Haugdis','Lyngdis','Haugar','Skogulf','Bergrim'],man:['Haugbo','Grim','Kollr','Bergtor','Huld','Haugtor','Haugar','Skogulf','Bergrim'],nb:['Haug','Mose','Berg','Lyng']},
-921: 'Light elf':{woman:['Alfhild','Alfrun','Solrun','Gleda','Ljosa','Alvdis','Ljosdis','Aelfwyn','Solvara','Elvira','Aelfric','Ljosulf','Elvar','Solgrim'],man:['Alfr','Alvar','Ljosvald','Solvi','Glaumr','Alfgeir','Aelfric','Ljosulf','Elvar','Solgrim'],nb:['Alv','Lys','Dawn','Gleam']},
-922: 'Dark elf':{woman:['Dokka','Nattfrid','Myrka','Svartrun','Skuggi','Nattdis','Skuggdis','Ravnmyrk','Sótra','Nattulf','Skuggvar','Myrkulf','Svartgrim'],man:['Dokkalf','Nattmal','Svartr','Myrkvi','Skuggi','Nattulf','Skuggvar','Myrkulf','Svartgrim'],nb:['Myrk','Skygge','Dusk','Shade']},
-923: 'Dwarf':{woman:['Grima','Hledis','Bryndis','Steinvor','Jarnvor','Eitrun','Malmdis','Gullvor','Steindis','Eitrulf','Jarngrim','Gullbrand','Stalgrim','Glodi'],man:['Smidr','Hamarr','Grjotar','Steinarr','Nali','Malmar','Brosi','Hledir','Eitrulf','Jarngrim','Gullbrand','Stalgrim','Glodi'],nb:['Stein','Malm','Berg','Anvil','Slagg']},
-924: 'Jötunn-blooded':{woman:['Grjotvor','Hrimvor','Bergdis','Isgerd','Fjellrun','Stormhild','Isdis','Jokulrun','Frostrid','Jokulgrim','Hrimulf','Frosti','Bergskjold'],man:['Hrimgrim','Bergtor','Grjotulf','Isolf','Stormr','Jarnbjorn','Jokulgrim','Hrimulf','Frosti','Bergskjold'],nb:['Rime','Hrím','Fjell','Jokul','Frost']},
-925: 'Troll-born':{woman:['Skrubba','Skrukka','Grimra','Bergfrid','Steinrid','Urda','Grotta','Grimnar','Gruff','Steinrik','Mosegrim'],man:['Dovre','Kolgrim','Rimul','Steinkall','Kolbjorn','Grimnar','Gruff','Steinrik','Mosegrim'],nb:['Berg','Haug','Ur','Boulder']},
-926: 'Valkyrie-born':{woman:['Brynhild','Sigrun','Hildr','Hervor','Geirhild','Svanhild','Randi','Svava','Gunnr','Valdis','Valhild','Skjoldvor','Herfjotra','Valgard','Valbrand','Hergrim'],man:['Hjalmar','Sigvald','Hildir','Gunnvald','Valgard','Valbrand','Hergrim'],nb:['Mist','Gunn','Hild','Geir','Val']},
-927: 'Wolf-kin':{woman:['Ylva','Ulfhild','Ulfrun','Varga','Ylfa','Ulfdis','Vargdis','Tanna','Fenra','Ulfgrim','Vargulf','Skarfang','Hvitulf'],man:['Ulf','Ulfr','Ulfar','Varg','Kveldulf','Ulfgrim','Vargulf','Skarfang','Hvitulf'],nb:['Ulv','Varg','Grå','Fang','Tann']},
-928: 'Changeling':{woman:['Bytta','Fenna','Mjöll','Runa','Tuva','Skifta','Tvira','Skifting','Tvir'],man:['Bytting','Fenn','Kvist','Tuss','Ronn','Skifting','Tvir'],nb:['Kvist','Fenn','Mose','Riddle']},
-929: 'Hidden-folk-born':{woman:['Tussa','Vetla','Huldis','Grima','Mosa','Haugdis','Duldra','Haugar','Duldrik'],man:['Haugbo','Grimr','Kollr','Haugar','Duldrik'],nb:['Haug','Mose','Dulda']},
-930: 'Sea-born':{woman:['Hafrun','Sjøfrid','Bylgja','Hronn','Unn','Dröfn','Kolga','Sjorun','Marvara','Havdis','Brimhild','Stormrun','Brimulf','Havgrim','Marulf','Stormvar'],man:['Hafgrim','Sjovald','Havbjorn','Havard','Bara','Sjur','Brimulf','Havgrim','Marulf','Stormvar'],nb:['Bølge','Hav','Unn','Tare','Brim','Skerry']},
-931: 'Fossegrim-born':{woman:['Fossa','Strømfrid','Kvede','Lokka','Sølvi','Fossrun','Strengrun','Strømdis','Fossgrim','Strengulf','Kvadrik'],man:['Grim','Fosse','Strøm','Kvad','Lur','Fossgrim','Strengulf','Kvadrik'],nb:['Fosse','Strøm','Lur','Streng']},
-932: 'God-blooded':{woman:['Thorunn','Asdis','Asfrid','Freydis','Thorhild','Sunna','Gudny','Asrun','Godrun','Asvara','Thordra','Asgrim','Thorvar','Asbrand','Godric'],man:['Asmund','Thorvald','Asbjorn','Gudmund','Ingvar','Thorgrim','Baldvin','Asgrim','Thorvar','Asbrand','Godric'],nb:['Saga','Ás','Ask','Rune','Storm']}};
-933: const NB_SHARE=0.2; /* some names fit both: woman/man also draw from the shared list now and then */
-934: const PAR=['Ragnar','Ivar','Halfdan','Rurik','Sigmund','Hrolf','Lagertha','Brynhild','Harald','Bjorn','Sigurd','Thorstein','Gunnar','Ulf','Erik','Ketil','Orm','Hakon','Ragnhild','Astrid','Thora','Gudrun','Asa','Helga'];
-935: const BYN=['Ashborn','the Wanderer','Ironhand','Ravenhair','Stormborn','Frostheart','the Bold','Fjordwalker','Wolfsbane','Silvertongue','Shieldbreaker','Runeseeker','the Quiet','Emberheart','Grey-cloak','Seaborn','Ironside','Bloodaxe','Skullsplitter','Bonebreaker','Wolfheart','Stormcaller','Bearclaw','Blackthorn','Oathkeeper','Winterborn','Raven-eye','Hammerhand','Firebrand','Nightblade','Sea-wolf','Snake-eye','Steelgaze','Thunderfist','Longblade','Battleborn','Direwolf','Ravensong','Frostbitten','the Fearless','the Unbroken','the Untamed','the Red','the Wild','the Relentless','the Black','Half-hand','Goldtooth'];
+866: 'Hidden-folk-born':'Child of a mortal and one of the underjordiske, the hidden folk who live under hills, rocks and farms. You walk freely in both worlds.',
+867: 'Sea-born':'Child of a mortal and a havfrue or havmann, the sea-folk of the deep who know the weather and the future. You can live anywhere, but you love the sea.',
+868: 'Fossegrim-born':'Child of a mortal and the fossegrim, the fiddler who plays in waterfalls. You have his music, but you are free to wander where you like.',
+869: 'Troll-born':'Child of a mortal and a troll of the mountains. Strong and tough; the sun stings, but you do not turn to stone.',
+870: 'Huldrekall-born':'Child of a mortal and a huldrekall, the menfolk of the hulder, rich in cattle under the hill. You carry a small hidden tail.',
+871: 'God-blooded':'Child of a mortal and one of the gods. You carry a spark of your divine parent: people expect great things of you, and the gods keep an eye on you.',
+872: 'Shield-warrior':'A trained fighter who stands in the shield wall with axe and round shield. Tough and dependable.',
+873: 'Berserker':'A warrior who falls into a wild battle-trance, feeling little pain or fear. Terrifying in battle and hard to control.',
+874: 'Völva':'A wandering seeress who works seiðr, a Norse magic of fate, visions and the mind. Respected and feared; sometimes she sees the future.',
+875: 'Runecarver':'Carves runes, the old Norse letters, into wood, stone and bone. Runes can heal, protect, curse or bind.',
+876: 'Skald':'A poet who composes verses for jarls and kings. Words are power: a skald can make someone famous or shame them forever.',
+877: 'Hunter':'Lives off the forest and mountains with bow and traps. Great at tracking and noticing things.',
+878: 'Farmer':'Ploughs fields and keeps animals. Tough and practical, and more used to a plough than a shield wall.',
+879: 'Fisher':'Lives off the sea in a small boat. Knows weather, tides and knots, not war.',
+880: 'Blacksmith':'Works iron at the forge. Strong arms; can repair and make weapons and armour.',
+881: 'Merchant':'Travels and trades goods and silver. Good at talking, bargaining and judging people.',
+882: 'Herb-healer':'Knows plants and remedies, sets bones and helps at births. Knowledge, not magic.',
+883: 'Brewer':'Makes ale and mead, the drink of every feast. Welcome in every hall.',
+884: 'Shepherd':'Watches sheep in the hills. Patient, watchful, good with animals and a sling.',
+885: 'Woodcarver':'Carves and builds in wood: tools, boats, toys and decorations. Clever hands.',
+886: 'Outlaw':'Declared outside the law at the Thing (the people\'s assembly). Anyone may harm you without punishment, so you live by your wits.',
+887: 'Freed thrall':'A thrall was a slave in Viking society. You are free now, but start with almost nothing.',
+888: 'Hirdman':'A member of a jarl\'s or king\'s hird, the sworn household guard. You eat at your lord\'s table, receive gifts of rings and weapons, and owe your life in return.',
+889: 'Viking raider':'"Going viking" meant setting out on a raid, though the same crew might trade along the way. You have pulled an oar, stormed a shore and come home with silver, and maybe a bad conscience.',
+890: 'Varangian mercenary':'A Norse warrior who travelled east along the rivers to Miklagard (Constantinople) and served in foreign armies for pay. You came home rich in stories.',
+891: 'Cunning folk':'The village wise woman or wise man (klok kone / klok mann): knows protective charms, galdr-songs, cures and how to deal with the hidden folk. Not a völva, but respected and a little feared.',
+892: 'Lawspeaker':'The lawspeaker recited the laws from memory at the Thing, the people\'s assembly, and helped settle disputes. Respected by jarls and farmers alike.',
+893: 'Silversmith':'Makes fine jewellery, brooches, arm-rings and Thor\'s-hammer amulets. Close to wealthy customers and their secrets.',
+894: 'Shipwright':'Builds the longships that carry the North across the sea. Strong, clever and always in demand.',
+895: 'Weaver':'Weaving was vital work: sails, clothes and tapestries. In the myths the Norns weave fate itself, and some say good weavers catch glimpses of it.',
+896: 'Steward':'A bryte or steward runs a great estate for a jarl or king: stores, servants, rents and feasts. Powerful behind the scenes.',
+897: 'Hall servant':'You serve food and drink in a jarl\'s or king\'s hall. Nobody notices you, so you hear everything: plots, love affairs and secrets.',
+898: 'Royal lover (frilla)':'A frilla was the openly recognised lover of a jarl or king. Not a wife, but often powerful and protected, and her children could even inherit. Jealous spouses and rivals are never far away.',
+899: 'Love-charmer':'Carves love-runes and brews love-draughts for the lovesick. In Egil\'s saga a young man\'s badly carved love-runes made a woman ill, and Egil had to destroy them and carve healing runes instead. People pay well and whisper behind your back: a charm gone wrong can bring a feud, a curse or a very unwanted admirer.',
+900: 'Matchmaker':'Marriages in the North are deals between families: bride-price, dowry, land and alliances. A matchmaker knows every family, every grudge and every secret love, and is welcome at every feast until a match goes wrong.',
+901: 'Messenger':'Carries messages, summons and the war-arrow between farms and halls. Knows every road and hears the latest news and rumours along it.'};
+902: const SKILLS=[['PER','Perception','WIS'],['HIS','History','INT']];
+903: const SKPROF={PER:{folk:['Light elf','Dark elf','Wolf-kin','Changeling','Hidden-folk-born'],kl:['Hunter','Völva','Berserker','Shepherd','Fisher','Outlaw','Outlaw-hunter','Caravan guard','Former bandit','Úlfheðinn (wolf-coat)','Steersman','Seal-hunter','Fur-trapper','Wandering beggar','Trickster-juggler (trúðr)','Falconer','Ferryman','Bear-tamer']},HIS:{folk:['Dwarf','Valkyrie-born'],kl:['Love-charmer','Matchmaker','Skald','Runecarver','Völva','Merchant','Woodcarver','Herb-healer','Godi','Musician','Midwife','Jarl\'s heir','Bead-maker','Grave-tender','Salt-boiler']}};
+904: const pb=lv=>2+Math.floor(((lv||1)-1)/4);
+905: const profOf=(h,k)=>Array.isArray(h.skills)?h.skills.includes(k):(SKPROF[k].folk.includes(h.folk)||SKPROF[k].kl.includes(h.klasse));
+906: const skB=(h,k)=>{const sk=SKILLS.find(x=>x[0]===k);return mod(h.stats[sk[2]])+(profOf(h,k)?pb(h.level):0)};
+907: /* Thor's might: +2 Strength while a fight goes on */
+908: const thorNow=()=>(inBattle||!!curAttack||isBattle())&&(S.blessings||[]).some(b=>b.kind!=='curse'&&lc(b.who)===lc(S.hero.name)&&/thor's might|\+2 strength in battle/i.test(b.name+' '+(b.effect||'')));
+909: const heroMod=(h,k)=>h.stats[k]!=null?mod(h.stats[k]):SKILLS.some(x=>x[0]===k)?skB(h,k):null;
+910: const NAMES={woman:['Ragna','Sigrid','Astrid','Ingrid','Gudrun','Thora','Helga','Solveig','Ylva','Freydis','Gunnhild','Hallveig','Asa','Bergljot','Eydis','Ragnhild','Svanhild','Thordis','Alfhild','Brynja','Dagny','Estrid','Groa','Hervor','Jorunn','Liv','Runa','Sigrun','Tove','Unn','Vigdis','Aslaug','Halla','Hildr','Ingunn','Ketilrid',
+911:  /* more (Mawk 2026-12-19): Viking-age names, some that sound cool today */ 'Embla','Signy','Thyra','Alva','Frida','Gyda','Aud','Disa','Edda','Gro','Inga','Tora','Yrsa','Ylfa','Dagrun','Eira','Hulda','Ragnfrid','Hedda','Valdis','Rannveig','Torunn','Hjordis','Sunna','Kelda','Mista'],
+912: man:['Bjorn','Ragnar','Leif','Erik','Harald','Sigurd','Ulf','Thorstein','Gunnar','Halvard','Arne','Eystein','Hakon','Ivar','Ketil','Orm','Skarde','Torvald','Vidar','Asmund','Brand','Egil','Finnr','Grim','Hrafn','Kari','Olaf','Rolf','Snorri','Steinar','Toke','Ulfar','Arnbjorn','Hallstein','Geir','Sveinn',
+913:  'Alrik','Arvid','Birger','Dag','Einar','Frode','Gorm','Halfdan','Ingvar','Knut','Odd','Ottar','Ragnvald','Sindre','Sten','Torbjorn','Trygve','Yngve','Agnar','Alvar','Asbjorn','Bard','Eilif','Kolbein','Njal','Orvar','Starkad','Sølve','Varg'],
+914: nb:['Rune','Ask','Frost','Storm','Ravn','Eld','Snær','Vind','Rún','Hrím','Bjørk','Kald','Fjell','Skye','Ember','Wren','Elg','Lind','Myrk','Saga','Haug','Fenn','Rimfrost',
+915:  'Alv','Isa','Linn','Kai','Bryn','Ari','Lumi','Rime','Elv','Teja','Nord','Vale']};
+916: /* Mawk's wish, 27 December: bold names, the way films and series tell of the Viking age. Drawn more often than the plain ones above */
+917: const COOL={
+918: woman:'Lagertha Valka Torvi Alvilda Brynhildr Hrafna Hrafnhild Ravnhild Skjalda Stormdis Valdra Freydra Thyri Eldrid Astryd Svala Kaldra Ulfdis Isdis Ragnara Runhild Valgerd Vigrid Gunnvara Hervara Thornbjorg Drifa Brenna Nyra Asvara Skarra Tyra Vigga Sigrith Arnora Eydra Ylvara Thorra Hallgerd Solva Rusla Visna Bera Fjola Geirdis Eldis Hildra Aslog Siv Vala Yrja Svanna Halldis Ravka Asta Stigra'.split(' '),
+919: man:'Floki Rollo Ubbe Hvitserk Kalf Rurik Ragnulf Skarn Kjartan Hrolf Skallagrim Sigtrygg Ulfrik Eirik Hroar Hrothgar Vagn Styrbjorn Styrkar Thorkell Haldor Varik Eldgrim Vigmund Wulfgar Ravnulf Hrafnkel Stigandr Sverre Valgard Vargr Ormar Skorri Thormod Torgrim Hedin Haki Jokul Jorund Kormak Kraki Sigmund Skjold Bersi Bork Brynjar Viggo Ulfgar Bjornulf Thorolf Geirmund Gunnulf Drakk Eldar Isgrim Svarthofdi Halvar Hogni Ragnvar Torvar'.split(' '),
+920: nb:'Raven Thorn Flint Talon Ash Slate Vetr Falk Hawk Ravnir Drift Cinder Skerry Brim Skarn Rowan Kyr Sleet Glod Varr Isen Brann'.split(' ')};
+921: const FOLK_NAMES={ /* names that fit the folk (Mawk 2026-12-19: hulder names more seductive, etc.) */
+922: 'Hulder':{woman:['Mjöll','Svanhvit','Vilja','Sira','Hulda','Ylva','Lindis','Fenja','Sølvi','Elfrid','Silja','Vårfrid','Lyngdis','Skogrun','Villdis','Honeyra','Skogar','Villmar'],man:['Kveld','Lokke','Dimmar','Alvin','Svarte','Myrkvid','Skogar','Villmar'],nb:['Mose','Lyng','Skoga','Dis']},
+923: 'Huldrekall-born':{woman:['Huldis','Mose','Grima','Tussa','Haugdis','Lyngdis','Haugar','Skogulf','Bergrim'],man:['Haugbo','Grim','Kollr','Bergtor','Huld','Haugtor','Haugar','Skogulf','Bergrim'],nb:['Haug','Mose','Berg','Lyng']},
+924: 'Light elf':{woman:['Alfhild','Alfrun','Solrun','Gleda','Ljosa','Alvdis','Ljosdis','Aelfwyn','Solvara','Elvira','Aelfric','Ljosulf','Elvar','Solgrim'],man:['Alfr','Alvar','Ljosvald','Solvi','Glaumr','Alfgeir','Aelfric','Ljosulf','Elvar','Solgrim'],nb:['Alv','Lys','Dawn','Gleam']},
+925: 'Dark elf':{woman:['Dokka','Nattfrid','Myrka','Svartrun','Skuggi','Nattdis','Skuggdis','Ravnmyrk','Sótra','Nattulf','Skuggvar','Myrkulf','Svartgrim'],man:['Dokkalf','Nattmal','Svartr','Myrkvi','Skuggi','Nattulf','Skuggvar','Myrkulf','Svartgrim'],nb:['Myrk','Skygge','Dusk','Shade']},
+926: 'Dwarf':{woman:['Grima','Hledis','Bryndis','Steinvor','Jarnvor','Eitrun','Malmdis','Gullvor','Steindis','Eitrulf','Jarngrim','Gullbrand','Stalgrim','Glodi'],man:['Smidr','Hamarr','Grjotar','Steinarr','Nali','Malmar','Brosi','Hledir','Eitrulf','Jarngrim','Gullbrand','Stalgrim','Glodi'],nb:['Stein','Malm','Berg','Anvil','Slagg']},
+927: 'Jötunn-blooded':{woman:['Grjotvor','Hrimvor','Bergdis','Isgerd','Fjellrun','Stormhild','Isdis','Jokulrun','Frostrid','Jokulgrim','Hrimulf','Frosti','Bergskjold'],man:['Hrimgrim','Bergtor','Grjotulf','Isolf','Stormr','Jarnbjorn','Jokulgrim','Hrimulf','Frosti','Bergskjold'],nb:['Rime','Hrím','Fjell','Jokul','Frost']},
+928: 'Troll-born':{woman:['Skrubba','Skrukka','Grimra','Bergfrid','Steinrid','Urda','Grotta','Grimnar','Gruff','Steinrik','Mosegrim'],man:['Dovre','Kolgrim','Rimul','Steinkall','Kolbjorn','Grimnar','Gruff','Steinrik','Mosegrim'],nb:['Berg','Haug','Ur','Boulder']},
+929: 'Valkyrie-born':{woman:['Brynhild','Sigrun','Hildr','Hervor','Geirhild','Svanhild','Randi','Svava','Gunnr','Valdis','Valhild','Skjoldvor','Herfjotra','Valgard','Valbrand','Hergrim'],man:['Hjalmar','Sigvald','Hildir','Gunnvald','Valgard','Valbrand','Hergrim'],nb:['Mist','Gunn','Hild','Geir','Val']},
+930: 'Wolf-kin':{woman:['Ylva','Ulfhild','Ulfrun','Varga','Ylfa','Ulfdis','Vargdis','Tanna','Fenra','Ulfgrim','Vargulf','Skarfang','Hvitulf'],man:['Ulf','Ulfr','Ulfar','Varg','Kveldulf','Ulfgrim','Vargulf','Skarfang','Hvitulf'],nb:['Ulv','Varg','Grå','Fang','Tann']},
+931: 'Changeling':{woman:['Bytta','Fenna','Mjöll','Runa','Tuva','Skifta','Tvira','Skifting','Tvir'],man:['Bytting','Fenn','Kvist','Tuss','Ronn','Skifting','Tvir'],nb:['Kvist','Fenn','Mose','Riddle']},
+932: 'Hidden-folk-born':{woman:['Tussa','Vetla','Huldis','Grima','Mosa','Haugdis','Duldra','Haugar','Duldrik'],man:['Haugbo','Grimr','Kollr','Haugar','Duldrik'],nb:['Haug','Mose','Dulda']},
+933: 'Sea-born':{woman:['Hafrun','Sjøfrid','Bylgja','Hronn','Unn','Dröfn','Kolga','Sjorun','Marvara','Havdis','Brimhild','Stormrun','Brimulf','Havgrim','Marulf','Stormvar'],man:['Hafgrim','Sjovald','Havbjorn','Havard','Bara','Sjur','Brimulf','Havgrim','Marulf','Stormvar'],nb:['Bølge','Hav','Unn','Tare','Brim','Skerry']},
+934: 'Fossegrim-born':{woman:['Fossa','Strømfrid','Kvede','Lokka','Sølvi','Fossrun','Strengrun','Strømdis','Fossgrim','Strengulf','Kvadrik'],man:['Grim','Fosse','Strøm','Kvad','Lur','Fossgrim','Strengulf','Kvadrik'],nb:['Fosse','Strøm','Lur','Streng']},
+935: 'God-blooded':{woman:['Thorunn','Asdis','Asfrid','Freydis','Thorhild','Sunna','Gudny','Asrun','Godrun','Asvara','Thordra','Asgrim','Thorvar','Asbrand','Godric'],man:['Asmund','Thorvald','Asbjorn','Gudmund','Ingvar','Thorgrim','Baldvin','Asgrim','Thorvar','Asbrand','Godric'],nb:['Saga','Ás','Ask','Rune','Storm']}};
+936: const NB_SHARE=0.2; /* some names fit both: woman/man also draw from the shared list now and then */
+937: const PAR=['Ragnar','Ivar','Halfdan','Rurik','Sigmund','Hrolf','Lagertha','Brynhild','Harald','Bjorn','Sigurd','Thorstein','Gunnar','Ulf','Erik','Ketil','Orm','Hakon','Ragnhild','Astrid','Thora','Gudrun','Asa','Helga'];
+938: const BYN=['Ashborn','the Wanderer','Ironhand','Ravenhair','Stormborn','Frostheart','the Bold','Fjordwalker','Wolfsbane','Silvertongue','Shieldbreaker','Runeseeker','the Quiet','Emberheart','Grey-cloak','Seaborn','Ironside','Bloodaxe','Skullsplitter','Bonebreaker','Wolfheart','Stormcaller','Bearclaw','Blackthorn','Oathkeeper','Winterborn','Raven-eye','Hammerhand','Firebrand','Nightblade','Sea-wolf','Snake-eye','Steelgaze','Thunderfist','Longblade','Battleborn','Direwolf','Ravensong','Frostbitten','the Fearless','the Unbroken','the Untamed','the Red','the Wild','the Relentless','the Black','Half-hand','Goldtooth'];
 
 === END OF FILE 4 OF 4 (tuesday) ===

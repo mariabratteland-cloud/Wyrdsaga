@@ -16,9 +16,9 @@ Almost everything is in index.html. The rules sent to the AI game master are in 
 ## Part N: only what is new
 This is the usual check. Look only at what changed after the last checked commit:
 
-LAST CHECKED COMMIT: f1ac8a3
+LAST CHECKED COMMIT: ca29f55
 
-1. Fetch the newest main and run `git diff f1ac8a3 HEAD -- index.html openrouter-shim.js` (use the commit written above). Make your list from that diff: every new or changed rule, entry, function and text.
+1. Fetch the newest main and run `git diff ca29f55 HEAD -- index.html openrouter-shim.js` (use the commit written above). Make your list from that diff: every new or changed rule, entry, function and text.
 2. For each one, read all the code and every rule it touches, also the old ones. Look for everything named in parts A, B, C and D: crashes, lost data, wrong numbers, rules that clash, old saves without the new fields, texts that do not fit the Viking age, and unclear English.
 3. Test with small scripts where you can. If a browser is available, open the changed screens at 390x844 and 840x900 in dark and light mode, and say if anything is cut off, overlaps, or puts buttons on the right side.
 4. If there is no difference, say so and stop. If you have room left after a finished part N, say so, but do not start another part by yourself.
@@ -151,3 +151,13 @@ Fixed 27 December (Wednesday report; test `saves2_t.js`), do not report again:
 Fixed 27 December (Thursday report; test `people2_t.js`), do not report again:
 - A companion who also stands among the people is merged with `mergeInto()` before the age checks (sheet and bond kept). `youngClean()` also clears unborn pregnancies, and `sameRefs()` moves `S.young`.
 - "Erik (the smith)" is merged with Erik only through `sameMan()`: the same trade, a disguise, or a god or Toste. Damaged dice in a log entry are skipped.
+
+Fixed 28 December (the Monday list: the rest of the Friday, Saturday, Tuesday, Wednesday and Thursday reports; test `monday_t.js`), do not report again:
+- Promised away: `promised()` remembers the hero's own betrothed (`S.wedTo`), `isHeroName()` compares whole names, so other couples and "Leifur" never count. The betrothed never falls out of the people list.
+- `fightManner()`: only heroes with little battle experience are "clumsy, frightened"; the disadvantage for untrained heroes stays. `addPanic()` keeps four fight moves.
+- No new fate or folk event while a fight or a death struggle goes on. A sudden attack gives way to a fate event, except when Loki's trick is set to "always": cheats override on purpose.
+- `seasonOk()`: midsummer in summer, Lussi before Yule, the nisse's porridge at Yule.
+- A plain human named after a god has no god's senses and no lore card; names like "Son of Loki" neither. Toste is the only exception. Dice for companions who join in the same turn are left out.
+- Creator: late backgrounds and beginnings never replace a choice, own words, or another gender, age or story. New ordinary heroes start at 20 at most (`computeStats()`); administrator mode is free on purpose, and old heroes are not lowered.
+- On the start screen the menu hides difficulty, cheats and saving.
+- "Thing" is the assembly only with a capital letter or in words like "the spring thing". A new place without a picture shows the plain banner; the same place keeps its picture on purpose.

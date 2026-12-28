@@ -46,7 +46,7 @@ Each line starts with its line number in index.html.
 393: <p><b>Strength:</b> lifting, fighting with heavy weapons, wrestling, impressing warriors. <b>Dexterity:</b> agility, sneaking, archery, quick hands. <b>Constitution:</b> toughness, health, endurance, holding your mead. <b>Cunning:</b> cleverness, memory, knowledge, spotting lies in arguments. <b>Wisdom:</b> intuition, reading people, noticing things, willpower. <b>Charisma:</b> charm, persuasion, leadership, seduction.</p>
 394: <p><b>Perception</b> is how good you are at noticing hidden things; the game rolls it secretly for you. <b>History</b> is what you remember from the sagas about gods, monsters and places. A ★ means you are trained in it (extra bonus).</p>
 395: <p><b>Traits</b> are personality quirks. Good ones give <i>advantage</i> (roll two dice, keep the best); bad ones give <i>disadvantage</i> (keep the worst). <b>Background</b> is your hero's past and gives +2 to abilities. <b>Health</b> is how much harm you can take before you fall.</p>
-396: <p><b>Useful Norse words:</b> <i>Seiðr</i>: Norse magic of fate and visions. <i>Völva</i>: a seeress who works seiðr. <i>Runes</i>: the old Norse letters, also used for magic. <i>The Thing</i>: the assembly where free people make laws and settle disputes. <i>Jarl</i>: a chieftain or earl. <i>Thrall</i>: a slave. <i>Blót</i>: a sacrifice or offering to the gods. <i>Wyrd</i>: fate. <i>The Norns</i>: three women at the roots of the World Tree who spin everyone's fate. <i>Yggdrasil</i>: the World Tree connecting the Nine Realms. <i>Valhalla</i>: Odin's hall for warriors who die bravely.</p>
+396: <p><b>Useful Norse words:</b> <i>Seiðr</i>: Norse magic of fate and visions. <i>Völva</i>: a seeress who works seiðr. <i>Runes</i>: the old Norse letters, also used for magic. <i>The Thing</i>: the assembly where free people make laws and settle disputes. <i>Jarl</i>: a chieftain or earl. <i>Thrall</i>: a slave. <i>Blót</i>: a sacrifice or offering to the gods. <i>Wyrd</i>: an Old English word for fate, related to the Old Norse <i>urðr</i>. <i>The Norns</i>: three women at the roots of the World Tree who spin everyone's fate. <i>Yggdrasil</i>: the World Tree connecting the Nine Realms. <i>Valhalla</i>: Odin's hall for warriors who die bravely.</p>
 397: <p><b>Beings of folk belief</b> (people in the old North truly believed in them): <i>Nøkken</i>: a shapeshifting water spirit who lures people into lakes with music, sometimes as a white horse. <i>Huldra</i>: a beautiful woman of the forest with a cow's tail; the <i>huldrekall</i> is her male kin. <i>Fossegrimen</i>: a waterfall spirit who teaches the fiddle. <i>Troll</i> and <i>gyger</i>: huge, ancient and dangerous; sunlight can turn them to stone. <i>Underjordiske, tusser, vetter</i>: the hidden folk living under hills and farms. <i>Nisse</i>: the farm's little guardian, who wants porridge with butter at Yule. <i>Mara</i>: a night spirit who rides sleepers. <i>Lussi</i>: a dark, troll-like woman of the longest winter night, the start of the wild Yule-tide; she punishes unfinished work and naughty children, and her ride, the <i>Lussiferda</i>, roams until Yule (much later blended with Saint Lucia). <i>Draug</i>: a restless dead person. <i>Varulv</i>: a werewolf. <i>Lindorm</i>: a great serpent. <i>Bytting</i>: a changeling child. <i>Bergtatt</i>: taken into the mountain by trolls or hidden folk. Steel, rowan, salt and runes protect against them.</p>
 398: </div></details></div>
 399: <div class="cgrid">
@@ -219,7 +219,7 @@ Each line starts with its line number in index.html.
 566: <h4 style="margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">Save points</h4>
 567: <ul class="list" id="ptList"></ul></details>
 568: <div class="grid2" style="margin-top:12px"><button id="bHome">Back to start</button><button id="bCopy">Copy save code</button></div>
-569: <p class="note">The save code and the backup file are extra copies you can load again on the start screen, also on another device.</p>
+569: <p class="note" id="codeNote">The save code and the backup file are extra copies you can load again on the start screen, also on another device.</p>
 570: </div></div>
 571: 
 572: <div class="modal" id="mDeath"><div class="panel">
@@ -249,27 +249,26 @@ Each line starts with its line number in index.html.
 596: ['Troll-born','Half human, half troll of the mountains. +2 Strength, +1 Constitution',{STR:2,CON:1}],
 597: ['Huldrekall-born','Half human, child of a huldrekall, the hulder\'s menfolk under the hill. +2 Constitution, +1 Charisma',{CON:2,CHA:1}],
 598: ['God-blooded','Half human, child of one of the Æsir or Vanir; choose which god below. +1 Strength, +1 Wisdom, +1 Charisma',{STR:1,WIS:1,CHA:1}]];
-936: /* the Old Norse genitive of each parent name, in the game's simple spelling (Helga: Helguson, Hakon: Hakonarson) */
-937: const PAR_GEN={Halfdan:'Halfdanar',Sigmund:'Sigmundar',Hrolf:'Hrolfs',Lagertha:'Lagerthu',Brynhild:'Brynhildar',Bjorn:'Bjarnar',Sigurd:'Sigurdar',Hakon:'Hakonar',Ragnhild:'Ragnhildar',Astrid:'Astridar',Gudrun:'Gudrunar',Thora:'Thoru',Asa:'Asu',Helga:'Helgu'};
-938: const pickA=a=>a[Math.floor(Math.random()*a.length)];
-939: const drawName=k=>{const g=k!=='nb'&&Math.random()<NB_SHARE?'nb':k;return pickA((Math.random()<.7?COOL:NAMES)[g])};
-940: /* unused bold names the game master can give to new people, so the saga does not fall back on the same plain ones */
-941: function namesRule(){const used=new Set([S.hero,...S.people,...S.party,...(S.family||[]),...(S.cfamily||[])].map(p=>lc(String(p&&p.name||'').split(/\s+/)[0]))),few=(L,n)=>{const a=L.filter(x=>!used.has(lc(x))),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o.join(', ')};
-942:   return `- NAMES FOR NEW PEOPLE (Mawk's rule): give them bold names with the ring of a big Viking film. Free names now: women ${few(COOL.woman,5)}; men ${few(COOL.man,5)}; any gender ${few(COOL.nb,2)}. Use these or others like them, and a plain everyday name (Sten, Ester, Knut) only now and then. Warriors, rogues, chiefs and other memorable people often have a byname too (${few(BYN,4)}), but never small children. Two people in the saga should not have names that are easy to mix up. NEVER rename anyone who already has a name; gods, beings, Toste and people from other lands keep names of their own kind.\n`}
-943: function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const fn=FOLK_NAMES[cr.folk],first=fn&&Math.random()<0.6?pickA(fn[k]||fn.nb):drawName(k);
-944:   if(Math.random()<.65)return first+' '+pickA(BYN);
-945:   const p=pickA(PAR);return first+' '+(PAR_GEN[p]||p+'s')+(k==='woman'?'dóttir':k==='man'?'son':'bur');}
-946: const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
-947: const MOR=[['honor','Dishonorable','Honorable'],['mercy','Ruthless','Merciful'],['courage','Cowardly','Brave'],['loyalty','Treacherous','Loyal']];
-948: const mod=v=>Math.floor((v-10)/2), sg=n=>(n>=0?'+':'')+n, d=n=>1+Math.floor(Math.random()*n);
-949: const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-950: let S=null, prev=null, sample=null, db=null, me=null, busy=false, ctl=null, heirMode=null;
-951: const cr={folk:'Mortal human',klasse:'Shield-warrior',start:0,tone:new Set(['Romance','Battles']),rolls:[],traits:new Set()};
-952: const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
-953: 
-954: /* ---------- storage ---------- */
-955: const LS='wyrdsaga.saves';
-956: const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
-957: const lsPut=s=>{try{const a=lsAll();a[s.id]=s;localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
+939: /* the Old Norse genitive of each parent name, in the game's simple spelling (Helga: Helguson, Hakon: Hakonarson) */
+940: const PAR_GEN={Halfdan:'Halfdanar',Sigmund:'Sigmundar',Hrolf:'Hrolfs',Lagertha:'Lagerthu',Brynhild:'Brynhildar',Bjorn:'Bjarnar',Sigurd:'Sigurdar',Hakon:'Hakonar',Ragnhild:'Ragnhildar',Astrid:'Astridar',Gudrun:'Gudrunar',Thora:'Thoru',Asa:'Asu',Helga:'Helgu'};
+941: const pickA=a=>a[Math.floor(Math.random()*a.length)];
+942: const drawName=k=>{const g=k!=='nb'&&Math.random()<NB_SHARE?'nb':k;return pickA((Math.random()<.7?COOL:NAMES)[g])};
+943: /* unused bold names the game master can give to new people, so the saga does not fall back on the same plain ones */
+944: function namesRule(){const used=new Set([S.hero,...S.people,...S.party,...(S.family||[]),...(S.cfamily||[])].map(p=>lc(String(p&&p.name||'').split(/\s+/)[0]))),few=(L,n)=>{const a=L.filter(x=>!used.has(lc(x))),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o.join(', ')};
+945:   return `- NAMES FOR NEW PEOPLE (Mawk's rule): give them bold names with the ring of a big Viking film. Free names now: women ${few(COOL.woman,5)}; men ${few(COOL.man,5)}; any gender ${few(COOL.nb,2)}. Use these or others like them, and a plain everyday name (Sten, Ester, Knut) only now and then. Warriors, rogues, chiefs and other memorable people often have a byname too (${few(BYN,4)}), but never small children. Two people in the saga should not have names that are easy to mix up. NEVER rename anyone who already has a name; gods, beings, Toste and people from other lands keep names of their own kind.\n`}
+946: function randomName(g){const k=g==='woman'?'woman':g==='man'?'man':'nb';const fn=FOLK_NAMES[cr.folk],first=fn&&Math.random()<0.6?pickA(fn[k]||fn.nb):drawName(k);
+947:   if(Math.random()<.65)return first+' '+pickA(BYN);
+948:   const p=pickA(PAR);return first+' '+(PAR_GEN[p]||p+'s')+(k==='woman'?'dóttir':k==='man'?'son':'bur');}
+949: const renTier=v=>v>=60?'Renowned':v>=25?'Well spoken of':v>-25?'Little known':v>-60?'Distrusted':'Infamous';
+950: const MOR=[['honor','Dishonorable','Honorable'],['mercy','Ruthless','Merciful'],['courage','Cowardly','Brave'],['loyalty','Treacherous','Loyal']];
+951: const mod=v=>Math.floor((v-10)/2), sg=n=>(n>=0?'+':'')+n, d=n=>1+Math.floor(Math.random()*n);
+952: const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+953: let S=null, prev=null, sample=null, db=null, me=null, busy=false, ctl=null, heirMode=null;
+954: const cr={folk:'Mortal human',klasse:'Shield-warrior',start:0,tone:new Set(['Romance','Battles']),rolls:[],traits:new Set()};
+955: const fb=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[2];
+956: 
+957: /* ---------- storage ---------- */
+958: const LS='wyrdsaga.saves';
+959: const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
 
 === END OF FILE 1 OF 5 (wednesday) ===
