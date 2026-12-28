@@ -813,7 +813,7 @@ A.append(S("ho_toste_wish","What Toste Has Been Carving","Toste is hiding someth
 
 It is not a bread trough. It is too long for that, and it rocks. He sees that you see it. Slowly he puts it down on the floor between you. It is a cradle of light birch wood. Along the edge he has carved a row of small animals, and all of them are holding hands. One of them is a goat.
 
-"I started on it the night after the wedding," he says. "I could not sleep. I have never wanted this before. I did not think that it was for me. I have walked past so many houses with a light in the window and children who laugh, and I have always walked on." He looks down at his hands. "And then I married you. And now I cannot think about anything else. I would like a child with you. A child of my own blood, with your eyes and, if we are lucky, somebody else's nose."
+"I started on it the night after the wedding," he says. "I could not sleep. I have never wanted this before. I did not think that it was for me. I have walked past so many houses with a light in the window and children who laugh, and I have always walked on." He looks down at his hands. "And then you came. You did not even try to change anything. You only looked at me as if I was somebody who could stay. It is not that I want just any child. It is you. I love you so much that there is not room for all of it in the two of us. I would like there to be somebody who is a little bit of you and a little bit of me. A child of our own blood, with your eyes and, if we are lucky, somebody else's nose."
 
 He gives the cradle a small push with his foot. It rocks without a sound. "You do not have to say anything today," he says. "It can also hold bread.\"""",
  c("Kiss him, and say that you want a child with him","talk",o("""You step over the cradle and kiss him. He forgets to close his eyes. "Is that a yes?" he asks, when he gets the chance. "Or is it a kind sort of no? I have had both, and in the beginning they are quite alike."
@@ -846,8 +846,8 @@ He never gets to the last verse, because you have turned around and kissed him.
 
 You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "We are not in a hurry," he tells it. "But you are welcome." """,None,people=b("toste",22),xp=15))),
 },[toste,berg],pic="p1_1",who="toste",flags=["ho_married","ho_spouse_toste"],not_flags=["ho_family","ho_want_child"],time=["evening"],adult=True))
-q=A[-1]["steps"]["cradle"]; own="A child of my own blood, with your eyes and, if we are lucky, somebody else's nose."; assert own in q["text"]
-q["alt"]=[{"flag":"ho_two_alike","text":q["text"].replace(own,"There are children out there who have nobody. I would like one of them to have us.")}]
+q=A[-1]["steps"]["cradle"]; own="I would like there to be somebody who is a little bit of you and a little bit of me. A child of our own blood, with your eyes and, if we are lucky, somebody else's nose."; assert own in q["text"]
+q["alt"]=[{"flag":"ho_two_alike","text":q["text"].replace(own,"There are children out there who have nobody. I would like one of them to have some of it.")}]
 A[-1]["steps"]["night"]["extra"]=[{"flag":"ho_leif_home","text":"Leif is spending the night at the smith's house. He has been looking forward to it all week.","after":"both the goat and the frying pan with her."},{"kids":1,"text":"The rest of the household has gone ahead, wrapped in blankets.","after":"both the goat and the frying pan with her."}]
 for x in A[-1]["steps"].values(): x.update(fx="fire",day=False)
 A.append(S("ho_changed_mind","Another Word About It","Tell {partner.name} that you have thought about a child","talk","home",{

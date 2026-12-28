@@ -26,6 +26,8 @@ for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',
         L={**v.get('life',{}),**v.get('baby',{})}
         assert set(v.get('baby',{}))<=BOTH|(WOMAN if w else MAN),(who,set(v['baby']))
         assert set(v.get('life',{}))<=LIFE,who
+        # Toste never loves, marries or has children with anybody but the hero (Mawk 28.12)
+        if who=='toste': L={k:X for k,X in L.items() if k not in LIFE|{'father_by_other','does_not_know'}}
         for k,X in L.items():
             for t in X:
                 bad=[p for p in re.findall(r'\{([^}]*)\}',t) if p not in('o','child','o.he','o.him','o.his','o.He','o.Him','o.His')];assert not bad,(who,k,bad)

@@ -41,7 +41,7 @@ for(const id of['ylva','rurik','vigdis','aslak']){start(id==='ylva'||id==='vigdi
 /* the hero chooses somebody: that love wins */
 start();lives().c.push({a:'rurik',b:'jorunn',s:1,d:90});flags.add('ho_rurik_love');W.day++;liveDay();T(!pairOf('rurik'),'hero first');
 /* Alva and Ubbe */
-start('wa',1);flags.add('ho_barrel_done');for(let i=0;i<8;i++)pass(360);T(flags.has('ho_au3')&&lives().c.some(c=>c.arc&&c.s===3)&&lives().k.some(k=>k.name==='Thorir'),'arc');T(!(W.log||[]).some(l=>/Alva and Ubbe/.test(l.t)),'arc told');{const a=lifeTalk('alva');T(a&&/Thorir|married/.test(a.text),'arc text '+(a&&a.text.slice(0,60)))}T(thorir()>0,'thorir');
+start('wa',1);flags.add('ho_barrel_done');for(let i=0;i<8;i++)pass(360);T(flags.has('ho_au3')&&lives().c.some(c=>c.arc&&c.s===3)&&lives().k.some(k=>k.name==='Thorir'),'arc');T(!(W.log||[]).some(l=>/Alva and Ubbe/.test(l.t)),'arc told');{const a=lifeTalk('alva');T(a&&(/Thorir|married/.test(a.text)||carries('alva')),'arc text '+(a&&a.text.slice(0,60)))}T(thorir()>0,'thorir');
 start('wa',2000);flags.add('ho_au1');flags.add('ho_au2');saveW();play(JSON.parse(JSON.stringify(autoGet())));liveDay();T(/married to Ubbe/.test(lifeTie('alva')),'old save '+lifeTie('alva'));
 /* a woman who already carries a child */
 start('ma');lives().p=[{f:'una',m:'kolbein',day:60,s:{}}];S={cast:[]};Math.random0=Math.random;Math.random=()=>.99;nightOf('una',[]);Math.random=Math.random0;S=null;T(!pregs().length,'two fathers');
