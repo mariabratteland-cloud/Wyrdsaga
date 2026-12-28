@@ -72,6 +72,7 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Bergny hides far too many hams. That is the joke.
 - Thorgils (49) is new in the village.
 - Mittens and socks are made with one bone needle (nålebinding). Never write "knit".
+- The hero's own pregnancy (or becoming a father) has its own texts for each of the 15 folk (read/pregnancy-1.txt): signs, dreams, a kick, the belly, the birth and the first days. A text marked nowinter, first or flag is only used when it fits. The birth of the first child with a husband or wife is the big scene ho_child instead.
 
 ## When you check
 Read each file from the first line to the last. Look for:
