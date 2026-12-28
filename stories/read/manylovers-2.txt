@@ -61,7 +61,7 @@ Yrsael turns the dry bowl over. "I was told you came at night and washed me your
 
 [step harbour] 
 Yrsael shows you the edge of a sail with your mark on it. "I bought this off the boat you chose. I wanted to see how much cloth it took to carry you away." Her voice breaks on the last word.
-  * Tear your mark from the sail at her request   (roll: stat: STR, dc: 12)
+  * Ask if she wants your mark torn from the sail   (roll: stat: STR, dc: 12)
     goes well: You ask whether she wants the whole strip gone. She nods. The thick seam gives under your hands and she throws the mark into the fire. "Now I can use the rest." Your daughter stays until morning to hear about the life you led after leaving.
       -> effects: flags: [yrsael_truth; the_dry_bowl_done], people: [id: yrsael, bond: 12]
     goes wrong: The wet cloth stretches and holds. Yrsael takes it back before you try again. "Even now you have to wrestle with a sail when I am talking." She leaves the cloth hanging from your door. Your daughter goes home without asking for another meeting.
@@ -69,10 +69,10 @@ Yrsael shows you the edge of a sail with your mark on it. "I bought this off the
   * Put your choice into the family account   (roll: stat: HIS, dc: 12)
     goes well: You speak her name with the family names and add where you were when the water touched her. Yrsael makes you repeat the part about choosing to sail in front of the household. Your family hears the truth from you and accepts her as your daughter.
       -> effects: flags: [yrsael_truth; public_kin; the_dry_bowl_done], moral: honor: 3
-    goes wrong: You stumble over the name of the farm where she grew up. Yrsael finishes the account herself and gives every name in full. Tinna hears from the doorway and starts crying. The house accepts your daughter on her own word and doubts yours.
+    goes wrong: You stumble over the name of the farm where she grew up. Yrsael finishes the account herself and gives every name in full. Tinna comes to the doorway in time to hear the last name, and she starts crying. The house accepts your daughter on her own word and doubts yours.
       -> effects: flags: [yrsael_public; the_dry_bowl_done], renown: -3
   * Tell her you cannot give back those years
-    then: She rolls the sail tight and ties it with a piece of old rope. "I know. I came for the truth. I have it." She lets you walk with her to the gate. Yrsael keeps her own home and leaves the door open for a visit.
+    then: You tell her that the message reached you before the ship sailed, and that you chose the voyage anyway. "I cannot give you those years back," you say. She rolls the sail tight and ties it with a piece of old rope. "I know. I came for the truth. I have it." She lets you walk with her to the gate. Yrsael keeps her own home and leaves the door open for a visit.
       -> effects: flags: [yrsael_distance; the_dry_bowl_done], moral: honor: 1
 
 [step names] 
@@ -103,17 +103,17 @@ Red shields cover the front of the house where your lover {vig.name} works. Each
 A sheep eats the end of his belt.
   * Look for a promise in the painted marks   (roll: stat: HIS, dc: 12)
     goes well: The marks sit inside the old sign for work done together. You point it out to Arnfinn. He shouts that nobody buys a whole flock to celebrate a business deal. You can challenge the supposed wedding promise by showing the painter's original design.
-      -> effects: xp: 10, next: paint
+      -> effects: xp: 10, flags: [vig_told], next: paint
     goes wrong: You call the painted sign a trader's mark used inland. Arnfinn names a dozen local couples who have it over their beds. The cook waves at you from behind the sheep. Your best hope of cutting the bill lies in counting the flock.
       -> effects: renown: -2, next: flock
   * Turn the flock away from the cook   (roll: stat: STR, dc: 12)
     goes well: You swing a hurdle across the lane and shoulder it upright against a wall of wool. The cook waves a grateful spoon. He has only just got the fire going. You can still save the sheep and most of the money spent on the feast.
       -> effects: moral: courage: 2, next: flock
     goes wrong: A heavy ram pushes the hurdle over. You stumble through the workshop door in a rush of sheep. {vig.name} slams it behind you and counts the new hoof marks in the paint. The flock has ruined the floor but left the shields within reach.
-      -> effects: renown: -2, next: paint
+      -> effects: renown: -2, flags: [vig_told], next: paint
   * Demand to hear what {vig.name} actually promised
     then: Arnfinn opens his mouth. You wait until he shuts it. {vig.name} wipes a hand on the door and points to a board behind the shields. "I have the bargain here." Your lover will show you the terms away from the uncle's shouting.
-      -> effects: moral: honor: 1, next: paint
+      -> effects: moral: honor: 1, flags: [vig_told], next: paint
 
 [step paint] 
 A row of cuts on the board records a loan for paint. Below it {vig.name} has drawn a wedding party. "He gave me twice as much when I added that bit. I thought we might want it someday."
@@ -149,6 +149,11 @@ The cook counts live sheep. Arnfinn counts the ones already in the pot. The sums
 
 [step kin] 
 Arnfinn's brothers order him to withdraw his demand. He does, red to the ears. They take the debt away to settle among themselves. {vig.name} sits beside you on the step. "I still want you. What do you want?"
+(extra)
+  1:
+    not: vig_told
+    first: 1
+    text: {vig.name} rubs at the red paint. "I drew a wedding party on the board, because my uncle gave me twice the silver for it," {vig.he} says. "I should have told you."
   * Ask for a fresh courtship without a wedding day   (roll: stat: CHA, dc: 12)
     goes well: {vig.name} says yes and asks if the first visit can start now. You agree. A kiss on the step leaves red paint across your cheek and the brothers cheer too early. You start courting again with no promise to marry and no debt between you.
       -> effects: romance: vig, flags: [vig_again; the_red_shields_done], people: [id: vig, bond: 12]
@@ -161,7 +166,7 @@ Arnfinn's brothers order him to withdraw his demand. He does, red to the ears. T
       -> effects: flags: [vig_family; the_red_shields_done], renown: -2
   * End the affair over the lie
     then: {vig.name} stares at the wet red marks on both arms. "I should have told you before I bought the paint." {vig.He} brings out your cloak and gives you time to pin it. You leave the house with your word free and the affair over.
-      -> effects: flags: [vig_ended; the_red_shields_done], moral: honor: 2
+      -> effects: flags: [vig_ended; the_red_shields_done], moral: honor: 2, drop: [vig_lovers]
 
 [step debt] 
 Arnfinn drops the wedding demand in front of the cook. "The silver for the paint is still mine." {vig.name} sets out a stack of finished shields. There are buyers down at the landing.

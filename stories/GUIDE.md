@@ -27,7 +27,7 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Two people must not have the same first name.
 
 ## Love
-- Everybody in romance is 18 or older, and nothing happens against anyone's will. The hero is 18 to 45 years old. If you find any place where this can fail, put it first in the report.
+- Everybody in romance is 18 or older, and nothing happens against anyone's will. The hero is 18 to 45 years old when the story begins, and can grow older and take part in later family stories. If you find any place where this can fail, put it first in the report.
 - What happens at night is only mentioned, never described: "X and Y made love" or "X and Y hooked up". Never while a child is in the house.
 - Only women can become pregnant, by a man. There is always a chance.
 - How somebody asks fits who they are: a shy person is unsure, a bold one is not. A no may disappoint, but it never changes the bond.
@@ -49,7 +49,9 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Saying no never changes a bond.
 - `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.
 - `extra` can also have `not` (shown only when that flag is not set) and `first` (goes before the text). A choice can ask for `not_flags`. `effects.alt` gives a result another text when its flag is set.
-- The packs folktales, everyday, firstmeetings and tostehunt are corrected in `src/packs_fix.py` and `src/hunt_fix.py`. A choice that makes two people lovers must say so before it is taken.
+- The packs folktales, everyday, firstmeetings, love, manylovers and tostehunt are corrected in `src/packs_fix.py`, `src/love_fix.py` and `src/hunt_fix.py`. A choice that makes two people lovers must say so before it is taken.
+- In the single scenes, `min_age`, `state` and `not_flags` are notes for the day the scenes move into the village. Until then the owner can open any scene from the list, to try it. `ask_married` means married to the net maker (id `netmaker`).
+- When a love ends, `drop` takes away its flag (`ask_lovers`, `birk_lovers` and so on). A wedding that was put off (`ask_put_off`) comes back in `six_at_the_table`.
 - "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
 - "its own effects" on an extra choice means that only the next step is borrowed.
 - If the hero asks Toste to keep away from the farm (`ta_keep_away`), he does not come there, and he asks his question by the well instead (`ta_ask`). Only the hero can open the gate again.

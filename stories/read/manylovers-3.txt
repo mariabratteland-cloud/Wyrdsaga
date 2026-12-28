@@ -24,7 +24,7 @@ Eydun throws down a wooden boat.
   * Ask Eydun for a tour of both homes
     then: She climbs down and puts her boots on the wrong feet in her hurry. "We start with the farm. It has a pig that answers questions." {jor.name} carries the chest behind you. Eydun takes charge of showing you the possible homes.
       -> effects: moral: mercy: 1, next: farm
-  * Offer the safe road past the stone troll   (req: flags: [troll_road])
+  * Offer the high road past Hallveig's sisters   (req: flags: [troll_road])
     then: You tell them how Hallveig gave you leave to pass her sisters on the high road. Salka uses that road to haul timber. Eydun jumps down and takes your hand. A foster place at the boat yard would still let her visit home.
       -> effects: xp: 10, next: yard
 
@@ -77,7 +77,7 @@ Salka kneels beside Eydun. "You would be my foster daughter. I would teach you t
       -> effects: flags: [eydun_home; two_smoke_holes_done], moral: loyalty: 3
 
 [step hearth] 
-Brandulv wants to foster Eydun on the farm. Salka offers to teach her by day. "I want to see both smoke holes from my bed," Eydun says. "Then I know where everyone is."
+You all gather at Brandulv's farm. A piglet follows Eydun to the hearth and settles beside her boots. Brandulv wants to foster her here. Salka offers to teach her by day. "I want to see both smoke holes from my bed," Eydun says. "Then I know where everyone is."
   * Find a bed with the view she asks for   (roll: stat: PER, dc: 12)
     goes well: You climb into the loft and move a hanging hide. Through a gap under the eaves you can see smoke above the boat yard and the farm kitchen. Eydun brings up her boots. The farmer becomes her foster father and Salka takes her as a pupil.
       -> effects: flags: [eydun_farm; two_smoke_holes_done], people: [id: eydun, bond: 15; id: brandulv, bond: 10]
@@ -101,9 +101,9 @@ People: id: mild, gender: match, age: 18, role: Young potter. Says the last word
 A lump of wet clay strikes the post beside your head. At the potter's stall {mild.name} is rolling another one. Your young lover has a very good arm.
 "I was aiming at the post. I am still aiming at the post."
 A voice from behind the stall says, "Give me a turn." Your oldest lover {ravn.name} steps into view. White hair hangs loose to {ravn.his} waist. There is clay on the end of it.
-They met this morning. They have spent the hours since then teaching each other the little song you sing when you want a kiss. They both thought you made it for them alone.
-  * Admit where you learnt the tune   (roll: stat: CHA, dc: 12)
-    goes well: You sing the old tune for calling pigs home and show where you changed the words. {mild.name} falls against the stall laughing. {ravn.name} has to sit down. The lovers agree to hear your account of the words while they finish a batch of pots.
+They met this morning. They have spent the hours since then teaching each other the little song you sing when you want a kiss. They both know the old tune for calling pigs home. But each of them thought that you had made the last two lines for them alone.
+  * Admit that you use the same two lines for them both   (roll: stat: CHA, dc: 12)
+    goes well: You sing the old tune for calling pigs home and show where you put in the two lines, and how little you changed them. {mild.name} falls against the stall laughing. {ravn.name} has to sit down. The lovers agree to hear your account of the words while they finish a batch of pots.
       -> effects: moral: honor: 2, next: pots
     goes wrong: You sing the opening line and a passing drover whistles the rest before you get to the love words. {mild.name} puts a fist through a soft pot. {ravn.name} calls for witnesses. The traders gather to hear what else you borrowed from the pig yard.
       -> effects: renown: -1, next: law
@@ -149,30 +149,30 @@ They met this morning. They have spent the hours since then teaching each other 
       -> effects: moral: honor: -2, next: allies
 
 [step allies] 
-The lovers have agreed to tell each other when you visit. {mild.name} looks you in the eye. "We like each other. We might both still like you. Are you going to make that difficult?"
+The lovers have agreed to share a stall at the next market. The first two beams already lie beside the pots. They have also agreed to tell each other when you visit. {mild.name} looks you in the eye. "We like each other. We might both still like you. Are you going to make that difficult?"
   * Ask what each wants to keep private   (roll: stat: WIS, dc: 12)
     goes well: {mild.name} wants the songs shared and the letters cut on wood kept private. {ravn.name} wants the same for old griefs. You agree and the pair shake on it over a bowl of wet clay. You keep both lovers and they gain a trusted friend in each other.
       -> effects: flags: [clay_friends; the_same_song_twice_done], people: [id: mild, bond: 12; id: ravn, bond: 12]
     goes wrong: You offer to tell them every word the other says in bed. {mild.name} turns the pot upside down. {ravn.name} puts the stick across it. "Court closed." They send you out of the stall together. Your lovers trust each other with their secrets and leave you out.
       -> effects: flags: [clay_against; the_same_song_twice_done], people: [id: mild, bond: -8; id: ravn, bond: -6]
   * Help lift their new stall into place   (roll: stat: STR, dc: 12)
-    goes well: You lift the end beam while they drive the pegs. By sunset their marks share a board above the new stall. {mild.name} paints your clay face on the back for luck. Both lovers welcome you to visit their new business openly.
+    goes well: You lift the end beam while they drive the pegs. By sunset their marks share a board above the new stall. {mild.name} paints a face with your nose on the back for luck. Both lovers welcome you to visit their new business openly.
       -> effects: flags: [clay_friends; the_same_song_twice_done], renown: 2
     goes wrong: The beam rolls off the post and crushes a stack of bowls. Your lovers look at the wreckage and name the same price at the same moment. They burst out laughing while you count silver. Their first deal as partners comes at your expense.
       -> effects: flags: [clay_debt; the_same_song_twice_done], silver: -6
   * Say you want no part of their bargain
     then: {ravn.name} gives your answer a slow nod. {mild.name} puts your clay cup on the public shelf and scratches out the little mark that saved it for you. They walk off together for supper. Their friendship lasts and both affairs end at the stall.
-      -> effects: flags: [clay_against; the_same_song_twice_done], people: [id: mild, bond: -10; id: ravn, bond: -10]
+      -> effects: flags: [clay_against; the_same_song_twice_done], drop: [mild_lovers; ravn_lovers]
 
 [step verse] 
-{mild.name} taps out a beat. {ravn.name} leans close to catch the words. "Make us something we can sing when you are gone." The traders stop packing to listen.
+{mild.name} taps out a beat. {ravn.name} leans close to catch the words. "Make us something we can sing when you are gone." The traders stop packing to listen. A woman who sells onions brings her mule closer. "We can both sing," she says. The mule lifts its head.
   * Sing a different verse for each lover   (roll: stat: CHA, dc: 15)
     goes well: You sing about white hair dipped in clay and a young hand that can make a bird out of mud. Each lover takes up the other's verse. The market answers with the tune for calling pigs. Your lovers keep the song and agree to share your company.
       -> effects: flags: [clay_friends; the_same_song_twice_done], renown: 4
     goes wrong: You give the potter white hair and the old law speaker the strong arm of youth. The pair roar out a verse about a lover who needs a stick to count noses. They leave arm in arm. You go home alone with the whole market singing behind you.
       -> effects: flags: [clay_against; the_same_song_twice_done], renown: -4
   * Keep the high note longer than the onion seller   (roll: stat: CON, dc: 12)
-    goes well: The onion seller runs out of breath first. Her mule comes in on the last note and carries it all the way down the lane. Your lovers have to hold each other up. The hearing ends in laughter and both invite you to sing at their supper.
+    goes well: The onion seller runs out of breath first. Her mule comes in on the last note and carries it all the way down the lane. Your lovers have to hold each other up. The singing ends in laughter and both invite you to sing at their supper.
       -> effects: flags: [clay_chorus; the_same_song_twice_done], people: [id: ravn, bond: 10; id: mild, bond: 8]
     goes wrong: Your voice cracks. The mule answers from the road and the crowd declares it the better singer. {mild.name} hangs a little clay sun on its harness while {ravn.name} gives the closing words. Your lovers hire the onion seller for their next feast instead of you.
       -> effects: flags: [clay_mule; the_same_song_twice_done], renown: -2

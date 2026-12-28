@@ -101,4 +101,17 @@ t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>P.flatMa
  const pr=sc('goose_in_court').steps.price;r.push(!/A handful/.test(withExtra(pr)));F('gc_little');r.push(/A handful/.test(withExtra(pr)));
  flags.clear();keep.forEach(F);return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
 T(!t.length,'report 9: '+t);
+t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),L=P.filter(p=>['love','manylovers','firstmeetings'].includes(p.pack)).flatMap(p=>p.scenes),sc=i=>L.find(s=>s.id===i),ch=(i,k,t)=>{const c=sc(i).steps[k].choices.find(c=>c.t.startsWith(t));if(!c)r.push('missing '+t);return c||{win:{effects:{}}}},keep=[...flags];flags.clear();
+ for(const s of L)for(const [k,x] of Object.entries(s.steps))for(const c of x.choices)for(const w of['win','lose']){const o=c[w];if(!o)continue;const e=o.effects||{},at=s.id+'.'+k+': '+c.t;if(o.next&&!s.steps[o.next])r.push('no step '+at);
+  if(e.intimacy&&!/^Say yes to a night together/.test(c.t))r.push('night '+at);
+  if((e.flags||[]).some(f=>/_(refused|ended|declined|wedding_no|not_tonight)$/.test(f))&&s.id!=='the_whole_morning'&&(e.people||[]).length)r.push('no costs '+at);
+  if(/^Say (no|you only)|^Decline|^Change your|^Say you have changed/.test(c.t)&&(e.people||[]).length)r.push('no costs '+at)}
+ for(const s of L)if(Object.values(s.steps).some(x=>x.choices.some(c=>(c.win.effects||{}).intimacy))&&!Object.values(s.steps).every(x=>!x.choices.some(c=>(c.win.effects||{}).intimacy)||x.choices.some(c=>!(c.win.effects||{}).intimacy)))r.push('no way out '+s.id);
+ const q=P.flatMap(p=>p.scenes).flatMap(s=>s.cast||[]).filter(c=>c.id==='ask');if(q.some(c=>c.age===44))r.push('ask twice');
+ const kin=sc('the_red_shields').steps.kin;if(!/wedding party/.test(withExtra(kin)))r.push('kin');F('vig_told');if(/wedding party/.test(withExtra(kin)))r.push('kin2');
+ const f=ch('the_whole_morning','free','Ask to give').req;if(fits(f))r.push('free');F('birk_no_answer');if(!fits(f))r.push('free2');
+ const a=ch('six_at_the_table','stool','Say yes, and ask').req,b=ch('six_at_the_table','stool','Say yes, and let').req;F('ask_put_off');if(fits(a)||!fits(b))r.push('six');F('keys_at_the_belt_done');if(!fits(a)||fits(b))r.push('six2');
+ flags.clear();['ask_married','eld_lovers'].forEach(F);S=sc('the_whole_morning');gains(ch('the_whole_morning','word','Choose {birk').win.effects);if(flags.has('ask_married')||flags.has('eld_lovers')||!flags.has('birk_only'))r.push('drop');S=null;
+ flags.clear();keep.forEach(F);return r});
+T(!t.length,'report 10: '+t.join(' / '));
 await p.screenshot({path:`/tmp/cg_${w}.png`});console.log(w,'bad',JSON.stringify(bad))}));await b.close()})();

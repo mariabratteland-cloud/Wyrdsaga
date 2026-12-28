@@ -1,8 +1,8 @@
-WYRDSAGA: STORIES. Love, file 2 of 4
+WYRDSAGA: STORIES. Love, file 2 of 5
 
 ======================================================================
 SCENE before_the_boats_go: Before the Boats Go
-adult: True, where: [coast], season: [summer], time: [night], needs: not_flags: [before_the_boats_go_done], min_age: 18, start: quay
+adult: True, where: [coast], season: [summer], time: [night], needs: not_flags: [before_the_boats_go_done; birk_only], min_age: 18, start: quay
 People: id: skar, gender: match, age: 55, role: Boat pilot. Gives plain answers after long silences.
 
 [step quay] 
@@ -28,8 +28,8 @@ The needle goes through the thick leather with a little pop.
       -> effects: flags: [skar_friend], next: shore
 
 [step loft] 
-A low lamp burns on a shelf. {skar.name} puts the needle away and faces you. "Do you still want the night with me? I do." The door stands open behind you.
-  * Say yes and draw the heavy door shut   (roll: stat: STR, dc: 8)
+A low lamp burns on a shelf. {skar.name} puts the needle away and faces you. "I would still like to spend the night with you. Would you like that too?" The door stands open behind you.
+  * Say yes to a night together and draw the door shut   (roll: stat: STR, dc: 8)
     goes well: The door slides home. {skar.name} asks for a kiss and you meet {skar.him} halfway. The lamp goes out. At dawn the pilot leans close and says goodbye very carefully into your hair. You share the night and part with the tide.
       -> effects: romance: skar, intimacy: skar, flags: [skar_night; before_the_boats_go_done], people: [id: skar, bond: 12]
     goes wrong: The door comes off its track with a crash. Every head on the quay turns. You both laugh, find a private room and say yes again before the light goes out. At dawn the pilot says goodbye into your hair. By morning the whole harbour knows you spent the night together.
@@ -64,7 +64,7 @@ A low lamp burns on a shelf. {skar.name} puts the needle away and faces you. "Do
 
 ======================================================================
 SCENE no_blue_today: No Blue Today
-adult: True, where: [village], season: [any], time: [night], needs: flags: [rim_invited], not_flags: [no_blue_today_done], min_age: 18, start: gate
+adult: True, where: [village], season: [any], time: [night], needs: flags: [rim_invited], not_flags: [no_blue_today_done; birk_only], min_age: 18, start: gate
 People: id: rim, gender: match, age: 39, role: Market dyer. Speaks in questions with very long pauses.; id: asger, name: Asger, gender: man, age: 46, role: Dyer's brother. Whispers like a man calling cattle.
 
 [step gate] 
@@ -73,7 +73,7 @@ At the last market {rim.name} asked you to come to the dye house. Now a twist of
 "I wanted an hour with you before my brother hears. Asger has found a buyer for my half of the shed. I could take the silver and go anywhere."
 A large voice whispers from inside the nearest vat. "Has the guest arrived yet?"
   * Tip the vat towards the light   (roll: stat: STR, dc: 12)
-    goes well: You rock the empty vat until a pair of boots slides out into the light. Asger comes after the boots wearing a strip of blue cloth as a headband. {rim.name} picks up the cloth. You have caught the brother listening to a private meeting.
+    goes well: You rock the empty vat until a pair of boots slides out into the light. Asger comes after the boots wearing a strip of blue cloth as a headband. He pulls it off and looks at the mark on it. You have caught the brother listening to a private meeting.
       -> effects: xp: 10, next: brother
     goes wrong: The vat rolls back against the wall with a hollow boom. Dogs bark all along the lane. {rim.name} waves you round the corner before anyone can come out. You reach the far yard but the neighbours know somebody is visiting tonight.
       -> effects: renown: -2, next: yard
@@ -86,7 +86,7 @@ A large voice whispers from inside the nearest vat. "Has the guest arrived yet?"
     then: {rim.name} gives you the bundle with a nod. You walk past the vats while Asger whispers a loud account of the weather to himself. The bundle rattles at every step. You reach the far side of the yard without being followed.
       -> effects: people: [id: rim, bond: 5], next: yard
   * Ask if the hidden neighbours need warning too   (req: flags: [hidden_path])
-    then: You call the warning Duna taught you to give before pouring out hot water. Asger climbs out of the vat with remarkable speed. {rim.name} laughs until {rim.he} has to lean on the wall. You have got the listener out into the open.
+    then: You call out as Svanhild taught you to do before you pour away wash water. Asger climbs out of the vat with remarkable speed. {rim.name} laughs until {rim.he} has to lean on the wall. You have got the listener out into the open.
       -> effects: people: [id: rim, bond: 8], next: brother
 
 [step brother] 
@@ -151,7 +151,7 @@ The buyer waits outside. Asger puts a bag of silver on the wall. {rim.name} says
       -> effects: flags: [rim_parted; no_blue_today_done], people: [id: rim, bond: -3]
   * Say goodbye as friends in private
     then: {rim.name} steps down from the cart and walks with you behind the wall. "I did hope for more. I am glad you came." {rim.He} gives you the smallest pot of blue. The dyer leaves with a friend to look for on the way home.
-      -> effects: flags: [rim_friend; no_blue_today_done], people: [id: rim, bond: 6]
+      -> effects: flags: [rim_friend; no_blue_today_done]
 
 [step vat] 
 Blue stains the stones around the vat. {rim.name} holds up a clean cloth. "Last chance to put our marks together. It can mean whatever we agree it means."
@@ -171,7 +171,7 @@ Blue stains the stones around the vat. {rim.name} holds up a clean cloth. "Last 
 
 ======================================================================
 SCENE the_second_coat: The Second Coat
-adult: True, where: [village], season: [winter], time: [day], needs: flags: [lind_lovers], not_flags: [the_second_coat_done], state: [lover], min_age: 18, start: snow
+adult: True, where: [village], season: [winter], time: [day], needs: flags: [lind_lovers], not_flags: [the_second_coat_done; birk_only], state: [lover], min_age: 18, start: snow
 People: id: lind, gender: match, age: 32, role: Drummer. Speaks to the beat, even in a quarrel.; id: vedis, name: Vedis, gender: woman, age: 36, role: Tailor and former lover. Finishes other people's sentences.
 
 [step snow] 
@@ -185,7 +185,7 @@ Vedis smiles. "Did you know we used to wear a pair?"
     goes wrong: You reach for the new collar to check the stitching. {lind.name} pulls the coat back before you can see inside. "Please. Give me a moment." Vedis gathers up the cloth. The chance to look is gone and your lover leads you down the lane.
       -> effects: people: [id: lind, bond: -3], next: lane
   * Ask {lind.name} for a quiet word   (roll: stat: CHA, dc: 12)
-    goes well: You speak softly enough to keep the talk between you. {lind.name} leaves the drum on the step and joins you by the frozen trough. Vedis takes both coats inside. You can ask your lover about the old pair without an audience.
+    goes well: You speak softly enough to keep the talk between you. {lind.name} slips the strap of the drum over one shoulder and joins you by the frozen trough. Vedis takes both coats inside. You can ask your lover about the old pair without an audience.
       -> effects: people: [id: lind, bond: 6], next: lane
     goes wrong: You try to sound calm and the words come out sharp enough to stop a passing cart. Vedis waves everyone inside before the driver can hear more. {lind.name} goes in ahead of you. You have to face both old lovers together.
       -> effects: people: [id: lind, bond: -4], next: shop
@@ -226,7 +226,7 @@ Vedis turns the new coat inside out. Your mark is sewn at the neck. "A gift for 
       -> effects: flags: [lind_quarrel; the_second_coat_done], people: [id: lind, bond: -10]
   * Say you will not stay with someone who distrusts you
     then: {lind.name} opens {lind.his} mouth and then shuts it again. "I heard you. I will send your things home." {lind.He} takes the drum and stands by the post as you go. Your love affair ends on the far side of the tailor's shop.
-      -> effects: flags: [lind_ended; the_second_coat_done], people: [id: lind, bond: -12]
+      -> effects: flags: [lind_ended; the_second_coat_done], drop: [lind_lovers]
 
 [step walk] 
 You reach a stretch of clean snow. {lind.name} sets the drum down. "When I am away playing, what can we promise each other? I cannot ask you to sit indoors all winter."

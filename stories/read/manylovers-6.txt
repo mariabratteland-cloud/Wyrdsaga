@@ -3,7 +3,7 @@ WYRDSAGA: STORIES. Many lovers, file 6 of 6
 ======================================================================
 SCENE kin_by_the_yard: Kin by the Yard
 adult: False, where: [hall], season: [winter], time: [night], needs: flags: [the_whole_morning_done; two_smoke_holes_done; half_a_keel_done], not_flags: [kin_by_the_yard_done], state: [grown_child; child], min_age: 46, start: bench
-People: id: eld, gender: match, age: 26, role: Horse trader. Makes outrageous offers with a straight face.; id: jor, gender: match, age: 43, role: Former lover and parent. Repeats important words slowly.; id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: ulv, name: Ulv, gender: man, age: 28, role: Your grown son. Shouts when embarrassed.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.; id: birk, gender: match, age: 48, role: Pear grower. Speaks softly until the shouting starts.; id: frek, gender: match, age: 36, role: Sail cutter. Asks direct questions and expects the same.; id: hald, gender: match, age: 38, role: Goat keeper. Plans aloud in great detail.; id: ask, gender: match, age: 44, role: Net maker. Speaks in careful promises.
+People: id: eld, gender: match, age: 26, role: Horse trader. Makes outrageous offers with a straight face.; id: jor, gender: match, age: 43, role: Former lover and parent. Repeats important words slowly.; id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: ulv, name: Ulv, gender: man, age: 28, role: Your grown son. Shouts when embarrassed.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.; id: birk, gender: match, age: 48, role: Pear grower. Speaks softly until the shouting starts.; id: frek, gender: match, age: 36, role: Sail cutter. Asks direct questions and expects the same.; id: hald, gender: match, age: 38, role: Goat keeper. Plans aloud in great detail.; id: netmaker, gender: match, age: 44, role: Net maker. Speaks in careful promises.
 
 [step bench] 
 Tinna has asked everyone related to you to sit on the left at the winter feast. Half the guests rise. The rest look at each other. Then a man at the back gets up with his bench under his arm and asks if foster kin count.
@@ -20,8 +20,8 @@ Tinna climbs onto the table. "Nobody leaves until I know who gets the house when
       -> effects: renown: 2, next: guest
     goes wrong: Tinna sings the opening line of a funeral song so loudly that the floor shakes. Ulv drowns her out by beating on the lid of the chest. Yrsael lifts the key for all to see. Your children take charge of a room you have lost.
       -> effects: renown: -2, next: heirs
-  * Ask {ask.name} to speak about your wedding vows   (req: flags: [ask_married])
-    then: {ask.name} rises with the wedding keys. "I heard every story the boats brought home. It cost me sleep even when I knew where the truth ended and the singing began." {ask.He} puts the keys down. The hall must hear what became of the promises made at your wedding.
+  * Ask {netmaker.name} to speak about your wedding vows   (req: flags: [ask_married])
+    then: {netmaker.name} rises with the wedding keys. "I heard every story the boats brought home. It cost me sleep even when I knew where the truth ended and the singing began." {netmaker.He} puts the keys down. The hall must hear what became of the promises made at your wedding.
       -> effects: moral: honor: 1, next: guest
   * Ask Yrsael to speak as a recognised heir   (req: flags: [yrsael_claim])
     then: She sets her bowl on the bench and names herself as your daughter. Ulv shifts his chest to give her room. Tinna starts to explain why she kept the door shut for so long. Yrsael talks straight over her. Your daughter claims her right to speak first.
@@ -48,9 +48,9 @@ By the fire the guests have made a circle. {eld.name} holds up your saddle. "Thi
   * Set a place for the grower as your only lover   (req: flags: [birk_only])
     then: {birk.name} takes the place beside you. "We settled the farewells. The children lost no kin when the courtships ended." {birk.He} turns the empty bowls upright along the bench. The gathering knows you chose a single lover and kept your duties to the other homes.
       -> effects: people: [id: birk, bond: 12], next: oaths
-  * Hear what reached {ask.name} about your night with {frek.name}   (req: flags: [ask_married; frek_night])
-    then: {ask.name} tells the hall what came home from the coast. "A night with {frek.name}. I heard. Every time somebody repeated it I lost a little more sleep." {ask.He} asks to speak before any gifts change hands. Your wedding promises come before the family for a hearing.
-      -> effects: flags: [ask_heard_frek], people: [id: ask, bond: -5], next: oaths
+  * Hear what reached {netmaker.name} about your night with {frek.name}   (req: flags: [ask_married; frek_night])
+    then: {netmaker.name} tells the hall what came home from the coast. "A night with {frek.name}. I heard. Every time somebody repeated it I lost a little more sleep." {netmaker.He} asks to speak before any gifts change hands. Your wedding promises come before the family for a hearing.
+      -> effects: flags: [ask_heard_frek], people: [id: netmaker, bond: -5], next: oaths
 
 [step heirs] 
 Yrsael opens the chest. It holds a little key for every house willing to shelter kin. Ulv offers his yard in a storm. Yrsael offers a bed on the hill. "You keep talking about what we get," she says. "We came to tell you what we give."
