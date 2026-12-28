@@ -3,47 +3,47 @@ WYRDSAGA: STORIES. Everyday life, file 2 of 5
 ======================================================================
 SCENE bread_by_the_ell: Bread by the Armful
 adult: False, where: [market], season: [any], time: [day], needs: not_flags: [bread_by_the_ell_done], min_age: 0, start: stall
-People: id: aslak, name: Aslak, gender: man, age: 38, role: Baker. He makes every complaint sound like praise.; id: torun, name: Torun, gender: woman, age: 56, role: Cloth seller. She speaks in exact lengths.
+People: id: bergthor, name: Bergthor, gender: man, age: 38, role: Baker. He makes every complaint sound like praise.; id: torun, name: Torun, gender: woman, age: 56, role: Cloth seller. She speaks in exact lengths.
 
 [step stall] 
 At the cloth market a line of porters waits for bread. Each worker gets a loaf as long as his arm in place of silver for the morning's work. Torun sells the cloth and pays for the bread. She measures each loaf herself.
 Aslak the baker has a fine eye for length. He also has a thumb that goes deep into the dough. When you pick up a loaf it weighs about as much as the wooden spoon beside it.
-"A fine crust," Aslak tells you. "You can hear it all the way down the row."
+"A fine crust," Bergthor tells you. "You can hear it all the way down the row."
 A porter breaks his loaf. Dust falls out.
   * Compare the dust with the flour   (roll: stat: PER, dc: 12)
-    goes well: You rub the dust between your fingers. A tiny curl of wood catches on your skin. The same pale curls lie under the baker's table beside a broom. You follow the trail behind the stall. The dust comes from Aslak's work floor.
+    goes well: You rub the dust between your fingers. A tiny curl of wood catches on your skin. The same pale curls lie under the baker's table beside a broom. You follow the trail behind the stall. The dust comes from Bergthor's work floor.
       -> effects: xp: 10, next: oven
     goes wrong: A gust blows the dust into your eyes. The porter leads you to a water tub beside a trader with brass scales. Torun follows with the broken loaf tucked under her arm. You can test the weight of the bread here.
       -> effects: hp: -1, next: scales
   * Ask Torun what she pays per loaf   (roll: stat: CHA, dc: 12)
     goes well: Torun rolls up a sleeve and shows you the length she buys. "From here to here, for a full weight of silver." She leads you to a trader with brass scales. Torun will let you weigh the bread against her payment.
       -> effects: people: [id: torun, bond: 5], next: scales
-    goes wrong: Torun tells you to earn a loaf before asking what it costs. The porters laugh and close the line. Aslak waves you round the back with his flour spoon. The baker offers to show you how he makes a living.
+    goes wrong: Torun tells you to earn a loaf before asking what it costs. The porters laugh and close the line. Bergthor waves you round the back with his flour spoon. The baker offers to show you how he makes a living.
       -> effects: people: [id: torun, bond: -4], next: oven
   * Carry a bale for a loaf
     then: The bale leaves a raw patch on your neck. Torun lays bread along your arm and cuts it close to the wrist. The porter beside you leads you towards the brass scales. You have earned a loaf to use as evidence.
       -> effects: hp: -1, next: scales
   * Offer to help with the next batch
-    then: Aslak wipes his hands on his apron and gives you the broom. "A fine chance to learn a trade." He shows you where to stand between the hot stones and the table. You can see what goes into the next batch.
-      -> effects: people: [id: aslak, bond: 4], next: oven
+    then: Bergthor wipes his hands on his apron and gives you the broom. "A fine chance to learn a trade." He shows you where to stand between the hot stones and the table. You can see what goes into the next batch.
+      -> effects: people: [id: bergthor, bond: 4], next: oven
 
 [step oven] 
-Aslak tips the sweepings into a bowl. "Torun pays for length. Good grain costs weight." Behind him a clean batch cools on a board marked for the chief's table.
+Bergthor tips the sweepings into a bowl. "Torun pays for length. Good grain costs weight." Behind him a clean batch cools on a board marked for the chief's table.
   * Switch the boards under his nose   (roll: stat: DEX, dc: 12)
-    goes well: You slide the good loaves onto the market board while Aslak bends for more flour. The porters pass them along so fast that the far end of the line finishes first. The chief's servant takes the dusty bread up to the hall.
+    goes well: You slide the good loaves onto the market board while Bergthor bends for more flour. The porters pass them along so fast that the far end of the line finishes first. The chief's servant takes the dusty bread up to the hall.
       -> effects: xp: 15, next: chief
-    goes wrong: Aslak catches your wrist against the hot board. A loaf rolls into the path of the chief's servant and splits open. The servant picks up a pinch of dust. He takes you and the broken loaf to the hall for an answer.
+    goes wrong: Bergthor catches your wrist against the hot board. A loaf rolls into the path of the chief's servant and splits open. The servant picks up a pinch of dust. He takes you and the broken loaf to the hall for an answer.
       -> effects: hp: -1, next: chief
-  * Get Aslak to eat his own bread   (roll: stat: CHA, dc: 12)
-    goes well: You call the porters over to hear Aslak praise his crust. A man hands him a loaf. Aslak takes a bite and chews until his eyes water. He tips the dirty dough into the pig bucket. The porters get fresh bread from clean flour.
-      -> effects: people: [id: aslak, bond: -8], renown: 3, flags: [bread_by_the_ell_done]
-    goes wrong: Aslak eats the whole loaf with a pleasant smile. He even asks for the crumbs. The porters drift away before he bends over the pig bucket behind the stall. You still have a dirty loaf to show the market judge.
+  * Get Bergthor to eat his own bread   (roll: stat: CHA, dc: 12)
+    goes well: You call the porters over to hear Bergthor praise his crust. A man hands him a loaf. Bergthor takes a bite and chews until his eyes water. He tips the dirty dough into the pig bucket. The porters get fresh bread from clean flour.
+      -> effects: people: [id: bergthor, bond: -8], renown: 3, flags: [bread_by_the_ell_done]
+    goes wrong: Bergthor eats the whole loaf with a pleasant smile. He even asks for the crumbs. The porters drift away before he bends over the pig bucket behind the stall. You still have a dirty loaf to show the market judge.
       -> effects: renown: -2, quests_add: [Bring a loaf to the market judge], flags: [bread_by_the_ell_done]
   * Throw the dirty flour on the fire
-    then: The flour flashes up and takes the hair off your wrist. Aslak beats at his apron while the porters drag the good board clear. The last of the sweepings burns away. Aslak has only clean bread left to pay the workers.
-      -> effects: hp: -2, people: [id: aslak, bond: -12], flags: [bread_by_the_ell_done]
+    then: The flour flashes up and takes the hair off your wrist. Bergthor beats at his apron while the porters drag the good board clear. The last of the sweepings burns away. Bergthor has only clean bread left to pay the workers.
+      -> effects: hp: -2, people: [id: bergthor, bond: -12], flags: [bread_by_the_ell_done]
   * Take a clean loaf and keep quiet
-    then: Aslak wraps a warm loaf in a scrap of linen. "A fine eye you have for bread," he says. A porter outside shakes his lunch to hear how much is inside. You leave with better food than the people who earned it.
+    then: Bergthor wraps a warm loaf in a scrap of linen. "A fine eye you have for bread," he says. A porter outside shakes his lunch to hear how much is inside. You leave with better food than the people who earned it.
       -> effects: gear_add: [Chief's loaf], moral: honor: -2, flags: [bread_by_the_ell_done]
 
 [step scales] 
@@ -68,8 +68,8 @@ Torun lays a silver weight on the scales. A dark hole shows underneath it. The t
 [step chief] 
 In the hall a servant sets the dusty loaf beside a bowl of soup. The chief is away hunting. His hungry servants want their meal and the name of whoever spoiled it.
   * Show how the dust floats in broth   (roll: stat: PER, dc: 8)
-    goes well: You dip a slice in the bowl. Wood curls float to the edge. A servant fishes them out and lays them beside a shaving from Aslak's table. The cook sends the whole board back. Aslak must replace the bread before he gets paid.
-      -> effects: renown: 2, people: [id: aslak, bond: -8], flags: [bread_by_the_ell_done]
+    goes well: You dip a slice in the bowl. Wood curls float to the edge. A servant fishes them out and lays them beside a shaving from Bergthor's table. The cook sends the whole board back. Bergthor must replace the bread before he gets paid.
+      -> effects: renown: 2, people: [id: bergthor, bond: -8], flags: [bread_by_the_ell_done]
     goes wrong: The hot broth splashes your hand. The dust sinks under a layer of fat and the cook blames you for spoiling the soup. He gives you an empty basket and points downhill. You can earn another hearing by bringing the servants clean bread.
       -> effects: hp: -1, quests_add: [Fetch clean bread for the hall], flags: [bread_by_the_ell_done]
   * Speak for the hungry porters   (roll: stat: CHA, dc: 15)
@@ -81,8 +81,8 @@ In the hall a servant sets the dusty loaf beside a bowl of soup. The chief is aw
     then: You return with a string of smoked fish from the market. The oldest servant takes the smallest and passes the rest along the bench. The cook hangs the dusty loaf above the door. The servants get a meal and keep the evidence.
       -> effects: silver: -6, renown: 2, flags: [bread_by_the_ell_done]
   * Blame Torun alone
-    then: You give the servants Torun's name and point out her stall below. A runner leaves at once to fetch her. Aslak comes up the hill with clean loaves and a face full of concern. Torun faces the charge and the baker goes free.
-      -> effects: people: [id: torun, bond: -15; id: aslak, bond: 10], flags: [bread_by_the_ell_done]
+    then: You give the servants Torun's name and point out her stall below. A runner leaves at once to fetch her. Bergthor comes up the hill with clean loaves and a face full of concern. Torun faces the charge and the baker goes free.
+      -> effects: people: [id: torun, bond: -15; id: bergthor, bond: 10], flags: [bread_by_the_ell_done]
 
 ======================================================================
 SCENE the_walking_bed: The Walking Bed

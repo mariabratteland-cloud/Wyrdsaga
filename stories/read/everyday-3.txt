@@ -3,48 +3,48 @@ WYRDSAGA: STORIES. Everyday life, file 3 of 5
 ======================================================================
 SCENE the_quiet_end: The Quiet End
 adult: False, where: [hall], season: [winter], time: [night], needs: not_flags: [the_quiet_end_done], min_age: 0, start: table
-People: id: dagny, name: Dagny, gender: woman, age: 45, role: Hall keeper. She speaks into the ear that hears best.; id: arn, name: Arn, gender: man, age: 78, role: Old host. He taps the table to mark a point.; id: koll, name: Koll, gender: man, age: 60, role: Former rower. He tells stories in the present tense.
+People: id: thorhalla, name: Thorhalla, gender: woman, age: 45, role: Hall keeper. She speaks into the ear that hears best.; id: arn, name: Arn, gender: man, age: 78, role: Old host. He taps the table to mark a point.; id: koll, name: Koll, gender: man, age: 60, role: Former rower. He tells stories in the present tense.
 
 [step table] 
 A wooden cup travels down the long table in a warm hall. Each guest speaks into it before passing it on. When the cup reaches you there is a hole in the bottom.
 Dagny leans over your shoulder. "Father hears better through that. Put the narrow end to his ear."
-Arn sits beside you in the high seat. Across the fire an old rower called Koll waits with a length of rope in his lap. Dagny asks you to tell her father a pleasant story about the sea.
+Arn sits beside you in the high seat. Across the fire an old rower called Koll waits with a length of rope in his lap. Thorhalla asks you to tell her father a pleasant story about the sea.
 "Tell him about the night he cut us loose," Koll calls across the room.
   * Ask Arn what he wants to hear   (roll: stat: CHA, dc: 12)
     goes well: You hold the cup close and ask slowly. Arn taps the table and points straight at Koll. "I see his mouth go all night. What comes out of it?" Arn wants to hear the charge the rower has brought against him.
       -> effects: people: [id: arn, bond: 6], next: seat
-    goes wrong: Dagny hears you ask and snatches the cup away. "He wants his supper warm." She puts a bowl in your place and turns her back. Koll waves you over with a crust of bread. Only the rower will speak to you now.
-      -> effects: people: [id: dagny, bond: -3], next: fire
+    goes wrong: Thorhalla hears you ask and snatches the cup away. "He wants his supper warm." She puts a bowl in your place and turns her back. Koll waves you over with a crust of bread. Only the rower will speak to you now.
+      -> effects: people: [id: thorhalla, bond: -3], next: fire
   * Watch what Koll does with the rope   (roll: stat: PER, dc: 12)
     goes well: Koll ties a loop and lays it beside an old clean cut. As soon as he sees you watching he waves you over to the fire. There is a ship's mark burned into the rope. Koll has brought part of the line from Arn's ship.
       -> effects: xp: 10, next: fire
     goes wrong: Koll sees you looking and stuffs the rope under his coat. "Come closer if you want to stare." Arn catches your elbow before you can move and points at the cup. You must hear the old host's account without seeing the rope.
       -> effects: people: [id: koll, bond: -5], next: seat
   * Go sit with Koll
-    then: Dagny clears away your bowl as soon as you leave the bench. Koll makes room on a low stool and gives you half his supper. He stretches the rope across your knees. You can hear his story out of reach of Dagny's hand.
-      -> effects: people: [id: dagny, bond: -3], next: fire
+    then: Thorhalla clears away your bowl as soon as you leave the bench. Koll makes room on a low stool and gives you half his supper. He stretches the rope across your knees. You can hear his story out of reach of Thorhalla's hand.
+      -> effects: people: [id: thorhalla, bond: -3], next: fire
   * Tell Arn how Brim collected his share   (req: flags: [brim_paid])
     then: Arn listens to the tale of the dead rower and the basket of fish. At the mention of Brim's mother he takes a small purse out of his sleeve. He wants to speak to you about a share he still owes.
       -> effects: people: [id: arn, bond: 10], next: seat
 
 [step seat] 
-Arn taps the table. "I cut the tow rope. The little boat was pulling us under. Koll's brother went with it." Dagny whispers that Arn blamed the dead man for tying a poor knot.
+Arn puts a small purse on the table and taps it. "I cut the tow rope. The little boat was pulling us under. Koll's brother went with it. His wages are still in here." Thorhalla whispers that Arn blamed the dead man for tying a poor knot.
   * Convince Arn to say it aloud   (roll: stat: CHA, dc: 15)
     goes well: You turn the cup round and hold it to Arn's mouth. He speaks into it until the spoons stop moving. Koll lays the rope at his feet and walks out into the cold. Everyone in the hall hears Arn clear the dead man's name.
       -> effects: people: [id: arn, bond: 10], renown: 4, flags: [arn_confessed; the_quiet_end_done]
-    goes wrong: Arn tries to rise. Dagny takes the cup away and calls for a song to cover the scrape of his chair. He pulls you close and points towards a side room. Arn will speak to Koll if you bring him there alone.
-      -> effects: people: [id: dagny, bond: -8], quests_add: [Bring Arn and Koll together in private], flags: [the_quiet_end_done]
+    goes wrong: Arn tries to rise. Thorhalla takes the cup away and calls for a song to cover the scrape of his chair. He pulls you close and points towards a side room. Arn will speak to Koll if you bring him there alone.
+      -> effects: people: [id: thorhalla, bond: -8], quests_add: [Bring Arn and Koll together in private], flags: [the_quiet_end_done]
   * Work out the unpaid share   (roll: stat: INT, dc: 12)
-    goes well: Arn gives you the value of the cargo and draws a mark for each man in spilled salt. You divide the silver in his purse along the marks. Dagny carries a full share across the fire. Koll receives the wages his brother earned.
+    goes well: Arn gives you the value of the cargo and draws a mark for each man in spilled salt. You divide the silver in his purse along the marks. Thorhalla carries a full share across the fire. Koll receives the wages his brother earned.
       -> effects: people: [id: arn, bond: 8], moral: honor: 2, flags: [the_quiet_end_done]
-    goes wrong: You divide the purse among too few men. Arn taps a place in the salt where the cook should stand. You add silver to cover the mistake. Dagny knows where the old count is carved. You can check the wages against the crew tally.
+    goes wrong: You divide the purse among too few men. Arn taps a place in the salt where the cook should stand. You add silver to cover the mistake. Thorhalla knows where the old count is carved. You can check the wages against the crew tally.
       -> effects: silver: -4, quests_add: [Find the old crew tally], flags: [the_quiet_end_done]
-  * Turn the cup towards Dagny
-    then: Dagny speaks into the cup for the first time tonight. "I was the one who told them about the knot." Arn puts his hand over hers. He asks her to bring Koll a seat. Father and daughter will answer the rower together.
-      -> effects: people: [id: dagny, bond: 12; id: arn, bond: -5], flags: [the_quiet_end_done]
-  * Give Arn the pleasant story Dagny asked for
+  * Turn the cup towards Thorhalla
+    then: Thorhalla speaks into the cup for the first time tonight. "I was the one who told them about the knot." Arn puts his hand over hers. He asks her to bring Koll a seat. Father and daughter will answer the rower together.
+      -> effects: people: [id: thorhalla, bond: 12; id: arn, bond: -5], flags: [the_quiet_end_done]
+  * Give Arn the pleasant story Thorhalla asked for
     then: You tell Arn about a seal that follows a boat all the way home for a fish head. Arn laughs into the cup. Across the room Koll puts his coat on and leaves. The old lie about his brother stands for another night.
-      -> effects: people: [id: dagny, bond: 8], moral: honor: -2, flags: [the_quiet_end_done]
+      -> effects: people: [id: thorhalla, bond: 8], moral: honor: -2, flags: [the_quiet_end_done]
 
 [step fire] 
 Koll hands you the rope. "The boat drops behind. I see a blade. My brother waves to us because he thinks we mean to turn back." He asks you to call Arn a coward before his guests.
@@ -59,29 +59,29 @@ Koll hands you the rope. "The boat drops behind. I see a blade. My brother waves
     goes wrong: Koll tips his supper into the fire. "Ask the man up front. He sees the whole thing." A burst of smoke drives you off the stool. A guest gives you the name of the lookout. You have another witness to seek out.
       -> effects: people: [id: koll, bond: -10], quests_add: [Find the ship's old lookout], flags: [the_quiet_end_done]
   * Call Arn a coward
-    then: You speak the word loudly enough for Dagny to hear. She has it repeated into the cup. Arn takes his hand off the table and points to the door. Koll walks out beside you. Neither of you is welcome in this hall again.
-      -> effects: renown: -4, people: [id: koll, bond: 10; id: dagny, bond: -15], flags: [the_quiet_end_done]
+    then: You speak the word loudly enough for Thorhalla to hear. She has it repeated into the cup. Arn takes his hand off the table and points to the door. Koll walks out beside you. Neither of you is welcome in this hall again.
+      -> effects: renown: -4, people: [id: koll, bond: 10; id: thorhalla, bond: -15], flags: [the_quiet_end_done]
   * Lay a place for the lost rower
     then: You set a bowl beside Koll and lay the cut rope across the bench. A guest drops a piece of bread into the bowl. Others follow until it overflows. Nobody speaks of knots. The hall gives the lost rower a place among his crew.
       -> effects: moral: mercy: 3, flags: [empty_place; the_quiet_end_done]
 
 [step beam] 
-The old tow rope hangs from a beam above the door. Dagny steps between you and the ladder. "If you pull that down, look at the wood behind it too."
+The old tow rope hangs from a beam above the door. Thorhalla steps between you and the ladder. "If you pull that down, look at the wood behind it too."
   * Climb up and lift the rope clear   (roll: stat: STR, dc: 12)
-    goes well: You lift the stiff coil onto your shoulder. Behind it Arn has cut a short account into the beam. Dagny reads it aloud from below. The last words are his order to sail on. The crew now has Arn's own account of the loss.
+    goes well: You lift the stiff coil onto your shoulder. Behind it Arn has cut a short account into the beam. Thorhalla reads it aloud from below. The last words are his order to sail on. The crew now has Arn's own account of the loss.
       -> effects: flags: [arn_record; the_quiet_end_done], xp: 20
-    goes wrong: The ladder slips on the rushes. You land hard on the bench and the rope falls back against the beam. Dagny holds a lamp high enough to show the start of a carving. You can read the rest with a longer ladder.
+    goes wrong: The ladder slips on the rushes. You land hard on the bench and the rope falls back against the beam. Thorhalla holds a lamp high enough to show the start of a carving. You can read the rest with a longer ladder.
       -> effects: hp: -3, quests_add: [Return with a longer ladder], flags: [the_quiet_end_done]
   * Read the worn marks through the loops   (roll: stat: HIS, dc: 15)
-    goes well: You trace the marks with a finger. The rower's name runs under a loop of rope and ends on a little ring of wood. Dagny frees the ring and asks you to carry it home. You have a keepsake for the dead man's kin.
+    goes well: You trace the marks with a finger. The rower's name runs under a loop of rope and ends on a little ring of wood. Thorhalla frees the ring and asks you to carry it home. You have a keepsake for the dead man's kin.
       -> effects: people: [id: koll, bond: 10], gear_add: [Name ring], flags: [the_quiet_end_done]
-    goes wrong: You read the name of a ship where Dagny says a man should be. Koll demands a reader with better eyes. Dagny agrees to leave the marks uncovered until morning. You can settle the reading by bringing a skilled carver to the hall.
+    goes wrong: You read the name of a ship where Thorhalla says a man should be. Koll demands a reader with better eyes. Thorhalla agrees to leave the marks uncovered until morning. You can settle the reading by bringing a skilled carver to the hall.
       -> effects: renown: -2, quests_add: [Bring a runecarver to Arn's hall], flags: [the_quiet_end_done]
   * Cut down the rope for Koll
-    then: You cut the leather ties. The coil drops into Koll's arms and carries him down onto the bench. Dagny looks up at the bare patch above the door. Koll takes both pieces of the old tow rope home with him tonight.
-      -> effects: people: [id: koll, bond: 12; id: dagny, bond: -9], flags: [the_quiet_end_done]
-  * Ask Dagny to guard the beam until the assembly
-    then: Dagny ties her own belt across the ladder. "Anyone who climbs here wakes me." She drags a sleeping bench under the beam and sits down with her sewing. The carving will stay untouched until you return with witnesses from the assembly.
+    then: You cut the leather ties. The coil drops into Koll's arms and carries him down onto the bench. Thorhalla looks up at the bare patch above the door. Koll takes both pieces of the old tow rope home with him tonight.
+      -> effects: people: [id: koll, bond: 12; id: thorhalla, bond: -9], flags: [the_quiet_end_done]
+  * Ask Thorhalla to guard the beam until the assembly
+    then: Thorhalla ties her own belt across the ladder. "Anyone who climbs here wakes me." She drags a sleeping bench under the beam and sits down with her sewing. The carving will stay untouched until you return with witnesses from the assembly.
       -> effects: quests_add: [Call witnesses to Arn's beam], moral: honor: 2, flags: [the_quiet_end_done]
 
 ======================================================================
@@ -107,7 +107,7 @@ Behind her a man works at a little clay oven. He turns a hot bead on an iron rod
       -> effects: people: [id: haki, bond: -5], next: girl
   * Buy the lot for bread
     then: You buy a warm cake from a passing seller. Yrla takes it behind the baskets and breaks it into little pieces to make it last. She hands you the folded cloth. You have paid for the beads and Yrla has her lunch.
-      -> effects: silver: -1, people: [id: yrla, bond: 6], next: girl
+      -> effects: silver: -1, people: [id: yrla, bond: 6], flags: [six_bought], next: girl
   * Carry a bead straight to Haki
     then: Yrla lets you take a bead and closes her hand round the rest. Haki rolls it over his palm and asks where you found it. The girl slips away between the baskets. Haki knows a bad bead has left his bench.
       -> effects: people: [id: yrla, bond: -8], next: fire
@@ -116,7 +116,7 @@ Behind her a man works at a little clay oven. He turns a hot bead on an iron rod
 Yrla draws an oven in the dirt. She knows where to put the air pipe and how hot the glass must be. "I sort ash. He says my hands shake." She holds them out. They do.
   * Find out when the shaking starts   (roll: stat: WIS, dc: 12)
     goes well: You ask what she eats before work. Yrla counts back to yesterday and stops. After a hot bowl of peas she threads a hair through a bead without missing. You show Haki her steady hands. He agrees to feed her before each lesson.
-      -> effects: people: [id: yrla, bond: 12], flags: [yrla_fed; six_red_beads_done]
+      -> effects: people: [id: yrla, bond: 12], flags: [yrla_fed; six_red_beads_done], alt: flag: six_bought, text: You ask what she ate before the cake you bought her. Yrla counts back to yesterday and stops. After a hot bowl of peas she threads a hair through a bead without missing. You show Haki her steady hands. He agrees to feed her before each lesson.
     goes wrong: Yrla thinks you mean to send her away. She hides both hands under her arms and turns her face to the baskets. After a while she asks if you know someone who treats shaking hands. She will speak to a healer in private.
       -> effects: people: [id: yrla, bond: -4], quests_add: [Bring a healer to Yrla], flags: [six_red_beads_done]
   * Show her how to smooth a cracked edge   (roll: stat: DEX, dc: 12)
@@ -126,10 +126,10 @@ Yrla draws an oven in the dirt. She knows where to put the air pipe and how hot 
       -> effects: hp: -1, quests_add: [Get a grinding stone for Yrla], flags: [six_red_beads_done]
   * Smash the bad beads under a stone
     then: Yrla tips the beads onto a flat stone and watches you crush them. She gathers every red chip in the grey cloth. "He weighs the bits," she tells you. She has all the broken glass to return and nothing left to sell.
-      -> effects: people: [id: yrla, bond: -8], moral: honor: 1, flags: [six_red_beads_done]
+      -> effects: people: [id: yrla, bond: -8], moral: honor: 1, flags: [six_red_beads_done], alt: flag: six_bought, text: You tip the beads you paid for onto a flat stone and crush them. Yrla watches every one of them go. Then she gathers the red chips in the grey cloth. "He weighs the bits," she tells you. She can give back all the broken glass, and nobody will cut themselves on it. But she had hoped you would wear them.
   * Help her sell them as good beads
     then: You hold the cloth high enough to hide the holes in the beads. A trader buys the lot for a necklace and gives you silver to share. Yrla takes her part and runs. A customer leaves the market with glass that may cut the wearer.
-      -> effects: silver: 5, moral: honor: -3, flags: [red_fraud; six_red_beads_done]
+      -> effects: silver: 5, moral: honor: -3, flags: [red_fraud; six_red_beads_done], alt: flag: six_bought, text: You hold up the cloth you bought, high enough to hide the holes in the beads. A trader buys the lot for a necklace. You give Yrla a part of the silver, because she asks for it, and she runs. A customer leaves the market with glass that may cut the wearer.
 
 [step fire] 
 Haki lifts a small pot of red chips. "We melt them again. Every bit costs me silver." He shows you a second pot full of good beads with the holes set a little off centre.
@@ -152,7 +152,7 @@ Haki lifts a small pot of red chips. "We melt them again. Every bit costs me sil
 
 [step string] 
 Haki offers Yrla a place making strings for sale if she can work fast enough. He puts a fresh stick on the fire. "Show me a full string before that burns away."
-  * Hold the needle while Yrla feeds the thread   (roll: stat: DEX, dc: 12)
+  * Set the needle upright so Yrla can drop beads over it   (roll: stat: DEX, dc: 12)
     goes well: You plant the needle upright in a block of wood. Yrla drops beads over the point as fast as you draw them down the thread. The stick still has bark when she finishes. Haki gives Yrla paid work making strings of beads.
       -> effects: people: [id: yrla, bond: 12], flags: [bead_work; six_red_beads_done]
     goes wrong: The needle sticks in a narrow hole and breaks. Yrla tries to push the thread through by hand until the stick falls into ash. Haki gives her until the next market morning. She can try again with a finer needle.
@@ -168,89 +168,5 @@ Haki offers Yrla a place making strings for sale if she can work fast enough. He
   * Give Yrla the whole bench and step away
     then: Yrla pushes the needle aside and stiffens the end of the thread with wax. Haki bends down to see what she is doing. By the time the stick burns through he is holding the wax for her. Yrla finishes the test on her own.
       -> effects: people: [id: yrla, bond: 10], flags: [six_red_beads_done]
-
-======================================================================
-SCENE night_shift: The Night Threshers
-adult: False, where: [farm], season: [winter], time: [night], needs: not_flags: [night_shift_done], min_age: 0, start: barn
-People: id: viggo, name: Viggo, gender: man, age: 41, role: Farm owner. He praises the work before cutting the pay.; id: frida, name: Frida, gender: woman, age: 35, role: Field hand. She speaks to the beat of her stick.
-
-[step barn] 
-On a farm below the ridge you hear the steady beat of sticks on dry barley. It is well past dark. Light shows under the barn door. A woman opens it with her elbow and puts a stick in your hand.
-"Up and down. Up and down. If I stop, wake me."
-Her name is Frida. She shows you how to beat the grain loose from the straw. Across the floor Viggo sits by a lamp cutting marks in a stick of his own. He takes a little off each worker's pay whenever he sees a pair of eyes close.
-A stick hits the floor beside your foot.
-  * Take the tired worker's place   (roll: stat: CON, dc: 12)
-    goes well: You keep the beat until the tired man can sit up without help. Frida draws you over to a pile of straw between strokes. She shows you where the workers go to rest. You can talk to the crew away from Viggo's lamp.
-      -> effects: people: [id: frida, bond: 6], next: straw
-    goes wrong: Your arms give out and the stick swings back against your knee. Viggo calls you over to the lamp and cuts a mark while you limp across the floor. He has taken part of your pay before you even agreed on a wage.
-      -> effects: hp: -2, next: lamp
-  * Count the cuts Viggo makes   (roll: stat: PER, dc: 12)
-    goes well: You watch the knife for a while. Viggo makes a cut when a man sneezes and another when Frida bends for a sheaf. He sees you watching and offers a seat. You can check the cuts against the names on his stick.
-      -> effects: xp: 10, next: lamp
-    goes wrong: A swinging stick clips your ankle while you watch the knife. Frida pulls you out of reach and sits you on a warm pile of straw. A snore comes from somewhere underneath. You have found where the tired workers hide.
-      -> effects: hp: -1, next: straw
-  * Pull the fallen stick into the straw
-    then: You drag the stick clear of the busy floor. A hand reaches out of the straw and takes the far end from you. Frida follows with a finger to her lips. Someone is hiding under the straw close to the threshing floor.
-      -> effects: xp: 5, next: straw
-  * Tell Viggo how Grim keeps count of chores   (req: flags: [grim_guest])
-    then: You repeat the little farm keeper's list of chores as he spoke it over your boots. Viggo looks down at his own shoes. "Does he count the work done after dark?" He brings the lamp closer. Viggo offers to show you his whole tally.
-      -> effects: flags: [grim_tally], next: lamp
-
-[step straw] 
-Frida lifts a mat of straw. A man sleeps beneath it with his arm tied close to his chest. "My stick slipped," she says. "If Viggo sees him like this he gets no pay at all."
-  * Check the arm for a break   (roll: stat: WIS, dc: 12)
-    goes well: You feel along the bone while Frida holds the lamp low. The man can move his fingers and bend his elbow. You loosen the cloth until the colour comes back to his hand. He can take the lighter job of turning straw.
-      -> effects: people: [id: frida, bond: 12], moral: mercy: 2, flags: [night_shift_done]
-    goes wrong: The man cries out when you lift the cloth. Frida takes his arm back and sends a boy to watch the door. She knows a woman who sets bones across the ridge. You can bring help before Viggo finds the injured man.
-      -> effects: people: [id: frida, bond: -4], quests_add: [Fetch help for the hurt worker], flags: [night_shift_done]
-  * Carry him to the warm kitchen   (roll: stat: STR, dc: 12)
-    goes well: You get him over your shoulder under a bundle of straw. Frida opens the kitchen door and the cook clears a bench near the fire. Viggo sees only the bundle going out. The worker can sleep in warmth without another cut to his pay.
-      -> effects: hp: -1, people: [id: frida, bond: 10], flags: [night_shift_done]
-    goes wrong: Your foot catches on a loose rope. The bundle falls apart at Viggo's feet. He crosses the man's name off the stick and points you back to the barley. You can earn the lost wage by finishing the man's share before dawn.
-      -> effects: hp: -3, quests_add: [Earn the injured man's wage], flags: [night_shift_done]
-  * Ask Frida to report the accident herself
-    then: Frida walks into the light with her stick across her palms. The beat slows as she tells Viggo what happened. He takes her stick and sends her to the kitchen with the man. Frida loses her night's pay to keep his name on the tally.
-      -> effects: moral: honor: 2, people: [id: frida, bond: -4], flags: [night_shift_done]
-  * Put silver in the man's sound hand
-    then: The fingers close slowly round your silver. Frida counts it by touch in the dark and helps the man up through a gap in the straw. He walks out leaning on her shoulder. Your gift covers the wages he loses by leaving early.
-      -> effects: silver: -6, moral: mercy: 3, flags: [night_shift_done]
-
-[step lamp] 
-Viggo shows you a dark patch spreading across the roof. "Fine dry grain. Worth nothing by morning if that comes down." He offers you silver to keep watch while he gets a ladder.
-  * Find the source of the leak   (roll: stat: PER, dc: 12)
-    goes well: You follow a wet beam to the far wall. A strip of turf has slipped down under the snow. Viggo brings the ladder round to the low side of the barn. You know where to open the roof without disturbing the rest.
-      -> effects: xp: 15, next: roof
-    goes wrong: A lump of wet clay hits your cheek as you look up. The water runs along so many beams that the source stays hidden. Viggo plants the ladder against the wall outside. You have to search for the leak from above.
-      -> effects: hp: -1, next: roof
-  * Make Viggo promise full pay for saving the grain   (roll: stat: CHA, dc: 15)
-    goes well: You ask the workers to stop beating long enough to hear the offer. In the sudden quiet Viggo can hear water hit the floor. He throws the tally into the fire. The crew gets full wages for moving the grain into the house.
-      -> effects: people: [id: frida, bond: 12], moral: honor: 3, flags: [night_shift_done]
-    goes wrong: Viggo adds your name to the stick and cuts a deep mark beside it. "Fine speech. Costs you a share." He carries the ladder outside and leaves the door wide open. Your only paid work here now is to fix the roof.
-      -> effects: people: [id: viggo, bond: -6], next: roof
-  * Take his place and cut no marks
-    then: You turn the stick over and over in the lamplight. By the time Viggo comes back every worker has had a little sleep. He pays you for keeping the beat steady. Nobody loses another piece of silver while you keep watch.
-      -> effects: silver: 5, people: [id: frida, bond: 10], flags: [night_shift_done]
-  * Cut a mark each time Viggo shuts his eyes
-    then: Viggo sits down to pull on his boots. His chin drops. Frida counts your cuts aloud to the beat until he wakes. He looks at the stick and pays out in silence. The workers win back as much as Viggo slept through.
-      -> effects: renown: 3, people: [id: viggo, bond: -10], flags: [night_shift_done]
-
-[step roof] 
-Outside, wet snow slides off the turf in sheets. Viggo holds the ladder. The ridge bends above the grain. You can reach the weak place from here if the wall holds.
-  * Push the loose turf back uphill   (roll: stat: STR, dc: 15)
-    goes well: You work the turf uphill with the handle of a shovel. Viggo wedges boards under the edge until the water runs clear of the wall. Inside the barn the beat starts up again. Viggo pays you for keeping the barley dry.
-      -> effects: hp: -1, silver: 12, flags: [night_shift_done]
-    goes wrong: The turf comes down with you under it. Viggo pulls you out by the boots as water pours into the barn. Frida has the barley in sacks by the time you stand up. You can save the grain by finding dry space nearby.
-      -> effects: hp: -4, quests_add: [Find dry floor space for Viggo], flags: [night_shift_done]
-  * Cut a channel through the snow   (roll: stat: DEX, dc: 12)
-    goes well: You cut a narrow path from the pool above the leak to the end of the roof. Water runs out over the empty pig yard. Viggo moves the ladder to dry ground. The roof stops leaking long enough for the crew to finish.
-      -> effects: xp: 15, people: [id: viggo, bond: 8], flags: [night_shift_done]
-    goes wrong: The shovel slips through the snow and sticks in the turf. You scrape your hands trying to pull it loose. Viggo knows a neighbour with a long hook for lifting wet turf. You can borrow the hook to clear the blocked channel.
-      -> effects: hp: -2, quests_add: [Borrow a roof hook], flags: [night_shift_done]
-  * Order everyone out before the roof falls
-    then: Frida hears your shout and drives the workers outside with their sticks. The ridge drops while Viggo is counting heads. A last worker staggers clear with his arm bound tight. The crew survives but most of the grain lies under wet earth.
-      -> effects: moral: courage: 3, people: [id: viggo, bond: -12], flags: [night_shift_done]
-  * Brace the wall with the ladder
-    then: You jam the foot of the ladder against a stone and lean the top hard into the wall. The wood creaks under the weight. Frida passes sacks out through the door until the floor lies bare. The crew gets the barley out before the wall gives way.
-      -> effects: xp: 10, people: [id: frida, bond: 6], flags: [night_shift_done]
 
 === END OF FILE everyday-3.txt

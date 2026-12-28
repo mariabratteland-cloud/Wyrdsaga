@@ -3,86 +3,88 @@ WYRDSAGA: STORIES. Everyday life, file 1 of 5
 ======================================================================
 SCENE goose_in_court: A Goose in Court
 adult: False, where: [farm], season: [spring], time: [day], needs: not_flags: [goose_in_court_done], min_age: 0, start: yard
-People: id: runa, name: Runa, gender: woman, age: 51, role: Goose keeper. She calls every bird dear.; id: styr, name: Styr, gender: man, age: 34, role: Sower. He speaks in short questions.
+People: id: arnbjorg, name: Arnbjorg, gender: woman, age: 51, role: Goose keeper. She calls every bird dear.; id: geirstein, name: Geirstein, gender: man, age: 34, role: Sower. He speaks in short questions.
 
 [step yard] 
-A white goose stands on a low stool in the farmyard. A leather strap runs from its leg to the wrist of a thin man called Styr. He holds a wooden bowl under its tail.
-"Evidence," says Styr. "Will you stay to see it?"
-Runa comes out of the goose shed with straw in her hair. She tells you Styr has caught her best bird in his barley field. He wants a sack of seed in payment. Runa says the bird eats nothing but grass.
-The goose looks down at the bowl. Styr moves it a little to the left.
+A white goose stands on a low stool in the farmyard. A leather strap runs from its leg to the wrist of a thin man called Geirstein. He holds a wooden bowl under its tail.
+"Evidence," says Geirstein. "Will you stay to see it?"
+Runa comes out of the goose shed with straw in her hair. She tells you Geirstein has caught her best bird in his barley field. He wants a sack of seed in payment. Arnbjorg says the bird eats nothing but grass.
+The goose looks down at the bowl. Geirstein moves it a little to the left.
   * Study the dirt on its feet   (roll: stat: PER, dc: 12)
-    goes well: Black mud fills the gaps between the toes. You see the same mud along a ditch behind the shed. Styr hands the strap to Runa and takes you down to the ditch. You can follow the tracks into his field.
+    goes well: Black mud fills the gaps between the toes. You see the same mud along a ditch behind the shed. Geirstein hands the strap to Arnbjorg and takes you down to the ditch. You can follow the tracks into his field.
       -> effects: xp: 10, next: field
-    goes wrong: The goose gets a good hold on your ear. Runa slips the strap off Styr's wrist while he tries to free you. She leads you inside with the bird still hanging on. You have a chance to see what she feeds her flock.
+    goes wrong: The goose gets a good hold on your ear. Arnbjorg slips the strap off Geirstein's wrist while he tries to free you. She leads you inside with the bird still hanging on. You have a chance to see what she feeds her flock.
       -> effects: hp: -1, next: shed
-  * Get Runa to show you her stores   (roll: stat: CHA, dc: 12)
-    goes well: Runa opens the shed with a small bow. "Mind the dear ones. They like a soft ankle." She sets a basket on the floor and lifts the lid for you. You can see what she has left to feed the birds.
-      -> effects: people: [id: runa, bond: 5], next: shed
-    goes wrong: Runa slams the shed door so hard that a rake falls off the wall. Styr puts the bowl on the stool and waves you over to the ditch. You have to judge his loss from the state of the field.
-      -> effects: people: [id: runa, bond: -4], next: field
+  * Get Arnbjorg to show you her stores   (roll: stat: CHA, dc: 12)
+    goes well: Arnbjorg opens the shed with a small bow. "Mind the dear ones. They like a soft ankle." She sets a basket on the floor and lifts the lid for you. You can see what she has left to feed the birds.
+      -> effects: people: [id: arnbjorg, bond: 5], next: shed
+    goes wrong: Arnbjorg slams the shed door so hard that a rake falls off the wall. Geirstein puts the bowl on the stool and waves you over to the ditch. You have to judge his loss from the state of the field.
+      -> effects: people: [id: arnbjorg, bond: -4], next: field
   * Wait for the bird to fill the bowl
-    then: The goose takes its time. Styr changes hands. At last a wet lump lands in the bowl. Runa bends over it, then straightens up and wipes her nose. There are whole grains of barley in the mess. Runa drops her claim about the grass.
+    then: The goose takes its time. Geirstein changes hands. At last a wet lump lands in the bowl. Arnbjorg bends over it, then straightens up and wipes her nose. There are whole grains of barley in the mess. Arnbjorg drops her claim about the grass.
       -> effects: xp: 5, next: price
   * Pay for the bird's release
-    then: Styr bites the silver and slips the strap off. "For today," he says. Runa carries the goose home under her arm and holds the door for you with a bare foot. The bird is free until it enters the field again.
+    then: Geirstein bites the silver and slips the strap off. "For today," he says. Arnbjorg carries the goose home under her arm and holds the door for you with a bare foot. The bird is free until it enters the field again.
       -> effects: silver: -3, next: shed
 
 [step field] 
-A strip of barley lies bare beside the ditch. Beyond it Styr has spread loose grain all the way back to the goose shed. "How else do you catch a thief?" he asks.
+A strip of barley lies bare beside the ditch. Beyond it Geirstein has spread loose grain all the way back to the goose shed. "How else do you catch a thief?" he asks.
   * Measure the bare strip against his seed bag   (roll: stat: INT, dc: 12)
-    goes well: You use the bottom of the bag to mark out the patch. Styr watches you fold the empty cloth until it fits the loss. He rubs his chin. "That little?" He agrees to ask Runa for a handful of seed.
-      -> effects: xp: 15, next: price
-    goes wrong: Styr walks ahead of you and kicks loose earth over the edge of the patch. By the time you spread the sack he can claim half the ditch. You have lost the chance to prove how little the bird ate.
-      -> effects: people: [id: styr, bond: -5], next: price
+    goes well: You use the bottom of the bag to mark out the patch. Geirstein watches you fold the empty cloth until it fits the loss. He rubs his chin. "That little?" He agrees to ask Arnbjorg for a handful of seed.
+      -> effects: xp: 15, flags: [gc_little], next: price
+    goes wrong: Geirstein walks ahead of you and kicks loose earth over the edge of the patch. By the time you spread the sack he can claim half the ditch. You have lost the chance to prove how little the bird ate.
+      -> effects: people: [id: geirstein, bond: -5], next: price
   * Dig a steep bank to keep birds out   (roll: stat: STR, dc: 12)
-    goes well: Styr lends you a spade and works beside you until the ditch runs deep. The goose comes out to watch. It tries the bank, slides backwards and goes home talking to itself. Styr accepts the new ditch as payment in full.
+    goes well: Geirstein lends you a spade and works beside you until the ditch runs deep. The goose comes out to watch. It tries the bank, slides backwards and goes home talking to itself. Geirstein accepts the new ditch as payment in full.
       -> effects: hp: -1, flags: [field_bank; goose_in_court_done]
-    goes wrong: Your spade cuts through the soft side of the ditch. Water spills over the fresh seed before Styr can stop it with his coat. He marches you back to the yard. He wants you to pay for the wet grain too.
+    goes wrong: Your spade cuts through the soft side of the ditch. Water spills over the fresh seed before Geirstein can stop it with his coat. He marches you back to the yard. He wants you to pay for the wet grain too.
       -> effects: hp: -2, next: price
-  * Tell Runa about the bait
-    then: Runa comes down with a broom. She sweeps the loose grain into her skirt while Styr asks who gave her leave. "The dear one who laid it out for us," she says. The neighbours hear how Styr drew the bird into his field.
-      -> effects: people: [id: runa, bond: 10; id: styr, bond: -8], flags: [goose_in_court_done]
-  * Leave Styr to guard his own seed
-    then: Styr sits down on an upturned bucket with a stick across his knees. The goose watches from the other bank. By the time you reach the road Styr is asleep. The bird has a clear path to the grain again.
-      -> effects: people: [id: styr, bond: -3], flags: [goose_in_court_done]
+  * Tell Arnbjorg about the bait
+    then: Arnbjorg comes down with a broom. She sweeps the loose grain into her skirt while Geirstein asks who gave her leave. "The dear one who laid it out for us," she says. The neighbours hear how Geirstein drew the bird into his field.
+      -> effects: people: [id: arnbjorg, bond: 10; id: geirstein, bond: -8], flags: [goose_in_court_done]
+  * Leave Geirstein to guard his own seed
+    then: Geirstein sits down on an upturned bucket with a stick across his knees. The goose watches from the other bank. By the time you reach the road Geirstein is asleep. The bird has a clear path to the grain again.
+      -> effects: people: [id: geirstein, bond: -3], flags: [goose_in_court_done]
 
 [step shed] 
-The basket holds dry leaves. Behind it a goose sits on a warm pile of eggs. "I can sell the eggs or hatch them," Runa says. "The dear things won't do both."
+The basket holds dry leaves. Behind it a goose sits on a warm pile of eggs. "I can sell the eggs or hatch them," Arnbjorg says. "The dear things won't do both."
   * Find buyers for the eggs among the neighbours   (roll: stat: CHA, dc: 12)
-    goes well: You let the neighbours hold the warm eggs before you name a price. Runa sells enough to buy feed and keeps the rest under the bird. She saves a place for your basket by the door. You can trade eggs with Runa now.
-      -> effects: people: [id: runa, bond: 12], flags: [egg_trade; goose_in_court_done]
-    goes wrong: The neighbours remember what happened to their cabbage beds last spring. Doors close along the lane. Runa puts the eggs in a basket lined with wool and ties it shut. She gives you the eggs to sell at the next market.
-      -> effects: renown: -2, quests_add: [Take Runa's eggs to market], flags: [goose_in_court_done]
+    goes well: You let the neighbours hold the warm eggs before you name a price. Arnbjorg sells enough to buy feed and keeps the rest under the bird. She saves a place for your basket by the door. You can trade eggs with Arnbjorg now.
+      -> effects: people: [id: arnbjorg, bond: 12], flags: [egg_trade; goose_in_court_done]
+    goes wrong: The neighbours remember what happened to their cabbage beds last spring. Doors close along the lane. Arnbjorg puts the eggs in a basket lined with wool and ties it shut. She gives you the eggs to sell at the next market.
+      -> effects: renown: -2, quests_add: [Take Arnbjorg's eggs to market], flags: [goose_in_court_done]
   * Move the sitting bird to look for older eggs   (roll: stat: DEX, dc: 12)
-    goes well: You slide a folded cloth under the bird and lift gently. A cool layer of eggs lies below the warm ones. Runa tests them in water and gives you the fresh ones from below. The bird keeps all the eggs it can hatch.
-      -> effects: gear_add: [Goose eggs], people: [id: runa, bond: 6], flags: [goose_in_court_done]
-    goes wrong: The goose strikes your nose with a wing. A rotten egg breaks under your thumb. Runa takes payment for the ruined bedding and points to a hay barn up the lane. She will let you back in with a load of clean straw.
-      -> effects: hp: -1, silver: -2, quests_add: [Bring Runa clean straw], flags: [goose_in_court_done]
+    goes well: You slide a folded cloth under the bird and lift gently. A cool layer of eggs lies below the warm ones. Arnbjorg tests them in water and gives you the fresh ones from below. The bird keeps all the eggs it can hatch.
+      -> effects: gear_add: [Goose eggs], people: [id: arnbjorg, bond: 6], flags: [goose_in_court_done]
+    goes wrong: The goose strikes your nose with a wing. A rotten egg breaks under your thumb. Arnbjorg takes payment for the ruined bedding and points to a hay barn up the lane. She will let you back in with a load of clean straw.
+      -> effects: hp: -1, silver: -2, quests_add: [Bring Arnbjorg clean straw], flags: [goose_in_court_done]
   * Buy her a sack of feed
-    then: The grain seller carries the sack inside himself. Runa loosens the cord and whistles. The noise that follows shakes dry leaves out of the roof. Even the bird on the eggs takes a mouthful. Runa has enough feed to last until fresh grass grows.
-      -> effects: silver: -9, people: [id: runa, bond: 15], flags: [goose_in_court_done]
+    then: The grain seller carries the sack inside himself. Arnbjorg loosens the cord and whistles. The noise that follows shakes dry leaves out of the roof. Even the bird on the eggs takes a mouthful. Arnbjorg has enough feed to last until fresh grass grows.
+      -> effects: silver: -9, people: [id: arnbjorg, bond: 15], flags: [goose_in_court_done]
   * Help her sell the white goose
-    then: A passing cook offers good silver for a bird that size. Runa calls the goose dear as she hands it over. The cook says it certainly is. You get a share of the sale. Runa can feed the rest of her birds.
-      -> effects: silver: 4, people: [id: runa, bond: -3], flags: [goose_in_court_done]
+    then: A passing cook offers good silver for a bird that size. Arnbjorg calls the goose dear as she hands it over. The cook says it certainly is. You get a share of the sale. Arnbjorg can feed the rest of her birds.
+      -> effects: silver: 4, people: [id: arnbjorg, bond: -3], flags: [goose_in_court_done]
 
 [step price] 
-Styr holds out his empty seed bag. Runa has brought a small pot of barley and a much larger pot of goose fat. "Name a fair price," she says.
-  * Persuade Styr to take fat instead   (roll: stat: CHA, dc: 12)
-    goes well: You ask Styr how long it has been since he had hot bread fried in goose fat. He takes the lid off the big pot and smells it. His stomach settles the matter for him. Runa keeps her barley and Styr takes the fat.
-      -> effects: people: [id: styr, bond: 10; id: runa, bond: 6], flags: [goose_in_court_done]
-    goes wrong: Styr pushes the pot back. "Will it grow?" Runa has no more grain to offer. You put down silver to cover the missing seed and take the pot away. You can recover your money by selling the fat at market.
+Geirstein holds out his empty seed bag. Arnbjorg has brought a small pot of barley and a much larger pot of goose fat. "Name a fair price," she says.
+(extra)
+  1: flag: gc_little, text: "A handful," says Geirstein quickly, because he has remembered what the two of you measured out in the field. "But a big handful."
+  * Persuade Geirstein to take fat instead   (roll: stat: CHA, dc: 12)
+    goes well: You ask Geirstein how long it has been since he had hot bread fried in goose fat. He takes the lid off the big pot and smells it. His stomach settles the matter for him. Arnbjorg keeps her barley and Geirstein takes the fat.
+      -> effects: people: [id: geirstein, bond: 10; id: arnbjorg, bond: 6], flags: [goose_in_court_done]
+    goes wrong: Geirstein pushes the pot back. "Will it grow?" Arnbjorg has no more grain to offer. You put down silver to cover the missing seed and take the pot away. You can recover your money by selling the fat at market.
       -> effects: silver: -3, quests_add: [Find a buyer for goose fat], flags: [goose_in_court_done]
   * Recall the local custom for stray birds   (roll: stat: HIS, dc: 12)
-    goes well: You ask who saw the bird cross the boundary. Styr names the goose. Runa asks if the witness can speak for itself. A long hiss comes from the stool. Under the custom of this valley Styr gets only the grain he can show.
+    goes well: You ask who saw the bird cross the boundary. Geirstein names the goose. Arnbjorg asks if the witness can speak for itself. A long hiss comes from the stool. Under the custom of this valley Geirstein gets only the grain he can show.
       -> effects: moral: honor: 2, flags: [goose_witness; goose_in_court_done]
-    goes wrong: You quote the rule for wandering cattle. Styr asks where the horns are. Even Runa turns away to laugh into her sleeve. Neither will take your word for the price now. Both agree to bring the quarrel before the next assembly.
+    goes wrong: You quote the rule for wandering cattle. Geirstein asks where the horns are. Even Arnbjorg turns away to laugh into her sleeve. Neither will take your word for the price now. Both agree to bring the quarrel before the next assembly.
       -> effects: renown: -2, quests_add: [Ask the assembly about stray geese], flags: [goose_in_court_done]
   * Divide the barley between them
-    then: You pour until the little pot stands half empty. Styr shakes the bag beside his ear. Runa shakes the pot beside hers. The goose comes running at the sound and both pull their hands away. Each keeps a share of the grain.
+    then: You pour until the little pot stands half empty. Geirstein shakes the bag beside his ear. Arnbjorg shakes the pot beside hers. The goose comes running at the sound and both pull their hands away. Each keeps a share of the grain.
       -> effects: moral: mercy: 1, flags: [goose_in_court_done]
-  * Give Styr both pots
-    then: Styr ties the pots together and slings them over his shoulder. Runa picks up the empty bowl by the stool. "For your trouble, dear." She turns it upside down over your boots. Styr gets more than he lost and Runa has no feed left.
-      -> effects: people: [id: styr, bond: 12; id: runa, bond: -15], flags: [goose_in_court_done]
+  * Give Geirstein both pots
+    then: Geirstein ties the pots together and slings them over his shoulder. Arnbjorg picks up the empty bowl by the stool. "For your trouble, dear." She turns it upside down over your boots. Geirstein gets more than he lost and Arnbjorg has no feed left.
+      -> effects: people: [id: geirstein, bond: 12; id: arnbjorg, bond: -15], flags: [goose_in_court_done]
 
 ======================================================================
 SCENE the_dry_seat: The Dry Seat
@@ -145,7 +147,7 @@ Kjar opens the tool chest. A short saw lies on a pile of wooden pegs. "Bench acr
   * Give the seat to the cloth
     then: Kjar moves down without a word. By the far bank the wood round his leg has swollen tight. He hands you the saw and points to the strips. You cut them away on the landing. Kjar needs fresh support before he can walk.
       -> effects: people: [id: kjar, bond: -12; id: brynja, bond: 8], flags: [the_dry_seat_done]
-  * Use the empty tool chest as a seat
+  * Empty the tool chest and turn it into a seat
     then: You tip the tools into the cooking pot and turn the chest over. Brynja settles on it with the roll across her lap. Floki spends the crossing picking wet nails out of his lunch. Both fares get the seats they paid for.
       -> effects: people: [id: floki, bond: -6; id: kjar, bond: 6], flags: [the_dry_seat_done]
 

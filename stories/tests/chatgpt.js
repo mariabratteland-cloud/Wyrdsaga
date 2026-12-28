@@ -92,4 +92,13 @@ t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>P.flatMa
  r.push(/old law/.test(all_('tb_nine_days','square','tb_guest_law'))&&/old law/.test(all_('tb_empty_grave','escape','tb_guest_law'))&&!/old law/.test(all_('tb_nine_days','square')));
  flags.clear();keep.forEach(F);return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
 T(!t.length,'report 8: '+t);
+t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>P.flatMap(p=>p.scenes).find(s=>s.id===i),ch=(i,k,t)=>sc(i).steps[k].choices.find(c=>c.t.startsWith(t)),keep=[...flags];flags.clear();
+ r.push(!ch('fm_birk','thread','Tie a friendship').lose.effects.people);
+ const who={};for(const p of P)for(const s of p.scenes)for(const c of s.cast||[])if(c.name&&!/^Your /.test(c.name))(who[c.id]=who[c.id]||new Set()).add(c.name.split(' ')[0]+(c.age||''));const twice=Object.keys(who).filter(i=>who[i].size>1&&'vigdis runa styr aslak frida una svala aud dagny ragna'.split(' ').includes(i));r.push(!twice.length);
+ r.push(['the_weight_of_land','goose_in_court','bread_by_the_ell','night_shift','a_cut_of_the_road','sleeping_dogs','the_first_wake','the_quiet_end','the_hole_in_the_door'].every(i=>!/\b(Vigdis|Runa|Styr|Aslak|Frida|Una|Svala|Aud|Dagny|Ragna)\b/i.test(JSON.stringify(sc(i)).replace(/ragna_\w+/g,''))));
+ for(const s of P.filter(p=>p.pack==='firstmeetings').flatMap(p=>p.scenes))for(const [k,x] of Object.entries(s.steps))for(const c of x.choices){const e=(c.win||{}).effects||{};if((e.flags||[]).some(f=>/_lovers$/.test(f)))r.push(/lover|your loves/.test(c.t))}
+ const g=ch('six_red_beads','girl','Smash').win;r.push(/nothing left to sell/.test(outText(g)));F('six_bought');r.push(/you paid for/.test(outText(g))&&/cake you bought/.test(outText(ch('six_red_beads','girl','Find out').win)));X('six_bought');
+ const pr=sc('goose_in_court').steps.price;r.push(!/A handful/.test(withExtra(pr)));F('gc_little');r.push(/A handful/.test(withExtra(pr)));
+ flags.clear();keep.forEach(F);return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
+T(!t.length,'report 9: '+t);
 await p.screenshot({path:`/tmp/cg_${w}.png`});console.log(w,'bad',JSON.stringify(bad))}));await b.close()})();

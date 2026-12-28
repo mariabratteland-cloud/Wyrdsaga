@@ -48,6 +48,8 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - In every invitation at the hero's home, the game first says that all the children are sleeping at Oddveig's or Grelod's. The buttons always say "Say yes to a night together" or "Say yes, and make love", and "Say no, not tonight".
 - Saying no never changes a bond.
 - `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.
+- `extra` can also have `not` (shown only when that flag is not set) and `first` (goes before the text). A choice can ask for `not_flags`. `effects.alt` gives a result another text when its flag is set.
+- The packs folktales, everyday, firstmeetings and tostehunt are corrected in `src/packs_fix.py` and `src/hunt_fix.py`. A choice that makes two people lovers must say so before it is taken.
 - "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
 - "its own effects" on an extra choice means that only the next step is borrowed.
 - If the hero asks Toste to keep away from the farm (`ta_keep_away`), he does not come there, and he asks his question by the well instead (`ta_ask`). Only the hero can open the gate again.

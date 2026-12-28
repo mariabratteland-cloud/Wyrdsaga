@@ -1,9 +1,112 @@
 WYRDSAGA: STORIES. Everyday life, file 5 of 5
 
 ======================================================================
+SCENE sleeping_dogs: Let Sleeping Dogs Lie
+adult: False, where: [hall], season: [autumn], time: [night], needs: not_flags: [sleeping_dogs_done], min_age: 0, start: hearth
+People: id: herdis, name: Herdis, gender: woman, age: 61, role: Cook. She speaks in kitchen orders.; id: orri, name: Orri, gender: man, age: 19, role: Dog keeper. He speaks very slowly around dogs.; id: kara, name: Kara, gender: woman, age: 29, role: Hired singer. She answers in short rhymes.
+
+[step hearth] 
+A hall full of hungry people watches a dog sleep. The dog lies on his side beside the hearth. His belly is round and his feet move now and then as he runs in a dream.
+Svala the cook points a long knife at him. "Wake him. Walk him. See what comes out."
+A whole smoked leg of mutton has gone from the kitchen. Orri keeps the dogs here. He says the old hound has hardly a tooth left in his head. At the far end of the hall a singer called Kara begins a song about a very fat sheep.
+Svala asks you to settle the matter before she uses the knife.
+  * Look in the hound's mouth   (roll: stat: DEX, dc: 12)
+    goes well: You lift a soft lip. The dog opens an eye and closes it again. A lump of wet oats sits where a good tooth ought to be. Orri brings you the dog's bowl. You can check what the old hound had for supper.
+      -> effects: xp: 10, next: dog
+    goes wrong: The dog shuts his gums on your thumb. Herdis frees your hand with a spoonful of broth and leads you away to wash it. Orri takes the hound out through the yard. You have to look for the missing meat in the kitchen.
+      -> effects: hp: -1, next: kitchen
+  * Ask Kara for the rest of her song   (roll: stat: CHA, dc: 12)
+    goes well: Kara makes room beside her on the bench. Her next verse tells of a sheep that climbs a ladder to escape the cook. She glances up towards the sleeping loft. Kara offers to show you where she saw the sheep go.
+      -> effects: people: [id: kara, bond: 6], next: song
+    goes wrong: Kara fits your name into a verse about a hungry flea. The whole table joins in when she sings it again. Herdis grabs your sleeve and pulls you through a low door. The cook wants you to search the kitchen instead.
+      -> effects: renown: -2, next: kitchen
+  * Follow Orri out with the dog
+    then: Orri whispers into a folded ear until the dog wakes. He lifts the old beast under the belly to help him through the door. You follow them into a yard full of wooden bowls. You can question Orri away from the cook.
+      -> effects: people: [id: orri, bond: 5], next: dog
+  * Call the dog with the whistle of the Hunt   (req: flags: [hunt_hound])
+    then: You give the soft whistle that brings the lame hound out of hiding. The old dog wakes and goes straight to Kara. She slides a greasy hand under her belt and gets up. The dog has picked up the smell of meat on the singer.
+      -> effects: xp: 15, next: song
+
+[step dog] 
+Orri puts a row of bowls beside the well. Each holds cold oats mixed with fat. "I take the fat when Herdis turns her back. The old dog needs it most." A heavy lid covers the well.
+  * Compare the fat with the kitchen scraps   (roll: stat: PER, dc: 12)
+    goes well: You find scales in the fat and a fish bone in the old dog's bowl. Herdis smells it from the length of her knife. "Cod. My good cod." She lowers the blade. The dog is clear of eating the missing mutton.
+      -> effects: people: [id: orri, bond: 10], flags: [dog_cleared; sleeping_dogs_done]
+    goes wrong: Smoke has spoiled the smell of the scraps. Herdis takes the bowl away as proof that Orri steals food. He tells you who sold her the fish fat this morning. You can bring the seller here to say what the dogs ate.
+      -> effects: people: [id: orri, bond: -5], quests_add: [Find the fish seller for Orri], flags: [sleeping_dogs_done]
+  * Lift the well lid and look down   (roll: stat: STR, dc: 12)
+    goes well: A rope hangs from the lid. You pull up a smoked leg tied in a clean cloth. Herdis stares at the knot. "Mine. I put it there to keep cool." She takes the meat inside. The cook has found the supper she hid herself.
+      -> effects: renown: 3, flags: [lost_meat; sleeping_dogs_done]
+    goes wrong: The lid slips and traps your fingers. A rope breaks underneath it and something heavy hits the water. Orri brings a lamp to the edge. You can see a cloth bundle below. You need a long hook to lift it out.
+      -> effects: hp: -2, quests_add: [Bring a hook to the well], flags: [sleeping_dogs_done]
+  * Keep Orri's secret and vouch for the dog
+    then: You tell Herdis you saw the dog eat a plain meal of oats. She studies your face and wipes the knife on her apron. Orri gathers the greasy bowls before she can look down. The old dog lives and Orri keeps his job.
+      -> effects: people: [id: orri, bond: 12], moral: honor: -1, flags: [sleeping_dogs_done]
+  * Tell Herdis about the stolen fat
+    then: Herdis counts the bowls and takes a little silver from Orri for each greasy rim. She gives you the price of a hot meal for finding the loss. Orri carries the old dog home. He must feed the pack from his own wages now.
+      -> effects: people: [id: orri, bond: -12], silver: 3, flags: [sleeping_dogs_done]
+
+[step song] 
+Kara leads you up to the sleeping loft. A greasy cloth lies on her blanket beside a sheep bone. "They pay in meat. I took my seat." She says the hall still owes her for last winter.
+  * Check how old the bone is   (roll: stat: PER, dc: 12)
+    goes well: The bone is dry under the grease. A mouse has worn deep grooves along the edge. You show Herdis the little teeth marks beside the hard ends. The cook gives the bone back. Kara has proof that this bone came from an older meal.
+      -> effects: people: [id: kara, bond: 10], moral: honor: 2, flags: [sleeping_dogs_done]
+    goes wrong: You rub the bone with a sleeve and wipe away a faint cut mark. Kara says it showed which hall gave her the joint last winter. She names the host who served it. You can find him to confirm where the bone came from.
+      -> effects: people: [id: kara, bond: -6], quests_add: [Find Kara's host from last winter], flags: [sleeping_dogs_done]
+  * Get Kara to sing her claim downstairs   (roll: stat: CHA, dc: 12)
+    goes well: Kara sings the names of every guest who ate here last winter. By the final verse the guests are calling out what each of them paid the singer. The hall keeper opens his purse. Kara receives her missing wages in front of the whole hall.
+      -> effects: renown: 3, people: [id: kara, bond: 12], flags: [sleeping_dogs_done]
+    goes wrong: Kara sings about you instead. The guests laugh until she asks them to pay what they owe. They scatter among the benches and leave you holding her empty cap. You can visit the guests separately to collect the singer's old wages.
+      -> effects: renown: -2, quests_add: [Collect Kara's wages from the guests], flags: [sleeping_dogs_done]
+  * Give the bone to the hound
+    then: The dog takes the bone between his gums and settles by the hearth. Herdis points the knife again. Kara has to come down and tell everyone where the bone came from. The dog gets a treat and Kara loses her hiding place.
+      -> effects: people: [id: orri, bond: -4; id: kara, bond: 6], flags: [sleeping_dogs_done]
+  * Hire Kara to sing until the cook finds supper
+    then: Kara takes your silver and begins a long song about a man who walks to the end of the world for a spoon. Herdis gets everyone out of her way at last. The guests stay on the benches while the cook searches in peace.
+      -> effects: silver: -5, people: [id: kara, bond: 8], flags: [sleeping_dogs_done]
+
+[step kitchen] 
+A trail of fat leads from the cutting board to a low door. Herdis keeps her hand on the latch. "That's where I keep the food for people who come late. Nobody here likes to see food kept back."
+  * Convince Herdis to open the door   (roll: stat: CHA, dc: 12)
+    goes well: You ask Herdis what happens when a traveller comes in wet after the pots are empty. She tells you at some length and lifts the latch to show you her answer. You have her leave to look through the food kept for late guests.
+      -> effects: people: [id: herdis, bond: 6], next: store
+    goes wrong: Herdis tells you the kitchen is hers to run. As she turns to push you out, the latch gives way under her elbow. The door swings wide and a bowl rolls out. You can see the hidden store but Herdis wants you gone.
+      -> effects: people: [id: herdis, bond: -6], next: store
+  * Trace the drops on the floor   (roll: stat: PER, dc: 12)
+    goes well: The drops run under the door in a narrow line. You kneel and see the corner of a greasy cloth caught under the wood. Herdis lifts the latch to free it. You can follow the trail into the small room behind the kitchen.
+      -> effects: xp: 10, next: store
+    goes wrong: A loose board tips under your knee and sends you into the door. The latch breaks and Herdis gives you a sharp tap with her spoon. A warm smell comes through the opening. You have broken your way into the food store.
+      -> effects: hp: -1, next: store
+  * Bar the kitchen and cook porridge
+    then: You slide the bar home and help Herdis stir a heavy pot of oats. She adds enough butter to quiet the first bench. By the time the last bowl comes back the dog is asleep again. Everyone gets a hot meal without the missing meat.
+      -> effects: people: [id: herdis, bond: 10], moral: mercy: 2, flags: [sleeping_dogs_done]
+  * Take the knife away and leave
+    then: You take the knife by the handle while Herdis lifts a pot. She calls after you with a list of things she still needs to cut. Orri gets the old dog out through the yard. The hound is safe and Herdis wants her knife back.
+      -> effects: people: [id: herdis, bond: -10], gear_add: [Long kitchen knife], flags: [sleeping_dogs_done]
+
+[step store] 
+An empty hook swings above a pile of blankets. A thin lad from the road sits there eating cold slices from a bowl. "I gave him those," Herdis says. "I put the rest somewhere cold."
+  * Help her remember by tracing her morning   (roll: stat: WIS, dc: 12)
+    goes well: You ask where she went after she filled the water buckets. Herdis shuts her eyes. Then she runs outside and comes back with a wet cloth wrapped round the missing joint. She finds the meat where she left it in the well.
+      -> effects: people: [id: herdis, bond: 12], flags: [well_supper; sleeping_dogs_done]
+    goes wrong: Herdis mixes up the morning with yesterday and sends you to an empty salt tub. The guests start pounding their spoons on the table. She names the well and the north wall next. You can continue the search outside while she serves the soup.
+      -> effects: people: [id: herdis, bond: -4], quests_add: [Check the cold places around the hall], flags: [sleeping_dogs_done]
+  * Carry the spare food out to the tables   (roll: stat: STR, dc: 12)
+    goes well: You lift the heavy chest of flat bread and dried fish onto your back. The guests cheer when you set it down. Herdis keeps a small bowl behind for the lad. The hall eats its fill and leaves little for travellers tonight.
+      -> effects: renown: 2, people: [id: herdis, bond: -5], flags: [sleeping_dogs_done]
+    goes wrong: The chest tips against a tub of water. You bruise your knee trying to catch it. Herdis saves the dried fish but the bread falls apart in her hands. She can feed the hall if you bring dry loaves from the nearest farm.
+      -> effects: hp: -2, quests_add: [Replace the hall's wet bread], flags: [sleeping_dogs_done]
+  * Ask the lad to tell Orri what he saw
+    then: The lad takes his bowl to the hearth. He tells Orri that the dog slept through every slice Herdis cut for him. Orri lays his coat over the old hound. The dog has a witness and the guests know where some of their supper went.
+      -> effects: people: [id: orri, bond: 10; id: herdis, bond: -3], flags: [sleeping_dogs_done]
+  * Guard the store for late travellers
+    then: You sit against the door with your feet planted on the kitchen floor. Herdis serves thin soup until the guests go to bed. Near midnight a wet family comes in off the road. The food you kept back gives them a full meal.
+      -> effects: moral: mercy: 3, people: [id: herdis, bond: 8], flags: [sleeping_dogs_done]
+
+======================================================================
 SCENE the_first_wake: The First Wake
 adult: False, where: [coast], season: [spring], time: [day], needs: not_flags: [the_first_wake_done], min_age: 0, start: beach
-People: id: aud, name: Aud, gender: woman, age: 48, role: Shipwright. She speaks in the names of tools.; id: hauk, name: Hauk, gender: man, age: 23, role: Woodcarver. He speaks in a low voice and seldom repeats himself.; id: gro, name: Gro, gender: woman, age: 57, role: Fish trader. She asks what each delay costs.
+People: id: hallbjorg, name: Hallbjorg, gender: woman, age: 48, role: Shipwright. She speaks in the names of tools.; id: hauk, name: Hauk, gender: man, age: 23, role: Woodcarver. He speaks in a low voice and seldom repeats himself.; id: gro, name: Gro, gender: woman, age: 57, role: Fish trader. She asks what each delay costs.
 
 [step beach] 
 The whole village has come down to the beach to see a new fishing boat go into the water. Children carry round logs to lay under the keel. The cook has brought a pot of fish stew. Even the dogs have clean coats.
@@ -12,62 +115,62 @@ You put a hand on the smooth wood. From somewhere underneath comes a man's quiet
 "When she says pull, please don't."
 Aud lifts her arm.
   * Call a halt loud enough for the whole beach   (roll: stat: CHA, dc: 12)
-    goes well: Your call carries over the cook's welcome. Hands drop from the ropes all along the beach. Aud lowers her arm and sends the children back to the stew. The boat stays on its blocks while you look for the man underneath.
+    goes well: Your call carries over the cook's welcome. Hands drop from the ropes all along the beach. Hallbjorg lowers her arm and sends the children back to the stew. The boat stays on its blocks while you look for the man underneath.
       -> effects: renown: 2, next: keel
-    goes wrong: The dogs start barking at your shout. Aud mistakes the noise for a cheer and drops her arm. The rope burns your palms as the boat rolls forward. A young man crawls clear with a mallet. Gro is afloat before the crew can stop her.
+    goes wrong: The dogs start barking at your shout. Hallbjorg mistakes the noise for a cheer and drops her arm. The rope burns your palms as the boat rolls forward. A young man crawls clear with a mallet. Gro is afloat before the crew can stop her.
       -> effects: hp: -2, next: surf
   * Jam a log across the track   (roll: stat: STR, dc: 12)
-    goes well: You roll a log across the others and stand back. The bow moves the width of a hand and stops. Aud orders the crew to hold the ropes tight. You have room to crawl under the bow without the boat moving.
+    goes well: You roll a log across the others and stand back. The bow moves the width of a hand and stops. Hallbjorg orders the crew to hold the ropes tight. You have room to crawl under the bow without the boat moving.
       -> effects: xp: 10, next: keel
-    goes wrong: The log spins out and catches your shin. A young man rolls clear from under the boat with a wooden mallet in his hand. The crew pulls hard before Aud can stop them. The boat goes into the water with Gro still aboard.
+    goes wrong: The log spins out and catches your shin. A young man rolls clear from under the boat with a wooden mallet in his hand. The crew pulls hard before Hallbjorg can stop them. The boat goes into the water with Gro still aboard.
       -> effects: hp: -2, next: surf
   * Drop down to see who spoke
-    then: A young man lies flat in the sand holding a mallet against the keel. He looks straight at you and asks for a wedge. Aud sees your legs sticking out and stops the crew. You can speak to him under the boat.
+    then: A young man lies flat in the sand holding a mallet against the keel. He looks straight at you and asks for a wedge. Hallbjorg sees your legs sticking out and stops the crew. You can speak to him under the boat.
       -> effects: moral: courage: 1, next: keel
   * Let the rope go and pull the man clear
     then: You catch a wool sleeve and haul the young man out on his back. His mallet comes with him and lands between your boots. The boat rolls past on the logs. Both of you are safe on the beach as Gro floats away.
       -> effects: xp: 10, next: surf
 
 [step keel] 
-Hauk the carver shows you a strip of oak under the bow. He has cut the names of every hand who built the boat along it. "Aud wants this planed smooth. I want it where people can see it."
+Hauk the carver shows you a strip of oak under the bow. He has cut the names of every hand who built the boat along it. "Hallbjorg wants this planed smooth. I want it where people can see it."
   * Remove the strip without splitting it   (roll: stat: DEX, dc: 12)
     goes well: You ease each peg loose with the thin end of a wedge. Hauk catches the strip as it drops. A row of clean little names runs from end to end. You can carry the wood up the beach for the builders to see.
       -> effects: people: [id: hauk, bond: 8], next: board
     goes wrong: A peg snaps and the strip splits down the middle. A sharp end cuts your hand. Hauk binds the pieces together with a strip of cloth and carries them up the beach. The builders can still read most of the names on the board.
       -> effects: hp: -1, next: board
-  * Bring Aud down to read the names   (roll: stat: CHA, dc: 12)
-    goes well: Aud gets down on her elbows and reads the line in silence. Her thumb stops at a name near the end. "My mother. She taught us the curve." She helps Hauk lift the board free. The builders can show their work to the whole beach.
-      -> effects: people: [id: aud, bond: 5], next: board
-    goes wrong: Aud orders you to fetch a plane and starts knocking the strip loose herself. Hauk takes the far end before it hits the sand. He carries it up the beach. Aud has given the builders their board and refuses to hear them out.
-      -> effects: people: [id: aud, bond: -6], next: board
+  * Bring Hallbjorg down to read the names   (roll: stat: CHA, dc: 12)
+    goes well: Hallbjorg gets down on her elbows and reads the line in silence. Her thumb stops at a name near the end. "My mother. She taught us the curve." She helps Hauk lift the board free. The builders can show their work to the whole beach.
+      -> effects: people: [id: hallbjorg, bond: 5], next: board
+    goes wrong: Hallbjorg orders you to fetch a plane and starts knocking the strip loose herself. Hauk takes the far end before it hits the sand. He carries it up the beach. Hallbjorg has given the builders their board and refuses to hear them out.
+      -> effects: people: [id: hallbjorg, bond: -6], next: board
   * Go straight to Gro with Hauk's claim
     then: Gro looks over the side of the boat when you call. "Bring it up here so we can all see what I paid for." Hauk works the strip loose and carries it up the beach. The buyer has asked to see the names herself.
       -> effects: people: [id: hauk, bond: -3], next: board
   * Make a copy of the names in soft clay
-    then: You press wet clay along the letters in short pieces. Hauk turns the marks round for you on a smooth board and cuts them again in the right order. He takes his copy up the beach. The crew has a record Aud cannot plane away.
+    then: You press wet clay along the letters in short pieces. Hauk turns the marks round for you on a smooth board and cuts them again in the right order. He takes his copy up the beach. The crew has a record Hallbjorg cannot plane away.
       -> effects: xp: 10, next: board
 
 [step surf] 
-Gro waves both arms in the shallows. Water rises round her ankles. Hauk looks at the mallet in his hand. "The drain hole. I took the plug out to tap it smooth." The plug lies on the beach.
+Gro waves both arms in the shallows. Water rises round her ankles. Hauk reaches for his mallet. "The drain hole. I took the plug out to tap it smooth." The plug lies on the beach.
   * Swim out with the plug   (roll: stat: CON, dc: 12)
     goes well: You carry the plug in your teeth and catch a rope hanging over the side. Gro hauls you in by the shoulders. Water sloshes over the floorboards as she takes the plug. You reach the leaking boat before it leaves the shallows.
       -> effects: hp: -1, next: boat
-    goes wrong: Cold water takes your breath and the plug slips out of your mouth. Hauk drags you back to shore while Aud throws a line to Gro. She catches it and ties it fast. The crew can pull her in from the beach.
+    goes wrong: Cold water takes your breath and the plug slips out of your mouth. Hauk drags you back to shore while Hallbjorg throws a line to Gro. She catches it and ties it fast. The crew can pull her in from the beach.
       -> effects: hp: -3, next: rope
   * Cast a line over the bow   (roll: stat: DEX, dc: 12)
-    goes well: The loop drops over the high bow and catches under a wooden peg. Gro takes a turn round the mast to hold it fast. Aud hands the line down the beach. The crew has a rope on the boat before the current can take her.
+    goes well: The loop drops over the high bow and catches under a wooden peg. Gro takes a turn round the mast to hold it fast. Hallbjorg hands the line down the beach. The crew has a rope on the boat before the current can take her.
       -> effects: xp: 10, next: rope
     goes wrong: The line lands well short. You pay a man in a little fishing boat to row you out with the plug. Gro leans over the side to pull you aboard. You reach the boat after spending silver meant for a dry crossing.
       -> effects: silver: -3, next: boat
   * Send Hauk after a rescue rope
-    then: Hauk drops his mallet and runs into the shallows with a coil over his head. Gro catches the end he throws and makes it fast. Aud calls the builders down to the water. The crew can pull the leaking boat back to shore.
+    then: Hauk drops his mallet and runs into the shallows with a coil over his head. Gro catches the end he throws and makes it fast. Hallbjorg calls the builders down to the water. The crew can pull the leaking boat back to shore.
       -> effects: people: [id: hauk, bond: 5], next: rope
   * Wade out along the sandbar with the plug
     then: You follow a pale strip of sand under the water until the boat comes close enough to touch. A shell cuts your heel as you climb over the side. Gro takes the plug from your hand. You are aboard with the piece that stops the leak.
       -> effects: hp: -1, next: boat
 
 [step board] 
-The builders gather round Hauk's board by the stew pot. The last space is blank. The cook turns the wood over. "Fed you every day since the snow went. Where do I go?"
+Hauk taps the drain plug back into the boat before he does anything else. Then the builders gather round his board by the stew pot. The last space is blank. The cook turns the wood over. "Fed you every day since the snow went. Where do I go?"
   * Fit the missing trades into the space   (roll: stat: INT, dc: 12)
     goes well: You group the names under a cooking pot, a hammer and a sail. Hauk cuts the little signs in the wood while the cook names everyone who kept the yard fed. The builders hang a record of the whole crew above the yard gate.
       -> effects: renown: 4, flags: [crew_board; the_first_wake_done]
@@ -82,8 +185,8 @@ The builders gather round Hauk's board by the stew pot. The last space is blank.
     then: Hauk cuts a steaming bowl into the wood and hands the cook his knife to add a name. The cook gives you a spoon with a little boat on the handle. The kitchen gets a place beside the people who shaped the hull.
       -> effects: gear_add: [Carved stew spoon], people: [id: hauk, bond: 6], flags: [the_first_wake_done]
   * Carry the board to the yard gate
-    then: You fix the board above the gate where every buyer must walk under it. Aud comes up the beach with a plane, looks at the crowd and puts it down. The names of the builders stay where the whole village can read them.
-      -> effects: people: [id: aud, bond: -8; id: hauk, bond: 10], flags: [the_first_wake_done]
+    then: You fix the board above the gate where every buyer must walk under it. Hallbjorg comes up the beach with a plane, looks at the crowd and puts it down. The names of the builders stay where the whole village can read them.
+      -> effects: people: [id: hallbjorg, bond: -8; id: hauk, bond: 10], flags: [the_first_wake_done]
 
 [step boat] 
 Gro drives the plug home with the heel of her shoe. The leak stops. A basket of iron hooks drags at a net caught under the side. Gro points at a dark line of water beyond the sandbar.
@@ -105,22 +208,22 @@ Gro drives the plug home with the heel of her shoe. The leak stops. A basket of 
       -> effects: xp: 10, people: [id: gro, bond: 6], flags: [the_first_wake_done]
 
 [step rope] 
-The line draws tight. Hauk stands inside a loose loop on the sand. Aud calls for a hard pull. The tide is taking the boat sideways towards a row of sharp rocks.
+The line begins to run out. Hauk stands inside a loose loop on the sand. Hallbjorg calls for a hard pull. The tide is taking the boat sideways towards a row of sharp rocks.
   * Drag Hauk clear before the line snaps tight   (roll: stat: DEX, dc: 12)
-    goes well: You catch Hauk under the arms and roll him clear. The loop closes on his wooden mallet and breaks the handle clean through. Aud leads the crew away from the rocks. Hauk walks away whole and the boat comes back to the beach.
+    goes well: You catch Hauk under the arms and roll him clear. The loop closes on his wooden mallet and breaks the handle clean through. Hallbjorg leads the crew away from the rocks. Hauk walks away whole and the boat comes back to the beach.
       -> effects: people: [id: hauk, bond: 15], moral: courage: 2, flags: [the_first_wake_done]
-    goes wrong: You get a hand under the line but it takes Hauk by the ankle and burns your palm. Aud cuts him loose and the crew hauls the boat in on the long end. Hauk needs someone to set his ankle before he can stand.
+    goes wrong: You get a hand under the line but it takes Hauk by the ankle and burns your palm. Hallbjorg cuts him loose and the crew hauls the boat in on the long end. Hauk needs someone to set his ankle before he can stand.
       -> effects: hp: -3, quests_add: [Take Hauk to a bone setter], flags: [the_first_wake_done]
   * Call the pull to the rhythm of the waves   (roll: stat: WIS, dc: 12)
     goes well: You call for slack as the water draws back. Hauk hears you and steps over the loose rope. The next wave lifts the boat and the whole beach pulls together. Gro steps onto dry sand with her basket still on her arm.
       -> effects: people: [id: gro, bond: 12], renown: 4, flags: [the_first_wake_done]
-    goes wrong: Your call comes too late. Hauk jumps free but the line knocks you flat. The bow strikes a rock before the crew can pull the boat round. Gro brings her ashore with a split plank. You can help Aud mend the damage before morning.
-      -> effects: hp: -2, quests_add: [Help Aud patch the bow], flags: [the_first_wake_done]
+    goes wrong: Your call comes too late. Hauk jumps free but the line knocks you flat. The bow strikes a rock before the crew can pull the boat round. Gro brings her ashore with a split plank. You can help Hallbjorg mend the damage before morning.
+      -> effects: hp: -2, quests_add: [Help Hallbjorg patch the bow], flags: [the_first_wake_done]
   * Cut the loop and let the boat drift
     then: The rope falls away from Hauk's feet. Gro gets an oar against the nearest rock and pushes out into deeper water. A fishing crew goes after her in a smaller boat. Hauk is safe but the crew has lost its hold on the boat.
       -> effects: people: [id: hauk, bond: 10; id: gro, bond: -12], flags: [the_first_wake_done]
   * Order everyone to walk the line down the beach
     then: The crew walks towards the water and the loop falls loose. Hauk kicks it clear and takes a place at the end. You lead them past the rocks to a sheltered stretch of sand. The builders bring the boat in at a safer landing.
-      -> effects: renown: 2, people: [id: aud, bond: 8], flags: [the_first_wake_done]
+      -> effects: renown: 2, people: [id: hallbjorg, bond: 8], flags: [the_first_wake_done]
 
 === END OF FILE everyday-5.txt

@@ -6,4 +6,10 @@ const r=await p.evaluate(()=>{const q=x=>document.querySelector(x),bad=[],ends={
    if(q('#n'))q('#n').click();else if(q('#a')){n++;if(q('#x')&&!flags.has('th_end'))q('#x').click();else break}else{const c=[...document.querySelectorAll('[data-i]')];if(!c.length){bad.push('stuck '+S.id+'.'+S.k);break}c[Math.floor(Math.random()*c.length)].click()}}
   const e=g?'grave '+n:flags.has('th_end')?'hunt end':'hunt stopped at '+S.id;ends[e]=(ends[e]||0)+1}
  const all=P.filter(x=>/tostehunt|tostegrave/.test(x.pack)).flatMap(x=>x.scenes.flatMap(s=>Object.keys(s.steps).map(k=>s.id+'.'+k)));return{runs,bad:[...new Set(bad)].slice(0,9),ends,miss:all.filter(x=>!seen.has(x)),texts:[...texts]}});
-console.log(w,JSON.stringify(r),er)}));await b.close()})();
+/* and the short stories: every scene of the folktales, everyday life, first meetings, love and many lovers, for women and men */
+const r2=await p.evaluate(()=>{const q=x=>document.querySelector(x),bad=[],seen=new Set(),ends=new Set(),PK=['folktales','everyday','firstmeetings','love','manylovers'];const t0=Date.now();let runs=0;
+ while(Date.now()-t0<30000){runs++;for(const pk of P.filter(x=>PK.includes(x.pack)))for(const s of pk.scenes){H.f=runs%2?'wa':'ma';H.hp=maxhp();H.silver=60;if(runs%3===0)flags.clear();else for(const f of['brim_paid','hunt_hound','fair_weights','grim_guest','safe_channel'])flags.add(f);home();list(pk);scene(s);
+  for(let i=0;i<200&&S;i++){seen.add(S.id+'.'+S.k);const m=q('#m')?q('#m').innerText:document.body.innerText;if(/undefined|NaN|\{|@@|\[object/.test(m)){bad.push('text '+S.id+'.'+S.k);break}
+   if(q('#n'))q('#n').click();else if(q('#a')){ends.add(S.id);break}else{const c=[...document.querySelectorAll('[data-i]')];if(!c.length){bad.push('stuck '+S.id+'.'+S.k);break}c[Math.floor(Math.random()*c.length)].click()}}}}
+ const all=P.filter(x=>PK.includes(x.pack)).flatMap(x=>x.scenes);return{runs,bad:[...new Set(bad)].slice(0,9),noend:all.filter(s=>!ends.has(s.id)).map(s=>s.id),miss:all.flatMap(s=>Object.keys(s.steps).map(k=>s.id+'.'+k)).filter(x=>!seen.has(x))}});
+console.log(w,JSON.stringify(r),JSON.stringify(r2),er)}));await b.close()})();
