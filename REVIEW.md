@@ -161,3 +161,4 @@ Fixed 28 December (the Monday list: the rest of the Friday, Saturday, Tuesday, W
 - Creator: late backgrounds and beginnings never replace a choice, own words, or another gender, age or story. New ordinary heroes start at 20 at most (`computeStats()`); administrator mode is free on purpose, and old heroes are not lowered.
 - On the start screen the menu hides difficulty, cheats and saving.
 - "Thing" is the assembly only with a capital letter or in words like "the spring thing". A new place without a picture shows the plain banner; the same place keeps its picture on purpose.
+- Whole code read again on 28 December: women's name lists no longer hold men's names (`FOLK_NAMES`); intimate scenes are only mentioned everywhere in the rules; the cheat "Valhalla's glory" stores the natural level first (`xpRaw`), so foes never grow from a cheat.
