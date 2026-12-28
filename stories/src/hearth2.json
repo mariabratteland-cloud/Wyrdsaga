@@ -1,0 +1,4603 @@
+{
+ "pack": "hearth",
+ "version": 2,
+ "talks": {
+  "vigdis": {
+   "p": {
+    "id": "vigdis",
+    "name": "Vigdis Bluehand",
+    "gender": "woman",
+    "age": 36,
+    "being": "human",
+    "role": "Dyes wool by the village well. She says exactly what she wants.",
+    "wish": "See fine blue cloth on people who cannot buy it.",
+    "flaw": "Promises the same thing to too many people.",
+    "pic": "a6_4"
+   },
+   "where": [
+    {
+     "at": "well",
+     "part": "day",
+     "needs": {
+      "flags": [
+       "ho_vigdis1_done"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "part": "evening",
+     "needs": {
+      "flags": [
+       "ho_vigdis1_done"
+      ],
+      "bond": {
+       "vigdis": 25
+      },
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "part": "evening",
+     "needs": {
+      "married": "vigdis"
+     }
+    }
+   ],
+   "greet": [
+    {
+     "text": "Vigdis is washing a length of new wool. She takes her hands out of the water when she sees you. \"There you are. I'd offer you a hand but we'd have to go about together until I could get the colour off.\"",
+     "needs": {}
+    },
+    {
+     "text": "Vigdis moves her basket off the bench. \"Sit beside me. I need a friend to tell me if this looks expensive. Don't tell me it's pretty. I know it's pretty. I need it to look like a cow and half a field.\"",
+     "needs": {
+      "flags": [
+       "ho_vigdis_friend"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Vigdis comes straight over to you and stops a little short. \"I was going to put my arms round you. Then I remembered my hands.\" She holds out two bright yellow palms. \"Are you particularly fond of what you're wearing?\"",
+     "needs": {
+      "flags": [
+       "ho_vigdis_love"
+      ],
+      "not_flags": [
+       "ho_engaged",
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Vigdis is muttering names to herself. \"People who ought to sit together at our wedding,\" she explains. \"On the other hand I've got the ones who ought to be kept apart.\" She looks at the fingers on both hands. \"Have you got a spare hand?\"",
+     "needs": {
+      "flags": [
+       "ho_with_vigdis"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Your wife is trying to get a knot out of a length of thread. \"I'm very pleased to see you,\" she says. \"Partly for the usual reasons and partly because you've got much better nails than I have. Give me your smallest finger.\"",
+     "needs": {
+      "married": "vigdis"
+     }
+    }
+   ],
+   "more": "Vigdis lays her work across her knees. \"Go on, then. I can do the straight bits without looking.\"",
+   "topics": [
+    {
+     "id": "vd_trade",
+     "t": "Ask how she learned to make blue",
+     "text": "\"Woad,\" says Vigdis. \"It's a plant. You work the leaves into balls and let them dry. There's rather a lot to do after that, but the good bit is when the wool comes out yellow. You hold it up in the air and it goes blue. People who have paid you for blue are always very glad when that happens.\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_first",
+     "t": "Ask what she dyed first",
+     "text": "\"My mother's best white head cloth. I was going to give it a blue edge. I dropped the whole thing in.\" She spreads her hands. \"She wore it to the well. By the time she came home she'd taken orders for six more. I did every one of them by dropping it in from the same height.\"",
+     "repeat": false,
+     "needs": {
+      "heard": [
+       "vd_trade"
+      ],
+      "bond": {
+       "vigdis": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_mother",
+     "t": "Ask why Rannveig keeps old clothes",
+     "text": "\"She can tell you who owned a bit of cloth by the way the edge is turned. I once took an old sleeve apart and she said, 'Oh, there's my sister's hand.' I looked for a hand.\" Vigdis laughs. \"She meant the stitches. I put it back together as well as I could.\"",
+     "repeat": false,
+     "needs": {
+      "facts": [
+       "blue_lining"
+      ],
+      "flags": [
+       "ho_vigdis2_done"
+      ],
+      "not_flags": [
+       "ho_rannveig_done"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_red",
+     "t": "Ask who ought to keep the new red cloak",
+     "text": "\"Mother says I can have it as soon as I pay for the wool. I've told her she can have it as soon as she pays me for the dye. So far we each own a side. I'm very glad she hasn't asked for the bit that keeps the rain off.\"",
+     "repeat": false,
+     "needs": {
+      "flags": [
+       "ho_red"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 7
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_winter",
+     "t": "Ask why her sleeves are wet in the cold",
+     "text": "\"I keep saying I'll wear the short ones to work. Then the wind gets up my arms and I change my mind.\" She gives a cuff a sharp tap against the bench. A little piece of ice falls out. \"I can tell when it's time to go indoors. I start to hear myself coming.\"",
+     "repeat": false,
+     "needs": {
+      "season": "winter"
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_fire",
+     "t": "Offer her the place by the hearth",
+     "text": "\"I'm comfortable here,\" she says. She is sitting so close to the fire that steam comes off her skirt. \"If I move nearer I'll have to be turned over at least once.\" She pats the space beside her. \"Come and tell me which of these chairs your aunt never lets anybody sit in.\"",
+     "repeat": false,
+     "needs": {
+      "at": "home",
+      "part": "evening",
+      "bond": {
+       "vigdis": 25
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_wed",
+     "t": "Ask what she wants you to wear",
+     "text": "\"Something I can find in a crowd. Once when we went to market Mother spent half the morning following a stranger in a brown cloak. I had a lovely time.\" She touches your sleeve. \"And something you like. I'd rather see you at our wedding than somebody you think Mother would like better.\"",
+     "repeat": false,
+     "needs": {
+      "flags": [
+       "ho_with_vigdis"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "vd_home",
+     "t": "Ask what she likes best about being married",
+     "text": "\"Having somebody to tell when I get a good price. I used to come home and tell the door. Now I come home and cross the yard as fast as I can because by then I've thought of exactly how to tell you.\" She leans close. \"Ask me what I got for the yellow.\"",
+     "repeat": false,
+     "needs": {
+      "married": "vigdis"
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "vigdis",
+        "bond": 8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "aslak": {
+   "p": {
+    "id": "aslak",
+    "name": "Aslak Fairweather",
+    "gender": "man",
+    "age": 29,
+    "being": "human",
+    "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+    "wish": "Make a song that outlives the man who paid for it.",
+    "flaw": "Cannot resist a good line even when it hurts someone.",
+    "pic": "a2_4"
+   },
+   "where": [
+    {
+     "at": "harbour",
+     "part": "day",
+     "needs": {
+      "flags": [
+       "ho_aslak1_done"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "part": "evening",
+     "needs": {
+      "flags": [
+       "ho_aslak1_done"
+      ],
+      "bond": {
+       "aslak": 25
+      },
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "part": "evening",
+     "needs": {
+      "married": "aslak"
+     }
+    }
+   ],
+   "greet": [
+    {
+     "text": "Aslak sees you coming and takes a good look at the ground round his feet. \"All clear,\" he says. \"You can come over here without having to save my life. I should very much like to know what we talk about when you haven't just done that.\"",
+     "needs": {}
+    },
+    {
+     "text": "Aslak waves you over. \"A friend of mine has just told me I'm getting a little full of myself. I should like another friend to tell me that the first one was wrong. Will you do it for a piece of cheese?\"",
+     "needs": {
+      "flags": [
+       "ho_aslak_friend"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Aslak looks over your shoulder. \"I was wondering how many people would notice if I told you I loved you right here.\" He has spoken quite clearly. Somewhere behind you a man clears his throat. \"Well,\" says Aslak. \"There's one.\"",
+     "needs": {
+      "flags": [
+       "ho_aslak_love"
+      ],
+      "not_flags": [
+       "ho_engaged",
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Aslak is saying your name very slowly. \"I'm trying to work out how to get both our names into a wedding song. I can do it if we leave mine out.\" He grins at you. \"I'll be the handsome fellow in the second verse.\"",
+     "needs": {
+      "flags": [
+       "ho_with_aslak"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "text": "Your husband has got a splinter under a nail. \"I could have got it out myself. Then I thought how nice it would be to have somebody to make a fuss over me.\" He holds up the finger. \"Don't spare the kind words. It's a very bad one.\"",
+     "needs": {
+      "married": "aslak"
+     }
+    }
+   ],
+   "more": "Aslak gives you his whole attention. You can tell because he has stopped moving his hands.",
+   "topics": [
+    {
+     "id": "as_call",
+     "t": "Ask what he can sell without saying a word",
+     "text": "Aslak holds up an imaginary bowl. He looks inside it. He looks at you. He puts a hand over the top and looks round to see if anybody else has noticed. You ask what's in it. \"There you are,\" he says. \"You'd have bought that bowl.\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_coat",
+     "t": "Ask who owns the green coat",
+     "text": "\"Vemund. I put it on when I need to look as if I know what I'm doing. He used to wear it when he went to sing at the high table.\" Aslak looks down at his hands. \"I asked him once if he thought I'd ever be that good. He took it off and gave it to me.\"",
+     "repeat": false,
+     "needs": {
+      "heard": [
+       "as_call"
+      ],
+      "bond": {
+       "aslak": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_verse",
+     "t": "Ask how he remembers the new verse about Dagrun",
+     "text": "\"I set a pail by the door. Every time I walk into it I sing the new verse.\" He lifts the edge of his coat and shows you a row of bruises on his shin. \"I know it very well now. I ought to move the pail.\"",
+     "repeat": false,
+     "needs": {
+      "flags": [
+       "ho_verse"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_day",
+     "t": "Ask when he first wanted to kiss you",
+     "text": "\"You were telling me something about the price of fish. I remember thinking, if I lean a little closer will that person stop telling me about the price of fish?\" He moves closer. \"I've been wondering what it costs these days. Have you heard?\"",
+     "repeat": false,
+     "needs": {
+      "flags": [
+       "ho_aslak_love"
+      ],
+      "not_flags": [
+       "ho_engaged",
+       "ho_married"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_ice",
+     "t": "Ask how he earns his keep when the bay freezes",
+     "text": "\"I teach people songs. They come to me because they want to sing something new at the winter feast. I have to remember who sits in which house or the whole bench gets up to sing the same thing. It was a very short feast last year.\"",
+     "repeat": false,
+     "needs": {
+      "season": "winter"
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_embers",
+     "t": "Ask why he always sits on the end of the bench",
+     "text": "\"At home I had to be near the door so I could go out and see who was coming. If it was somebody with a good story I brought them in. If it was somebody wanting money I went out the other way.\" He shifts along. \"Here I can sit where I like.\"",
+     "repeat": false,
+     "needs": {
+      "at": "home",
+      "part": "evening",
+      "bond": {
+       "aslak": 25
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_run",
+     "t": "Ask how fast his family can run",
+     "text": "\"Is this about the race to the hall at our wedding? My uncle has been up to look at the ground. He says if we start just below the big ash he can get there ahead of Bergny.\" Aslak lowers his voice. \"He means if we start now.\"",
+     "repeat": false,
+     "needs": {
+      "flags": [
+       "ho_with_aslak"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "as_home",
+     "t": "Ask what he tells people about married life",
+     "text": "\"I tell them about that first morning I woke up beside you and you put your hand on my face.\" He puts a hand over his own mouth. \"I leave out the bit where you said it was too early to be trying to find a word that goes with butter.\"",
+     "repeat": false,
+     "needs": {
+      "married": "aslak"
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "aslak",
+        "bond": 8
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "facts": {
+  "blue_lining": "Rannveig lent her wedding cloak to women who could not afford one. Their names are sewn inside the lining.",
+  "lost_verse": "Vemund lost his seat at the jarl's table for refusing to sing a lie about a drowning. Ask him who brought the crew home.",
+  "split_pin": "The bronze pin in the shared cloak has a split near its point. It leaves two holes in the cloth.",
+  "salt_cut": "A cut in the old sea wall lets salt water reach the lower vegetable beds at high tide.",
+  "bone_clasp": "Grani's new belt pouch shuts with a white bone clasp shaped like a fish. The tail came off at the shore."
+ },
+ "scenes": [
+  {
+   "id": "ho_vigdis1",
+   "title": "Head First into the Well",
+   "label": "See why people are running from the well",
+   "k": "adv",
+   "at": "well",
+   "who": "vigdis",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_vigdis1_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    },
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    }
+   ],
+   "start": "pole",
+   "steps": {
+    "pole": {
+     "text": "There is something wrong with the well. The long pole that usually lifts the bucket out of the water is standing straight up in the air. A pair of wet boots sticks out over the edge of the well. Grelod is holding on to the boots.\n\n\"Get hold of her!\" she shouts. \"I've got the boots all right. She's coming out of them!\"\n\nYou look down. The woman has both hands round the bucket rope. The bucket has tipped over and come down over her head. From inside the bucket a very clear voice says, \"If anybody is thinking of fetching the smith, he's gone to fetch me.\"\n\n\"That's Vigdis Bluehand,\" says Grelod. \"She dyes wool. She came to draw water and the pin came out of the pole.\"\n\nOne of the boots comes off in Grelod's hand.",
+     "choices": [
+      {
+       "t": "Reach down and pull Vigdis up by her belt",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You get your hand through the back of her belt. Grelod lets go of the other boot and takes hold of your belt to keep you from falling in. Between you, you get Vigdis up over the edge and down on the grass.\n\n\"You can let go now,\" says Vigdis. You do. She takes the bucket off her head. \"I meant you, Grelod. Look at the poor thing's face.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "Her belt breaks. You hit your ribs on the edge of the well and Vigdis goes down into the water. For a terrible moment you can see only the bottom of the bucket.\n\nThen she comes up without it. \"Put your foot down here!\" she calls. She climbs up you with great skill. When she gets out she looks at the marks on your ribs. \"Oh, I did that last bit with my knee.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "hp": -3
+        },
+        "next": "yard"
+       }
+      },
+      {
+       "t": "Get the loose end of the rope round the post",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You get a turn of rope round the post just before the other boot comes off. Vigdis hangs quite still. You tell her what you have done.\n\n\"Good,\" she says from inside the bucket. \"I shall stand on the stones and walk up backwards. You take in the rope.\" It works beautifully. At the top she sits down beside the well and asks if the earth is going round for you too.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "You throw the rope round the post and catch the corner of Grelod's stall. The whole thing comes forward. You have to sit on it to keep the rope tight while Vigdis climbs out.\n\nGrelod looks under you. \"Those were my best peas.\" You pay her for them. \"Never mind,\" says Vigdis, taking the bucket off. \"I've got a very good way of getting green out of wool.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "silver": -2
+        },
+        "next": "yard"
+       }
+      },
+      {
+       "t": "Tell Grelod to hold your legs and go down after the bucket",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grelod sits on your legs. You hang down far enough to get your fingers under the rim and lift. A red face appears, with a very wet plait stuck across the mouth.\n\n\"Hello,\" says Vigdis through it. Now she can see where to put her feet. She gets a knee into a gap between the stones and climbs out. You are still hanging there when she asks Grelod if she means to keep you. They each take a leg and haul you out.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "xp": 10
+        },
+        "next": "yard"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "yard": {
+     "text": "You and Vigdis sit against the back of Grelod's stall. Grelod is at the well, telling people to stand back until the smith comes. Nobody is trying to get near it.\n\n\"Look at my hands,\" says Vigdis. They are dark blue up to the wrists. \"I had them in the dye when I heard the pole go. I ran out and grabbed the bucket rope. Then the pole tipped and I went in head first.\"\n\nShe takes a wet blue hand off your sleeve. There is a very good mark of it on the wool. She turns your arm over. There is another one on the other side.\n\n\"You live up at Bergny's, don't you? That woman can tell who dyed a piece of wool from the other end of a field. If you go home like this she'll want to know exactly where else I've had my hands.\" She looks at you. \"What shall we tell her?\"",
+     "choices": [
+      {
+       "t": "Tell her you would like to keep the marks",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigdis looks at the marks again. \"Then let me do it properly.\" She puts her fingers together and makes a neat row of little blue leaves along your cuff with the edge of her thumb.\n\n\"Bring it to my yard by the well if it comes out in the wash,\" she says. \"Bring it if it doesn't. I'd quite like to see how it turns out.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_print",
+          "ho_vigdis1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give her a hand with the wet boots",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hold a boot upside down. Out comes a small wooden spoon. \"Oh, there's the other one,\" says Vigdis. She reaches into the other boot and produces its fellow.\n\n\"I have to taste what I'm cooking and measure what goes into the dye. I keep the spoons in different boots so I know which is which.\" She looks from one to the other. \"I think I'll have bread.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "xp": 5,
+         "flags": [
+          "ho_vigdis1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask why she tried to stop the pole",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She points to the other side of the well. You can see a low seat there, just where the heavy end of the pole came down. \"Grelod usually sits there to shell peas. I couldn't see whether she was there.\"\n\nGrelod is standing just behind you. She takes off her dry shawl and puts it round Vigdis. \"Next time,\" she says into her ear, \"just call my name.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 11
+          }
+         ],
+         "xp": 5,
+         "flags": [
+          "ho_vigdis1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    }
+   }
+  },
+  {
+   "id": "ho_vigdis2",
+   "title": "The Cloak with Many Owners",
+   "label": "Help Vigdis shut the dye yard",
+   "k": "exp",
+   "at": "well",
+   "who": "vigdis",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_vigdis1_done"
+    ],
+    "not_flags": [
+     "ho_vigdis2_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "vigdis": 15
+    }
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "pins",
+   "steps": {
+    "pins": {
+     "text": "Vigdis waves you into the little yard behind the well. She shuts the gate and takes a long blue cloak off the line. It is the finest thing you have seen in Alder Bay. You can hardly see where the cloth has been joined at the shoulder.\n\n\"Put it on,\" she says. \"I need somebody to stand still inside it while I move the pin. My mother can do it on a peg. I always get the shoulder wrong.\"\n\nThere is a little woollen bag loosely sewn inside the neck. While Vigdis is busy with the pin, the bag turns over and a handful of small wooden sticks falls out. Each has a different name cut into it. You know some of the names. They belong to women who could never pay for a cloak like this. There are little cuts beside the names, more on some sticks than on others.\n\nVigdis goes very still. \"How many of those did you read?\"",
+     "choices": [
+      {
+       "t": "Tell her which names you saw",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell her. At the name of an old woman who sells eggs, Vigdis stops you. \"Her sons think she sold a cow to pay for it. She hasn't got a cow. She hasn't even got all the hens they think she's got.\"\n\nShe takes the pin out and helps you off with the cloak. \"I'd better tell you what we do here before you go and ask her about the cow.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "xp": 5
+        },
+        "next": "line"
+       },
+       "lose": null
+      },
+      {
+       "t": "Look at the pin instead of reading any more names",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The point of the bronze pin has split. You show Vigdis where it makes a pair of little holes every time she sticks it through the shoulder. \"Oh, that's a nuisance,\" she says. \"People will know it's the same cloak.\"\n\nShe takes it off you. \"There. I've told you half of it. I might as well tell you the part that makes me look a little less like a thief.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "facts": [
+          "split_pin"
+         ]
+        },
+        "next": "line"
+       },
+       "lose": {
+        "text": "You try to turn the pin so that she can see how it catches on the cloth. It goes into your thumb instead. Vigdis pulls the cloak away just in time to keep you from bleeding on it.\n\n\"Sorry,\" she says. \"I should have warned you. Lots of people have trouble with that pin.\" She gets you a clean rag. \"That's what the names are for. I have to remember whose turn it is.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "hp": -1
+        },
+        "next": "line"
+       }
+      },
+      {
+       "t": "Turn the sticks face down and help pick them up",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You gather the sticks without turning any more of them over. Vigdis counts them into the bag. She counts them again and then asks you to lift your foot. \"There. That's the woman who runs the smokehouse. She'll be wanting that back.\"\n\nShe takes the cloak off your shoulders and hangs it over the line. \"I like what you did just now. I'd like to tell you why.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_discreet"
+         ]
+        },
+        "next": "line"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2",
+     "day": false
+    },
+    "line": {
+     "text": "Vigdis spreads the cloak out over the line between you. \"When people go to a feast they want to look as well as their neighbours. I lend this out for a little wool or some bread. Each woman brings it back clean and says nothing about where she got it.\"\n\n\"Does your mother know?\" you ask. Rannveig, her mother, does the sewing here. She also keeps the silver for buying new wool.\n\n\"She thinks I sold it. I paid her out of my own share of the last lot of cloth. I meant to tell her when I had earned it back.\" Vigdis opens the little bag and takes out a lump of very hard cheese. \"This is how far I've got.\"\n\nShe looks through the gate at the house across the lane. \"She'll ask me about it. I hate lying to her. And those women trusted me.\"",
+     "choices": [
+      {
+       "t": "Suggest telling Rannveig about the cloak without giving names",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigdis takes the bag off the cloak and puts the sticks away in a little chest. \"I keep thinking I'll have to take the whole lot over there and let her count them. I could just take the cheese.\"\n\nShe looks at it and taps it against the chest. \"Perhaps I'll leave that here as well. Mother has very good teeth for her age. I'd like her to keep them.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_plain",
+          "ho_vigdis2_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Help her work out what the loans really bring in",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You ask what she would have paid for the bread and the wool if she had bought them at market. By the time you have finished counting, the cheese is the only thing she has taken at a loss.\n\n\"And even that,\" you say, \"would hold the gate open.\" Vigdis tries it. The gate stands beautifully. Through it you can see Rannveig across the lane, looking straight at the cloak.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "xp": 15,
+         "flags": [
+          "ho_vigdis2_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to be the first customer who pays in silver",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She agrees on condition that you wear it somewhere people will admire it. You try walking the length of the yard with your chin up. \"Good,\" says Vigdis. \"Now try to look as though you can see where you're going.\"\n\nYou turn at the gate and find her mother standing in the lane. Rannveig looks you up and down. \"It needs letting out under the arms,\" she says.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "silver": -2,
+         "flags": [
+          "ho_loan",
+          "ho_vigdis2_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_vigdis3",
+   "title": "Both Sides of the Door",
+   "label": "Stand with Vigdis at the dye house",
+   "k": "talk",
+   "at": "well",
+   "who": "vigdis",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_vigdis2_done"
+    ],
+    "not_flags": [
+     "ho_engaged",
+     "ho_married",
+     "ho_vigdis3_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "vigdis": 35
+    }
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    },
+    {
+     "id": "rannveig",
+     "name": "Rannveig",
+     "gender": "woman",
+     "age": 69,
+     "being": "human",
+     "role": "Vigdis's mother. She cuts and sews cloaks.",
+     "wish": "See her daughter paid fairly.",
+     "flaw": "Hears an insult in every offer of help.",
+     "pic": "a3_3"
+    }
+   ],
+   "start": "door",
+   "steps": {
+    "door": {
+     "text": "A woman at the front door of the dye house is asking for the blue cloak Vigdis lends out. A woman at the back door is asking for the same cloak. Both are going to the same feast. Each has told her neighbours she owns it.\n\nVigdis stands between the doors in her work apron. \"I took the sticks out to mend the bag,\" she tells you. \"The cuts on the sticks told me whose turn it was. I missed a cut and promised both women the same day. If they see each other now I'll have broken my word to both of them.\"\n\nRannveig comes down the steps from the loft with a length of fine red cloth over her arm. \"And now I know where my blue cloak went,\" she says. \"Somebody had better explain very quickly why I should cut up the best red cloth I've put aside to sell next winter.\"\n\nVigdis looks at you. \"Can you keep them apart while I tell her?\"",
+     "choices": [
+      {
+       "t": "Show the woman at the front what the split pin does to good wool",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "split_pin"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You take the woman out to the well and show her the split pin and the little holes it made in a scrap of wool. \"Have you got anything you can wear without a pin?\" she asks. From inside the house you hear Vigdis say, \"I paid for it myself.\" Then you hear the long rip of cloth being torn straight across.\n\nRannveig comes out with the new red cloak and a length of red cord. \"Try this. It ties at the neck,\" she says. The woman takes one look at herself in the water and refuses to try anything else.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_red"
+         ]
+        },
+        "next": "gate"
+       },
+       "lose": null
+      },
+      {
+       "t": "Call through the doors and ask what other colours they like",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 15
+       },
+       "win": {
+        "text": "You stand in the passage and call out that a choice of colours is now part of the service. \"Red!\" comes from the front. \"Anything but red!\" comes from the back.\n\nBehind you Vigdis finishes her account of the loans. Rannveig takes her shears to the cloth. \"You can stop selling things now,\" she says to you. \"I haven't got anything else up there except my bed.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "gate"
+       },
+       "lose": {
+        "text": "They both come into the passage to tell you in person. The woman from the back takes a good look at the other one. \"You told me your husband brought it from Denmark.\"\n\n\"And you told me you buried yours with your mother.\" They are both laughing when Rannveig cuts the red cloth. Vigdis tells her everything. You have to agree to wear a very ugly yellow cap to the feast to keep the peace.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 6
+          }
+         ],
+         "renown": -2
+        },
+        "next": "gate"
+       }
+      },
+      {
+       "t": "Stand across the passage with a cloth and let Vigdis speak for herself",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hold up a sheet between the doors. Behind the sheet Vigdis tells her mother about the loans. \"I don't want anybody to know who comes here,\" she says. \"I know,\" says Rannveig. \"That's why I'm doing this.\"\n\nYou hear the shears. A hand reaches round the sheet for a pin. Then another reaches round with a piece of bread for you. \"For the very useful wall,\" says a woman.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 9
+          }
+         ],
+         "xp": 10
+        },
+        "next": "gate"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "gate": {
+     "text": "The women leave by different doors, one in red and one in blue. Rannveig puts her shears away. \"We shall talk about what you charge for these when I get back,\" she says to her daughter. She goes out to buy thread and shuts the gate behind her.\n\nVigdis sits on the steps. You sit beside her. \"I was quite ready to quarrel with her,\" she says. \"I had a lot of good things to say about people who only care about silver. Now she's gone and given away her best cloth.\"\n\nShe starts to pick bits of red wool off your sleeve. \"I've got something else to say. I want to be more than your friend. I'd like to kiss you. And if we suit each other I'd like us to ask Mother for her blessing to marry.\"\n\nShe stops picking at your sleeve. \"I'd like to hear your part now.\"",
+     "choices": [
+      {
+       "t": "Tell her you love her and would like that kiss",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She says \"Good\" very firmly. Then she puts her hand against your cheek and kisses you so gently that a little bit of red wool between your sleeves stays exactly where it is.\n\n\"I thought I'd have to sit here and watch you think about it,\" she says. You ask how long she would have waited. \"I've got a whole other sleeve to do,\" she says, and turns your arm over.",
+        "effects": {
+         "flags": [
+          "ho_vigdis_love",
+          "ho_vigdis3_done"
+         ],
+         "romance": "vigdis",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer her your hand and ask to court her slowly",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She puts her hand in yours. \"Slowly suits me. I'd like to have a few conversations with you when nobody is in danger of losing an eye or a good name.\"\n\nYou ask what she would like to talk about first. She leans her shoulder against yours. \"Well, for a start, how do you like your side of the bed? Oh. I've gone a bit fast again.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis_love",
+          "ho_vigdis3_done"
+         ],
+         "romance": "vigdis",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Tell her you want to stay friends",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She takes her hand off your sleeve. \"I did hope for the other answer,\" she says. \"But I'm glad you told me. I'd have gone on making up reasons to get you here. I'm nearly out of pins.\"\n\nYou ask if you can come without a reason. \"Please do.\" She opens the gate for you. \"If you see Mother, tell her I think we ought to charge a little more for red.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis_friend",
+          "ho_vigdis3_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_rannveig",
+   "title": "The Price of Good Cloth",
+   "label": "Ask Rannveig for her blessing",
+   "k": "talk",
+   "at": "well",
+   "who": "rannveig",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_vigdis_love"
+    ],
+    "not_flags": [
+     "ho_engaged",
+     "ho_married",
+     "ho_rannveig_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "rannveig",
+     "name": "Rannveig",
+     "gender": "woman",
+     "age": 69,
+     "being": "human",
+     "role": "Vigdis's mother. She cuts and sews cloaks.",
+     "wish": "See her daughter paid fairly.",
+     "flaw": "Hears an insult in every offer of help.",
+     "pic": "a3_3"
+    },
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "cut",
+   "steps": {
+    "cut": {
+     "text": "You and Vigdis have agreed that you want to marry. She has asked you to speak to Rannveig while she minds the little yard outside. In her family both sides ask an elder for a blessing so the families know who will stand by the couple when things go wrong.\n\nRannveig has laid out a worn blue cloak on her cutting table. \"My daughter tells me you've come to ask me to stand up for you at the wedding. Come round here where I can see you.\"\n\nShe turns the cloak inside out. \"What if she lends out a good cloak and gets nothing back? What if she does it again? Will you put a lock on her chest? Or will you come to me with your hand out?\"\n\nOutside, Vigdis is shouting at a hen. The hen has done very little to deserve it.",
+     "choices": [
+      {
+       "t": "Ask Rannveig to show you the names inside her wedding cloak",
+       "k": "talk",
+       "req": {
+        "facts": [
+         "blue_lining"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "She opens a seam with the tip of her shears. Inside are names in blue thread. \"That one's Grelod. She was so thin we had to fold the back over twice.\" She shows you where the old stitches went.\n\n\"I used to lend it out too. I had somebody at home who let me decide what I could spare.\" She lays the cloak across your arms. \"Go on. Ask Vigdis to come in.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": "yard"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask what happened when she first had a house of her own",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 15
+       },
+       "win": {
+        "text": "Rannveig presses a thumb into a patch at the shoulder. \"My husband once came home in the snow with no shoes. He'd given them to an old man on the road. I asked him how he expected to get to work.\"\n\n\"How did he?\" you ask. \"In mine. I was furious.\" She turns the cloak right side out. \"He always asked me first after that. Call her in. We'll talk about it together.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "You ask who kept the keys in her house. Rannveig takes the keys off her belt and puts them into your hand. \"There. Now tell me which chest has enough wool in it to feed us through a hard winter.\"\n\nYou cannot tell her. \"Exactly.\" She takes back the keys. \"Ask Grelod at the well what I did with this cloak before you try asking me again. She'll remember the lining.\"",
+        "effects": {
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Explain how you would share expenses and keep separate purses",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 16
+       },
+       "win": {
+        "text": "You put a handful of little pieces of bone on the table to stand for silver. First you set aside food and wool. Then you give each of you a share to spend without asking the other.\n\n\"You've left out the roof,\" says Rannveig. You slide a piece from your share towards her. She pushes it back. \"I can bring some turf. Ask my daughter to join us.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": 10
+          }
+         ],
+         "xp": 20
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "You mean to say that Vigdis can keep every bit of silver she earns. What comes out is that you will let her keep it. Rannveig lays down the shears. \"How very kind of you. Have you told her that?\"\n\nFrom outside comes a clear \"I heard.\" Rannveig sends you out to try that speech on Grelod by the well. \"Ask her about this old blue thing while you're there.\"",
+        "effects": {
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "yard": {
+     "text": "Vigdis comes in holding the hen under her arm. She puts it outside again when she sees her mother's face. \"What have you said to each other?\"\n\n\"Enough to know I can give you my blessing,\" says Rannveig. \"I've got a question for you, though. What will you do when you want to give something away and there's no money for it?\"\n\n\"I'll ask if we can afford it. And if we can't I'll have to say no.\" Vigdis looks at you. \"I might need somebody beside me while I say it.\"\n\nHer mother opens the lining of the cloak and shows her the names sewn inside. Vigdis sits down very suddenly. \"All those times you told me not to lend good cloth. Mother, half the women in the village have been married in this.\"\n\n\"More than half,\" says Rannveig. \"Turn it over.\"",
+     "choices": [
+      {
+       "t": "Ask Vigdis to sew both your names inside",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigdis asks you again if you are quite sure about marrying her. When you say yes she threads a needle. She says her own yes with the end of the thread between her teeth.\n\nRannveig stands behind you to see where the names will go. \"Leave a bit of room there,\" she says. \"I've got a very nice red one now. I might want to start another row.\"",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_vigdis",
+          "ho_lining",
+          "ho_rannveig_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 15
+          }
+         ],
+         "romance": "vigdis"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Rannveig to stand with both of you at the wedding",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You and Vigdis give your word to marry in front of her mother. Rannveig agrees to stand with you both. \"I'll bring the cloak if one of you wants it. It's quite clean.\"\n\n\"I'd like to wear it,\" says Vigdis. She gets up and tries it on. At the neck her mother begins to straighten things that are already straight. Vigdis catches her hands and holds them there.",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_vigdis",
+          "ho_rannveig_done"
+         ],
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": 12
+          },
+          {
+           "id": "vigdis",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Go to the gate together and tell the village",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You take Vigdis out to the gate and ask her out loud if she'll marry you. She says yes and makes you answer the same question just as loudly. Grelod drops an onion. The smith puts down his hammer.\n\n\"That's settled,\" says Rannveig behind you. \"Will somebody please come and tell me which of these fine people has already promised the hen a place at the feast?\"",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_vigdis",
+          "ho_rannveig_done"
+         ],
+         "renown": 3,
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_aslak1",
+   "title": "Who Will Buy a Bear?",
+   "label": "Go to the sale by the harbour",
+   "k": "adv",
+   "at": "harbour",
+   "who": "aslak",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_aslak1_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    },
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    },
+    {
+     "id": "njal",
+     "name": "Njal Herringbeard",
+     "gender": "man",
+     "age": 68,
+     "being": "human",
+     "role": "Sells fish by the harbour. Sees everything that happens at night.",
+     "wish": "Catch the big one that got away.",
+     "flaw": "The big one grows every time he tells about it.",
+     "pic": "a5_1"
+    }
+   ],
+   "start": "sale",
+   "steps": {
+    "sale": {
+     "text": "A young man in a green coat stands on a chest by the harbour, selling a bearskin for a trader called Grani. He is taking bids, which means that the skin goes to whoever offers the most silver. A woman sitting on the next chest wants to see the head. So far he has had an offer of a large fish from Njal.\n\n\"It had better be a very large fish,\" says the young man. \"Have we got room to land it?\"\n\nWhile everybody is looking at Njal a little trading boat comes in behind the chest. A sailor throws a loop of rope over the post beside it. The boat catches the wind again and starts to pull away from the pier.\n\nFrom where you stand you can see the rope lying loose round the young man's ankle. He steps down to show a woman the teeth in the skin. The rope begins to tighten.",
+     "choices": [
+      {
+       "t": "Lift his foot clear of the loop",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You catch him under the knee and lift his foot high enough for the rope to slide under his heel. He lands sitting in the woman's lap with the head of the bear on his own.\n\nThe rope goes tight with a bang. He looks at it and then at you. \"I see,\" he says. \"I was just about to ask what you wanted for my leg.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "chest"
+       },
+       "lose": {
+        "text": "You get your arm under his knee but the rope catches the heel of his shoe. It pulls you both along the boards until your shoulder hits the post. The shoe comes off and goes over the side.\n\nHe feels very carefully along your arm. \"Can you move that?\" You show him. \"Good. Can you point out which of those men is responsible for tying up that boat?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "hp": -3
+        },
+        "next": "chest"
+       }
+      },
+      {
+       "t": "Shout to the crew to drop their end",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The sailor lets go. The wet rope drops between the boat and the pier. The young man steps out of the loop and sits down on the chest. Nobody offers anything for the bear.\n\n\"Thank you,\" he calls to you. \"I was going to say something very clever just then. All I can think of now is that I should like to sit here a little longer.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 9
+          }
+         ],
+         "xp": 10
+        },
+        "next": "chest"
+       },
+       "lose": null
+      },
+      {
+       "t": "Pull the loop off the post before the boat takes the strain",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You haul the loop over the top just as the boat pulls away. The rope slips free of his ankle and tears the hem of his green coat where it hangs over the side of the chest.\n\nHe looks down at the tear in the cloth. \"I can sew that,\" he says. Then he sees the deep mark on the post. He takes your hand and shakes it very hard.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 11
+          }
+         ],
+         "xp": 15
+        },
+        "next": "chest"
+       },
+       "lose": {
+        "text": "You cannot get the rope over the post. You get enough slack for the young man to kick his foot free, but the wet rope slides through your hands and takes some skin with it.\n\nNjal brings fresh water. While you wash your hands the young man keeps up a very lively account of your good sense and his own stupidity. Njal gives him the bowl to hold. \"Breathe, Aslak.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 9
+          }
+         ],
+         "hp": -2
+        },
+        "next": "chest"
+       }
+      }
+     ],
+     "pic": "p3_2"
+    },
+    "chest": {
+     "text": "The sailors get the boat alongside and make it fast. Grani takes his bearskin away in a temper. You sit on the chest beside the young man. He is talking again before Njal can get a word in.\n\n\"Aslak Fairweather. I'm a skald, which means I make songs about people and they pay me if they like what I say. I sell other people's goods when they don't. Have you got a name? Can I put you in a song? Have you ever seen that man so cross?\"\n\nHe points to Grani. Njal puts a fish down between you. \"For your trouble. I was very fond of that bear.\"\n\nAslak looks at the fish. \"I could have gone straight under that boat. That's why I keep talking. If I stop I'll probably be sick. Would you mind doing some of it for me?\"",
+     "choices": [
+      {
+       "t": "Tell him exactly what he looked like from the shore",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You stand up on the chest and give a very grand account of a bear that took a skald to market. \"A good strong voice,\" you call. \"Still has most of his teeth. What will you give me?\"\n\nNjal takes back his fish. Aslak folds up over his knees. When he can speak again he asks if you will do that beside him at the next sale.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_bear_joke",
+          "ho_aslak1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer him half the fish and ask where he learned his trade",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He draws a line along the fish with his thumb. \"You have the thick end.\" \"My uncle Vemund taught me. He used to sing for a jarl. Now he sits outside the hall and tells me which words I've used too often.\"\n\n\"Which ones?\" you ask. \"Silver. Sword. Sorrow. And apparently I can make a song about a ship without saying what the sea is doing. I haven't managed it yet.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "xp": 5,
+         "flags": [
+          "ho_aslak1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say he can use your name if he tells the truth",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He tries a few lines aloud. By the time he gets to the rope the little boat has a great red sail and you are standing up to your neck in the sea.\n\nYou look at him. \"Very well,\" he says. He starts again. This time he tells exactly how it was. At the end Njal stands up and gives you the fish all over again.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_truth_song",
+          "ho_aslak1_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_2"
+    }
+   }
+  },
+  {
+   "id": "ho_aslak2",
+   "title": "A Song for Dagrun",
+   "label": "Listen outside the boathouse",
+   "k": "exp",
+   "at": "harbour",
+   "who": "aslak",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_aslak1_done"
+    ],
+    "not_flags": [
+     "ho_aslak2_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "aslak": 15
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    }
+   ],
+   "start": "voice",
+   "steps": {
+    "voice": {
+     "text": "You hear Aslak singing behind the boathouse. There is no bench there for listeners and no roof to keep off the rain. He has a piece of sail over his head. He holds up a corner for you without missing a word.\n\nThe song is about a woman who used to carry water up from the well for old people. You remember her. She died last winter. She always left the buckets just inside the door where the dogs couldn't knock them over.\n\nIn the song she gets to the top of the hill and finds that somebody has carried water up for her. Aslak stops there. He has to swallow a few times.\n\n\"Her sister asked me to sing about her at the funeral meal. I told her I couldn't do it for what she had. If I tell you something rather shameful, will you let me finish before you speak?\"",
+     "choices": [
+      {
+       "t": "Hold the sail up and listen",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He lets you take the weight of the wet sail. \"I sang for Grani instead. His father died the same week. I put his father's name in the song I made for her. I even gave him the bit about the dogs.\"\n\nYou ask whether Grani's father ever carried water for anybody. \"He owned the well on his farm,\" says Aslak. \"That's the nearest I can get.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "xp": 5
+        },
+        "next": "sum"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask what he bought with Grani's money",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "He looks surprised. \"New shoes for my uncle. He was going about in mine so I had to stay indoors whenever he went out.\" He sticks a foot out into the rain to show you the state of his own pair.\n\n\"What I did was sell Grani the song I'd made for that woman. Now people sing about his father taking water up the hill. His father had a bad leg. He couldn't even get up it.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "xp": 10
+        },
+        "next": "sum"
+       },
+       "lose": {
+        "text": "You ask about the fine green coat. \"That's borrowed,\" he says. \"Do you want to see the rest of my fine things?\" He lifts his foot and shows you the hole in the sole.\n\n\"I bought shoes for Vemund. I paid for them by putting Grani's father into that song instead of the woman who actually did the work. I keep wondering how her sister got through the meal.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "renown": -1
+        },
+        "next": "sum"
+       }
+      },
+      {
+       "t": "Ask him to sing what the other family heard",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He sings the same words again with a man's name where the woman's name went. You know this song. People sing it when they carry heavy things up the hill. You have heard it in your aunt's yard.\n\n\"I sold it to Grani for his father's funeral. Her sister heard them singing it before she'd even put the bowls away. She sent me back the bit of bread I'd left her.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "xp": 5
+        },
+        "next": "sum"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_3",
+     "day": false
+    },
+    "sum": {
+     "text": "The rain runs off the edge of the sail into an empty tub. Aslak shifts his end so you can both sit on a pile of nets. \"Her name was Dagrun. I've been trying to make another song for her, but I used all the things that made her Dagrun in the first one.\"\n\nHe takes a short stick from his belt. There are little cuts down the side. \"That's how much I owe Grani if I take his father's name out. He paid me in front of witnesses. I haven't got enough to give him back.\"\n\nHe looks down at the nets. \"I haven't told Vemund. He taught me how to remember what a person was like. He didn't teach me how to put it on somebody else.\"\n\nSomebody walks past on the other side of the wall, singing the bit about the dogs.",
+     "choices": [
+      {
+       "t": "Suggest adding a verse that tells who did the work",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You suggest that a man can own a well and still need somebody to carry the water. Aslak tries a line about the well. You give him another about the hill. \"And here she comes,\" he says. \"Here she comes with a bucket in each hand.\"\n\nHe starts from the beginning. When he comes to the woman's name he sings it loud enough for the person outside to hear.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_verse",
+          "ho_aslak2_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Help him count how much work would pay the debt",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He tells you what he gets for calling out a sale. You count off a sale on each finger. \"Have you got any more hands?\" he asks when you run out.\n\nYou suggest he charge Grani for each time he has to say that a skin is in good condition when it is full of holes. Aslak takes the stick and cuts a small bear into the back of it.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_tally",
+          "ho_aslak2_done"
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask him to go to Dagrun's sister before he sings it again",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Aslak starts to explain what he owes Grani. You wait. He gets as far as the witnesses, stops and puts the stick away. \"You're right. I've done a lot of thinking about what to say to the man I sold it to.\"\n\nHe looks out from under the sail. \"Do you think she'd like to hear me say I'm sorry?\" You suggest he start there. He tries it without a tune.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_sister",
+          "ho_aslak2_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_3",
+     "fx": "rain",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_aslak3",
+   "title": "The Wrong Man in the Song",
+   "label": "Go to Aslak's singing bench",
+   "k": "talk",
+   "at": "hall",
+   "who": "aslak",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_aslak2_done"
+    ],
+    "not_flags": [
+     "ho_engaged",
+     "ho_married",
+     "ho_aslak3_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "aslak": 35
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    },
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    },
+    {
+     "id": "alva",
+     "name": "Alva",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Barmaid in the hall. Carries nine cups at once and forgets nothing.",
+     "wish": "See something other than the inside of a cup.",
+     "flaw": "Cannot keep a straight face.",
+     "pic": "a9_3"
+    }
+   ],
+   "start": "bench",
+   "steps": {
+    "bench": {
+     "text": "Aslak stands on the long bench in the hall with a cup of water. Grani has brought a party of traders to hear the song about his father. They have paid for the best seats. At the other end of the room Alva is closing the door to keep out the noise from the yard.\n\n\"Before I sing,\" says Aslak, \"I want to tell you whose feet wore that path up the hill. Her name was Dagrun. I sold her good deeds to Grani and gave them to his father. I'm sorry I did it.\"\n\nGrani stands up. \"I bought a song about my father. Sing me one now or give me my silver back in front of these people.\"\n\nAslak has only a little silver. He empties his purse on the bench. Then he looks over at you. \"You know what I'm like when I need a good idea quickly. Have you got one?\"",
+     "choices": [
+      {
+       "t": "Ask Grani for a true story about his father",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grani starts with the size of his father's farm. You ask what they did together. \"We used to go down to the well to cool our feet,\" he says. \"He'd make the most awful sound when his went in.\"\n\nHe makes the sound. The men at his table laugh with him. Aslak puts it at the end of a verse about a father and son. Grani sits down to hear the rest.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_true_father"
+         ]
+        },
+        "next": "stairs"
+       },
+       "lose": null
+      },
+      {
+       "t": "Count what Grani has taken for the seats",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 15
+       },
+       "win": {
+        "text": "You ask the traders what they paid. Between them they have given Grani more than the price of the song. \"And we've had a much better evening than we expected,\" says a man with a long red beard.\n\nGrani looks at the men who buy his skins. Slowly he pushes the silver back towards Aslak. \"All right. Give them the woman. But I want my father's well left in.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 9
+          }
+         ],
+         "flags": [
+          "ho_paid_song"
+         ],
+         "xp": 20
+        },
+        "next": "stairs"
+       },
+       "lose": {
+        "text": "The men at the front paid well. The men behind them got in by carrying the front bench. You put down some silver yourself before anybody asks where you learned to count.\n\nAlva passes a dish among the other guests. \"Pay to hear Dagrun's song,\" she calls. \"As much as you like.\" Grani takes his price from the dish. Aslak has to wipe his face before he can start.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "silver": -3
+        },
+        "next": "stairs"
+       }
+      },
+      {
+       "t": "Stand up and offer to work beside Aslak at the sales",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You offer Grani a pair of voices at the next sale. You will tell people what's good about the goods and Aslak will tell them what's wrong. The traders begin asking when the sale is before Grani can refuse.\n\n\"One sale,\" he says. \"And keep it short.\" Aslak puts a hand on his heart. \"For that last part I can make you no promises.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_auction"
+         ]
+        },
+        "next": "stairs"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1",
+     "fx": "fire",
+     "day": false
+    },
+    "stairs": {
+     "text": "Aslak sings the song with Dagrun's name in it. Alva joins in at the end and so does almost everybody else. When he gets down from the bench he takes you out to the steps at the side of the hall. The door shuts behind you. You are alone together.\n\n\"I went to see her sister,\" he says. \"She told me I had better make sure they knew who brought the buckets back down. She did. I've put her in too.\"\n\nHe sits beside you on the step. \"There's something I want to ask while I can still hear myself think. I want to court you. I'd like to get married if it goes well. I can usually find a way to put things so people will say yes.\" He rubs his hands on his knees. \"I'm trying very hard not to do that. What would you like?\"",
+     "choices": [
+      {
+       "t": "Tell him you want him and ask for a kiss",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "His mouth opens. You wait for the speech. \"Yes,\" he says. He puts a hand at the back of your neck and kisses you. It is a very good kiss. You tell him so.\n\n\"Thank you,\" he says. \"Would it be terribly vain to ask which bit you liked best?\" You show him. Behind the door Alva begins to sing another verse and gives you both a little more time.",
+        "effects": {
+         "flags": [
+          "ho_aslak_love",
+          "ho_aslak3_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 14
+          }
+         ],
+         "romance": "aslak"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take his hand and agree to court him",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He turns your hand in his and looks at the lines in the palm. \"Vemund says you can tell from these how many journeys somebody will make. Do you know what I can tell?\"\n\n\"What?\"\n\n\"That you're holding my hand.\" He looks up at you and smiles. \"I was hoping for that. When you're ready to ask my uncle for his blessing I'll be there with you.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak_love",
+          "ho_aslak3_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "romance": "aslak"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say you like him very much as a friend",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He sits quietly beside you. \"I was hoping for more,\" he says. \"I'll take a moment to get used to it. Then I'd like to go back in there with my friend.\"\n\nYou sit on the step until he stands up and offers you a hand. \"I didn't tell you the best part. Her sister wants half of everything I earn with that song. She says the buckets were heavier going down.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak_friend",
+          "ho_aslak3_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 9
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_vemund",
+   "title": "The Empty Seat",
+   "label": "Ask Vemund for his blessing",
+   "k": "talk",
+   "at": "hall",
+   "who": "vemund",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_aslak_love"
+    ],
+    "not_flags": [
+     "ho_engaged",
+     "ho_married",
+     "ho_vemund_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    },
+    {
+     "id": "vemund",
+     "name": "Vemund",
+     "gender": "man",
+     "age": 66,
+     "being": "human",
+     "role": "Aslak's uncle and first teacher. He used to sing for a jarl.",
+     "wish": "Keep a place for honest songs at the high table.",
+     "flaw": "He judges people before they finish speaking.",
+     "pic": "a7_4"
+    }
+   ],
+   "start": "seat",
+   "steps": {
+    "seat": {
+     "text": "You and Aslak have decided to marry. He wants his uncle Vemund to give you his blessing. Aslak grew up in his uncle's house and still goes to him when he needs good advice. \"I don't always take it,\" he tells you outside the hall. \"I do usually let him finish.\"\n\nVemund sits at the high table where the most honoured guests sit at a feast. He has his feet up on the bench. \"Come here, both of you. I've heard what happened with Grani. Good. Now I want an answer from you.\" He points at you.\n\n\"One day a rich man may ask Aslak for a song about a battle he ran away from. Do you tell Aslak to take the silver? Or do you let him go hungry for the sake of a good story?\"\n\nAslak opens his mouth. His uncle puts a foot on the only empty seat.",
+     "choices": [
+      {
+       "t": "Ask who brought the jarl's crew home",
+       "k": "talk",
+       "req": {
+        "facts": [
+         "lost_verse"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Vemund takes his foot off the bench. \"The cook. The jarl's son fell overboard and the cook took the steering oar. They wanted me to sing about the boy bringing them home before he died. I wouldn't do it. Lost my seat over that.\"\n\nHe makes room for you. \"I was hungry. I'd do it again. But I'd want somebody to see that the cook got a supper too.\" Aslak sits down on his other side.",
+        "effects": {
+         "people": [
+          {
+           "id": "vemund",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": "room"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask him whether he would like a song about running away",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 16
+       },
+       "win": {
+        "text": "You give him the start of a song about a man who runs home so fast he gets there in time to pull his neighbour out of a burning house. \"Did he?\" asks Vemund.\n\n\"If he did I'll sing it. Otherwise I'll ask what he really did when he got home.\" Vemund moves his feet. \"Good. You can make a living with that answer. Sit down.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vemund",
+           "bond": 9
+          }
+         ],
+         "xp": 20
+        },
+        "next": "room"
+       },
+       "lose": {
+        "text": "You start with a line about a very fast pair of legs. Vemund waits. You find a word that goes with legs. It is eggs. Aslak puts both hands over his mouth.\n\n\"Go and talk to Grelod,\" says Vemund. \"She knows what a song cost me when I worked for the jarl. Then come and try again. Leave the hens out of it.\"",
+        "effects": {
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Find out why he thinks you would let Aslak go hungry",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 15
+       },
+       "win": {
+        "text": "You ask whether he knows what it costs to turn down a song. \"I lost my place at the high table over one,\" he says. You ask who fed him. He looks at Aslak. \"He sold his best coat. I thought he'd lost it until I saw a man at market with my own bad stitching on the shoulder.\"\n\n\"It was a terrible coat,\" says Aslak. Vemund takes his feet down. \"I'm asking who will sell a coat for him. Come and sit here.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vemund",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "room"
+       },
+       "lose": {
+        "text": "You tell Vemund you can always make room at Bergny's table. \"Can you?\" he asks. \"Have you asked her? You two seem very ready to spend other people's supper.\"\n\nOutside the hall Aslak takes your arm. \"He was hungry once. Ask Grelod at the well about the song he wouldn't sing. He'll listen if you can get him talking about it. We can come back together.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 3
+          }
+         ]
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p2_1"
+    },
+    "room": {
+     "text": "You and Aslak sit close together at the high table. Vemund asks what you expect to live on. Aslak tells him what a good day at the harbour brings in. Then, without waiting to be asked, he tells him what a bad day brings in.\n\n\"And when my voice goes I'll make combs,\" he adds. \"I've already made one.\" He brings it out. Vemund tries it on his beard. A tooth breaks off.\n\n\"There is other work,\" you say.\n\nVemund puts the comb down very carefully. \"I want you both to understand something. I gave up a good place once because I wouldn't sing a lie. I also had to go to my nephew for bread. There's no shame in either. Will you promise to tell each other when it's time to ask for help?\" Aslak says yes and looks at you.",
+     "choices": [
+      {
+       "t": "Promise and ask for his blessing in front of Aslak",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You make the promise. Vemund takes your hands and puts them together on the table. \"I give you both my blessing. And if either of you goes hungry while I've got bread I'll be very cross indeed.\"\n\nAslak asks if he may announce the wedding at the next sale. Vemund considers it. \"Yes. Make it quite clear which part of the day is still open for bids.\"",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_aslak",
+          "ho_vemund_done"
+         ],
+         "people": [
+          {
+           "id": "vemund",
+           "bond": 12
+          },
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Promise and ask Vemund to sing at your wedding",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vemund gives his blessing. He agrees to sing provided Aslak says nothing at all while he does it. \"That's a very long promise,\" says Aslak. \"How many verses?\"\n\nYou ask whether he still wants to marry you. \"Yes,\" he says at once. He kisses you across the corner of the table. When he turns back to his uncle the old man is counting on his toes.",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_aslak",
+          "ho_wedding_song",
+          "ho_vemund_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 14
+          }
+         ],
+         "romance": "aslak"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give your word and ask for help with the very first expense",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You ask Vemund if he can lend you a good cloak for the wedding. Aslak begins to laugh. His uncle goes off behind the high seat and comes back with a green coat. You know it from the harbour.\n\n\"He keeps borrowing it,\" says Vemund. \"Now it's yours as well. You have my blessing. And if you find any silver in there I'd like it back.\"",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_aslak",
+          "ho_vemund_done"
+         ],
+         "xp": 15,
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1"
+    }
+   }
+  },
+  {
+   "id": "ho_two_secrets",
+   "title": "What Grelod Took in Payment",
+   "label": "Ask Grelod about the two families",
+   "k": "talk",
+   "at": "well",
+   "who": "grelod",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_two_secrets_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    }
+   ],
+   "start": "stall",
+   "steps": {
+    "stall": {
+     "text": "Grelod Greenhand has put a little stool beside her stall at the well. On the stool lie a strip of blue cloth and a very old wooden cup. In front of them she has laid out a fine row of onions.\n\n\"Are you selling the cup?\" you ask.\n\n\"No. I'm trying to remember who owes me for the onions. Rannveig left me the cloth and Vemund left me the cup. One of them paid me and one of them told me a very good story. I'm afraid I put both down as paid.\"\n\nShe looks at you. \"Rannveig is Vigdis's mother. Vemund is the old skald who brought up Aslak. I know something about each of those families that might be useful to you. Help me sort this out and I'll tell you. Have a look at the stool first. There ought to be a mark on it somewhere.\"",
+     "choices": [
+      {
+       "t": "Look under the seat for the mark",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "On the underside of the seat you find an onion cut into the wood. Beside it is a cup with a line through it. You show Grelod. \"Oh, good,\" she says. \"Now if I can remember whether I cross things out when I get them or when I give them back.\"\n\nShe stands up and turns the stool over. A little scrap of wool falls out of a crack in the leg.",
+        "effects": {
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 6
+          }
+         ],
+         "xp": 10
+        },
+        "next": "bill"
+       },
+       "lose": {
+        "text": "You pick up the stool and tip all the onions into the well bucket. Most of them come out again. You buy the wet one that rolls under a passing cart.\n\n\"That was my favourite,\" says Grelod. \"He was just coming round to the idea of being soup.\" She takes your silver and turns the stool over to cut a mark under the seat. You see an old cup cut there already.",
+        "effects": {
+         "silver": -1
+        },
+        "next": "bill"
+       }
+      },
+      {
+       "t": "Ask what she would do if you left your knife for an onion",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She takes the knife from your belt, hands you an onion and sits down. \"Then I put this under my left leg so I can't go home without remembering you owe me.\" She gets up again and gives you back your knife.\n\n\"Of course,\" she says. \"I sat on Vemund's cup. He had to put a new handle on it. That's why he brought it back.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": "bill"
+       },
+       "lose": null
+      },
+      {
+       "t": "Put the cup and cloth where she usually keeps silver",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You lift the lid of the box under the stall. Inside lies a little twist of silver wrapped in another piece of blue cloth. The torn edges fit together. \"That's Rannveig's,\" Grelod says. \"So it's Vemund who owes me.\"\n\nShe picks up the cup and looks inside. \"He's left me a verse in here. Cut all the way round the rim. I must have been in a very good mood.\"",
+        "effects": {
+         "xp": 5
+        },
+        "next": "bill"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    },
+    "bill": {
+     "text": "Grelod finds Rannveig's payment in the box. Vemund paid with a verse scratched inside the cup. Grelod makes you read it aloud. It says that her onions are so sweet that even the worms come up to ask for another helping.\n\n\"Well, I'm not having that where people can see it,\" she says. She puts the cup under the stall. \"Now, what do you want to know?\"\n\nShe tells you Rannveig once lent her something fine enough to wear in front of a king. Vemund, on the other hand, came to her door with no shoes and nothing to eat after he lost his place singing for a jarl. A jarl is a lord with land and men who fight for him.\n\n\"There's a bit of each story I only tell people who know when to keep quiet,\" she says. \"Which one do you need?\"",
+     "choices": [
+      {
+       "t": "Ask what Rannveig lent her",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grelod smooths the blue scrap over her knee. \"Her wedding cloak. She lent it to any woman who couldn't buy one. When you gave it back she'd sew your name inside the lining. She was afraid she'd forget and offer it to you twice.\"\n\n\"Did she ever do that?\" you ask. \"Yes,\" says Grelod. \"And I took it. I was getting married again. It still fitted.\"",
+        "effects": {
+         "facts": [
+          "blue_lining"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "both"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask why Vemund lost his place",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grelod looks towards the hall. \"The jarl's son drowned. The cook took the steering oar and brought the crew home. The jarl wanted a song about how his boy saved them all before he went over the side. Vemund wouldn't sing it.\"\n\nShe picks a bit of skin off an onion. \"If you want the old man to talk to you, ask him who brought that crew home. He still keeps a seat for the cook.\"",
+        "effects": {
+         "facts": [
+          "lost_verse"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "both"
+       },
+       "lose": null
+      },
+      {
+       "t": "Help pack the stall and hear both stories in private",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Behind the cloth she hangs over the stall Grelod tells you how Rannveig lent her wedding cloak to poor women and sewed their names inside the lining. \"Mine's in there twice.\"\n\n\"And Vemund lost his place because the jarl wanted him to sing that his son saved a whole crew. The boy drowned. The cook brought them home. Ask Vemund about the cook.\" She lifts the cloth. \"Now which of you has been listening?\" A hen walks out.",
+        "effects": {
+         "facts": [
+          "blue_lining",
+          "lost_verse"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_two_secrets_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "both": {
+     "text": "Grelod takes the wooden cup out from under the stall and rubs the rim clean. \"You're still here. Do you want the other story as well? I ought to make you earn it. I need this verse changed before I can sell the cup.\"\n\nShe puts the cup in your hands. The word for worms is cut deep into the wood. If you take a knife to that part of the rim you'll be through to the other side before the word is gone.\n\n\"Vemund says he'll give me another line if I can think of something that goes with onions. I've been through everything on this stall. Even the things I keep under it.\" She looks at your shoes. \"Could we say people walk all the way here on sore feet to buy them? He ought to be able to make something of that.\"",
+     "choices": [
+      {
+       "t": "Offer to take the cup to Vemund and let him choose the words",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grelod decides to go herself. \"I'd better remind you about both of them before you go. Vemund lost his place for refusing to sing a lie. Ask who saved the jarl's crew and he'll tell you the cook did it.\"\n\nShe puts the cup away. \"And Rannveig still has the cloak she lent us for our weddings. Ask her to show you our names inside the lining. You needn't say how often mine turns up.\"",
+        "effects": {
+         "facts": [
+          "lost_verse",
+          "blue_lining"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 7
+          }
+         ],
+         "flags": [
+          "ho_two_secrets_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Stand an onion in the cup and use it to show off her goods",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The onion fills the cup to the rim and covers every word of the verse. \"I'll keep it,\" says Grelod. She sets it in the middle of the stall. \"Now remember, Rannveig lent us her wedding cloak and sewed our names inside it. That's between us.\"\n\n\"And Vemund?\" you ask. \"He lost his seat at the jarl's table because he wouldn't give a dead boy credit for saving a crew. Ask him about the cook who really brought them home.\" She straightens the onion.",
+        "effects": {
+         "facts": [
+          "lost_verse",
+          "blue_lining"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 10
+          }
+         ],
+         "flags": [
+          "ho_two_secrets_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask her to tell you the rest while you rub wax into the letters",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "While you fill the cuts with wax Grelod makes sure you know which question to ask each of them. \"Ask Vemund who got the crew home. It was the cook, and refusing to sing otherwise cost Vemund his place.\"\n\n\"Ask Rannveig about the names she sewed into the wedding cloak she lent to poor women. Don't ask where she wore it last.\" You look up. \"At my wedding,\" says Grelod. \"She had to walk home in it. I was busy dancing.\"",
+        "effects": {
+         "facts": [
+          "lost_verse",
+          "blue_lining"
+         ],
+         "xp": 10,
+         "flags": [
+          "ho_two_secrets_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    }
+   }
+  },
+  {
+   "id": "ho_birches",
+   "title": "The Other End of the Dairy",
+   "label": "Follow the sound of milking",
+   "k": "exp",
+   "at": "forest",
+   "who": null,
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_birches_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [],
+   "start": "wood",
+   "steps": {
+    "wood": {
+     "text": "Somebody is milking a cow on the far side of a birch tree. You hear the milk hit the bottom of an empty pail. You hear a woman telling the cow to move her dirty foot. You walk round the tree and there is nobody there.\n\nA little farther on you find a low house where the people of Alder Bay used to make butter when they kept their cows up here in summer. One door has fallen off. Through the opening you can see a row of empty shelves and a wooden bowl going slowly along the floor by itself.\n\nIt stops against your foot. A voice says, \"Could you please put that back on the shelf? I'm up to my elbows in milk and the other end of the house has gone missing again.\"\n\nThere is a fresh axe cut in the big root under the door.",
+     "choices": [
+      {
+       "t": "Put the bowl on the shelf and ask where the woman is",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You put the bowl on the shelf. A stream of fresh milk pours into it from a place just above your head. \"I'm in the dairy,\" says the woman. \"Where are you?\"\n\n\"In the dairy.\"\n\n\"Oh, dear.\" A pair of large bare feet comes into sight on the floor. A cow's tongue comes through the wall and gives your hair a good wash.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "root"
+       },
+       "lose": null
+      },
+      {
+       "t": "Remember what the old people say about houses shared with the hidden folk",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The hidden folk sometimes build against the far side of a human house. Your aunt says to knock on the wall before you move anything heavy so the people behind it can get out of the way.\n\nYou knock and tell the woman about the axe cut. A hand comes out of the wall and feels along the root. \"That's the leg under my biggest shelf. Please don't lean on it.\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "root"
+       },
+       "lose": {
+        "text": "You remember something about leaving a bowl of butter on the roof. You get up on a stump to look at the turf. The stump rolls over. When you sit up a woman you can see only from the knees down is standing beside you.\n\n\"That's for the nisse, the little fellow who looks after the farm,\" she says. \"We have our own butter. Did you put your foot through the floor or was that the cow?\"",
+        "effects": {
+         "hp": -1
+        },
+        "next": "root"
+       }
+      },
+      {
+       "t": "Step through the doorway backwards to see what she sees",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "For a moment the little room is full of cows. A woman at the far end is trying to milk one of them into her apron. A great shelf over her head hangs by a single wooden peg.\n\nYou turn round and the room is empty again. \"Stay just there,\" says the woman. \"I can see the back of you very well. Is the front any good at mending things?\"",
+        "effects": {
+         "xp": 10
+        },
+        "next": "root"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p5_2"
+    },
+    "root": {
+     "text": "You stand in the doorway with the cut root between your feet. The woman explains that her family are hidden folk, neighbours you usually cannot see. Their dairy stands against this one. The root holds up a shelf on their side with enough bowls of milk to cover the floor on yours.\n\n\"Somebody started cutting it for firewood,\" she says. \"I pushed my hand through to stop him. He left his axe. I'd like to give it back. I think he may have gone quite a long way.\"\n\nYou can see the axe in the grass. Beside it lies a good length of oak that would make a strong support. The trouble is that you can't see where the shelf ends. Each time you put a hand through the boards something warm and wet tries to eat your sleeve.",
+     "choices": [
+      {
+       "t": "Lift the shelf from below and let her fit the oak",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You put your hands against the flat wood above the root and push up. The woman slides the oak under the shelf. All along the wall you hear little bowls settling back into place.\n\nA hand comes through with a round of fresh butter wrapped in leaves. \"That's for you.\" Another hand holds out the axe. \"Please take it. My husband wants to learn to use it.\"",
+        "effects": {
+         "flags": [
+          "ho_dairy_brace",
+          "ho_birches_done"
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You lift the wrong end. Milk pours through the wall and knocks you down on the grass. The oak falls across the gap and the shelf lands on it with a loud crack. Nothing else comes down.\n\n\"It's holding,\" the woman calls. \"How much did we lose?\" You wring out your shirt into the bowl. \"Well,\" she says, \"I don't think we'll put that back.\"",
+        "effects": {
+         "flags": [
+          "ho_dairy_bath",
+          "ho_birches_done"
+         ],
+         "hp": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask her to guide your hand from her side",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A warm hand takes yours. You fit the oak exactly where she puts your fingers. For a moment you can see her whole face and the little white line across her nose where her cap has been sitting.\n\n\"Come and knock if you need anything,\" she says. \"Except milk. You can get that without asking.\" She points to your elbow. There is a cow trying to put its head through your sleeve.",
+        "effects": {
+         "flags": [
+          "ho_dairy_friend",
+          "ho_birches_done"
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Work out where to wedge the oak by watching the bowls",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 15
+       },
+       "win": {
+        "text": "You set the empty bowl down where the root bends. It rolls towards the door. You push the oak in a little at a time until the bowl stands still. On the other side of the wall the woman claps her hands.\n\nA round of butter wrapped in birch bark appears on the shelf. Someone pushes it towards you. When you take it a wet nose comes out for a scratch.",
+        "effects": {
+         "flags": [
+          "ho_dairy_shelf",
+          "ho_birches_done"
+         ],
+         "xp": 20,
+         "gear_add": [
+          "Butter in birch bark"
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The bowl rolls straight out of the door and breaks on the axe. The woman puts the oak in place herself while you gather the pieces. \"That belonged to my mother,\" she says. You put silver on the shelf for a new one.\n\n\"Will you tell your mother?\" you ask. A much older voice comes from just behind your ear. \"I've been here the whole time.\"",
+        "effects": {
+         "flags": [
+          "ho_dairy_spill",
+          "ho_birches_done"
+         ],
+         "silver": -2
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p5_2"
+    }
+   }
+  },
+  {
+   "id": "ho_low_water",
+   "title": "The Way Through the Sea Wall",
+   "label": "Look under the old landing",
+   "k": "exp",
+   "at": "harbour",
+   "who": "njal",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_low_water_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "njal",
+     "name": "Njal Herringbeard",
+     "gender": "man",
+     "age": 68,
+     "being": "human",
+     "role": "Sells fish by the harbour. Sees everything that happens at night.",
+     "wish": "Catch the big one that got away.",
+     "flaw": "The big one grows every time he tells about it.",
+     "pic": "a5_1"
+    },
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    }
+   ],
+   "start": "shore",
+   "steps": {
+    "shore": {
+     "text": "The tide is out. Down below the old landing you can walk on a part of the beach that is usually deep under water. Njal Herringbeard is on his knees there with his head in a hole in the sea wall. The wall keeps the sea out of the low fields behind the harbour.\n\n\"If you can hear me,\" says Njal into the hole, \"please knock.\"\n\nSomething knocks. Njal backs out so quickly that he sits down in a pool. \"I was speaking to a fish,\" he tells you. \"I was not expecting it to speak back.\"\n\nA voice inside the wall asks for a rope. It belongs to Grani, a trader who buys skins. He went in to look for something that fell off his belt. He can get out again if somebody helps him turn round. The tide has already reached his toes.",
+     "choices": [
+      {
+       "t": "Slip a loop of rope over his feet and guide him out",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You run the loop over his heels and pull gently to the left. Grani turns on his side and comes out backwards with his arms stretched out in front of him. In one fist he holds a little white fish tail made of bone.\n\n\"Couldn't you leave it there?\" asks Njal. \"It was a present,\" says Grani. \"From a man who charged me a great deal for it.\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "stones"
+       },
+       "lose": {
+        "text": "You get the loop round the loose end of his belt. When you pull, Grani's belt comes out with a purse on it. You fall backwards across a stone. Grani can now turn round quite easily.\n\nHe crawls out after his purse. \"I could have done that myself.\" Njal hands you a piece of bone that came out with the belt. \"Keep this till he remembers to thank you.\"",
+        "effects": {
+         "hp": -2
+        },
+        "next": "stones"
+       }
+      },
+      {
+       "t": "Look for a way in from the field",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Just above the water you find a flat stone with finger marks in the mud under it. You lift one end. Grani sits up in the middle of a bed of leeks. For a moment he looks quite as surprised as you are.\n\n\"There's a way through,\" you tell Njal. \"I can see that,\" he says. \"I wonder how many leeks he meant to take home in his sleeves.\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "stones"
+       },
+       "lose": {
+        "text": "You step into a bed of young leeks and go down to your knee in wet mud. A hand grabs your ankle. You have found Grani. Between you and Njal you get the stone above his head out of the way.\n\nYou leave silver for the ruined leeks. Grani brushes the mud off a small white clasp on his pouch. \"You might have watched where you put your feet.\"",
+        "effects": {
+         "silver": -1
+        },
+        "next": "stones"
+       }
+      },
+      {
+       "t": "Ask Njal to make the fish back out the way it went in",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Njal puts his mouth to the opening. \"You know, I once got a very large fish out of here with a hook on a stick. I put it just under the tail.\"\n\nA pair of legs comes backwards out of the hole at a great speed. You catch Grani under the arms. Njal has to take his head out of the opening to make room for the rest of him.",
+        "effects": {
+         "people": [
+          {
+           "id": "njal",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": "stones"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_1"
+    },
+    "stones": {
+     "text": "Grani sits on the wall with his feet above the water. He shows you the little bone fish on his new purse. The tail has broken off. \"I carved a pair of these,\" he says. \"One for each of my purses. See the black eye? I used a little bit of horn for that.\" Njal gets down beside the opening again.\n\n\"Look here. The stones are cut smooth on both sides. Someone made this passage on purpose.\" He takes a long green leaf out of the gap. \"And the water is going in towards the fields. I thought it was supposed to come out.\"\n\nBehind the wall are the lower beds where Grelod grows vegetables. A small stream of sea water is running straight towards them. Beside the opening lies a flat wooden board with a leather loop. It fits into a cut in the stone. The loop is new but there is no peg to hold the board in place.",
+     "choices": [
+      {
+       "t": "Put the board back and show Njal where the water went",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The board slides into the cut and the water stops. Njal looks across the wall at the strip of brown earth between the leeks. \"That's where it went. I thought those plants had gone that colour because she was always talking to them.\"\n\nGrani puts his purse back on his belt. The white fish stares up at you with its black eye. \"If anybody asks,\" he says, \"I came out head first.\"",
+        "effects": {
+         "flags": [
+          "ho_shore_gate",
+          "ho_low_water_done"
+         ],
+         "facts": [
+          "salt_cut",
+          "bone_clasp"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Test which way the board is meant to open",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You press on the board from the field side. It swings outwards. The weight of the sea ought to shut it again when the tide comes in. Someone has taken out the peg that lets it swing.\n\nNjal puts in a piece of driftwood. Grani watches you both with his hand on his broken clasp. \"Shall we tell Grelod?\" asks Njal. \"I'd like you to stand a little in front of me.\"",
+        "effects": {
+         "flags": [
+          "ho_shore_drain",
+          "ho_low_water_done"
+         ],
+         "facts": [
+          "salt_cut",
+          "bone_clasp"
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You fit the board the wrong way round. A jet of black mud hits you in the face. While you wash your eyes Njal turns the board over and holds it down with a heavy stone.\n\nNjal points to the wet trail leading to the leeks. You can see Grani very clearly. He is polishing the one black eye of the fish on his pouch with the clean end of your cloak.",
+        "effects": {
+         "flags": [
+          "ho_shore_mud",
+          "ho_low_water_done"
+         ],
+         "facts": [
+          "bone_clasp",
+          "salt_cut"
+         ],
+         "hp": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask Grani who moved the board",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grani says the board was already out when he crawled inside. \"I thought it was a place for keeping fish alive.\" He points out a line of little shells washed right up among the roots of the leeks.\n\nNjal wedges the board in place. \"Well, the next time somebody asks me why fish costs so much,\" he says, \"I'll tell them what it costs to grow one.\"",
+        "effects": {
+         "flags": [
+          "ho_shore_witness",
+          "ho_low_water_done"
+         ],
+         "facts": [
+          "salt_cut",
+          "bone_clasp"
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_2"
+    }
+   }
+  },
+  {
+   "id": "ho_leeks",
+   "title": "The Case of the Brown Leeks",
+   "label": "Hear the neighbours at the thing",
+   "k": "exp",
+   "at": "grove",
+   "who": "thorolf",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_leeks_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "thorolf",
+     "name": "Thorolf Greycloak",
+     "gender": "man",
+     "age": 70,
+     "being": "human",
+     "role": "The goði. Leads the offerings to the gods in the grove.",
+     "wish": "Understand one single sign before he dies.",
+     "flaw": "Falls asleep during his own speeches.",
+     "pic": "a3_2"
+    },
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    },
+    {
+     "id": "hroar",
+     "name": "Hroar Blacktongue",
+     "gender": "man",
+     "age": 46,
+     "being": "human",
+     "role": "The smith. Swears at iron and is kind to people.",
+     "wish": "Teach his son the trade.",
+     "flaw": "Shouts first and thinks afterwards.",
+     "pic": "a1_1"
+    },
+    {
+     "id": "ubbe",
+     "name": "Ubbe",
+     "gender": "man",
+     "age": 20,
+     "being": "human",
+     "role": "The smith's son. Strong, kind and terribly clumsy.",
+     "wish": "Do one thing right while somebody is looking.",
+     "flaw": "Runs away when he blushes.",
+     "pic": "a4_4"
+    }
+   ],
+   "start": "thing",
+   "steps": {
+    "thing": {
+     "text": "The thing is meeting on the open ground beside the grove. This is where the free people of Alder Bay come to settle their quarrels in front of witnesses. Today the witnesses have been given a handful of dead leeks each.\n\nGrelod and Hroar the smith have fields next to each other below the harbour. Grelod says Hroar emptied water from his smithy onto her land and killed a whole bed of leeks. Hroar says he has never carried a bucket past her fence. He says this very loudly.\n\n\"I know what hot iron smells like,\" says Grelod. \"I found bits of it round the roots.\"\n\nThorolf Greycloak, who leads the meeting, holds up a leek and looks along it. \"Could somebody tell me which end I'm supposed to be looking at?\"\n\nA little behind his father, Ubbe is trying to hide a wet bucket between his feet.",
+     "choices": [
+      {
+       "t": "Show where the sea came through the cut in the wall",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "salt_cut"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You lay the leeks on the ground in the same line as the water you saw running into the field. Grelod gets down beside you. \"Yes. That's the way they died. Right up to the last one at the gate.\"\n\nHroar begins to smile. Then Ubbe moves his foot and the bucket rolls over. Little black flakes fall out. Grelod picks one up. \"That's what I found. Now explain that.\"",
+        "effects": {
+         "xp": 20
+        },
+        "next": "pail"
+       },
+       "lose": null
+      },
+      {
+       "t": "Compare the roots with the mud on Ubbe's bucket",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 15
+       },
+       "win": {
+        "text": "You rub the mud between your fingers. It comes off in hard little black flakes. The white stuff on the leeks comes off in the dew on the grass. You ask Grelod what happens if the sea gets in through the wall.\n\n\"They die,\" she says. \"Just like this.\" She takes the bucket away from Ubbe. \"So why did I find what's in here on the same bit of ground?\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "pail"
+       },
+       "lose": {
+        "text": "You give Thorolf a very clear account of how the bucket must have been carried over the fence. Ubbe looks at his father. \"Couldn't I have used the gate?\"\n\nHalf the people there begin arguing about which way the gate opens. Thorolf sends everyone back behind the stones. \"Go down below the old landing at the harbour,\" he tells you. \"Look at what comes through the wall. We'll hear you again when you've seen it.\"",
+        "effects": {
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask Ubbe what his father told him to do",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 16
+       },
+       "win": {
+        "text": "You ask about the work instead of the leeks. Ubbe looks relieved. \"Father told me to take the loose bits of iron out of the water tub and carry them to the wall. I got there just before the tide came through.\"\n\n\"Through what?\" asks Thorolf. \"The hole where the board goes.\" Ubbe looks down. \"I put my bucket there. I thought it would stop the sea.\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "pail"
+       },
+       "lose": {
+        "text": "You ask Ubbe to speak up for his father. He stands on a stone and shouts, \"FATHER HAS NEVER CARRIED A BUCKET IN HIS LIFE.\" His father makes a sound that sends the nearest crow out of the grove.\n\nThorolf calls for quiet. \"I'd rather hear from somebody who has looked at the sea wall. Try the beach under the old landing. Come back and tell us what you find.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "hroar",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p2_3"
+    },
+    "pail": {
+     "text": "Thorolf puts the bucket where everybody can see it. Ubbe comes forward. \"Father took the wooden gate out of the sea wall to mend the iron peg it turns on. He asked me to take a bucket of waste from the smithy to the shore and put a sack of clay in the gap until he got back. I used my bucket instead. The sea knocked it over. That's how the iron got into the field. The salt water killed the leeks.\"\n\n\"And when you told your father?\" asks Thorolf.\n\n\"He said he never carried a bucket past her fence. Which is true. I carried it.\"\n\nHroar's face goes dark red. \"I knew what had happened when she came to me. I should have told her. I was hoping some of the leeks might come back up.\"\n\nGrelod takes the worst of them out of Thorolf's hand. \"This one would need the help of the gods.\" The neighbours ask what you think Hroar owes her for the lie and the lost crop.",
+     "choices": [
+      {
+       "t": "Ask Hroar to pay for the crop and mend the gate for good",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hroar offers the price of a full bed and an iron pin too big for anyone to pull out by mistake. The people at the thing agree. Grelod holds out her hand. \"And if anything breaks again?\"\n\n\"I come and tell you,\" says Hroar. \"Before you get a chance to think about it,\" she adds.\n\n\"That's when I do most things,\" says Hroar. Ubbe nods very hard until his father turns round.",
+        "effects": {
+         "flags": [
+          "ho_leeks_paid",
+          "ho_leeks_done"
+         ],
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 9
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask both men to work beside Grelod until the bed is fit to plant",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grelod agrees if they will also give her enough good soil to replace the salty earth. Hroar shakes her hand on it. Ubbe asks which tools he should bring.\n\n\"A spade,\" she says. \"And bring that bucket. Every time you empty it you can tell me one thing your father said when he saw what you'd done.\" Hroar raises his hand. \"I'd rather pay for the whole field.\"",
+        "effects": {
+         "flags": [
+          "ho_leeks_work",
+          "ho_leeks_done"
+         ],
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Grelod to name a fair price in front of the neighbours",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She asks for seed, a load of good earth and a catch for her gate that no goat can open. Thorolf asks if the goat had anything to do with the leeks. \"It would have done,\" says Grelod.\n\nHroar agrees. He draws a little catch in the dirt with a stick. Several people lean in to look. From the very back of the crowd comes a long and thoughtful bleat.",
+        "effects": {
+         "flags": [
+          "ho_leeks_fence",
+          "ho_leeks_done"
+         ],
+         "people": [
+          {
+           "id": "hroar",
+           "bond": 7
+          },
+          {
+           "id": "grelod",
+           "bond": 7
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_3"
+    }
+   }
+  },
+  {
+   "id": "ho_drum_silver",
+   "title": "Six Years in a Wall",
+   "label": "Find out why Drifa has stopped playing",
+   "k": "adv",
+   "at": "hall",
+   "who": "drifa",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [],
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_drum_silver_done",
+     "ho_drifa_free"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "drifa",
+     "name": "Drifa",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Thrall and drummer in the hall. Hears everything.",
+     "wish": "Earn enough silver to buy her freedom.",
+     "flaw": "Lies too fast.",
+     "pic": "a6_2"
+    },
+    {
+     "id": "alva",
+     "name": "Alva",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Barmaid in the hall. Carries nine cups at once and forgets nothing.",
+     "wish": "See something other than the inside of a cup.",
+     "flaw": "Cannot keep a straight face.",
+     "pic": "a9_3"
+    },
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    },
+    {
+     "id": "yusuf",
+     "name": "Yusuf Longroad",
+     "gender": "man",
+     "age": 41,
+     "being": "human",
+     "role": "Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.",
+     "wish": "Run the best alehouse north of the sea.",
+     "flaw": "Counts everything twice.",
+     "pic": "a5_4"
+    }
+   ],
+   "start": "hole",
+   "steps": {
+    "hole": {
+     "text": "Drifa takes you behind the hanging cloth at the back of the hall. She puts your hand into a hole in the wall. Your fingers touch bare wood. \"That's six years of playing the drum,\" she says. \"Or it was when I put my hand in there before the meal.\"\n\nDrifa is a thrall, which means the hall owns her work and she gets no wages. The silver people give her for playing is her own. She has nearly enough to buy her freedom. Now even the little leather bag is gone.\n\n\"Somebody cut the cord I tied across the hole. Look.\" A scrap of fresh leather still hangs from a nail. \"Alva saw Grani come out from behind here. He said he was looking for his coat. He's still at the front table. Alva says he's been down under the old landing at the harbour looking for a bit of his new purse.\"\n\nA little white piece of bone lies in the fold of the hanging. Drifa lifts it out. \"Do you know what this is?\"",
+     "choices": [
+      {
+       "t": "Tell Drifa about the matching fish on Grani's purse",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "bone_clasp"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You turn the little piece over. It's the head of a fish with a black eye. At the shore Grani showed you its twin on his new purse. He carved the pair himself. Only his have those little eyes of black horn. Drifa takes it to the edge of the cloth and looks out.\n\n\"His other purse is tied shut with a bit of my cord,\" she says. \"Get Yusuf. I want a witness when I ask him to open it.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 10
+          }
+         ],
+         "xp": 20
+        },
+        "next": "table"
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for the other end of the cut cord",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 15
+       },
+       "win": {
+        "text": "The scrap of leather has a line of red stitches close together at one end. Through the gap in the hanging you see the same bright stitches on a bit of cord tied round Grani's purse. You call Alva over to look.\n\n\"I put those stitches in,\" she says. \"With the last of the red thread off my dress.\" Drifa sends her for Yusuf and walks out towards the table.",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 8
+          }
+         ],
+         "xp": 15
+        },
+        "next": "table"
+       },
+       "lose": {
+        "text": "You follow a red thread along the wall and pull it. A row of wooden cups tips off the shelf onto your head. The guests cheer. Drifa catches the last cup and spends a moment with her face inside it.\n\n\"He's watching us now,\" she whispers. \"I need to know whose pouch that bit of bone came off. Look under the old landing at the harbour. Alva says he often goes there looking for things he has dropped between the boards. Come straight back.\"",
+        "effects": {
+         "hp": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask Grani to show Yusuf how much he can pay for a private song",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 16
+       },
+       "win": {
+        "text": "You call across the tables that Drifa is taking requests. Grani asks how much a song costs. \"Depends on the song,\" says Drifa. \"Show me what you've got.\"\n\nHe unties his purse. A smaller bag falls out. Drifa steps on the end of its long cord before he can pick it up. \"Yusuf,\" she calls. \"Bring a light over here. Alva, come and look at this cord.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 8
+          }
+         ],
+         "xp": 20
+        },
+        "next": "table"
+       },
+       "lose": {
+        "text": "Grani asks you to pay for the first song to show him how it's done. You put a little silver in Drifa's hand. She gives the drum a single hard knock. \"That was a short one,\" she says.\n\nGrani keeps his purse shut. Alva comes round behind your seat. \"He was down under the old landing looking for a bit of that clasp. See if you can tell what broke off it. Then try him again.\"",
+        "effects": {
+         "silver": -1
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p2_1"
+    },
+    "table": {
+     "text": "Yusuf brings a lamp to the front table. Alva shows him the red stitches she put in the cord. Yusuf makes sure the big purse is empty. Drifa recognises her own little bag by the patch she sewed on the bottom. She opens it and tips out the silver. She knows the weight of every piece.\n\n\"I took it,\" says Grani. \"I owe the crew money. I was going to put it back when I sold the skins. She can't buy herself free yet anyway.\"\n\nDrifa stops counting. \"You knew what it was for?\" He looks at the floor. \"I heard you telling Alva.\"\n\nYusuf stands in front of the door. \"Nobody goes out until she says so.\" He looks at Drifa. \"What do you want?\"\n\n\"I want that man to hear me say what he took. And I want somebody to stand beside me while I say it.\" She looks across the silver at you.",
+     "choices": [
+      {
+       "t": "Stand beside her and let her speak to the whole hall",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Drifa takes the drum under her arm. \"I played when your father died,\" she tells Grani. \"You gave me this bent piece. You said my playing helped you cry. I kept it bent so I'd remember.\"\n\nShe makes him count every piece back into her hand in front of the guests. When he comes to the bent one his voice fails. \"Go on,\" she says. \"You know what it weighs.\"",
+        "effects": {
+         "flags": [
+          "ho_drum_public",
+          "ho_drum_silver_done"
+         ],
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 15
+          }
+         ],
+         "renown": 3
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask her if she wants the crew to hear it too",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She nods. Yusuf calls the crew in from the yard. Drifa tells them where Grani got the silver he meant to pay them with. A sailor steps forward and lays the key to the storehouse on the table.\n\n\"Then he can sell his skins before we sail,\" he says. \"We're quite good at waiting.\" Drifa closes the bag herself. \"So am I. I've had a great deal of practice.\"",
+        "effects": {
+         "flags": [
+          "ho_drum_crew",
+          "ho_drum_silver_done"
+         ],
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to witness a claim for payment as well as the return of her silver",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Drifa tells Grani she wants payment for the work he took from her while she was looking for the bag. \"People have been asking for music. I've been on my knees digging in a wall.\"\n\nHe pays for the songs she missed. She takes back her own silver and ties the bag inside her belt. Yusuf asks if she'd like to play now. \"No,\" she says. She sits down. \"Bring me something hot.\"",
+        "effects": {
+         "flags": [
+          "ho_drum_witness",
+          "ho_drum_silver_done"
+         ],
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 14
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1"
+    }
+   }
+  },
+  {
+   "id": "ho_visit_vigdis",
+   "title": "A While with Vigdis",
+   "label": "Spend some time with Vigdis",
+   "k": "talk",
+   "at": "well",
+   "who": "vigdis",
+   "repeat": true,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_vigdis1_done"
+    ],
+    "not_flags": [
+     "ho_married"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": [
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "steps": {
+    "v1": {
+     "text": "Vigdis has a length of wool stretched between the posts in her yard. She is standing with her arms folded, studying a large brown stain in the middle. There are smaller ones all round it.\n\n\"A woman brought me this to turn blue,\" she tells you. \"She says a dog sat on it while she was eating her dinner. I believe the dog sat on it. I also believe the dog had quite a lot of her dinner.\"\n\nShe holds the cloth up against your chest. \"You can help. I can cut round the marks and make her a short cloak. Or I can try to make the marks look as though she paid extra for them.\"\n\nVigdis moves the cloth round until the biggest stain sits over your heart. \"Before you say anything, that is where the dog's bottom was.\"",
+     "choices": [
+      {
+       "t": "Fold the cloth so the clean side hangs over the shoulder",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You fold a deep pleat under the shoulder. The brown patch disappears inside it. Vigdis puts a pin through the fold and makes you walk to the gate and back. \"Very nice. Now run.\"\n\nYou run. Out comes the whole dog. She takes out the pin and puts in a few stitches instead. \"Try that again. If you can catch a hen in it I'll call it done.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Turn the little marks into a border of leaves",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You lay a leaf over a small mark. Vigdis puts another beside it and runs a bit of charcoal round both. Soon a long branch winds across the cloth and covers every mark but the largest.\n\n\"A nest,\" you suggest. She draws a bird on it with a rather fat behind. \"Anybody who knows that dog will know exactly where I got the shape.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You put the leaves down in a row and Vigdis draws round them. She lifts the cloth. You both stand back. \"Do those look like little brown ears to you?\" she asks.\n\nThey do. She adds a nose under each pair and hangs the cloth out over the gate. A woman passing with a basket asks what it would cost to have her own dog on a cloak.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask what the owner would like if she knew the whole truth",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigdis puts her head round the gate. \"Would you rather have it short or have the marks worked into a pattern?\" A voice from the other side asks how short. Vigdis holds the cloth against you again and shows her.\n\n\"Oh, keep it long,\" says the woman. \"He likes to sleep on the end.\" Vigdis lets the cloth fall over her face. From inside it you hear a long sigh.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "v2": {
+     "text": "There is a line of little clay pots on the low wall by the well. Vigdis has put a scrap of white wool in each of them. She lifts the first piece out with a stick. It is a fine warm yellow.\n\n\"Onion skins,\" she says. \"Grelod saves them for me. The trouble is she wants to know which onion gives the best colour. She's been keeping them apart all spring. Now I've lost the bit of wood with the names on it.\"\n\nShe lifts out the next piece. It is also a fine warm yellow. She puts the scraps side by side on the wall. \"If I say they're all good she'll make me come to her stall and tell each of them separately.\"\n\nShe hands you the stick. \"You've got a better view from there. Is that last one any different?\"",
+     "choices": [
+      {
+       "t": "Hold the wool against the white inside of a shell",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Against the shell you can see a little green in the last yellow. You show Vigdis. She holds it up to a leaf on the wall and nods. \"That would go very well round the neck of a green dress.\"\n\nThen she lifts the leaf away. The green goes too. You try it against your sleeve. \"There,\" she says. \"We've found a colour that goes with everything.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The inside of the shell is yellow too. You look for something white and settle on the clean end of your shirt. Vigdis puts the wet wool against it. A little stream runs down your front.\n\n\"That last one takes very quickly,\" she says. \"That's a good thing to know.\" She reaches behind the wall for a cloth. \"I think I owe you rather a lot of washing.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Put the colours in order from light to dark",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You line them up. Vigdis moves the one at the end to the other end. You move it back. She looks at you and very slowly moves it again.\n\n\"All right,\" you say. \"You do it.\" You turn your back while she works. When you turn round there is a single wet lump of yellow wool on the wall. \"I like them in this order,\" she says.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Suggest giving Grelod a prize for each onion",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You give a prize for the brightest yellow, a prize for the softest wool and a prize for the onion most likely to make a grown smith weep. Vigdis takes over from there.\n\nBy the time she gets to the onion with the most promising future in a stew, a small crowd has stopped at the wall. An old man wants to know who won last year.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "v3": {
+     "text": "Vigdis is standing on a stool at the back of her stall. She has a length of bright red cloth round her shoulders and a very unhappy look on her face. \"I've got a customer who wants to see what this looks like on somebody riding a horse,\" she says.\n\nThe customer has gone to find somebody with a horse. Vigdis has been trying to save everybody the trouble. The stool has a broom tied to the front for a head and a bundle of wool tied to the back for a tail.\n\n\"I used to do this when I was small,\" she says. \"I don't remember needing help to get down.\"\n\nYou look at the red cloth. One corner has got caught under a leg of the stool. Each time she shifts her weight the cloth pulls tighter across her shoulders.",
+     "choices": [
+      {
+       "t": "Take the broom off and give her your arm",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You undo the cord round the broom and hold out your arm. Vigdis steps down with great care. The red cloth falls loose over both of you and for a moment you cannot find the way out.\n\n\"I can hear the horse,\" she says from somewhere near your ear. \"If anybody asks, I'm in here showing you what it looks like from the inside.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Tip the stool just far enough to pull the cloth free",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You put a toe under the leg and ease it up. Vigdis pulls the corner clear and settles the cloth round her shoulders just as the customer comes back. From the front she looks very grand indeed.\n\n\"I like it,\" says the customer. \"How much for the red?\" Vigdis names a price. \"And how much for the horse?\" You have to turn round to keep a straight face.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You tip the stool the wrong way and the broom swings round and sweeps your cap off. Vigdis steps down into a basket of wool. The customer comes back leading a quiet old mare.\n\n\"Does yours do that too?\" asks Vigdis. The woman says her mare is very well behaved. The mare reaches over the stall and eats the end of the broom.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask how she usually gets off a real horse",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She looks down at the stool. \"Usually somebody takes it by the head and tells it to stand.\" You take the broom in both hands and give it a very stern look. \"Stand,\" you say.\n\nVigdis lifts the foot on the trapped side and slips the wool out. She gets down laughing. \"I knew what to do. I just wanted to see if you'd say it.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    }
+   }
+  },
+  {
+   "id": "ho_visit_aslak",
+   "title": "A While with Aslak",
+   "label": "Spend some time with Aslak",
+   "k": "talk",
+   "at": "harbour",
+   "who": "aslak",
+   "repeat": true,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_aslak1_done"
+    ],
+    "not_flags": [
+     "ho_married"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    }
+   ],
+   "start": [
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "steps": {
+    "v1": {
+     "text": "Aslak is walking backwards along the pier, calling out the good things about a sack of combs. Every time he gets to the price he walks into the same post. Every time he walks into the post somebody buys a comb.\n\n\"I can't stop doing it now,\" he tells you in a low voice as he passes. \"The man who owns the combs is watching. He thinks it's part of what he's paying for.\"\n\nYou look into the sack. There are enough combs left to keep half of Alder Bay busy on a windy day. Aslak looks over his shoulder at the post. There's a little patch of green wool stuck to it.\n\n\"Would you care to enter the comb trade?\" he asks. \"I can teach you everything I know between here and the end of the pier.\"",
+     "choices": [
+      {
+       "t": "Take the sack and walk behind him",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You keep the sack between Aslak and the post. The next time he reaches it the combs make a wonderful rattle. A sailor buys one to find out whether it makes the same noise on its own.\n\n\"You can have a share of my pay,\" says Aslak. He lets you look inside his purse. \"Take any comb you like. Except that one. I use that one.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Call out what happens to people who never comb their hair",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell the crowd about a man who woke up with a family of wrens living in his beard. Aslak asks what became of the man. \"He had to stand very still until they learned to fly.\"\n\nA great many hands go up to beards. Aslak sells the last comb to a man who has no hair at all. \"For my brother,\" he says very quickly.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You point to a head of wild hair rising above the crowd. \"Take that poor fellow there.\" The head turns round. It belongs to the man who owns the combs.\n\n\"And see what a handsome living he's made out of it,\" says Aslak without drawing breath. The man buys his own comb and runs it through his hair. Aslak leans over to you. \"I'm keeping that bit.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Stand in front of the post and wait for him",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Aslak walks backwards into you. You catch him by the elbows and turn him round to face the crowd. \"Here we see the great advantage of a good friend over a post,\" he calls. \"Can anybody name another?\"\n\nSomebody suggests that a friend can lend you silver. Aslak leans back against the post. \"I've just remembered how much I've always liked it here.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_2"
+    },
+    "v2": {
+     "text": "Inside the boathouse Aslak is trying to remember which of two brothers owes him silver and which one he owes a song to. He has drawn both men in the dust on the floor. They look exactly alike except that one has a beard.\n\n\"I made them a song each when they went away. One paid me twice and one forgot to pay at all. Now the one who paid twice wants another song for his money. That's fair enough.\"\n\nHe squats down and rubs out the beard. \"But the one with the beard has shaved it off. And the one without has grown one. Their mother is outside. She says this is a very good lesson for me.\"\n\nHe offers you the end of the stick. \"How would you tell them apart?\"",
+     "choices": [
+      {
+       "t": "Ask who had enough silver to pay twice",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "Aslak draws a little ship next to the man on the left. \"He owned the ship. The other one only had a share in the sail.\" You ask who sold the sail.\n\n\"The other one,\" he says slowly. \"And he paid me while he still had the money in his hand.\" He draws a great big sail on the floor. \"I shall write a song about that very clever question.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You work out that the richer brother must have paid twice. Aslak calls out through the door to ask their mother which son has more silver. \"Neither,\" she calls back. \"They've just bought a farm together.\"\n\nAslak draws a house over both men. \"I can sing outside the door,\" he says. \"Whichever one comes out looking pleased gets the rest of the song.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask their mother to sing the beginning of each song",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She gets through the song about a fine sword without any trouble. At the first line of the other one she starts laughing. \"He paid you twice to leave that bit out,\" she says through the door.\n\nAslak sits back on his heels. \"I remember. It's about the time he sat on a snake.\" He wipes out both pictures. \"I still think it's the best thing I've ever done.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Draw the brothers with their own goods in their hands",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You give one man a net and the other a long pole for pushing a boat off the beach. Aslak takes the stick and puts a very small purse on the end of the pole.\n\n\"That's how he paid me. I was on the pier and he was already on board. Now I remember.\" He adds a little figure hanging from the pier by its hands. \"That's me getting the purse.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_3"
+    },
+    "v3": {
+     "text": "Aslak has found a place between the rocks where a person can stand and hear a voice come back from the far side of the water. He wants to use it in a song where a sailor calls out to somebody on shore.\n\n\"I have to leave just enough room for the answer,\" he says. \"If I go on too soon I have to sing over myself. I've done that before. The other fellow always wins.\"\n\nHe climbs down onto a flat stone and cups his hands round his mouth. \"Are you waiting for me?\" \"NO,\" comes back from across the water.\n\nAslak looks round at you with his hands still up. \"I'm fairly sure I didn't put that in.\"\n\nA little way out in the bay a fishing boat slips from behind a rock. You can see somebody lying down in it.",
+     "choices": [
+      {
+       "t": "Ask the voice what it is waiting for",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A head rises over the side of the boat. \"For him to stop. There's a shoal of fish down here and every time he opens his mouth they go back under the rock.\"\n\nAslak bows to the boat. He tries the song again in a whisper meant for your ear alone. From the boat comes a much kinder voice. \"That last bit's very nice.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Listen for the real echo between the answers",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You hear the last word coming back a little to the right of the boat. You point out the place. Aslak takes a step along the stone and calls your name. Your name comes back quite clearly.\n\nHe says it again, much more quietly. You ask if he has the measure of it now. \"Yes,\" he says. \"I just rather liked hearing that.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You put your hand behind your ear and catch the faint sound of a person laughing. You tell Aslak where to stand. He climbs over the rock and finds a whole boatload of people on the other side, listening for the next verse.\n\n\"How much have you heard?\" he asks. A man in the bow sings the lot back to him. He gets the hard bit right.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Offer to be the voice on shore yourself",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You take your place on the bank. Aslak asks whether you have kept the house in good order. You tell him the roof leaks. He asks after the cattle. You tell him they have gone to live under somebody else's roof.\n\n\"Shall I come home?\" he sings. From the boat comes a shout. \"Bring a man who knows something about roofs!\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_1"
+    }
+   }
+  },
+  {
+   "id": "ho_n_vigdis",
+   "title": "The Good Side of the Blanket",
+   "label": null,
+   "k": "talk",
+   "at": "camp_night",
+   "who": null,
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [],
+   "needs": {
+    "flags": [
+     "ho_vigdis2_done"
+    ],
+    "not_flags": [
+     "ho_married",
+     "ho_engaged",
+     "ho_n_vigdis_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "vigdis": 28
+    }
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "fire",
+   "steps": {
+    "fire": {
+     "text": "You are sitting by the hearth at home when Vigdis comes in with a blanket rolled up under her arm. She puts it on the floor and unrolls it straight across your feet. You can see your own worn heel sticking up through the middle.\n\n\"Bergny wants me to turn this so the good part goes in the middle and the worn bit goes round the edge. She says you won't let her cut it. I've come to ask why.\"\n\nYour aunt has gone over to Oddveig's. There is nobody here to explain why Bergny sent the blanket out without asking you. Vigdis turns the edge over. Along the hem are little crooked stitches in thick white thread.\n\n\"Oh,\" she says. \"Did you do these? My first bit of sewing looked like that. I made a bag my mother could put her hand through without opening it.\"",
+     "choices": [
+      {
+       "t": "Tell her how Bergny taught you to sew on that very hem",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You show her the part you did sitting on Bergny's lap. Your aunt had to push the needle through from the other side because your fingers weren't strong enough. \"She told me I was doing it all myself.\"\n\nVigdis runs her thumb over the back of the stitches. \"You were very thorough. Here's a bit of her apron. You must have sewn the pair of you together.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 5
+        },
+        "next": "patch"
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for the bit your mother worked on",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Your aunt used to point out a little row of birds that your mother stitched along the foot of the blanket. You find them under a patch. They have very long legs and no wings at all.\n\n\"I know what those are,\" says Vigdis. \"Hens in a hurry.\" You tell her your mother called them swans. \"Well, I wouldn't have said it to her face.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 5
+        },
+        "next": "patch"
+       },
+       "lose": null
+      },
+      {
+       "t": "Show her why the hole is in exactly the right place",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You draw the blanket over your knees and stick a foot through the hole. \"When the fire's too hot on this side you can put your foot out without uncovering the rest.\"\n\nVigdis sits down across from you and tries it with her own foot. \"Well, now we've found the trouble,\" she says. \"There ought to be another one at the other end.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": "patch"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    },
+    "patch": {
+     "text": "Vigdis lays the blanket across the bench by the hearth. She gets out a needle case and a piece of blue wool. \"I could put a patch over the hole and leave the hem alone. That would be the sensible thing.\"\n\nShe doesn't start. She puts the needle case down. \"My mother took my father's old coat apart after he died. She made me a skirt and herself a pair of warm sleeves. I knew we needed the cloth. I still went round the back of the house and shouted into a sack.\"\n\nShe holds the blue wool against the blanket. \"I liked to see that coat on the peg. Right up until she cut it I could still put my hand into the sleeve and find the place he'd mended with a bit of fishing line.\"\n\nShe offers you the needle. \"It belongs to you. You tell me where to start.\"",
+     "choices": [
+      {
+       "t": "Mend it together and keep the old edge",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You take a side each. The blue patch sits a little crooked because neither of you wants to pull the old wool straight. Vigdis cuts the thread with her teeth and passes the blanket back across the bench.\n\n\"That's the good side now,\" she says, pointing to the patch. You turn it over. On the other side she has worked a little row of waves along the edge of the hole.",
+        "effects": {
+         "flags": [
+          "ho_vigdis_patch",
+          "ho_n_vigdis_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask what she did with the bit of fishing line",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She pulls her needle case open. A worn bit of fishing line holds the lid to the case. \"I thought I was very clever taking it out before Mother saw. She found me in the yard with a sleeve round my neck and a knife in my mouth.\"\n\nYou agree to leave the blanket as it is. Vigdis loops the line round her finger. \"She gave me the case to put it on.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis_line",
+          "ho_n_vigdis_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Move the worn wool to the sides and have her show you how",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She folds the blanket down the middle and shows you where to cut so the strong edges can meet. You make the first cut. She puts the old hem back on with every crooked stitch still in place.\n\nWhen you try the blanket over your knees a little flap opens neatly at the side. Vigdis pokes a finger through. \"In case one foot gets too warm.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis_edge",
+          "ho_n_vigdis_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_n_aslak",
+   "title": "A Chair for an Audience",
+   "label": null,
+   "k": "talk",
+   "at": "camp_night",
+   "who": null,
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [],
+   "needs": {
+    "flags": [
+     "ho_aslak2_done"
+    ],
+    "not_flags": [
+     "ho_married",
+     "ho_engaged",
+     "ho_n_aslak_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "bond": {
+     "aslak": 28
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    }
+   ],
+   "start": "audience",
+   "steps": {
+    "audience": {
+     "text": "Aslak stands outside your door with a stool under each arm. You invite him in by the fire. He takes a look round the room and says, \"I'm an idiot. Everybody in this village knows how many chairs your aunt has. She's told us often enough.\"\n\nHe puts the stools beside the hearth. \"I'm trying to learn how to speak in front of just one person. In the hall if a man doesn't like my singing I turn a bit to the left and there's somebody else. It's difficult when there's only one.\"\n\nHe looks at the chair opposite yours. \"I owe my uncle an apology. I told a story about him in the hall and he got up and left his food. He never leaves food. I wondered if you might sit there and be Vemund while I try to get it right.\"\n\nHe gives you his cap. \"He wears his very low.\"",
+     "choices": [
+      {
+       "t": "Put the cap on and ask him what he has to say for himself",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You pull the cap down until you can just see his boots. \"Well?\" you say. One boot goes back towards the door. \"That's very good,\" says Aslak. \"Could you do it a little less well until I've got going?\"\n\nHe sits down. \"I told them how you once got lost on the way to your own house. I thought you'd laugh because you always laugh when you tell it yourself.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "xp": 5
+        },
+        "next": "ear"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask to hear the story before you decide how cross to be",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Aslak explains that his uncle came back from a long journey and walked straight past his own door. \"He went all the way down to the harbour and asked a fisherman where he lived. He tells it at supper sometimes.\"\n\nYou ask what he added when he told it in the hall. \"A bit about his eyes. He can't see so well in the dark now. I had them all laughing.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": "ear"
+       },
+       "lose": null
+      },
+      {
+       "t": "Give him the cap and take his part instead",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He puts the cap on. You tell him you're sorry about the story. \"Which part?\" he asks at once. You say you don't know which part did the most harm. He lifts the cap and looks at you.\n\n\"It was about him getting lost coming home. I told them it still happens to him. I think I know now what I'd say if I were him.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "xp": 5
+        },
+        "next": "ear"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    },
+    "ear": {
+     "text": "You and Aslak sit by the fire with the cap between you. He tells you that Vemund still takes the path home from the hall alone. Lately Aslak has taken to walking the same way a little behind him. He carries a light and pretends to be going somewhere else.\n\n\"Yesterday somebody took his arm in the middle of the market and led him across the road. In broad daylight. He was standing there waiting for a man to pay him for a song. By the time he got back the man had gone.\"\n\nAslak rubs the rim of the cap flat against his knee. \"I can tell him I'm sorry. I can't go round to everybody who heard me and tell them to leave him alone. Well, I can, but I don't think that's going to help much. Would you want me to do that?\"",
+     "choices": [
+      {
+       "t": "Suggest he ask Vemund what he wants said in the hall",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Aslak takes the cap and puts it on the empty stool. \"Uncle, would you like me to stand up in the hall and tell them I made it up?\" He turns the cap to face him and waits.\n\nYou ask what the answer is. \"I don't know,\" he says, rather surprised. \"I was going to do his voice. I think I'd better leave that bit to him.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak_ask",
+          "ho_n_aslak_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Practise an apology with no funny ending",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hold up a finger every time he starts to turn it into a joke. Soon you need the other hand. Aslak takes a breath. \"I made you look a fool because I wanted them to like me. I'm sorry.\"\n\nYou put both hands down. He watches them for a moment. \"I'm going to remember what that looked like when I have to say it to him.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak_sorry",
+          "ho_n_aslak_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to walk with them both and carry the light yourself",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He says he would like that very much if Vemund agrees. \"He knows I'm behind him. The other evening he stopped to let me catch up. I stopped too. We stood there looking at the same bush until a dog got up and left.\"\n\nHe collects the stools. At the door he turns round. \"You can keep the cap until I see you again. You make a very good uncle.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak_lamp",
+          "ho_n_aslak_done"
+         ],
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 9
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    }
+   }
+  }
+ ],
+ "nights": {
+  "vigdis": {
+   "bond": 28,
+   "needs": {
+    "flags": [
+     "ho_vigdis2_done"
+    ],
+    "not_flags": [
+     "ho_vigdis_friend"
+    ]
+   },
+   "asks": [
+    {
+     "lvl": "casual",
+     "ask": "Vigdis puts her shoes side by side at your hearth. \"I should tell you why I've taken those off. I was making such a noise walking round outside that your aunt told me to come in or take my shoes off. I've done both.\"\n\nShe sits beside you. \"We're alone. I like you and I'd like to spend tonight with you. Just tonight, if that's what we both want. Would you like that?\"",
+     "yes": "\"Yes,\" you say. She smiles and takes your hand. \"Then I'll leave those where they are.\" You put out the lamp together.",
+     "no": "\"No, thank you,\" you say. \"All right,\" says Vigdis. She puts her shoes back on. \"I hope you sleep well. I'll walk on the grass going out.\"",
+     "needs": {
+      "not_flags": [
+       "ho_vigdis_love",
+       "ho_engaged",
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "love",
+     "ask": "Vigdis sets her basket by the fire. \"I've been trying to find a good reason to stay. I could mend that hole in your shirt, but I did it the last time I was here.\"\n\nShe looks up at you. \"I love you. I want to spend the night with you. Will that do for a reason?\"",
+     "yes": "You tell her you want the same thing. She takes the basket off the bench so you can sit close for a kiss. \"I like saying it,\" she whispers. \"I love you.\"",
+     "no": "You tell her you'd rather be alone tonight. \"I'll take the basket with me, then.\" She smiles at you from the door. \"What I said about loving you still stands.\"",
+     "needs": {
+      "flags": [
+       "ho_vigdis_love"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "love",
+     "ask": "You have the house to yourselves. Vigdis looks down at your hand beside hers on the hearth stone. \"I know we said we'd see how things went. I think I know how they're going with me.\"\n\nShe turns her hand palm up. \"May I stay and make love with you tonight?\"",
+     "yes": "You take her hand and say yes. She puts her forehead against yours. \"That's good. I was beginning to think I'd have to say something else and I couldn't think of a thing.\"",
+     "no": "\"Not tonight.\" She takes a little breath. \"Thank you for telling me. Do you want company by the fire for a bit or shall I say good night?\"",
+     "needs": {
+      "flags": [
+       "ho_vigdis_love"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "spouse",
+     "ask": "Your wife has finished folding the last of the dry clothes. She lifts the pile off the bench by the fire and puts it straight back down. \"We're alone in the house. I think those can stay there.\"\n\nShe looks at you over the top of the pile. \"I'd rather go to bed with you. Would you like to make love tonight?\"",
+     "yes": "You say yes. She pushes the pile aside and comes to you. A sock falls into your lap. \"That one,\" she says, \"can stay there too.\"",
+     "no": "You shake your head. \"I'm worn out.\" Vigdis nods. \"Then let's leave the whole lot where it is. I'd like a good sleep myself.\"",
+     "needs": {
+      "married": "vigdis"
+     }
+    },
+    {
+     "lvl": "spouse",
+     "ask": "Vigdis holds up her wedding ring to the fire. \"I took this off to work and put it back on the wrong hand. I spent all the way home thinking up a way to tell you I'd lost it.\"\n\nShe slips it back where it belongs. \"I'm rather glad we're alone. I want to take you to bed. Do you want that too?\"",
+     "yes": "You kiss her hand and tell her you do. \"Good,\" she says. \"Come here and say that again where I can see your face.\"",
+     "no": "\"I just want to sleep tonight,\" you say. \"So sleep,\" she says. She lays the ring in its usual place. \"There. You've seen where I put it.\"",
+     "needs": {
+      "married": "vigdis"
+     }
+    }
+   ]
+  },
+  "aslak": {
+   "bond": 28,
+   "needs": {
+    "flags": [
+     "ho_aslak2_done"
+    ],
+    "not_flags": [
+     "ho_aslak_friend"
+    ]
+   },
+   "asks": [
+    {
+     "lvl": "casual",
+     "ask": "Aslak sits opposite you at the fire. \"I've been talking to a crowd all day and now I have exactly one person to speak to. I thought this would be easier.\"\n\nHe laughs a little. \"I like you. I'd like to spend tonight with you, if you'd like it too. Just for the pleasure of it. Would you?\"",
+     "yes": "\"Yes,\" you say. He looks behind him. \"Sorry. I wanted to be quite sure you were speaking to me.\" You take his hand. There is nobody else in the house.",
+     "no": "\"No, Aslak. But I'm glad you asked.\" He nods. \"So am I. Now I can stop going over it in my head.\" He wishes you a good night and picks up his cloak.",
+     "needs": {
+      "not_flags": [
+       "ho_aslak_love",
+       "ho_engaged",
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "love",
+     "ask": "Aslak puts a bit of wood on the fire. \"I had a lovely way of saying this when I was outside. Then you opened the door and I lost the whole middle of it.\"\n\nHe comes and sits beside you. \"It began with how much I love you. It ended with me asking if you'd like me to stay and make love with you tonight. Can we do without the middle?\"",
+     "yes": "\"We can,\" you say. \"Stay.\" He takes your hands and leans close. \"It was mostly about the weather,\" he whispers, just before you kiss him.",
+     "no": "You tell him you want a quiet night alone. \"Then I'll see you out of this very long speech at once,\" he says. He bows to you and shuts the door softly behind him.",
+     "needs": {
+      "flags": [
+       "ho_aslak_love"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "love",
+     "ask": "The fire gives a little pop. Aslak jumps. \"That's how silly I get when I'm waiting for the right moment.\" He rubs his palms on his knees. \"I want to be with you tonight. All night, I mean. May I stay?\"\n\nHe gives you a crooked smile. \"There. I did it before the next one.\"",
+     "yes": "You tell him yes. He is still smiling when you put your arms round him. A bit of bark pops in the fire. This time neither of you jumps.",
+     "no": "\"I'd rather you went home tonight.\" He looks disappointed for a moment. \"Of course. Sleep well.\" He picks up his things and gives you a little wave at the gate.",
+     "needs": {
+      "flags": [
+       "ho_aslak_love"
+      ],
+      "not_flags": [
+       "ho_married"
+      ]
+     }
+    },
+    {
+     "lvl": "spouse",
+     "ask": "Your husband is sitting by the hearth with his best shirt on. You ask where he's going. \"I was rather hoping to go as far as that bed,\" he says. \"With you. I wanted to ask you nicely while we had the place to ourselves.\"\n\nHe stands up, suddenly shy. \"Would you like to make love tonight?\"",
+     "yes": "\"Yes. I like the shirt too.\" He looks down at himself. \"I was hoping you'd notice. It's on the right way round and everything.\" He offers you his hand.",
+     "no": "You say you're too tired. \"That's all right, love. I still get to sit next to you in my best shirt.\" He makes room for you by the fire.",
+     "needs": {
+      "married": "aslak"
+     }
+    },
+    {
+     "lvl": "spouse",
+     "ask": "Aslak takes his feet off the bench by the fire. \"I've had a very good day. I got paid what I asked. My uncle laughed at the right part of my new song. And I've got you all to myself.\"\n\nHe takes a breath. \"I still get nervous when I ask you this. Will you come to bed with me tonight?\"",
+     "yes": "You take his face in your hands. \"Yes. You still get nervous?\" He nods. \"I had to practise the question on the way in.\" He kisses you and reaches for the lamp.",
+     "no": "\"Just to sleep,\" you say. \"Then just to sleep,\" he says. He lifts his feet back onto the bench. \"Would you like to hear the part that made him laugh first?\"",
+     "needs": {
+      "married": "aslak"
+     }
+    }
+   ]
+  }
+ },
+ "news": {
+  "vigdis": "Vigdis starts to say something and has to sit down. \"I know how to make every colour you can think of,\" she says at last. \"I've got all that lovely wool up there. How on earth am I going to choose what to put on our baby first?\"",
+  "aslak": "Aslak starts counting on his fingers. \"Songs for waking up. Songs for going to sleep. Songs for when you can't work out which of those you're meant to be doing.\" He stops. \"Our child,\" he says in a very small voice. \"Will you tell me again?\""
+ },
+ "quests": [
+  {
+   "title": "A Blessing from Rannveig",
+   "start": "ho_vigdis_love",
+   "end": "ho_with_vigdis",
+   "steps": [
+    [
+     "ho_vigdis_love",
+     "You love Vigdis. Find out what her mother once did with her wedding cloak, and then talk to her in the village."
+    ],
+    [
+     "ho_with_vigdis",
+     "Rannveig has said yes."
+    ]
+   ],
+   "log": "Rannveig gave you and Vigdis her blessing."
+  },
+  {
+   "title": "A Blessing from Vemund",
+   "start": "ho_aslak_love",
+   "end": "ho_with_aslak",
+   "steps": [
+    [
+     "ho_aslak_love",
+     "You love Aslak. Find out why his uncle lost his seat at the jarl's table, and then talk to him in the hall."
+    ],
+    [
+     "ho_with_aslak",
+     "Vemund has said yes."
+    ]
+   ],
+   "log": "Vemund gave you and Aslak his blessing."
+  }
+ ]
+}

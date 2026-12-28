@@ -1,0 +1,2491 @@
+{
+ "pack": "hearth",
+ "version": 3,
+ "talks": {},
+ "facts": {
+  "mill_seed": "Hervor keeps the seed grain in sacks with a strip of red wool in the seam. The plain sacks hold grain for eating.",
+  "alva_wages": "Dalla gives a skilled cook a share of the day's takings as well as food and a place to sleep. The red stones stand for the cook's share.",
+  "oar_count": "Njal counts the empty places in a boat before the people in it. His sister taught him to allow a seat for anyone who needed help.",
+  "old_cut": "The old boundary runs down the long ditch to the split alder. Bergny still knows where the ditch goes under the grass."
+ },
+ "scenes": [
+  {
+   "id": "ho_hands",
+   "title": "Four Hands for the Price of Two",
+   "label": "Find out who is waiting in the yard",
+   "k": "talk",
+   "at": "home",
+   "who": "partner",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_hands_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "partner"
+    },
+    {
+     "id": "ubbe",
+     "name": "Ubbe",
+     "gender": "man",
+     "age": 20,
+     "being": "human",
+     "role": "The smith's son. Strong, kind and terribly clumsy.",
+     "wish": "Do one thing right while somebody is looking.",
+     "flaw": "Runs away when he blushes.",
+     "pic": "a4_4"
+    }
+   ],
+   "start": "yard",
+   "steps": {
+    "yard": {
+     "text": "Ubbe is standing in your yard with a cart full of stones. He has brought bread for three people and a little pot of butter with a very good lid. He shows you how the lid fits. He has already shown {partner.name} twice.\n\n\"Tell me again,\" says {partner.name}, \"how many of us are going to help you build that wall?\"\n\n\"Both of you,\" says Ubbe. \"I asked at the well. You were promised to me for the whole job. Have I come to the wrong house?\"\n\nHe has come to the right house. You promised you would both help build a wall in his father's field if he lent you the cart. You took the cart, brought home your firewood and quite forgot to ask the owner of the other two hands.\n\nBeside the door lies a sack of clean wool. {partner.name} has arranged to deliver it to the hall for pay. Yusuf is waiting for it.",
+     "choices": [
+      {
+       "t": "Tell Ubbe exactly what you promised without asking",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell Ubbe that the promise was yours and that you had no right to make it for anybody else. \"Then it's your hands I can have?\" he asks. You say yes.\n\nHe looks down at your hands, then at the stones. \"I think I'd better put some of these back.\" He takes the cart round to the woodpile. {partner.name} picks up the sack and waits for you to open the gate.",
+        "effects": {
+         "people": [
+          {
+           "id": "partner",
+           "bond": 6
+          },
+          {
+           "id": "ubbe",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "wood"
+       },
+       "lose": null
+      },
+      {
+       "t": "Try to show Ubbe you can lift the stones alone",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You pick up the biggest stone and walk it round to the woodpile. Ubbe follows with the cart. \"That's a very good place for it,\" he says. \"Now how do we get it over to my father's field?\"\n\nYou put it back. By the gate {partner.name} is still holding the wool. \"When you've finished showing us how strong you are, I'd like a word about who gets to give my work away.\"",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "partner",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "wood"
+       },
+       "lose": {
+        "text": "You get the stone high enough for Ubbe to slide his fingers under it. He lifts it back onto the cart before it takes the skin off your knees. \"We'll do the big ones together,\" he says. \"I'll wait round by the woodpile.\"\n\nYou straighten up very slowly. {partner.name} sets the wool against the gate. \"I was going to ask if you'd lost your senses at the well. I see they haven't come home yet.\"",
+        "effects": {
+         "hp": -2,
+         "people": [
+          {
+           "id": "partner",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "wood"
+       }
+      },
+      {
+       "t": "Pay for the missing hands out of your share of the firewood",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You offer Ubbe enough dry wood to pay somebody to take the place you promised him. He goes round to the woodpile to pick out his share. \"Only from the left!\" you call. \"That's mine.\"\n\n{partner.name} walks over to the gate with the wool. \"When it comes to a pile of logs,\" {partner.he} says, \"you know which half you can give away without asking. Come here a moment.\"",
+        "effects": {
+         "xp": 5,
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "wood"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "wood": {
+     "text": "You and {partner.name} stand by the gate. Ubbe is out of sight behind the house. You can hear him trying to get the lid off the butter.\n\n\"I don't mind carrying stones,\" says {partner.name}. \"I mind having to say no to a man who brought dinner for all of us. And do you know what I nearly did? I nearly went with him. I'd have stood in front of Yusuf with my sack of wool and told him I was sorry, just to save you telling Ubbe the same thing.\"\n\nYou say you're sorry. \"I know. Will you do something about it while he's still here? I want to hear you tell him whose time he can ask for next time.\"\n\nFrom behind the house comes a sharp crack. \"That was the handle of my knife,\" calls Ubbe. \"The lid is quite all right.\"",
+     "choices": [
+      {
+       "t": "Call Ubbe over and settle your part of the work in front of them both",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You promise to work beside Ubbe yourself and tell him that if he needs {partner.name} he has to ask {partner.him}. \"I'd like to ask right now,\" he says. You begin to explain about the wool. Then you stop.\n\n\"Good,\" says {partner.name}. \"What is it, Ubbe?\" He holds out the pot. {partner.name} gives the lid a little push sideways with a thumb. It slides straight off.",
+        "effects": {
+         "flags": [
+          "ho_hands_asked",
+          "ho_hands_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 12
+          },
+          {
+           "id": "ubbe",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the cart handles and ask for a kiss before you go",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You call Ubbe over. \"I can promise you my own work. If you want help from {partner.name}, ask {partner.him} first.\" You take the weight of the cart and turn to {partner.name}. \"May I have a kiss before I go?\"\n\n\"Yes,\" {partner.he} says. \"Thank you for asking.\" The kiss lasts long enough for Ubbe to put a stone behind each wheel. \"You can let go of the handles now,\" he says. \"I don't mind waiting for that.\"",
+        "effects": {
+         "flags": [
+          "ho_hands_cart",
+          "ho_hands_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 10
+          }
+         ],
+         "romance": "partner"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Walk back to the well with Ubbe and put it right where you made the promise",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "At the well you tell Ubbe in front of the men who heard the bargain that you can promise only your own work. One of them offers Ubbe a hand in return for a turn with the cart. Ubbe opens his mouth, looks at you and goes off to ask his father first.\n\nOn the way past with the wool {partner.name} slips you a piece of buttered bread. \"I kept you the end you like.\"",
+        "effects": {
+         "flags": [
+          "ho_hands_well",
+          "ho_hands_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 10
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_confidence",
+   "title": "Only Between Us",
+   "label": "Ask why Alva keeps offering you a seat",
+   "k": "talk",
+   "at": "hall",
+   "who": "partner",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_confidence_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "partner"
+    },
+    {
+     "id": "alva",
+     "name": "Alva",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Barmaid in the hall. Carries nine cups at once and forgets nothing.",
+     "wish": "See something other than the inside of a cup.",
+     "flaw": "Cannot keep a straight face.",
+     "pic": "a9_3"
+    }
+   ],
+   "start": "bench",
+   "steps": {
+    "bench": {
+     "text": "Alva has found you a good seat near the door of the hall. Every time you stand up somebody takes it, and every time somebody takes it she puts down what she is carrying and gets it back for you.\n\n\"Please don't go to so much trouble,\" you say when she makes a visiting trader get up in the middle of his soup.\n\n\"It's no trouble. I was just the same after the roof came down at my father's farm. I couldn't sit in the middle of a crowded room either.\"\n\nAcross the table {partner.name} has stopped eating.\n\nYou told {partner.him} once, when the two of you were alone, how hard it can be to get a good breath when the hall is full and the door is a long way off. You asked {partner.him} to let it stay between you. Now Alva knows. So, by the look of it, does the trader.",
+     "choices": [
+      {
+       "t": "Ask Alva who else has heard about it",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Alva sits down where the trader was. \"Nobody from me. I just told him there was a draught and he'd be happier by the fire.\" The trader, who is eating quite happily by the fire, lifts his spoon in thanks.\n\n{partner.name} comes round the table. \"It was me. I asked her to save the seat.\" You ask for a word outside. Alva puts a bowl upside down on the seat to keep it for you.",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 5
+          }
+         ],
+         "xp": 5
+        },
+        "next": "porch"
+       },
+       "lose": null
+      },
+      {
+       "t": "Give the trader his seat back and ask {partner.name} to come outside",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The trader looks from you to Alva. \"I've sat on every bench in here now,\" he says. \"If it's all the same to you I'll finish this standing up.\" He takes his soup over to the wall.\n\n{partner.name} follows you out under the little roof above the steps. \"I told her,\" {partner.he} says before you can ask. \"I was watching you at the last feast. I wanted you to be able to stay for the singing.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "partner",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "porch"
+       },
+       "lose": null
+      },
+      {
+       "t": "Listen to what {partner.name} says to Alva",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You hear {partner.name} ask Alva to stop moving people about. \"I thought you said you had asked first,\" Alva says. There is no answer. She comes over to you. \"I'm sorry. I thought I was doing what you wanted.\"\n\nYou thank her and go out onto the steps. Behind you the door opens just far enough for {partner.name} to put a head round it. \"Can I come out too?\"",
+        "effects": {
+         "xp": 10
+        },
+        "next": "porch"
+       },
+       "lose": {
+        "text": "You lean over to hear them and catch your sleeve on the handle of a jug. Water runs down the bench. Now everybody stands up. \"I only wanted Alva to keep you a place by the door,\" says {partner.name}, quite clearly, in the sudden quiet.\n\nAlva begins giving out cloths and telling people where to wipe. You get out onto the steps with {partner.name} close behind you.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "porch"
+       }
+      }
+     ],
+     "pic": "p2_1"
+    },
+    "porch": {
+     "text": "The two of you stand outside the hall under the little roof that keeps the steps dry. Through the door you can hear Alva asking for her best spoon back. Somebody says the trader has it.\n\n\"You asked me to keep quiet about it,\" says {partner.name}. \"I said I would. Then I went to Alva and told her the very thing I'd promised to keep to myself. I'm sorry.\"\n\n{partner.He} starts to say something else, then stops. \"I keep wanting to tell you how well I meant it. You know that already, don't you?\"\n\nAlva opens the door a little. \"I'm going to stop saving seats now. Both of you can sit wherever you please.\" She disappears again.\n\n{partner.name} moves aside so the way in is clear. \"What would you like me to do if I see you having trouble in there again?\"",
+     "choices": [
+      {
+       "t": "Ask {partner.him} to come over and say something ordinary",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You suggest that {partner.he} ask whether you remembered to feed the hens. If you want company outside you can ask {partner.him} to come and help you count them. \"And if you want to stay?\" asks {partner.name}. \"Then I'll tell you I fed them.\"\n\nYou go back inside together. At the first bench {partner.name} stops. \"This is going to be difficult,\" {partner.he} says. \"I really do need to know if you fed them.\"",
+        "effects": {
+         "flags": [
+          "ho_door_words",
+          "ho_confidence_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take {partner.his} hand and ask to be the one who says when to leave",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{partner.name} takes your hand. \"All right. You tell me. And what you tell me stays with me.\" You ask if {partner.he} would like to sit out here with you for a bit. {partner.He} sits down beside you and draws your joined hands into the warm fold of {partner.his} cloak.\n\nThe door opens. Alva puts a bowl of nuts on the step. \"That's for the two of you. The bowl can find its own way back.\"",
+        "effects": {
+         "flags": [
+          "ho_door_hand",
+          "ho_confidence_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 12
+          }
+         ],
+         "romance": "partner"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask {partner.him} to put it right with Alva while you listen",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You call Alva over. {partner.name} tells her you never asked for a seat kept or for your private business to be shared. \"I made it sound as if we'd agreed. We hadn't. I'm sorry.\"\n\n\"Good,\" says Alva. \"I hate having to guess which of you to listen to.\" She takes a freshly baked loaf off a tray. \"Now would either of you like the end?\" You both answer at once.",
+        "effects": {
+         "flags": [
+          "ho_door_clear",
+          "ho_confidence_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 10
+          },
+          {
+           "id": "alva",
+           "bond": 7
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_last_meal",
+   "title": "The Flour on Her Shoes",
+   "label": "Help count the winter food",
+   "k": "exp",
+   "at": "well",
+   "who": "grelod",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_last_meal_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "season": "winter"
+   },
+   "cast": [
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    },
+    {
+     "id": "hervor",
+     "name": "Hervor",
+     "gender": "woman",
+     "age": 62,
+     "being": "human",
+     "role": "Runs the mill where the village takes its grain.",
+     "wish": "Get every farm through to the first harvest.",
+     "flaw": "She makes decisions for the whole village in private.",
+     "pic": "a3_1"
+    },
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3"
+    }
+   ],
+   "start": "scale",
+   "steps": {
+    "scale": {
+     "text": "Grelod has set a pair of scales on her stall beside the well. Each household is bringing what food it can spare so she can divide it among the farms that have run out. The snow has shut the road over the hill. Even the men who always say they can get through have brought their sledges back.\n\nBergny tips a bag of dried peas into the pan. Grelod waits for more. Your aunt turns the bag inside out and shakes it over her head. One pea comes out.\n\n\"That one was for me,\" says Bergny.\n\nHervor, who runs the mill by the stream, comes up with nothing in her hands. \"There's no grain left in the mill. You can look for yourselves.\"\n\nShe has fresh flour all over her shoes. The mill wheel has been frozen hard since before the last snow. Behind her, a hungry man sets down his empty sack and starts towards the mill with an axe.",
+     "choices": [
+      {
+       "t": "Ask the man to help you check before anyone breaks a door",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask him to bring the axe in case the door is frozen shut. \"We can pay for a new door with that pea if you like,\" says Bergny. He looks at the pea in her hand and tucks the axe into his belt.\n\nHervor leads you all down the bank. The mill door opens easily. Inside, the bins are empty. The man looks down at the flour on the floor. \"Then where did that come from?\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "floor"
+       },
+       "lose": {
+        "text": "He tells you his household has eaten nothing since yesterday morning and you can check whatever you like after he's had a look. By the time you reach the mill he has split the latch. There's nothing in the bins.\n\nHervor picks up the broken latch. \"You're very welcome to have a bite out of this.\" He sits on the step. Bergny sits down beside him and takes a piece of dry bread from her sleeve.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "floor"
+       }
+      },
+      {
+       "t": "Follow the flour marks while Bergny keeps the man at the stall",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The white marks go up the bank from the mill door, but just below the door you find tracks going the other way. Somebody has dragged heavy sacks through the snow towards the stream. The tracks stop at a little hatch under the mill door.\n\nYou call the others down. Hervor lets you into the mill. Grelod looks round the empty room. \"Are you going to tell us what went through the hatch?\"",
+        "effects": {
+         "xp": 15
+        },
+        "next": "floor"
+       },
+       "lose": {
+        "text": "You follow the marks down the bank and put a foot straight through the snow into the mill ditch. Hervor hauls you out by the back of your coat. Your wet boot comes off in her hand.\n\nBy the time she has got you inside, the others are there too. Bergny rubs your foot with the end of her apron. Grelod turns your boot upside down. A handful of good barley falls out with the snow.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "floor"
+       }
+      },
+      {
+       "t": "Take Hervor up on her offer and let her open the door herself",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hervor takes her key out and walks beside you down to the mill. Grelod brings the scales. Bergny and the man with the axe follow you inside. There is barely enough grain in the bins to feed a mouse.\n\nThen you hear a little rush of grain under the floor. The man gets to his knees and puts his ear to the boards. \"There's your mouse,\" he says. \"I'd like to see the size of the cat.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "hervor",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "floor"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    },
+    "floor": {
+     "text": "In the middle of the mill Grelod kicks the floor with her heel. You hear something move underneath. Hervor puts her back against the wall. \"If I show you where it is, will you listen before you start carrying sacks away?\"\n\nShe lifts a board with a hook. There is a dry space between the floor and the channel that takes water to the wheel. You can see sacks stacked right up to the boards. Some have red wool sewn into the seams.\n\n\"Seed for spring,\" says Hervor. \"Eat it now and we'll have nothing to put in the ground. I moved it when people started coming to the mill at night.\"\n\nGrelod takes a pinch of flour off Hervor's shoe. \"Then what have you been grinding by hand? You don't plant flour.\"\n\nThe man with the axe is on the step. He can see the sacks. You can hear him calling his neighbours over.",
+     "choices": [
+      {
+       "t": "Check the stick where Hervor cuts a mark for each sack of seed she takes in",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 15
+       },
+       "win": {
+        "text": "You lay the stick along the opening. There is a cut for every sack a farmer left here for spring. The cuts match the sacks with red in the seams. The plain ones have no place on the stick.\n\n\"My own barley,\" says Hervor. \"For eating. I've been grinding it and putting a bowl outside each house where somebody's ill.\" Grelod looks down at the plain sacks. \"There are people walking about who could use a bowl too.\"",
+        "effects": {
+         "facts": [
+          "mill_seed"
+         ],
+         "xp": 20
+        },
+        "next": "divide"
+       },
+       "lose": {
+        "text": "You count the same row twice and accuse Hervor of hiding half the village's crop. She pulls the stick out of your hand. \"Come down here and count them to my face.\"\n\nYou climb down. The red seams mark seed. The plain sacks are her own food. She opens one to show you the little hand mill she has been using to make flour for sick neighbours. When you try to apologise she hands you the heavy end of the sack.",
+        "effects": {
+         "facts": [
+          "mill_seed"
+         ],
+         "people": [
+          {
+           "id": "hervor",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "divide"
+       }
+      },
+      {
+       "t": "Ask Bergny whether she knows who has been getting fresh flour",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Bergny nods. \"I carried a bowl of it up to a sick woman myself. I said I wouldn't give a name and I won't. I thought that was the last of it, Hervor.\"\n\nHervor touches the plain sacks. \"Those are mine. I wanted enough to feed the sick until the road opens. The red ones are the village seed.\" The man on the step holds up his sack. \"And how ill do I have to be?\"",
+        "effects": {
+         "facts": [
+          "mill_seed"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "divide"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask the man at the door to go down with you and lift a sack of each kind",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He puts away his axe and takes the other end. Together you lift a plain sack and a sack with red wool into the light. The red one has a farmer's name and the word for seed cut on a wooden tag. The plain one belongs to Hervor.\n\n\"I grind a little out of that one for the sick,\" she says. He looks at the plain sack. \"I could have helped you carry it. You know where I live.\"",
+        "effects": {
+         "facts": [
+          "mill_seed"
+         ],
+         "xp": 10
+        },
+        "next": "divide"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "divide": {
+     "text": "You stand at the open mill door. People are crowded on the bank outside. Grelod has hung her scales from a beam and Bergny has picked up an empty scoop. The man with the axe has gone back to his place in line.\n\nHervor agrees to open her own sacks if the sick still get their bowls. There is enough for a thin meal for everybody. There would be enough for a much better meal if you took some of the seed as well.\n\n\"I tried asking the big farms for a loan,\" Hervor says. \"They wanted my mill as a pledge. That means they keep it if I can't pay back the grain. I nearly said yes.\"\n\nBergny holds out the scoop to you. \"If you know somewhere else we can look, tell us. Otherwise I'll start at this end and you can tell me how full to make it.\"",
+     "choices": [
+      {
+       "t": "Give everyone a small share and leave the seed where it is",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You show Bergny how much to take. She runs a finger across the top of each scoop and Grelod checks the weight. Hervor carries the first bowls out herself. Nobody cheers. The first man in line looks in his sack and ties it shut very carefully.\n\nOn his way out he stops at a split board beside the wheel. \"Have you got a spare bit of oak?\" he asks Hervor. \"I can mend that.\"",
+        "effects": {
+         "flags": [
+          "ho_seed_safe",
+          "ho_last_meal_done"
+         ],
+         "renown": 2,
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask the big farms to lend to the whole village in front of witnesses",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 15
+       },
+       "win": {
+        "text": "You ask who will grind the grain for the big farms if Hervor loses the mill. The men on the bank begin to ask the same question. One farmer offers a sack in return for the same weight after harvest. Another holds up two fingers.\n\nGrelod cuts the loans into a fresh stick while Bergny fills the scoop. Hervor puts her mill key back on her belt. Her hand stays over it while the neighbours file past.",
+        "effects": {
+         "flags": [
+          "ho_mill_kept",
+          "ho_last_meal_done"
+         ],
+         "renown": 4,
+         "people": [
+          {
+           "id": "hervor",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Nobody will promise a whole village will pay. The man with the biggest farm holds out his hand for the mill key. Hervor gives it to him in return for grain and the right to work here until harvest.\n\nBergny fills the scoop. You offer to help Hervor grind. \"Yes,\" she says. \"And stand where I can see you. I'm going to be angry with you for a bit.\"",
+        "effects": {
+         "flags": [
+          "ho_mill_pledged",
+          "ho_last_meal_done"
+         ],
+         "renown": -2,
+         "people": [
+          {
+           "id": "hervor",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Use some seed and leave a strip of your own field empty in spring to cover it",
+       "k": "adv",
+       "req": {
+        "facts": [
+         "mill_seed"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You take a sack with a red seam and promise the farmer who owns it the seed meant for the strip below your gate. Bergny asks if you know how many loads of manure she carried to that strip. You do. She tells you anyway.\n\nThen she hands the man with the axe a full scoop and a little more. \"For the walk up the hill,\" she says.",
+        "effects": {
+         "flags": [
+          "ho_seed_spent",
+          "ho_last_meal_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -4
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_moon_oar",
+   "title": "The Empty Seat",
+   "label": "Give Njal the traveller's message",
+   "k": "adv",
+   "at": "harbour",
+   "who": "njal",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married",
+     "ho_moon_word"
+    ],
+    "not_flags": [
+     "ho_moon_oar_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "moon": 1
+   },
+   "cast": [
+    {
+     "id": "njal",
+     "name": "Njal Herringbeard",
+     "gender": "man",
+     "age": 68,
+     "being": "human",
+     "role": "Sells fish by the harbour. Sees everything that happens at night.",
+     "wish": "Catch the big one that got away.",
+     "flaw": "The big one grows every time he tells about it.",
+     "pic": "a5_1"
+    },
+    {
+     "id": "runa",
+     "name": "Runa",
+     "gender": "woman",
+     "age": 34,
+     "being": "human",
+     "role": "Njal's sister. She used to row people home from the island.",
+     "wish": "Make one more crossing with her brother.",
+     "flaw": "She saves difficult questions for the last possible moment.",
+     "pic": "a1_4"
+    }
+   ],
+   "start": "pier",
+   "steps": {
+    "pier": {
+     "text": "The full moon is just above the roof of the boathouse. Njal is on the end of the pier with a little rowing boat tied below him. There is a folded sheepskin on the seat at the back. You give him the message the traveller with one eye left at your house. \"Your sister wants to know if you still keep a seat for her.\"\n\n\"She can see for herself,\" says Njal. \"Runa has been dead for half my life. She still finds somebody to come and ask.\"\n\nHe points to the island where the women used to dry fish. \"I promised her I'd go out when the moon was full and take home anybody who missed the last boat. I usually go alone. Tonight I can hear her calling from over there and I can't get my legs to go down that ladder.\"\n\nHe lifts a foot to show you. It is shaking.",
+     "choices": [
+      {
+       "t": "Go down first and offer to row",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You steady the ladder with your weight. Njal comes down backwards, telling you the whole way what a poor ladder it is and who put it there. It turns out he did.\n\nYou row while he sits facing the island. Halfway across he tells you to pull harder on the left. You ask if there's a rock. \"No,\" he says. \"I'd like to arrive where she can see my good side.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "njal",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": "beach"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask him to count the empty seats the way his sister taught him",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "oar_count"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "He counts the empty places first. He can take you and still have the seat at the back for a passenger. \"I've got room,\" he says. \"I always did that before I went down. I forgot tonight.\"\n\nHe goes down the ladder and takes an oar. You take the other. As the boat touches the sand on the island a woman's voice calls out, \"You've brought help. Good. I've got a lot of things.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "njal",
+           "bond": 12
+          }
+         ],
+         "xp": 15
+        },
+        "next": "beach"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask what he thinks his sister will say when he gets there",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 15
+       },
+       "win": {
+        "text": "He takes his foot off the ladder. \"She died while I was away. I've got it into my head she'll ask me where I was.\" You offer to go with him and answer the question if he can't.\n\nHe nods. You take him gently by the arm and help him down the ladder. As you row up to the island he keeps asking you to check whether the sheepskin is straight.",
+        "effects": {
+         "people": [
+          {
+           "id": "njal",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "boat"
+       },
+       "lose": {
+        "text": "You suggest that she might be angry. \"Thank you,\" says Njal. \"That was the very thing I was trying not to think about.\" He gets down the ladder in such a hurry you have to jump for the boat. You land hard on the seat.\n\nHe rows straight for the beach. \"If she starts on you,\" he says over his shoulder, \"I've got a great many things to say about her too.\"",
+        "effects": {
+         "hp": -2,
+         "people": [
+          {
+           "id": "njal",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "beach"
+       }
+      }
+     ],
+     "pic": "p3_2",
+     "day": false
+    },
+    "beach": {
+     "text": "You pull the boat up on the island. Njal calls out, \"Runa!\" A woman in a grey dress walks out from behind the empty fish racks. She is carrying a bundle of old shoes tied together by the laces. You can see the white sand through her bare feet.\n\n\"I found these under the racks,\" she tells Njal. \"You put every shoe that washed up here under those boards. Did you think nobody would notice?\"\n\n\"I thought their people might come looking,\" he says.\n\n\"Some of them came while I was still alive. I could have told them where to look if you'd told me.\" She sits down on the sheepskin. \"You've come for me now. Will you help me get these home too?\"\n\nNjal picks up a little worn shoe with a brass ring on the side. \"I know which house this one goes to,\" he says. \"I don't know what to say at the door.\"",
+     "choices": [
+      {
+       "t": "Practise what to say while you take them both home",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You row towards the harbour. Njal tries, \"I've brought you something,\" and his sister asks what. He starts to explain about the racks. \"Just tell me where you found it,\" she says. He does. She nods.\n\nAt the pier you turn to help her up. The sheepskin is empty. Njal stands with the little shoe in his hand. \"Would you come as far as the first door with me?\"",
+        "effects": {
+         "flags": [
+          "ho_moon_words",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to lay out the shoes in the hall so people can come to you",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Njal likes that. His sister takes an oar out of your hand. \"Then you can sort out the pairs while I row. I've got a good deal of practice to catch up on.\"\n\nWhen you reach the pier the oar drops across your knees. Only you and Njal are in the boat. He holds up a pair of boots. \"My own. I lost them swimming out after a very large fish.\"",
+        "effects": {
+         "flags": [
+          "ho_moon_hall",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 10
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for a name inside the shoe with the ring",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You push off. A name is cut inside the shoe. Njal bends over it while you row back to the pier. His sister puts her hand over his. \"That's my old shoe, you fool. I wore it out and threw it away.\"\n\nAt the landing Njal is still laughing. His sister is gone. He puts the shoe beside him on the sheepskin and tells you how fast she could run.",
+        "effects": {
+         "flags": [
+          "ho_moon_ring",
+          "ho_moon_oar_done"
+         ],
+         "xp": 20,
+         "people": [
+          {
+           "id": "njal",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "As you push off the ring comes away and rolls into the water. You reach over the side and get a sleeve full of cold sea. \"It's mine,\" says the woman from the back seat. \"I've been trying to get that ring off for years.\"\n\nShe takes the shoe and tucks it into her bundle. At the pier Njal lifts the bundle out alone. A little brass ring drops from your sleeve onto the boards.",
+        "effects": {
+         "flags": [
+          "ho_moon_wrong",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 6
+          }
+         ],
+         "hp": -1
+        },
+        "next": null
+       }
+      }
+     ],
+     "pic": "p4_4",
+     "day": false
+    },
+    "boat": {
+     "text": "You pull the boat up on the beach. Runa is sitting on a fish rack in her grey dress. There are old shoes beside her, all the way along the rack. You can see the wood through her feet.\n\n\"There you are,\" she says to Njal. \"I've got something to ask you.\"\n\nHe tells her at once where he was when she died. He was fishing off the point. He couldn't see the fire on the hill that meant he was needed at home. He has been trying to tell her that for years.\n\n\"I know,\" she says. \"I asked them to light it. There was fog off the point. What I want to ask is whether I can have my seat back. I'd like to row.\"\n\nNjal looks round at his little boat. \"I've got a bad back,\" he whispers to you. \"If she rows the way she used to I'll go straight over the side.\"",
+     "choices": [
+      {
+       "t": "Put Njal on the sheepskin and hold on to the back of his coat",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Runa waits until you have a good hold. Then she puts both oars in the water and the front of the boat comes up so far you can see the moon between Njal's boots. He makes a dreadful noise. You lean forward to ask if he's hurt.\n\nHe's laughing. At the pier the oars fall still. You're alone with Njal again. \"Did you see that?\" he says. \"She let me keep my hat.\"",
+        "effects": {
+         "flags": [
+          "ho_moon_coat",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 12
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask her to show you the stroke she taught her brother",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You sit beside Runa and take an oar. She makes you start again whenever you pull too soon. \"You always did that,\" she says over her shoulder to Njal. He shows her what he thinks of that with a very rude gesture.\n\nAt the harbour the other oar hangs still. Njal moves forward into the space beside you. \"Try that last bit again,\" he says. \"I could never get it right either.\"",
+        "effects": {
+         "flags": [
+          "ho_moon_lesson",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask about the shoes before you push off",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Runa explains that Njal used to put every shoe the sea washed up here under the racks. \"People still ask me if we've seen something that belonged to somebody they lost. I'd like to give them something to take home.\"\n\nYou tie the shoes together and take them aboard. At the pier Runa is gone. Njal sits beside the bundle with a boot in his lap. \"I remember the man who wore this. Will you help me carry these to the hall?\"",
+        "effects": {
+         "flags": [
+          "ho_moon_bundle",
+          "ho_moon_oar_done"
+         ],
+         "people": [
+          {
+           "id": "njal",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p4_4",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_alva_terms",
+   "title": "What a Cook Is Worth",
+   "label": "Stand with Alva while she names her price",
+   "k": "talk",
+   "at": "hall",
+   "who": "alva",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married",
+     "ho_alva_offer"
+    ],
+    "not_flags": [
+     "ho_alva_terms_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "alva",
+     "name": "Alva",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Barmaid in the hall. Carries nine cups at once and forgets nothing.",
+     "wish": "See something other than the inside of a cup.",
+     "flaw": "Cannot keep a straight face.",
+     "pic": "a9_3"
+    },
+    {
+     "id": "dalla",
+     "name": "Dalla Redcap",
+     "gender": "woman",
+     "age": 42,
+     "being": "human",
+     "role": "Keeps a food stall in Reed Bay and hires cooks for other markets.",
+     "wish": "Open a second stall and still have time to eat her own dinner.",
+     "flaw": "She offers less than she can pay.",
+     "pic": "a5_2"
+    },
+    {
+     "id": "yusuf",
+     "name": "Yusuf Longroad",
+     "gender": "man",
+     "age": 41,
+     "being": "human",
+     "role": "Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.",
+     "wish": "Run the best alehouse north of the sea.",
+     "flaw": "Counts everything twice.",
+     "pic": "a5_4"
+    }
+   ],
+   "start": "offer",
+   "steps": {
+    "offer": {
+     "text": "Dalla Redcap has brought her pack horses right up to the hall. She has to hire somebody to cook at her new stall before the market carts leave Alder Bay. Alva has asked you to sit beside her while she hears the offer. Yusuf is at the other end of the table cutting a loaf into thinner and thinner slices.\n\n\"A place to sleep, your meals, and a good pair of shoes for the whole market season,\" says Dalla. \"You'd be in charge of the pot. You'd get to see a different town at every stop.\"\n\n\"And the pay?\" asks Alva.\n\n\"I've just told you.\"\n\nAlva has put her best dress on for this. She smooths it over her knees. \"I want to go so badly I nearly said yes just then,\" she says to you. \"Will you help me find out what she pays the cook at her other stall?\"",
+     "choices": [
+      {
+       "t": "Ask Dalla to put the cook's red stones on the table",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "alva_wages"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Dalla opens the little bag she uses to count her takings. Out come the plain stones for food and firewood. Then she tips the red ones into her hand. \"Who told you how I divide the money?\"\n\nAlva leans right over the table. \"How many of those did the cook get?\" Dalla counts out five stones for herself and one for the cook. \"A share of the money as well,\" she says.",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "loaf"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Yusuf to hire the other cook away from Dalla",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 15
+       },
+       "win": {
+        "text": "Yusuf sets down the bread knife. \"Meals and shoes? For that I'd take your other cook myself. I'd throw in a warm coat.\"\n\n\"You'd have to do better than that,\" says Dalla. \"She takes a share of every pot we sell.\" She looks at you. Yusuf looks down at the bread. \"Well,\" says Alva. \"I'm very glad we had the chance to clear that up.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 9
+          }
+         ],
+         "xp": 15
+        },
+        "next": "loaf"
+       },
+       "lose": {
+        "text": "Dalla asks Yusuf what he pays Alva. He tells her. Alva turns slowly on the bench. \"That's what you said you'd pay me when I could carry a tray without spilling. I do that now. I still get the old pay.\"\n\nYusuf goes to fetch his purse. Dalla goes to the horses. Her other cook comes in. \"Ask about the red stones,\" she tells you. \"I get a share of the takings on top of food and a bed.\" Alva takes a breath. \"Stay beside me. We'll try that.\"",
+        "effects": {
+         "xp": 5,
+         "facts": [
+          "alva_wages"
+         ]
+        },
+        "next": "stones"
+       }
+      },
+      {
+       "t": "Work out the cost of a bowl from the beans and meat Dalla buys",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 16
+       },
+       "win": {
+        "text": "You ask Dalla what goes into each pot and lay out bits of crust to show what she takes in. You put all the crust left after expenses on her side of the table.\n\n\"I wish,\" she says. She moves a share across to the place beside Alva. \"That's for the cook.\" Alva puts her hand on the crust before Dalla can take it back. \"And I'd be doing which job?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "xp": 20
+        },
+        "next": "loaf"
+       },
+       "lose": {
+        "text": "You make a brave start with the crusts. Then Yusuf points out you've charged Dalla for a whole cow every time she makes a pot of stew. Dalla gets up. \"I'll give you some room to fit all that meat in.\"\n\nWhile Dalla is outside, Yusuf tells you her other cook gets a share of the money from every pot as well as food and a bed. \"She counts it out with red stones.\" Alva sweeps the crusts away. \"Let's ask again. This time leave the cows to me.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "dalla",
+           "bond": -3
+          }
+         ],
+         "facts": [
+          "alva_wages"
+         ]
+        },
+        "next": "stones"
+       }
+      }
+     ],
+     "pic": "p2_1"
+    },
+    "stones": {
+     "text": "Dalla comes back into the hall. Alva asks her to bring out the bag of stones she uses to count the money from her stall. \"I know about the red ones now. Why didn't you offer me a share?\"\n\n\"Because I've never tasted anything you've cooked,\" says Dalla. \"The woman who works for me in Reed Bay can make a good thick soup out of the water a pig has washed in.\"\n\n\"So can I,\" says Alva. \"I generally leave the pig out.\"\n\nYusuf sets a covered pot on the table. \"She made this for our dinner. You can try it if you like.\"\n\nDalla reaches for a spoon. Alva keeps her hand on the lid. \"Before you taste it I want to know what I have to do to earn those stones.\" She turns to you. \"What would you call a fair test?\"",
+     "choices": [
+      {
+       "t": "Give Dalla a bowl and see if she asks for more",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Dalla tastes a spoonful. Alva watches her mouth. \"Well?\" she asks. Dalla keeps eating. She scrapes the bottom of the bowl, breaks off a bit of bread and wipes it clean.\n\n\"I could do with a little more,\" she says. Alva takes her bowl. \"I'll take a share of the money then.\" Dalla looks at the empty spoon in her hand. \"You could have told me that was the test. Yes, all right.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "xp": 10
+        },
+        "next": "loaf"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Yusuf how often people come back for Alva's soup",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Yusuf calls to the men at the door. \"What do you come here for on a wet day?\" One says the roof. The others name the soup. \"And on a dry day?\" The man who said the roof asks if he can change his answer.\n\nDalla laughs. \"All right, Alva. The same share as my other cook. Now may I have a taste of what I'm paying for?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "yusuf",
+           "bond": 5
+          },
+          {
+           "id": "alva",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "loaf"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask if Alva can earn the usual share and still leave Dalla a profit",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "alva_wages"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Dalla lays out the stones for a pot of soup. Alva tells her how much barley she used, what the bones cost and how many bowls are in the pot. Dalla checks the last part with the ladle herself.\n\n\"There's a bowl over,\" she says. \"That's mine,\" says Alva. \"You did say meals as well.\" Dalla pushes the red stones towards her. \"I did. You've earned these too.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": "loaf"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1"
+    },
+    "loaf": {
+     "text": "Dalla has agreed to pay Alva the same share of the takings as the cook in Reed Bay. Alva asks her to say it again in front of you and Yusuf so that somebody else will remember the bargain. Dalla says it very clearly. Then she goes to water her horses.\n\n\"If I leave this hall,\" Alva says to Yusuf, \"will you have me back when the market season ends?\"\n\n\"I ought to tell you I'll find somebody better,\" he says. \"I've been standing here trying to say it while I cut the bread. Look what I've done.\" He holds a slice up. You can see his eye through it. \"Of course I'll have you back.\"\n\nAlva looks at the door. \"I thought I wanted to go everywhere. Now I think I'd like to try one place first. Is it very foolish to change the bargain when I've just got what I asked for?\"",
+     "choices": [
+      {
+       "t": "Suggest she ask for the first market and decide about the rest there",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Alva goes out to Dalla. You and Yusuf stand just inside the door. \"You'll have to teach somebody else if I don't like it,\" Alva says. \"But if I do you'll have a cook who wants to be there.\"\n\nDalla asks whether she can make flat bread on a hot stone. Alva says yes. They shake hands for the first market. Yusuf lets out a long breath. \"She'll want my stone.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_trial",
+          "ho_alva_terms_done"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 14
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to stand beside her if she wants the whole season after all",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Alva thinks it over. \"A whole season. I'll never get past the first bend if I keep turning round to see who wants me back.\" She goes out with you and gives Dalla her hand on the bargain.\n\nThrough the door Yusuf calls, \"The cook here wants to know what you're taking for the road.\" Alva looks at his pile of bread. \"That'll do nicely. I can carry it all in one shoe.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_season",
+          "ho_alva_terms_done"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Yusuf what he could offer if she worked only the markets near home",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Yusuf offers her first choice of the busy market days and a share of the extra bowls she sells here. Alva goes outside and asks Dalla if she can take the work in Reed Bay alone. Dalla needs somebody for the whole road.\n\n\"Then I'll stay,\" says Alva. She comes back inside and takes the knife from Yusuf. \"Now give me a fresh loaf. I want to show you how much bread goes with my stew.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_near",
+          "ho_alva_terms_done"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          },
+          {
+           "id": "yusuf",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p2_1"
+    }
+   }
+  },
+  {
+   "id": "ho_guest_board",
+   "title": "A Bed for a Question",
+   "label": "See who is knocking at the farm",
+   "k": "talk",
+   "at": "home",
+   "who": null,
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_guest_board_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "gest",
+     "name": "Gest",
+     "gender": "man",
+     "age": 74,
+     "being": "human",
+     "role": "Odin travelling under a borrowed name, with one eye and very good ears.",
+     "wish": "Hear what people say when a guest has nothing to offer.",
+     "flaw": "He asks for the truth and gives very little of it back.",
+     "face": "odin"
+    },
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3"
+    }
+   ],
+   "start": "door",
+   "steps": {
+    "door": {
+     "text": "Somebody knocks at the door just as Bergny lifts the lid off the supper pot. A tall man in a wet cloak stands outside. He has a broad hat, a walking stick and one grey eye. The other eye is gone. Behind him on the fence two large ravens sit very close together in the rain.\n\n\"My name is Gest,\" he says. \"Can you spare a dry place on the floor? I have nothing to pay you with except what I know.\"\n\n\"You'd better come in and let us see how much that is,\" says Bergny. She gets a bowl down for him. He stays where he is until you come to the door yourself.\n\n\"Tell me,\" he says to you. \"If a man offers you something for a bed and you find out it's worth nothing, do you wake him up and put him back out in the rain?\"",
+     "choices": [
+      {
+       "t": "Tell him the bed is free and ask what he would do",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He steps in. \"I'd have to know what he offered me.\" You ask if he's ever put a guest out in bad weather. \"Yes,\" he says. \"I thought I knew everything he could tell me. He died on the road and I found out I was wrong.\"\n\nBergny puts the bowl down quite gently. \"You can start with that bench. It's dry and it's close to the fire.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "gest",
+           "bond": 6
+          }
+         ],
+         "xp": 10
+        },
+        "next": "pot"
+       },
+       "lose": null
+      },
+      {
+       "t": "Lay a dry blanket by the hearth before you answer",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You spread the blanket where the stones stay warm after the fire dies down. \"If I put him out after that,\" you say, \"I'd have to fold it up again.\"\n\nGest laughs and takes off his hat. His hair is wet right through. One of the ravens lands in the doorway and shakes the water off its wings. \"One bed,\" says Bergny. \"I was very clear about that.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 6
+          }
+         ],
+         "xp": 10
+        },
+        "next": "pot"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask if the birds will need a bed as well",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You remember what the old songs say about the birds that bring news to Odin. \"Do they go everywhere together?\" you ask. \"They go where they please,\" says Gest. \"I spend a good deal of time wondering if they'll come back.\"\n\nHe ducks under the beam when you invite him in. Outside, one raven tells the other in a very good copy of Bergny's voice to wipe its feet.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "pot"
+       },
+       "lose": {
+        "text": "You call the birds crows. \"I wouldn't do that,\" says the man. You open the door wider to let him in. A great black beak takes the little silver hook from your cloak and drops it into the long grass outside.\n\n\"Now if you ask nicely,\" says Gest, \"you might get it back.\" You try. From the fence comes a very clear answer in your own voice. \"No.\"",
+        "effects": {
+         "silver": -1
+        },
+        "next": "pot"
+       }
+      }
+     ],
+     "pic": "p1_2",
+     "fx": "rain",
+     "day": false
+    },
+    "pot": {
+     "text": "Gest sits by the hearth with the bowl between his hands. Bergny sits across from him. \"You haven't told us much for your supper,\" she says. \"Try something about the people here. Who in Alder Bay do you think has given away the most?\"\n\n\"Njal,\" says the guest at once. \"Ask him what an empty place in a boat costs when people pay by the seat.\"\n\nYour aunt stops eating. \"His sister used to put a skin on the back seat for anybody who needed a way home. She's been dead a long time. How do you know about her?\"\n\n\"I was a passenger.\" Gest looks at you. \"She used to bring people home from the island under a full moon. Njal does it for her now. Would you take him a message when the moon is full? Ask if he still keeps a seat for her. And tell me this. What do you keep an empty place for?\"",
+     "choices": [
+      {
+       "t": "Promise to ask Njal and tell Gest about Bergny's empty chairs",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell Gest about the morning your aunt put down your porridge and counted the places nobody sat in. \"And he sits in one of them eating my supper,\" says Bergny. \"So I was right to keep them.\"\n\n\"Njal's sister taught him to count the empty seats first,\" says Gest. \"Remind him of it if he's afraid.\" He lies down by the fire. Both ravens tuck their heads away at the very same moment.",
+        "effects": {
+         "flags": [
+          "ho_moon_word",
+          "ho_guest_board_done"
+         ],
+         "facts": [
+          "oar_count"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 8
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Set a place for the next hungry person and take the message",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You set a clean bowl beside your own. \"For somebody who comes in after the pot is empty. I'll share what's in mine.\" Gest asks if you would have said that before you ate. Bergny nearly chokes on her soup.\n\nYou promise to take his question to Njal. As Gest stretches out on the blanket you see a long spear lying where you put his walking stick.",
+        "effects": {
+         "flags": [
+          "ho_moon_word",
+          "ho_guest_bowl",
+          "ho_guest_board_done"
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Tell him about Asa and ask how many people she took in",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "asa_stone"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You promise to give Njal the message and tell Gest about the stone in the grove. \"Nine,\" he says. \"And the one who came to the door for shelter and was gone before she counted.\"\n\nBergny points her spoon at him. \"My aunt said he had one eye.\"\n\n\"Did she?\" He smiles. \"Tell Njal to count the empty seats first, the way his sister taught him. And thank you for having me again.\"",
+        "effects": {
+         "flags": [
+          "ho_moon_word",
+          "ho_guest_asa",
+          "ho_guest_board_done"
+         ],
+         "facts": [
+          "oar_count"
+         ],
+         "xp": 25
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_reed_market",
+   "title": "Alva Goes Where Nobody Knows Her",
+   "label": "Walk to the market in the next bay",
+   "k": "adv",
+   "at": "harbour",
+   "who": "alva",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_reed_market_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "alva",
+     "name": "Alva",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Barmaid in the hall. Carries nine cups at once and forgets nothing.",
+     "wish": "See something other than the inside of a cup.",
+     "flaw": "Cannot keep a straight face.",
+     "pic": "a9_3"
+    },
+    {
+     "id": "dalla",
+     "name": "Dalla Redcap",
+     "gender": "woman",
+     "age": 42,
+     "being": "human",
+     "role": "Keeps a food stall in Reed Bay and hires cooks for other markets.",
+     "wish": "Open a second stall and still have time to eat her own dinner.",
+     "flaw": "She offers less than she can pay.",
+     "pic": "a5_2"
+    }
+   ],
+   "start": "ridge",
+   "steps": {
+    "ridge": {
+     "text": "Alva is waiting where the path to Reed Bay leaves the harbour. She has put bread and cheese in a cloth and tied her good shoes round her neck by the laces. \"I want to wear them when we get there. I don't want to wear them getting there. There's a difference of about six blisters.\"\n\nYou walk over the low ridge together. From the top you can see the market in the next bay. There are bright bits of cloth on poles so people can find the same stalls they went to last time. Alva picks out a red one beside a cooking fire.\n\n\"I want to sit down and have somebody bring me my dinner. I want to tell somebody I'm a great lady from the south and have them believe me. What shall I tell them I do?\"\n\nA woman in a red cap comes up the path carrying an empty pot. \"Dalla Redcap,\" she says. \"Either of you know anything about cooking for a crowd?\"",
+     "choices": [
+      {
+       "t": "Let Alva introduce herself for once",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Alva stands up very straight. \"I feed more people than anybody else in Alder Bay. Usually all at once. I can carry nine cups and tell you which of the nine hasn't paid.\"\n\nThe woman puts down the pot. \"I've got a line of paying customers and a cook who's gone to see a dancing bear. How many bowls?\" Alva takes her shoes off her neck. \"Let's find out.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": "stall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to carry the pot if Dalla saves Alva a place at her table",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Dalla hands you the pot. \"I've got another one on the fire and a line of people waiting. My cook's gone off to see a bear. I'm looking for somebody to help serve the stew before it sticks.\" She promises Alva the best seat under the cloth.\n\nAlva looks down at the red flag. \"I walked all the way here to sit down,\" she says. \"I should have known better.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 8
+          },
+          {
+           "id": "dalla",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "stall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Introduce Alva as the best judge of soup in the North",
+       "k": "adv",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "Dalla takes the news very seriously. She tells you her cook has gone off to see a bear and asks whether a judge would be willing to taste the stew before she serves it. \"I have a spoon for that very purpose,\" says Alva.\n\nOn the way down she whispers, \"I have no spoon.\" You pass her yours behind the pot. She carries it in front of her with both hands.",
+        "effects": {
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "renown": 2
+        },
+        "next": "stall"
+       },
+       "lose": {
+        "text": "Dalla says she knows a judge when she sees one. \"Usually they expect to eat for nothing. You can buy your dinner like everybody else.\" You pay for both bowls. She asks whether either of you has seen a woman with a ladle chasing a bear.\n\n\"Your cook?\" asks Alva. Dalla nods. Alva looks across the market. \"I think you'll find it's the bear that's got the ladle.\"",
+        "effects": {
+         "silver": -2,
+         "people": [
+          {
+           "id": "alva",
+           "bond": 7
+          }
+         ]
+        },
+        "next": "stall"
+       }
+      }
+     ],
+     "pic": "p4_1"
+    },
+    "stall": {
+     "text": "At the stall under the red flag there is a pot of hot stew nearly as wide as the table. Dalla's cook comes back with a bent ladle and a very good story about a bear. Alva takes the bowls out while the cook fills them. You find a seat at the end and keep it for her.\n\nA man asks for more meat. Alva takes his bowl back, turns it round and puts it down again. \"There you are. It was behind the turnip.\"\n\nWhen Alva finally sits beside you, Dalla brings her a bowl with the best piece of meat in it. \"I'm taking another stall on the road. I need a cook who can keep a crowd happy. Can you make stew as well as you serve it? My carts are going to Alder Bay. Come and talk to me at the hall before we leave.\"\n\nUnder the table Alva catches your sleeve. \"Find out what she pays.\"",
+     "choices": [
+      {
+       "t": "Watch how the cook and Dalla divide the money",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Dalla puts a little red stone aside each time a pot is emptied. When the cook comes for her share, Dalla counts out silver against the red stones. \"Your meals and a bed as usual,\" she tells her. You repeat the words to Alva.\n\nOn the path back to Alder Bay, Alva asks you to come to the hall with her within the week. \"I want to see those red stones when it's my turn.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_offer",
+          "ho_reed_market_done"
+         ],
+         "facts": [
+          "alva_wages"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 10
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You count the bright red stones Dalla moves about. Then a man tips his change into the same dish and you lose the count. \"How much?\" asks Alva. \"Quite a lot if they're worth a piece of silver each. Very little if they're beans.\"\n\nOn the way back over the ridge Alva asks you to help her find out properly at the hall. \"Within the week. The carts leave then. And I'm fairly sure they're stones.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_offer",
+          "ho_reed_market_done"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 7
+          }
+         ],
+         "xp": 5
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask the cook in private what a fair offer would be",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The cook puts the bent ladle down. \"A bed. Meals. And a share of the money from every pot you empty. See the red stones she puts aside? That's my share. Make her count them in front of you.\"\n\nYou walk back over the ridge with Alva. At the first house in Alder Bay she turns to you. \"Come and sit beside me in the hall when I speak to her. We've got a week. I want to do it right.\"",
+        "effects": {
+         "flags": [
+          "ho_alva_offer",
+          "ho_reed_market_done"
+         ],
+         "facts": [
+          "alva_wages"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Dalla for a sample of the work and the pay",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Dalla gives Alva a knife and a board full of onions. She gives you the dirtier end of the job and pays you both when the board is clear. \"That's for helping out. The cook's pay is something we'll settle at the hall.\"\n\nBack on the path into Alder Bay Alva takes off her good shoes. \"Come with me to talk to her before the carts leave in a week. I forgot to ask her a very important question. Who washes up?\"",
+        "effects": {
+         "flags": [
+          "ho_alva_offer",
+          "ho_reed_market_done"
+         ],
+         "people": [
+          {
+           "id": "alva",
+           "bond": 9
+          }
+         ],
+         "silver": 2
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p3_1"
+    }
+   }
+  },
+  {
+   "id": "ho_steps",
+   "title": "The Steps to the Spring",
+   "label": "See what Bergny is doing with the axe",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_steps_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "yrs": [
+     "bergny",
+     5,
+     99
+    ]
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3"
+    }
+   ],
+   "start": "step",
+   "steps": {
+    "step": {
+     "text": "Your aunt Bergny is sitting on the path above the little spring behind the house. She has a bucket between her feet and an axe in her hand. Beside her lies the wooden step you put in last time you went down for water.\n\n\"Too high,\" she says. \"And it tilts.\"\n\nYou try it with your foot. It tilts because she has just cut through one of the pegs. You tell her so. She lifts the axe and has a very good look at the edge.\n\n\"Must have been a poor peg.\"\n\nThere are little dark marks on the path above the step. When you put your hand against one it fits exactly. Bergny has been coming up the last bit of the bank on her hands and knees. When she sees what you're looking at she reaches across with the axe and pulls loose earth over the marks.",
+     "choices": [
+      {
+       "t": "Ask her to show you how she gets a full bucket up the bank",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She puts the axe away and gives you the bucket. \"First I find somebody standing about with nothing to do.\" You carry it up. You set it on the wall above her and stand with your back to the bank.\n\nYou hear her put a hand down in the loose earth. Then she takes hold of the back of your belt. \"Walk,\" she says. \"Slowly. If you tell me I'm doing well I'll put you in the spring.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 6
+          }
+         ],
+         "xp": 5
+        },
+        "next": "seat"
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for a way round the steep part",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You find a shallow ditch running towards a split alder at the foot of the bank. \"You could walk up that,\" you say. \"If we cleared the grass.\"\n\n\"That's the old boundary ditch,\" says Bergny. \"Goes right under this path and out across the hay meadow. I could find it blind.\" She shows you where to look, then takes your arm to get up the last part of the bank.",
+        "effects": {
+         "xp": 15,
+         "facts": [
+          "old_cut"
+         ]
+        },
+        "next": "seat"
+       },
+       "lose": {
+        "text": "You try walking sideways across the bank. The grass goes out from under you and you sit down hard beside your aunt. She looks at you, picks a bit of earth off your ear and says, \"Too high. And it tilts.\"\n\nYou put the loose step against the bank and use it to push yourselves up. At the top you both sit down again without having to ask each other why.",
+        "effects": {
+         "hp": -2,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "seat"
+       }
+      },
+      {
+       "t": "Sit beside her and tell her about the first time she sent you for water",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You remember carrying a full bucket all the way to the kitchen and finding barely enough water in it to wash an egg. \"I saw you tipping it out every time it got heavy,\" Bergny says. \"I said nothing.\"\n\nShe looks down at the bucket. You look too. It has hardly any water in it. You take an end of the handle each and climb the bank together.",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 9
+          }
+         ],
+         "xp": 5
+        },
+        "next": "seat"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    },
+    "seat": {
+     "text": "At the top of the bank Bergny sits on the low wall with her feet well apart. She puts her hands flat on her knees and waits for her breath to come back. You sit down beside her.\n\n\"I don't want somebody coming after me every time I pick up a bucket,\" she says. \"I go down there in the morning before anybody's up. I sit on that stone and drink the first cup straight out of the spring. Sometimes I sit there and think about your mother. Sometimes I don't think about anything at all.\"\n\nShe looks at the loose step below you. \"I went down on my knees once. Well, more than once. If I tell you how often you'll start coming out in your shirt to see where I am.\"\n\nShe holds out the axe, handle first. \"What are you going to do with that?\"",
+     "choices": [
+      {
+       "t": "Make several low steps with a rail she can reach on either side",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You cut the old step into shorter lengths. Bergny tells you exactly how far apart to put them and which poles on the woodpile you may use for rails. You try the steps together. She goes back down alone.\n\n\"How is it?\" you call. She puts a finger to her lips and sits on the stone. You can see the tops of her shoes swinging above the water.",
+        "effects": {
+         "flags": [
+          "ho_spring_rail",
+          "ho_steps_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 12
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The first post hits solid rock. The blow runs up your arm and you have to put the axe down. Bergny takes the post and tries it beside her on the path. \"About that much off the top,\" she says.\n\nYou cut it to fit her hand and make a stout walking stick. She goes down the gentler side of the bank. \"If anyone asks,\" she calls, \"I'm looking for a place to put this post.\"",
+        "effects": {
+         "flags": [
+          "ho_spring_stick",
+          "ho_steps_done"
+         ],
+         "hp": -1,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask if you can bring the water up and leave her the first cup",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Bergny says you'll have to leave the cup on the flat stone at the top. \"I want to go down and get my own drink. I don't need a bucket for that.\" You set the cup there and offer her the axe back.\n\nShe leaves it in your hand. \"You can cut down that bit of hedge by the path. I want to be able to see the spring from the door when I don't fancy the walk.\"",
+        "effects": {
+         "flags": [
+          "ho_spring_cup",
+          "ho_steps_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Open up the old boundary ditch as a path",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "old_cut"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You cut through the thick grass where she tells you. A shallow path runs all the way round to the spring with barely a rise in it. Bergny goes down and comes back carrying a little water. \"That took me twice as long,\" she says.\n\nShe puts the bucket down. \"There's a robin down there with a white tail. I don't think I've ever seen one like it.\" She goes back for another look.",
+        "effects": {
+         "flags": [
+          "ho_spring_path",
+          "ho_steps_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 14
+          }
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_2"
+    }
+   }
+  },
+  {
+   "id": "ho_old_guest",
+   "title": "The Man in Your Mother's Chair",
+   "label": "See who has taken the end seat at the feast",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_old_guest_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3"
+    },
+    {
+     "id": "styr",
+     "name": "Styr Broadfield",
+     "gender": "man",
+     "age": 73,
+     "being": "human",
+     "role": "The neighbour who took your family's hay meadow.",
+     "wish": "Get his name off the list of men who wronged the farm.",
+     "flaw": "He expects forgiveness before he pays for what he did.",
+     "pic": "a2_1"
+    }
+   ],
+   "start": "table",
+   "steps": {
+    "table": {
+     "text": "The feast at your farm is going well. There is plenty of meat, the bread has a good crust and nobody has asked Bergny to tell the story about the year she mistook the jarl's steward for a man who had come to clean out the byre.\n\nThen Styr Broadfield comes in and sits down in your mother's chair. You know the chair by the marks her rocking wore into the floor. You know Styr by the bit missing from his ear. Your aunt has been very clear about who bit it off.\n\n\"You have your own table,\" says Bergny.\n\n\"I have,\" says Styr. \"I've come to give something back.\"\n\nWhen your mother was too ill to walk the boundary of the farm, Styr moved the stones and took the best part of her hay meadow. Your family had to sell cattle because there was nothing to feed them. Now he lays a piece of turf on your clean table.",
+     "choices": [
+      {
+       "t": "Ask him to move out of that chair before he tells you anything",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "He stands up at once. \"I didn't know it was hers.\" Bergny tells him he knew well enough whose grass he was cutting. He sits by the door with the turf on his knees.\n\n\"I've brought witnesses,\" he says. Two grey men lift their hands from the far end of the table. \"I want you to have the meadow back. I want them to hear me say where the line was.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 8
+          }
+         ],
+         "xp": 10
+        },
+        "next": "ground"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask him to tell the guests where the ditch meets the split alder",
+       "k": "exp",
+       "req": {
+        "facts": [
+         "old_cut"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Styr looks down at the turf and puts a finger on a root sticking out of it. \"It goes through the middle of the roots. I cut that piece from the bank myself.\"\n\nYou ask him which side of the ditch his stones stand on now. \"Well inside your land,\" he says. The guests nearest the door turn on the bench so they can see the man who said it.",
+        "effects": {
+         "xp": 20,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "ground"
+       },
+       "lose": null
+      },
+      {
+       "t": "Make him tell the whole room how much hay the meadow gives him",
+       "k": "adv",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 15
+       },
+       "win": {
+        "text": "You take a loaf and cut off a slice for each cartload as he counts. Styr stops. A man who has worked for him calls out that there's another load off the strip behind the alder. You cut another slice.\n\nBergny takes the loaf out of your hand. \"That was a good milking cow's worth every winter,\" she says. Styr looks up. \"Yes. It was.\"",
+        "effects": {
+         "renown": 3,
+         "xp": 15
+        },
+        "next": "ground"
+       },
+       "lose": {
+        "text": "You name a number first. Half the guests burst out laughing. \"You'd have to grow the grass up the sides of the cows as well,\" says Styr. Suddenly everybody is telling you what a meadow can grow.\n\nBergny brings the carving knife down flat on the table. \"I remember exactly what it cost us. If you can't give us the weight in hay, Styr, give us the weight in hungry animals.\"",
+        "effects": {
+         "renown": -2,
+         "people": [
+          {
+           "id": "styr",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "ground"
+       }
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    },
+    "ground": {
+     "text": "Styr holds up the piece of turf so even the guests at the far end can see it. \"The old line went along the ditch to the split alder. That's where it will go again. I give back all the land on your side.\" He asks the guests to remember his words. With neighbours to say what they heard, your family can defend the boundary if anyone moves the stones again.\n\n\"What made you come here tonight?\" asks Bergny.\n\n\"I'm dividing the farm between my sons. I told them where the land came from. Neither of them would take that field.\" He reaches for the turf. \"I'd like to tell them you and I have eaten together and the matter is finished.\"\n\nYour aunt looks at you. \"He'll go home with a full belly. Your mother walked to the next farm for milk in the snow. I carried the jug coming back. Don't let him tell you what that cost.\"\n\nStyr waits for your answer. His plate is still empty.",
+     "choices": [
+      {
+       "t": "Accept the field and ask for a cow before you settle the rest",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Styr offers a young cow. Bergny asks whether it has given milk yet. \"No,\" he says. \"Then you're offering us another winter of walking,\" she tells him. He names a red cow that gives good milk and asks the guests to remember that too.\n\nYou cut him some meat. Your aunt takes the piece of turf off the table and sets it carefully in the empty place beside her.",
+        "effects": {
+         "flags": [
+          "ho_meadow_cow",
+          "ho_old_guest_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 12
+          }
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give him supper and tell him the land and forgiveness are different things",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hand him bread and tell him what he can say at home. \"You gave us our land back and we fed you. That's as far as we've got.\" He nods. \"I suppose my boys will want to hear the rest from you.\"\n\n\"Good,\" says Bergny. \"Send them round.\" She fills his plate. \"I'll show them where I stood when I bit your ear. You always get that part wrong.\"",
+        "effects": {
+         "flags": [
+          "ho_meadow_open",
+          "ho_old_guest_done"
+         ],
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 8
+          }
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer peace if he will tell the truth about your mother before everyone",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Styr puts his hands on the table. \"I told people she sold me that land for medicine. She never did. I moved the stones while she was ill and she fought me for it until she couldn't get out of bed.\"\n\nYou give him your word that the quarrel over the field ends here. Bergny listens to the guests repeating what they heard. \"Say it again down that end,\" she calls. \"Some of them are deaf.\"",
+        "effects": {
+         "flags": [
+          "ho_meadow_name",
+          "ho_old_guest_done"
+         ],
+         "renown": 3,
+         "people": [
+          {
+           "id": "styr",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "ho_two_cups",
+   "title": "Which Side Did You Sleep On?",
+   "label": "Sit down together after supper",
+   "k": "talk",
+   "at": "home",
+   "who": "partner",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [
+     "ho_married"
+    ],
+    "not_flags": [
+     "ho_two_cups_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "wed": 10
+   },
+   "cast": [
+    {
+     "id": "partner"
+    }
+   ],
+   "start": "cups",
+   "steps": {
+    "cups": {
+     "text": "You and {partner.name} are alone by the fire after supper. The rain is coming in under the door again. You put down an old cloth without getting up from your chair. {partner.name} reaches out a foot and pushes the other end into the corner where the water collects.\n\n\"We do that very well,\" {partner.he} says. \"Do you remember the first time we had to do it? We took the door off.\"\n\nThere are two cups on the table. {partner.name} moves one to the left and the other to the right. \"This is the bed on our first evening here together. That's you. That's me. I slept on the side next to the wall.\"\n\nYou remember it the other way round. When you tell {partner.him} so, {partner.he} moves the cups back again. \"We ought to know this. We've been together all this time. How can we both remember the same room so well and have put each other on the wrong side of it?\"",
+     "choices": [
+      {
+       "t": "Get up and look for the mark the bed left in the wall",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You run your hand along the boards. There is a little hole where the head of the bed used to rub. You put a finger into it and pull out a very old hazelnut.\n\n\"I put nuts there,\" says {partner.name} behind you. \"I could reach it without getting up. There you are. I was by the wall.\" You point to the other end of the bed. \"Then why is the hole down by our feet?\"",
+        "effects": {
+         "xp": 10
+        },
+        "next": "wall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask what {partner.he} remembers about coming in through the door",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{partner.name} walks to the door and turns to face the room. \"Flowers on every chair. You were standing there. I had a bit of grass in my hair and I couldn't get it out because I had both hands full.\"\n\n\"Full of what?\" you ask. {partner.He} looks down at two open hands. \"I don't know. I can remember wanting somewhere to put everything down so I could hold on to you.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "partner",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "wall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Move the cups round to show how the bed stood before you turned it",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You turn the cups round together. {partner.name} puts the bread board on its side to stand for the wall. \"There's the trouble. We turned the bed because the door caught the foot of it. Look.\"\n\nYou move the little door made out of a piece of bread. It catches your cup and tips it over. {partner.name} takes off a piece of crust with a knife. \"There. That's what we should have done to the door.\"",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "partner",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "wall"
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false
+    },
+    "wall": {
+     "text": "You go back to your places at the table. {partner.name} puts the cups together in the middle. \"I was so sure I'd remember it all. I wanted to tell you, when we were old, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said.\"\n\nThe cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.\n\n\"I do remember the first time we had a really bad quarrel,\" {partner.he} says. \"I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up.\"\n\n{partner.He} lets go of the cloth. \"What are you glad you remember?\"",
+     "choices": [
+      {
+       "t": "Tell {partner.him} about the way you crossed the room to each other after that quarrel",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You remember putting a hand out. You remember {partner.name} coming towards you with the bowl still in one hand and the spoon in the other. \"I was afraid if I put them down you'd think I wanted more soup,\" {partner.he} says.\n\nYou ask if {partner.he} would like a kiss. \"Very much.\" This time the bowl is on the table. You meet halfway across the room with both hands free.",
+        "effects": {
+         "flags": [
+          "ho_cups_quarrel",
+          "ho_two_cups_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 12
+          }
+         ],
+         "romance": "partner"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Tell {partner.him} about a very ordinary morning and ask for another one just like it",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You describe the morning you both woke up early and lay quite still because it was the other person's turn to get up and light the fire. \"I could tell you were awake,\" says {partner.name}. \"You kept trying to breathe slowly. You nearly choked.\"\n\nYou put your hand on the table between the cups. {partner.He} puts a warm hand over yours. \"You can have that morning again. It's your turn.\"",
+        "effects": {
+         "flags": [
+          "ho_cups_morning",
+          "ho_two_cups_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 12
+          }
+         ],
+         "romance": "partner"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask if the hens have been fed",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "ho_door_words"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "{partner.name} looks up at once. \"Would you like to go outside?\" You say you're glad {partner.he} still remembers what to ask when a room gets too full for you. \"I remember,\" {partner.he} says. \"Even when it's just us.\"\n\nYou sit close together on the dry end of the step. After a little while {partner.name} asks if you would mind answering the question about the hens. \"Because I've done it twice. If you've done it too we'll have to widen the door of the hen house.\"",
+        "effects": {
+         "flags": [
+          "ho_cups_hens",
+          "ho_two_cups_done"
+         ],
+         "people": [
+          {
+           "id": "partner",
+           "bond": 15
+          }
+         ],
+         "romance": "partner"
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ],
+     "pic": "p1_1",
+     "fx": "fire",
+     "day": false,
+     "alt": [
+      {
+       "flag": "ho_true_love",
+       "text": "You go back to your places at the table. {partner.name} puts the cups together in the middle. \"I was so sure I'd remember it all. I wanted to tell you, in a hundred years, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said.\"\n\nThe cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.\n\n\"I do remember the first time we had a really bad quarrel,\" {partner.he} says. \"I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up.\"\n\n{partner.He} lets go of the cloth. \"What are you glad you remember?\""
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "nights": {},
+ "news": {},
+ "quests": [
+  {
+   "title": "An Oar for the Full Moon",
+   "start": "ho_moon_word",
+   "end": "ho_moon_oar_done",
+   "log": "A one-eyed traveller sent you to Njal, and his sister got her seat back.",
+   "steps": [
+    [
+     "ho_moon_word",
+     "Meet Njal at the harbour on an evening when the moon is full. Ask him about the empty seat."
+    ],
+    [
+     "ho_moon_oar_done",
+     "Njal has kept his promise to his sister."
+    ]
+   ],
+   "moon": 1
+  },
+  {
+   "title": "A Place at the Market",
+   "start": "ho_alva_offer",
+   "end": "ho_alva_terms_done",
+   "log": "You stood beside Alva while she named her price.",
+   "steps": [
+    [
+     "ho_alva_offer",
+     "Go to the hall in Alder Bay and help Alva settle the terms before Dalla leaves."
+    ],
+    [
+     "ho_alva_terms_done",
+     "Alva has given Dalla her answer."
+    ]
+   ],
+   "hold": {
+    "days": 7,
+    "why": "Dalla leaves with the market carts in a week. She must hire her cook before she goes.",
+    "drop": "Let Alva settle it on her own",
+    "lost": "Dalla left with another cook. Alva turned down a place with no clear pay. She has kept the name of the woman who runs the next stall.",
+    "strict": 1
+   }
+  }
+ ]
+}

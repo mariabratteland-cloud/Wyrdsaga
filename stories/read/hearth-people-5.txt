@@ -1,0 +1,506 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 5 of 26
+
+--- nights / aslak
+bond: 28
+needs: flags: [ho_aslak2_done], not_flags: [ho_aslak_friend]
+asks:
+  1:
+    lvl: casual
+    ask: Aslak sits opposite you at the fire. "I've been talking to a crowd all day and now I have exactly one person to speak to. I thought this would be easier."
+      He laughs a little. "I like you. I'd like to spend tonight with you, if you'd like it too. Just for the pleasure of it. Would you?"
+    yes: "Yes," you say. He looks behind him. "Sorry. I wanted to be quite sure you were speaking to me." You take his hand. There is nobody else in the house.
+    no: "No, Aslak. But I'm glad you asked." He nods. "So am I. Now I can stop going over it in my head." He wishes you a good night and picks up his cloak.
+    needs: not_flags: [ho_aslak_love; ho_engaged; ho_married]
+  2:
+    lvl: love
+    ask: Aslak puts a bit of wood on the fire. "I had a lovely way of saying this when I was outside. Then you opened the door and I lost the whole middle of it."
+      He comes and sits beside you. "It began with how much I love you. It ended with me asking if you'd like me to stay and make love with you tonight. Can we do without the middle?"
+    yes: "We can," you say. "Stay." He takes your hands and leans close. "It was mostly about the weather," he whispers, just before you kiss him.
+    no: You tell him you want a quiet night alone. "Then I'll see you out of this very long speech at once," he says. He bows to you and shuts the door softly behind him.
+    needs: flags: [ho_aslak_love], not_flags: [ho_married]
+  3:
+    lvl: love
+    ask: The fire gives a little pop. Aslak jumps. "That's how silly I get when I'm waiting for the right moment." He rubs his palms on his knees. "I want to be with you tonight. All night, I mean. May I stay?"
+      He gives you a crooked smile. "There. I did it before the next one."
+    yes: You tell him yes. He is still smiling when you put your arms round him. A bit of bark pops in the fire. This time neither of you jumps.
+    no: "I'd rather you went home tonight." He looks disappointed for a moment. "Of course. Sleep well." He picks up his things and gives you a little wave at the gate.
+    needs: flags: [ho_aslak_love], not_flags: [ho_married]
+  4:
+    lvl: spouse
+    ask: Your husband is sitting by the hearth with his best shirt on. You ask where he's going. "I was rather hoping to go as far as that bed," he says. "With you. I wanted to ask you nicely while we had the place to ourselves."
+      He stands up, suddenly shy. "Would you like to make love tonight?"
+    yes: "Yes. I like the shirt too." He looks down at himself. "I was hoping you'd notice. It's on the right way round and everything." He offers you his hand.
+    no: You say you're too tired. "That's all right, love. I still get to sit next to you in my best shirt." He makes room for you by the fire.
+    needs: married: aslak
+  5:
+    lvl: spouse
+    ask: Aslak takes his feet off the bench by the fire. "I've had a very good day. I got paid what I asked. My uncle laughed at the right part of my new song. And I've got you all to myself."
+      He takes a breath. "I still get nervous when I ask you this. Will you come to bed with me tonight?"
+    yes: You take his face in your hands. "Yes. You still get nervous?" He nods. "I had to practise the question on the way in." He kisses you and reaches for the lamp.
+    no: "Just to sleep," you say. "Then just to sleep," he says. He lifts his feet back onto the bench. "Would you like to hear the part that made him laugh first?"
+    needs: married: aslak
+
+--- news / vigdis
+Vigdis starts to say something and has to sit down. "I know how to make every colour you can think of," she says at last. "I've got all that lovely wool up there. How on earth am I going to choose what to put on our baby first?"
+
+--- news / aslak
+Aslak starts counting on his fingers. "Songs for waking up. Songs for going to sleep. Songs for when you can't work out which of those you're meant to be doing." He stops. "Our child," he says in a very small voice. "Will you tell me again?"
+
+--- quests / 1
+title: A Blessing from Rannveig
+start: ho_vigdis_love
+end: ho_with_vigdis
+steps:
+  1: [ho_vigdis_love; You love Vigdis. Find out what her mother once did with her wedding cloak, and then talk to her in the village.]
+  2: [ho_with_vigdis; Rannveig has said yes.]
+log: Rannveig gave you and Vigdis her blessing.
+
+--- quests / 2
+title: A Blessing from Vemund
+start: ho_aslak_love
+end: ho_with_aslak
+steps:
+  1: [ho_aslak_love; You love Aslak. Find out why his uncle lost his seat at the jarl's table, and then talk to him in the hall.]
+  2: [ho_with_aslak; Vemund has said yes.]
+log: Vemund gave you and Aslak his blessing.
+
+--- facts / mill_seed
+Hervor keeps the seed grain in sacks with a strip of red wool in the seam. The plain sacks hold grain for eating.
+
+--- facts / alva_wages
+Dalla gives a skilled cook a share of the day's takings as well as food and a place to sleep. The red stones stand for the cook's share.
+
+--- facts / oar_count
+Njal counts the empty places in a boat before the people in it. His sister taught him to allow a seat for anyone who needed help.
+
+--- facts / old_cut
+The old boundary runs down the long ditch to the split alder. Bergny still knows where the ditch goes under the grass.
+
+--- quests / 1
+title: An Oar for the Full Moon
+start: ho_moon_word
+end: ho_moon_oar_done
+log: A one-eyed traveller sent you to Njal, and his sister got her seat back.
+steps:
+  1: [ho_moon_word; Meet Njal at the harbour on an evening when the moon is full. Ask him about the empty seat.]
+  2: [ho_moon_oar_done; Njal has kept his promise to his sister.]
+moon: 1
+
+--- quests / 2
+title: A Place at the Market
+start: ho_alva_offer
+end: ho_alva_terms_done
+log: You stood beside Alva while she named her price.
+steps: [[ho_alva_offer; Go to the hall in Alder Bay and help Alva settle the terms before Dalla leaves.]; [ho_alva_terms_done; Alva has given Dalla her answer.]]
+hold:
+  days: 7
+  why: Dalla leaves with the market carts in a week. She must hire her cook before she goes.
+  drop: Let Alva settle it on her own
+  lost: Dalla left with another cook. Alva turned down a place with no clear pay. She has kept the name of the woman who runs the next stall.
+  strict: 1
+
+--- extra_topics / toste
+1:
+  id: ts30
+  t: Ask him if he thinks about Ragnfrid
+  text: "Every morning, when I drink from Audun's cup," says Toste. He turns it around in his hands. There is a tooth mark on the edge. "I have sung for thousands of people. I always thought that the songs disappeared when I walked out of the door." He strokes the mark with his thumb. "But it stood there in a cowshed for fifty years and was happy. I wonder where the others are."
+  needs: married: toste, flags: [ho_tl_song_done]
+  effects: people: [id: toste, bond: 8]
+2:
+  id: ts31
+  t: Ask if he has been to the graves again
+  text: "Only to say good evening," says Toste. He looks a little guilty. "And I took some cake with me. One piece. It was gone in the morning." You say that it must have been a fox. "Of course it was a fox," says Toste. "But it had put the plate back."
+  needs: married: toste, flags: [ho_tl_graves_done]
+  effects: people: [id: toste, bond: 7]
+3:
+  id: ts32
+  t: Ask him to say something in his handsome voice
+  text: "I do not have it any more," says your husband, thick and crooked. "It went away with the cold, thank the gods." You say that you thought it was rather nice. He looks hurt. "You can have it back on your name day," he says at last. "But then somebody has to pour a bucket of water over me the night before."
+  needs: married: toste, flags: [ho_tl_cold_done]
+  effects: people: [id: toste, bond: 8]
+4:
+  id: ts33
+  t: Ask him if he misses the road
+  text: He really thinks about it. "I miss the smell of a new place in the morning," he says. "And I miss a cheese that they had by the river." He looks at the pack on its hook. "But when I was on the road, I missed something every day, and I did not know what it was. Now I know." He takes a bite of his bread. "It was a chair," says Toste. "And you. But the chair is also very good."
+  needs: married: toste, flags: [ho_tl_road_done]
+  effects: people: [id: toste, bond: 9]
+5:
+  id: ts34
+  t: Ask him to show you what is in the goat box
+  text: Toste takes down the little box from the shelf and lifts the lid with great care. There lies the white hair. "The most expensive hair in Alder Bay," he says. "It cost me a whole morning of tears and half a barrel of flour." Outside, the goat says something. "I am not angry with you," Toste calls through the hatch. "You were very beautiful at the feast."
+  needs: married: toste, flags: [ho_tl_white_done; ho_tl_box]
+  effects: people: [id: toste, bond: 9]
+6:
+  id: ts35
+  t: Stand by the doorpost with him
+  text: The two lines are still there, side by side, and you still fit under them, both of you, to a hair. Toste has carved something small beside them while nobody was looking. It is a goat. "She lives here too," he says. He leans his back against the wood and measures with his hand. "Exactly the same," he says. "You and me." It is a thing that he has said about himself many times. It has never before made him laugh.
+  needs: married: toste, flags: [ho_tl_white_done; ho_tl_marks]
+  effects: people: [id: toste, bond: 9]
+7:
+  id: ts36
+  t: Ask him to tell you about the woman with the geese
+  text: "She was very small, and very cross," says Toste. "One of the geese had bitten me, and she took its side." He rubs his leg, as if it still hurt. "I have thought about it since. She was old when I met her. But she said that she had been old for as long as she could remember, and that her husband had gone to fetch some water, and would be back soon." He becomes quiet. "There were two cups on the stone beside her," he says. "I did not think of that until now."
+  needs: married: toste, flags: [ho_true_love]
+  effects: people: [id: toste, bond: 9]
+8:
+  id: ts37
+  t: Ask him if he can feel any difference
+  text: "Yes," says Toste at once. "Before, when I saw something beautiful, I used to think: remember this. Now I think: I must show you this." He stops. "Or I think: is there any soup left. It is not beautiful all the time." He puts his arm around you. "It used to be so long, all of it," he says. "Now I am afraid that we will not have time for everything."
+  needs: married: toste, flags: [ho_true_love]
+  effects: people: [id: toste, bond: 10]
+
+--- extra_greet / grelod
+1:
+  text: "You are Bergny's," says Grelod. "Good, ordinary people. No tails, no magic, no trouble." She looks at the goat on the far side of the well. "Well. Some trouble."
+  once: 1
+  needs: folk: [Mortal human]
+2:
+  text: Grelod counts the onions before you come, and once more while you stand there. "People say that dwarves count everything twice," she says. "So I thought I would be first."
+  once: 1
+  needs: folk: [Dwarf]
+3:
+  text: Grelod holds out a pea plant. "Look kindly at it," she says. "Go on. It has been poorly." You look kindly at it. She looks at it, and at you. "We shall see," she says.
+  once: 1
+  needs: folk: [Light elf]
+4:
+  text: Grelod puts both arms around her cabbages. "I know every one of them by name," she says. "If one of them is gone tonight, I will know whose door to knock on."
+  once: 1
+  needs: folk: [Dark elf]
+5:
+  text: "I left the stall open last night," says Grelod. "On purpose. This morning everything was there. And somebody had sorted the onions by size." She is still angry, but she does not know at whom.
+  once: 1
+  needs: folk: [Dark elf], flags: [ho_f2_delf_done]
+6:
+  text: "My brother walked into the well when you went past," says Grelod. "I am not angry with you. I am a little angry with you. Keep that song of yours away from my onions."
+  once: 1
+  needs: folk: [Hulder]
+7:
+  text: Grelod's dog barks at you, falls over and shows you its stomach. "He has never done that for me," says Grelod. "I feed him."
+  once: 1
+  needs: folk: [Wolf-kin]
+8:
+  text: "There has not been one dead sheep all month," says Grelod. "And no thieves. And no goat in my cabbages." She gives you a bone wrapped in a leaf. "It is for soup," she says quickly. "Naturally."
+  once: 1
+  needs: folk: [Wolf-kin], flags: [ho_f2_wolf_done]
+9:
+  text: "When you were small, you ate a whole pot of peas and asked why the sun was late," says Grelod. "You were eight months old." She shivers. "But they were good peas."
+  once: 1
+  needs: folk: [Changeling]
+10:
+  text: Grelod has put a small bowl of porridge behind the stall. "It is not for you," she says. "It is for your family. So that they will leave the milk alone." She looks around. "Are any of them here now?" You look down. "Two," you say.
+  once: 1
+  needs: folk: [Hidden-folk-born]
+11: text: "You drip," says Grelod. "It has not rained for nine days, and you drip.", once: 1, needs: folk: [Sea-born]
+12:
+  text: Three children are hiding behind Grelod's stall. "Go on, then," says Grelod to them. "You said that you dared." The smallest one runs out, touches your nose and runs back, screaming with happiness.
+  once: 1
+  needs: folk: [Troll-born]
+13:
+  text: "Your people are rich under there," says Grelod. "Silver doors, I have heard. And still you want a better price on turnips." You smile at her. "That is why we are rich," you say.
+  once: 1
+  needs: folk: [Huldrekall-born]
+14:
+  text: "A gentleman with silver buttons bought all my turnips," says Grelod. "ALL of them. He talked me down to half, and then he paid double, because he had enjoyed himself so much." She is still quite dizzy. "Is he married?"
+  once: 1
+  needs: folk: [Huldrekall-born], flags: [ho_f2_hk_done]
+15:
+  text: "I prayed for rain on Monday," says Grelod. "It rained on Tuesday, on my washing. Tell whoever it is that I would like to have a word."
+  once: 1
+  needs: folk: [God-blooded]
+
+--- extra_greet / thorolf
+1:
+  text: Thorolf pats your arm. "The gods live for ever, and I think it makes them lazy," he says. "You and I have to get up in the morning. That is our strength."
+  once: 1
+  needs: folk: [Mortal human]
+2:
+  text: Thorolf falls on his knees when you come between the trees. Then he remembers his knees. "Would you help an old man up?" he says. "It was a beautiful thought."
+  once: 1
+  needs: folk: [Light elf]
+3:
+  text: Thorolf looks nervously at the sky. "If it begins to thunder, you may stand under my roof," he says. "Thor does not always look properly before he throws."
+  once: 1
+  needs: folk: [Jötunn-blooded]
+4:
+  text: Thorolf throws a small knife over your head, very politely. It lands in the grass. "Forgive me," he says. "The old people say that one should. Did it help?" You give him the knife back. "No," you say.
+  once: 1
+  needs: folk: [Hulder]
+5:
+  text: Thorolf bows so low that his cloak falls over his head. "Chooser," he says from inside it. "Tell the Allfather that I am doing my best."
+  once: 1
+  needs: folk: [Valkyrie-born]
+6:
+  text: It thunders far away. You and Thorolf both duck. "Why do YOU do that?" you ask him. "Habit," says Thorolf. "I have been struck twice."
+  once: 1
+  needs: folk: [Troll-born]
+7:
+  text: "Your aunt was here," says Thorolf. "The big one. She wanted to know what I was doing to the trees. I said that I was praying. She sat down to listen." He shakes his head in wonder. "She is the first person who has stayed awake to the end. Including me."
+  once: 1
+  needs: folk: [Troll-born], flags: [ho_f2_trl_done]
+8:
+  text: Thorolf drops his staff, picks it up and drops it again. "Do THEY say anything about me?" he whispers, with a look at the sky. You think quickly. "They say that you try," you say. He is happy for the rest of the week.
+  once: 1
+  needs: folk: [God-blooded]
+9:
+  text: "There was an apple core on the offering stone this morning," says Thorolf. "I have been praying for a sign for fifty years." He has it in a small box, with wool around it. "It is a bit brown. But what a sign!"
+  once: 1
+  needs: folk: [God-blooded], flags: [ho_f2_god_done]
+
+--- extra_greet / yusuf
+1:
+  text: "An ordinary human being!" says Yusuf, and he sounds relieved. "Last week a man came in who had no shadow. He paid, but still."
+  once: 1
+  needs: folk: [Mortal human]
+2:
+  text: Yusuf puts a silver coin on the table. "Is it real?" You ring it with your nail. It is not. Yusuf closes his eyes. "I like you," he says. "I do not like today."
+  once: 1
+  needs: folk: [Dwarf]
+3:
+  text: "Hroar says that you made silver grow together," says Yusuf. "He says it to everybody who orders ale. And to those who do not." He leans closer. "I have an earring that is lonely. We shall talk about the price."
+  once: 1
+  needs: folk: [Dwarf], flags: [ho_f2_dwarf_done]
+4:
+  text: Yusuf jumps. "How long have you been standing there?" "Since you counted the silver," you say. He goes pale. "And?" "You counted wrong. There are two more." He pours you an ale at once.
+  once: 1
+  needs: folk: [Dark elf]
+5:
+  text: Yusuf looks at you, then at the bench, then at you. He goes and fetches a chopping block. "The bench is old," he says kindly. "It is not about you. It is a little about you."
+  once: 1
+  needs: folk: [Jötunn-blooded]
+6:
+  text: The hall goes quiet when you come in. A big man puts down his cup, very carefully. "Is it me?" he whispers. "No," you say. "I am only thirsty." Everybody breathes out at the same time.
+  once: 1
+  needs: folk: [Valkyrie-born]
+7:
+  text: "I threw hot water out of the door on Thursday," says Yusuf. "Since then I have not found my left shoe. Could you say to them that I am sorry?" You could. They will think about it.
+  once: 1
+  needs: folk: [Hidden-folk-born]
+8:
+  text: "My shoe has come back!" says Yusuf. "It has been mended. And there was a small bill in it." He shows you a leaf with scratches on it. "Two spoons of honey. It is a fair price."
+  once: 1
+  needs: folk: [Hidden-folk-born], flags: [ho_f2_hid_done]
+9:
+  text: "You may play," says Yusuf, "but not the one from last time. The benches walked." He means it. There are marks on the floor.
+  once: 1
+  needs: folk: [Fossegrim-born]
+10:
+  text: "I do not judge people by the nose," says Yusuf. "Where I come from, everybody has one." He fills your cup, and then he fills a bucket, because he has seen you drink before.
+  once: 1
+  needs: folk: [Troll-born]
+
+--- extra_greet / njal
+1: text: "Just people, are you?" says Njal. "So am I. We do not live long, so I start fishing early.", once: 1, needs: folk: [Mortal human]
+2:
+  text: Njal is sitting on your bench with a fish on each side of him. "My father sat on a stone," he says. "My grandfather stood. I tell you, things are getting better."
+  once: 1
+  needs: folk: [Mortal human], flags: [ho_f2_hum_done]
+3: text: "I see you at night," says Njal. "Everybody else walks into my nets. You walk around them. I like that in a neighbour.", once: 1, needs: folk: [Dark elf]
+4: text: Njal takes off his cap and forgets to put it on again. "I am sixty-eight," he says to the herring. "Behave.", once: 1, needs: folk: [Hulder]
+5:
+  text: "Somebody was howling on the hill last night," says Njal. "A beautiful voice. A little flat at the end." He gives you a herring, straight from the hand, and then he counts his fingers.
+  once: 1
+  needs: folk: [Wolf-kin]
+6:
+  text: "You see her too, do you?" says Njal. There is nobody on the pier. Except that there is: a grey little woman, sitting on a post with her feet in the air. She puts a finger to her lips. "Good," says Njal. "I thought that it was the ale."
+  once: 1
+  needs: folk: [Changeling]
+7:
+  text: "I asked your mother to marry me once," says Njal. "She said that she had met somebody. I asked where. She pointed at the water." He nods slowly. "I have thrown him a herring every Friday since then. There are no hard feelings."
+  once: 1
+  needs: folk: [Sea-born]
+8:
+  text: "I had a cousin who was invited to dinner in the hill," says Njal. "He was gone for seven years. He said that the food was good, but that the speeches were long."
+  once: 1
+  needs: folk: [Huldrekall-born]
+
+--- extra_greet / hroar
+1:
+  text: Hroar wipes his hands before he greets you. He has never done that for anybody. "Dwarf blood," he says, almost shyly. "Would you... look at a hammer for me? Only look."
+  once: 1
+  needs: folk: [Dwarf]
+2:
+  text: Hroar puts his hands behind his back. "My hip has hurt since last autumn," he says. "They say that it is elves who shoot at us. I am not blaming anybody." He looks at you. "But if you know somebody, say that it is enough now."
+  once: 1
+  needs: folk: [Light elf]
+3:
+  text: "In the old days they said that dark elves made the finest blades of all," says Hroar. He looks both ways. "They also said that they stole the iron. I lock my door, but I do it politely."
+  once: 1
+  needs: folk: [Dark elf]
+4:
+  text: "So the hill is your UNCLE?" shouts Hroar. Then he lowers his voice as far as he can. "I have hammered every single day for thirty years. Do you think that he is angry?"
+  once: 1
+  needs: folk: [Jötunn-blooded], flags: [ho_f2_jot_done]
+5:
+  text: "They say that the one you look at longest in a fight will fall," says Hroar. He is standing with his back to you. "I am not rude. I am careful."
+  once: 1
+  needs: folk: [Valkyrie-born]
+6:
+  text: Hroar has hung up a silver spoon over the door of the smithy. "It is only decoration," he says. He goes red. "It is not only decoration. Grelod says that one should."
+  once: 1
+  needs: folk: [Wolf-kin]
+7:
+  text: Hroar looks straight at you and shouts for you. "I am here," you say. "THERE you are!" he roars. "You should wear a bell."
+  once: 1
+  needs: folk: [Hidden-folk-born]
+8:
+  text: "My foot is moving," says Hroar accusingly. "I am standing in my own smithy, and my foot is moving. Stop humming."
+  once: 1
+  needs: folk: [Fossegrim-born]
+9:
+  text: "Somebody has stolen my lunch," says Hroar, "and a cow is standing in my smithy. She followed you. They always follow you." The cow leans her head against your shoulder. "Take her home, please. She is looking at me."
+  once: 1
+  needs: folk: [Huldrekall-born]
+10:
+  text: A big stranger outside the smithy wants to fight you, to see if it is true. Hroar picks him up by the belt and puts him in the water barrel. "{hero.He} has BREAKFAST to eat," shouts Hroar. "Come in, come in."
+  once: 1
+  needs: folk: [God-blooded]
+
+--- extra_greet / oddveig
+1:
+  text: Oddveig squints up at the sun, and then at you. "You are supposed to turn to stone," she says. "I have been waiting all morning."
+  once: 1
+  needs: folk: [Dwarf]
+2: text: "You shine," says Oddveig, and it is not praise. "I have not slept since you walked past my window. Put a hat on.", once: 1, needs: folk: [Light elf]
+3:
+  text: "There was a man on the road last night who shone like a lamp," says Oddveig. "He asked me what one gives an aunt." She spits out a fish bone. "I said leeks. It is always leeks."
+  once: 1
+  needs: folk: [Light elf], flags: [ho_f2_lelf_done]
+4:
+  text: "When the rocks fell in the spring, people said that it was your lot," says Oddveig. "I told them that you were at home with a cold. I felt the ground shake every time you sneezed."
+  once: 1
+  needs: folk: [Jötunn-blooded]
+5:
+  text: Oddveig looks you straight in the eyes, and few people do that. "Well?" she says. "How long have I got?" You look. "Long enough to win against the leeks," you say. "Good," says Oddveig.
+  once: 1
+  needs: folk: [Valkyrie-born]
+6:
+  text: "You sniff before you say hello," says Oddveig. "It is rude. What do I smell of?" "Leeks," you say. "And you have a sore tooth on the left side." She puts her hand to her cheek. She says nothing for once.
+  once: 1
+  needs: folk: [Wolf-kin]
+7:
+  text: Oddveig holds out a pair of iron scissors. "Take these," she says. You take them. Nothing happens. "Hm," says Oddveig, rather disappointed. "Then you may as well cut my thread."
+  once: 1
+  needs: folk: [Changeling]
+8:
+  text: "I have seen two of you now," says Oddveig. "One who walks on the grass as if it was ice, and one who steals my scissors." She holds out her hand. You give the scissors back. "Good," she says. "So I am not getting old."
+  once: 1
+  needs: folk: [Changeling], flags: [ho_f2_chg_done]
+9:
+  text: "Will there be a storm tomorrow?" asks Oddveig. You smell the wind. "In the afternoon," you say. She takes in her washing at once. All the others laugh. They will stop laughing tomorrow afternoon.
+  once: 1
+  needs: folk: [Sea-born]
+10:
+  text: "I put steel in the brook every spring because of your father," says Oddveig. "He put my nephew under a waterfall for playing out of tune." She thinks about it. "He did play better afterwards."
+  once: 1
+  needs: folk: [Fossegrim-born]
+11: text: "Half a god," says Oddveig. "Then you can carry both buckets.", once: 1, needs: folk: [God-blooded]
+
+--- extra_greet / ubbe
+1:
+  text: Ubbe stares up at you with shining eyes. "You broke the door of the hall," he says. "By opening it." It is the nicest thing anybody has ever done for him.
+  once: 1
+  needs: folk: [Jötunn-blooded]
+
+--- extra_greet / alva
+1:
+  text: Alva pulls you behind a barrel and whispers. "Your skirt, or whatever it is. Something is sticking out at the back." She tucks it in for you, quickly and kindly. "I saw nothing," she says. "It is a very fine one."
+  once: 1
+  needs: folk: [Hulder]
+2:
+  text: "Four girls have asked me where they can buy a tail," says Alva. "I told them that you have to be born with it." She sighs a little. "I asked first."
+  once: 1
+  needs: folk: [Hulder], flags: [ho_f2_hul_done]
+3:
+  text: "They say that you were swapped in the cradle," says Alva. "I have three brothers. I have asked my mother many times if it is too late."
+  once: 1
+  needs: folk: [Changeling]
+4:
+  text: "They play in the forest on Thursdays now," says Alva. "Two of them. Ubbe and I sit on the step and listen." She becomes a little red. "He has only stepped on me twice."
+  once: 1
+  needs: folk: [Fossegrim-born], flags: [ho_f2_fos_done]
+5:
+  text: "You are not ugly," says Alva firmly, although nobody has said anything. She has the soup ladle in her hand. "If anybody says it in here, they can eat somewhere else." You have to look at the ceiling for a while.
+  once: 1
+  needs: folk: [Troll-born]
+6:
+  text: "They say that the men in the hill steal brides," says Alva. She is polishing the same cup for the third time. "Do they ask first?" "The good ones do," you say. "Hm," says Alva.
+  once: 1
+  needs: folk: [Huldrekall-born]
+
+--- extra_greet / drifa
+1:
+  text: Drifa plays something slow when you come in. "It is Hogni's song," she says. "I made it. People used to be quiet when you came because they were afraid. Now it is something else."
+  once: 1
+  needs: folk: [Valkyrie-born], flags: [ho_f2_valk_done]
+2:
+  text: Drifa listens to you tapping on the table. She taps back. You tap something harder. She taps something harder still. After a while you are both sweating, and the whole hall is quiet. "Finally," says Drifa.
+  once: 1
+  needs: folk: [Fossegrim-born]
+
+--- extra_greet / bergny
+1:
+  text: Your aunt speaks to you without turning around. "I know that you are there," she says. "I have known it for three days. The butter gets smaller." She sounds quite pleased.
+  once: 1
+  needs: folk: [Hidden-folk-born]
+
+--- extra_greet / torgrim
+1:
+  text: Torgrim Oakhand looks at your fingers, at the thin skin between them. His face closes. "The sea took my son," he says. "It has not said sorry." He goes back to his planks. It is not you he is angry with. But you are the one who is standing there.
+  once: 1
+  needs: folk: [Sea-born]
+2:
+  text: Torgrim Oakhand has carved something on the new ship, right at the front. It is a figure with a big beard and shells in it. "So that he will know that it is one of ours," he says, without looking at you. "Did I get the nose right?"
+  once: 1
+  needs: folk: [Sea-born], flags: [ho_f2_sea_done]
+
+--- quests / 1
+title: Leave something behind that people will remember
+start: ho_f1_hum_done
+end: ho_f2_hum_done
+folk: Mortal human
+log: You built a bench by the well, and people have sat on it ever since.
+steps:
+  1: [ho_f1_hum_done; In the village, in the daytime: build the bench by the well.]
+  2: [ho_f2_hum_done; You built a bench by the well, and people have sat on it ever since.]
+
+--- quests / 2
+title: Finish the ring your father never finished
+start: ho_f1_dwarf_done
+end: ho_f2_dwarf_done
+folk: Dwarf
+log: You finished what your father had begun in silver.
+steps:
+  1: [ho_f1_dwarf_done; In the village, in the daytime: finish your father's ring in the smithy.]
+  2: [ho_f2_dwarf_done; You finished what your father had begun in silver.]
+
+--- quests / 3
+title: Meet the light that has been waiting for you in the grove
+start: ho_f1_lelf_done
+end: ho_f2_lelf_done
+folk: Light elf
+log: You met your father in the grove, and he learned to knock on a door.
+steps:
+  1: [ho_f1_lelf_done; In the grove, in the evening: follow the light in the grove.]
+  2: [ho_f2_lelf_done; You met your father in the grove, and he learned to knock on a door.]
+
+--- quests / 4
+title: Find the hidden door that only you can see
+start: ho_f1_delf_done
+end: ho_f2_delf_done
+folk: Dark elf
+log: You opened a hidden door, and lost things found their way home.
+steps:
+  1: [ho_f1_delf_done; In the forest, in the evening: look for the door that only you can see.]
+  2: [ho_f2_delf_done; You opened a hidden door, and lost things found their way home.]
+
+--- quests / 5
+title: Find out why the hill is shaking
+start: ho_f1_jot_done
+end: ho_f2_jot_done
+folk: Jötunn-blooded
+log: You met your uncle, who is a hill, and Alder Bay is still standing.
+steps:
+  1: [ho_f1_jot_done; On the hill with the sheep, in the daytime: go up and see why the hill is shaking.]
+  2: [ho_f2_jot_done; You met your uncle, who is a hill, and Alder Bay is still standing.]
+
+=== END OF FILE hearth-people-5.txt

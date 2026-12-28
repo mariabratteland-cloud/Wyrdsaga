@@ -1,0 +1,129 @@
+WYRDSAGA: STORIES. First meetings, file 4 of 4
+
+======================================================================
+SCENE the_dry_bowl_mother: The Dry Bowl
+adult: False, where: [farm; hall], season: [any], time: [day], needs: not_flags: [the_dry_bowl_done], state: [grown_child], min_age: 42, hero: mother, start: wash
+People: id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.
+
+[step wash] 
+You come in from feeding the hens to find your sister Tinna washing a perfectly clean bowl. A young woman takes it from her, dries it on her sleeve and sets it in front of you.
+You know the split in the rim. Your thumb fits the little hollow you wore in the wood while you waited for the pains to pass. You gave birth to a girl in this house. Your kin took her on a knee and gave her water from that bowl. You spoke her name yourself.
+"Yrsael," you say.
+"Good. That saves me asking if you remember." She pushes a stool towards you with her foot. "Why did you leave me here?"
+  * Tell her about the winter the barley failed   (roll: stat: CHA, dc: 12)
+    goes well: You tell her how the barley went black before it filled out. The only farm offering grain wanted a woman to nurse a baby across the water. Tinna stops washing the table. Yrsael pulls up a stool of her own. She stays to hear the terms.
+      -> effects: people: [id: yrsael, bond: 6], next: grain
+    goes wrong: You speak over Tinna when she tries to tell her part. She shuts her mouth and begins to hum through her nose. Yrsael knows the tune and turns to her at once. Your sister takes the telling away from you with a cradle song.
+      -> effects: people: [id: tinna, bond: -3], next: song
+  * Look at what Tinna is trying to wash off   (roll: stat: PER, dc: 12)
+    goes well: A little boat shows through the wet wood. Under it Tinna has cut a line from a cradle song about a woman sailing home. You remember singing it before you left to earn grain as a nurse. Your sister kept singing that promise after you sailed.
+      -> effects: xp: 10, next: song
+    goes wrong: You reach across the table for the bowl. Tinna yanks it away and knocks the lid off the grain chest. "Show her how much a hungry house can hold," she snaps. Yrsael looks into the chest. Your sister has chosen where the telling will begin.
+      -> effects: people: [id: tinna, bond: -4], next: grain
+  * Set the old grain measure on the table
+    then: You bring out the cup Tinna used to scrape the bottom of the grain chest. The edge has worn flat along the rim. You tell Yrsael that another household offered food in return for your milk. Your daughter wants to know whose milk she drank instead.
+      -> effects: xp: 5, next: grain
+
+[step grain] 
+Tinna sets the measure upright. "Our cousin fed you with her own baby. Your mother went to feed the rich farmer's son. Her wages kept us all alive." Yrsael turns the cup over. "And when the grain grew again?"
+  * Lay out the terms of the bargain   (roll: stat: INT, dc: 12)
+    goes well: You use beans to mark the loads of grain and the months of service. Tinna moves the last bean back a place. "They let you go early. The boy was eating bread." The table shows a summer when you were free to come home.
+      -> effects: moral: honor: 2, next: summer
+    goes wrong: You count a load sent after your service ended as wages you still owed the farmer. Tinna pushes the bean away. "That was a gift. You had the keys by then." Yrsael takes the bowl outside. She wants to see where you stopped on the way home.
+      -> effects: people: [id: yrsael, bond: -4], next: road
+  * Ask Tinna to say how old she was when you left   (roll: stat: WIS, dc: 12)
+    goes well: She sings the answer under her breath. She was still sleeping beside your mother and borrowing a good dress to wear at feasts. "You left your little sister to walk the floor at night." Yrsael reaches for her hand. Tinna finally gets to name what she gave up.
+      -> effects: people: [id: tinna, bond: 10], next: summer
+    goes wrong: You start to tell Yrsael how young Tinna was. "Old enough to scrub sour milk out of your blankets," your sister shouts. She opens the door and points down the hill. "Ask her about the day she got as far as the gate." Your daughter walks outside.
+      -> effects: people: [id: tinna, bond: -6], next: road
+  * Admit that you took a second place for wages of your own
+    then: You tell them the farmer offered you a place running his stores after the boy no longer needed you. For the first time in your life the keys and wages were yours. Yrsael sits back. She knows you chose to stay after the hunger ended.
+      -> effects: people: [id: yrsael, bond: 8], next: summer
+
+[step song] 
+Tinna sings a little of the old tune. "Sleep in the hollow my shoulder made. Wake when the oar comes in." Yrsael sings the rest. "She changed the words each winter. By the end it was a song about a duck."
+  * Ask to hear the part about the duck   (roll: stat: CHA, dc: 12)
+    goes well: Yrsael gives the duck a fine low voice. Tinna laughs into her hands, then cries without taking them away. "I could keep a promise about a duck," she says. Yrsael takes the bowl towards the door. She wants to show you where she waited for your boat.
+      -> effects: people: [id: yrsael, bond: 6], next: road
+    goes wrong: You laugh at the wrong moment and Tinna bangs the bowl against the table. "I sang until my mouth went dry. You could have come when the grain was safe." The room falls quiet. Your sister is ready to speak about the summer you stayed away.
+      -> effects: people: [id: tinna, bond: -5], next: summer
+  * Read the family marks beneath the boat   (roll: stat: HIS, dc: 12)
+    goes well: You trace the cuts made by the women who stood up for Yrsael at her naming. A later mark records the end of your service as a nurse. Tinna watches your thumb stop there. The bowl itself tells your daughter when you could have come back.
+      -> effects: xp: 15, next: summer
+    goes wrong: You point to the boat and say Tinna made it. "I cut it," Yrsael says. "She gave me the words. I wanted something that could bring you here." She takes the bowl outside. You have mistaken your grown daughter's work for your sister's.
+      -> effects: people: [id: yrsael, bond: -4], next: road
+  * Tell her the song was easier to send home than the truth
+    then: You tell her you earned grain for the household by nursing another child. After that you earned silver for yourself. You kept sending songs with boatmen because they never asked you why you stayed. Yrsael opens the door. She asks you to walk the last part of that road.
+      -> effects: moral: honor: 1, next: road
+
+[step summer] 
+Tinna picks up the measure. "You came up the path in summer. She was asleep across my knees. You stood by the gate and went away." Yrsael looks at you. "Did I look so well without you?"
+  * Admit you were glad she was safe and ashamed of the relief
+    then: You tell her you had a paid place keeping the farm stores by then. You slept through whole nights. You liked waking to work you could finish. At the gate you heard her stir and walked away before she could start crying. Yrsael asks Tinna for the room. Your daughter wants the rest from you alone.
+      -> effects: moral: honor: 3, next: alone
+  * Stay at the table through your sister's anger   (roll: stat: CON, dc: 12)
+    goes well: Tinna shouts until her voice breaks. She names the fevers, the bad teeth and the mornings she had to go out to work without sleep. You stay and hear her to the end. When the shouting stops the household is at the door. Your family has heard her account.
+      -> effects: people: [id: tinna, bond: 10], next: door
+    goes wrong: You stand up before she finishes. Tinna sweeps the cup off the table and goes out past you. "I have had enough of watching your back." The yard gate bangs shut. Your sister leaves you to tell Yrsael why you chose the easier house.
+      -> effects: people: [id: tinna, bond: -8], next: alone
+  * Ask what Yrsael wishes you had done that morning   (roll: stat: WIS, dc: 12)
+    goes well: You wait and let her turn the bowl slowly in her hands. "I wanted you to wake me. I would have cried. I know that." She asks Tinna to leave the door shut behind her. Your daughter gives you the chance to answer without an audience.
+      -> effects: people: [id: yrsael, bond: 8], next: alone
+    goes wrong: You ask if she would have known you by then. She stands so fast her stool goes over. "How could I? Who would have taught me?" Her voice brings the household running. Your daughter opens the door wide enough for everyone to hear the answer.
+      -> effects: people: [id: yrsael, bond: -4], next: door
+
+[step road] 
+At the gate Yrsael points to a nail in the post. "My aunt used to hang a red cap here when I was sick. You sent the cap. She said you would see it from the water and come." Tinna stands in the doorway behind you.
+  * Look down the road from the height of a child   (roll: stat: PER, dc: 12)
+    goes well: You crouch at the post. The bend hides the water completely. All a child can see is the last stretch of road where a familiar pair of boots might appear. Yrsael sits down on the bank. She asks you to stay there with her out of Tinna's hearing.
+      -> effects: people: [id: yrsael, bond: 8], next: alone
+    goes wrong: You point out a strip of blue through the branches. "That is the roof of the dye shed," she says. "You would know if you had walked me home once." She calls Tinna out of the house. The neighbours stop their work to listen.
+      -> effects: renown: -2, next: door
+  * Offer to pull the old nail free   (roll: stat: STR, dc: 12)
+    goes well: She nods. You work the nail loose and put it into her open hand. She feels along the rust with her thumb. "Now nobody has to hang anything here for me." She leads you beyond the bend. You have a stretch of road where your answer belongs to her alone.
+      -> effects: moral: mercy: 2, next: alone
+    goes wrong: The rusted head comes off against your palm. Tinna brings a clean rag and calls over a neighbour with a pair of tongs. Yrsael refuses to move until the iron is out. Your private talk at the gate has drawn a ring of witnesses.
+      -> effects: hp: -1, next: door
+  * Call the household out and name your part in it
+    then: You call Tinna and the people working in the yard. You tell them you came back once, saw your daughter safe on your sister's knee and walked away. After the bad harvest you wanted your wages and your sleep. Yrsael hears you admit the choice in public.
+      -> effects: moral: honor: 2, next: door
+
+[step alone] 
+Yrsael rests the dry bowl on her knees. "Tinna said you came home every winter after dark and put your hand on my head." She waits. Then she says, "I made that up. Please don't take it. I need something that belongs to me."
+  * Tell her the hardest part without asking her to forgive you
+    then: You tell her the first winter bought grain. After that you had keys, good wages and nights when nobody called for you. Each year you feared her question more and liked your freedom just as much. "That I believe," she says. Your daughter stays to hear what you remember of her birth.
+      -> effects: flags: [the_dry_bowl_done; yrsael_truth], people: [id: yrsael, bond: 12]
+  * Ask if she wants to hear what you called her before the naming   (roll: stat: WIS, dc: 12)
+    goes well: She nods. "Little Fist," you tell her. "You held my finger so hard it went white." You tell her you missed that grip even while choosing quiet nights and wages over coming home. She puts a finger into your palm. Your daughter lets you hold her hand for a little while.
+      -> effects: flags: [the_dry_bowl_done; yrsael_truth], people: [id: yrsael, bond: 10]
+    goes wrong: You tell her you stayed away for your own peace. Then you start with the baby name before she can answer. "You knew me for a handful of mornings. Tinna knows what I take in my broth." She takes the bowl away from you. Your attempt to reach back to her birth costs you the rest of the visit.
+      -> effects: flags: [the_dry_bowl_done; yrsael_rift], people: [id: yrsael, bond: -12]
+  * Tell her why you stayed away and offer to leave her in peace
+    then: You admit you could have returned when the hunger passed. You wanted the life you had found and left Tinna to carry the rest. Yrsael asks you to go on ahead without waiting for her. She keeps the bowl and the right to choose when you meet again.
+      -> effects: flags: [the_dry_bowl_done; yrsael_distance], moral: honor: 1
+  * Use a handful of grain to show how long you stayed away   (roll: stat: INT, dc: 12)
+    goes well: You take a head of barley from the path and let a grain fall for every harvest you stayed away. Only the first pays for hunger. The rest stand for a good place, the wages you kept and the fear of coming back. Yrsael touches each grain with a fingertip. Your daughter finally has an honest count of the years.
+      -> effects: flags: [the_dry_bowl_done; yrsael_truth], moral: honor: 2
+    goes wrong: You count out your years away with barley from a fallen stalk. You run out of grain. Yrsael marks the missing years with little holes in the dirt. "My first boat. My first pay. Tinna's bad winter." You admit you could have come home for all of them. Your daughter asks to finish counting alone.
+      -> effects: flags: [the_dry_bowl_done; yrsael_distance], people: [id: yrsael, bond: -4]
+
+[step door] 
+Yrsael holds the bowl where everyone can see the cuts. "You named me when I had no words. I have plenty now. Will you say I am your daughter before these people and give me a place beside your other children?"
+  * Name her and give her a share before witnesses
+    then: You name Yrsael as your daughter and give her a share of the goods you own. You tell the witnesses why you stayed away after the hungry winter. She asks Tinna to keep the account. Your daughter gains a recognised claim without having to call you mother.
+      -> effects: flags: [the_dry_bowl_done; yrsael_claim], people: [id: yrsael, bond: 15], moral: honor: 3
+  * Give the whole account and let Yrsael answer   (roll: stat: CHA, dc: 12)
+    goes well: You name your daughter and tell the household you chose a paid place elsewhere when you could have come home. Yrsael listens until you finish. Then she names Tinna and every woman who raised her. Your family hears both accounts and knows who did the work.
+      -> effects: flags: [the_dry_bowl_done; yrsael_public], moral: honor: 2
+    goes wrong: You get as far as the failed harvest and start explaining the price of grain. Tinna interrupts. "I fed her. You fed another house. Then you kept the keys." Yrsael makes you say whether that is true. The household hears your admission in your sister's words.
+      -> effects: flags: [the_dry_bowl_done; yrsael_public], renown: -4
+  * Acknowledge her birth but deny her a share
+    then: You say that you gave birth to her and that you left her here. You admit you kept the paid work long after the hunger ended. You refuse to divide your goods again. Yrsael hands the bowl to Tinna. "Keep it safe. We will need the marks." Your daughter takes her claim to the assembly with your sister as her witness.
+      -> effects: flags: [the_dry_bowl_done; yrsael_denied], moral: honor: -4, people: [id: yrsael, bond: -15]
+  * Hold your place and hear every witness before you answer   (roll: stat: CON, dc: 12)
+    goes well: You listen until the lamps burn low. A neighbour remembers the grain. Tinna remembers making your bed every spring. You name the work that kept you away and the comfort you chose over returning. Then you give Yrsael a share before them all. Your daughter leaves with her claim witnessed.
+      -> effects: flags: [the_dry_bowl_done; yrsael_claim], moral: honor: 3
+    goes wrong: You sit down halfway through Tinna's list of the times you could have come. When you start explaining the first winter again, Yrsael walks out. Her bowl still stands in front of you. You lose the chance to answer her before the people who raised her.
+      -> effects: flags: [the_dry_bowl_done; yrsael_rift], people: [id: yrsael, bond: -9]
+
+=== END OF FILE firstmeetings-4.txt

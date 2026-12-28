@@ -1,0 +1,122 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 5 of 35
+
+======================================================================
+SCENE ho_mound: A Knock from Below
+label: Look closer at the old green mound, k: exp, at: mound, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_mound_done], min_age: 18, start: knock
+People: 
+
+[step knock] pic: p7_2
+Behind the last field there is a round, green mound. Nobody cuts the grass on it, and nobody lets their animals walk there. The old people say that the hidden folk live inside: people who look almost like us, but whom you can see only when they want it. You must be polite to them, and never throw hot water on the ground without a warning.
+Today there is a small silver spoon lying in the grass. It is as thin as a leaf, and it is warm, although the sun has not been here yet.
+You bend down to look at it. Then you hear a sound from inside the mound. Somebody is knocking. Three slow knocks, and then a pause, as if somebody was listening. And then a woman's voice, quite close, just below your feet.
+"Excuse me," it says. "Are you standing on my roof?"
+  * Say sorry, and step down politely
+    then: "Thank you," says the voice. "The dust falls into the soup." When you turn around, there is a woman standing behind you. She wears a blue skirt, and she is beautiful in a way that makes you a little cold. The grass is not pressed down where she stands.
+      "Most people run," she says. "One of them wet himself. You said sorry." She holds out her hand, and you give her the spoon. "I have lived next to your family for four hundred years," she says. "Your great-grandmother borrowed a pot from me. I have not forgotten it."
+      -> effects: xp: 20, flags: [ho_hid_polite], next: deal
+  * Put the spoon back exactly where it was
+    then: You have heard enough stories to know what happens to people who take such things. You put the spoon back, just as it was, and take three steps away.
+      "That was a test," says the voice, and it sounds a bit disappointed. "Your cousin failed it. That is why he has such ears." Now she is suddenly standing there, a woman in a blue skirt, with eyes like deep water. The grass is not pressed down where she stands. "You are the first one in sixty years," she says. "I hardly know what to do now."
+      -> effects: xp: 20, flags: [ho_hid_polite], next: deal
+  * Knock back
+    then: You knock three times on the grass. It becomes completely silent. Then there is laughter down there, and it is not only one voice, but many. Children too.
+      "It knocked!" somebody whispers. "Mother, the one on the roof knocked!" The next moment a woman in a blue skirt is standing in front of you, trying to look strict. Behind her, five small faces look out of the hill, where there was no door a moment ago. "They have never seen one of you from the front," she says.
+      -> effects: xp: 25, flags: [ho_hid_children], next: deal
+  + extra choice: Say: "Excuse me. Which way is your door, so that I can use it?"   (same result as choice 1)
+    then: There is a silence under your feet. "She has never been asked that," says another voice, further in. "Be quiet, Father," says the first one. Then the grass opens like a curtain, just a hand's width, right beside you.
+      The woman who comes out has a blue skirt and a wooden ladle, and flour on her nose. The grass is not pressed down where she stands. "People jump on it," she says. "They roll down it. They let their cows stand on my kitchen. And you ask about the door." She holds out her hand for the spoon, and you give it to her.
+  + extra choice: Lie down with your ear against the grass and ask who lives there   (same result as choice 3)
+    then: You lie down flat. The grass is warm. "We do," says the voice, right into your ear, and you jump, because it came from both sides at once. "And who are you?" You say your name, and whose house you come from.
+      There is whispering below. It sounds like many small voices. "The one with the goat!" squeaks somebody. The next moment a woman in a blue skirt is standing over you with her hands on her hips. Behind her five small faces are peeping out of the hill. "They have been watching your roof all spring," she says. "It is the best thing we have."
+
+[step deal] pic: p7_2
+The woman walks around you once and looks at you from all sides. "You are going to fill the house over there," she says. "I heard it through the ground. The old one is very loud." She means your aunt.
+"I am tired of the quiet, too," she goes on. "It was better when there were children in the grass above us. So I will help you a little. But we never give anything away for free. It makes us ill." She holds up three fingers.
+"You can give me a promise: a bowl of porridge with butter, here, on every longest night, for as long as you live. You can give me a memory: one day of your life that you will never remember again. Or you can give me nothing, and I will give you nothing, and we part as good neighbours." She smiles. Her teeth are very white. "Think well. I hold people to their word."
+  * Promise the porridge
+    then: "With butter," she says. "With butter," you say. She spits in her hand, and so do you, and her hand is as cold as a stone in the shade.
+      "Then listen," she says. "When there is a child in the cradle over there, I will sit beside it on the nights when you are too tired. You will hear somebody singing. Do not get up. And do not turn around." Then there is only a green mound, and a warm silver spoon that has somehow ended up in your pocket.
+      -> effects: flags: [ho_hid_porridge; ho_mound_done], gear_add: [A warm silver spoon], xp: 25
+  * Try to bargain for something better   (roll: stat: CHA, dc: 12)
+    goes well: "Porridge every other year," you say, "and you stop hiding my aunt's knives." The woman stares at you. Then she laughs, and all the birds in the field fly up. "How did you know that it was us?"
+      She gives you her hand. "I like you," she says. "You are cheeky. When you need it most, come here and knock. Once. I will come once." When you get home, there are eleven knives lying in a neat row on the doorstep. Bergny looks at them for a long time and decides not to ask.
+      -> effects: flags: [ho_hid_favour; ho_hid_porridge; ho_mound_done], people: [id: bergny, bond: 5], xp: 35
+    goes wrong: "Porridge every other year," you try. Her smile disappears. The wind stops. "Do you think that I am selling fish?" she says softly.
+      You say quickly that every year is quite all right. With extra butter. "Extra butter," she repeats, and writes it down on something you cannot see. When you get home, you find that you are wearing both of your shoes on the wrong feet, and it takes you all evening to get them off.
+      -> effects: flags: [ho_hid_porridge; ho_mound_done], xp: 15
+  * Say thank you, but that you want to be neighbours without a bargain
+    then: She puts her head to one side. "That is the most expensive answer," she says, "because now I have to be nice for no reason at all." But she does not look angry. She picks a small, blue flower and puts it behind your ear.
+      "It will not fade as long as you keep good peace with those who live around you," she says. "Above and below." Then you are alone. The flower is still there. It smells of rain.
+      -> effects: flags: [ho_hid_flower; ho_mound_done], gear_add: [A blue flower that does not fade], xp: 20
+  + extra choice: Say that you do not dare to promise anything for a whole life   (same result as choice 3)
+    then: "That is wise," says the woman, and it does not sound as if she says that very often. "Most people promise away their firstborn before they have heard the price." She thinks about it for a while. You can hear water running deep down in the hill.
+      "Then I will give you something small," she says, "for a small thing. You did not lie to me." She breaks off a blue flower and puts it behind your ear. "It will stay fresh as long as you keep the peace with your neighbours, above and below." When you blink, she is gone. The flower smells of rain.
+  + extra choice: Promise the porridge, and ask whether they would like honey on it as well   (same result as choice 1)
+    then: For the first time she loses her balance a little. "Honey?" she says. Behind her, inside the hill, somebody gasps. "Mother! HONEY!" The woman holds up her hand, and it becomes quiet, but you can see that she has to swallow.
+      "Every longest night," she says strictly. "With butter. And honey. For that I will sit by your cradle, when there is a child in it and you are too tired to hear it. Do not turn round when you hear somebody singing." She shakes your hand, cold as a stone. Then she whispers: "Much honey?"
+
+======================================================================
+SCENE ho_stone: The Stone Behind the Moss
+label: Scrape the moss off the old rune stone, k: exp, at: grove, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_stone_done], min_age: 18, start: moss
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step moss] pic: p2_2
+In the grove outside the village, where people bring gifts to the gods, there stands a tall stone. It leans to one side and is completely covered with moss. Everybody walks past it. Nobody can say who put it there.
+You take a stick and start to scrape. Under the moss there are lines. They are runes, cut deep into the stone, and there is still a little red paint left in the bottom of them.
+An old man in a clean cloak comes over. He is the goði, the man who leads the offerings to the gods here. "My teacher told me to leave that one alone," he says. "He said that it was a sad stone. But he could not read, so I do not know how he knew it."
+You can see that somebody has written a long text. At the bottom there is a picture of a house, with a line of small people in front of it. One of them has been scratched out.
+  * Read the runes   (roll: stat: HIS, dc: 12)
+    goes well: You follow the lines with your finger, and slowly they become words. "Bergny's father," you read aloud, "raised this stone for his sister Asa. She filled the house by the bay with children that were not her own. Nine she fed. Nine called her mother. No one is alone who opens the door."
+      The goði has taken off his hat. "That is your house," he says. You look at the little scratched-out figure at the end of the row, and you see now that it has not been scratched out at all. Somebody has worn it down by touching it, again and again, for years.
+      -> effects: facts: [asa_stone], xp: 30, flags: [ho_asa; ho_stone_done]
+    goes wrong: You follow the lines with your finger, but time and rain have eaten half of them. You can read "Bergny's father", and "sister", and "nine". And then a word that is either "mother" or "cheese".
+      "I hope it is mother," says the goði. When you tell your aunt about it at supper, she puts down her spoon. "That was Asa," she says. "My father's sister. She took in nine children whom nobody wanted. In this house. Has nobody ever told you that?" She has to go out and look at the weather for a while.
+      -> effects: facts: [asa_stone], people: [id: bergny, bond: 10], flags: [ho_asa; ho_stone_done], xp: 15
+  * Clean the whole stone, and paint the runes red again
+    then: It takes the whole day. The goði fetches red paint, and after a while people begin to stop. An old man takes a brush. A child holds the bucket. When the sun goes down, the stone stands there and shines as if it had been raised this morning.
+      Then your aunt comes. She reads slowly, with her lips. "Aunt Asa," she says. "She took in nine children whom nobody wanted. I sat in her lap." She puts her hand flat on the stone, on a small figure that is quite worn down, just there, where her hand fits.
+      -> effects: facts: [asa_stone], people: [id: bergny, bond: 20], renown: 1, flags: [ho_asa; ho_stone_done], xp: 25
+  * Leave a gift at the stone, and let it be
+    then: You put down the best thing you have in your pocket, which is a piece of cheese. The goði nods, as if that was quite right.
+      When you look back from the edge of the grove, there is a small boy standing by the stone. He is thin, and his clothes are too big. He looks around, takes the cheese and eats it in two bites. Then he sees you, and is gone like a hare. You have never seen him in the village before.
+      -> effects: flags: [ho_boy_seen; ho_stone_done], silver: -1, xp: 20
+  + extra choice: Ask the old people of the village what they remember about the stone   (same result as choice 1)
+    then: You go from bench to bench. Nobody remembers anything, until you come to Oddveig. She puts down her knife. "Asa," she says. "That is Asa's stone. She was Bergny's aunt. She took in nine children whom nobody wanted, in that big house of yours. I used to play with them."
+      She comes with you, although it is a long walk for her. She puts her finger in the lowest rune, and does not need to be able to read. "The little one at the end," she says. "That was my best friend." You both stand there for a while. Then you scrape off the last of the moss.
+  + extra choice: Say good day to the stone, and tell it the news from the village   (same result as choice 3)
+    then: "Good day," you say. "The price of onions has gone up. Hroar has a new apron. There is a goat on my roof." The goði looks a little worried. But it feels right, somehow. A stone that nobody can read must be terribly bored.
+      You leave it a piece of cheese as well. When you turn around at the edge of the grove, a thin boy is standing there with the cheese in his hand. He is telling the stone something, very low. When he sees you, he is gone like a hare. You have never seen him before.
+
+======================================================================
+SCENE ho_boy: The Boy Who Takes Cheese
+label: Somebody is stealing food from the woodshed, k: exp, at: home, who: leif, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], not_flags: [ho_boy_done], min_age: 18, day: 3, start: shed
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: leif, name: Leif, gender: man, age: 8, role: A boy who was left behind when his father's ship never came back.
+
+[step shed] pic: p1_3, day: False
+For three nights somebody has been stealing food from your woodshed. Tonight your aunt wakes you up with a frying pan in her hand. "He is in there now," she whispers. "I will hit him, and you can ask the questions."
+You open the door. Behind the firewood sits a boy, perhaps eight years old, with a whole cheese in his arms. He is so thin that his eyes look too big. When he sees the frying pan, he does not run. He only puts his arms over his head and waits.
+Bergny lowers the pan.
+"I was going to pay," says the boy very quickly. "I have worked for it. I have stacked the wood." It is true. The whole pile has been stacked again, neatly, with the bark up. "My name is Leif. We came with a ship, me and my father. He became ill. They said that they would come back for me." He looks down at the cheese. "That was before the snow."
+  * Ask him if he would like to sleep in a real bed
+    then: He looks at you as if the question was a trap. "What does it cost?" he asks. "You must stack the wood," you say. "I have already done that," says Leif. "Then you have paid," says your aunt. Her voice is quite strange.
+      He falls asleep at the table, with the spoon in his mouth. Bergny carries him in and tucks the blanket around him. Then she sits down and counts the chairs, silently, with one finger. "One," she says.
+      -> effects: people: [id: bergny, bond: 20], flags: [ho_leif_home; ho_boy_done], xp: 30
+  * Let him keep the cheese, and find him a place in the village
+    then: You give him bread to go with the cheese. The next day you walk from door to door with him. The smith looks at the boy's hands, and then at his own son, who has just knocked over the water barrel. "Can you carry things without dropping them?" he asks. "Yes," says Leif. "By Thor," says the smith, "come in!"
+      After that you see him every day, black in the face and well fed. Every time you go past, he straightens his back a little.
+      -> effects: people: [id: bergny, bond: 8], flags: [ho_leif_smith; ho_boy_done], renown: 1, xp: 25
+  * Try to find out what happened to his father's ship   (roll: stat: INT, dc: 12)
+    goes well: You go down to the harbour with the boy and ask everybody who has been at sea. In the end an old fisherman nods slowly. "The ship with the green sail," he says. "It went down in the first storm. Nobody came ashore."
+      Leif stands quite still. "So they did not leave me," he says. "They were coming back." You have never thought that such a thing could be a comfort. He puts his cold little hand into yours, and does not let go all the way home. Your aunt has already made up the bed.
+      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_leif_knows; ho_boy_done], xp: 35
+    goes wrong: You ask everybody in the harbour, but nobody knows anything for certain. One says that the ship went east. Another one says that it was never here. Leif gets smaller and smaller beside you. "It does not matter," he says.
+      "It does," you say. "I will go on asking, every time a new ship comes in." He looks up at you, to see whether you mean it. You do. When you get home, Bergny has set out a bowl for him. Nobody says anything about how long he is going to stay.
+      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_boy_done], xp: 20
+  + extra choice: Ask what kind of cheese it is, and whether he can recommend it   (same result as choice 1)
+    then: Leif opens one eye. "It is ... good," he says carefully. "A bit salty." "That is what I have been saying for years," you say, and sit down on the chopping block. "TOO salty?" says Bergny. She looks at the cheese, and then at the boy, and then she lowers the frying pan.
+      "One cannot judge a cheese in a woodshed," she says. "One must have it with bread. At a table." So that is what he does. He falls asleep over the third slice. Your aunt carries him in, and counts the chairs with one finger. "One," she says.
+  + extra choice: Tell him that you came to this house as a child, with nobody   (same result as choice 1)
+    then: "I sat there," you say, and point at the corner behind the chopping block. "Just where you are sitting. For a whole day. I was not going to come in." Leif looks at the corner, and at you. You are very big, and you do not look hungry. "What happened?" he asks.
+      "She sat down outside the door and ate pancakes," you say. Bergny looks away. "Slowly," she says. "With honey." Something that is nearly a smile runs over the thin face. "Do you have any left?" asks Leif. That night there is one more spoon in the row by the fire.
+
+=== END OF FILE hearth-scenes-5.txt

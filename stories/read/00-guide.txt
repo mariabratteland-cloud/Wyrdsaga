@@ -1,0 +1,75 @@
+# Guide to Wyrdsaga: stories
+
+Wyrdsaga: stories is a Norse role-playing game for one player, with ready-written stories, real dice and no AI. The main game, Wyrdsaga, has an AI game master and lies in the folder above this one. The two do not share code or saves.
+
+You read, check, or write drafts. Do not change any files here, and do not open pull requests, unless the owner asks you to in that very task.
+
+## Where things are
+- `read/files.txt` lists every text file. `read/hearth-scenes-*`, `read/hearth-people-*` and `read/admired-*` are the two big stories, which share one village, Alder Bay. The other files are smaller packs of scenes.
+- `read/code-*` is the game code with line numbers. The same code is in `src/engine/`.
+- The scenes themselves are in `src/*.json`. Every file in `read/` ends with `=== END OF FILE`. If you cannot see that line, you have not read the whole file.
+- Always fetch the files again. Never check from memory.
+
+## How the stories work
+- The hero lives with aunt Bergny (57) on a small farm in Alder Bay. After every talk and every scene the player comes back to the menu: Talk with, Explore, See what is happening, Go to camp, Travel. The player likes this freedom, and short dialogues.
+- One long rest is one night. 30 days are a month, 360 days a year. "Let time pass" jumps a week, a month, half a year, one year or five.
+- `bond` goes from -50 to 100. `flags` remember what has happened. `facts` are secrets that open safe choices (💡). `needs` decides when a scene, a greeting or a topic can appear.
+- Dice: 1 to 20 plus the ability. 20 always works, 1 never does, except with a cheat. DC 8 is easy, 12 normal, 15 hard.
+- The gift of the hero's folk can be used once a day for a better roll. The player likes this way of doing traits.
+- "+ extra choice" in `read/` is another way to answer, with its own words and the same result as the choice it names.
+
+## Rules for every text
+- Easy, natural English for somebody who reads English as a second language. Whole sentences, and nothing cryptic. The player must always understand what is happening and why.
+- Something should happen in every step. Warm, funny and sometimes frightening. Do not make the stories milder.
+- The Viking age, Norse myth and Nordic folk belief. No Christian ideas, and no things, food, words or customs from later ages. Later folk belief (nisse, hulder, nøkk) is allowed.
+- Books do not exist here. People have rune stones, songs and tales.
+- Every person must be the same everywhere: age, family, voice, wishes.
+- Two people must not have the same first name.
+
+## Love
+- Everybody in romance is 18 or older, and nothing happens against anyone's will. The hero is 18 to 45 years old. If you find any place where this can fail, put it first in the report.
+- What happens at night is only mentioned, never described: "X and Y made love" or "X and Y hooked up". Never while a child is in the house.
+- Only women can become pregnant, by a man. There is always a chance.
+- How somebody asks fits who they are: a shy person is unsure, a bold one is not. A no may disappoint, but it never changes the bond.
+
+## Toste Fjallsmed
+- The owner's own character. A wandering singer who looks about 40 and is far older than that. No curse can touch him and he cannot die. Humble, dry, kind, young at heart, fond of graves and eerie things, with a crooked nose and a warm, slightly nasal voice. His jokes about his age vary.
+- A hero who marries him does not grow older after the true love: a golden wind comes when the ring goes on. Never write that this hero grows old.
+
+## Wanted, so do not report it
+- Cheats override the normal rules and make the game easier. Never suggest weakening them. Only the age and consent rule stands above a cheat.
+- The village has more love and more jokes than a real one would have.
+- A save made in the middle of a scene is from just before the scene.
+- Some packs (folktales, everyday, love, manylovers, firstmeetings, tostehunt, tostegrave) are single scenes without the village menu for now, and `tostegrave` is not finished.
+- Nobody dies of old age yet.
+
+## When you check
+Read each file from the first line to the last. Look for:
+1. people under 18 in romance, or something against somebody's will
+2. scenes that can never open, flags that are needed but never set, choices that lead nowhere, lost saves, crashes
+3. people, families, ages and events that do not agree between scenes, talks and greetings
+4. somebody who knows a thing that has not happened yet, or talks as if a choice was another one
+5. words and things that do not fit the age or the lore (name your source)
+6. English that is wrong, cryptic or hard to understand
+7. dull places where nothing happens, and choices that all feel the same
+
+Then try to prove each finding wrong before you keep it. Mark doubts as "unsure". Say exactly which files you read to the end, and never write that no errors were found in something you have not read.
+
+## The report
+First to the owner, in simple Norwegian, five lines at most. Then ONE code block in English that can be copied to Claude:
+
+```
+WYRDSAGA STORIES REPORT
+Date:
+Files read to the end:
+Files not read, or only partly:
+FIX NOW (crash, lost save, stuck story, or the age and consent rule can fail)
+LATER (everything else, most important first)
+```
+
+For each finding: number, file, scene id and step, a short exact quote, what is wrong, how the player notices it, how sure you are, and the exact new text you suggest. Write "none" under an empty heading.
+
+## When you write new scenes
+Use the same JSON format as `src/hearth3.json`. Take ids that are not in use, set every flag that a later scene needs, give each step at least three choices that differ in nature, and give both outcomes of a roll something interesting. Send the file as `.json`.
+
+=== END OF FILE 00-guide.txt

@@ -1,0 +1,3135 @@
+{
+ "pack": "folktales",
+ "version": 1,
+ "scenes": [
+  {
+   "id": "the_spare_oar",
+   "title": "The Spare Oar",
+   "adult": false,
+   "where": [
+    "coast"
+   ],
+   "season": [
+    "autumn"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_spare_oar_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "yrsa",
+     "name": "Yrsa",
+     "gender": "woman",
+     "age": 42,
+     "being": "human",
+     "role": "Boat owner. She clips the ends off orders.",
+     "wish": "Bring her catch home before it spoils.",
+     "flaw": "She counts a lost hand as a wage saved."
+    },
+    {
+     "id": "brim",
+     "name": "Brim",
+     "gender": "man",
+     "age": "ancient",
+     "being": "draug",
+     "role": "Drowned oarsman. He calls the stroke.",
+     "wish": "Get his share to his hungry kin.",
+     "flaw": "He takes living rowers to replace him."
+    }
+   ],
+   "steps": {
+    "beach": {
+     "text": "Yrsa pays you to help turn her boat over for the night. The catch lies in baskets above the tide. A spare oar lies under the boat. You can see its blade sticking out.\n\n\"Leave that. Get the fish up.\"\n\nHalfway up the beach you hear the blade scrape over stones. It goes out to its full length. It comes back wet.\n\nYrsa sets down her basket. Down by the boat a man calls the stroke in a low, steady voice. He has to stop now and then to cough up water.\n\n\"Brim,\" she says. \"Still at it.\"",
+     "choices": [
+      {
+       "t": "Read the tracks",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You find deep heel marks under the rim. They lead up the beach to a basket with a strip of red wool on the handle. A wet thumb has drawn a line across the fish where a fair share would come to.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "hold"
+       },
+       "lose": {
+        "text": "A wave takes your feet away. Your cheek hits the hull. Through a split in the wood you see Brim sitting upside down on the bench. His feet press against the sky. He points past you at the fish. A crab walks across his open eye.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "hold"
+       }
+      },
+      {
+       "t": "Ask Yrsa what she owes him",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Food for his old mother. Every landing. Till she dies.\" Yrsa rubs salt off her wrists. \"She eats better than I do.\" The oar slides up the stones and stops against her ankle. \"Well. She used to.\" She hides her purse behind her back.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsa",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "hold"
+       },
+       "lose": null
+      },
+      {
+       "t": "Put your weight on the blade",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The blade lifts you off the ground. For a breath you stand high enough to see over the boat. There is a long black wake behind it on the dry stones. At the far end sits an empty boatman's bench.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "hold"
+       },
+       "lose": null
+      },
+      {
+       "t": "Take your pay and go inland",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Yrsa throws you a twist of silver. The stroke follows you up the hill until the sea drops out of sight. Then a woman's voice takes up the call. At the ridge a basket of fish rolls past you downhill.",
+        "effects": {
+         "silver": 6,
+         "flags": [
+          "left_yrsa",
+          "the_spare_oar_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "hold": {
+     "text": "The hull rises on a pair of swollen shoulders. Brim looks from Yrsa to you. \"Pull. Rest. Pull. Rest.\" His hand closes round the oar. \"A share ashore or a hand aboard.\" Yrsa keeps her foot on the red wool.",
+     "choices": [
+      {
+       "t": "Pull the basket free",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You pull low. Yrsa goes down on her seat and the fish spill into the wet sand. Brim stops calling. He lifts the boat high enough for you to carry the basket under it, if you bend your head. His shoulders begin to shake.",
+        "effects": {
+         "moral": {
+          "courage": 2
+         }
+        },
+        "next": "shore"
+       },
+       "lose": {
+        "text": "The handle breaks. Yrsa kicks your knee and the boat comes down across the fish. A gap stays open at the bow. Through it Brim pushes a handful of red wool and the little wooden scoop used to divide the catch.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "shore"
+       }
+      },
+      {
+       "t": "Offer to pay for the share",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Yrsa bites the silver. \"That buys the small ones.\" She starts picking through the catch. With each fish she puts aside the sea draws farther back. Out in the bay a roof of green planks comes into view. Smoke rises from a hole in it.",
+        "effects": {
+         "silver": -6
+        },
+        "next": "shore"
+       },
+       "lose": null
+      },
+      {
+       "t": "Show Brim the cut of Yrsa's tally stick",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hold the stick where the moon can reach it. The shallow cuts for his mother's fish are fresh. Old cuts lie under them, rubbed nearly smooth. \"Pull,\" Brim says. He waits a long time before he says the rest.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsa",
+           "bond": -6
+          }
+         ]
+        },
+        "next": "shore"
+       },
+       "lose": null
+      },
+      {
+       "t": "Push Yrsa under the hull",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The boat settles. Yrsa orders you to lift it. She keeps giving the order as the tide comes in over the keel. At last the boat floats free. It goes out stern first with the spare oar working hard. Her knife washes up at your feet.",
+        "effects": {
+         "moral": {
+          "mercy": -4
+         },
+         "flags": [
+          "yrsa_taken",
+          "the_spare_oar_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "shore": {
+     "text": "Yrsa steps back from the catch. Brim opens his palm. In it lies a brass hook from a sea chest. \"For fastening the door,\" he says. \"Mother walks down here in her sleep.\" Yrsa draws a gutting knife. \"Give him fish tonight and he'll come every landing.\"",
+     "choices": [
+      {
+       "t": "Carry the share and hook to his mother",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The old woman takes the fish through a crack in the door. You fit the hook on the inside for her. As you leave she calls the stroke softly. Far down the beach the oar comes to rest between the stones.",
+        "effects": {
+         "flags": [
+          "brim_paid",
+          "the_spare_oar_done"
+         ],
+         "people": [
+          {
+           "id": "brim",
+           "bond": 12
+          }
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Make Yrsa swear before the dead",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Yrsa lays the flat of her knife against the keel and swears the share by her own breath. Brim spits seawater on the blade. When she tries to leave out the winter catch, her mouth fills with salt water too.",
+        "effects": {
+         "flags": [
+          "yrsa_oath",
+          "the_spare_oar_done"
+         ],
+         "people": [
+          {
+           "id": "yrsa",
+           "bond": -10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Split the oar against the bow",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You bring the shaft down hard. Brim folds up under the hull. Yrsa gets the fish away while the pieces still jump on the stones. You keep the blade. Come morning it has worn a wet patch through your pack.",
+        "effects": {
+         "gear_add": [
+          "Broken sea oar"
+         ],
+         "people": [
+          {
+           "id": "brim",
+           "bond": -15
+          }
+         ],
+         "flags": [
+          "the_spare_oar_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the empty bench for a crossing",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You sit. The bench drops through the beach into cold green water. Beside you Brim pulls for the drowned roofs. When you surface at the headland, the hook is in your fist. Your palms bear the hard ridges of a lifetime at sea.",
+        "effects": {
+         "hp": -4,
+         "gear_add": [
+          "Brim's brass hook"
+         ],
+         "flags": [
+          "dead_rower",
+          "the_spare_oar_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "beach"
+  },
+  {
+   "id": "the_weight_of_land",
+   "title": "The Weight of Land",
+   "adult": false,
+   "where": [
+    "mound"
+   ],
+   "season": [
+    "spring"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_weight_of_land_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "skarn",
+     "name": "Skarn",
+     "gender": "man",
+     "age": 31,
+     "being": "human",
+     "role": "Tenant. He asks questions he answers himself.",
+     "wish": "Keep the strip he cleared.",
+     "flaw": "He moves boundary stones by night."
+    },
+    {
+     "id": "vigdis",
+     "name": "Vigdis",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "mound-dweller",
+     "role": "Buried landowner. She speaks in judgments.",
+     "wish": "Keep a path open to her spring.",
+     "flaw": "She treats people as part of the land."
+    }
+   ],
+   "steps": {
+    "plough": {
+     "text": "The plough cuts through a roof of birch bark. Warm air comes up out of the furrow. Skarn gets the ox clear and lies flat to look in.\n\n\"Roots, is it? Aye, roots.\"\n\nA hand reaches up and brushes soil from his beard. Skarn crawls back to you without getting to his feet.\n\nBeyond the field stands a burial mound with a fresh cut in its side. A narrow strip of turf runs from the cut to the spring. The grass on it is brown. Under your boots something heavy moves along the strip.",
+     "choices": [
+      {
+       "t": "Look down through the bark",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A woman sits upright in a chair down there. The roots of the field hang over her face. She parts them with the back of a silver spoon and asks you to stand where she can see your feet. She counts the nails in your soles.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "court"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask where the old boundary ran",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "\"Along the spring path, was it? Aye.\" Skarn shows you the pale band round a stone beside the plough. It used to stand much deeper in the ground. From below comes the slow sound of hands clapping in earth. Skarn puts the stone between his knees.",
+        "effects": {
+         "people": [
+          {
+           "id": "skarn",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "court"
+       },
+       "lose": {
+        "text": "\"Calling me a thief, are you? Aye, you are.\" Skarn shouts it across the fields for everyone to hear. A silver spoon comes up through the furrow. Its bowl holds a plug of turf the exact size of his heel.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "court"
+       }
+      },
+      {
+       "t": "Set the stone back in its socket",
+       "k": "do",
+       "req": {
+        "class": [
+         "Grave-tender",
+         "Lawspeaker"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "The socket lies under a loose square of sod. You turn the carved face toward the mound as the old custom asks. A breath runs through the grass. \"A witness who knows where to stand,\" says a woman beneath the field.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "court"
+       },
+       "lose": null
+      },
+      {
+       "t": "Drive the ox away and abandon the strip",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You lead the ox up to the road. Skarn follows with the harness across his back. Behind him the furrow opens all the way to the mound. By the time he turns round there is room for a farm beneath the earth.",
+        "effects": {
+         "flags": [
+          "skarn_landless",
+          "the_weight_of_land_done"
+         ],
+         "moral": {
+          "mercy": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "court": {
+     "text": "Vigdis raises her head above the furrow. A silver spoon pins her cloak shut. \"The way to my water is closed. I take the field in payment. All that grows here goes with it.\" Skarn tries to lift a foot. Roots hold his shoe.",
+     "choices": [
+      {
+       "t": "Cut him out of his shoes",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You slip the blade under the laces. Skarn steps free and the shoes go down still standing side by side. Vigdis turns her head toward the spring. \"Fetch a drink for the court. The hearing has gone on long enough.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "skarn",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "spring"
+       },
+       "lose": {
+        "text": "Your blade slips into your thumb. Where the drops fall, roots catch your sleeve. Skarn tears it free and leaves his shoes behind. You reach the spring together with the roots still working their way up the cloth. A new leaf opens at your elbow.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "spring"
+       }
+      },
+      {
+       "t": "Ask for the right to test the water",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Granted.\" Vigdis lets the earth fall away from Skarn's feet. He leads you to the spring with short steps. \"Good water, is it? Aye.\" He puts his back against a fresh wall of woven branches across the flow. Water trickles through his belt.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "spring"
+       },
+       "lose": null
+      },
+      {
+       "t": "Follow the brown grass",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Under the dead grass you find flat stones worn hollow by bare feet. They end at a low dam. Skarn comes after you dragging a mat of roots. Each little hollow fills with water as soon as he passes it.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "spring"
+       },
+       "lose": null
+      },
+      {
+       "t": "Uphold her claim to everything rooted here",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"So judged.\" The soil rises to Skarn's chin. He keeps asking whether you know what grows on a man's head. Vigdis smooths his hair down with her spoon. Soon the field lies ready for the plough again. A lark lands where his mouth was.",
+        "effects": {
+         "flags": [
+          "skarn_buried",
+          "the_weight_of_land_done"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "moral": {
+          "honor": -3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "spring": {
+     "text": "The dam feeds a ditch to Skarn's seedlings. Below it the old spring bed lies dry. Vigdis holds out her spoon from under the bank. \"Fill it here, where I used to sit.\" A crack runs down the ditch wall.",
+     "choices": [
+      {
+       "t": "Break the dam",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Water tears through the ditch wall and carries the seedlings into the spring. Vigdis drinks. Skarn goes down on his knees in the mud to pick out the little green stems. He asks you what a sack of seed costs these days.",
+        "effects": {
+         "flags": [
+          "spring_free",
+          "the_weight_of_land_done"
+         ],
+         "people": [
+          {
+           "id": "skarn",
+           "bond": -12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Cut a narrow channel with the spoon",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You cut a groove just wide enough for the spoon. Water runs both ways. Vigdis leaves the silver in the groove to keep it open. Skarn watches it shine. \"Worth a good field, is it? Aye, a good field.\" His fingers stray towards the water.",
+        "effects": {
+         "flags": [
+          "silver_channel",
+          "the_weight_of_land_done"
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer your service as water bearer",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigdis sets the cold spoon against your tongue. \"At the thaw. Until you lie down.\" She takes a mouthful from your cupped hands. A line of wet footprints leads home across the field and ends against the steep side of the mound.",
+        "effects": {
+         "quests_add": [
+          "Bring water to Vigdis each spring"
+         ],
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "the_weight_of_land_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Buy the crop and leave the path dry",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Skarn takes your silver and cuts your mark into the ditch post. Vigdis withdraws her hand. Small green shoots rise along the dry bed. Each bears a folded ear of grain. From inside the folds comes the sound of grinding teeth.",
+        "effects": {
+         "silver": -12,
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": -16
+          }
+         ],
+         "flags": [
+          "cursed_grain",
+          "the_weight_of_land_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "plough"
+  },
+  {
+   "id": "the_hole_in_the_door",
+   "title": "The Hole in the Door",
+   "adult": false,
+   "where": [
+    "hall"
+   ],
+   "season": [
+    "winter"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_hole_in_the_door_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "ragna",
+     "name": "Ragna",
+     "gender": "woman",
+     "age": 54,
+     "being": "human",
+     "role": "Hall keeper. She whispers even outdoors.",
+     "wish": "Sleep long enough to dream again.",
+     "flaw": "She passes danger to her guests."
+    },
+    {
+     "id": "mirka",
+     "name": "Mirka",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "mara",
+     "role": "Night rider. She borrows the sleeper's voice.",
+     "wish": "Find a warm chest to ride till dawn.",
+     "flaw": "She cannot leave a tangle alone."
+    }
+   ],
+   "steps": {
+    "bed": {
+     "text": "A lock of horsehair hangs from every bed in Ragna's hall. Yours is still damp. Ragna brings you a wool cover and asks you to leave your arms outside it.\n\n\"Easier for me to lift you that way.\"\n\nShe takes her stool by the door. A peg rests in her lap. The fire burns down. Somewhere in the dark a horse begins to sweat. The smell gets stronger.\n\nAcross the hall Ragna's chin sinks to her breast. The hair at the foot of your bed begins to braid itself.",
+     "choices": [
+      {
+       "t": "Watch the door",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "A thread of mist comes through a hole where a knot has fallen out. It thickens as it crosses the floor. You see the peg roll off Ragna's lap just as a bare heel settles on her ribs. Her breath catches halfway out.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "ride"
+       },
+       "lose": {
+        "text": "The smoke stings your eyes. By the time you can see again, the horsehair has drawn tight round your wrist. Ragna lies on the floor beside her stool. Deep dents appear in the wool over her breast. Her lips have turned blue.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "ride"
+       }
+      },
+      {
+       "t": "Tug the braid loose",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The hair cuts your fingers. The braid comes apart all the way up to the rafters. Something drops from the far end onto Ragna. Her eyes open wide. Her lips move with the soft click of a horse eating oats.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "ride"
+       },
+       "lose": null
+      },
+      {
+       "t": "Call Ragna by her name",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She wakes just long enough to whisper a warning. \"Mirka comes through wood. Keep her way open till she's off me.\" Her back bends over the stool. The sound of hooves goes round the hall at a walk. The stool legs scrape the boards.",
+        "effects": {
+         "people": [
+          {
+           "id": "ragna",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "ride"
+       },
+       "lose": null
+      },
+      {
+       "t": "Slip outside and peg the hole behind you",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The door shakes in its frame. Ragna whispers through the boards until the frost melts under your ear. At daybreak you pull the peg. A long grey braid spills out through the hole and lies steaming in the snow. The end is still warm.",
+        "effects": {
+         "flags": [
+          "ragna_lost",
+          "the_hole_in_the_door_done"
+         ],
+         "moral": {
+          "honor": -3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "ride": {
+     "text": "Mirka sits astride Ragna's chest. Her knees press deep into the wool. \"A guest for the night,\" she whispers in Ragna's voice. \"That's what she promised me.\" Ragna's fingers creep towards the peg.",
+     "choices": [
+      {
+       "t": "Lift Mirka while Ragna crawls clear",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 15
+       },
+       "win": {
+        "text": "You get your shoulder under a weight that keeps growing. Ragna rolls clear. The weight slides down your back and lands on the rushes. In the red light you see a small grey woman busy tying knots in her hair.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "wake"
+       },
+       "lose": {
+        "text": "Your knees hit the floor. The weight presses the air out of you. Ragna hooks your belt with her foot and drags you sideways. Mirka falls between you and catches her long grey hair in the legs of the stool.",
+        "effects": {
+         "hp": -4
+        },
+        "next": "wake"
+       }
+      },
+      {
+       "t": "Scatter the loose horsehair",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Mirka leans down to gather it. A strand slips away each time she closes her hand. Soon she is on the floor picking through the rushes. Ragna draws a long breath that ends in a thin whistle. She clutches her ribs with both hands.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "wake"
+       },
+       "lose": null
+      },
+      {
+       "t": "Whisper a promise of warm bedding in the stable",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Mirka climbs down and tests the floor with a toe. \"Warm enough to run?\" Through the wall a horse kicks the boards. Ragna grips your sleeve. Her own voice is barely loud enough to reach you under the pounding. A nail works loose above her head.",
+        "effects": {
+         "people": [
+          {
+           "id": "ragna",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "wake"
+       },
+       "lose": null
+      },
+      {
+       "t": "Let Ragna pay for the bed she promised",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "At cockcrow Mirka slips away through the door. Ragna lives. She has to sit up to breathe. When the next guest comes in from the cold she points to your bed and whispers the old words about the wool cover.",
+        "effects": {
+         "flags": [
+          "ragna_broken",
+          "the_hole_in_the_door_done"
+         ],
+         "moral": {
+          "mercy": -3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "wake": {
+     "text": "Ragna slips the peg into the hole. Mirka stands trapped in the hall, small enough to step over. \"Let me out.\" The voice is still Ragna's. The real Ragna opens her mouth and out comes a horse's cry.",
+     "choices": [
+      {
+       "t": "Pull the peg at once",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Mist streams over your knuckles. Ragna coughs and whispers her thanks. In the yard a horse starts running round its post. The rope creaks all night. By morning the mane is a hard knot against the neck. Foam hangs in ropes from its mouth.",
+        "effects": {
+         "flags": [
+          "mirka_free",
+          "the_hole_in_the_door_done"
+         ],
+         "people": [
+          {
+           "id": "mirka",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Demand Ragna's voice before opening the way",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Mirka puts her lips to Ragna's ear. A whisper passes between them. You pull the peg and the grey shape thins away. \"I knew what would happen to you,\" Ragna says aloud. Her voice carries to every bed in the hall.",
+        "effects": {
+         "flags": [
+          "ragna_voice",
+          "the_hole_in_the_door_done"
+         ],
+         "people": [
+          {
+           "id": "ragna",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Keep the peg in until sunrise",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Sunlight creeps under the door. Mirka unravels from the feet up. A braid remains on the floor. You can hear Ragna whisper inside it when you hold it close. Across the hall she scratches words in the cold ash. The braid twists towards her fingers.",
+        "effects": {
+         "gear_add": [
+          "Grey mare braid"
+         ],
+         "people": [
+          {
+           "id": "mirka",
+           "bond": -15
+          }
+         ],
+         "flags": [
+          "the_hole_in_the_door_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Open the way into the stable",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Ragna pays you from a purse under her stool. The stable wall takes a beating until dawn. When the yard wakes, the best horse stands with its legs wide apart. It sinks to its knees under an empty saddle. Ragna shuts the stable door herself.",
+        "effects": {
+         "flags": [
+          "stable_ridden",
+          "the_hole_in_the_door_done"
+         ],
+         "silver": 8
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "bed"
+  },
+  {
+   "id": "the_long_back",
+   "title": "The Long Back",
+   "adult": false,
+   "where": [
+    "river"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_long_back_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "floki",
+     "name": "Floki",
+     "gender": "man",
+     "age": 25,
+     "being": "human",
+     "role": "Ferryman. He names a price for everything.",
+     "wish": "Recover his ferry rope.",
+     "flaw": "He risks strangers to save his tools."
+    },
+    {
+     "id": "keld",
+     "name": "Keld",
+     "gender": "man",
+     "age": "ancient",
+     "being": "nokk",
+     "role": "River horse. He repeats what people call across water.",
+     "wish": "Carry a rider into the deep pool.",
+     "flaw": "He likes to show how much he can carry."
+    }
+   ],
+   "steps": {
+    "ford": {
+     "text": "\"Cheap crossing today,\" Floki calls from an alder tree. Water runs from the ends of his trousers. Below him a white horse grazes among the reeds.\n\nThe ferry lies against the far bank. Its rope runs through the horse's mouth. A pack of good wool sits high on the animal's back. Behind it lies a wooden rake. Behind the rake sits a dog, quite still.\n\nThe horse turns broadside to you. There is plenty of room behind the dog. As you watch, there is room for a cart.",
+     "choices": [
+      {
+       "t": "Look for the dog's tracks",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The dog has dug long furrows in the clay. They lead backwards to the water. A little patch of fur sticks to the horse's side where the dog has tried to pull a paw away. Its eyes follow you. A paw twists against the white hair.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "bank"
+       },
+       "lose": {
+        "text": "The clay gives way. You catch a root and haul yourself up with a torn palm. Under the bank the horse has a mouth full of small river stones. They turn over each other as it says, \"Cheap crossing today.\"",
+        "effects": {
+         "hp": -2
+        },
+        "next": "bank"
+       }
+      },
+      {
+       "t": "Ask Floki to come down",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Cost me my boots getting up here.\" He shakes a branch. A boot drops onto the white back and sticks there. The dog strains towards the familiar smell. \"Cost you less. Just put a hand on the rope.\" He points down with a bare toe.",
+        "effects": {
+         "people": [
+          {
+           "id": "floki",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "bank"
+       },
+       "lose": null
+      },
+      {
+       "t": "Call it a nokk from dry ground",
+       "k": "do",
+       "req": {
+        "folk": [
+         "Sea-born",
+         "Fossegrim-born"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "At the word, the horse folds in the middle. For a moment the broad back is a lane of running water. Then it straightens again. Floki drops a small iron hook into the clay beside you. \"Do that again. Worth silver to me.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "keld",
+           "bond": -8
+          }
+         ]
+        },
+        "next": "bank"
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the long road upstream",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You follow the bank until the ford lies behind a bend. The dog begins to bark. The barking moves upstream faster than you can walk. At the next bend a wet rake stands upright in the middle of the road.",
+        "effects": {
+         "flags": [
+          "ferry_empty",
+          "the_long_back_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "bank": {
+     "text": "Floki points to a small iron hook in the clay. \"Iron against its hide. That should free the load.\" The horse backs into the current. Water covers its knees. The dog lifts its nose.",
+     "choices": [
+      {
+       "t": "Throw the hook at the white flank",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "The iron touches hair. Everything on the horse slides down into the shallows. The dog scrambles up the bank. Floki comes down after it. The white head sinks and the ferry rope begins to run out across the pool. The far bank starts to crumble.",
+        "effects": {
+         "people": [
+          {
+           "id": "floki",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "pool"
+       },
+       "lose": {
+        "text": "The hook catches your sleeve on the throw. The line pulls you into the shallows. Iron brushes the horse under the jaw as you tear loose. The load slides off. Floki gets the dog clear while you cough up muddy water.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "pool"
+       }
+      },
+      {
+       "t": "Tell Keld the ferry can carry more",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Carry more,\" says the horse. It tips its load into the reeds and swims under the ferry. Floki grabs the dog by the scruff. Across the pool the ferry rises high enough for daylight to show under its bottom. The dog hides behind his legs.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "pool"
+       },
+       "lose": null
+      },
+      {
+       "t": "Press the hook to the rope in its mouth",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The horse spits the rope out so hard it strips bark from the alder. Its back turns to foam. Floki wades in for the dog. You keep the hook as a white shape passes under the ferry towards deeper water.",
+        "effects": {
+         "gear_add": [
+          "Iron ferry hook"
+         ]
+        },
+        "next": "pool"
+       },
+       "lose": null
+      },
+      {
+       "t": "Help Floki climb onto the empty space",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Floki reaches down for the rope. His fingers stick to the white neck. \"That's dear,\" he says very quietly. The long back bends under the surface. For a while you can still see the dog sitting upright below the ripples.",
+        "effects": {
+         "flags": [
+          "floki_drowned",
+          "the_long_back_done"
+         ],
+         "moral": {
+          "honor": -4
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "pool": {
+     "text": "The ferry drifts over the pool. Its loose rope snakes past your feet. From the deep comes Floki's own call. \"Cheap crossing today.\" Floki takes the rope round his waist. \"Give us a hand here.\"",
+     "choices": [
+      {
+       "t": "Cut him loose and let the ferry go",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The end whips out of your hand. The ferry turns slowly over in the pool. Floki sits with the dog between his knees and tells you the price of every plank as it comes loose and floats away. Floki takes his cap off.",
+        "effects": {
+         "flags": [
+          "floki_alive",
+          "the_long_back_done"
+         ],
+         "people": [
+          {
+           "id": "floki",
+           "bond": -6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Lash the rope to the alder",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The alder bends until its leaves touch the water. Roots break through the bank. Then the strain eases. Floki hauls the ferry home. A neat row of little river stones lies along the seat where his fares usually sit. He sweeps them overboard with his sleeve.",
+        "effects": {
+         "flags": [
+          "ferry_saved",
+          "the_long_back_done"
+         ],
+         "renown": 3
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Call across the water in your own voice",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The rope falls slack. Floki brings the ferry in and pays you well. On the far bank your voice calls for passage. Floki looks at you before he answers. The thing across the river knows the name of his dog.",
+        "effects": {
+         "flags": [
+          "keld_voice",
+          "the_long_back_done"
+         ],
+         "silver": 10
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Pull beside Floki with the rope round you both",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You haul until the rope cuts through your clothes. The ferry grounds with a hard knock. Floki rolls you over and works the knot loose. Under the dark band across your belly a pulse keeps time with the river. It slows when the tide turns.",
+        "effects": {
+         "hp": -5,
+         "people": [
+          {
+           "id": "floki",
+           "bond": 15
+          }
+         ],
+         "flags": [
+          "the_long_back_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "ford"
+  },
+  {
+   "id": "the_red_cow",
+   "title": "The Red Cow",
+   "adult": false,
+   "where": [
+    "forest"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_red_cow_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "hrafna",
+     "name": "Hrafna",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "huldra",
+     "role": "Forest herder. She calls people by the colour of their clothes.",
+     "wish": "Get her lead cow back before dusk.",
+     "flaw": "She punishes a whole herd for a theft."
+    },
+    {
+     "id": "oddrun",
+     "name": "Oddrun",
+     "gender": "woman",
+     "age": 37,
+     "being": "human",
+     "role": "Cattle keeper. She speaks to beasts more freely than to people.",
+     "wish": "Save her herd from hunger.",
+     "flaw": "She cuts new marks over old ones."
+    }
+   ],
+   "steps": {
+    "bells": {
+     "text": "You hear cowbells high in the pines. Down on the path Oddrun drives a red cow with a bell stuffed full of moss. She keeps a hand over its ear.\n\n\"Easy, my beauty. Nobody sees.\"\n\nA woman in a blue skirt steps out behind her. A long cow tail swings below the hem. Oddrun walks straight past her.\n\n\"Grey sleeves,\" the woman calls after her. \"You left something up there.\"\n\nEvery bell in the trees falls silent. A drop of warm milk lands on your wrist.",
+     "choices": [
+      {
+       "t": "Look up through the branches",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hooves rest on the high branches. Oddrun's herd stands among the needles with heads hanging low. A calf tries to reach its mother across a gap. The branch under it bends a little farther with each breath. Sap drips onto the red cow.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "pine"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask the woman what she has lost",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "\"My red girl. She knows the way inside the hill.\" Hrafna lifts her skirt over a stump. From behind you can see right into her hollow back. A handful of fresh grass lies there for the cow. The cow reaches for it with her tongue.",
+        "effects": {
+         "people": [
+          {
+           "id": "hrafna",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "pine"
+       },
+       "lose": {
+        "text": "\"Have you lost your eyes?\" Hrafna flicks her tail across your face. When your sight clears, the path home has gone. Oddrun stands under a pine with the red cow pressed hard against her side. Above her a calf cries.",
+        "effects": {
+         "people": [
+          {
+           "id": "hrafna",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "pine"
+       }
+      },
+      {
+       "t": "Pull the moss from the bell",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The bell gives a dull clank. The red cow turns towards Hrafna so fast that Oddrun loses her grip. Up in the pine a calf answers. The cow plants her feet halfway between the women and calls back. Milk drips freely from her udder.",
+        "effects": {
+         "people": [
+          {
+           "id": "oddrun",
+           "bond": -6
+          }
+         ]
+        },
+        "next": "pine"
+       },
+       "lose": null
+      },
+      {
+       "t": "Lead Oddrun out by the cattle tracks",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The tracks take you out to the summer sheds. Oddrun bars the red cow inside. At milking time the empty stalls fill with the sound of chewing. Pine needles fall into every pail she sets beneath the sound. Oddrun carries the empty pails inside.",
+        "effects": {
+         "flags": [
+          "lost_herd",
+          "the_red_cow_done"
+         ],
+         "people": [
+          {
+           "id": "oddrun",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "pine": {
+     "text": "A calf hangs by its forelegs over a branch. Its ear bears Oddrun's mark. The red cow calls up to it. \"Born in my shed,\" Oddrun says. Hrafna bares her small teeth. \"Out of my cow.\"",
+     "choices": [
+      {
+       "t": "Climb out to the calf",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 15
+       },
+       "win": {
+        "text": "You crawl along the branch and get a shoulder under the calf. The pine bends gently down until your feet touch moss. Hrafna picks a needle from your hair. \"Mind the horns when the little thing starts feeding.\" The calf pushes past her knee.",
+        "effects": {
+         "moral": {
+          "courage": 2
+         }
+        },
+        "next": "milk"
+       },
+       "lose": {
+        "text": "The bark peels away under your belly. You land among the roots with the calf across your legs. Oddrun lifts it clear. Hrafna runs a hand along its back and pulls a long splinter from its hide. The splinter smells of fresh pine.",
+        "effects": {
+         "hp": -4
+        },
+        "next": "milk"
+       }
+      },
+      {
+       "t": "Ask Hrafna to call the calf down",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hrafna sings a high cattle call. The calf steps onto the air and walks down towards her. Halfway down it starts to slip. Oddrun catches it against her shoulder. The song breaks off with a little gasp. Oddrun holds on until the calf kicks.",
+        "effects": {
+         "people": [
+          {
+           "id": "hrafna",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "milk"
+       },
+       "lose": null
+      },
+      {
+       "t": "Show both women the milk on your sleeve",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Oddrun smells the cloth. \"She's been feeding it up there.\" Hrafna looks away. Her tail winds round the trunk and lowers the branch. The calf tumbles off into the moss and gets up looking for milk. The red cow is already on her knees.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "milk"
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the red cow while they look up",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The cow follows you beyond the last pine. Behind you wood cracks and Oddrun screams at somebody to keep still. Every time the cow stops to graze, a small patch of ground under her feet rings hollow. A distant bell answers each step.",
+        "effects": {
+         "gear_add": [
+          "Red hill cow"
+         ],
+         "people": [
+          {
+           "id": "hrafna",
+           "bond": -18
+          }
+         ],
+         "flags": [
+          "the_red_cow_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "milk": {
+     "text": "The calf drinks. High above you the rest of the herd shifts its weight. \"I can bring them down fast,\" says Hrafna. Oddrun takes a knife from her belt. \"Cut my mark away and I lose my claim.\"",
+     "choices": [
+      {
+       "t": "Give Hrafna the cow and calf for the herd",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hrafna leads them into a crack in the hill. The trees bow down to let the herd walk off. Before the rock shuts she calls back, \"Wear a sprig of pine at my door. I'll know you by that.\" A sprig falls from the closing seam.",
+        "effects": {
+         "flags": [
+          "hill_pass",
+          "the_red_cow_done"
+         ],
+         "people": [
+          {
+           "id": "hrafna",
+           "bond": 14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Hold the calf back for Oddrun",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The red cow goes into the hill alone. Hrafna lets the herd down at a run. By dusk the calf has worn a path along the stone. Its mother walks the same path on the other side. You can hear the bell.",
+        "effects": {
+         "people": [
+          {
+           "id": "oddrun",
+           "bond": 10
+          },
+          {
+           "id": "hrafna",
+           "bond": -12
+          }
+         ],
+         "flags": [
+          "the_red_cow_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Divide the grazing by season",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Summer here. Winter inside.\" Hrafna ties a blue thread to your sleeve for the journey back. Oddrun nods against the cow's neck. The pines straighten slowly. A smell of deep snow stays in the clearing long after the herd comes down.",
+        "effects": {
+         "quests_add": [
+          "Guide the red cow home at first frost"
+         ],
+         "moral": {
+          "honor": 2
+         },
+         "flags": [
+          "the_red_cow_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Break the bell and scatter the herd",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The bell splits against a root. Cattle hit the ground running. A horn catches your side. Oddrun runs after the calf while Hrafna stands very still. Behind her the hillside opens wide and cattle pour out into the woods. Their bells have no clappers.",
+        "effects": {
+         "hp": -3,
+         "flags": [
+          "hill_cattle_loose",
+          "the_red_cow_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "bells"
+  },
+  {
+   "id": "butter_underneath",
+   "title": "Butter Underneath",
+   "adult": false,
+   "where": [
+    "farm"
+   ],
+   "season": [
+    "winter"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "butter_underneath_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "grim",
+     "name": "Grim",
+     "gender": "man",
+     "age": "ancient",
+     "being": "nisse",
+     "role": "Farm keeper. He mutters lists of chores.",
+     "wish": "Receive the butter due for his work.",
+     "flaw": "He strikes before he looks."
+    },
+    {
+     "id": "valka",
+     "name": "Valka",
+     "gender": "woman",
+     "age": 46,
+     "being": "human",
+     "role": "Farmer. She gives praise with a sting in it.",
+     "wish": "Keep her last milk cow alive.",
+     "flaw": "She enjoys making a proud creature beg."
+    }
+   ],
+   "steps": {
+    "bowl": {
+     "text": "The spoon stands straight up in the porridge. Across the table Valka watches it lean slowly towards the barn.\n\n\"Good thick oats. Fit for a king with short legs.\"\n\nShe puts the bowl outside. You hear the scrape of a bench being dragged over frozen ground. The spoon taps the rim. Then comes a long pause.\n\nValka covers her mouth to keep from laughing. Through a gap in the door you see a little man in a red cap tip the spoon over and examine its back.\n\n\"Hay in. Roof mended. Butter due.\"",
+     "choices": [
+      {
+       "t": "Ask Valka where she put the butter",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Underneath. Clever of him if he finds it.\" She lifts the lid of the butter tub to show you the deep scoop mark. Outside, the spoon snaps. The little man walks towards the barn with a stool over his head.",
+        "effects": {
+         "people": [
+          {
+           "id": "valka",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "barn"
+       },
+       "lose": null
+      },
+      {
+       "t": "Stir the bowl before he leaves",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "Yellow butter wells up through the oats behind Grim's back. From the barn comes a heavy thud. \"Gate shut. Latch set.\" He slips behind the bench that blocks the barn door. \"Cow down.\" You hear a rope creak under a sudden strain.",
+        "effects": {
+         "people": [
+          {
+           "id": "grim",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "barn"
+       },
+       "lose": {
+        "text": "The hot bowl turns over onto your hand. Butter melts into the snow. Grim is already at the barn. He sets the bench against the door and pulls a wooden pin from the wall. Inside a cow bellows in pain.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "barn"
+       }
+      },
+      {
+       "t": "Check the barn latch",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A heavy bench blocks the door. Through the gap above it you see a red cap moving along the stall rail. The cow pulls against a rope round her neck. The loose end winds itself tight round a wooden pin. The pin turns with a dry squeal.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "barn"
+       },
+       "lose": null
+      },
+      {
+       "t": "Stay at the table for the joke",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Valka laughs until the cow gives a low cough. Then she runs. By the time you reach the barn Grim is licking butter from the bottom of the bowl. He looks at the still cow. \"Hide to scrape,\" he says.",
+        "effects": {
+         "flags": [
+          "empty_byre",
+          "butter_underneath_done"
+         ],
+         "moral": {
+          "mercy": -3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "barn": {
+     "text": "The cow lies against the stall with her neck rope tight. Grim stands on her shoulder. \"Winter hay. Warm straw. Where is my due?\" Valka reaches through the boards with a pitchfork.",
+     "choices": [
+      {
+       "t": "Force the stall rail loose",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "The rail lifts clear of its pegs. The rope slides off the end and the cow draws in air. Grim hops down into the straw. He looks up at the loose rail. \"Oak to cut. Pegs to shape.\" He adds your name to the list.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "reckoning"
+       },
+       "lose": {
+        "text": "The rail comes loose at your end and hits your chin. Valka saws through the rope with the edge of the fork. The cow breathes again. Grim picks up a broken tooth from the straw and hands it to you.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "reckoning"
+       }
+      },
+      {
+       "t": "Tell him to smell the bowl",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You fetch the bowl. Grim sniffs the wood. His ears turn as red as his cap. He loosens the rope himself and rubs the cow's neck until she coughs. \"Butter underneath,\" he says. Valka draws the fork back for a thrust.",
+        "effects": {
+         "people": [
+          {
+           "id": "grim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "reckoning"
+       },
+       "lose": null
+      },
+      {
+       "t": "Slip a sailor's hitch over the pin",
+       "k": "do",
+       "req": {
+        "flags": [
+         "brim_paid"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "The knot you saw on Brim's basket takes the strain. You ease the rope out slowly until the cow can breathe. Grim studies your work. \"Fine knot. Good for sacks.\" He tries it on the end of Valka's skirt. Valka pulls the cloth away.",
+        "effects": {
+         "xp": 20
+        },
+        "next": "reckoning"
+       },
+       "lose": null
+      },
+      {
+       "t": "Let Valka drive the fork home",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The fork pins a red cap to the stall. A thin cry goes up into the hay. The cow staggers to her feet. Valka carries the cap indoors in triumph. By morning every tool on the farm has lost its handle.",
+        "effects": {
+         "flags": [
+          "grim_wounded",
+          "butter_underneath_done"
+         ],
+         "people": [
+          {
+           "id": "valka",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "reckoning": {
+     "text": "Valka lowers the fork and bars the way out. \"He owes me a cow for the fright.\" Grim pats the heaving flank. \"Cow next door. Same colour. Better teeth.\" Grim takes his cap off to think and reaches for the halter.",
+     "choices": [
+      {
+       "t": "Demand a winter of extra work instead",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grim counts the chores on his fingers. Before you leave he has begun to thresh in the dark. Valka adds your name to a beam beside the door. \"In case he needs reminding who set him to it.\" The beam already bears many names.",
+        "effects": {
+         "flags": [
+          "grim_labor",
+          "butter_underneath_done"
+         ],
+         "people": [
+          {
+           "id": "valka",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Go with Grim to steal the neighbour's cow",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grim carries the cow over his head. Its hooves brush snow from the eaves. Valka pays you for keeping watch. At dawn a little man in a brown cap comes up the lane measuring your tracks with a stick. He puts the stick against your door.",
+        "effects": {
+         "silver": 12,
+         "moral": {
+          "honor": -4
+         },
+         "flags": [
+          "stolen_cow",
+          "butter_underneath_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give Grim fresh porridge with butter on top",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Valka watches you take the last lump from the tub. Grim eats slowly. He leaves a spoonful for the cow and pats a place beside him on the bench. \"Long road tomorrow. Boots to mend.\" He holds out his hand.",
+        "effects": {
+         "flags": [
+          "grim_guest",
+          "butter_underneath_done"
+         ],
+         "people": [
+          {
+           "id": "grim",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Turn his cap inside out and drive him away",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Grim walks backwards out of the yard, naming every task he leaves undone. Valka bolts the gate behind him. A corner of the barn roof lifts in the wind. From the road comes a small, sharp whistle of approval. Valka reaches for a ladder.",
+        "effects": {
+         "flags": [
+          "grim_exiled",
+          "butter_underneath_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "bowl"
+  },
+  {
+   "id": "the_shadow_bridge",
+   "title": "The Shadow Bridge",
+   "adult": false,
+   "where": [
+    "mountain"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_shadow_bridge_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "hallveig",
+     "name": "Hallveig",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "troll",
+     "role": "Bridge builder. She draws out the last word of a bargain.",
+     "wish": "Reach the shaded cliff before sunrise.",
+     "flaw": "She keeps travellers who cannot pay."
+    },
+    {
+     "id": "brand",
+     "name": "Brand",
+     "gender": "man",
+     "age": 49,
+     "being": "human",
+     "role": "Stone cutter. He talks in blunt commands.",
+     "wish": "Get his captive brother home.",
+     "flaw": "He breaks any oath made in the dark."
+    },
+    {
+     "id": "egil",
+     "name": "Egil",
+     "gender": "man",
+     "age": 40,
+     "being": "human",
+     "role": "Captive mason. He hums between phrases.",
+     "wish": "Finish the arch and walk free.",
+     "flaw": "He takes dangerous pride in his work."
+    }
+   ],
+   "steps": {
+    "arch": {
+     "text": "A mountain stream runs high above your head. You walk dry beneath it on a bed of loose stones. Ahead, Brand holds a torch against the roof of a new stone arch. Water drips from a gap at its crown.\n\n\"Listen. My brother.\"\n\nA man hums up there between the stones. A much deeper voice hums along. When the tune ends, a great grey nose comes down through the gap. It sniffs the torch.\n\n\"Day already?\"\n\nBrand puts the flame out against his coat.",
+     "choices": [
+      {
+       "t": "Ask what the last stone costs",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"A back to carry it. A good long baaack.\" The nose slides away. Brand leads you up a stair cut into the bank. At the top a troll crouches over a man with a rope round his middle. His boots hang clear of the ground.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "ledge"
+       },
+       "lose": null
+      },
+      {
+       "t": "Judge the light on the peaks",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "A red line touches the tallest peak. The shadow of the east cliff still reaches across the stream. You climb towards it and find a rope stretched across the stair. Egil holds the end between his teeth. His hands are busy shaping stone.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "ledge"
+       },
+       "lose": {
+        "text": "Cloud hides the high ground. You miss a step on the bank and slide down a fall of sharp stone. A huge hand picks you up by the belt and sets you beside a mason on the ledge. Brand comes scrambling up behind you.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "ledge"
+       }
+      },
+      {
+       "t": "Call up that the sun is rising",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A great foot comes down beside the arch. The stream spills over its toes. Brand grabs the thick hair on the ankle and holds out a hand to you. The foot lifts you both to the ledge above. Brand drops beside his brother.",
+        "effects": {
+         "people": [
+          {
+           "id": "brand",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "ledge"
+       },
+       "lose": null
+      },
+      {
+       "t": "Cross under the arch while it holds",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You reach the far slope before the humming stops. From here you can see the missing stone beside the stream. A troll lifts it high. A rope runs from its underside to a man who has just seen you too.",
+        "effects": {
+         "flags": [
+          "brand_abandoned",
+          "the_shadow_bridge_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "ledge": {
+     "text": "Hallveig has tied Egil to the stone. \"He promised to set it. Then I give him the road hoooome.\" Egil hums a little. \"Fits like a tooth. Help me swing it in.\" Brand draws an axe behind her heel.",
+     "choices": [
+      {
+       "t": "Swing the stone by its rope",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 15
+       },
+       "win": {
+        "text": "The stone swings over the gap. Egil kicks its edge and it drops neatly into place. The arch takes the weight of the stream. Hallveig claps hard enough to shake grit from the cliff and bends to untie him. Egil holds still under her fingers.",
+        "effects": {
+         "people": [
+          {
+           "id": "egil",
+           "bond": 12
+          }
+         ]
+        },
+        "next": "light"
+       },
+       "lose": {
+        "text": "The rope runs hot through your hands. Egil goes over the edge. Hallveig catches him and jams her elbow into the gap to hold back the stream. Brand hacks through the rope and drags his brother onto dry stone. The axe rings against the ledge.",
+        "effects": {
+         "hp": -4
+        },
+        "next": "light"
+       }
+      },
+      {
+       "t": "Remind her that Egil needs both hands",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hallveig loosens the rope with a nail the length of your arm. Egil puts both hands to the stone. With a soft hum he tips it over the lip. It settles a finger too high on the sunny side. Egil points to the gap with his chin.",
+        "effects": {
+         "people": [
+          {
+           "id": "hallveig",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "light"
+       },
+       "lose": null
+      },
+      {
+       "t": "Cut the rope while Brand distracts her",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Brand strikes the rock beside her foot. Hallveig turns and you cut Egil free. He gives the stone a shove as he goes. It rolls into the gap with a grinding sound that carries across the valley. Dust spills out beneath your boots.",
+        "effects": {
+         "people": [
+          {
+           "id": "brand",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "light"
+       },
+       "lose": null
+      },
+      {
+       "t": "Trade Brand for his brother",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hallveig winds the rope round Brand before he can lift the axe. \"Another bridge upstream. A small one. Smaaall.\" Egil walks down the mountain beside you. He hums until you reach the trees. Then he asks for your name. He asks it again at the ford.",
+        "effects": {
+         "flags": [
+          "brand_bound",
+          "the_shadow_bridge_done"
+         ],
+         "people": [
+          {
+           "id": "egil",
+           "bond": -14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "light": {
+     "text": "Sunlight moves down the cliff. Egil stands free beside Brand. Hallveig needs to cross the arch to reach the shade. Brand puts his axe into the narrow path between the stones. \"Leave it there. Let her see morning.\"",
+     "choices": [
+      {
+       "t": "Pull the axe out",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Hallveig strides across. Light catches the tip of her heel and a lump of granite breaks off. From the shade she rolls it to your feet. \"Show that on the high road. My sisters know my stooone.\" The granite is warm against your palm.",
+        "effects": {
+         "flags": [
+          "troll_road",
+          "the_shadow_bridge_done"
+         ],
+         "people": [
+          {
+           "id": "hallveig",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Stand aside for the sun",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The light touches her cheek. Hallveig brings a hand up to shield her eyes. Small birds settle along the fingers before the arm stops moving. Brand takes his axe back. Egil puts an ear to the stone and listens. A faint tune comes through the rock.",
+        "effects": {
+         "flags": [
+          "stone_troll",
+          "the_shadow_bridge_done"
+         ],
+         "people": [
+          {
+           "id": "brand",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Sell her the shadow of your cloak",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Silver rattles at your feet. You hold the cloak above her head as she crawls past the axe. The sun takes a strip of her back. In the shade she asks how much you charge for a strip of yours.",
+        "effects": {
+         "silver": 18,
+         "people": [
+          {
+           "id": "hallveig",
+           "bond": -8
+          }
+         ],
+         "flags": [
+          "the_shadow_bridge_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Break the bank to raise a curtain of spray",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Water takes you down the slope with a load of gravel. Through the spray a vast shape moves into shadow. Egil helps you out below the arch. His humming has stopped. The road below lies under a lake of mud.",
+        "effects": {
+         "hp": -3,
+         "flags": [
+          "bridge_flood",
+          "the_shadow_bridge_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "arch"
+  },
+  {
+   "id": "leave_room_for_the_door",
+   "title": "Leave Room for the Door",
+   "adult": false,
+   "where": [
+    "farm"
+   ],
+   "season": [
+    "autumn"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "leave_room_for_the_door_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "svanhild",
+     "name": "Svanhild",
+     "gender": "woman",
+     "age": 63,
+     "being": "human",
+     "role": "House builder. She says please when giving orders.",
+     "wish": "Finish a dry house before frost.",
+     "flaw": "She hides warnings that might cost her work."
+    },
+    {
+     "id": "duna",
+     "name": "Duna",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "hidden folk",
+     "role": "Keeper of a hidden house. She speaks very precisely.",
+     "wish": "Keep the way clear for a funeral.",
+     "flaw": "She expects strangers to know her customs."
+    }
+   ],
+   "steps": {
+    "floor": {
+     "text": "Before you pour the wash water away, Svanhild catches your elbow. \"Call out first, please. Give those below time to move.\"\n\nYou stand on the packed earth of her new house. The roof still needs turf. Rain has left a dark patch on the floor exactly the shape of a door.\n\nUnder the earth someone clears a throat.\n\nSvanhild turns the bucket gently until the water runs down the wall instead. The dark patch opens a little. You see clean straw on the other side, and the toe of a very fine shoe.",
+     "choices": [
+      {
+       "t": "Give warning and ask who lives below",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Duna of the lower house. Thank you for the warning. Yesterday it came rather late.\" A shoe comes up through the floor. Water drips from the toe. Svanhild takes a sudden interest in the roof beams. Her ears turn a deep red.",
+        "effects": {
+         "people": [
+          {
+           "id": "duna",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "way"
+       },
+       "lose": null
+      },
+      {
+       "t": "Lift the mat by the wall",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Under the mat lies a row of little carved roof posts. Each has a black mark where Svanhild plans to set her hearth. A hand comes up between them and straightens a post you have brushed with your sleeve. The hand waits for you to finish.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "way"
+       },
+       "lose": {
+        "text": "A sharp peg goes under your nail. You drop the mat. From below comes a polite request to take your hand off the roof. Svanhild pulls you clear just as the floor tilts up against the wall. A little shoe steps onto the mat.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "way"
+       }
+      },
+      {
+       "t": "Lay a pine sprig at the opening",
+       "k": "do",
+       "req": {
+        "flags": [
+         "hill_pass"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "\"Ah. You have been at the cattle door.\" A woman steps out of the floor and takes the sprig. She tucks it behind her ear. For a moment you see a whole valley of lit houses through the opening. Smoke drifts out at your feet.",
+        "effects": {
+         "people": [
+          {
+           "id": "duna",
+           "bond": 12
+          }
+         ]
+        },
+        "next": "way"
+       },
+       "lose": null
+      },
+      {
+       "t": "Tip the bucket through and help lay the hearth",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Svanhild pays you before the stones are cold. On your way out you hear a woman below asking for a dry cloth. A little farther down the lane you hear her again. This time the voice comes from inside your boots.",
+        "effects": {
+         "silver": 7,
+         "people": [
+          {
+           "id": "duna",
+           "bond": -18
+          }
+         ],
+         "flags": [
+          "leave_room_for_the_door_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "way": {
+     "text": "Duna stands level with your knees. She wears a black wool cloak. \"We carry our dead out at dusk. Your post stands where the bearers turn.\" Svanhild shakes her head. \"Pull it and the roof comes down. Please explain that to her.\"",
+     "choices": [
+      {
+       "t": "Find a place for a brace",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You find a forked birch among the spare poles. It fits under the main beam with room for the bearers to turn. Duna measures the gap with a black cord. \"Allow for the hands on the handles too.\" She spreads her fingers to show you.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "beam"
+       },
+       "lose": {
+        "text": "A rotten pole snaps under the beam. Your shoulder takes the blow. Svanhild drives a wedge into the joint and holds it there. Duna brings up a coil of black cord. \"Perhaps this will help you measure more carefully.\" The cord smells of damp wool.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "beam"
+       }
+      },
+      {
+       "t": "Ask to see how they carry their dead",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Duna calls down. A long empty bier rises through the earth. The handles pass through the wall but stop hard against the post. \"Living wood,\" she explains. A small green leaf has opened on the side facing the hearth. The leaf turns towards your breath.",
+        "effects": {
+         "people": [
+          {
+           "id": "duna",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "beam"
+       },
+       "lose": null
+      },
+      {
+       "t": "Scrape the earth away from the post",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The post ends in a spreading mass of roots. Svanhild has built her house round a living tree. \"Saved me a long haul. Please leave those alone.\" Duna lays a black cord along the largest root and waits. The cord begins to sink into the bark.",
+        "effects": {
+         "people": [
+          {
+           "id": "svanhild",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "beam"
+       },
+       "lose": null
+      },
+      {
+       "t": "Bar the opening until the roof is done",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Svanhild gives you a day's wages and a dry place by the fire. At dusk the bearers start to turn below. Each time they strike the post a little more earth falls into the dark gap under your bed. Dust settles on your lips.",
+        "effects": {
+         "flags": [
+          "lower_house_shut",
+          "leave_room_for_the_door_done"
+         ],
+         "silver": 9
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "beam": {
+     "text": "Duna stretches the cord from the post to the outer wall. \"We can go round if you leave us this strip. Nothing hot may ever touch it.\" The strip cuts straight through the place marked for the hearth.",
+     "choices": [
+      {
+       "t": "Move the hearth to the sleeping end",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You dig out a fresh bed for the stones. Svanhild measures what remains for sleeping with her own body. Her feet stick through the door. At dusk the smell of sweet grass passes through the house at the height of your knees.",
+        "effects": {
+         "flags": [
+          "hidden_path",
+          "leave_room_for_the_door_done"
+         ],
+         "people": [
+          {
+           "id": "duna",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Cut the post and lower the roof",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You clear the house before the beam falls. Svanhild sits in the rain beside her good tools. The bearers pass through the wreckage with their heads bowed. Each leaves a small white stone on the stump of the tree. Svanhild keeps the stones for a hearth.",
+        "effects": {
+         "people": [
+          {
+           "id": "svanhild",
+           "bond": -12
+          }
+         ],
+         "renown": 2,
+         "flags": [
+          "leave_room_for_the_door_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask Duna to carry the house aside",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"In return you will roof a house for us.\" Duna stamps on the earth. The whole house moves sideways a little at a time. When it stops, the tree stands outside. Small shoulders have left deep marks under the beams.",
+        "effects": {
+         "quests_add": [
+          "Raise a roof for Duna"
+         ],
+         "people": [
+          {
+           "id": "duna",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "leave_room_for_the_door_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the cord away and deny them passage",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The opening closes. Svanhild sets the hearth while you wind the cord round your hand. At dusk it draws tight. Far under the floor a woman gives careful orders for measuring a new way out through the house next door.",
+        "effects": {
+         "gear_add": [
+          "Black measuring cord"
+         ],
+         "people": [
+          {
+           "id": "svanhild",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "leave_room_for_the_door_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "floor"
+  },
+  {
+   "id": "carry_me_a_little",
+   "title": "Carry Me a Little",
+   "adult": false,
+   "where": [
+    "road"
+   ],
+   "season": [
+    "autumn"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "carry_me_a_little_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "eydis",
+     "name": "Eydis",
+     "gender": "woman",
+     "age": 0,
+     "being": "restless child-ghost",
+     "role": "Abandoned infant. She speaks in scraps of a cradle song.",
+     "wish": "Have a name spoken over her resting place.",
+     "flaw": "She holds on even when her bearer sinks."
+    },
+    {
+     "id": "katla",
+     "name": "Katla",
+     "gender": "woman",
+     "age": 58,
+     "being": "human",
+     "role": "Midwife. She repeats the last word of a question.",
+     "wish": "Give the child a place among her kin.",
+     "flaw": "She protects the household that paid for silence."
+    }
+   ],
+   "steps": {
+    "road": {
+     "text": "\"Carry me a little.\"\n\nThe voice comes from the hood of your cloak. The road behind you lies empty all the way to the birches. Small fingers work their way under your collar.\n\nBy the bog a woman digs with a wooden spade. She lifts a square of peat, smells it and puts it back. A bundle of clean wool lies at her feet.\n\n\"Little feet, little toes,\" sings the voice against your neck. \"Where do I go when the cold wind blows?\"\n\nThe woman drops the spade.",
+     "choices": [
+      {
+       "t": "Ask the woman whose song it is",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Song? Mine. I sing it while I wash them.\" Katla holds the wool up to your shoulder. A small wet head leaves a hollow in it. \"This one went out of the hall before the washing. I carried her.\" She rubs her arms against the cold.",
+        "effects": {
+         "people": [
+          {
+           "id": "katla",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "bog"
+       },
+       "lose": null
+      },
+      {
+       "t": "Listen for the missing line",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The tune belongs to a naming song. Where a name should fall there is a long breath against your ear. You hear the same breath coming up through the cut peat. Katla starts to dig again with her hands. Black water wells between her fingers.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "bog"
+       },
+       "lose": {
+        "text": "The tune slips away. You bend to hear it and the weight on your shoulders doubles. Your knees go down into the road. Katla lays the spade across a ditch and helps you across on your hands and knees. The spade bends under your weight.",
+        "effects": {
+         "hp": -2
+        },
+        "next": "bog"
+       }
+      },
+      {
+       "t": "Wrap the little hands in clean wool",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The fingers loosen enough for you to draw the wool round them. Katla takes the trailing end and follows as the hands steer you towards the bog. A little heel taps your breast each time you turn the wrong way.",
+        "effects": {
+         "moral": {
+          "mercy": 2
+         }
+        },
+        "next": "bog"
+       },
+       "lose": null
+      },
+      {
+       "t": "Run back towards the birches",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "At the birches you carry the weight of a full grown body. You crawl under a low branch and the weight catches there. From the road ahead comes a tired little voice asking the next traveller for a lift. The branch sinks towards the road.",
+        "effects": {
+         "hp": -5,
+         "flags": [
+          "unnamed_rider",
+          "carry_me_a_little_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "bog": {
+     "text": "Your feet sink through the moss. The child grows heavier with every step. Katla points to a slab of turf under the black water. \"I laid her there. The hall paid me to leave her without a name.\"",
+     "choices": [
+      {
+       "t": "Reach the slab before you sink",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You reach firm ground with the water up to your belt. The little hands move from your throat to your cheeks. Katla comes behind you on the spade laid flat. She carries a piece of a broken wooden bowl. The little mouth opens against your ear.",
+        "effects": {
+         "moral": {
+          "courage": 2
+         }
+        },
+        "next": "name"
+       },
+       "lose": {
+        "text": "The bog closes over your mouth. Katla shoves the spade under your chin and levers you up onto the slab. The weight stays on your back. A piece of a wooden bowl floats out of the peat beside your hand.",
+        "effects": {
+         "hp": -4
+        },
+        "next": "name"
+       }
+      },
+      {
+       "t": "Ask Katla to take her share of the weight",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Weight? Aye.\" She puts her shoulder against yours. Together you reach the slab. Katla opens the neck of her dress and takes out a piece of a bowl. A small hand reaches over your shoulder for it. Katla presses the wood into your palm.",
+        "effects": {
+         "people": [
+          {
+           "id": "katla",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "name"
+       },
+       "lose": null
+      },
+      {
+       "t": "Trace the edge of the grave with the spade",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Wood strikes wood under the moss. You find a broken bowl and a ridge of roots firm enough to kneel on. Katla wipes peat from the rim with her sleeve. There is a house mark cut into the grain. She knows the mark by touch.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "name"
+       },
+       "lose": null
+      },
+      {
+       "t": "Send the child back to the hall on Katla's shoulders",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Katla bends low to take the child. You point out the lights across the bog. She gets as far as the road before she has to crawl. The singing grows clear and strong as the hall dogs begin to bark.",
+        "effects": {
+         "flags": [
+          "katla_rider",
+          "carry_me_a_little_done"
+         ],
+         "moral": {
+          "honor": -2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "name": {
+     "text": "The mark belongs to the hall across the bog. Katla cups rainwater in the broken bowl. \"Her mother asked for Eydis. They said a child with a name would have a claim on the farm.\" The voice at your ear tries to shape a sound.",
+     "choices": [
+      {
+       "t": "Name Eydis aloud and take her claim to the assembly",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You speak her name over the water and touch it to the little brow. The weight lifts. Katla gives you the marked wood to show at the assembly. From the wool comes the last line of the song. \"Home in my own name.\"",
+        "effects": {
+         "flags": [
+          "eydis_named",
+          "carry_me_a_little_done"
+         ],
+         "quests_add": [
+          "Speak for Eydis at the assembly"
+         ],
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give her the name in secret and bury the bowl",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You whisper Eydis into the wool. Katla pours the water and you press the bowl deep under the turf. A small warm breath leaves your collar. Across the bog the doors of the hall swing open for the evening meal.",
+        "effects": {
+         "flags": [
+          "eydis_secret",
+          "carry_me_a_little_done"
+         ],
+         "people": [
+          {
+           "id": "katla",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Name her as kin of your own house",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You give Eydis water and speak your own line of kin until the little hands let go. Katla repeats each name after you. When you come to the end, a sleepy voice adds hers. The moss rises slowly round your feet.",
+        "effects": {
+         "flags": [
+          "eydis_kin",
+          "carry_me_a_little_done"
+         ],
+         "moral": {
+          "loyalty": 3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Carry her to the hall for all to witness",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You reach the hall bent nearly double. Katla calls the household out. You name Eydis under the roof that turned her away. The weight passes from your shoulders to the great beam above the door. It bends low over the household.",
+        "effects": {
+         "hp": -3,
+         "flags": [
+          "eydis_witness",
+          "carry_me_a_little_done"
+         ],
+         "renown": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "road"
+  },
+  {
+   "id": "the_last_hound",
+   "title": "The Last Hound",
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [
+    "winter"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_last_hound_done"
+    ],
+    "state": [],
+    "min_age": 0
+   },
+   "cast": [
+    {
+     "id": "stormdis",
+     "name": "Stormdis",
+     "gender": "woman",
+     "age": 39,
+     "being": "human",
+     "role": "Stable keeper. She counts losses aloud.",
+     "wish": "Keep her horses indoors through midwinter.",
+     "flaw": "She will give up a traveller to save a horse."
+    },
+    {
+     "id": "vargeld",
+     "name": "Vargeld",
+     "gender": "man",
+     "age": "ancient",
+     "being": "Wild Hunt rider",
+     "role": "Master of the rear hounds. He speaks in hunting calls.",
+     "wish": "Recover his lame hound before the host turns north.",
+     "flaw": "He takes anyone who answers his call."
+    }
+   ],
+   "steps": {
+    "yard": {
+     "text": "At midwinter Stormdis stuffs wool into the ears of her horses. She gives you what is left.\n\n\"Keep clear of the road. Lie flat if you hear them. Never answer their hunting cry.\"\n\nThe stars go out over the ridge. Dogs give tongue high above the village. You hear the iron rings of a harness strike together. Snow slides from the roofs on the far side of the road.\n\nSomething scratches at the yard gate. Through the slats you see a great dog holding up a sore paw. Behind it the snow is full of hoofprints.",
+     "choices": [
+      {
+       "t": "Let the dog in without a word",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The dog slips under your arm and lies across your feet. Ice has packed hard between its toes. Stormdis draws the gate shut. \"A sound mare for a lame dog. That's what this will cost me.\" The roof begins to shake.",
+        "effects": {
+         "moral": {
+          "mercy": 2
+         }
+        },
+        "next": "roof"
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for the rear rider",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 15
+       },
+       "win": {
+        "text": "Far behind the rushing host a rider circles low. He wears a hood sewn with dogs' teeth. When he turns his head the teeth whistle. The dog squeezes under the gate and presses its nose into your shadow. The rider turns towards the sound.",
+        "effects": {
+         "xp": 20
+        },
+        "next": "roof"
+       },
+       "lose": {
+        "text": "A lash of frozen leather catches your cheek as you look up. A rider wheels low over the yard. His horse strikes sparks from the ridge beam. Below him the dog digs through the snow and comes up inside the gate.",
+        "effects": {
+         "hp": -3
+        },
+        "next": "roof"
+       }
+      },
+      {
+       "t": "Sing the last line of the naming song",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "eydis_named"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "A small voice finishes the tune high in the dark. The riders part above the yard. Through the gap the stars return. The dog pushes inside and lies down. A lone horn sounds above the stable after the rest have passed.",
+        "effects": {
+         "flags": [
+          "eydis_guard"
+         ],
+         "xp": 20
+        },
+        "next": "roof"
+       },
+       "lose": null
+      },
+      {
+       "t": "Answer the hunting cry from the road",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Your answer comes back from every hill. Hands lift you by the coat. Roofs pass beneath your boots until the cloth tears and you drop into a drift. High above you a rider calls your name to the pack for next winter.",
+        "effects": {
+         "flags": [
+          "hunt_mark",
+          "the_last_hound_done"
+         ],
+         "hp": -6
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "roof": {
+     "text": "Vargeld rides along the ridge beam. \"Here, lame foot! Here, warm blood!\" The dog will not rise. Stormdis lifts the stable bar. \"Let him take whatever stands outside.\" She starts to shut the door in your face.",
+     "choices": [
+      {
+       "t": "Roll under the door with the dog",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You roll across the sill. Stormdis drops the bar behind you and leans her forehead against it. The dog limps into an empty stall. Overhead a heavy hoof tests the turf between the beams. Loose earth falls into the manger.",
+        "effects": {
+         "people": [
+          {
+           "id": "stormdis",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "stall"
+       },
+       "lose": {
+        "text": "The door catches your hip. The dog takes your sleeve in its teeth and pulls until you tumble inside. Stormdis throws the bar across. A hoof comes through the turf above the empty stall and hangs there, dripping frost. The dog bares its teeth at it.",
+        "effects": {
+         "hp": -4
+        },
+        "next": "stall"
+       }
+      },
+      {
+       "t": "Lie flat across the threshold",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The flying host turns back. Cold air presses you hard against the sill. Hooves pass so close that your hair lifts. When the wind eases the dog crawls over you into the stable. Stormdis has to let you in to close the door.",
+        "effects": {
+         "moral": {
+          "courage": 2
+         }
+        },
+        "next": "stall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Show Stormdis the ice in the dog's paw",
+       "k": "exp",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "She looks from the paw to the iron shoes on her mares. \"A lame beast slows the whole string.\" She lets you bring it inside. Outside the wind changes. A horn calls the scattered riders back above the stable. The mares crowd against the far wall.",
+        "effects": {
+         "people": [
+          {
+           "id": "stormdis",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "stall"
+       },
+       "lose": null
+      },
+      {
+       "t": "Point Vargeld towards the best mare",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The stable bar jumps clear of its hooks. A grey mare rises through the turf with her legs tucked tight against her belly. Stormdis stands under the hole counting what she has lost. She starts with the foal due in spring.",
+        "effects": {
+         "flags": [
+          "mare_taken",
+          "the_last_hound_done"
+         ],
+         "people": [
+          {
+           "id": "stormdis",
+           "bond": -18
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "stall": {
+     "text": "The ice comes loose under your thumb. The dog sets its paw down. Vargeld lowers a long leash through the roof. There are loops for a hound and a rider. Stormdis looks up. \"He always goes home with both full.\"",
+     "choices": [
+      {
+       "t": "Fasten the spare loop round a bundle of straw",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The dog rises through the roof beside a rider of straw in an old coat. A tooth drops from Vargeld's hood into your palm. Far off over the ridge the horn gives a short, angry blast. Straw falls with the snow.",
+        "effects": {
+         "flags": [
+          "hunt_fooled",
+          "the_last_hound_done"
+         ],
+         "gear_add": [
+          "Hound tooth"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the loose loop and ride till dawn",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The dog runs beside your shoulder through the dark. Below you the sea lies open between fields of ice. At dawn you fall among warm horses in the yard. Stormdis parts your hair to show you where the frost has turned it white.",
+        "effects": {
+         "flags": [
+          "winter_rider",
+          "the_last_hound_done"
+         ],
+         "hp": -5,
+         "renown": 6
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Cut the leash and hide the hound in the hay",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The cut loops fly up through the turf. Vargeld circles until the cocks wake. Under the hay the dog rests its chin on your boot. Stormdis counts the horses again. \"And meat for that mouth. You find it.\" The dog opens a yellow eye.",
+        "effects": {
+         "flags": [
+          "hunt_hound",
+          "the_last_hound_done"
+         ],
+         "quests_add": [
+          "Shelter the hound until the thaw"
+         ],
+         "people": [
+          {
+           "id": "stormdis",
+           "bond": -8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Call out Stormdis's name in answer",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The loop drops over her shoulders. Stormdis has time to say what a good mare costs before the roof opens. The dog follows her up. All winter the horses turn their ears towards the sky at feeding time. She leaves her mittens in the snow.",
+        "effects": {
+         "flags": [
+          "stormdis_taken",
+          "the_last_hound_done"
+         ],
+         "moral": {
+          "honor": -5
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "yard"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 3 of 26
+
+--- talks / toste
+p:
+  id: toste
+  name: Toste Fjallsmed
+  gender: man
+  age: ancient
+  being: enigma
+  role: Wandering singer from the old Swedish lands in the east.
+  wish: Something that is truly his own, and somebody to sing for.
+  flaw: Hides when he should speak.
+where:
+  1: at: home, needs: married: toste
+  2: at: home, part: evening, needs: flags: [ta_cap_done], not_flags: [ta_goodbye; ta_spring], bond: toste: 15
+  3: at: well, part: day, needs: flags: [ta_cap_done], not_flags: [ta_goodbye; ta_spring; ho_spouse_toste]
+  4: at: hall, part: evening, needs: flags: [ta_cap_done], not_flags: [ta_goodbye; ta_spring; ho_spouse_toste]
+greet:
+  1:
+    text: Toste is mending somebody else's stool. When he sees you, he hits his thumb, says a word in a language you do not know, and smiles. "Good day," he says. "That was the stool talking."
+  2:
+    text: Toste is sitting in the corner that has the least light and the best view of the door. He tunes his fiddle. It has been in tune for a while.
+    needs: at: hall
+  3:
+    text: Toste is standing outside the gate with a bundle of firewood under his arm. "I found this," he says. "It looked as if it belonged by a fire. And then I thought that perhaps I did, too."
+    needs: at: home, not_flags: [ho_spouse_toste]
+  4:
+    text: Toste sees you, and forgets what he was saying to the person he is talking to. The other man waits for a while. Then he goes away, shaking his head.
+    needs: flags: [ta_first_kiss], not_flags: [ho_married]
+  5:
+    text: Toste is walking around with a piece of string, measuring everything in secret: the door, the bed, the space under the window. When he sees you, he quickly measures a hen. "One hen," he says.
+    needs: flags: [ta_engaged], not_flags: [ho_married]
+  6:
+    text: "There is the married one!" says Toste. He gets up and bows deeply, and he means it kindly. "I have made a song for you two. It has only got one verse, because I ran out of words that rhyme with 'happy'."
+    needs: flags: [ho_married], not_flags: [ho_spouse_toste]
+  7:
+    text: Your husband has flour in his beard and is trying to teach the goat to sit. "She understands everything," he says. "She just does not agree."
+    needs: married: toste
+  8:
+    text: Toste is sitting by the cradle that has bread in it, and moves the loaf a little, so that it will lie comfortably. When he sees you, he laughs at himself. "I am practising," he says.
+    needs: married: toste, flags: [ho_toste_yes], not_flags: [ho_family]
+  9:
+    text: Toste is walking up and down the floor with {child.name} on his arm, singing a terrible song about a troll with no head. He sings it very, very softly. The child is delighted.
+    needs: married: toste, flags: [ho_family]
+  10:
+    text: The snow is lying up to the hatch. Toste has put his fur cloak over your aunt's shoulders and says that he is much too warm. His lips are blue.
+    needs: season: winter, married: toste
+more: Toste turns the little hammer he wears around his neck, as he does when he is comfortable. "Ask," he says. "I shall answer as badly as I can."
+topics:
+  1:
+    id: ts1
+    t: Ask him where he comes from
+    text: "From the east, over the water," says Toste. "There was a farm, a lake, and a brother who could row faster than me." He looks into the fire, or perhaps through it. "I have been on my way home for a while. But I stop all the time. Somebody always needs a bench carried."
+    repeat: False
+    effects: people: [id: toste, bond: 5]
+  2:
+    id: ts2
+    t: Ask him what he was like as a boy
+    text: "Terrible," he says, and his eyes begin to shine. "I loved everything that was dead or dangerous. I dug up an old horse skull and slept with it beside my bed. My brother and I scratched pictures of rotting draugar on birch bark, and sent them to each other across the lake. The one who made the other one lose his supper had won."
+      He leans closer, as if it was a great secret. "I still do it. I have never quite understood why one is supposed to stop."
+    repeat: False
+    effects: people: [id: toste, bond: 9], xp: 5
+  3:
+    id: ts3
+    t: Ask him to tell you a really horrible story
+    text: You should not have done that. He puts his cloak over his head, and his voice becomes another one. He tells you about a man who heard somebody chewing under the floor. Every night it came from a new place. And every night the sound came a little closer to the bed.
+      "What was it?" you ask, when he does not go on. Toste takes a bite of an apple. He chews. Slowly. He looks at you. You scream so loudly that somebody comes running. He is laughing so hard that he has to hold on to the wall.
+    repeat: False
+    needs: heard: [ts2]
+    effects: people: [id: toste, bond: 10], xp: 5
+  4:
+    id: ts4
+    t: Ask him why he never says how old he is
+    text: "Because everybody then asks what the secret is," says Toste. "And I would have to say 'porridge', and then there would be no porridge left in the whole country." He smiles, but his eyes are watching you. After a while he says: "Ask me something else. Ask me something that I can answer."
+    repeat: False
+    effects: people: [id: toste, bond: 3]
+  5:
+    id: ts5
+    t: Ask why he does not play for the great jarls
+    text: "I have been asked," he says. "There was one who offered me a ship full of silver, if I would play only what he liked. He liked three songs. They were all about him." He scratches a mark out of the fiddle with his thumbnail. "I play what I love. If somebody wants to give me soup for it, I am a rich man. If they do not, I have still had a good evening."
+    repeat: False
+    effects: people: [id: toste, bond: 6]
+  6:
+    id: ts6
+    t: Ask about the old song he was humming
+    text: He stops, caught. "It is from a band of players I was in when I was young," he says. "We were awful. We painted ourselves like corpses, and played so fast and so loud that the cows stopped giving milk. I put that song away a long time ago. I promised myself that I was finished with it."
+      He drums on his knee. He tries to stop. He cannot. "But it has started to come back at night," he says. "It knocks. And Drifa has got such a good beat."
+    repeat: False
+    needs: heard: [ts2], bond: toste: 15
+    effects: people: [id: toste, bond: 10], flags: [ho_old_band], xp: 10
+  7:
+    id: ts7
+    t: Ask what the small marks on his fiddle mean
+    text: "What do you think?" says Toste. There are seven of them: a wave, a bird, an empty circle. You guess that they are places he has been. "That is a good answer," he says. You guess that they are people. "That is a good answer, too."
+      "But which one is right?" you ask. He puts the fiddle back in its bag, very pleased. "If I tell you, you will stop thinking about it," he says. "And you look so nice when you think."
+    repeat: False
+    needs: bond: toste: 10
+    effects: people: [id: toste, bond: 6]
+  8:
+    id: ts8
+    t: Tell him about the barrel that walked away
+    text: Toste listens with his mouth open. "And there were flowers?" he says. "And everything breaks?" He puts his hand on his heart. "That is no thief. That is love. I once knocked down a whole barn because somebody smiled at me." He thinks. "Look for the one who has the most scratches," he says.
+    repeat: False
+    needs: flags: [q_barrel], not_flags: [ho_barrel_done]
+    effects: people: [id: toste, bond: 4], xp: 5
+  9:
+    id: ts9
+    t: Tell him about the hidden folk in the mound
+    text: He becomes quiet. "The one in the blue skirt?" he asks. You had not said anything about a blue skirt. "She is honest," he says. "Give her what you have promised her, and never count it out loud." Then he adds, almost to himself: "She always looks at me as if I had forgotten something at her place."
+    repeat: False
+    needs: flags: [ho_mound_done]
+    effects: people: [id: toste, bond: 5], xp: 10
+  10:
+    id: ts10
+    t: Ask him why he turns so red when you come
+    text: "It is the wind," says Toste. It is completely still. "It is a very local wind," he says. You wait. He looks at his shoes, and then up again, and that seems to cost him more than lifting an oak tree. "I have stood in front of kings," he says. "None of them had your eyes. So I had no practice."
+    repeat: False
+    needs: flags: [ta_ash_tree_done], not_flags: [ta_first_kiss; ho_married], path: Love
+    effects: people: [id: toste, bond: 9]
+  11:
+    id: ts11
+    t: Take his hand while you talk
+    text: He loses the thread in the middle of a word. He looks at your hand in his, as if somebody had given it to him to look after. "What was I talking about?" he asks. "A pig," you say. "It cannot have been important," says Toste. He does not let go for the rest of the evening. He tries to eat soup with his left hand, and most of it ends up in his beard.
+    repeat: False
+    needs: flags: [ta_first_kiss], not_flags: [ho_married]
+    effects: people: [id: toste, bond: 10]
+  12:
+    id: ts12
+    t: Ask him if he will walk on again one day
+    text: He does not answer at once. "I always have done," he says. "When the songs are finished, and people have begun to say my name without smiling, I pack my bag. It has been easy." He looks at the bag in the corner. There is a spider's web over it.
+      "I tried to pack it last week," he says quietly. "I only got as far as the socks."
+    repeat: False
+    needs: flags: [ta_first_kiss], not_flags: [ho_married]
+    effects: people: [id: toste, bond: 12], xp: 5
+  13:
+    id: ts13
+    t: Ask him what he is looking forward to most
+    text: "The day after the wedding," says Toste. "Everybody talks about the wedding. But I am thinking about the first morning when nothing at all is happening. You will be cross because I have let the fire go out. Your aunt will be banging the pots. And I will lie there and think: I live here."
+      He clears his throat. "I have never said that before," he says. "'I live here.' It feels good in the mouth."
+    repeat: False
+    needs: flags: [ta_engaged], not_flags: [ho_married]
+    effects: people: [id: toste, bond: 14]
+  14:
+    id: ts14
+    t: Ask him if he is happy here
+    text: "I burned the porridge today," says your husband. "I have quarrelled with a goat and lost. I have mended the same hole in the roof for the third time." He pulls you down on his knee. "I have not been this happy in," he begins, and stops, and counts on his fingers. He runs out of fingers. "For a long time," he says into your neck.
+    repeat: False
+    needs: married: toste
+    effects: people: [id: toste, bond: 10]
+  15:
+    id: ts15
+    t: Kiss him in the middle of what he is saying
+    text: He was in the middle of a long story about a jarl and an eel. You will never find out how it ended. "Do that again," says Toste after a while. "I have several boring stories."
+    repeat: True
+    needs: married: toste
+    effects: people: [id: toste, bond: 5]
+  16:
+    id: ts16
+    t: Ask him what he wants to teach the child
+    text: "To swim," he says at once. "To be polite to old stones. To carry benches." He counts on his fingers. "To draw something so disgusting that you have to go outside for some air." You look at him. "When it is old enough," he adds quickly. "Four. Five."
+      Then he becomes serious. "And to come home," he says. "I want to teach it that you can always come home. I am going to need your help with that. I have only just learned it myself."
+    repeat: False
+    needs: married: toste, flags: [ho_want_child], not_flags: [ho_family]
+    effects: people: [id: toste, bond: 12]
+  17:
+    id: ts17
+    t: Ask him how it feels to be a father
+    text: He looks down at {child.name}, who has got hold of one of his braids and is trying to eat it. "I had thought that it would make me feel old," he says. "But it is the other way round. Yesterday I lay on the floor for a whole hour and was a bear." He frees the braid with great care. "I had forgotten how good I am at being a bear."
+    repeat: False
+    needs: married: toste, flags: [ho_family]
+    effects: people: [id: toste, bond: 12]
+  18:
+    id: ts18
+    t: Ask him if it hurts that you married somebody else
+    text: "Hurt?" says Toste. He thinks about it honestly, because you asked him honestly. "It gave a little pull," he says. "The way it does in an old scar before it rains. But I was at your wedding, and I saw your face. One does not become unhappy from seeing such a face." He plucks a string. "Besides, I got a very good song out of it."
+    repeat: False
+    needs: flags: [ho_married; ta_first_bench_done], not_flags: [ho_spouse_toste]
+    effects: people: [id: toste, bond: 8]
+  19:
+    id: ts19
+    t: Ask his advice about a gift for {partner.name}
+    text: "Give something that you have made yourself, and made badly," says Toste. "Anybody can buy a ring. But if you carve a spoon that looks like a foot, then {partner.he} will keep it for the rest of {partner.his} life, and show it to everybody who comes to visit." He takes a spoon out of his own bag. It looks like a foot. He does not say who made it.
+    repeat: False
+    needs: flags: [ho_engaged], not_flags: [ta_engaged; ho_spouse_toste]
+    effects: people: [id: toste, bond: 6]
+  20:
+    id: ts20
+    t: Ask him what happened to his nose
+    text: "I was young, and we were robbed," says Toste. "There were four of them and four of us. My friends ran, which was clever. I stayed and went on fighting, which was not. So then there were four of them and one of me." He was knocked to the ground, and somebody kicked him in the face. Then his friends came back for him, and it was soon over.
+      He is smiling while he tells it. "Was it not terrible?" you ask. "Oh, yes," he says. "It was horrible, and so stupid. Nobody needed it." He strokes the crooked bone with one finger. "But I saw one of them afterwards, out of the corner of my eye. The poor man looked much worse than I did."
+    repeat: False
+    effects: people: [id: toste, bond: 8], xp: 5
+  21:
+    id: ts21
+    t: Ask him if he has a cold
+    text: "No," says Toste, and it sounds exactly as if he has a cold. "I sound like this all the time. It is the nose. The air goes in, gets lost, and comes out in the wrong place." He sniffs. "I have tried everything. An old woman once made me breathe over a pot of onions for three days. After that I sounded the same, but I smelled of soup."
+      "And when you sing?" you ask. "Then people think that I do it on purpose," he says, very pleased. "They say that nobody else sounds like me."
+    repeat: False
+    needs: heard: [ts20]
+    effects: people: [id: toste, bond: 7]
+  22:
+    id: ts22
+    t: Tell him that he snores
+    text: "I do not," says your husband. You look at him. "I hum," he says. You tell him that the goat got up in the night and moved to the other side of the wall. He is quiet for a while. "That goat has never understood music," he says.
+      But the next evening he has put a small ball of wool on your pillow, one for each ear, with a flower tied around them.
+    repeat: False
+    needs: married: toste
+    effects: people: [id: toste, bond: 9]
+  23:
+    id: ts23
+    t: Tell him that he hums in his sleep
+    text: "What do I hum?" asks Toste. You hum it for him. He becomes quite still. "I have not thought about that one since I was a boy," he says. "My brother and I used to sing it in the boat, to scare the pike." He looks at you, and his eyes are shining. "It must be you," he says. "I only dream about nice places now."
+    repeat: False
+    needs: flags: [ho_night_toste]
+    effects: people: [id: toste, bond: 8]
+
+--- nights / alva
+bond: 18
+needs: flags: [ho_flirt_alva], not_flags: [ho_ubbe_told]
+asks:
+  1:
+    lvl: casual
+    ask: You are about to put out the lamp when somebody throws a small stone at the wall. Then another one. The third hits you on the forehead.
+      "Sorry!" whispers Alva from the yard. "I was aiming at the hatch." She has let her hair down, and she has brought half a honey cake wrapped in a cloth. "I have carried ale for forty people today," she says, "and every one of them wanted something from me. So I started to wonder what I wanted."
+      She breaks the cake in two and gives you the bigger piece. "I am not looking for a husband or a wife," she says. "I want somebody who is nice, and who makes me laugh. Only for tonight. The hayloft is dry. Do you want to?"
+    yes: "Yes," you say with your mouth full of cake. "Good," says Alva. "I had a whole speech ready in case you had to think about it. I am glad that I do not have to use it. It had a poem in it."
+      In the morning she has hay in her hair, and she steals your breakfast.
+    no: "Not tonight," you say. Alva sighs and looks at the cake. "Well, then I would like that piece back," she says. You look at each other, and then you both begin to laugh.
+      She sits down beside you anyway, and you eat the whole cake together. "I will ask again some time," she says as she leaves. "I like the cake."
+  2:
+    lvl: casual
+    ask: Alva is sitting on your fence with her shoes in her hand. "Do you know what the best thing about you is?" she asks. "You never ask me to fetch anything."
+      She jumps down. She is standing quite close now, and she smells of smoke and apples. "The hall is closed, Yusuf is asleep, and I am wide awake," she says. "I could go home and count the holes in my blanket. Or you could come up to the hayloft with me." She lifts one eyebrow. "The blanket has eleven holes, by the way. I have done it before."
+    yes: You take her by the hand. "Race you," says Alva, and she wins, because she has stolen your shoe.
+      When the sun comes up, she is sitting in the opening of the loft with a straw between her teeth. "Twelve," she says. "I have found a hole in yours."
+    no: "I am so tired that I could sleep standing," you say. "Oh, you poor thing," says Alva, and she means it. She turns you around and gives you a small push towards the door. "Sleep. The holes in my blanket are not going to run away."
+  3:
+    lvl: love
+    ask: Alva comes without any cake this time, and without any jokes. She sits down beside you and looks into the fire for a while.
+      "I have a problem," she says. "It was supposed to be only for fun. And then today I heard a funny story, and before I had even finished laughing, I was thinking that I had to tell it to you." She pulls at a thread in her sleeve. "I do not know what it is called when it gets like that. I still do not want to get married. But I do want to be here tonight, with you. Not because I am bored. Because it is you. Is that all right?"
+    yes: "It is all right," you say, and you kiss her. She holds you for a long time first, without a word, and that is very unlike her.
+      Late in the night she tells you the funny story. She laughs so much that she never gets to the end of it.
+    no: You tell her that you like her very much, but not tonight. She thinks about it. "It does not feel as bad as I thought it would," she says, surprised. "I said it out loud, and the roof did not fall down."
+      She leans her head on your shoulder, and tells you the funny story instead.
+
+--- nights / yusuf
+bond: 18
+needs: flags: [ho_flirt_yusuf]
+asks:
+  1:
+    lvl: casual
+    ask: There is a knock, three times, very politely. Yusuf is standing outside with a small pot in his hands. The lid is on, and it smells of cinnamon.
+      "I have made pears with honey," he says. "I made them for two people. That was perhaps a little bold of me." He has trimmed his beard. "I am forty-one years old, and I will speak plainly, because it saves so much time. I like your company. I like it a great deal. I am asking if you would like to spend the night with me. If you say no, you still get the pears. I am an innkeeper. The food never depends on the answer."
+    yes: "Come in," you say, "before the pears get cold." "They are supposed to be cold," says Yusuf. "But I will not argue tonight."
+      He has gone to open the hall when you wake up. Beside the bed there is a warm bread, and a cup that has been rubbed until it shines.
+    no: "I would like the pears," you say, "but only the pears tonight." He puts his hand on his heart and bows. He does look a little disappointed. Then he sits down, and he cuts them up for you.
+      "In my father's house we used to say that a good evening has many doors," he says. "This was a very good one." He asks for the recipe for your aunt's soup before he goes.
+  2:
+    lvl: casual
+    ask: Yusuf has taken off his apron. You hardly recognise him without it. "I have washed two hundred cups," he says, "and I kept washing the same one, because I was thinking about you. It is now the cleanest cup in the North."
+      He smiles, and then he becomes a little shy. "I have a room with a real bed behind the hall. It came all the way from Miklagard, in eleven pieces. I would be very happy if you came home with me tonight. Only if you want to."
+    yes: "Eleven pieces?" you say. "I must see that." He laughs with his whole stomach and offers you his arm.
+      The bed turns out to have ten pieces. The eleventh has been missing for nine years, and it falls down in the middle of the night. You are both lying on the floor, laughing, when the cook starts to bang on the wall.
+    no: You thank him, and say that you want to sleep in your own bed tonight. "Then sleep well," says Yusuf warmly. "I will go home and see if I can find another cup." He turns around at the gate and waves.
+  3:
+    lvl: love
+    ask: Yusuf sits down by your fire and says nothing. That has never happened before. At last he takes a small brass key from around his neck.
+      "This is for my chest," he says. "My mother's letters are in it, and a little saffron, and a map of the way home. I have looked at that map every winter for nine years. This winter I forgot to." He turns the key around in his hand. "I think that it is because of you. I would like to stay with you tonight. And this time I am not only asking because the evening is nice. My heart has moved in here. I thought that you ought to know."
+    yes: You close his fingers around the key, and you hold his hand. "Stay," you say. He has to clear his throat twice before he can answer.
+      In the night you wake up and hear him say something very softly in the language he had as a child. "What does it mean?" you ask. "It means that I am home," says Yusuf.
+    no: You tell him that it makes you happy to hear it, but that you want to be alone tonight. He nods slowly. "A heart that has travelled so far can wait for one more night," he says. He puts more wood on your fire before he goes, so that it will last until the morning.
+
+--- nights / ylva
+bond: 28
+needs: flags: [ho_ylva2_done], not_flags: [ho_ylva_friend]
+asks:
+  1:
+    lvl: casual
+    ask: Ylva is standing in the door with wet hair. She has washed. You can tell that she has done it for a reason, because she has tar left only on one ear.
+      "I am bad at this," she says. "Talking. So I will say it the way I would say it about a boat." She takes a deep breath. "The weather is good, the tide is right, and I would like to take you out tonight. No promises about how far. It does not have to mean anything big. There is a pile of sails in the boathouse, and they are soft." She has turned completely red. "I am talking about sleeping with you. I noticed that it might not have been clear."
+    yes: "It was clear," you say. "I just wanted to hear the end." She hits you on the arm. Then she takes your hand and pulls you with her down the hill so fast that you lose your cloak.
+      You find it in the morning. A gull is sitting on it.
+    no: "Not tonight," you say, "but it was a very good boat speech." "Was it?" says Ylva. She looks disappointed for about one breath, and then proud. "I practised on the goat," she says. "She walked away in the middle."
+  2:
+    lvl: love
+    ask: You are sitting by the fire when Ylva puts her head in your lap, just like that, as if it had always been its place. She smells of wood and sea.
+      "When I am out there, I always know where the land is," she says. "I can feel it in my back. Lately it has not been the land that I feel." She turns her face up and looks at you. "It is you. That is terribly inconvenient. You move around all the time."
+      She reaches up and pushes a lock of hair away from your forehead with a rough finger. "Come and lie with me tonight," she says quietly. "I do not want to sail anywhere."
+    yes: You bend down and kiss her, upside down, and you bump your noses together. She laughs into your mouth. Then she does not laugh any more, and she pulls you closer.
+      She sleeps the whole night without dreaming. In the morning she lies looking at her hands. "They did not hammer," she says. "They always hammer when I sleep."
+    no: You stroke her hair and say that you are too tired tonight. "Good," says Ylva and shuts her eyes. "Then I can stay lying here." You are both asleep before the fire has burned down, and in the morning your leg is completely dead.
+  3:
+    lvl: love
+    ask: Ylva has carved something for you. She throws it to you across the fire, because she does not dare to hand it over. It is a small wooden peg.
+      "It is the one that holds everything together," she says. "In a ship. There is just one. If you pull it out, you have a pile of planks." She stares hard at the fire. "I am not saying that you are a peg." It is quiet for a while. "I am saying that you are a peg," says Ylva. "Can I sleep here tonight? With you, I mean. Really with you."
+    yes: You put the peg in your pocket, and hold out your arms. She walks straight into them, so hard that you both nearly end up in the fire.
+      "I love you," she says long afterwards, out into the dark, quickly, the way one pulls out a splinter. "There. Now I have said it. Go to sleep."
+    no: You say that you want to keep the peg for ever, and that you need to sleep alone tonight. "You can do both," says Ylva. She kisses you on the forehead. On her way out she whistles, and she is not in tune.
+  4:
+    lvl: spouse
+    ask: Your wife is standing on one leg, trying to get her boot off. "Your aunt is staying with Oddveig tonight," she says. "I have paid her. In herring." The boot comes loose, flies across the room and lands in the soup.
+      You both look at the pot. "We can deal with that in the morning," says Ylva. She sits down on the edge of the bed and pats the place beside her. "Come here, you. I have missed you all day. I hammered your name into a plank, and now I have to explain it to my father."
+    yes: You blow out the lamp and go to her. "Was it at least spelled right?" you ask. "No," whispers Ylva, and pulls the blanket over you both.
+      In the morning your aunt comes home and lifts the lid off the pot. The scream can be heard all the way down to the harbour.
+    no: "I can only just manage to keep my eyes open," you say. "Then shut them," says your wife. She lies down behind you and puts her cold feet against your legs. "But the herring was wasted," she mumbles into your neck.
+
+=== END OF FILE hearth-people-3.txt

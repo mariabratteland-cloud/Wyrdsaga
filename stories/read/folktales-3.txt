@@ -1,0 +1,118 @@
+WYRDSAGA: STORIES. Folktales, file 3 of 3
+
+======================================================================
+SCENE carry_me_a_little: Carry Me a Little
+adult: False, where: [road], season: [autumn], time: [night], needs: not_flags: [carry_me_a_little_done], min_age: 0, start: road
+People: id: eydis, name: Eydis, gender: woman, age: 0, role: Abandoned infant. She speaks in scraps of a cradle song.; id: katla, name: Katla, gender: woman, age: 58, role: Midwife. She repeats the last word of a question.
+
+[step road] 
+"Carry me a little."
+The voice comes from the hood of your cloak. The road behind you lies empty all the way to the birches. Small fingers work their way under your collar.
+By the bog a woman digs with a wooden spade. She lifts a square of peat, smells it and puts it back. A bundle of clean wool lies at her feet.
+"Little feet, little toes," sings the voice against your neck. "Where do I go when the cold wind blows?"
+The woman drops the spade.
+  * Ask the woman whose song it is
+    then: "Song? Mine. I sing it while I wash them." Katla holds the wool up to your shoulder. A small wet head leaves a hollow in it. "This one went out of the hall before the washing. I carried her." She rubs her arms against the cold.
+      -> effects: people: [id: katla, bond: 5], next: bog
+  * Listen for the missing line   (roll: stat: HIS, dc: 12)
+    goes well: The tune belongs to a naming song. Where a name should fall there is a long breath against your ear. You hear the same breath coming up through the cut peat. Katla starts to dig again with her hands. Black water wells between her fingers.
+      -> effects: xp: 15, next: bog
+    goes wrong: The tune slips away. You bend to hear it and the weight on your shoulders doubles. Your knees go down into the road. Katla lays the spade across a ditch and helps you across on your hands and knees. The spade bends under your weight.
+      -> effects: hp: -2, next: bog
+  * Wrap the little hands in clean wool
+    then: The fingers loosen enough for you to draw the wool round them. Katla takes the trailing end and follows as the hands steer you towards the bog. A little heel taps your breast each time you turn the wrong way.
+      -> effects: moral: mercy: 2, next: bog
+  * Run back towards the birches
+    then: At the birches you carry the weight of a full grown body. You crawl under a low branch and the weight catches there. From the road ahead comes a tired little voice asking the next traveller for a lift. The branch sinks towards the road.
+      -> effects: hp: -5, flags: [unnamed_rider; carry_me_a_little_done]
+
+[step bog] 
+Your feet sink through the moss. The child grows heavier with every step. Katla points to a slab of turf under the black water. "I laid her there. The hall paid me to leave her without a name."
+  * Reach the slab before you sink   (roll: stat: CON, dc: 12)
+    goes well: You reach firm ground with the water up to your belt. The little hands move from your throat to your cheeks. Katla comes behind you on the spade laid flat. She carries a piece of a broken wooden bowl. The little mouth opens against your ear.
+      -> effects: moral: courage: 2, next: name
+    goes wrong: The bog closes over your mouth. Katla shoves the spade under your chin and levers you up onto the slab. The weight stays on your back. A piece of a wooden bowl floats out of the peat beside your hand.
+      -> effects: hp: -4, next: name
+  * Ask Katla to take her share of the weight
+    then: "Weight? Aye." She puts her shoulder against yours. Together you reach the slab. Katla opens the neck of her dress and takes out a piece of a bowl. A small hand reaches over your shoulder for it. Katla presses the wood into your palm.
+      -> effects: people: [id: katla, bond: 8], next: name
+  * Trace the edge of the grave with the spade
+    then: Wood strikes wood under the moss. You find a broken bowl and a ridge of roots firm enough to kneel on. Katla wipes peat from the rim with her sleeve. There is a house mark cut into the grain. She knows the mark by touch.
+      -> effects: xp: 10, next: name
+  * Send the child back to the hall on Katla's shoulders
+    then: Katla bends low to take the child. You point out the lights across the bog. She gets as far as the road before she has to crawl. The singing grows clear and strong as the hall dogs begin to bark.
+      -> effects: flags: [katla_rider; carry_me_a_little_done], moral: honor: -2
+
+[step name] 
+The mark belongs to the hall across the bog. Katla cups rainwater in the broken bowl. "Her mother asked for Eydis. They said a child with a name would have a claim on the farm." The voice at your ear tries to shape a sound.
+  * Name Eydis aloud and take her claim to the assembly
+    then: You speak her name over the water and touch it to the little brow. The weight lifts. Katla gives you the marked wood to show at the assembly. From the wool comes the last line of the song. "Home in my own name."
+      -> effects: flags: [eydis_named; carry_me_a_little_done], quests_add: [Speak for Eydis at the assembly], moral: honor: 3
+  * Give her the name in secret and bury the bowl
+    then: You whisper Eydis into the wool. Katla pours the water and you press the bowl deep under the turf. A small warm breath leaves your collar. Across the bog the doors of the hall swing open for the evening meal.
+      -> effects: flags: [eydis_secret; carry_me_a_little_done], people: [id: katla, bond: 12]
+  * Name her as kin of your own house
+    then: You give Eydis water and speak your own line of kin until the little hands let go. Katla repeats each name after you. When you come to the end, a sleepy voice adds hers. The moss rises slowly round your feet.
+      -> effects: flags: [eydis_kin; carry_me_a_little_done], moral: loyalty: 3
+  * Carry her to the hall for all to witness
+    then: You reach the hall bent nearly double. Katla calls the household out. You name Eydis under the roof that turned her away. The weight passes from your shoulders to the great beam above the door. It bends low over the household.
+      -> effects: hp: -3, flags: [eydis_witness; carry_me_a_little_done], renown: 5
+
+======================================================================
+SCENE the_last_hound: The Last Hound
+adult: False, where: [village], season: [winter], time: [night], needs: not_flags: [the_last_hound_done], min_age: 0, start: yard
+People: id: stormdis, name: Stormdis, gender: woman, age: 39, role: Stable keeper. She counts losses aloud.; id: vargeld, name: Vargeld, gender: man, age: ancient, role: Master of the rear hounds. He speaks in hunting calls.
+
+[step yard] 
+At midwinter Stormdis stuffs wool into the ears of her horses. She gives you what is left.
+"Keep clear of the road. Lie flat if you hear them. Never answer their hunting cry."
+The stars go out over the ridge. Dogs give tongue high above the village. You hear the iron rings of a harness strike together. Snow slides from the roofs on the far side of the road.
+Something scratches at the yard gate. Through the slats you see a great dog holding up a sore paw. Behind it the snow is full of hoofprints.
+  * Let the dog in without a word
+    then: The dog slips under your arm and lies across your feet. Ice has packed hard between its toes. Stormdis draws the gate shut. "A sound mare for a lame dog. That's what this will cost me." The roof begins to shake.
+      -> effects: moral: mercy: 2, next: roof
+  * Look for the rear rider   (roll: stat: PER, dc: 15)
+    goes well: Far behind the rushing host a rider circles low. He wears a hood sewn with dogs' teeth. When he turns his head the teeth whistle. The dog squeezes under the gate and presses its nose into your shadow. The rider turns towards the sound.
+      -> effects: xp: 20, next: roof
+    goes wrong: A lash of frozen leather catches your cheek as you look up. A rider wheels low over the yard. His horse strikes sparks from the ridge beam. Below him the dog digs through the snow and comes up inside the gate.
+      -> effects: hp: -3, next: roof
+  * Sing the last line of the naming song   (req: flags: [eydis_named])
+    then: A small voice finishes the tune high in the dark. The riders part above the yard. Through the gap the stars return. The dog pushes inside and lies down. A lone horn sounds above the stable after the rest have passed.
+      -> effects: flags: [eydis_guard], xp: 20, next: roof
+  * Answer the hunting cry from the road
+    then: Your answer comes back from every hill. Hands lift you by the coat. Roofs pass beneath your boots until the cloth tears and you drop into a drift. High above you a rider calls your name to the pack for next winter.
+      -> effects: flags: [hunt_mark; the_last_hound_done], hp: -6
+
+[step roof] 
+Vargeld rides along the ridge beam. "Here, lame foot! Here, warm blood!" The dog will not rise. Stormdis lifts the stable bar. "Let him take whatever stands outside." She starts to shut the door in your face.
+  * Roll under the door with the dog   (roll: stat: DEX, dc: 12)
+    goes well: You roll across the sill. Stormdis drops the bar behind you and leans her forehead against it. The dog limps into an empty stall. Overhead a heavy hoof tests the turf between the beams. Loose earth falls into the manger.
+      -> effects: people: [id: stormdis, bond: -5], next: stall
+    goes wrong: The door catches your hip. The dog takes your sleeve in its teeth and pulls until you tumble inside. Stormdis throws the bar across. A hoof comes through the turf above the empty stall and hangs there, dripping frost. The dog bares its teeth at it.
+      -> effects: hp: -4, next: stall
+  * Lie flat across the threshold
+    then: The flying host turns back. Cold air presses you hard against the sill. Hooves pass so close that your hair lifts. When the wind eases the dog crawls over you into the stable. Stormdis has to let you in to close the door.
+      -> effects: moral: courage: 2, next: stall
+  * Show Stormdis the ice in the dog's paw
+    then: She looks from the paw to the iron shoes on her mares. "A lame beast slows the whole string." She lets you bring it inside. Outside the wind changes. A horn calls the scattered riders back above the stable. The mares crowd against the far wall.
+      -> effects: people: [id: stormdis, bond: 6], next: stall
+  * Point Vargeld towards the best mare
+    then: The stable bar jumps clear of its hooks. A grey mare rises through the turf with her legs tucked tight against her belly. Stormdis stands under the hole counting what she has lost. She starts with the foal due in spring.
+      -> effects: flags: [mare_taken; the_last_hound_done], people: [id: stormdis, bond: -18]
+
+[step stall] 
+The ice comes loose under your thumb. The dog sets its paw down. Vargeld lowers a long leash through the roof. There are loops for a hound and a rider. Stormdis looks up. "He always goes home with both full."
+  * Fasten the spare loop round a bundle of straw
+    then: The dog rises through the roof beside a rider of straw in an old coat. A tooth drops from Vargeld's hood into your palm. Far off over the ridge the horn gives a short, angry blast. Straw falls with the snow.
+      -> effects: flags: [hunt_fooled; the_last_hound_done], gear_add: [Hound tooth]
+  * Take the loose loop and ride till dawn
+    then: The dog runs beside your shoulder through the dark. Below you the sea lies open between fields of ice. At dawn you fall among warm horses in the yard. Stormdis parts your hair to show you where the frost has turned it white.
+      -> effects: flags: [winter_rider; the_last_hound_done], hp: -5, renown: 6
+  * Cut the leash and hide the hound in the hay
+    then: The cut loops fly up through the turf. Vargeld circles until the cocks wake. Under the hay the dog rests its chin on your boot. Stormdis counts the horses again. "And meat for that mouth. You find it." The dog opens a yellow eye.
+      -> effects: flags: [hunt_hound; the_last_hound_done], quests_add: [Shelter the hound until the thaw], people: [id: stormdis, bond: -8]
+  * Call out Stormdis's name in answer
+    then: The loop drops over her shoulders. Stormdis has time to say what a good mare costs before the roof opens. The dog follows her up. All winter the horses turn their ears towards the sky at feeding time. She leaves her mittens in the snow.
+      -> effects: flags: [stormdis_taken; the_last_hound_done], moral: honor: -5
+
+=== END OF FILE folktales-3.txt

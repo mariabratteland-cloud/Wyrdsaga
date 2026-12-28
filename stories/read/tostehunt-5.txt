@@ -1,0 +1,178 @@
+WYRDSAGA: STORIES. The man no curse can touch, file 5 of 8
+
+======================================================================
+SCENE th_feast: The Trial of a Fish
+adult: False, where: [hall], season: [any], time: [night], needs: flags: [th_to_feast], not_flags: [th_feast_done; th_end], min_age: 0, start: play
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: leik, name: Leik, gender: man, age: 27, role: Travelling actor. He gives orders to his own knees.; id: hrolleif, name: Hrolleif, gender: man, age: 56, role: Temple priest. His voice rises as his proof grows thin.
+
+[step play] 
+The feast hall stands on posts over a rushing stream. A plank is missing under the high seat. Through the gap you can see a great silver fish holding its place against the current.
+Leik points you towards a low bench. "You came just in time. The fish is on trial for eating the offerings from Hrolleif's temple."
+On the floor a man in a wooden mask and fine priestly robes asks the fish to rise. It stays where it is. The real Hrolleif gets to his feet instead.
+The player lifts the mask. His eyes look light brown in the firelight. "Toste Fjallsmed," he says to you. "I hope you brought a defence."
+  * Speak for a hungry fish   (roll: stat: CHA, dc: 12)
+    goes well: You ask whether the temple has ever turned away a hungry mouth. The real priest says never. Toste kneels over the gap and repeats the answer to the fish. The jarl sends down a plate of hot pork to see whether the witness will accept it.
+      -> effects: renown: 2, next: fish
+    goes wrong: The fish spits a stream of water into the bread basket as you speak. Hrolleif declares the defence finished and calls you up beside him. A wet crust slides down the front of his robe. He lowers his voice to ask if you have a knife.
+      -> effects: renown: -2, next: priest
+  * Look under the high seat   (roll: stat: PER, dc: 12)
+    goes well: A fine line runs from the priest's belt down through the boards. The fish has a gold ring round its tail. When you touch the line the ring slides towards the surface. Toste leans over your shoulder. "The accused appears to have brought money for the judge."
+      -> effects: xp: 10, next: fish
+    goes wrong: You lean under the seat and a piece of silver falls out of your belt pouch. Hrolleif announces that the court has received an offering. Toste looks through the gap. "The court has swallowed it. We may be here until morning." The priest beckons you over.
+      -> effects: silver: -3, next: priest
+  * Ask Hrolleif to state the charge
+    then: The priest takes the floor with a long look at Toste's splendid robes. "I gave a ring to the river for peace. That fish stole it." Leik makes a tearful noise from behind the drum. "Quiet," Toste says. "You are playing a stone."
+      -> effects: xp: 5, next: priest
+
+[step fish] 
+The silver fish lifts its head above the boards and speaks with the voice of a woman. "Cut me loose and I will tell you what the stranger dreams." Toste stops smiling. The hall goes still.
+  * Cut the line at the tail   (roll: stat: DEX, dc: 12)
+    goes well: You slip the edge under the line. The ring comes off against your palm. Free in the current the fish turns in a slow circle. "There is a step missing on the road to him," it says. "I cannot get into his sleep." The boards begin to lift.
+      -> effects: moral: mercy: 2, next: water
+    goes wrong: The knife slips against a scale and a narrow tooth sinks into your thumb. When you pull your hand back the ring comes with it. You shake it off into the wooden mask. Toste takes you outside while the floor is still dry.
+      -> effects: hp: -2, next: mask
+  * Ask why it wears a gift to the river   (roll: stat: HIS, dc: 12)
+    goes well: You call it by the old name for a keeper of deep pools. The mouth opens wide. "The ring was mine when it touched the water. Then he put a string on it." A dark wave pours through the gap and carries off Hrolleif's shoes.
+      -> effects: xp: 15, next: water
+    goes wrong: You call it a drowned soul. The tail strikes the boards so hard a plank hits your chin. Toste lifts the end to get you clear. The golden ring shoots up into the air and drops into the open mouth of his mask.
+      -> effects: hp: -2, next: mask
+  * Tell it to keep his dreams to itself
+    then: The fish rolls an eye at you. "He has none I can reach. You may as well keep my promise." With a twist of the tail it flings the ring through the gap. Toste catches it in his wooden mask and calls an end to the play.
+      -> effects: moral: honor: 2, next: mask
+
+[step priest] 
+Hrolleif wants his ring back. He shows you the line to the fish under the boards. "I tied it on to make sure the current took the gold to the deep place." The line cuts into his belt.
+  * Free him before the fish pulls him through   (roll: stat: STR, dc: 12)
+    goes well: You haul the priest away from the hole. His belt comes free with a sound like a snapping branch. Below the floor a woman laughs. Toste strips off the stage robe and drops it over the widening gap. Water pushes through the cloth in little fountains.
+      -> effects: moral: courage: 2, next: water
+    goes wrong: He falls across you and the edge knocks the wind out of you both. Leik cuts the belt and the ring flies up into the mask. Toste helps the priest outside. "I have played him often. I had no idea how heavy he was."
+      -> effects: hp: -2, next: mask
+  * Ask whether a gift with a string counts
+    then: Hrolleif looks from the line to the waiting guests. The string goes slack. A ring falls from a wet rafter into Toste's mask. "I would like the court to notice," says Leik, "that the stone has been quiet for an unreasonable time."
+      -> effects: renown: 2, next: mask
+  * Call on the guests to get clear
+    then: You wave the guests back from the gap. A long wet arm reaches up and takes the pork off the table. Hrolleif drops his belt and runs. Toste gets out of his robe while Leik herds the last of the dancers up onto a bench.
+      -> effects: moral: mercy: 2, next: water
+
+[step water] 
+The river climbs the posts. Toste holds a plank against the gap. "A suggestion from the defence would be welcome." The fish calls for a gift that stays given.
+  * Hold the plank until Hrolleif cuts the line   (roll: stat: CON, dc: 12)
+    goes well: The water beats against your arms until the priest lets the gold go for good. The floor settles. Outside Toste wrings a stream out of his tunic and asks you to walk to Vala's camp. "I told her the play was dry in places. I shall have to correct that."
+      -> effects: flags: [th_ring; th_feast_done; th_met], moral: mercy: 2
+    goes wrong: The plank breaks free. You go through the gap up to your waist and lose your belt pouch in the current. The fish takes it and the water falls. Toste walks you to Vala's camp in a borrowed cloak that barely comes down to his knees.
+      -> effects: flags: [th_soaked; th_feast_done; th_met], hp: -3
+  * Ask Leik to give the stone a voice   (roll: stat: CHA, dc: 12)
+    goes well: He offers the river his first song. Even the fish listens until the last words go downstream. Later at Vala's fire Toste asks if you have ever heard a stone sing better. Leik turns over on his blanket. "I am asleep. Praise me louder."
+      -> effects: flags: [th_actor; th_feast_done; th_met], people: [id: leik, bond: 12]
+    goes wrong: Leik forgets every line. The river takes a whole bench. You drop silver through the gap and the current closes over it with a satisfied little gulp. At Vala's camp Leik can recite the whole song. Toste has him practise it on a bowl of water.
+      -> effects: flags: [th_fish_price; th_feast_done; th_met], silver: -6
+  * Give the river the little wooden tongue
+    then: The tongue turns over in the water. The fish reads both sides and turns round again. The flood runs out under the door. On the road to Vala's camp Toste tells you it took him an evening to carve it. "I hope she has a nice dry shelf."
+      -> effects: flags: [th_tongue; th_feast_done; th_met], moral: mercy: 1
+
+[step mask] 
+In the yard Toste folds the robe into his chest. The wet ring lies in the mask. He holds it out to you. "You heard both sides. What shall we do with the evidence?"
+  * Find the catch in the gold   (roll: stat: INT, dc: 12)
+    goes well: A twist opens the ring and frees the last of the line. You let the gold drop into the stream by itself. Far below a woman's hand closes over it. Toste walks you down to Vala's camp with the broken string tied round his little finger.
+      -> effects: flags: [th_ring; th_feast_done; th_met], xp: 15
+    goes wrong: The catch springs open and the ring closes on your wrist. A woman's voice demands a song before it will come off. You sing until your throat aches. At Vala's camp Toste gives you warm water with honey and keeps the questions for morning.
+      -> effects: flags: [th_fish_price; th_feast_done; th_met], hp: -2
+  * Give it to the priest to offer properly
+    then: Hrolleif takes the ring down to the landing. You wait until he comes back with both hands empty. Toste asks him to supper at Vala's camp. The priest eyes the cooking pot. "How much onion?" For once the singer cannot think of an answer.
+      -> effects: flags: [th_priest_friend; th_feast_done; th_met], people: [id: hrolleif, bond: 8]
+  * Drop it back with the mask
+    then: You ask Toste first. He takes a moment and nods. The mask sails downriver wearing a gold ring in its mouth. Near Vala's camp you see it come up against a stone. From the dark water Leik's song comes back in a woman's voice.
+      -> effects: flags: [th_mask; th_feast_done; th_met], people: [id: toste, bond: 6]
+
+======================================================================
+SCENE th_willow: The River Keeps the Bass
+adult: False, where: [river], season: [any], time: [day], needs: flags: [th_to_river], not_flags: [th_willow_done; th_end], min_age: 0, start: reed
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: steinvor, name: Steinvor, gender: woman, age: 29, role: Ferry keeper. She uses the fewest words possible.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.
+
+[step reed] 
+Under a willow on the island a man whistles into a reed. The river whistles back a little lower. He cuts a sliver off the reed, tries again and nods when the notes meet.
+"Toste Fjallsmed," he says without turning. "Unless you have spent all that time hunting someone else. In which case I can offer you a warm turnip."
+A round bronze brooch holds his heavy fur cloak clear of the mud. He has tucked his dark blond hair behind his ears to hear better. Across the water Embla stands in a boat beside Steinvor. Both women are waving their arms. Something under the boat waves back.
+  * Count the hands in the water   (roll: stat: PER, dc: 12)
+    goes well: Every wave from a living hand brings an answer from a grey one below. You see a long net dragging under the hull. A pale wrist comes up tangled in the mesh. Steinvor points down and shouts over the water. "That is my father's ring."
+      -> effects: xp: 15, next: net
+    goes wrong: You wave back at what looks like a sailor swimming beside the hull. Steinvor calls you a fool and throws a reed towards the bank. Toste taps a note on his knee. "If you know a high one, now would be a very good time."
+      -> effects: renown: -1, next: song
+  * Ask Toste what tune he is trying
+    then: He hands you a reed of your own. "The river keeps the low part. I have to keep the high one or the dead come up for air." His next note goes thin. A head rises under the hanging leaves with its hair full of weed.
+      -> effects: xp: 5, next: song
+  * Haul the boat in by the mooring line   (roll: stat: STR, dc: 12)
+    goes well: You pull until the rope cuts a groove in the bank. Embla gets a foot on dry land and throws a boat hook towards you. The shape under the boat pulls back. The ferry swings sideways and a silver ring knocks hard on the hull.
+      -> effects: xp: 15, next: net
+    goes wrong: A jerk takes you off your feet. You catch the willow trunk and come up with a mouthful of brown leaves. Toste keeps playing. When the notes meet the rope goes slack for a breath. A voice in the water starts asking for the next verse.
+      -> effects: hp: -3, next: song
+
+[step net] 
+Steinvor says her father sank a net across the river to stop people stealing a crossing. The rope has held long after his death. His hand points to a knot under the stern.
+  * Ease the knot loose with the boat hook   (roll: stat: DEX, dc: 12)
+    goes well: The loop opens. A grey hand reaches through the mesh and drops a stone weight onto the bank. Steinvor looks at the marks on it. "I cut my name there before I could hold a knife properly." The hand beckons her towards the stern.
+      -> effects: moral: mercy: 2, next: father
+    goes wrong: The hook drives through the mesh and sticks under the planks. A grey hand closes on your wrist until your fingers let go. The pole sinks into deep water. A little rain of silver falls across the grass in front of your knees.
+      -> effects: hp: -2, next: price
+  * Ask Steinvor why her father points at her   (roll: stat: WIS, dc: 12)
+    goes well: You see her hand close round the knife at her belt. "I gave him the net. I thought it would keep the boat safe." She sets the knife on the rail and the dead hand opens below it. Toste plays a little lower.
+      -> effects: people: [id: steinvor, bond: 8], next: father
+    goes wrong: You ask if she helped him bind the dead. She lets go of the line and gives you a look colder than the water. Embla takes her place. A grey arm climbs over the rail and drops a fistful of coins into your lap.
+      -> effects: people: [id: steinvor, bond: -5], next: price
+  * Lay a ferry token in the hand   (req: flags: [th_cave_token])
+    then: The carved reed fits against a mark on the dead man's ring. His fingers curl round it and a long sigh lifts the hanging leaves. Steinvor says, "I made those when he could still teach me." She leans down to meet the open hand.
+      -> effects: xp: 15, next: father
+  * Give the dead man room to pull
+    then: You push the boat back against the current. The rope goes slack. A pale arm slides up the wet boards and the fingers close round the knot. Steinvor kneels at the edge. "He used to let me do that bit."
+      -> effects: xp: 10, next: father
+
+[step song] 
+The head in the water sings your grandmother's rhyme up to the word "skin". Where the last line should come, a mouthful of ferry money rattles out. Embla calls for something to hold the tune.
+  * Play until the boat reaches shore   (roll: stat: CON, dc: 12)
+    goes well: You take the high note while Toste catches his breath. The dead man turns his head towards your reed. His eyes are the same pale colour as Steinvor's. She jumps out beside you as the keel grounds. "Father. I kept the boat. Look at me."
+      -> effects: xp: 15, next: father
+    goes wrong: You hold the note until the whole bank turns black before your eyes. When you sit up a grey face is grinning inches from your nose. Silver pours over your knees. The last coin slips down the neck of your tunic.
+      -> effects: hp: -2, next: price
+  * Sing the verse from the inn   (req: flags: [th_ladle_done])
+    then: You sing of salt and a torn sleeve, working the words round the tune until they fit. A grey hand rises with a piece of torn cloth full of silver. Toste tilts his head. "That was a dearer tune than I expected."
+      -> effects: xp: 10, next: price
+  * Ask Embla to give the low note to her fiddle
+    then: Embla sets the instrument against her shoulder. At the first long stroke the whole boat trembles. A grey face turns towards Steinvor and she sits down on the wet boards. "I have been paying other people to sing for him. I could never get through it."
+      -> effects: people: [id: embla, bond: 8], next: father
+  * Beat the missing line out on the side of the boat
+    then: The coins bounce on the boards in time with your hand. The head goes under. In the sudden quiet you hear the soft sound of more coins sliding along the river bed. Steinvor lifts her feet clear of the rising water.
+      -> effects: xp: 10, next: price
+
+[step father] 
+Steinvor's father touches his daughter's cheek. The net rises behind him full of pale faces. "I kept the crossing," he says. "Who keeps it for them?" Toste lowers his reed and waits for your answer.
+  * Give the dead the old right of passage   (roll: stat: HIS, dc: 12)
+    goes well: You speak the welcome for a boat with empty seats. Grey hands loosen from the mesh. The old man steps up into the ferry and Steinvor takes the oar. At Vala's camp that evening you and Toste can still hear her singing on the far bank.
+      -> effects: flags: [th_passage; th_willow_done; th_met], moral: honor: 2
+    goes wrong: You give the words that bind a host to pay every guest's fare. The coins pull hard at your belt until you empty the pouch into the water. The net sinks. At Vala's camp Toste divides his supper with you down to the very last pea.
+      -> effects: flags: [th_passage_cost; th_willow_done; th_met], silver: -6
+  * Ask Steinvor to take her father home   (roll: stat: CHA, dc: 12)
+    goes well: She calls him by his old name. The crowd in the net lifts him into the boat. Steinvor puts the steering oar across his knees. On the walk to Vala's camp Toste whistles her father's tune. The river lets him keep the low part this time.
+      -> effects: flags: [th_passage; th_willow_done; th_met], people: [id: steinvor, bond: 12]
+    goes wrong: She shakes her head. "I have spent my life carrying what he left." She cuts the net and turns away as the faces go under. You walk beside her all the way to Vala's camp. Toste carries her oar without speaking until she asks for it back.
+      -> effects: flags: [th_silent; th_willow_done; th_met], people: [id: steinvor, bond: -6]
+  * Give the boat hook to the waiting hands
+    then: They pass it from hand to hand until the last grey figure catches a root and hauls the whole net to shore. By sundown only a long wet rope remains. Toste rolls it up to dry at Vala's camp. Every coil holds the shape of a hand.
+      -> effects: flags: [th_hook; th_willow_done; th_met], moral: mercy: 1
+
+[step price] 
+Silver lies in the wet grass. Each piece carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.
+  * Match the coins to the mouths   (roll: stat: INT, dc: 12)
+    goes well: You fit the coins into gaps in a row of teeth cut into the rail. The net parts at every knot. Steinvor picks up a loose coin with a milk tooth mark. Later at Vala's fire Toste carves a little box for her to keep it in.
+      -> effects: flags: [th_passage; th_willow_done; th_met], xp: 20
+    goes wrong: The last coin has no place. A cold hand closes on your ankle and holds until you kneel in the water and give it back. On the way to Vala's camp you lean on Toste at every bend. Blue finger marks stay through the night.
+      -> effects: flags: [th_silent; th_willow_done; th_met], hp: -3
+  * Drag the silver out beyond the net   (roll: stat: STR, dc: 12)
+    goes well: You haul the cloth of coins across the mud. The grey hands follow through the mesh and leave it hanging empty under the boat. Toste offers you the warm turnip on the path to Vala's camp. It has been in his belt pouch all afternoon.
+      -> effects: flags: [th_hook; th_willow_done; th_met], moral: courage: 2
+    goes wrong: The cloth tears. The current catches you among the falling coins and drags you under the stern. You climb out over the backs of the dead. At Vala's camp Toste brings you dry wool. A silver piece drops from your hair into the fire.
+      -> effects: flags: [th_fee; th_willow_done; th_met], hp: -2
+  * Leave the money for Steinvor to decide
+    then: She takes the cloth and drops it into the open mouths of the river. The arms fold away under the surface. Embla plays the walk home to Vala's camp. Toste follows a few steps behind you trying to get the tune right on his reed.
+      -> effects: flags: [th_river_gift; th_willow_done; th_met], people: [id: steinvor, bond: 10]
+
+=== END OF FILE tostehunt-5.txt

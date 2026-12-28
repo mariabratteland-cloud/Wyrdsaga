@@ -1,0 +1,241 @@
+WYRDSAGA: STORIES. Love, file 1 of 4
+
+======================================================================
+SCENE blue_ears: Blue Ears
+adult: True, where: [market], season: [spring], time: [day], needs: not_flags: [blue_ears_done], min_age: 18, start: dye
+People: id: rim, gender: match, age: 39, role: Market dyer. Speaks in questions with very long pauses.
+
+[step dye] 
+Rain drives you under the awning of a cloth stall at the edge of the spring market. A broad person with a gap between the front teeth is tying up a bale of blue wool. The tips of both ears are blue too.
+"Before you ask," says {rim.name}, "the vat is deeper than it looks."
+A drop of rain slides off the awning onto {rim.his} nose. {rim.He} makes no move to wipe it away. Instead {rim.he} gives you a long look across the wool.
+"Do you come here often? Take your time. I have been trying to ask you that since the ground was hard."
+  * Follow {rim.his} glance   (roll: stat: PER, dc: 12)
+    goes well: Your eyes meet in the bright side of a brass bowl. Behind you the rain has stopped. {rim.name} reaches up and shakes a little more water off the roof. "Terrible weather," {rim.he} says. {rim.He} wants you to stay under the awning a little longer.
+      -> effects: people: [id: rim, bond: 5], next: awning
+    goes wrong: You turn to see who stands behind you and step straight out into the lane. A trader across the way calls out that the answer is taking rather long. {rim.name} comes out laughing. Your neighbours have heard the question too.
+      -> effects: renown: -1, next: lane
+  * Answer with a riddle   (roll: stat: INT, dc: 12)
+    goes well: You ask what comes to market empty and goes home full without buying a thing. "My ears," says {rim.name} after a long pause. "If you walk with me and tell me everything." {rim.He} offers you a walk through the busy lane.
+      -> effects: people: [id: rim, bond: 6], next: lane
+    goes wrong: The answer slips into the question before you can stop it. {rim.name} waits a little while in case more is coming. "I can forget that if you can forget the ears." You have a chance to start again in private.
+      -> effects: people: [id: rim, bond: -2], next: awning
+  * Say you have time until the next shower
+    then: The dyer gives the sky a careful look. "Wind from the west. Best make good use of it." {rim.He} lets the front of the awning down and pulls up a stool. You have a quiet place to talk out of the wind.
+      -> effects: xp: 5, next: awning
+  * Ask whether the blue wool weighs what the trader claims   (req: flags: [fair_weights])
+    then: {rim.name} brings out a pair of scales. "I saw you catch that cloth seller with the hollow weight. I hoped you would come over and catch me too." {rim.He} puts a flower on the pan. You have an open invitation to flirt by the scales.
+      -> effects: people: [id: rim, bond: 6], next: awning
+
+[step awning] 
+{rim.name} sets a scrap of blue wool on your knee. "I make this colour for people who can pay. I keep the ends for people I like." A whole basket of ends stands by {rim.his} foot.
+  * Ask how long the basket took to fill   (roll: stat: WIS, dc: 12)
+    goes well: The oldest scraps are faded almost white. "Since I first saw you," {rim.he} says. You offer your hand. {rim.He} takes it and rubs a blue thumb over your palm. You agree to meet at the dye house after the next market.
+      -> effects: romance: rim, flags: [rim_invited; blue_ears_done], people: [id: rim, bond: 12]
+    goes wrong: You ask too lightly. "A great many sweethearts. All very short," says {rim.name}. {rim.He} puts the scrap back with the others and lifts the awning. You leave with an invitation to buy wool at the usual price next time. The little basket stays firmly shut.
+      -> effects: people: [id: rim, bond: -5], flags: [rim_shy; blue_ears_done]
+  * Braid a pair of wrist ties   (roll: stat: DEX, dc: 12)
+    goes well: You twist the scraps into matching cords. {rim.name} holds out a wrist and ties yours in turn. "May I kiss you?" You say yes and {rim.his} lips brush yours, warm and quick. You arrange a meeting at the dye house.
+      -> effects: romance: rim, flags: [rim_invited; blue_ears_done], people: [id: rim, bond: 10]
+    goes wrong: The loose ends pull tight into a lump that looks rather like a dead mouse. {rim.name} gives it ears and puts it by the scales. "It needs a name by morning." Your failed gift gives you a reason to come back as friends.
+      -> effects: flags: [rim_knots; blue_ears_done], people: [id: rim, bond: 4]
+  * Say you only want friendship
+    then: {rim.name} sits very still for a moment. "Then you should have the good stuff." {rim.He} takes a length of strong grey yarn from under the stool. "For mending socks. Friends tell you when they notice." You part as friends with warm work ahead.
+      -> effects: flags: [rim_friend; blue_ears_done], people: [id: rim, bond: 6]
+
+[step lane] 
+{rim.name} stops beside a stone that buyers lift to show off their strength. "Every spring I come here to watch people make fools of themselves. Would you like company?"
+  * Lift the stone together   (roll: stat: STR, dc: 12)
+    goes well: You get your hands under the stone together and stand up laughing. {rim.name} asks to stay close after you set it down. You nod and {rim.he} kisses your cheek in full view of the stalls. You agree to meet at the dye house.
+      -> effects: flags: [rim_invited; blue_ears_done], romance: rim, people: [id: rim, bond: 12]
+    goes wrong: The stone stays put. Your boots slide apart and {rim.name} sits down in a basket of onions. A trader declares the stone unbeaten for another spring. {rim.name} offers you a place beside {rim.him}. The market has found a new pair of fools to cheer.
+      -> effects: renown: -2, flags: [rim_team; blue_ears_done]
+  * Keep a straight face through the boasting   (roll: stat: CON, dc: 12)
+    goes well: You listen without a smile while {rim.name} claims to have lifted the hill behind the market. At last {rim.he} breaks into helpless laughter. "Come to the dye house. I have a smaller hill there." You have an invitation to see {rim.him} alone.
+      -> effects: flags: [rim_invited; blue_ears_done], people: [id: rim, bond: 8]
+    goes wrong: You laugh just as a passing farmer claims the stone is lighter than last year. The farmer takes it badly and calls for witnesses. {rim.name} spends the afternoon settling the matter. Your walk ends before either of you can suggest another meeting.
+      -> effects: flags: [rim_blush; blue_ears_done], renown: -1
+  * Invite {rim.him} to share a meal instead
+    then: You find a dry bench and divide a hot onion cake. {rim.name} eats the burnt edge first. "I was hoping you would ask. I missed breakfast practising that question." Before you leave you agree to meet again at the dye house.
+      -> effects: flags: [rim_invited; blue_ears_done], people: [id: rim, bond: 9]
+
+======================================================================
+SCENE room_for_a_chair: Room for a Chair
+adult: True, where: [coast], season: [summer], time: [day], needs: not_flags: [room_for_a_chair_done], min_age: 18, start: nets
+People: id: ask, gender: match, age: 44, role: Net maker. Speaks in short, careful promises.; id: vigla, name: Vigla, gender: woman, age: 58, role: Elder cousin. Counts everything aloud.
+
+[step nets] 
+You find {ask.name} on the shore under a fishing net spread wide to dry. {ask.He} sits on a little stool with a bone needle in {ask.his} hand. A grey streak runs through the hair above {ask.his} ear. You have seen that streak bent over your torn nets for most of the summer.
+This morning a new stool stands beside {ask.him}. Someone has cut your mark into the seat.
+"I want to court you," says {ask.name}. "I thought we could start sitting down."
+Up in the net shed a cousin called Vigla counts floats aloud. Vigla has counted the same row often enough to know it by heart.
+  * Ask about the custom of marked seats   (roll: stat: HIS, dc: 12)
+    goes well: In this bay a seat with a mark gives a worker a voice in the shed. You ask if the family knows about yours. {ask.name} turns towards the open door. "Vigla knows. The whole bay will know by supper." Your courtship has a family witness.
+      -> effects: people: [id: ask, bond: 5], next: shed
+    goes wrong: You name a custom from the wrong side of the bay. Vigla calls out that you have just claimed a seat among the people who clean fish. {ask.name} leads you down towards the tide pools. Your first answer has become a family joke.
+      -> effects: renown: -1, next: tide
+  * Speak clearly enough for Vigla to hear   (roll: stat: CHA, dc: 12)
+    goes well: You say that an offer made on such a fine stool deserves a hearing. Vigla sticks her head out and invites you both inside. {ask.name} picks up the stools with a wide grin. The family welcomes you to talk about courting.
+      -> effects: people: [id: ask, bond: 7], next: shed
+    goes wrong: The wind carries only the word "offer" into the shed. Vigla calls back a price for the whole summer catch. {ask.name} turns red to the neck and heads for the water. You can discuss the offer away from the family.
+      -> effects: people: [id: ask, bond: -3], next: tide
+  * Take the stool down to the tide pools
+    then: You carry the seat over the wet stones. {ask.name} follows with a bundle of net for each of you. "I can talk better with my hands busy." Behind you the counting grows faint. You have the length of the beach to yourselves.
+      -> effects: people: [id: ask, bond: 4], next: tide
+  * Ask about the safe channel you found for Gro   (req: flags: [safe_channel])
+    then: You trace the way past the sandbar with a finger in the sand. Vigla comes running out to see how Gro got through. "A useful guest at last." The cousin takes your stool inside. You have a welcome at the family table.
+      -> effects: people: [id: ask, bond: 8], next: shed
+
+[step shed] 
+Vigla sets a wooden bowl between you. "Put in what you bring to this house." {ask.name} lays down the net needle. "I asked for a walk and a talk," {ask.he} says quietly. "This is going fast."
+  * Find out what Vigla fears   (roll: stat: WIS, dc: 12)
+    goes well: Vigla keeps touching a bare patch on the wall where tools once hung. The last person who courted a cousin took them when the match fell through. You leave the bowl empty. Vigla gives you the yard to discuss what belongs to whom.
+      -> effects: people: [id: ask, bond: 8], next: yard
+    goes wrong: You ask whether Vigla fears losing a good worker. The cousin takes it as a request for work and puts a net across your shoulders. {ask.name} bites back a reply. You must finish a task before you can speak in private.
+      -> effects: people: [id: ask, bond: -3], next: work
+  * Show what you can do with a loaded net   (roll: stat: STR, dc: 12)
+    goes well: You shoulder a wet net and carry it up the ladder to the drying rail. Vigla counts every step aloud. {ask.name} starts laughing halfway up the ladder behind you. You have earned an offer to work alongside the family this season.
+      -> effects: renown: 2, next: work
+    goes wrong: The wet net pulls you down onto the stool. A leg gives way and Vigla adds the cost to the count. {ask.name} brings the broken seat out into the yard. You have a little time together while the family finishes laughing.
+      -> effects: renown: -2, next: yard
+  * Tell Vigla your answer belongs to {ask.name}
+    then: Vigla looks into the empty bowl. "A modest catch." {ask.name} takes the needle back and holds the door open for you. In the yard the smell of hot tar hangs over everything. You can give your answer without the family listening.
+      -> effects: moral: honor: 2, next: yard
+
+[step tide] 
+A little crab walks over {ask.his} boot. "Last time I sat here with someone, I promised to leave the bay. I went as far as the headland and came back. I want to stay this time."
+  * Look for the old path to the headland   (roll: stat: PER, dc: 12)
+    goes well: You spot a narrow line of bare stone above the weed. {ask.name} follows your gaze. "Would you walk that far with me?" The tide is still low enough to cross on foot. You can see the place where the last courtship ended.
+      -> effects: xp: 10, next: point
+    goes wrong: You miss the narrow track and point at a sheep trail ending in deep mud. {ask.name} gathers the nets and leads you back towards the drying rail. The tide covers the lower path behind you. Your walk ends at the work yard.
+      -> effects: people: [id: ask, bond: -2], next: work
+  * Mend a row of holes together   (roll: stat: DEX, dc: 12)
+    goes well: Your fingers pass the needle back and forth through the torn edge. After a while {ask.name} stops reaching for the next loop before you finish. "I could get used to that." You have found a way to work at the same pace.
+      -> effects: people: [id: ask, bond: 8], next: work
+    goes wrong: You catch the net on the stool and open a fresh hole. {ask.name} rolls the work up with a long sigh. "Come on. The headland is harder to break." Your lesson ends early and you take the path up the shore.
+      -> effects: people: [id: ask, bond: -2], next: point
+  * Decline the courtship and finish the work
+    then: {ask.name} sets the needle down until {ask.his} hands stop shaking. "Thank you for telling me here. Vigla would have counted the tears." You finish the torn edge in quiet company. {ask.He} takes back the marked stool and keeps you as a customer.
+      -> effects: flags: [ask_refused; room_for_a_chair_done], people: [id: ask, bond: 5]
+
+[step yard] 
+{ask.name} leans against the warm wall. "Vigla wants a worker. I want someone who comes looking for me when the work is done. What would you come for?"
+  * Tell {ask.him} exactly what first caught your eye   (roll: stat: CHA, dc: 12)
+    goes well: You describe the grey streak and the way it lifts when {ask.he} looks up. "All summer I tried to smooth it down." {ask.He} asks for a kiss. You agree and kiss beside the open door. You and {ask.name} begin a courtship as lovers.
+      -> effects: romance: ask, flags: [ask_lovers; room_for_a_chair_done], people: [id: ask, bond: 15]
+    goes wrong: Your praise of those strong hands sounds very like a list of useful tools. {ask.name} holds them up and looks at the palms. "I have work enough." {ask.He} goes back inside alone. Your chance to court {ask.him} ends at the shed door.
+      -> effects: flags: [ask_pride; room_for_a_chair_done], people: [id: ask, bond: -4]
+  * Wait through the long silence without filling it   (roll: stat: CON, dc: 12)
+    goes well: A whole net dries on the rail before {ask.name} speaks again. "I can stand a silence like that." You hold out your hand and {ask.he} takes it with a little sigh. You agree to be lovers and keep your work separate.
+      -> effects: romance: ask, flags: [ask_lovers; room_for_a_chair_done], people: [id: ask, bond: 12]
+    goes wrong: The heat drives you into the shade before an answer comes. {ask.name} takes the move for a farewell and calls Vigla out to help with the floats. You lose the quiet moment. The offer stays open but you leave without an agreement.
+      -> effects: flags: [ask_wait; room_for_a_chair_done], people: [id: ask, bond: -2]
+  * Say you want a share of the work alone
+    then: {ask.name} looks away towards the floats. "Then I will give you the same wage as anyone else." Vigla comes out with a bowl of hot fish for the new hand. You gain a place in the shed as a worker and nothing more.
+      -> effects: flags: [ask_refused; ask_work; room_for_a_chair_done]
+
+[step work] 
+At the rail {ask.name} offers you a choice of tools. "If we work together I will try to keep my hands on the net." A smile gets through. "Some days I may need reminding."
+  * Plan a fair division of the catch   (roll: stat: INT, dc: 12)
+    goes well: You divide the work by days at sea and days ashore. {ask.name} adds a day with both needles put away. You accept and {ask.he} kisses your open palm with your leave. You begin a courtship with time set aside for each other.
+      -> effects: flags: [ask_lovers; room_for_a_chair_done], romance: ask, people: [id: ask, bond: 12]
+    goes wrong: Your shares leave nothing for replacing old nets. Vigla spots the gap before you finish and takes the tools back. {ask.name} stays to argue while you wait outside. The family refuses the bargain and the offer of courtship goes unanswered.
+      -> effects: flags: [ask_business; room_for_a_chair_done], people: [id: ask, bond: -5]
+  * Offer a small courting gift in the local way   (roll: stat: HIS, dc: 12)
+    goes well: You tie a loose knot in a scrap of red cord and offer the ends. {ask.name} draws it tight and ties it round {ask.his} wrist. "Yes. Even on working days." You share a gentle kiss and leave the shore as lovers.
+      -> effects: romance: ask, flags: [ask_lovers; room_for_a_chair_done], people: [id: ask, bond: 12]
+    goes wrong: You offer the knot used between fishing partners. {ask.name} shows you the difference with a rueful smile. "Perhaps we should see how we do in a boat first." {ask.He} invites you out at dawn. You have a fishing partner for now.
+      -> effects: flags: [ask_friend; room_for_a_chair_done], people: [id: ask, bond: 4]
+  * Leave the tools and ask for a walk as lovers
+    then: {ask.name} sets every tool down with great care. "I was hoping we could start today." You walk along the beach with your fingers linked until the lamps come out in the houses. Your courtship begins with a whole evening away from work.
+      -> effects: flags: [ask_lovers; room_for_a_chair_done], romance: ask, people: [id: ask, bond: 10]
+
+[step point] 
+From the headland you can see every roof in the bay. {ask.name} points out a little house beside the shed. "Mine. Before you say anything, the roof leaks and the door bites."
+  * Scramble up to see the other side   (roll: stat: STR, dc: 12)
+    goes well: You climb the last ledge and offer a hand. {ask.name} joins you above a sheltered garden hidden behind the house. You ask for a kiss and hear a warm yes. By the time you climb down you have agreed to court each other.
+      -> effects: flags: [ask_lovers; room_for_a_chair_done], romance: ask, people: [id: ask, bond: 12]
+    goes wrong: The ledge crumbles and your climb sends stones down onto the path. {ask.name} steps away from the edge. "Always a little farther. I know that road." {ask.He} takes the low path home. The thought of another restless lover ends the courtship here.
+      -> effects: flags: [ask_distance; room_for_a_chair_done], people: [id: ask, bond: -3]
+  * Read {ask.his} face at the mention of home   (roll: stat: WIS, dc: 12)
+    goes well: {ask.He} watches the little house even while talking about the door. You say that staying can take courage too. {ask.name} presses a cheek to your offered hand. You agree to be lovers without asking {ask.him} to leave the bay for you.
+      -> effects: flags: [ask_lovers; room_for_a_chair_done], romance: ask, people: [id: ask, bond: 14]
+    goes wrong: You offer to repair the door. {ask.name} looks at you for a long time. "I can do that. I was asking if you could live near it." The tide cuts the walk short. You go home with the question still between you.
+      -> effects: flags: [ask_wait; room_for_a_chair_done], people: [id: ask, bond: -3]
+  * Admit you cannot promise to stay
+    then: {ask.name} nods at the far shore. "I wish I had said that much back then." On the walk down {ask.he} points out every patch of loose stone. You return the little stool at the shed. You part with no promises to break.
+      -> effects: flags: [ask_refused; room_for_a_chair_done], moral: honor: 2
+
+======================================================================
+SCENE a_missing_beat: A Missing Beat
+adult: True, where: [hall], season: [autumn], time: [night], needs: not_flags: [a_missing_beat_done], min_age: 18, start: ring
+People: id: lind, gender: match, age: 32, role: Drummer. Speaks to the beat, even in a quarrel.
+
+[step ring] 
+Every time the dancers turn, the drum misses a beat. You can see the trouble from the end of the bench. The drummer looks at you just before it happens.
+{lind.name} has a crooked nose and the best coat in the hall. There is a fresh patch of soup on the front. {lind.He} has been trying to hide it under the drum for most of the evening.
+At last {lind.he} puts the drum down and walks across the open floor. The dancers keep turning to the sound of their own boots.
+"Will you dance with me? I seem to have lost the use of my hands."
+  * Join the ring on the turn   (roll: stat: DEX, dc: 12)
+    goes well: You catch the step between a stamp and a turn. {lind.name} slips into the space beside you. A row of shoulders closes behind you and the whole floor begins to shake. You and {lind.name} have the middle of the ring to yourselves.
+      -> effects: people: [id: lind, bond: 6], next: ringdance
+    goes wrong: You turn the wrong way and the ring folds round you. {lind.name} helps untangle a long sleeve from a belt buckle. By the time you are free the dancers have closed ranks. You end up beside the abandoned drum together.
+      -> effects: renown: -1, next: bench
+  * Find the beat hidden in the steps   (roll: stat: INT, dc: 12)
+    goes well: The boots fall in a pattern that leaves a space just where the drummer stopped. You tap it out on the bench. {lind.name} sits beside you with a look of pure delight. You have discovered a tune you can play together.
+      -> effects: xp: 10, next: bench
+    goes wrong: You start to clap too early. The nearest dancers take it as a call to change places. {lind.name} gives a short yelp as the crowd sweeps you both along. You have to learn the dance in the middle of the ring.
+      -> effects: people: [id: lind, bond: -2], next: ringdance
+  * Ask for a slow dance away from the crowd
+    then: {lind.name} looks down at the patch of soup. "Good. It was beginning to spread." {lind.He} leads you to the far door where the boards are smooth and the music comes through the wall. You have space for a slower dance outside.
+      -> effects: people: [id: lind, bond: 5], next: door
+
+[step ringdance] 
+The ring turns faster. {lind.name} laughs so hard that tears run down {lind.his} cheeks. "I have played for them for years. I had no idea I was this cruel."
+  * Keep dancing until the ring breaks   (roll: stat: CON, dc: 15)
+    goes well: The last pair gives up and drops onto a bench. {lind.name} holds both hands out to you. "Stay with me after the music?" You say yes and share a breathless kiss while the floor still shakes. You leave the dance as lovers.
+      -> effects: romance: lind, flags: [lind_lovers; a_missing_beat_done], people: [id: lind, bond: 15]
+    goes wrong: Your breath runs short before the next turn. A dancer calls for a stool and another calls for a cart. {lind.name} leads you out through the far door to cool off. You lose the floor but gain a little privacy.
+      -> effects: renown: -2, next: door
+  * Lift {lind.him} through the last turn with permission   (roll: stat: STR, dc: 12)
+    goes well: {lind.name} gives you a firm nod and jumps on the beat. You turn together above a roar of boots. Back on the boards {lind.he} asks for a kiss and you agree. The whole hall sees the beginning of your love affair.
+      -> effects: romance: lind, flags: [lind_lovers; a_missing_beat_done], people: [id: lind, bond: 12]
+    goes wrong: The heavy coat catches on your belt. You both come down sitting and the soup leaves a mark on your shirt too. {lind.name} gets up without laughing this time. You go outside together to free the buckle away from watching eyes.
+      -> effects: people: [id: lind, bond: -3], next: door
+  * Bow and let another partner take your place
+    then: You bow low enough to make {lind.name} grin again. A waiting dancer steps into your place and takes up the turn. When the drum starts again the beat stays steady. You and the drummer share a dance to remember as friends.
+      -> effects: flags: [lind_dance_friend; a_missing_beat_done], people: [id: lind, bond: 6]
+
+[step bench] 
+{lind.name} gives you a stick. "If you take the drum I can ask someone to dance. I mean you. There is a small fault in this plan."
+  * Call for a dance to the sound of voices   (roll: stat: CHA, dc: 12)
+    goes well: The benches take up your tune. {lind.name} lays the sticks across the drum and dances with you until the singing fades. You ask to kiss {lind.him}. "Yes. And tomorrow too, please." Your dance ends with a kiss and a promise to meet as lovers.
+      -> effects: flags: [lind_lovers; a_missing_beat_done], romance: lind, people: [id: lind, bond: 12]
+    goes wrong: The room takes up an old rowing song. Everyone sits down to pull at imaginary oars. {lind.name} stares at the seated crew and starts beating time. Your dance has become a fine voyage. You finish the evening playing music together instead.
+      -> effects: renown: -2, flags: [lind_duet; a_missing_beat_done]
+  * Recall a dance done sitting down   (roll: stat: HIS, dc: 12)
+    goes well: You show {lind.him} the old hand dance from the islands. Palms meet and part until {lind.he} asks if yours might stay a little longer. You lace your fingers together and talk quietly. Before the hall empties you agree to become lovers.
+      -> effects: flags: [lind_lovers; a_missing_beat_done], romance: lind, people: [id: lind, bond: 10]
+    goes wrong: You remember the pattern used to teach counting at a loom. {lind.name} follows along until you reach the part about missing threads. "I have learnt a trade tonight." {lind.He} offers you a lesson in drumming in return. You gain a teacher and a friend.
+      -> effects: flags: [lind_teacher; a_missing_beat_done], people: [id: lind, bond: 5]
+  * Play while {lind.he} dances with the others
+    then: You strike the drum and {lind.name} walks into the ring without a partner. Soon the dancers follow every turn of that fine coat. When the music ends {lind.he} bows to you alone. You give the drummer a whole dance without having to keep time.
+      -> effects: flags: [lind_free; a_missing_beat_done], people: [id: lind, bond: 8]
+
+[step door] 
+Outside, {lind.name} opens the coat to show a clean patch on the lining. "I wore this to catch your eye. Did it work?" Warm light spills through the cracks in the wall.
+  * Notice where {lind.his} eyes settle   (roll: stat: PER, dc: 12)
+    goes well: {lind.His} eyes go to your mouth and back again. You ask in plain words and {lind.he} says yes before you finish asking. The kiss lasts until someone inside tries the door. You agree to meet again as lovers after the next dance.
+      -> effects: romance: lind, flags: [lind_lovers; a_missing_beat_done], people: [id: lind, bond: 12]
+    goes wrong: You follow {lind.his} gaze to the soup on the fine coat and start searching for a clean cloth to offer. "There goes my courage," says {lind.name} softly. {lind.He} goes inside to play. The chance for a private answer slips away.
+      -> effects: flags: [lind_blush; a_missing_beat_done], people: [id: lind, bond: -2]
+  * Ask why tonight matters so much   (roll: stat: WIS, dc: 12)
+    goes well: {lind.name} smooths the patch over and over. "I go home alone after every dance. I wanted someone to wait for me." You offer to wait and {lind.he} rests against your shoulder. You begin a courtship with a promise to walk home together.
+      -> effects: romance: lind, flags: [lind_lovers; a_missing_beat_done], people: [id: lind, bond: 15]
+    goes wrong: The question comes out louder than you mean. A face appears in a crack in the wall. {lind.name} pulls the coat shut right up to the chin. "Some other night." You give {lind.him} space and the rest of the dance passes apart.
+      -> effects: flags: [lind_space; a_missing_beat_done], people: [id: lind, bond: -4]
+  * Say yes to a dance and nothing more
+    then: {lind.name} nods and offers a hand at a proper distance. The dance is slow enough for you to hear a mouse moving in the thatch. When the last note dies {lind.he} bows. You go back inside with a new friend.
+      -> effects: flags: [lind_friend; a_missing_beat_done], people: [id: lind, bond: 6]
+
+=== END OF FILE love-1.txt

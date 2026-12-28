@@ -1,0 +1,500 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 1 of 26
+
+--- talks / yusuf
+p:
+  id: yusuf
+  name: Yusuf Longroad
+  gender: man
+  age: 41
+  being: human
+  role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
+  wish: Run the best alehouse north of the sea.
+  flaw: Counts everything twice.
+  pic: a5_4
+where: [at: hall]
+greet:
+  1:
+    text: Yusuf is counting barrels. He counts them, looks unhappy and counts them again. "Seven," he says to you. "Yesterday there were eight. A barrel does not go for a walk."
+    needs: not_flags: [q_barrel]
+  2:
+    text: Yusuf is standing behind the long table, rubbing a cup that is already clean. "No news of my barrel?" he asks. "I am not worried. I have only been awake since midnight."
+    needs: flags: [q_barrel], not_flags: [ho_barrel_done]
+  3:
+    text: Yusuf lights up when he sees you. "The house's friend!" he calls. "Eight barrels! I have counted them three times today, purely for pleasure."
+    needs: flags: [ho_barrel_done]
+  4:
+    text: The hall is full tonight, and Yusuf is everywhere at once. He puts a cup in front of you before you have sat down. "Talk quickly," he says. "I have forty thirsty people and only two hands."
+    needs: part: evening, flags: [ho_barrel_done]
+more: Yusuf fills a cup for the next guest without spilling a drop. "Was there anything else?"
+topics:
+  1:
+    id: yu1
+    t: Ask about the missing barrel
+    text: "It was the good ale," says Yusuf and lowers his voice. "The one for the spring feast. At sunset it stood by the back door. At sunrise there was only a wet ring on the ground. I do not want to accuse anybody. But a barrel is heavy. Somebody strong has been here."
+      He leans over the table. "Will you ask around? Old Njal by the harbour never sleeps. And talk to Alva. She sees more than she tells me. If you find it, you will not pay for a meal in this house until the leaves fall."
+    repeat: False
+    needs: not_flags: [q_barrel]
+    effects: flags: [q_barrel], people: [id: yusuf, bond: 5], xp: 10
+  2:
+    id: yu2
+    t: Ask how he ended up in Alder Bay
+    text: "I was only going to stay for one night," says Yusuf. "I had pepper, silk and cinnamon from beyond Miklagard, and I was on my way home. Then I tasted the cook's fish soup. It was the worst soup I had ever eaten." He puts a hand on his heart. "I could not leave those poor people alone with it."
+      "So I went into the kitchen, and showed her what pepper is. That was nine winters ago. She still says that she does not like it. She uses half a sack a year."
+    repeat: False
+    effects: people: [id: yusuf, bond: 6]
+  3:
+    id: yu3
+    t: Buy a hot meal (2 silver)
+    text: He puts down a bowl that smells of pepper and butter, and stands there until you have tasted it. "Well?" You cannot answer. Your mouth is full. "That is the best answer," says Yusuf, and he goes away very pleased.
+    repeat: True
+    needs: silver: 2, not_flags: [ho_barrel_done]
+    effects: silver: -2, hp: 5
+  4:
+    id: yu4
+    t: Eat for free, as he promised
+    text: "Sit, sit!" says Yusuf. He gives you the corner seat by the fire and the biggest bowl. When you try to pay, he looks at the silver as if you had put a frog on the table.
+    repeat: True
+    needs: flags: [ho_barrel_done]
+    effects: hp: 5
+  5:
+    id: yu5
+    t: Buy food to take home (2 silver)
+    text: Yusuf wraps bread, cheese and a piece of smoked lamb in a cloth. He looks at it, thinks and puts in an onion. "For health," he says.
+    repeat: True
+    needs: silver: 2
+    effects: silver: -2, food: 3
+  6:
+    id: yu6
+    t: Ask him about Toste
+    text: "Him?" says Yusuf. "He pays with songs, and he washes his own bowl. I have had jarls here who did not wash themselves." He thinks for a moment. "But here is a strange thing. My grandfather used to tell me about a singer from the north, who came to Baghdad with the fur traders. He had a crooked nose, and he made the guards at the gate laugh until they let him in for free."
+      He shrugs. "There must be many crooked noses in the north."
+    repeat: False
+    needs: flags: [ta_first_bench_done]
+    effects: people: [id: yusuf, bond: 4], xp: 5
+  7:
+    id: yu7
+    t: Tell him that you are getting married
+    text: Yusuf drops the cup. It is the first time that anybody in Alder Bay has seen it happen. "Here!" he says. "It has to be here! I will do the lamb with cinnamon. No, wait, half of them will think that it is poison. I will do it anyway!" He has already started to count on his fingers.
+    repeat: False
+    needs: flags: [ho_engaged], not_flags: [ho_married]
+    effects: people: [id: yusuf, bond: 8]
+  8:
+    id: yu8
+    t: Tell him about the child
+    text: "What is the name?" he asks. You tell him. He says it slowly, as if he was tasting it. Then he goes into the back room, and is gone for a long time. When he comes out, his eyes are red, and he gives you a tiny cup made of silver.
+      "My mother gave me one like it," he says. "I have been carrying this one with me for twenty years. I thought that I was going to need it myself. But it ought to be used."
+    repeat: False
+    needs: flags: [ho_family]
+    effects: people: [id: yusuf, bond: 12], gear_add: [A tiny silver cup, from Yusuf]
+  9:
+    id: yu9
+    t: Flirt with him a little
+    text: "This is the best soup I have ever tasted," you say, and you look at him and not at the bowl. Yusuf stops rubbing the cup. "Is that so?" he says. "And if I tell you that the cook made it?" "Then I shall have to come back until you have made one," you say.
+      He laughs, and then he smooths his beard. For the rest of the evening you get the good spoon.
+    repeat: False
+    needs: bond: yusuf: 10, not_flags: [ho_engaged; ho_married; ta_engaged], heart: man
+    effects: flags: [ho_flirt_yusuf], people: [id: yusuf, bond: 8]
+  10:
+    id: yu10
+    t: Ask him if anybody has noticed anything
+    text: "Nobody," says Yusuf. "I have been very careful." At the next table four people lift their cups to you. The cook winks. "I may have been singing in the kitchen," says Yusuf.
+    repeat: False
+    needs: flags: [ho_night_yusuf]
+    effects: people: [id: yusuf, bond: 5]
+
+--- talks / alva
+p:
+  id: alva
+  name: Alva
+  gender: woman
+  age: 24
+  being: human
+  role: Barmaid in the hall. Carries nine cups at once and forgets nothing.
+  wish: See something other than the inside of a cup.
+  flaw: Cannot keep a straight face.
+  pic: a9_3
+where: [at: hall]
+greet:
+  1:
+    text: Alva comes past with nine cups in her hands and one on her head. "Do not make me laugh," she says. "I beg you." You have not said anything yet. She is already starting to shake.
+  2:
+    text: Alva is sitting on an empty barrel with her shoes off. When she sees you, she moves over to make room. "Quick," she says, "before Yusuf sees that I am sitting."
+    needs: bond: alva: 10
+  3:
+    text: Alva has a flower behind her ear. It is a bit crushed, as if somebody has sat on it first. She touches it all the time, to feel if it is still there. "Hello, you," she says, and smiles from ear to ear.
+    needs: flags: [ho_ubbe_told]
+  4:
+    text: Alva is carrying six cups, and Ubbe is walking behind her with a broom, for safety. "My husband," says Alva, and she rolls her eyes and blushes at the same time.
+    needs: flags: [ho_au2]
+more: Alva wipes the table with her sleeve. "Anything more? I have got until that man over there wakes up."
+topics:
+  1:
+    id: al1
+    t: Ask if she knows anything about the barrel
+    text: "I have not touched it," she says, very fast. Then she looks over her shoulder. "But something strange is going on. Every morning there are flowers on the back step. For me, I think. And every time something is broken. On the first day it was the step. On the second day it was the bucket. On the third day the door handle had come off, and was lying next to the flowers, with a small note scratched on a piece of wood: SORRY."
+      She bites her lip so as not to laugh. "And the last time, the barrel was gone."
+    repeat: False
+    needs: flags: [q_barrel]
+    effects: facts: [alva_flowers], people: [id: alva, bond: 5], xp: 10
+  2:
+    id: al2
+    t: Ask what she would do if she could do anything
+    text: "Go away," she says at once. Then she thinks about it. "No. Go away and come back. I want to see one single place where nobody knows what my father was called. And then I want to come home and brag about it to everybody."
+      She looks at the door as if there was a road right behind it. "Ylva has promised to take me with her on her ship one day. She says that somebody has to keep track of the cups."
+    repeat: False
+    effects: people: [id: alva, bond: 7]
+  3:
+    id: al3
+    t: Ask what people are saying in the hall
+    text: "That Torgrim has bought a new axe and does not know why. That Grelod has declared war on your goat. That Rurik up on the hill can knit." She lowers her voice. "And that you walk around and talk to everybody. They like it. They pretend that they do not, but they have started to comb their hair."
+    repeat: False
+    effects: people: [id: alva, bond: 5]
+  4:
+    id: al4
+    t: Tell her a joke while she is carrying the cups
+    text: You tell her the one about the goat and the goði. She holds out for a long time. Then a small sound comes out of her nose, and nine cups go in nine directions. For a moment everybody in the hall is completely silent.
+      "WORTH IT!" shouts Alva from the floor. Yusuf puts your name on a list.
+    repeat: False
+    needs: bond: alva: 10
+    effects: people: [id: alva, bond: 8]
+  5:
+    id: al5
+    t: Ask her how things are going with Ubbe
+    text: She hides her face in her apron. "He came to walk with me yesterday. He fell into the well," she says. "I pulled him up. Then I fell in myself. We sat down there and talked for an hour before anybody found us." She looks up, quite red. "It was the best evening of my life."
+    repeat: False
+    needs: flags: [ho_ubbe_told]
+    effects: people: [id: alva, bond: 6]
+  6:
+    id: al6
+    t: Ask her what she thinks of Toste
+    text: "He never lets me carry the heavy things," says Alva. "And he asks what I think of his songs, and then he waits for the answer. Do you know how rare that is?" She gives you a sharp little look. "When you come in, he stops playing. Only for one breath. Everybody has noticed it except the two of you."
+    repeat: False
+    needs: flags: [ta_first_bench_done], not_flags: [ta_first_kiss; ho_married], path: Love
+    effects: people: [id: toste, bond: 3]
+  7:
+    id: al7
+    t: Flirt with her a little
+    text: "You have foam on your nose," you say. "Have I?" says Alva. She does not wipe it off. She leans over the table. "What are you going to do about it?" You wipe it off with your thumb, slowly. Behind her, three men have stopped drinking to watch.
+      "Hm," says Alva and smiles. "I must remember to spill more often."
+    repeat: False
+    needs: bond: alva: 10, not_flags: [ho_ubbe_told; ho_engaged; ho_married; ta_engaged], heart: woman
+    effects: flags: [ho_flirt_alva], people: [id: alva, bond: 8]
+  8:
+    id: al8
+    t: Ask her if she slept well
+    text: "Like a log," says Alva. "A log with hay in its ears." She puts a cup down in front of you without your having asked for it. There is a heart drawn in the foam. It could also be a turnip. "It is a turnip," she says, but her ears are pink.
+    repeat: False
+    needs: flags: [ho_night_alva]
+    effects: people: [id: alva, bond: 5]
+
+--- talks / grelod
+p:
+  id: grelod
+  name: Grelod Greenhand
+  gender: woman
+  age: 48
+  being: human
+  role: Sells cabbage, onions and peas from her own farm.
+  wish: Win one argument against the goat.
+  flaw: Talks to her vegetables.
+  pic: a4_2
+where: [at: well, part: day]
+greet:
+  1:
+    text: Grelod has put up her stall beside the well: cabbages, onions, peas and leeks in straight rows. There is a big bite missing from the biggest cabbage. "YOUR goat," she says, before you have opened your mouth.
+  2:
+    text: "Good morning," says Grelod. She is not saying it to you. She is saying it to an onion. Then she sees you. "He has been a little low lately," she explains.
+    needs: bond: grelod: 8
+  3:
+    text: Grelod is wrapped in three shawls, and selling dried peas and sauerkraut from a barrel. "Buy something," she says, "or stand on that side and keep the wind off me."
+    needs: season: winter
+more: Grelod turns a cabbage around, so that its good side faces you. "And what else?"
+topics:
+  1:
+    id: gr1
+    t: Buy vegetables (1 silver)
+    text: She chooses them for you herself, with care, and says goodbye to each one. "Not too much salt on that one," she says. "It is sensitive."
+    repeat: True
+    needs: silver: 1
+    effects: silver: -1, food: 2
+  2:
+    id: gr2
+    t: Say that you are sorry about the goat
+    text: "Sorry," says Grelod. "She opened the gate. She OPENED it. With her mouth. And then she closed it behind her!" She leans in close. "I am not angry," she whispers. "I am frightened."
+      Together you tie the gate shut with a sailor's knot. When you walk away, you see the goat standing behind the well. She is looking at the knot, and she looks interested.
+    repeat: False
+    effects: people: [id: grelod, bond: 10]
+  3:
+    id: gr3
+    t: Ask her what she knows about the people here
+    text: "I know what they eat," says Grelod, "and that is the same thing. Torgrim buys one onion, always one, since the boy drowned. Before that he bought two. Oddveig buys leeks every other day, when the little girl is with her, because the child likes to use them as swords. And Rurik buys nothing at all. He leaves a cheese on my step at night, and thinks that I do not know who it is."
+    repeat: False
+    effects: facts: [torgrim_son], people: [id: grelod, bond: 5], xp: 5
+  4:
+    id: gr4
+    t: Ask her what grows best in this earth
+    text: "Patience," says Grelod. Then she gives you a small bag of peas. "Put these along the south wall," she says. "Talk to them in the morning. You can say what you like, but do not lie. They notice."
+    repeat: False
+    needs: bond: grelod: 8
+    effects: people: [id: grelod, bond: 6], food: 1
+
+--- talks / njal
+p:
+  id: njal
+  name: Njal Herringbeard
+  gender: man
+  age: 68
+  being: human
+  role: Sells fish by the harbour. Sees everything that happens at night.
+  wish: Catch the big one that got away.
+  flaw: The big one grows every time he tells about it.
+  pic: a5_1
+where: [at: harbour]
+greet:
+  1:
+    text: Old Njal is sitting on an upturned boat, cleaning herring. There are fish scales in his beard. "Yesterday I had him," he says instead of hello. "The big one. This long." He stretches out his arms as far as he can.
+  2: text: "This long," says Njal when he sees you. He has now got hold of an oar, to be able to show how long it was., needs: bond: njal: 8
+  3: text: Njal is sitting alone with a lantern, looking out over the black water. "I sleep badly," he says. "But then I see more. Sit down.", needs: part: evening
+more: Njal throws a fish head to the gulls. "Well?" he says. "Ask away. The fish is not going to ask me anything."
+topics:
+  1:
+    id: nj1
+    t: Buy fish (1 silver)
+    text: He gives you three herring, and one that is "mostly herring". You decide not to ask.
+    repeat: True
+    needs: silver: 1
+    effects: silver: -1, food: 2
+  2:
+    id: nj2
+    t: Ask if he saw anybody with a barrel
+    text: "I saw the barrel," says Njal. "In the middle of the night. It rolled past, down there, all by itself. I thought that now I must stop drinking." He scratches his beard. "But behind the barrel there was a boy, running after it and whispering 'stop, stop, please stop'. It went towards the smithy. There was a crash. And then somebody said a word that I have not heard since I was in the army of the king of the Danes."
+    repeat: False
+    needs: flags: [q_barrel]
+    effects: facts: [barrel_night], people: [id: njal, bond: 5], xp: 10
+  3:
+    id: nj3
+    t: Ask him about the big one that got away
+    text: "It has eyes like two moons," says Njal. "It came up beside the boat, and looked at me. For a long, long time. I had the spear in my hand. And I thought: You are old, too. You are only trying to get home."
+      He looks down at his hands. "So I put down the spear. But I cannot tell them that in the hall, can I? So I say that it got away."
+    repeat: False
+    needs: bond: njal: 4
+    effects: people: [id: njal, bond: 12], xp: 10
+  4:
+    id: nj4
+    t: Ask him about Ylva and the sea
+    text: "That girl reads the water better than I do," says Njal. "I have seen her out there in the fog, with a ship that does not exist." He winks at you. "I have not seen anything. If Torgrim asks, I am blind in both eyes."
+    repeat: False
+    needs: flags: [ho_ylva1_done]
+    effects: people: [id: ylva, bond: 3; id: njal, bond: 3]
+  5:
+    id: nj5
+    t: Ask how old Toste really is
+    text: Njal goes on cleaning his fish for a while. "When I was seven, I fell off the pier," he says. "A man jumped in after me. He had a fiddle on his back, and he held it up above the water with one hand and me with the other. He had a crooked nose."
+      He rinses the knife. "I asked Toste about it. He said that I must have been a very heavy child, since he could still feel it in his arm. And then he laughed and talked about something else."
+    repeat: False
+    needs: flags: [ta_ash_tree_done]
+    effects: xp: 10, people: [id: njal, bond: 4]
+  6:
+    id: nj6
+    t: Ask him what he does out there at night
+    text: Njal looks over his shoulder before he answers. "I row out to the island when the moon is full," he says. "But never any further than that. There is a flat rock out there, the outermost one. When I was twenty, I rowed past it at the full moon, and there was somebody singing on it. Many of them. And there were seal skins hanging on the stones, as clothes hang outside a house when people have gone swimming."
+      He is quiet for a while. "I rowed home," says Njal. "I did not dare to stay. I have thought about it every full moon for forty-eight years. I am too old to row that far alone now." He looks at you. "But if there were two of us?"
+      You agree to meet him here by the harbour, on the evening of the next full moon.
+    repeat: False
+    needs: bond: njal: 8
+    effects: people: [id: njal, bond: 8], flags: [q_moon]
+
+--- talks / hroar
+p:
+  id: hroar
+  name: Hroar Blacktongue
+  gender: man
+  age: 46
+  being: human
+  role: The smith. Swears at iron and is kind to people.
+  wish: Teach his son the trade.
+  flaw: Shouts first and thinks afterwards.
+  pic: a1_1
+where: [at: well, part: day]
+greet:
+  1:
+    text: Hroar the smith stands in the open door of the smithy and shouts at a piece of iron. He calls it things that you have never heard before. Then he sees you, and his face becomes quite mild. "Good day to you, my friend," he says.
+  2: text: There is a loud crash from the smithy. Hroar closes his eyes. "That was the shelf," he says calmly. "He was going to dust it.", needs: bond: hroar: 5
+more: Hroar lays the hammer over his shoulder. "What more can I do for you?"
+topics:
+  1:
+    id: hr1
+    t: Ask him about his son
+    text: "Ubbe has got hands like two hams and a heart like a loaf of fresh bread," says Hroar. "He can lift the anvil. The trouble is that he then drops it." He looks towards the smithy and lowers his voice, and that is something he almost never does.
+      "He does not sleep at night. He comes home at sunrise with flowers in his hair and scratches on his arms. I think that he is either in love or bewitched. I have asked him. He fell off the chair."
+    repeat: False
+    needs: not_flags: [ho_barrel_done]
+    effects: facts: [ubbe_nights], people: [id: hroar, bond: 6], xp: 5
+  2:
+    id: hr2
+    t: Ask him to look at your knife (1 silver)
+    text: He holds the knife up to the light and swears at it for some time. Then he sharpens it until it can cut a hair that falls on it. "There," he says. "Now it is a knife. Before, it was a spoon with ideas."
+    repeat: False
+    needs: silver: 1
+    effects: silver: -1, gear_add: [A very sharp knife], people: [id: hroar, bond: 4]
+  3:
+    id: hr3
+    t: Ask how he learned to swear like that
+    text: "From my mother," says Hroar with deep respect. "She was the smith here before me. She could make a horseshoe turn red without a fire."
+    repeat: False
+    effects: people: [id: hroar, bond: 6]
+  4:
+    id: hr4
+    t: Thank him for the hammer at the wedding
+    text: Hroar pats the hammer in his belt. "I have hung it over the door," he says. "No, I mean that I am going to. I have to use it first. But after that I shall hang it up." He clears his throat. "Nobody has ever called my hammer holy before. I have stopped swearing at it."
+    repeat: False
+    needs: flags: [ho_smith_hammer]
+    effects: people: [id: hroar, bond: 8]
+
+--- talks / ubbe
+p:
+  id: ubbe
+  name: Ubbe
+  gender: man
+  age: 20
+  being: human
+  role: The smith's son. Strong, kind and terribly clumsy.
+  wish: Do one thing right while somebody is looking.
+  flaw: Runs away when he blushes.
+  pic: a4_4
+where: [at: well]
+greet:
+  1:
+    text: The smith's son is carrying two buckets of water. When he sees you, he tries to wave. That is how it happens. "It is all right," says Ubbe from the ground. "I was already wet."
+  2:
+    text: Ubbe is standing behind the smithy, looking at half a barrel. When he hears you, he quickly sits down on it. "What barrel?" he says. You have not said anything about a barrel.
+    needs: flags: [q_barrel], not_flags: [ho_barrel_done]
+  3:
+    text: Ubbe is whistling. He walks straight past a rake without stepping on it. Then he turns around to look at the rake, proudly, and walks into the wall.
+    needs: flags: [ho_ubbe_told]
+more: Ubbe wrings the water out of his sleeve. "Can I help you with something? Something that cannot break?"
+topics:
+  1:
+    id: ub1
+    t: Ask him what he is best at
+    text: He thinks for so long that you are starting to worry. "I can hold things," he says at last. "If somebody else says when I have to let go." You ask him to hold your bread while you tie your shoe. He holds it with both hands, as if it was a bird.
+      When you take it back, it is quite whole. He looks at it, and then at you, and grows at least a hand taller.
+    repeat: False
+    effects: people: [id: ubbe, bond: 10]
+  2:
+    id: ub2
+    t: Ask him about the flowers in his hair
+    text: "What flowers?" says Ubbe. He puts his hand to his head and finds one. He looks at it in horror. Then he eats it. "I was hungry," he says with his mouth full. His ears are red as fire.
+    repeat: False
+    needs: facts: [ubbe_nights], not_flags: [ho_barrel_done]
+    effects: people: [id: ubbe, bond: 4]
+  3:
+    id: ub3
+    t: Give him some good advice about Alva
+    text: "Do not give her things," you say. "Things break. Ask her about something, and then listen." Ubbe nods, slowly, and moves his lips to remember it. "Ask," he says. "Listen. And if I fall?" "Then laugh," you say. "She is going to do that anyway."
+    repeat: False
+    needs: flags: [ho_ubbe_told]
+    effects: people: [id: ubbe, bond: 8; id: alva, bond: 4]
+
+--- talks / thorolf
+p:
+  id: thorolf
+  name: Thorolf Greycloak
+  gender: man
+  age: 70
+  being: human
+  role: The goði. Leads the offerings to the gods in the grove.
+  wish: Understand one single sign before he dies.
+  flaw: Falls asleep during his own speeches.
+  pic: a3_2
+where: [at: grove]
+greet:
+  1: text: Thorolf the goði is standing under the biggest tree, with his eyes closed and his arms raised. It looks very holy. Then you hear that he is snoring.
+  2: text: "Ah," says Thorolf. "I dreamed that you were coming. Or perhaps I dreamed of a horse. It was somebody with a kind face.", needs: bond: thorolf: 5
+more: The goði strokes his beard and finds a leaf in it. He looks at it for a long time, in case it means something.
+topics:
+  1:
+    id: th1
+    t: Ask what one has to know before a wedding
+    text: "There are three things," says Thorolf. "First, there is the race. Do not wear new shoes. Then there is the hammer, which is laid in the lap, so that Thor will protect the home. I look after it myself, so nothing can go wrong there." He pats his pocket. He pats his other pocket.
+      "And the third thing?" you ask. "Eat something first," says the goði. "I always speak for longer than I had planned."
+    repeat: False
+    needs: not_flags: [ho_wedding_done]
+    effects: people: [id: thorolf, bond: 5], xp: 5
+  2:
+    id: th2
+    t: Ask him if the gods answer
+    text: He sits down on a root and becomes serious. "I have asked them something every day for forty years," he says. "Once a raven came. It stole my bread." He smiles. "I have thought about it a lot. I was a proud man, and I was fat. Perhaps that was the answer."
+    repeat: False
+    effects: people: [id: thorolf, bond: 8]
+  3:
+    id: th3
+    t: Lay down some food for the gods (1 food)
+    text: You lay the bread at the foot of the tree. Thorolf says some old words over it. The wind goes through the leaves, all at once, although it is quite still everywhere else.
+      "Oh," says the goði in a small voice. He looks forty years younger. "Did you hear that?"
+    repeat: False
+    needs: food: 1
+    effects: food: -1, people: [id: thorolf, bond: 8], xp: 15
+
+--- talks / bergny
+p:
+  id: bergny
+  name: Bergny
+  gender: woman
+  age: 57
+  being: human
+  role: Your aunt. Short on patience and never wrong about soup.
+  wish: See you happy before she dies.
+  flaw: Says out loud what others only think.
+  pic: a7_3
+  aka: [your aunt=Bergny; Your aunt=Bergny]
+where: [at: home]
+greet:
+  1: text: Your aunt is stirring the soup. "Wipe your feet," she says without turning around.
+  2: text: Your aunt is humming while she kneads the dough. When she sees you, she stops at once and tries to look strict., needs: bond: bergny: 25
+  3:
+    text: Your aunt is sewing something white. She hides it behind her back when you come in. "It is a sack," she says. It has lace on it.
+    needs: flags: [ho_engaged], not_flags: [ho_married]
+  4:
+    text: Your aunt is rocking the cradle with one foot and stirring the soup with her hand. She has never looked happier. "Sssh," she says to you. You were not making any noise.
+    needs: flags: [ho_family]
+more: Bergny tastes the soup, and puts in more salt. "Go on. I can listen and cook at the same time."
+topics:
+  1:
+    id: be1
+    t: Ask her for advice about love
+    text: "Look at how they treat somebody they do not need anything from," says Bergny. "A thrall. A dog. An old woman who walks slowly. Everybody is nice to the one they want." She points at you with the spoon. "And never marry anybody who does not laugh when they fall over."
+    repeat: False
+    effects: people: [id: bergny, bond: 5]
+  2:
+    id: be2
+    t: Ask her what she thinks of Ylva
+    text: "She is like a storm with an axe," says Bergny. "I like her. She will be away half of the year, and when she is at home, there will be tar on my tablecloth." She stirs for a while. "But she would swim home to you. That kind does."
+    repeat: False
+    needs: flags: [ho_ylva1_done]
+    effects: people: [id: bergny, bond: 3]
+  3:
+    id: be3
+    t: Ask her what she thinks of Rurik
+    text: "People are afraid of him," says Bergny. "I was, too. Then I met him in the forest one day. He was carrying a fox with a broken leg, and he was telling it off for not looking where it was going." She smiles down into the pot. "He is good. But he does not know it, and you will have to tell him every day."
+    repeat: False
+    needs: flags: [ho_rurik1_done]
+    effects: people: [id: bergny, bond: 3]
+  4:
+    id: be4
+    t: Ask her what she thinks of Toste
+    text: Your aunt puts down the spoon. That does not happen often. "He has mended my gate, my stool and my best pot," she says. "I have looked for something wrong with him for weeks. All I can find is that he looks so sad when he thinks that nobody is watching. And that he stops looking like that when you walk in."
+      She picks up the spoon again. "And that nose," she adds.
+    repeat: False
+    needs: flags: [ta_ash_tree_done], path: Love
+    effects: people: [id: bergny, bond: 3; id: toste, bond: 2]
+  5:
+    id: be5
+    t: Ask her who used to sit on the eight chairs
+    text: She points with the spoon, one chair at a time. Her father, her mother, two brothers, aunt Asa, and a hired man who was called Bjorn and ate like three. "That one was your mother's," she says. "She used to rock on it. I told her a thousand times not to. Look at the marks on the floor."
+      You look. There are two small, deep dents. Your aunt has scrubbed that floor every week for more than twenty years, and she has scrubbed around them.
+    repeat: False
+    needs: bond: bergny: 20
+    effects: people: [id: bergny, bond: 12], xp: 10
+
+=== END OF FILE hearth-people-1.txt

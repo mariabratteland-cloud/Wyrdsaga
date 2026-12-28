@@ -1,0 +1,189 @@
+WYRDSAGA: STORIES. The man no curse can touch, file 4 of 8
+
+======================================================================
+SCENE th_game: The Hunt Changes Hands
+adult: False, where: [road; village], season: [any], time: [day], needs: flags: [th_price_done], not_flags: [th_game_done; th_end], min_age: 0, start: tent
+People: id: leik, name: Leik, gender: man, age: 27, role: Travelling actor. He gives orders to his own knees.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.; id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She counts breaths under her voice.
+
+[step tent] 
+Under a roof of red sailcloth an actor called Leik plays a man looking for Toste Fjallsmed. He puts his head in a flour sack and asks the flour if it has seen anybody.
+Embla looks up from the audience and points straight at you. "There. Ask the person who started it."
+Leik pulls the sack off. "He knows about you now. He made me do the bit with the flour twice. Then he asked if you were enjoying the hunt. I said I doubted it."
+He gives you a plait of grass tied in a square knot. Inside it lies a little wooden tongue with a word carved on each side. TURN. AGAIN.
+  * Undo the braid without breaking it   (roll: stat: DEX, dc: 12)
+    goes well: The blades fall into a line across your palm. Some are rushes from the river and others are the tough grass that grows on burial mounds. Leik taps a finger to his lips and whistles a phrase that turns back on itself.
+      -> effects: xp: 10, next: grass
+    goes wrong: The braid snaps and the wooden tongue shoots into the flour sack. Leik fishes it out to another round of applause. He offers to sell the sound of your name to the highest bidder. Bard actually lifts a piece of silver.
+      -> effects: renown: -2, next: actor
+  * Ask what Leik told him about you   (roll: stat: WIS, dc: 12)
+    goes well: Leik glances at Bard. "I told him you had come to sell his secret. Bard paid me to say it. Toste asked what I meant to charge for a secret I had not heard." The guide starts walking backwards towards the tent rope.
+      -> effects: people: [id: leik, bond: 8], next: actor
+    goes wrong: Leik says you sound exactly like the old priest and goes back to the flour sack. Bard tugs the braid out of your hand and breaks it open. Half the grass blows away. A long rush catches under your belt before he can take it.
+      -> effects: people: [id: bard, bond: -4], next: grass
+  * Tell Embla you saw him at her shed   (req: flags: [th_seen_fiddle])
+    then: You describe his work on the little bridges. Embla hums and puts a finger under Leik's chin. "Better tell the truth. Our hunter has seen the fellow close enough to know his hands." Leik spits flour into the grass and looks at Bard.
+      -> effects: people: [id: embla, bond: 8], next: actor
+  * Turn the tongue over until Leik stops you
+    then: Leik watches the wood turn. On each turn he taps his heel. Embla begins to hum in time with him. The grass knot comes loose in your hand. From the far side of the ridge a clear high note answers her.
+      -> effects: xp: 10, next: grass
+
+[step actor] 
+Bard sells tokens of split wood for a feast beyond the ridge. He swears the fiddler will be there. Leik knows a road through the burial ground. A healer called Vala waits for a cart to carry bandages that way.
+  * Compare the wooden tongue with Bard's tokens   (roll: stat: INT, dc: 12)
+    goes well: The tongue fits between the cut halves of an old feast token. Turn it over and the words make a little face with the tongue sticking out. Embla laughs. "He paid for you already. Bard has been selling you your own seat."
+      -> effects: xp: 15, next: tickets
+    goes wrong: You hand over silver for a token cut from a broken barrel. The door keeper throws it back at you. By the time you find Bard's seat it is empty. Vala points uphill to the burial mound. A man in his coat just passed her cart.
+      -> effects: silver: -4, next: hill
+  * Offer Leik the speaking part in your account   (roll: stat: CHA, dc: 12)
+    goes well: He fills his chest. "The road through the dead is dry today. He took it to warn Vala's people about robbers. If you come that way I can show you where he practised his whistle." The last sentence comes out in his own voice.
+      -> effects: people: [id: leik, bond: 12], next: hill
+    goes wrong: Leik asks to be paid by the word. By the time he reaches the verb Bard has taken a piece of silver from your hand for a seat at supper. Embla holds a hot coal over the token. A second mark appears under the soot.
+      -> effects: silver: -4, next: tickets
+  * Help Vala get the bandages onto the cart
+    then: The cart holds more blankets than linen. Vala explains that a band of sick travellers has gone missing on the high ground. She shows you a strip of birch wood cut into a little tongue. "Your fiddler says to make a noise if we need him."
+      -> effects: moral: mercy: 2, next: hill
+
+[step grass] 
+Embla knows the tune. She sings Toste's new words. "Where a dead man keeps his hat, where a river eats a stone, I have put a whistle there. You must bring your own." A whistle answers from the hill and another from the ferry.
+  * Listen for a human breath   (roll: stat: PER, dc: 12)
+    goes well: The note from the hill never breaks. The note from the river goes flat halfway through and ends in a fit of coughing. Embla puts her tools away. "That end of the tune ought to be familiar. He has been trying it since winter."
+      -> effects: xp: 15, next: water
+    goes wrong: You climb towards the clearest sound until a thorn catches your face. A reed sticks up through a hole in a stone and whistles without a mouth. Below it Vala comes up the track with a cart. She points to fresh tracks beside the mound.
+      -> effects: hp: -1, next: hill
+  * Carry the ferry pole from the ash   (req: flags: [th_iron])
+    then: The pole is light again. You set it across your shoulders and feel the hollow wood hum to the tune from the river. Embla takes hold of the far end. Between you the pole sings all the way down to the fork in the road.
+      -> effects: moral: courage: 2, next: water
+  * Find the dead man's hat
+    then: A round stone cap sits on the burial mound above the tent. A reed whistles under it in the wind. Vala has stopped her cart beside the stone. Someone has tied a fresh plait of grass to the shaft with the same square knot.
+      -> effects: xp: 5, next: hill
+  * Ask Embla to hold the note while you walk downhill
+    then: The whistle on the ridge dies as soon as the wind turns. The one below goes on a little longer than Embla can sing. You walk down together past a stone worn so thin that daylight comes through the middle of it.
+      -> effects: xp: 10, next: water
+
+[step tickets] 
+The hidden mark admits the bearer to a seat at the players' table. Leik offers you his place in the cart instead. The wheels are already turning.
+  * Catch the cart before it reaches the slope   (roll: stat: STR, dc: 12)
+    goes well: You get a grip on the high side and pull yourself in among the costumes. Leik hands you a wooden tongue the size of a shovel. "You can be the mouth of the law." The cart turns down the road where the last light lies.
+      -> effects: flags: [th_to_road; th_game_done], xp: 15
+    goes wrong: Your grip tears a strip from the side and you land in a muddy rut. Leik waves a pair of false arms at you until the bend takes him away. The feast token is still in your hand. Above the ridge the horns call people in to supper.
+      -> effects: flags: [th_to_feast; th_game_done], hp: -2
+  * Take your seat under your own name
+    then: Bard asks what name to give the door keeper. You speak loudly enough for the people already going up the steps. Someone inside strikes a low string and a voice answers, "I have heard of this one. Keep an eye on the flour."
+      -> effects: flags: [th_to_feast; th_game_done], moral: honor: 1
+  * Follow a cry for help instead of the music
+    then: The cry comes again from the high bog. Vala has lost a wheel in the soft ground and a row of little lamps is sinking beyond her. You give the feast token to a hungry stranger. When you look back the last cart is gone.
+      -> effects: flags: [th_to_lost; th_game_done], moral: mercy: 2
+
+[step hill] 
+A torn cloak lies by the road. A dark drop falls from the grass knot. Vala hears steel striking stone up on the ridge. Far below, lamps move in a line across the bog.
+  * Push through the thorns towards the steel   (roll: stat: CON, dc: 12)
+    goes well: You get through with strips of wool hanging from every thorn behind you. A man runs down the path with an empty knife sheath at his belt. Beyond him a familiar voice says, "I would come down to meet you. Part of me has other ideas."
+      -> effects: flags: [th_to_wound; th_game_done], moral: courage: 2
+    goes wrong: Your strength gives out below the ridge. By the time you crawl back to the road the sound of steel has moved away. A passing wagon takes you aboard. The driver says a fiddler turned the robbers off with a loud account of arriving spears.
+      -> effects: flags: [th_to_road; th_game_done], hp: -3
+  * Go to the lamps in the bog
+    then: You run down towards the lights with Vala. A trail of wooden tongues leads the other way along the ridge. The last light in the bog goes out and a voice far below the turf starts counting the people still able to stand.
+      -> effects: flags: [th_to_lost; th_game_done], moral: mercy: 2
+  * Take the healer's short path to the wounded
+    then: Vala gives you linen and points up a sheep track. "Call if he cannot walk. I must get those lamps out of the bog." Just below the crown of the hill a boot heel has dug a long furrow in the gravel. The whistling stops.
+      -> effects: flags: [th_to_wound; th_game_done], moral: honor: 1
+
+[step water] 
+The ford splits round a long island. A branch carries the sound of a fiddle along the water. The other runs close beneath a road where somebody has drawn a tongue in the dust.
+  * Read the current before crossing   (roll: stat: INT, dc: 12)
+    goes well: The eddy turns the branch round and sends it upstream. You cross above the bend, where the stones stand high and dry. Under a willow a man with thin braids whistles into the hollow end of a reed. He has his back to you.
+      -> effects: flags: [th_to_river; th_game_done], xp: 10
+    goes wrong: The current sweeps your feet away and rolls you onto a shoal. By the time your clothes stop dripping the willow bank is empty. A dry cloak hangs on a mile of thorn along the road. Somebody has whistled a dog back from the bend.
+      -> effects: flags: [th_to_road; th_game_done], hp: -2
+  * Follow the song without getting wet
+    then: You climb the bank to a hall built over a stream. The sound comes straight up through the floor. A serving man opens the side door and looks at the tongue in your hand. "We have a place for you behind the drums. Mind the hole."
+      -> effects: flags: [th_to_feast; th_game_done], xp: 5
+  * Take the river path that runs below the willow
+    then: Your boots sink in mud to the ankles. A fisherman above you calls to somebody on the island to put the kettle back on. The whistle stops at once. A little curl of steam comes through the hanging branches ahead of you.
+      -> effects: flags: [th_to_river; th_game_done], xp: 5
+
+======================================================================
+SCENE th_stitch: A Hole in the Music
+adult: False, where: [mountain; road], season: [any], time: [day], needs: flags: [th_to_wound], not_flags: [th_stitch_done; th_end], min_age: 0, start: ridge
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She counts breaths under her voice.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
+
+[step ridge] 
+Above the last thorn bush a man in a dark tunic sits with his back against a stone. His plain knife lies shut in its sheath. A broken spear shaft holds the edge of his fur cloak down. Blood has soaked through the plaited trim at his thigh.
+"I asked them if they needed help carrying my things," he says. "They took it badly."
+Below the stone Bard lies on his belly with a robber's axe under him. A fiddle bow through his belt has pinned him to a root. He swears he came to help.
+The wounded man nods towards your bundle. "Toste Fjallsmed. I hope that is linen."
+  * Press the linen firmly over the wound   (roll: stat: CON, dc: 12)
+    goes well: He guides your hand to the right place and braces a boot against a rock. For a while he cannot speak. A little colour comes back round his mouth. When he asks you to check the cloth the bleeding has slowed to a dark patch.
+      -> effects: people: [id: toste, bond: 8], next: cloth
+    goes wrong: The sight of so much blood turns the slope sideways. You sit down hard beside Bard while Toste presses the folded cloth into place himself. Bard opens his eyes and whispers, "Get this axe off me before somebody sees the colour of my wrist."
+      -> effects: hp: -1, next: guide
+  * Look at the ground round Bard   (roll: stat: PER, dc: 12)
+    goes well: A set of prints leads from his boots to the place where the robbers waited. A second line leads back at a run. Toste shifts the folded cloak against his leg. "He may have changed his mind. He certainly changed his pace."
+      -> effects: xp: 15, next: guide
+    goes wrong: Your foot comes down on a loose spear shaft and the other end catches your ribs. A stone tumbles off the ridge. Toste catches your sleeve before you follow it. The effort opens the cut again. He takes your hand and puts it on the cloth.
+      -> effects: hp: -2, next: cloth
+  * Ask Toste who struck first
+    then: He points down the track with his chin. "Man with the spear. I sat on the shaft when he missed. A clever idea for as long as it lasted." He keeps the pressure on his leg. "Please find out what that fellow is lying on."
+      -> effects: xp: 5, next: guide
+
+[step guide] 
+Bard has his fist closed round a twist of blue wool. Toste says the robbers wore blue round their wrists. "They were meant to steal a song," Bard shouts. "He was never meant to bleed."
+  * Get Bard to name the buyer   (roll: stat: CHA, dc: 12)
+    goes well: You ask how much anyone would pay for a song they could hear at supper. Bard looks at the blood. "A man who thinks the words will save his life. I told him Toste had a tune against death." He opens his hand and the wool blows free.
+      -> effects: people: [id: bard, bond: -5], next: truth
+    goes wrong: He bites the wool and refuses to speak. You slide the axe away and set him free to help with the wounded man. Vala climbs the last few feet behind you. Bard offers her silver to forget she ever saw him on the ridge.
+      -> effects: people: [id: bard, bond: -6], next: carry
+  * Break the axe shaft before freeing him   (roll: stat: STR, dc: 12)
+    goes well: You brace the axe against the rock and put your weight on it. The wood splits. Toste shows you how to ease the bow out without breaking it. Bard gets up rubbing his belly. You put him on the heavy end of a broken cart shaft.
+      -> effects: moral: courage: 2, next: carry
+    goes wrong: The shaft kicks back and drives the blunt end into your stomach. Bard pulls the axe out and hurls it down the slope. "I was afraid of what I might do with it." Toste looks at him. "That makes a fair crowd of us."
+      -> effects: hp: -2, next: truth
+  * Send Bard down to bring the healer
+    then: You take the axe and let him up. He stumbles downhill shouting Vala's name. Toste watches until the blue strip vanishes among the thorns. "He has an excellent voice when there is nobody to sell anything to." A woman's call comes back from below.
+      -> effects: moral: mercy: 1, next: carry
+
+[step cloth] 
+A little charm has been sewn inside the bandage. The red thread goes dull where it touches his skin. He asks for yarrow from the pouch and a clean strip without stitching.
+  * Bind the linen so he can move   (roll: stat: DEX, dc: 12)
+    goes well: You ease the cloth under his leg and bring the ends round over a pad. He tests the knot and lets his head fall back. "I have had worse. Usually after asking someone to go a little tighter." A cart rattles towards the bend below.
+      -> effects: people: [id: toste, bond: 10], next: carry
+    goes wrong: The knot slips and a fresh line of blood runs over your thumb. Toste holds the pad himself and asks you to wait a little. When he lifts the corner the long cut has already closed at the edges. "I shall still need the yarrow."
+      -> effects: people: [id: toste, bond: -2], next: truth
+  * Ask about the thread going dull
+    then: He picks the charm out of the cloth with a fingernail. "It made a fine show at the last farm. Cured the farmer's blind cow. She went straight for the cabbages." He wraps it for Vala and reaches for the ordinary herbs.
+      -> effects: xp: 10, next: truth
+  * Call Vala and keep the pressure steady
+    then: Vala comes up the bank with a pair of cart shafts and a wide strip of sailcloth. Bard shouts for help from under the root. She turns him loose after taking the axe. "If either of you tries walking away I shall charge for the climb."
+      -> effects: moral: mercy: 2, next: carry
+
+[step truth] 
+Vala arrives and takes the cloth off. She counts a few breaths. "This is healing like a cut from last week." Toste asks for water. "It still hurts like this afternoon."
+  * Ask whether his song could save another life   (roll: stat: WIS, dc: 12)
+    goes well: You tell him of the story Bard has been selling. Toste stops drinking. "I cannot give that man a cure. I can carry him to somebody who knows more than I do." Vala raises an eyebrow at the blood. "You can start by sitting in my cart."
+      -> effects: flags: [th_care; th_confided; th_stitch_done; th_met], people: [id: toste, bond: 12]
+    goes wrong: You ask whether he keeps the tune for friends. His cup hits the stone. "Do you think I would have let my brother die?" He looks down at his hands for a long time. Vala folds the cloth and leaves you to make your apology.
+      -> effects: flags: [th_false_cure; th_stitch_done; th_met], people: [id: toste, bond: -4]
+  * Hand the charm back to Vala and stay to help
+    then: She folds the dull thread into her bag. By sundown the seam on his leg is a narrow pink ridge. He still leans hard on the stick you cut for him. Halfway to the healer's camp he asks if the stars have always been that bright.
+      -> effects: flags: [th_cloth; th_stitch_done; th_met], people: [id: vala, bond: 10]
+  * Tell him your grandmother met him
+    then: You give him the name she used before her hair went white. He sets the cup aside. "She could whistle through an acorn cup. I had to practise till my jaw ached." He tries it on the way down to camp. The sound comes out thin and sweet.
+      -> effects: flags: [th_grand; th_stitch_done; th_met], people: [id: toste, bond: 8]
+
+[step carry] 
+Vala sets out poles for a litter. Toste tries a step and goes white. "I have always been in favour of being carried. I had hoped to have a little more dignity left for the occasion."
+  * Lash the poles for the steep descent   (roll: stat: DEX, dc: 12)
+    goes well: The knots hold even when Bard stumbles on the shale. At the camp Vala sets a fresh pad beside the bandage. When she unwraps the old one she stares. Toste turns his face into the blanket. "Wake me before you decide to start again."
+      -> effects: flags: [th_cloth; th_stitch_done; th_met], people: [id: vala, bond: 8]
+    goes wrong: A knot slips. You take the pole on your shoulder and the weight brings you down hard. Vala makes you rest beside him on the cart. By the time you reach camp his wound has closed. Your shoulder still refuses to lift a cup.
+      -> effects: flags: [th_litter; th_stitch_done; th_met], hp: -2
+  * Make Bard take his fair share   (roll: stat: CHA, dc: 12)
+    goes well: You put the shaft into his hand and remind him of the weight of a purse. He lifts his end and keeps it up all the way down. At the fire Toste offers him the warm end of the blanket. Bard sits on the cold ground beside it.
+      -> effects: flags: [th_bard_work; th_stitch_done; th_met], people: [id: bard, bond: 8]
+    goes wrong: You call him a hired thief in front of the healer. Bard drops his end and runs. The long way down takes till dark. At the camp Toste wakes from a doze and checks the bandage. "There ought to be considerably more of a hole there."
+      -> effects: flags: [th_bard_fled; th_stitch_done; th_met], renown: -1
+  * Wait for the cart to reach level ground
+    then: You sit with him until Vala gets the cart turned. He dozes with his cheek against a rolled cloak. Each time he wakes he asks the name of the person carrying his fiddle. Late that night at camp he says your name correctly in his sleep.
+      -> effects: flags: [th_rest; th_stitch_done; th_met], moral: mercy: 1
+
+=== END OF FILE tostehunt-4.txt

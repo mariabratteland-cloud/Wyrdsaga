@@ -1,0 +1,126 @@
+WYRDSAGA: STORIES. Everyday life, file 5 of 5
+
+======================================================================
+SCENE the_first_wake: The First Wake
+adult: False, where: [coast], season: [spring], time: [day], needs: not_flags: [the_first_wake_done], min_age: 0, start: beach
+People: id: aud, name: Aud, gender: woman, age: 48, role: Shipwright. She speaks in the names of tools.; id: hauk, name: Hauk, gender: man, age: 23, role: Woodcarver. He speaks in a low voice and seldom repeats himself.; id: gro, name: Gro, gender: woman, age: 57, role: Fish trader. She asks what each delay costs.
+
+[step beach] 
+The whole village has come down to the beach to see a new fishing boat go into the water. Children carry round logs to lay under the keel. The cook has brought a pot of fish stew. Even the dogs have clean coats.
+Aud the shipwright hands you a rope and points to a place beside the bow. Gro has bought the boat. She stands in it already with a basket of hooks on her arm.
+You put a hand on the smooth wood. From somewhere underneath comes a man's quiet voice.
+"When she says pull, please don't."
+Aud lifts her arm.
+  * Call a halt loud enough for the whole beach   (roll: stat: CHA, dc: 12)
+    goes well: Your call carries over the cook's welcome. Hands drop from the ropes all along the beach. Aud lowers her arm and sends the children back to the stew. The boat stays on its blocks while you look for the man underneath.
+      -> effects: renown: 2, next: keel
+    goes wrong: The dogs start barking at your shout. Aud mistakes the noise for a cheer and drops her arm. The rope burns your palms as the boat rolls forward. A young man crawls clear with a mallet. Gro is afloat before the crew can stop her.
+      -> effects: hp: -2, next: surf
+  * Jam a log across the track   (roll: stat: STR, dc: 12)
+    goes well: You roll a log across the others and stand back. The bow moves the width of a hand and stops. Aud orders the crew to hold the ropes tight. You have room to crawl under the bow without the boat moving.
+      -> effects: xp: 10, next: keel
+    goes wrong: The log spins out and catches your shin. A young man rolls clear from under the boat with a wooden mallet in his hand. The crew pulls hard before Aud can stop them. The boat goes into the water with Gro still aboard.
+      -> effects: hp: -2, next: surf
+  * Drop down to see who spoke
+    then: A young man lies flat in the sand holding a mallet against the keel. He looks straight at you and asks for a wedge. Aud sees your legs sticking out and stops the crew. You can speak to him under the boat.
+      -> effects: moral: courage: 1, next: keel
+  * Let the rope go and pull the man clear
+    then: You catch a wool sleeve and haul the young man out on his back. His mallet comes with him and lands between your boots. The boat rolls past on the logs. Both of you are safe on the beach as Gro floats away.
+      -> effects: xp: 10, next: surf
+
+[step keel] 
+Hauk the carver shows you a strip of oak under the bow. He has cut the names of every hand who built the boat along it. "Aud wants this planed smooth. I want it where people can see it."
+  * Remove the strip without splitting it   (roll: stat: DEX, dc: 12)
+    goes well: You ease each peg loose with the thin end of a wedge. Hauk catches the strip as it drops. A row of clean little names runs from end to end. You can carry the wood up the beach for the builders to see.
+      -> effects: people: [id: hauk, bond: 8], next: board
+    goes wrong: A peg snaps and the strip splits down the middle. A sharp end cuts your hand. Hauk binds the pieces together with a strip of cloth and carries them up the beach. The builders can still read most of the names on the board.
+      -> effects: hp: -1, next: board
+  * Bring Aud down to read the names   (roll: stat: CHA, dc: 12)
+    goes well: Aud gets down on her elbows and reads the line in silence. Her thumb stops at a name near the end. "My mother. She taught us the curve." She helps Hauk lift the board free. The builders can show their work to the whole beach.
+      -> effects: people: [id: aud, bond: 5], next: board
+    goes wrong: Aud orders you to fetch a plane and starts knocking the strip loose herself. Hauk takes the far end before it hits the sand. He carries it up the beach. Aud has given the builders their board and refuses to hear them out.
+      -> effects: people: [id: aud, bond: -6], next: board
+  * Go straight to Gro with Hauk's claim
+    then: Gro looks over the side of the boat when you call. "Bring it up here so we can all see what I paid for." Hauk works the strip loose and carries it up the beach. The buyer has asked to see the names herself.
+      -> effects: people: [id: hauk, bond: -3], next: board
+  * Make a copy of the names in soft clay
+    then: You press wet clay along the letters in short pieces. Hauk turns the marks round for you on a smooth board and cuts them again in the right order. He takes his copy up the beach. The crew has a record Aud cannot plane away.
+      -> effects: xp: 10, next: board
+
+[step surf] 
+Gro waves both arms in the shallows. Water rises round her ankles. Hauk looks at the mallet in his hand. "The drain hole. I took the plug out to tap it smooth." The plug lies on the beach.
+  * Swim out with the plug   (roll: stat: CON, dc: 12)
+    goes well: You carry the plug in your teeth and catch a rope hanging over the side. Gro hauls you in by the shoulders. Water sloshes over the floorboards as she takes the plug. You reach the leaking boat before it leaves the shallows.
+      -> effects: hp: -1, next: boat
+    goes wrong: Cold water takes your breath and the plug slips out of your mouth. Hauk drags you back to shore while Aud throws a line to Gro. She catches it and ties it fast. The crew can pull her in from the beach.
+      -> effects: hp: -3, next: rope
+  * Cast a line over the bow   (roll: stat: DEX, dc: 12)
+    goes well: The loop drops over the high bow and catches under a wooden peg. Gro takes a turn round the mast to hold it fast. Aud hands the line down the beach. The crew has a rope on the boat before the current can take her.
+      -> effects: xp: 10, next: rope
+    goes wrong: The line lands well short. You pay a man in a little fishing boat to row you out with the plug. Gro leans over the side to pull you aboard. You reach the boat after spending silver meant for a dry crossing.
+      -> effects: silver: -3, next: boat
+  * Send Hauk after a rescue rope
+    then: Hauk drops his mallet and runs into the shallows with a coil over his head. Gro catches the end he throws and makes it fast. Aud calls the builders down to the water. The crew can pull the leaking boat back to shore.
+      -> effects: people: [id: hauk, bond: 5], next: rope
+  * Wade out along the sandbar with the plug
+    then: You follow a pale strip of sand under the water until the boat comes close enough to touch. A shell cuts your heel as you climb over the side. Gro takes the plug from your hand. You are aboard with the piece that stops the leak.
+      -> effects: hp: -1, next: boat
+
+[step board] 
+The builders gather round Hauk's board by the stew pot. The last space is blank. The cook turns the wood over. "Fed you every day since the snow went. Where do I go?"
+  * Fit the missing trades into the space   (roll: stat: INT, dc: 12)
+    goes well: You group the names under a cooking pot, a hammer and a sail. Hauk cuts the little signs in the wood while the cook names everyone who kept the yard fed. The builders hang a record of the whole crew above the yard gate.
+      -> effects: renown: 4, flags: [crew_board; the_first_wake_done]
+    goes wrong: The names reach the end before you get to the people who spun the rope. The cook takes the board away and uses it to serve bread. Hauk gives you the length he needs. You can make a full record on a longer board.
+      -> effects: people: [id: hauk, bond: -4], quests_add: [Find a longer board for the crew], flags: [the_first_wake_done]
+  * Lead a song naming the workers   (roll: stat: CHA, dc: 12)
+    goes well: You sing each name and the crew answers with the work that person did. The cook gets the loudest answer and a request for more stew. Hauk starts the song again from the top. The village learns the builders' names before the boat leaves.
+      -> effects: renown: 5, people: [id: hauk, bond: 12], flags: [the_first_wake_done]
+    goes wrong: You sing the name of a rope maker who left before winter. His replacement throws a wet end of rope across your shoulders. Hauk stops the song and sends you to the rope shed. You can learn the right names there before the feast.
+      -> effects: renown: -2, quests_add: [Learn the rope makers' names], flags: [the_first_wake_done]
+  * Give the blank space to the cook
+    then: Hauk cuts a steaming bowl into the wood and hands the cook his knife to add a name. The cook gives you a spoon with a little boat on the handle. The kitchen gets a place beside the people who shaped the hull.
+      -> effects: gear_add: [Carved stew spoon], people: [id: hauk, bond: 6], flags: [the_first_wake_done]
+  * Carry the board to the yard gate
+    then: You fix the board above the gate where every buyer must walk under it. Aud comes up the beach with a plane, looks at the crowd and puts it down. The names of the builders stay where the whole village can read them.
+      -> effects: people: [id: aud, bond: -8; id: hauk, bond: 10], flags: [the_first_wake_done]
+
+[step boat] 
+Gro drives the plug home with the heel of her shoe. The leak stops. A basket of iron hooks drags at a net caught under the side. Gro points at a dark line of water beyond the sandbar.
+  * Haul the net aboard   (roll: stat: STR, dc: 15)
+    goes well: You lift the wet net across your knees while Gro picks the hooks out of it. A little flat needle of bone falls onto the boards. Gro gives it to you for the work. The boat clears the sandbar with all her fishing gear aboard.
+      -> effects: hp: -1, people: [id: gro, bond: 12], gear_add: [Bone net needle], flags: [the_first_wake_done]
+    goes wrong: A hook catches your sleeve and pulls your arm against the side. Gro cuts the line to free you. The net settles on the sand below the shallow water. You can recover the lost gear when the tide goes out.
+      -> effects: hp: -3, quests_add: [Recover Gro's net at low tide], flags: [the_first_wake_done]
+  * Find a way through the shallows   (roll: stat: PER, dc: 12)
+    goes well: You watch the little waves break over the sand. A gap stays smooth even when the wind rises. Gro follows your hand and takes the steering oar through the gap. The net slips free in deeper water. You find a safe way out of the bay.
+      -> effects: people: [id: gro, bond: 10], flags: [safe_channel; the_first_wake_done]
+    goes wrong: The dark patch ahead turns out to be weed growing over rock. The keel strikes hard and you fall against the bench. Gro waves a passing boat close enough to carry you ashore. You can bring back a long pole to push her free.
+      -> effects: hp: -2, quests_add: [Borrow a pole to free Gro's boat], flags: [the_first_wake_done]
+  * Cut the net away
+    then: Your knife parts the wet cords. Iron hooks drop into the water and the boat swings free so quickly that Gro sits down in her bait bucket. She watches the net disappear. The boat reaches open water without the gear Gro needs to fish.
+      -> effects: people: [id: gro, bond: -8], moral: courage: 2, flags: [the_first_wake_done]
+  * Drop the anchor and bail
+    then: The anchor bites into the sandy bottom. You pass water over the side in the empty hook basket lined with Gro's spare cloak. She works the net free at her own pace. The boat rides safely at anchor until the crew can join you.
+      -> effects: xp: 10, people: [id: gro, bond: 6], flags: [the_first_wake_done]
+
+[step rope] 
+The line draws tight. Hauk stands inside a loose loop on the sand. Aud calls for a hard pull. The tide is taking the boat sideways towards a row of sharp rocks.
+  * Drag Hauk clear before the line snaps tight   (roll: stat: DEX, dc: 12)
+    goes well: You catch Hauk under the arms and roll him clear. The loop closes on his wooden mallet and breaks the handle clean through. Aud leads the crew away from the rocks. Hauk walks away whole and the boat comes back to the beach.
+      -> effects: people: [id: hauk, bond: 15], moral: courage: 2, flags: [the_first_wake_done]
+    goes wrong: You get a hand under the line but it takes Hauk by the ankle and burns your palm. Aud cuts him loose and the crew hauls the boat in on the long end. Hauk needs someone to set his ankle before he can stand.
+      -> effects: hp: -3, quests_add: [Take Hauk to a bone setter], flags: [the_first_wake_done]
+  * Call the pull to the rhythm of the waves   (roll: stat: WIS, dc: 12)
+    goes well: You call for slack as the water draws back. Hauk hears you and steps over the loose rope. The next wave lifts the boat and the whole beach pulls together. Gro steps onto dry sand with her basket still on her arm.
+      -> effects: people: [id: gro, bond: 12], renown: 4, flags: [the_first_wake_done]
+    goes wrong: Your call comes too late. Hauk jumps free but the line knocks you flat. The bow strikes a rock before the crew can pull the boat round. Gro brings her ashore with a split plank. You can help Aud mend the damage before morning.
+      -> effects: hp: -2, quests_add: [Help Aud patch the bow], flags: [the_first_wake_done]
+  * Cut the loop and let the boat drift
+    then: The rope falls away from Hauk's feet. Gro gets an oar against the nearest rock and pushes out into deeper water. A fishing crew goes after her in a smaller boat. Hauk is safe but the crew has lost its hold on the boat.
+      -> effects: people: [id: hauk, bond: 10; id: gro, bond: -12], flags: [the_first_wake_done]
+  * Order everyone to walk the line down the beach
+    then: The crew walks towards the water and the loop falls loose. Hauk kicks it clear and takes a place at the end. You lead them past the rocks to a sheltered stretch of sand. The builders bring the boat in at a safer landing.
+      -> effects: renown: 2, people: [id: aud, bond: 8], flags: [the_first_wake_done]
+
+=== END OF FILE everyday-5.txt

@@ -1,0 +1,156 @@
+WYRDSAGA: STORIES. The game code, file 4 of 9
+7:  async set(k,v){try{await this.tx(1,s=>s.put(v,k));return true}catch(e){return false}},async all(){try{const k=await this.tx(0,s=>s.getAllKeys()),v=await this.tx(0,s=>s.getAll());return k.map((x,i)=>[x,v[i]])}catch(e){return[]}},async del(k){try{await this.tx(1,s=>s.delete(k))}catch(e){}}};
+8: const heroNow=()=>({folk:H.folk,f:H.f,cls:H.cls,name:H.name,age:H.age,buy:H.buy,own:H.own,rolled:H.rolled});
+9: const parse_=x=>{try{const o=JSON.parse(x||'null');return o&&o.W&&Array.isArray(o.flags)?o:null}catch(e){return null}};
+10: const autoGet=(k=slot())=>{let x=null;try{x=localStorage.getItem(k)}catch(e){}return parse_(x||(lsBad?AUTO[k]:null))};
+11: function autoPut(k,o){const j=JSON.stringify(o);AUTO[k]=j;let good=true;try{localStorage.setItem(k,j);lsBad=0}catch(e){good=false;lsBad=1}later_('auto.'+k,{id:'auto.'+k,at:o.at,o},good)}
+12: /* the newest version of each thing is written to the two slower places, one at a time */
+13: const want_={},busy_={};
+14: function later_(id,it,good){want_[id]={it,good};if(busy_[id])return;busy_[id]=1;setTimeout(async()=>{while(want_[id]){const{it,good}=want_[id];delete want_[id];const i=await KV.set(id,it);let c=false;if(cloudUp)c=await cloudPut(it);state_(c?2:good||i?1:0);if(cloudUp)await new Promise(r=>setTimeout(r,1500))}busy_[id]=0},id.startsWith('auto.')?400:0)}
+15: async function cloudPut(it){try{await db_.collection('data/users/'+me_).doc(it.id.replace(/\W/g,'_')).set({json:JSON.stringify(it),at:it.at||0});return true}catch(e){return false}}
+16: const SAYS=['⚠ Your journey could not be saved here. Copy the backup code below and keep it somewhere safe.','Saved on this device.','Saved on this device and in your Claude account.'];
+17: function state_(n){saveState=SAYS[n];const e=$('#sst');if(e)e.textContent=saveState;const r=side.querySelector('[data-tab=Save]');if(r)r.classList.toggle('warn',!n)}
+18: const items=()=>Object.values(SV).filter(x=>!x.gone&&x.o).sort((a,b)=>b.at-a.at);
+19: function lsAll_(){try{localStorage.setItem('wt.saves',JSON.stringify(SV));return true}catch(e){return false}}
+20: function putItem(it){SV[it.id]=it;prune();later_(it.id,it,lsAll_())}
+21: /* five automatic points for each story. Those the player has made are never taken away */
+22: function prune(){for(const k of SLOTS)items().filter(x=>x.auto&&x.slot===k).slice(5).forEach(x=>{delete SV[x.id];delete want_[x.id];KV.del(x.id);if(cloudUp)db_.collection('data/users/'+me_).doc(x.id.replace(/\W/g,'_')).delete().catch(()=>{})})}
+23: /* in the middle of a scene the save is from just before it, so nothing is lost and nothing is given twice */
+24: const nowO=()=>{if(!S&&W&&!W.sleep&&flags.has('ho_start_done')&&!$('#nw'))saveW();return autoGet()};
+25: function point(label,auto,o=nowO(),k=slot(),id){if(!o)return null;const it={id:id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:k,label,auto:auto?1:0,at:Date.now(),o:JSON.parse(JSON.stringify(o))};putItem(it);return it}
+26: function dropItem(id){SV[id]={id,gone:1,at:Date.now()};later_(id,SV[id],lsAll_())}
+27: /* go on from a save: the hero, the village and everything that has happened */
+28: function play(o){const at_=o.W.here;if(o.hero){Object.assign(H,JSON.parse(JSON.stringify(o.hero)));if(!RU.kl[H.cls])H.cls='Skald';if(!H.buy)suggest();if(!o.hero.age)H.age=24;ageFit();keep()}if(o.sx){for(const k in sx)delete sx[k];Object.assign(sx,o.sx)}S=null;W={food:3,rests:0,did:{},heard:[],...JSON.parse(JSON.stringify(o.W))};if(W.part===1)W.part=0;W.sleep=null;W.here=null;heart=o.hero?W.heart||'':heart||W.heart||'';wipe('ho_');wipe('ta_');wipe('q_');o.flags.forEach(f=>flags.add(f));H.hp=Math.min(o.hp,maxhp());H.silver=o.silver;path=o.path||path;cleanPreg();calendar();at_&&flags.has('ho_start_done')&&placeOf(at_)?place(at_):town()}
+29: function loadItem(it){const cur_=autoGet(it.slot);if(cur_&&cur_.flags.includes('ho_start_done'))point('Before you loaded another save',1,W&&slot()===it.slot?nowO():cur_,it.slot);ADM=it.slot==='wt.admired'?1:0;autoPut(it.slot,{...it.o,at:Date.now()});tip='';play(it.o)}
+30: /* ---- what a save looks like ---- */
+31: const heroFace=h=>portrait(h.folk,h.f,'calm'),storyName=k=>k==='wt.admired'?'Admired from Afar':'A Hearth of Your Own';
+32: const whenTxt=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return`${d.getDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]}, ${z(d.getHours())}:${z(d.getMinutes())}`};
+33: const whereTxt=o=>{const w=o.W,p=w.here&&placeOf(w.here);return`${cap(seasonOf(w.day))}, day ${yday(w.day)%90+1}, year ${yearNo(w.day)}${p?'. '+p[1]:''}`};
+34: const heroTxt=h=>h?`${h.name||'Your hero'}, ${h.folk}`:'';
+35: const card_=(x,inGame)=>`<div class="sv" data-s="${esc(x.id)}"><div class="jr">${x.o.hero?`<img src="${esc(heroFace(x.o.hero))}" alt="">`:''}<div><b>${esc(x.label)}</b>${x.o.hero?`<div>${esc(heroTxt(x.o.hero))}</div>`:''}<div>${esc(whereTxt(x.o))}</div><div class="dt">${esc(storyName(x.slot))} · ${esc(whenTxt(x.at))}</div></div></div><div class="row"><button class="wood go" data-do="load">Load</button>${inGame&&!x.auto?'<button class="wood" data-do="over">Save over</button>':''}<button class="wood" data-do="del">Delete</button></div></div>`;
+36: function saveList(inGame){const L=items(),M=L.filter(x=>!x.auto),A=L.filter(x=>x.auto);return`<h3>Your saves</h3>${M.map(x=>card_(x,inGame)).join('')||'<p>You have not made any yet.</p>'}${A.length?`<h3>Automatic saves</h3><p class="hint">Made every morning, before time passes, and before you load. The five newest are kept.</p>${A.map(x=>card_(x,inGame)).join('')}`:''}<details><summary>Backup code</summary><p class="hint">All your saves as one long piece of text. Copy it and keep it somewhere safe, or paste one here to get your saves back.</p><textarea id="bc" aria-label="Backup code" spellcheck="false"></textarea><div class="row"><button class="wood" id="bm">Make a code</button><button class="wood" id="bl">Use this code</button></div><p id="bs" role="status"></p></details>`}
+37: PAGE.Save=()=>`<p id="sm" role="status"></p><p id="sst" role="status">${esc(saveState)}</p><p class="hint">The story saves itself all the time. A save of your own lets you come back to exactly this place, as often as you like.${S?' You are in the middle of a scene now, so the save is from just before it.':''}</p><label>Name of the save<input id="sn" maxlength="40" value="${esc(saveName())}"></label><div class="row"><button class="wood go" id="sv">Save now</button></div>${saveList(1)}`;
+38: const saveName=()=>W?`${H.name||'My hero'}, ${W.season}, year ${yearNo()}`:'';
+39: function saveUI(p,inGame,again){const on=(q,f)=>{const e=p.querySelector(q);if(e)e.onclick=f};
+40:  on('#sv',()=>{const n=p.querySelector('#sn').value.trim()||saveName(),x=point(n,0);again(x?`Saved: ${n}`:SAYS[0])});
+41:  /* deleting and saving over ask once more, on the button itself */
+42:  p.querySelectorAll('[data-s] [data-do]').forEach(b=>b.onclick=()=>{const x=SV[b.closest('[data-s]').dataset.s],k=b.dataset.do;if(!x||!x.o)return;if(k==='load')return loadItem(x);if(!b.dataset.sure){p.querySelectorAll('[data-sure]').forEach(y=>{delete y.dataset.sure;y.textContent=y.dataset.do==='del'?'Delete':'Save over'});b.dataset.sure=1;b.textContent=k==='del'?'Tap again to delete':'Tap again to save over';return}if(k==='del'){dropItem(x.id);return again('Deleted: '+x.label)}point(x.label,0,nowO(),slot(),x.id);again('Saved over: '+x.label)});
+43:  const t=p.querySelector('#bc'),s=x=>p.querySelector('#bs').textContent=x;
+44:  on('#bm',()=>{const a=SLOTS.map(k=>[k,autoGet(k)]).filter(x=>x[1]).map(([k,o])=>({id:'code'+k.slice(3)+(o.at||0),slot:k,label:'Where you were',auto:0,at:o.at||Date.now(),o}));t.value='WYRD1'+btoa(unescape(encodeURIComponent(JSON.stringify([...items(),...a]))));t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>s('Copied. Paste it somewhere safe.'),()=>s('Now copy the marked text.'))}catch(e){s('Now copy the marked text.')}});
+45:  on('#bl',()=>{let n=0;try{const L=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^WYRD1/,'')))));for(const x of L)if(okItem(x)){const i=SV[x.id];if(i&&!i.gone&&i.at>=x.at)continue;putItem({id:x.id,slot:x.slot,label:String(x.label||'A save').slice(0,60),auto:x.auto?1:0,at:i&&i.gone?Date.now():+x.at||Date.now(),o:x.o});n++}}catch(e){return s('This code cannot be read. Check that all of it is there.')}again(n?`${n} ${n===1?'save':'saves'} came back.`:'You already have all of these saves.')})}
+46: const okItem=x=>!!x&&/^[\w.-]{2,60}$/.test(x.id)&&SLOTS.includes(x.slot)&&!!parse_(JSON.stringify(x.o||null))&&typeof x.o.W.day==='number'&&(!x.o.hero||FOLK.some(f=>f[0]===x.o.hero.folk)&&/^[wm][ab]$/.test(x.o.hero.f));
+47: /* the list from the front page, before a story is open */
+48: function loadPage(msg,from){S=null;m.innerHTML=`<div class="home">${topp}<div class="in"><h1 class="sec" style="font-size:32px">Load a saved game</h1><p id="sm" role="status">${esc(msg||'')}</p>${saveList(0)}<div class="row"><button class="wood" id="b">‹ Back</button></div></div></div>`;scrollTo(0,0);saveUI(m,0,t=>loadPage(t,from));$('#b').onclick=from||home}
+49: const loadBtn=()=>items().length?`<button class="wood" id="ld" style="margin-bottom:14px"><img src="img/rot/i_saga.webp" alt=""><span>Load a saved game<small>${items().length===1?'One save':items().length+' saves'}</small></span></button>`:'';
+50: /* ---- start-up: gather the newest of everything from the three places ---- */
+51: const take=x=>{if(!x||!x.id)return false;if(x.id.startsWith('auto.')||!x.gone&&!okItem(x))return false;const i=SV[x.id];if(i&&i.at>=x.at)return false;SV[x.id]=x;return true};
+52: try{for(const x of Object.values(JSON.parse(localStorage.getItem('wt.saves')||'{}')))take(x)}catch(e){}
+53: for(const k of SLOTS){const o=autoGet(k);bootAt[k]=o?o.at||0:-1}
+54: /* an automatic save from another place. Newer than what was here from the start: use it, but never pull the floor away under a story that is being played */
+55: function takeAuto(x,far){const k=x.id.slice(5),o=x.o&&parse_(JSON.stringify(x.o));if(!SLOTS.includes(k)||!o||(o.at||0)<=bootAt[k])return;const now=autoGet(k),moved=now&&(now.at||0)>bootAt[k];if(moved){if(now.at!==o.at)point('From another device',0,o,k,'far'+(o.at||0));return}if(now&&!now.at&&far)point('From before',0,now,k);bootAt[k]=o.at||0;const j=JSON.stringify(o);AUTO[k]=j;try{localStorage.setItem(k,j)}catch(e){lsBad=1}}
+56: const repaint=()=>{if(S)return;if($('#nw'))openTown(HP);else if($('#hero')&&m.querySelector('[data-p]')){const y=scrollY;home();scrollTo(0,y)}else if(tabNow==='Save'&&!document.activeElement.matches('#panel input,#panel textarea'))panel('Save')};
+57: async function gather(){const mine_=await KV.all();for(const[,x]of mine_)x&&String(x.id).startsWith('auto.')?takeAuto(x):take(x);prune();lsAll_();repaint();
+58:  try{if(window.claude&&claude.use){const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(d&&u){me_=await u.id();if(me_){db_=d;const q=await d.collection('data/users/'+me_).get(),have={};for(const s of q.docs){let x=null;try{x=JSON.parse(s.data().json)}catch(e){}if(!x)continue;have[x.id]=x.at||0;if(String(x.id).startsWith('auto.'))takeAuto(x,1);else take(x)}
+59:   cloudUp=1;prune();lsAll_();for(const x of Object.values(SV))if(!(have[x.id]>=x.at))later_(x.id,x,true);else KV.set(x.id,x);for(const k of SLOTS){const o=autoGet(k);if(o&&!(have['auto.'+k]>=(o.at||0)))later_('auto.'+k,{id:'auto.'+k,at:o.at||0,o},true)}}}}}catch(e){}
+60:  cloudAsked=1;repaint()}
+61: gather();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+62: 
+
+##### cheats.js
+1: /* Loki's tricks: the cheats of the real game that fit here (Mawk 28.12). A cheat goes before the normal rules and makes the game easier. Only age and free will stand above. Kept in W.cheats, so every save has its own */
+2: function trick(k){return W&&W.cheats?W.cheats[k]:undefined}
+3: const sure=r=>!!r&&(!!trick('nat20')||!!trick('charm')&&r.stat==='CHA');
+4: const FERT={always:['Always',1,30],high:['High chance',9,.3],normal:['Normal',0,0],low:['Low chance',20,.004],never:['Never',99,0]};
+5: const fert=()=>{const f=trick('fert');return f&&f!=='normal'?FERT[f]:null};
+6: /* changes what a choice or a scene does to the hero */
+7: function eased(e){if(!e||!W||!W.cheats)return e;const o={...e},x=+trick('xp')||1;if(x>1&&o.xp>0)o.xp*=x;if(trick('apples')&&o.hp<0)delete o.hp;if(trick('boar')&&o.food<0)delete o.food;return o}
+8: function plenty(){if(trick('boar'))W.food=Math.max(W.food,10);if(trick('apples'))H.hp=maxhp()}
+9: /* Mimir's well: what a choice leads to */
+10: const foretell=c=>{if(!trick('sight')||!c.win||c.bye)return'';const f=e=>{const L=[];if(!e)return'';for(const p of e.people||[])if(p.bond)L.push(`${who(p.id).split(' ')[0]} ${sg(p.bond)}`);for(const[k,l]of[['hp','Health'],['silver','Silver'],['xp','XP'],['food','Food']])if(e[k])L.push(l+' '+sg(e[k]));if((e.facts||[]).length||e.secret)L.push('a secret');if((e.gear_add||[]).length)L.push(e.gear_add.join(', '));if((e.flags||[]).some(x=>!flags.has(x)&&!/^ho_(tone|noflirt)/.test(x)))L.push('it will be remembered');return L.join(', ')},a=f(eased(c.win.effects)),b=c.roll&&!sure(c.roll)&&c.lose?f(eased(c.lose.effects)):'';return(a?'👁 '+(c.roll?'If it goes well: ':'')+a:c.roll||!c.tid?'👁 Changes nothing else':'')+(b?'. If not: '+b:'')};
+11: const TRICK=[['Dice',[['nat20','Norns’ favour','You roll a 20 every time, so every roll succeeds'],['disir','Blessing of the dísir','Use the gift of your folk as often as you like'],['eyes','Heimdall’s eyes','You know every secret that a choice asks for (💡), and you see everybody who is in a place']]],
+12:  ['Growth',[['xp','Einherjar training','Like Odin’s chosen warriors, who train every day. You learn faster',[['','Off'],['2','2 times the XP'],['5','5 times the XP'],['10','10 times the XP']]]]],
+13:  ['Life',[['apples','Idunn’s apples','You never lose health'],['boar','Sæhrímnir’s meat','The boar in Valhalla is whole again every evening. Your food never runs out']]],
+14:  ['Love',[['charm','Freyja’s allure','Every flirt succeeds, and nobody needs to know you better first. Hearts still decide who can love whom'],['fert','Frigg’s hand','How easily a night leads to a child',Object.keys(FERT).map(k=>[k==='normal'?'':k,FERT[k][0]]).sort((a,b)=>(b[0]===''?1:0)-(a[0]===''?1:0))]]],
+15:  ['Knowledge',[['sight','Mímir’s well','See what each choice leads to, and every child that is on the way']]]];
+16: const GIFTS=[['silver','Odin’s purse','+500 silver'],['heal','Eir’s touch','All your health back'],['level','Valhalla’s glory','+1 level'],['bond','Frigg’s hearth','+20 bond with all your friends']];
+17: const met=()=>Object.keys(W.bond).filter(k=>person(k)).sort((a,b)=>person(a).name.localeCompare(person(b).name));
+18: PAGE.Cheats=()=>`<p id="cm" role="status"></p><p class="hint">Loki’s tricks. They work at once, and they belong to this story and its saves.</p>${TRICK.map(([h,L])=>`<h3>${h}</h3>${L.map(([k,n,t,o])=>o?`<label class="ct sel"><span><b>${n}</b><small>${t}</small></span><select data-ck="${k}">${o.map(([v,l])=>`<option value="${v}"${(trick(k)||'')===v?' selected':''}>${l}</option>`).join('')}</select></label>`:`<label class="ct"><input type="checkbox" data-ck="${k}"${trick(k)?' checked':''}><span><b>${n}</b><small>${t}</small></span></label>`).join('')}${h==='Knowledge'&&trick('sight')?secrets():''}`).join('')}<h3>Gifts, used at once</h3><div class="list">${GIFTS.map(([k,n,t])=>`<button class="wood" data-cg="${k}"><span>${n}<small>${t}</small></span></button>`).join('')}</div>${met().length?`<label class="ct sel"><span><b>Sjöfn’s warmth</b><small>+20 bond with one person you have met</small></span><select id="cw">${met().map(k=>`<option value="${esc(k)}">${esc(person(k).name)} (${W.bond[k]})</option>`).join('')}</select></label><div class="row"><button class="wood" data-cg="warm">Give +20 bond</button></div>`:''}<label class="ct sel"><span><b>Bragi’s praise</b><small>Choose what people think of you. It gives +1 to one ability</small></span><select id="cp">${Object.keys(TONE).map(k=>`<option value="${k}"${repute()===k?' selected':''}>${cap(TONE[k][0])}: ${STAT[TONE[k][2]]}</option>`).join('')}</select></label><div class="row"><button class="wood" data-cg="praise">Spread the word</button></div>`;
+19: const secrets=()=>{const L=pregs();return`<p>${L.length?L.map(x=>`👁 ${carrier(x)?'You are':esc(first(x.by))+' is'} expecting a child${carrier(x)?' with '+esc(first(x.by)):''}, month ${mon(x)} of 9${carrier(x)?x.know?'':'. You have not noticed it yet':x.told||x.know?'':'. Nobody has told you yet'}.`).join('<br>'):'👁 No child is on the way.'}</p>`};
+20: /* does something to the story as it is now, and in the middle of a scene also to the save from just before it */
+21: let stale=0;function both(f){const x={W,hp:H.hp,silver:H.silver};f(x);H.hp=x.hp;H.silver=x.silver;stale=1;const k=slot(),o=autoGet(k);if(!o)return;if(S){f(o);autoPut(k,{...o,at:Date.now()})}else saveW()}
+22: function gift_(k,a){const up=(w,id,n)=>w.bond[id]=Math.min(100,(w.bond[id]||0)+n);let t='';
+23:  if(k==='silver')both(x=>x.silver+=500),t='You have 500 more silver.';
+24:  if(k==='heal')both(x=>x.hp=maxhp()),t='You are quite well again.';
+25:  if(k==='level'){const n=lvl();if(n>=LV.length)return'You are already at the highest level.';both(x=>x.W.xp=Math.max(x.W.xp||0,LV[n]));H.hp=maxhp();t='You are level '+lvl()+' now.'}
+26:  if(k==='bond'){const F=Object.keys(PT.who).filter(id=>W.bond[id]>0);if(!F.length)return'Get to know somebody first.';both(x=>F.forEach(id=>up(x.W,id,20)));t='All your friends like you better.'}
+27:  if(k==='warm'&&a){both(x=>up(x.W,a,20));t=first(a)+' likes you better.'}
+28:  if(k==='praise'&&TONE[a]){both(x=>{const o=x.W.tone||(x.W.tone={}),mx=Math.max(0,...Object.keys(TONE).filter(y=>y!==a).map(y=>o[y]||0));o[a]=Math.max(o[a]||0,mx+1,12)});t=`People think that you are ${TONE[a][0]}.`}
+29:  return t}
+30: function cheatUI(p){const say_=t=>$('#cm').textContent=t;
+31:  p.querySelectorAll('[data-ck]').forEach(b=>b.onchange=()=>{const k=b.dataset.ck,v=b.type==='checkbox'?b.checked?1:0:b.value,n=TRICK.flatMap(x=>x[1]).find(x=>x[0]===k)[1];both(x=>{x.W.cheats={...x.W.cheats,[k]:v}});plenty();say_(n+(v?' is on.':' is off.'));if(k==='sight'){const y=p.scrollTop;panel('Cheats');$('#panel').scrollTop=y;$('[data-ck=sight]').focus({preventScroll:true});$('#cm').textContent=n+(v?' is on.':' is off.')}});
+32:  p.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const k=b.dataset.cg,a=k==='warm'?$('#cw').value:$('#cp').value,t=gift_(k,a),y=p.scrollTop;panel('Cheats');$('#panel').scrollTop=y;$('#cm').textContent=t;const e=$(`#panel [data-cg=${k}]`);if(e)e.focus({preventScroll:true});if(a&&k==='warm')$('#cw').value=a})}
+33: /* when the page of cheats is closed, the choices behind it are written again */
+34: function fresh(){if(!stale)return;stale=0;if(S){if(at===hist.length-1&&after&&!$('#x')&&$('#ch')){$('#b').style.display='';after()}const b=$('#hu');if(b)b.querySelectorAll('span').forEach((s,i)=>s.lastChild.textContent=i?H.silver:H.hp);const c=hist[at];if(c){c.hp=H.hp;c.sv=H.silver}return}
+35:  const v=[...m.querySelectorAll('[data-v]')].find(x=>!x.hidden);if(v&&W.here){const y=scrollY;place(W.here,v.dataset.v);scrollTo(0,y)}else if(m.querySelector('[data-at]')&&!$('#nw')){const y=scrollY;town();scrollTo(0,y)}}
+36: 
+
+##### party.js
+1: /* companions for the day, and what every folk can do: gift, craft, own path. Texts come from folk_src.py (hearth5.json) and party_src.py (party.json) */
+2: const PT=@@PARTYDATA@@,FK=HP&&HP.town.folk||{},myFolk=()=>FK[H.folk];
+3: const comp=()=>W&&W.comp&&W.comp.d===W.day?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
+4: const compBon=k=>along()&&PT.who[along()].stats.includes(k)?2:0;
+5: /* can this person come into this scene? Not if they are already in it, and never into private moments */
+6: const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
+7: /* adds the companion and the special choices to a scene. Works on a copy */
+8: function together(s){const id=joins(s),X=[];s={...s,steps:{...s.steps},cast:[...s.cast]};
+9:  for(const x of PT.folk)if(x.s===s.id&&x.f.includes(H.folk))X.push([x,{req:{folk:x.f}}]);
+10:  if(id){s.comp=id;s.cast.push(person(id));const k=Array.isArray(s.start)?null:s.start_by?null:s.start,line=PT.who[id].kinds[PT.kind[s.id]];for(const n of k?[k]:Object.keys(s.steps))s.steps[n]={...s.steps[n],text:s.steps[n].text+'\n\n'+line};for(const x of PT.with)if(x.s===s.id&&x.w===id)X.push([x,{with:id}])}
+11:  for(const [x,m] of X){const st=s.steps[x.k],o=st.choices[x.as_];s.steps[x.k]={...st,choices:[{t:x.t,k:o.k,...m,win:{...o.win,mood:undefined,text:x.x}},...st.choices]}}
+12:  return s}
+13: /* what the companion says after a roll, once when it goes well and once when it does not */
+14: function cheer(w){const id=along();if(!id||S[w?'yay':'oh'])return'';S[w?'yay':'oh']=1;return'\n\n'+oneOf(PT.who[id][w?'win':'lose'])}
+15: /* after an outing you know each other better */
+16: function outing(){const id=S.comp;if(!id||S.paid)return;S.paid=1;W.bond[id]=Math.min(100,(W.bond[id]||0)+3);const f='ho_out_'+id;if(!flags.has(f)){flags.add(f);logIt(`${first(id)} came with you for the first time: ${S.title}.`)}}
+17: /* asking somebody to come */
+18: function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id)return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
+19: function goodbye(){const id=comp();if(!id)return;const at=W.here||'well';W.comp=null;scene({id:'bye_'+id,title:'Until next time',at,where:['village'],needs:{},cast:[person(id)],start:'a',steps:{a:{text:PT.who[id].bye,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,auto:{},choices:[]}}})}
+20: /* the gift of the folk: once a day, twice when your own path is walked */
+21: const pathDone=()=>myFolk()&&flags.has('ho_f2_'+myFolk().k+'_done'),giftLeft=()=>!W||!S||S.talk||!myFolk()||trick('nat20')?0:trick('disir')?99:(pathDone()?2:1)-(W.gift&&W.gift.d===W.day?W.gift.n:0),giftFor=k=>!!myFolk()&&(myFolk().gift[1]==='any'||myFolk().gift[1].includes(k));
+22: let armed=false;
+23: const odds=r=>{const p=chance(r);return armed&&giftFor(r.stat)?myFolk().gift[1]==='any'?Math.round(100-(100-p)*(100-p)/100):100:p};
+24: function useGift(){W.gift={d:W.day,n:(W.gift&&W.gift.d===W.day?W.gift.n:0)+1};armed=false}
+25: const giftBtn=L=>{if(giftLeft()<1||!L.some(c=>c.roll&&giftFor(c.roll.stat)&&fits(c.req)))return'';const g=myFolk().gift;return`<button class="wood gift${armed?' on':''}" id="gf" aria-pressed="${armed}"><img src="img/rot/i_look.webp" alt=""><span>✨ ${armed?'Using':'Use'} your gift: ${esc(g[0])}<small>${armed?'Now choose what to do. Tap here to save it instead.':esc(g[2])+(trick('disir')?' As often as you like':' '+giftLeft()+' left today')}</small></span></button>`};
+26: /* the craft of the folk: one thing only they can do, once a day */
+27: const craftAt=at=>myFolk()&&myFolk().craft.at===at&&flags.has('ho_start_done')?myFolk().craft:null;
+28: function craft(){const c=craftAt(W.here);if(!c)return;scene({id:'craft',title:c.l,at:W.here,where:['village'],needs:{},cast:[],start:'a',steps:{a:{text:c.text,pic:{well:'p1_2',harbour:'p4_3',hall:'p2_1',pasture:'p1_4',grove:'p2_2',mound:'p7_2',forest:'p5_1'}[W.here],day:W.part!==2,auto:c.e,choices:[]}}})}
+29: /* secrets one can hear without spoiling a story */
+30: const HEAR=['torgrim_praise','oddveig_signy','blue_lining','lost_verse','oar_count','ubbe_nights'];
+31: function hear(L){const f=HEAR.filter(x=>!W.facts.includes(x)&&HP.town.facts[x]);if(!f.length||Math.random()<.4)return;const x=oneOf(f);W.facts.push(x);L.push(['rot/i_lore','You heard something: '+HP.town.facts[x]])}
+32: const folkCard=()=>{const f=myFolk();return f?`<div class="fk"><p><b>✨ Gift: ${esc(f.gift[0])}.</b> ${esc(f.gift[2])} Once a day.</p><p><b>Craft: ${esc(f.craft.l)}.</b> ${esc(f.craft.s)}. Once a day.</p><p><b>Your own path:</b> ${esc(f.goal)}.</p><p class="hint">These belong to the story A Hearth of Your Own. People there also treat you differently because of your folk.</p></div>`:''};
+33: 
+
+##### crowd.js
+1: /* the crowd: 40+ people who live in Alder Bay. Everybody is an adult. Flirting and nights work when both fall for each other. Texts: crowd_a/b/c.py -> hearth6.json */
+2: const CR=HP&&HP.town.crowd||{};if(HP&&HP.town.kind)Object.assign(PT.kind,HP.town.kind);
+3: const grown=p=>!!p&&(p.age==='ancient'||p.age>=18),likesMe=id=>CR[id].likes==='all'||(CR[id].likes==='women')===heroW(),iLike=id=>!heart||(heart==='Women')===(person(id).gender==='woman');
+4: const words=(t,id)=>{const w=person(id).gender==='woman',c=x=>x[0].toUpperCase()+x.slice(1);return t.replace(/\{n\}/g,first(id)).replace(/\{p\.(\w+)\}/g,(a,k)=>{const l=k.toLowerCase(),r={he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'}[l];return k===l?r:c(r)})};
+5: /* a quiet place stays quiet: people you know, people who need you, and a few strangers. The rest are one tap away */
+6: const busyWith=id=>!!CR[id]&&!!CR[id].quest&&flags.has(CR[id].quest+'_on')&&!flags.has(CR[id].quest+'_done');
+7: function present(at){const F=talkers(at),old=F.filter(id=>!(CR[id]&&CR[id].new)),nw=F.filter(id=>!old.includes(id)),I=Object.keys(CR),known=nw.filter(id=>(W.bond[id]||0)>=15||busyWith(id)),str=nw.filter(id=>!known.includes(id)).sort((a,b)=>(I.indexOf(a)*17+W.day*5)%47-(I.indexOf(b)*17+W.day*5)%47),all=W.look===at+W.day||!!trick('eyes');
+8:  return{F:[...old,...known,...(all?str:str.slice(0,3))],more:all?0:Math.max(0,str.length-3)}}
+9: const aboutThem=(id,at)=>CR[id]&&CR[id].new&&!W.bond[id]?person(id).role:CR[id]&&CR[id].quest&&!flags.has(CR[id].quest+'_on')&&topics(id,at).length?'Something is on '+words('{p.his}',id)+' mind':busyWith(id)?'Is waiting for your help':topics(id,at).some(t=>!t.repeat)?'Has something new to talk about':'';
+10: const SIT=['You sit down beside {n} without any plan at all. You talk about soup, about snoring, and about whether a hen can feel shame. The sun has moved a good way before you notice it.','{n} tells you about the worst day of {p.his} life, and then about the best one. It turns out that it was the same day.','You help {n} with what {p.he} is doing. You do it wrong. {n} shows you once more, and stands a little closer than {p.he} needs to.','"Tell me something true," says {n}. You think about it, and then you do. {p.He} is quiet for a while. "Now it is my turn," says {n}.','You and {n} try to skip stones. Yours sink. {n} applauds each one of them, as if it had been the whole point.','{n} has saved the best bit of {p.his} food for you. {p.He} says that {p.he} was full. {p.His} stomach rumbles, loudly.'];
+11: const COME=['{n} does not say anything. {p.He} only takes your hand, and it is as if {p.he} had been waiting all day for you to ask. You walk through the village together, and tonight neither of you is in any hurry.','"I hoped that you would say that," says {n}. "I have aired the blankets." You share a bowl of soup from the same spoon, and then somebody blows out the lamp.','"Again?" says {n}, and smiles all the way up to the ears. "I was beginning to think that I would have to pretend that I had lost something at your house." You laugh about it all the way there.','It begins to rain just as you ask. {n} holds {p.his} cloak over both of you, and you run. You are soaking wet when you get there, and it does not matter in the least.','{n} looks up at the evening star, and then at you. "I choose you," {p.he} says. In the morning there are two cups on the table, and somebody has put a flower in one of them.'];
+12: /* what the hero can do with somebody: spend time, flirt, ask for a night */
+13: function woo(id){const c=CR[id];if(!c||!grown(person(id))||id==='bergny')return[];const n=first(id),b=W.bond[id]||0,L=[],tk=taken(),oth=tk&&tk!==id?tk:'';
+14:  if(b>=10&&W.did['sit_'+id]!==W.day)L.push({t:`Spend a little time with ${n}`,k:'talk',win:{text:words(oneOf(SIT),id),effects:{did:'sit_'+id,people:[{id,bond:4}]},next:'more'}});
+15:  if(b<5&&!trick('charm')||!iLike(id)||W.spouse===id||!(c.needs.flags||[]).every(f=>flags.has(f))||(c.needs.not_flags||[]).some(f=>flags.has(f)))return L;
+16:  if(!likesMe(id)){if(!flags.has('ho_noflirt_'+id))L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.no,effects:{flags:['ho_noflirt_'+id],people:[{id,bond:3}]},next:'more'}});return L}
+17:  if(!flags.has('ho_flirt_'+id)){L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.flirt,effects:{flags:['ho_flirt_'+id],people:[{id,bond:8}]},next:'more'}});return L}
+18:  const open=flags.has('ho_open_'+oth),pre=!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`;
+19:  L.push({t:`Ask ${n} to spend the night with you`,k:'talk',off:b<15&&!trick('charm')?`Get to know ${n} a little better first`:W.part!==2?'Come back in the evening':'',note:oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day',win:{text:pre+(flags.has('ho_night_'+id)?words(oneOf(COME),id):c.come),effects:{intimacy:id,sleep:1,people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})}}});return L}
+20: /* the one you belong with hears about it the next morning */
+21: function heardOf(){const h=W.hurt;if(!h)return null;W.hurt=null;if(taken()!==h.id||flags.has('ho_open_'+h.id))return null;const n=first(h.id),o=first(h.by),w=s=>words(s,h.id),id=h.id;W.bond[id]=(W.bond[id]||0)-15;saveW();
+22:  const p={...person(id),id:'partner',real:id,img:pimg(id),fixed:1};
+
+=== END OF FILE code-4.txt

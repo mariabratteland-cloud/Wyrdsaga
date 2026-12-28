@@ -1,0 +1,127 @@
+WYRDSAGA: STORIES. Toste and the empty grave, file 1 of 2
+
+======================================================================
+SCENE tb_empty_grave: The Empty Grave
+adult: False, where: [hall; village], season: [spring], time: [night], needs: not_flags: [tb_empty_grave_done; tb_end], min_age: 18, start: feast
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Humble, dry and kind.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer. She jokes most when she is afraid.; id: runolf, name: Runolf Greymane, gender: man, age: 51, role: Leader of the jarl's men. Polite, tired and dangerous.
+
+[step feast] pic: p2_1
+The whole village has come to the spring feast in Alder Bay. The hall is hot and loud. Two pigs are roasting over the fire, and children chase each other between the tables.
+You are trying to eat, but it is not easy. People stare at you, as they always do. They say you have the face of a god. The smith's son walks past with six bowls of soup, looks at you, and walks straight into a post. Soup flies everywhere. Your aunt Bergny hands him a cloth without even looking up. "Every single feast," she says.
+Then you see a man you have never met. He is carrying a heavy bench into the hall, all alone, so that two old women can sit down. He has long, dark-blond hair with a few thin braids, a short beard, and a nose that was broken once.
+He looks up and sees you. He smiles, turns red, takes a step back, and walks right into the beer barrel. The barrel tips over and starts to roll towards the fire.
+  * Throw yourself in front of the barrel   (roll: stat: STR, dc: 12)
+    goes well: You jump over a bench and stop the barrel with your shoulder, one step from the fire. The hall cheers. The stranger comes running and helps you push it back up.
+      "Thank you," he says. "I have been here for a short while, and I have already tried to drown the fire in beer." His voice is soft, and he has trouble looking straight at you. Then a drum starts to beat. "Oh no," he says. "That is for me." He hurries away behind a curtain at the end of the hall.
+      -> effects: people: [id: toste, bond: 8], xp: 15, next: play
+    goes wrong: You jump in front of the barrel, but it is heavier than you thought. It knocks you down and rolls over your foot. The stranger throws himself after it and stops it with his back, so close to the fire that his cloak begins to smoke.
+      He pats out the smoke, limps over to you and helps you up. "That was my fault," he says. "The barrel is innocent." A drum starts to beat. He looks frightened. "I have to go. Please do not leave." He disappears behind a curtain at the end of the hall.
+      -> effects: hp: -2, people: [id: toste, bond: 6], next: play
+  * Ask your aunt who the stranger is
+    then: Two farmers catch the barrel while Bergny looks the man up and down. "He came this morning," she says. "He carried water for the cook, chopped wood for the widow next door and fixed my gate. I asked what he wanted for it. He said he wanted soup."
+      She leans closer. "And here is the strange part. Old Oddveig nearly fainted when she saw him. She says he sang at her mother's wedding. Oddveig is seventy-nine." Before you can ask more, a drum starts to beat, and the stranger hurries behind a curtain at the end of the hall.
+      -> effects: people: [id: bergny, bond: 5], flags: [tb_oddveig], next: play
+  * Look at what he drops when he stumbles   (roll: stat: PER, dc: 12)
+    goes well: While the others chase the barrel, you see something shine on the floor. It is an old silver ring, the kind that is put on the finger of a dead man before he is buried. There is still dry earth in the pattern.
+      The stranger sees it in your hand and goes pale. "That is mine," he says quietly. "I was wearing it when I woke up in a place I did not like." He takes the ring with careful fingers. Then a drum beats, and he hurries behind a curtain at the end of the hall. You are left with dirt from a grave on your hand.
+      -> effects: xp: 20, flags: [tb_ring], next: play
+    goes wrong: You see something shine on the floor and bend down for it. At the same moment the smith's son bends down too, looks at your face and forgets where he is. Your heads crash together.
+      When you can see clearly again, the stranger has picked the thing up and put it away. "Are you hurt?" he asks. He looks truly worried. Behind him a drum starts to beat. He bows quickly and hurries behind a curtain at the end of the hall.
+      -> effects: hp: -1, next: play
+
+[step play] pic: p2_1
+The drum beats faster. It is played by Drifa, a thrall who is saving silver to buy her freedom. "Good people!" she shouts. "Here is the man you all came to hear! Toste Fjallsmed!"
+The stranger comes out from behind the curtain, dressed as a temple priest. His white robe is far too long, and he wears a mask with a huge, crooked nose. In one hand he holds a stick with a big wooden hand on the end. People start to laugh before he has said a word.
+"Sneezing is a sin!" he shouts. "But I can forgive you. For silver."
+He walks along the tables and points the wooden hand at one guest after another. An old man pays him with a fish. A child sneezes on purpose. Then the wooden hand stops right in front of your face, and the whole hall turns to look at you.
+  * Sneeze, and demand your silver back   (roll: stat: CHA, dc: 12)
+    goes well: You sneeze as loudly as you can. Then you hold out your hand and say that you paid last year, and that the sin has clearly come back. You want your silver returned.
+      For a moment nobody moves. Then Toste laughs so hard that the mask slides down over his mouth. The whole hall laughs with him. Drifa beats the drum and shouts, "The priest has lost!" He takes the fish and gives it to you with a deep bow. When he stands up again, you can see his eyes through the holes in the mask. They look light brown in the firelight, and very happy.
+      -> effects: renown: 3, people: [id: toste, bond: 10], next: men
+    goes wrong: You try to sneeze, but nothing comes. You stand there with your nose in the air while the whole hall waits. It takes a very long time. Someone in the back starts to clap slowly.
+      Then Toste sneezes for you. He falls to his knees in front of the wooden hand and begs it for mercy, and the hall roars with laughter. He has turned the joke away from you and onto himself. When he gets up, he whispers, "I have died on a stage much worse than that." You will remember those words later.
+      -> effects: renown: -1, people: [id: toste, bond: 5], next: men
+  * Take the stick and play along as the angry god   (roll: stat: DEX, dc: 12)
+    goes well: You pull the stick out of his hand and climb up on the table. You make your voice deep and say that you are the god he has been stealing from. The hall screams with joy.
+      Toste throws himself flat on the floor. "Mighty one!" he cries. "I only took the silver to keep it safe from thieves!" You hit him softly on the head with the wooden hand. Even your aunt laughs, and she has not laughed since the winter. Nobody in the hall hears the horses outside.
+      -> effects: renown: 4, people: [id: toste, bond: 10], next: men
+    goes wrong: You climb up on the table, but it is wet with beer. Your feet fly away from under you. Toste drops everything and catches you before you hit the floor, but the two of you roll into a pile of bread baskets.
+      The hall thinks it is part of the play and cheers. Toste has a loaf stuck on his mask's nose. "Are you hurt?" he whispers. "Say yes, and I will faint too, so that you are not alone." While people are still clapping, a dog outside starts to bark.
+      -> effects: hp: -1, people: [id: toste, bond: 8], next: men
+  * Say nothing and look towards the door
+    then: You do not answer, because you have heard something. Horses. Several of them, and close. Nobody rides to a feast this late in the rain.
+      Toste stops too. He looks at you, then at the door, and slowly lowers the wooden hand. All the fun has left his voice. "How many?" he whispers. You listen again. Three horses, and the sound of swords against shields. You tell him. "Then I have finished my last joke," he says. He does not run, because there are children between him and the back door.
+      -> effects: xp: 15, flags: [tb_warned], people: [id: toste, bond: 5], next: men
+
+[step men] pic: p2_1
+The door flies open and hits the wall. Wind and rain blow in, and half the lamps go out. Three armed men walk into the hall. The dogs crawl under the tables.
+The leader is a big man with a grey beard. He takes off his helmet and bows politely to the oldest woman in the room. "Forgive me," he says. "My name is Runolf Greymane, and I serve Jarl Hergrim. I am looking for a singer called Toste Fjallsmed."
+"What has he done?" your aunt asks.
+"He died," says Runolf. "Eleven years ago. An axe hit him in the chest at my jarl's table. I carried the body myself. We buried him under a mound with his fiddle and a ring of silver. This spring a storm opened the mound, and there was nobody in it."
+The hall is completely silent. Toste is still wearing the mask. Behind it he whispers, so that only you can hear, "Please say you have never met me."
+  * Tell Runolf that the singer left yesterday   (roll: stat: CHA, dc: 12)
+    goes well: You stand up, and Runolf looks at your face and loses his words, as people always do. You use that. You tell him that the singer came through yesterday, stole a hen, and took the road to the north.
+      "A hen?" says Runolf. He almost believes you. Drifa nods so hard that her hair falls down. "My best hen," says your aunt, and wipes away a tear that is not there. Runolf sends one of his men out to look at the road. But he stays, and his eyes move slowly over the people in the hall. You have to get Toste out before he starts counting.
+      -> effects: people: [id: bergny, bond: 5], xp: 20, flags: [tb_lied_well], next: escape
+    goes wrong: You tell him that the singer took the road to the north. At the same time Drifa says that he went south, and your aunt says that he fell in the sea.
+      Runolf looks at the three of you and sighs. "I have children," he says. "I know what this is." He puts his helmet back on. "Close the doors. Every man in this hall will show me his chest. The one I am looking for has a scar from an axe." His men draw their swords, and a child begins to cry.
+      -> effects: renown: -1, people: [id: runolf, bond: -3], next: trapped
+  * Ask what the jarl wants with a dead man
+    then: Runolf looks tired. "My jarl is old and sick," he says. "He will be dead before the summer is over. He does not want to punish the singer. He wants to know how he did it. He wants to get up from his grave too."
+      He says it as if he is ashamed. "And if the singer does not know?" you ask.
+      Runolf does not answer at once. "Then my jarl will cut him open and look for it," he says. Beside you, Toste has stopped breathing. Runolf turns to his men. "Close the doors. Look at every man's chest. We are searching for a scar from an axe."
+      -> effects: flags: [tb_knows_jarl], xp: 15, next: trapped
+  * Let the roasting pigs fall on the floor   (roll: stat: INT, dc: 12)
+    goes well: You kick away the stick that holds the pigs over the fire. Both of them land on the floor in a storm of fat and sparks, and every dog in the hall wakes up at the same time.
+      It is madness. Dogs fight over the meat. A table falls over. The biggest of Runolf's men slips in the fat, slides across the whole floor and disappears under a bench. "The meat!" screams the cook. Nobody is looking at the priest with the crooked nose any more. You grab his sleeve and pull him towards the back door.
+      -> effects: renown: 2, flags: [tb_pigs], next: escape
+    goes wrong: You kick at the stick that holds the pigs. It breaks, but the pigs fall the wrong way, and burning fat runs over the floor towards the children.
+      Toste moves at once. He tears off his long white robe and throws it over the flames, and stamps until the fire is dead. The children are safe. But now he stands in the middle of the hall in his own clothes, without the mask, and Runolf is staring at him. "By all the gods," says the old soldier. "You have not aged a day."
+      -> effects: hp: -1, flags: [tb_seen], people: [id: toste, bond: 5], next: trapped
+
+[step trapped] pic: p2_1, fx: fire
+The doors are closed. Runolf's men stand in front of them with drawn swords. The guests press themselves against the walls.
+Toste takes one step forward. You understand what he is about to do. He is going to give himself up, so that nobody else gets hurt. "It is all right," he says to you in a low voice. "I have been buried before. The worst part is the cold."
+Runolf holds up a rope. He looks sad, but his hand does not shake. "I liked your songs," he tells Toste. "Come quietly, and I promise that nobody in this village will be touched."
+Toste holds out his hands to be tied. You have only a moment before the rope closes around them.
+  * Pull the rope out of Runolf's hands   (roll: stat: STR, dc: 12)
+    goes well: You grab the rope and pull with all your weight. Runolf is strong, but he did not expect it. He falls forward onto the table, and the bowls fly.
+      "Now!" shouts your aunt, and hits the nearest soldier on the helmet with an iron pan. It sounds like a bell. Suddenly the whole village is fighting. The smith's son throws soup, and this time he hits what he aims at. You take Toste by the arm and run with him through the kitchen, out into the rain.
+      -> effects: moral: courage: 3, renown: 3, next: escape
+    goes wrong: You grab the rope, but Runolf pulls harder. You fall against the table, and the edge hits your ribs. One of the soldiers lifts his sword over you.
+      Toste steps between you. The sword cuts into his arm, and blood runs down his sleeve. He does not scream. He just looks at the young soldier and says, "You have hurt yourself too," and it is true: the boy has cut his own hand. In that second of surprise, your aunt opens the kitchen door and shouts, "Run, you fools!" So you run.
+      -> effects: hp: -4, flags: [tb_toste_hurt], moral: courage: 3, next: escape
+  * Remind Runolf that a guest is safe at a feast   (roll: stat: HIS, dc: 12)
+    goes well: You speak the old law, loudly, so that everyone can hear. A person who has eaten in a hall is a guest until the sun comes up. Whoever hurts a guest loses his honour, and his children lose it too.
+      Runolf stands completely still. The old women at the wall start to nod. Slowly he puts the rope away. "Until the sun comes up," he says. "I will sit here and wait for it." He sits down on a bench and lays his sword over his knees. You have won one night. You take Toste out through the kitchen, into the rain.
+      -> effects: moral: honor: 3, flags: [tb_guest_law], people: [id: runolf, bond: 8], next: escape
+    goes wrong: You try to speak the old law about guests, but you mix up the words. What you say is the law about lost sheep.
+      Runolf listens politely to the end. "I am sorry," he says. "He is not a sheep." Somebody laughs, high and frightened. But Drifa has used the time well. While all the men looked at you, she cut the ropes that hold the great curtain. It falls down over Runolf and his soldiers like a fishing net. You take Toste's hand and run through the kitchen, out into the rain.
+      -> effects: renown: -1, people: [id: drifa, bond: 8], flags: [tb_drifa_seen], next: escape
+  * Let Toste decide for himself
+    then: You step back. Toste looks at you, and something in his face becomes softer. "Thank you," he says. "Most people try to save me without asking."
+      He lets Runolf tie his hands and walks calmly to the door. There he stops. "May I say goodbye to the cook?" Runolf nods. Toste goes into the kitchen, and you hear a crash. When you all run in, the window hatch is open, the rope lies on the floor, and the cook is laughing. Runolf runs out into the yard with his men. Your aunt pushes you towards the other door. "The woodshed," she whispers. "Hurry."
+      -> effects: flags: [tb_own_choice], people: [id: toste, bond: 10], next: escape
+
+[step escape] pic: p1_3, fx: rain
+It is raining so hard that you can barely see your own feet. You and Toste hide in the woodshed behind the hall. Outside, Runolf's men run past with torches.
+Toste sits down on a log and tries to catch his breath. He has lost one shoe. When he bends forward, his shirt opens a little, and you see it: a long white scar across his chest, right over the heart. Nobody lives after a wound like that.
+He sees that you see it, and he closes his shirt. "You may ask," he says. "I do not have a good answer. I woke up in the dark with my fiddle in my arms, and I was very hungry."
+A torch stops outside the door. A soldier says, "Did we look in there?" Toste looks at the back wall. One board is loose. There is room for one person at a time, and behind it lies the forest.
+  * Push him out first and stay behind   (roll: stat: CON, dc: 12)
+    goes well: You push Toste through the hole and sit down on the log. The door opens. A young soldier lifts his torch, sees your face and forgets why he came. "I needed some peace," you tell him. "It is very loud in there."
+      "Yes," says the soldier. "Sorry." He closes the door carefully behind him. When you look out through the hole, the forest is dark and empty. But on the log beside you lies a small bird, carved from a piece of firewood. The wood is still warm from his hand.
+      -> effects: moral: courage: 2, flags: [tb_empty_grave_done; tb_stayed; tb_bird], gear_add: [Small carved bird], people: [id: toste, bond: 12]
+    goes wrong: You push Toste through the hole and turn around, but the soldier has already opened the door. He sees Toste's shoe on the floor. He grabs your arm and drags you out into the rain.
+      Runolf looks at the shoe, and then at you. He does not shout. "Go home," he says. "I will not hurt you. But tomorrow I will search every house in this village, and people will be angry with you." That night you cannot sleep. In the morning a small carved bird stands outside your door. It has only one shoe.
+      -> effects: hp: -1, renown: -2, flags: [tb_empty_grave_done; tb_suspect; tb_bird], gear_add: [Small carved bird]
+  * Go with him into the forest until dawn
+    then: You crawl out after him. All night you walk between the wet trees while the torches move behind you like angry stars. Toste limps in his one shoe and tells you a story about a goat, very quietly, so that you will not be afraid.
+      When the sky turns grey, you stop by a stream. "You must go home before your aunt comes looking for you," he says. "I am more afraid of her than of Runolf." You turn to say goodbye. When you look back, he has already gone. In the mud by the stream he has drawn a little bird with a stick.
+      -> effects: flags: [tb_empty_grave_done; tb_night_walk], people: [id: toste, bond: 12], hp: -1
+  * Ask him if he is a dead man
+    then: He thinks about it. "I am cold, my foot hurts, and I would give my fiddle for a bowl of soup," he says. "I do not think the dead have such small problems."
+      You both nearly laugh out loud, and he has to bite his sleeve. The torch moves on. When it is quiet, he crawls to the hole in the wall. There he turns around. "Most people run when they see the scar," he says. "You asked if I was well. More or less." Then he is gone, and you hear him walk into a tree in the dark. "Sorry," he says to the tree.
+      -> effects: flags: [tb_empty_grave_done; tb_asked], people: [id: toste, bond: 15]
+
+=== END OF FILE tostegrave-1.txt

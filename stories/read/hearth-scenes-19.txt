@@ -1,0 +1,173 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 19 of 35
+
+======================================================================
+SCENE ho_moon_oar: The Empty Seat
+label: Give Njal the traveller's message, k: adv, at: harbour, who: njal, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_married; ho_moon_word], not_flags: [ho_moon_oar_done], min_age: 18, moon: 1, start: pier
+People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: runa, name: Runa, gender: woman, age: 34, role: Njal's sister. She used to row people home from the island.
+
+[step pier] pic: p3_2, day: False
+The full moon is just above the roof of the boathouse. Njal is on the end of the pier with a little rowing boat tied below him. There is a folded sheepskin on the seat at the back. You give him the message the traveller with one eye left at your house. "Your sister wants to know if you still keep a seat for her."
+"She can see for herself," says Njal. "Runa has been dead for half my life. She still finds somebody to come and ask."
+He points to the island where the women used to dry fish. "I promised her I'd go out when the moon was full and take home anybody who missed the last boat. I usually go alone. Tonight I can hear her calling from over there and I can't get my legs to go down that ladder."
+He lifts a foot to show you. It is shaking.
+  * Go down first and offer to row
+    then: You steady the ladder with your weight. Njal comes down backwards, telling you the whole way what a poor ladder it is and who put it there. It turns out he did.
+      You row while he sits facing the island. Halfway across he tells you to pull harder on the left. You ask if there's a rock. "No," he says. "I'd like to arrive where she can see my good side."
+      -> effects: people: [id: njal, bond: 8], xp: 10, next: beach
+  * Ask him to count the empty seats the way his sister taught him   (req: facts: [oar_count])
+    then: He counts the empty places first. He can take you and still have the seat at the back for a passenger. "I've got room," he says. "I always did that before I went down. I forgot tonight."
+      He goes down the ladder and takes an oar. You take the other. As the boat touches the sand on the island a woman's voice calls out, "You've brought help. Good. I've got a lot of things."
+      -> effects: people: [id: njal, bond: 12], xp: 15, next: beach
+  * Ask what he thinks his sister will say when he gets there   (roll: stat: WIS, dc: 15)
+    goes well: He takes his foot off the ladder. "She died while I was away. I've got it into my head she'll ask me where I was." You offer to go with him and answer the question if he can't.
+      He nods. You take him gently by the arm and help him down the ladder. As you row up to the island he keeps asking you to check whether the sheepskin is straight.
+      -> effects: people: [id: njal, bond: 10], xp: 15, next: boat
+    goes wrong: You suggest that she might be angry. "Thank you," says Njal. "That was the very thing I was trying not to think about." He gets down the ladder in such a hurry you have to jump for the boat. You land hard on the seat.
+      He rows straight for the beach. "If she starts on you," he says over his shoulder, "I've got a great many things to say about her too."
+      -> effects: hp: -2, people: [id: njal, bond: 5], next: beach
+  + extra choice: Give him your hand, and say that you will both go down at the same time   (same result as choice 1)
+    then: "The ladder is too narrow for two," says Njal. "Then we shall have to be good friends," you say. It is awkward, and it creaks, and at one point you have his elbow in your ear. But his leg stops shaking somewhere around the fourth step, because he has to think about where to put it.
+      You take one oar each. "I have never had anybody on that side," he says as the pier glides away behind you. "Not since her." The moon lies like a path on the water in front of the boat. He rows straight along it.
+  + extra choice: Ask if she used to be angry when he came late   (same result as choice 1)
+    then: "ANGRY?" says Njal. "She once threw a cod at me. A live one." He looks towards the island. "She said that the fish had been on time." Then he laughs, a small, rusty sound, and before he has finished laughing he has got both feet on the ladder without having noticed it.
+      "If she has a cod," he says when he is down in the boat, "you go first." You row. Halfway across he straightens his collar, licks his palm and smooths down what is left of his hair. "Forty years late," mumbles the old man. "It will have to be a whale."
+
+[step beach] pic: p4_4, day: False
+You pull the boat up on the island. Njal calls out, "Runa!" A woman in a grey dress walks out from behind the empty fish racks. She is carrying a bundle of old shoes tied together by the laces. You can see the white sand through her bare feet.
+"I found these under the racks," she tells Njal. "You put every shoe that washed up here under those boards. Did you think nobody would notice?"
+"I thought their people might come looking," he says.
+"Some of them came while I was still alive. I could have told them where to look if you'd told me." She sits down on the sheepskin. "You've come for me now. Will you help me get these home too?"
+Njal picks up a little worn shoe with a brass ring on the side. "I know which house this one goes to," he says. "I don't know what to say at the door."
+  * Practise what to say while you take them both home
+    then: You row towards the harbour. Njal tries, "I've brought you something," and his sister asks what. He starts to explain about the racks. "Just tell me where you found it," she says. He does. She nods.
+      At the pier you turn to help her up. The sheepskin is empty. Njal stands with the little shoe in his hand. "Would you come as far as the first door with me?"
+      -> effects: flags: [ho_moon_words; ho_moon_oar_done], people: [id: njal, bond: 12], xp: 20
+  * Offer to lay out the shoes in the hall so people can come to you
+    then: Njal likes that. His sister takes an oar out of your hand. "Then you can sort out the pairs while I row. I've got a good deal of practice to catch up on."
+      When you reach the pier the oar drops across your knees. Only you and Njal are in the boat. He holds up a pair of boots. "My own. I lost them swimming out after a very large fish."
+      -> effects: flags: [ho_moon_hall; ho_moon_oar_done], people: [id: njal, bond: 10], renown: 2
+  * Look for a name inside the shoe with the ring   (roll: stat: PER, dc: 12)
+    goes well: You push off. A name is cut inside the shoe. Njal bends over it while you row back to the pier. His sister puts her hand over his. "That's my old shoe, you fool. I wore it out and threw it away."
+      At the landing Njal is still laughing. His sister is gone. He puts the shoe beside him on the sheepskin and tells you how fast she could run.
+      -> effects: flags: [ho_moon_ring; ho_moon_oar_done], xp: 20, people: [id: njal, bond: 10]
+    goes wrong: As you push off the ring comes away and rolls into the water. You reach over the side and get a sleeve full of cold sea. "It's mine," says the woman from the back seat. "I've been trying to get that ring off for years."
+      She takes the shoe and tucks it into her bundle. At the pier Njal lifts the bundle out alone. A little brass ring drops from your sleeve onto the boards.
+      -> effects: flags: [ho_moon_wrong; ho_moon_oar_done], people: [id: njal, bond: 6], hp: -1
+  + extra choice: Say that you do not think there is anything right to say at such a door   (same result as choice 2)
+    then: "No," says Runa. "There isn't." She looks at you with eyes that have the moon in them. "I stood at eleven doors. I never found it. In the end I only held out the shoe." Njal turns it over in his hands. It is so small.
+      "And what did they do?" he asks. "They asked if I wanted to come in," says his sister. You row home without talking. When the boat touches the pier, there are only the two of you in it, and the bundle. "We will put them in the hall," says Njal. "And light the fire. And then they can come in, too."
+  + extra choice: Offer to go with him to every single door   (same result as choice 1)
+    then: "All of them?" says Njal. You count the shoes. There are nineteen. "All of them," you say. Runa puts her bare feet up on the edge of the boat. "I like this one," she tells her brother. "Where did you find them?" "They found me," says Njal.
+      She hums while you row. It is a tune for rowing, short and tired and friendly, and when you come to the last verse there is nobody humming any more. The sheepskin is still warm. Njal picks up the little shoe with the brass ring, and wipes it on his sleeve. "This one first," he says. "She was called Tove. She used to steal my bait."
+
+[step boat] pic: p4_4, day: False
+You pull the boat up on the beach. Runa is sitting on a fish rack in her grey dress. There are old shoes beside her, all the way along the rack. You can see the wood through her feet.
+"There you are," she says to Njal. "I've got something to ask you."
+He tells her at once where he was when she died. He was fishing off the point. He couldn't see the fire on the hill that meant he was needed at home. He has been trying to tell her that for years.
+"I know," she says. "I asked them to light it. There was fog off the point. What I want to ask is whether I can have my seat back. I'd like to row."
+Njal looks round at his little boat. "I've got a bad back," he whispers to you. "If she rows the way she used to I'll go straight over the side."
+  * Put Njal on the sheepskin and hold on to the back of his coat
+    then: Runa waits until you have a good hold. Then she puts both oars in the water and the front of the boat comes up so far you can see the moon between Njal's boots. He makes a dreadful noise. You lean forward to ask if he's hurt.
+      He's laughing. At the pier the oars fall still. You're alone with Njal again. "Did you see that?" he says. "She let me keep my hat."
+      -> effects: flags: [ho_moon_coat; ho_moon_oar_done], people: [id: njal, bond: 12], xp: 15
+  * Ask her to show you the stroke she taught her brother
+    then: You sit beside Runa and take an oar. She makes you start again whenever you pull too soon. "You always did that," she says over her shoulder to Njal. He shows her what he thinks of that with a very rude gesture.
+      At the harbour the other oar hangs still. Njal moves forward into the space beside you. "Try that last bit again," he says. "I could never get it right either."
+      -> effects: flags: [ho_moon_lesson; ho_moon_oar_done], people: [id: njal, bond: 10], xp: 15
+  * Ask about the shoes before you push off
+    then: Runa explains that Njal used to put every shoe the sea washed up here under the racks. "People still ask me if we've seen something that belonged to somebody they lost. I'd like to give them something to take home."
+      You tie the shoes together and take them aboard. At the pier Runa is gone. Njal sits beside the bundle with a boot in his lap. "I remember the man who wore this. Will you help me carry these to the hall?"
+      -> effects: flags: [ho_moon_bundle; ho_moon_oar_done], people: [id: njal, bond: 12], xp: 20
+  + extra choice: Tell Runa that he still rows like a hen   (same result as choice 2)
+    then: "He TOLD you that?" says Runa, enchanted. "I have told nobody that," says Njal. "I can see it," you say. His sister laughs so that the fish racks rattle. She pushes him over on the bench with her hip, and there is nothing there, and he moves over all the same.
+      "Elbows IN," she says. "Elbows in," mutters Njal. He is sixty-eight years old. The boat shoots forward, straight as an arrow, and he looks astonished, and looks round to see if she saw it. There is only moonlight on the seat. "She saw it," you say.
+  + extra choice: Say to Njal that he should tell her that he misses her   (same result as choice 3)
+    then: "She KNOWS that," says Njal, much too loudly. Runa is looking at her feet. The wood of the rack shines through them. "I know it," she says. "But I have come a long way." It is quiet for so long that a wave has time to come in and go out again.
+      "I keep the seat dry," says Njal at last. His voice has got stuck on something. "Every day. I say that it is for the fish." "I sit in it," says Runa. She gives him the bundle of shoes. "Take these home for me." At the pier he holds them in his lap for a long time, before he asks if you would help him carry them up to the hall.
+
+======================================================================
+SCENE ho_alva_terms: What a Cook Is Worth
+label: Stand with Alva while she names her price, k: talk, at: hall, who: alva, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married; ho_alva_offer], not_flags: [ho_alva_terms_done], min_age: 18, start: offer
+People: id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.; id: dalla, name: Dalla Redcap, gender: woman, age: 42, role: Keeps a food stall in Reed Bay and hires cooks for other markets.; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
+
+[step offer] pic: p2_1
+Dalla Redcap has brought her pack horses right up to the hall. She has to hire somebody to cook at her new stall before the market carts leave Alder Bay. Alva has asked you to sit beside her while she hears the offer. Yusuf is at the other end of the table cutting a loaf into thinner and thinner slices.
+"A place to sleep, your meals, and a good pair of shoes for the whole market season," says Dalla. "You'd be in charge of the pot. You'd get to see a different town at every stop."
+"And the pay?" asks Alva.
+"I've just told you."
+Alva has put her best dress on for this. She smooths it over her knees. "I want to go so badly I nearly said yes just then," she says to you. "Will you help me find out what she pays the cook at her other stall?"
+  * Ask Dalla to put the cook's red stones on the table   (req: facts: [alva_wages])
+    then: Dalla opens the little bag she uses to count her takings. Out come the plain stones for food and firewood. Then she tips the red ones into her hand. "Who told you how I divide the money?"
+      Alva leans right over the table. "How many of those did the cook get?" Dalla counts out five stones for herself and one for the cook. "A share of the money as well," she says.
+      -> effects: people: [id: alva, bond: 10], xp: 15, next: loaf
+  * Ask Yusuf to hire the other cook away from Dalla   (roll: stat: CHA, dc: 15)
+    goes well: Yusuf sets down the bread knife. "Meals and shoes? For that I'd take your other cook myself. I'd throw in a warm coat."
+      "You'd have to do better than that," says Dalla. "She takes a share of every pot we sell." She looks at you. Yusuf looks down at the bread. "Well," says Alva. "I'm very glad we had the chance to clear that up."
+      -> effects: people: [id: alva, bond: 9], xp: 15, next: loaf
+    goes wrong: Dalla asks Yusuf what he pays Alva. He tells her. Alva turns slowly on the bench. "That's what you said you'd pay me when I could carry a tray without spilling. I do that now. I still get the old pay."
+      Yusuf goes to fetch his purse. Dalla goes to the horses. Her other cook comes in. "Ask about the red stones," she tells you. "I get a share of the takings on top of food and a bed." Alva takes a breath. "Stay beside me. We'll try that."
+      -> effects: xp: 5, facts: [alva_wages], next: stones
+  * Work out the cost of a bowl from the beans and meat Dalla buys   (roll: stat: INT, dc: 16)
+    goes well: You ask Dalla what goes into each pot and lay out bits of crust to show what she takes in. You put all the crust left after expenses on her side of the table.
+      "I wish," she says. She moves a share across to the place beside Alva. "That's for the cook." Alva puts her hand on the crust before Dalla can take it back. "And I'd be doing which job?"
+      -> effects: people: [id: alva, bond: 10], xp: 20, next: loaf
+    goes wrong: You make a brave start with the crusts. Then Yusuf points out you've charged Dalla for a whole cow every time she makes a pot of stew. Dalla gets up. "I'll give you some room to fit all that meat in."
+      While Dalla is outside, Yusuf tells you her other cook gets a share of the money from every pot as well as food and a bed. "She counts it out with red stones." Alva sweeps the crusts away. "Let's ask again. This time leave the cows to me."
+      -> effects: people: [id: dalla, bond: -3], facts: [alva_wages], next: stones
+  + extra choice: Ask Dalla how many shoes one can eat   (same result as choice 3)
+    then: "I beg your pardon?" says Dalla. "She gets meals and shoes," you say. "In the winter there are no markets. I was only wondering how one cooks them." Yusuf makes a sound down in the bread. Alva is sitting very straight, and her lips are pressed together. She is never going to be able to hold it.
+      "With ONIONS," says Alva, and then she is lost. Dalla looks at her as she is lying there across the table, and something happens in her stern face. "All right," she says. "My other cook gets a share of every pot. I thought that you didn't know." She sighs. "One can always try."
+  + extra choice: Tell Alva that she can ask for as much as she would have asked for on behalf of a friend   (same result as choice 3)
+    then: Alva looks at you. "For YOU I would have asked for a horse," she says. "Then ask for a horse," you say. She turns to Dalla, and it is as if somebody had put another person on the bench. She lays her forearms on the table. "What does the other one get?" says Alva. "Not the shoes. The rest."
+      Dalla raises her eyebrows. She has bargained with sailors and priests of six different gods, and she knows when a price has gone up. "A share," she says. "Of each pot." "There," says Alva. Under the table she is squeezing your hand so hard that your fingers go white.
+
+[step stones] pic: p2_1
+Dalla comes back into the hall. Alva asks her to bring out the bag of stones she uses to count the money from her stall. "I know about the red ones now. Why didn't you offer me a share?"
+"Because I've never tasted anything you've cooked," says Dalla. "The woman who works for me in Reed Bay can make a good thick soup out of the water a pig has washed in."
+"So can I," says Alva. "I generally leave the pig out."
+Yusuf sets a covered pot on the table. "She made this for our dinner. You can try it if you like."
+Dalla reaches for a spoon. Alva keeps her hand on the lid. "Before you taste it I want to know what I have to do to earn those stones." She turns to you. "What would you call a fair test?"
+  * Give Dalla a bowl and see if she asks for more
+    then: Dalla tastes a spoonful. Alva watches her mouth. "Well?" she asks. Dalla keeps eating. She scrapes the bottom of the bowl, breaks off a bit of bread and wipes it clean.
+      "I could do with a little more," she says. Alva takes her bowl. "I'll take a share of the money then." Dalla looks at the empty spoon in her hand. "You could have told me that was the test. Yes, all right."
+      -> effects: people: [id: alva, bond: 10], xp: 10, next: loaf
+  * Ask Yusuf how often people come back for Alva's soup
+    then: Yusuf calls to the men at the door. "What do you come here for on a wet day?" One says the roof. The others name the soup. "And on a dry day?" The man who said the roof asks if he can change his answer.
+      Dalla laughs. "All right, Alva. The same share as my other cook. Now may I have a taste of what I'm paying for?"
+      -> effects: people: [id: yusuf, bond: 5; id: alva, bond: 8], next: loaf
+  * Ask if Alva can earn the usual share and still leave Dalla a profit   (req: facts: [alva_wages])
+    then: Dalla lays out the stones for a pot of soup. Alva tells her how much barley she used, what the bones cost and how many bowls are in the pot. Dalla checks the last part with the ladle herself.
+      "There's a bowl over," she says. "That's mine," says Alva. "You did say meals as well." Dalla pushes the red stones towards her. "I did. You've earned these too."
+      -> effects: people: [id: alva, bond: 10], xp: 15, next: loaf
+  + extra choice: Suggest that the goat should be the judge   (same result as choice 1)
+    then: "What goat?" says Dalla. The goat is standing in the doorway. She has smelled the soup from the other side of the village. Alva puts a bowl on the floor. The goat has eaten roofs, trousers and most of Grelod's fence. She sniffs. She tastes. Then she sits down, something nobody has ever seen her do, and licks the bowl until it shines.
+      "She has never finished ANYTHING before," says Yusuf, shaken. Dalla looks at the goat, and at the pot. She pulls up her sleeves and takes a spoon. After that you do not see her face for some time. "The same share," comes her voice from inside the bowl.
+  + extra choice: Say that Dalla should be tested too: can she say what is in the soup?   (same result as choice 2)
+    then: Dalla puts out her chin. She tastes. "Barley," she says. "Leek. Smoked bone." She tastes again, and frowns. "There is something else in there." "Yes," says Alva. "What is it?" Alva puts the lid back on. "That is the share," she says.
+      Yusuf has to turn round and look at a wall. It is quiet for a long time. Dalla looks at the lid. She looks at the girl who is holding her hand on it. "I have paid far too much for stupider things than that," she says and starts to count out red stones. She never finds out what it was. It was pepper. Half a sack a year.
+
+[step loaf] pic: p2_1
+Dalla has agreed to pay Alva the same share of the takings as the cook in Reed Bay. Alva asks her to say it again in front of you and Yusuf so that somebody else will remember the bargain. Dalla says it very clearly. Then she goes to water her horses.
+"If I leave this hall," Alva says to Yusuf, "will you have me back when the market season ends?"
+"I ought to tell you I'll find somebody better," he says. "I've been standing here trying to say it while I cut the bread. Look what I've done." He holds a slice up. You can see his eye through it. "Of course I'll have you back."
+Alva looks at the door. "I thought I wanted to go everywhere. Now I think I'd like to try one place first. Is it very foolish to change the bargain when I've just got what I asked for?"
+  * Suggest she ask for the first market and decide about the rest there
+    then: Alva goes out to Dalla. You and Yusuf stand just inside the door. "You'll have to teach somebody else if I don't like it," Alva says. "But if I do you'll have a cook who wants to be there."
+      Dalla asks whether she can make flat bread on a hot stone. Alva says yes. They shake hands for the first market. Yusuf lets out a long breath. "She'll want my stone."
+      -> effects: flags: [ho_alva_trial; ho_alva_terms_done], people: [id: alva, bond: 14], renown: 2
+  * Offer to stand beside her if she wants the whole season after all
+    then: Alva thinks it over. "A whole season. I'll never get past the first bend if I keep turning round to see who wants me back." She goes out with you and gives Dalla her hand on the bargain.
+      Through the door Yusuf calls, "The cook here wants to know what you're taking for the road." Alva looks at his pile of bread. "That'll do nicely. I can carry it all in one shoe."
+      -> effects: flags: [ho_alva_season; ho_alva_terms_done], people: [id: alva, bond: 12], xp: 20
+  * Ask Yusuf what he could offer if she worked only the markets near home
+    then: Yusuf offers her first choice of the busy market days and a share of the extra bowls she sells here. Alva goes outside and asks Dalla if she can take the work in Reed Bay alone. Dalla needs somebody for the whole road.
+      "Then I'll stay," says Alva. She comes back inside and takes the knife from Yusuf. "Now give me a fresh loaf. I want to show you how much bread goes with my stew."
+      -> effects: flags: [ho_alva_near; ho_alva_terms_done], people: [id: alva, bond: 10; id: yusuf, bond: 6]
+  + extra choice: Say that it is not foolish. You have to know what you wanted before you can change it   (same result as choice 1)
+    then: "Did you do that?" asks Alva. "Wanted something, and got it, and then stood there?" "All the time," you say. She laughs, and dries her eyes with the back of her hand. Then she goes out to the horses. You can hear her voice through the wall, and it does not shake.
+      "One market first," she says when she comes back. "Then we will see." She takes a slice of Yusuf's bread and looks at you through the hole in it. "I can see you from here," says Alva. "I will look through this when I'm homesick." Yusuf has to go and count barrels.
+  + extra choice: Say that she can always send back the shoes if the road is too long   (same result as choice 2)
+    then: "And come home BAREFOOT?" says Alva. "Like a proper traveller," you say. "With a story." She straightens her back. You can see it as clearly as if it was painted on the wall: Alva, on top of a cart, with nine cups, and the whole world in front of her.
+      "The whole season," she says, and slaps her hand down on the table. "If I come home after one, I'll only wonder about the others." She shakes hands with Dalla, and then with you, and then with the goat. Yusuf has cut up four loaves by now. "For the road," he says. "It is a very long road."
+
+=== END OF FILE hearth-scenes-19.txt

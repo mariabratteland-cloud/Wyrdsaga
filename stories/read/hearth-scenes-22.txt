@@ -1,0 +1,90 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 22 of 35
+
+======================================================================
+SCENE ho_tl_song: You Have Not Changed
+label: An old woman at the gate is asking for Toste, k: talk, at: home, who: toste, repeat: False, adult: True, where: [village], time: [midday], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_tl_song_done], min_age: 18, start: gate
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.; id: ragnfrid, name: Ragnfrid, gender: woman, age: 71, role: A farmer's widow from six days away. She walks with a stick and misses nothing.
+
+[step gate] pic: p1_2, day: True
+Toste is chopping wood in the yard when an old woman stops at your gate. She leans on her stick and gets her breath back. Toste looks up. The next moment he is on his knees behind the goat, with the axe still in his hand.
+"Good day," the old woman says to you. "My name is Ragnfrid. I have walked for six days. I am looking for a singer with a crooked nose. He sang at my wedding, fifty years ago. He is either dead or very, very old, but people told me to ask here."
+Then the goat walks away.
+Ragnfrid looks at the man on his knees. She looks at his nose, and at his fair braids, and at the hands that do not have one old spot on them. All the colour leaves her face. "You look just like him," she says slowly. "How can you look just like him?"
+Toste opens his mouth and shuts it again. Then he looks at you, the way a man looks at the shore when his boat is full of water.
+  * Tell her that Toste is the singer's grandson   (roll: stat: CHA, dc: 12)
+    goes well: "His grandson," you say, as if you had said it a hundred times. "Everybody says so. It is the nose."
+      "The poor family," says Ragnfrid, and the colour comes back to her cheeks. Toste gets up and brushes the straw off his knees. "Grandfather talked about your wedding," he says carefully. "He said that the pork was very good." You take her bundle and lead her in to the fire. Behind her back, Toste takes your hand and squeezes it so hard that it hurts.
+      -> effects: xp: 15, people: [id: toste, bond: 8], next: soup
+    goes wrong: "His grandson," you say. But you look at Toste while you say it, and Toste looks at the sky.
+      Ragnfrid has raised five children, and she knows what a lie looks like. She does not say so. "Is that so?" she says, and puts her stick over the gate so that you can help her across. "Then he can carry my bundle, the grandson. My husband always said that the singer was too lazy to carry anything." Toste carries it. His ears are bright red.
+      -> effects: people: [id: toste, bond: 4], next: soup
+  * Invite her in to eat, and let Toste choose what he wants to say
+    then: "You have walked for six days," you say. "Come in and sit down. The answer will still be here when you have eaten."
+      She lets you take her arm. Her hand is shaking, and you can feel that she is more tired than she wants to show. Toste comes after you with the bundle. He has got straw in his hair. In the doorway he bends down to your ear. "Thank you," he whispers. "I have never been given time to think before. Usually I just run."
+      -> effects: xp: 10, people: [id: toste, bond: 12], next: soup
+  * Look closely at her, to see if she is angry or afraid   (roll: stat: PER, dc: 12)
+    goes well: She is holding her stick hard, but her feet are pointing at the gate, not away from it. This is not somebody who wants to run and tell the neighbours. Her eyes are wet. She has come here hoping for something, and she is afraid that she has come too late.
+      "He is not in trouble with you, is he?" you ask. "In trouble?" says Ragnfrid. "He made my husband laugh so hard that he fell off the bench at his own wedding. I have come to say thank you." Toste slowly puts down the axe. You take her in to the fire.
+      -> effects: xp: 20, people: [id: toste, bond: 8], flags: [ho_tl_thanks], next: soup
+    goes wrong: You look so hard at her that she notices. "Is there something wrong with my face?" she asks. "It is seventy-one years old. It has done its best."
+      You say sorry, and Toste laughs before he can stop himself. Ragnfrid turns her head at once. "That laugh," she says. For a while nobody says anything. Then you do the only thing that you can think of, and ask if she would like some soup.
+      -> effects: people: [id: toste, bond: 3], next: soup
+  + extra choice: Ask Toste if he has found what he was looking for behind the goat   (same result as choice 2)
+    then: "No," says Toste from his knees. "It must be somewhere else." He gets up and brushes himself down, and there he stands, with straw in his beard and an axe in his hand. He has never looked less like a man of eighty. Ragnfrid does not take her eyes off him.
+      "What was it that you had lost?" she asks. "My good sense," says Toste. "It happens every spring." A smile starts in all the wrinkles around her mouth. "HE used to say that," she says softly. You take her by the arm before anybody has time to say more. "Come in," you say. "There is soup."
+  + extra choice: Take her bundle, and say that Toste is a man who is easily frightened by kindness   (same result as choice 3)
+    then: "I am NOT," says Toste, and backs into the woodpile. Three logs fall on his foot. Ragnfrid laughs, a small, hoarse, surprised laugh. She has walked for six days, and you do not think that she has laughed on any of them.
+      "Mine was like that too," she says. "If I said something nice, he had to go out and look at the cows." You feel how light the bundle is. There cannot be more than bread and a cup in it. "I have come to say thank you," she says, straight past you, to the man by the woodpile. Toste puts down the axe very carefully, so that nothing else will fall.
+
+[step soup] pic: p1_1, day: True, fx: fire
+Ragnfrid eats two bowls of soup by your fire. Then she tells you why she has come.
+Her husband was called Audun, and he died this spring. At their wedding, a stranger with a crooked nose sang a song about a troll who wants to get married, but cannot find anybody with enough teeth. Audun laughed until he fell off the bench. After that he sang the song every single day for fifty years, in the cowshed, in the boat and in bed. But he never learned the last verse. He always stopped at the same place and said: "It was so good, how it ended. If only I could remember it."
+"The night he died, he asked me how it ended," says Ragnfrid. "And I did not know." She wipes her nose with the back of her hand. "I thought that if I found out, I could go to the grave and tell him."
+It is quiet. Toste is sitting with his hands between his knees. He knows the last verse. You can see it on him. But if he sings now, with that voice, she will know who he is. There is only one voice like that.
+  * Take his hand and tell him that she should hear the end
+    then: Toste looks at your hand. Then he starts to sing. He sings the whole song, from the first tooth. At the place where Audun fell off the bench, Ragnfrid laughs out loud, and then she puts both hands over her mouth and cries, and she laughs through that too.
+      Then comes the last verse. The troll finds a wife who has no teeth at all, and they share his. Ragnfrid closes her eyes and says the words after him, to be sure that she has got them. She does not ask Toste anything. But when he has finished, she strokes his cheek, as one does with a boy. "He has kept well, your grandfather," she says.
+      -> effects: xp: 20, people: [id: toste, bond: 16], flags: [ho_tl_song_sung], next: night
+  * Take Toste outside and ask him what he is afraid of
+    then: He stands with his back against the wall of the cowshed. "First they are surprised," he says. "That is the nice part. Then they start to count years. Then they become quiet when I come in. And then, one night, there is somebody at the door with a torch." He tries to smile. "I have left eleven villages in that way. I liked all of them. But I have never had a house before. I have never had you."
+      "If somebody comes with a torch, they have to get past me first," you say. "And Bergny." He thinks about Bergny, and he has to laugh. Then he dries his face, goes in, and sings the song for Ragnfrid from beginning to end. She learns the last verse by heart, and she does not ask him one single question.
+      -> effects: xp: 20, people: [id: toste, bond: 20], flags: [ho_tl_song_sung; ho_tl_eleven], next: night
+  * Ask her to promise that she will keep what she hears to herself   (roll: stat: WIS, dc: 12)
+    goes well: You tell her that some songs come with a price. "Whoever hears the end must not say who sang it."
+      Ragnfrid looks from you to Toste, and you see that she understands much more than you have said. She takes Audun's old wooden cup out of her bundle and puts her hand on it. "I swear it on this," she says. "He drank from it every day, so it is the most holy thing I own." Then Toste sings. When he comes to the last verse, she drums the beat on the cup with her fingers.
+      -> effects: xp: 20, people: [id: toste, bond: 14], flags: [ho_tl_song_sung], next: night
+    goes wrong: "I cannot promise that," says Ragnfrid honestly. "I talk in my sleep. I have told the whole village about my brother's debts." She thinks about it. "But I am seventy-one, and last winter I said that I had seen a cow fly. Nobody believes me any more. It is very restful."
+      Toste begins to laugh. He laughs until he has to hold on to the table, and then he sings the song for her, every verse of it. If there is one person in the world who can be trusted with a secret, it must be somebody whom nobody believes.
+      -> effects: xp: 10, people: [id: toste, bond: 12], flags: [ho_tl_song_sung], next: night
+  + extra choice: Say, in front of both of them, that nobody has ever died of being recognised in this house   (same result as choice 2)
+    then: It is silent around the fire. Ragnfrid scrapes out her bowl, slowly. "I am so old," she says to the bowl, "that I recognise everybody. Yesterday I recognised a tree." Toste looks at her. Something that has been stretched tight in him for years becomes a little looser.
+      "I have run away from eleven villages," he says. He has never told anybody that. "I know," says Ragnfrid. "You ran from ours as well. You forgot your hat." She lays her wrinkled hand on his. "We kept it," she says. "Audun wore it at every Yule. Sing now." And he sings, all of it, down to the last tooth.
+  + extra choice: Start the song yourself, and get it wrong on purpose   (same result as choice 1)
+    then: "There was a troll who wanted a HORSE," you sing. Toste twitches. "With eleven legs and a wooden nose." He grips the edge of the bench. You can see how it hurts him. By the third line he cannot stand it. "BRIDE!" he bursts out. "He wanted a BRIDE! And it was teeth! It is a song about TEETH!"
+      And then he has to sing it, so that it will be right. He sings it with his own strange voice, from the first tooth to the last, and does not notice what he has done until it is quiet. Ragnfrid is sitting there with tears running down into her smile. "It was so good, how it ended," she says. She does not ask him about anything.
+
+[step night] pic: p1_2, day: True
+Ragnfrid sleeps in your best bed that night. In the morning she sets out for home, with bread in her bundle and the last verse in her head. You both stand at the gate until you cannot see her any more.
+Toste does not go in. He is holding a wooden cup. She has left it on the bench, with a dried flower in it.
+"She was twenty-one," he says. "She had flowers in her hair, and she danced so hard that she lost a shoe. I sang one song and ate a lot of pork, and then I walked on. For me it is almost as if it was last summer." He turns the cup around in his hands. "And they had a whole life while I was walking. Five children. Fifty years. He sang my song in the cowshed." He looks at you, and his eyes are shining. "I always thought that I was the lucky one."
+A cold wind comes up from the bay. He moves a little, so that he is standing between you and the wind. He probably does not know that he does it.
+  * Kiss him, and say that now it is his turn to have a whole life
+    then: You kiss him by the gate, in the middle of the morning, where the whole village can see it. He tastes of bread. Somebody down on the road whistles. For once, Toste does not turn red.
+      "A whole life," he says against your forehead. "Then I must learn to be cross about the weather. And have a favourite place at the table." He thinks. "I already have one, if I am honest. It is the one beside you." That evening he puts Audun's cup on the shelf next to yours, and from that day he drinks from it every morning.
+      -> effects: people: [id: toste, bond: 18], flags: [ho_tl_song_done; ho_tl_cup], romance: toste
+  * Ask him if he knows why he does not grow old
+    then: He could have made a joke. You see him look for one, and then put it away again. "No," he says. "I have asked. I have asked wise women, and a very old stone, and once a god, I think, but he was drunk. One of them told me that it can be shared. None of them could tell me why I have got it."
+      He puts his arm around you. "I used to lie awake and wonder about it," he says. "Now I lie awake because you steal the blanket. That is much better." More than that you never get to know. But he told you the truth, and he stayed where he was while he did it.
+      -> effects: xp: 15, people: [id: toste, bond: 18], flags: [ho_tl_song_done; ho_tl_cup]
+  * Ask him to teach you the troll song, so that somebody else knows the end
+    then: He teaches it to you on the way back to the house, and then over the washing-up, and then in bed, until your aunt bangs on the wall with a ladle. You sing one half of the troll each. You get to be the one with the teeth.
+      "Now there are three of us who know it," says Toste in the dark. "You and me and Ragnfrid." After a while he says: "Four. She must be nearly home now." You think about an old woman beside a grave, a long way off, singing about a troll. And you hope that it was so good, how it ended.
+      -> effects: xp: 15, people: [id: toste, bond: 16], flags: [ho_tl_song_done; ho_tl_cup; ho_tl_troll]
+  + extra choice: Say that he gave them fifty years of that song, and that it counts   (same result as choice 2)
+    then: "It took me one evening," says Toste. "And they made it last for fifty years," you say. "In the cowshed. In the boat. In bed. You were there the whole time." He looks down into the wooden cup. He has not thought about it like that before, in all those years.
+      "Then there are a good many cowsheds," he says slowly. You can see him counting. His lips move. He begins to smile, and it is a smile you have not seen before, shy, almost proud. "I thought that I had walked past everybody," says Toste. "And then I have been sitting in there." He takes your hand and holds it all the way in, and Audun's cup gets its place on the shelf.
+  + extra choice: Ask how many hats he has left behind in the world   (same result as choice 3)
+    then: He has to think. "Nine," says Toste. "No. There was one in Holmgard." He sits down on the bench, and it all comes out: one was eaten by a horse, one was used as a nest, and one became a sort of holy thing in a village where they had misunderstood a joke. You laugh until you lean against each other.
+      "I should have liked to see Audun in mine," he says after a while. So you teach each other the troll song in the evening, half the troll each, and you have to wear a hat for it. The hat hangs on a hook by the door afterwards. "That one stays here," says Toste, and pats it.
+
+=== END OF FILE hearth-scenes-22.txt

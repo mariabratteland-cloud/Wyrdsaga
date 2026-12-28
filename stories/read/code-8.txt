@@ -1,0 +1,188 @@
+WYRDSAGA: STORIES. The game code, file 8 of 9
+155: ['bergny',.8,{},'A widower from the next bay has begun to walk past your aunt\'s gate. It is not on his way to anything. He stops and says something about the weather. "He is after my soup," says Bergny. She has bought a new scarf.',['ho_b1']],
+156: ['bergny',2,{flags:['ho_b1']},'Your aunt has said no to the widower. "I have had one husband," she said, "and I have a full house." But she plays board games with him every seventh night, for silver, and she cheats. He knows it. He keeps coming back.',[],'Your aunt said no to a widower, and has won his silver ever since.'],
+157: ['thorolf',1.8,{},'Thorolf fell asleep in the middle of the great spring offering, standing up. Nobody dared to wake him. When he opened his eyes, a raven was sitting on his staff, looking at him. "At last," said Thorolf. He has not told anybody what it said, but he smiles all the time.',[],'Thorolf got his sign from the gods.'],
+158: ['oddveig',3,{},'Oddveig has announced that she is going to die in the autumn. She has given away her pots and said goodbye to everybody, in a rather unpleasant way. Then autumn came, and she had things to do. Now she is walking around, asking for her pots.',[],'Oddveig decided to die, and then she did not have the time.'],
+159: ['hroar',2,{},'Hroar has stopped swearing. It lasted for nine days. The iron became soft, the hens stopped laying, and Ubbe could not sleep. On the tenth day he hit his thumb, and the whole village breathed out.',[]],
+160: ['toste',.5,{flags:['ta_first_bench_done'],not_flags:['ta_goodbye','ta_spring','ho_spouse_toste','ta_first_kiss']},'Toste was away for a while, and then one evening he was sitting in the hall again, as if he had only been out to look at the moon. He had with him a new string, a black eye and a song about a drowned bishop. He had also carried home somebody else\'s sack of flour, thirty miles, by mistake.',[]],
+161: ['toste',2,{flags:['ta_first_bench_done'],not_flags:['ta_goodbye','ta_spring','ho_spouse_toste']},'Some players came to the hall, and they had painted their faces white, as corpses. They played so loudly that a shutter fell off. In the middle of it Toste got up, borrowed some flour from the kitchen, and joined them. You have never seen anybody so happy. He could not speak for three days.',[]]];
+162: /* ---- letting time pass ---- */
+163: const other=()=>W.spouse||taken()||[...flags].filter(f=>f.startsWith('ho_lover_')).map(f=>f.slice(9))[0]||'';
+164: const canHave=id=>{if(!id)return false;const p=person(id);return !!p&&(p.age==='ancient'||p.age>=18)&&(p.gender==='woman')!==heroW()&&(p.gender==='woman'?p.age<46:canBear())};
+165: function conceive(id){pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
+166: const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We try to be careful',.006]},hope=()=>W.hope||(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate');
+167: /* one day goes by. Returns something when the clock has to stop */
+168: function dayOn(c){W.day++;W.season=seasonOf();const id=other();
+169:  if(canHave(id)&&!pregs().length&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
+170:  const nw=news();if(nw&&!/^(belly|kick|sign_(ylva|alva))/.test(nw.id))return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
+171:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
+172:  for(const k of W.kids||[]){const o=moment(k);if(!o)continue;if(c.mom<2){c.mom++;return{nx:momentScene(o),l:'Something about '+k.name}}c.kidlog.push(momentQuiet(o))}
+173:  if(moonIn()===0&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end)))return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
+174:  return null}
+175: function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());const c={d0:W.day,s0:W.season,mom:0,kidlog:[]};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}if(st&&n-i>=7)W.left=n-i;
+176:  W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';if(!(st&&st.nx&&st.nx.id==='ho_winter'))W.part=0;
+177:  const F=W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
+178:  if(F==='family'){for(const k of W.kids||[])k.h=Math.min(100,k.h+Math.min(15,Math.round(i/40)));if(W.spouse)W.bond[W.spouse]=Math.min(100,(W.bond[W.spouse]||0)+Math.min(10,Math.round(i/30)))}else if(i>=150)for(const k of W.kids||[])k.h=Math.max(0,k.h-Math.min(12,Math.round(i/60)));
+179:  if(F==='friends')for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+Math.min(10,Math.ceil(i/45)));
+180:  let found='';if(F==='wander'&&i>=25){const L_=FIND.filter(x=>!W.gear.includes(x));if(L_.length){found=L_[Math.floor(Math.random()*L_.length)];W.gear.push(found)}}
+181:  const s=summary(c,i,st,sv,found);saveW();return s}
+182: const FIND=['A silver coin with a horse on it, from very far away','An arrowhead of black stone, older than the oldest song','A raven feather that is always warm','A bear tooth on a leather string','A small bronze bell without a sound','A piece of amber with a fly in it','A whistle made of bird bone','A blue glass bead from a grave that the rain had opened'];
+183: function summary(c,n,st,sv,found){const F=W.focus||'family',P_=[],big=n>=120,A=[],id=other(),kids=(W.kids||[]).map((k,i)=>[k,i]).filter(([k])=>W.day-k.day>5),cast=[],told=new Set();
+184:  const once=(key,L)=>{const T=pick(key,L);if(told.has(T))return'';told.add(T);return T};
+185:  const add=(text,pic,o)=>P_.push({text,pic,day:true,...o});
+186:  /* the year outside */
+187:  const S_=[];for(let d=c.d0+45;d<=W.day;d+=90){const s=seasonOf(d);if(!S_.includes(s))S_.push(s)}if(!S_.length&&n>=25)S_.push(W.season);
+188:  const head_=n<14?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by.`:n<330?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by in Alder Bay.`:`${dur(n).replace(/^./,x=>x.toUpperCase())} went by. That is how it is with years. They look very long from the front, and very short from behind.`;
+189:  add(head_+' '+(n<25?pick('hap',HAP):S_.slice(-(big?2:1)).map(s=>pick('o'+s,OPEN[s])).join(' ')),{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[S_[S_.length-1]||W.season]||'p1_2');
+190:  add(pick('f'+F,FOCUS[F])+(sv>1?` You have put aside ${sv} pieces of silver.`:'')+(found?` You brought one thing home: ${found[0].toLowerCase()+found.slice(1)}.`:''),F==='work'?'p4_3':F==='friends'?'p2_1':F==='wander'?'p1_4':F==='trip'?'p4_1':'p1_1');
+191:  /* love */
+192:  if(W.spouse||id&&loved(id)){const p=person(W.spouse||id);cast.push({...p,id:p.id});if(n>=25||Math.random()<.5){const T=loveOn()&&n>=330?pick('plove',PART_LOVE):PART_[W.spouse]?pick('p'+W.spouse,loveOn()?PART_.toste.slice(0,3):PART_[W.spouse]):pick('lover',LOVER).replace(/\{n\}/g,first(p.id)).replace(/\{pp\./g,`{${p.id}.`);add(T,'p1_1',{fx:'fire',day:false})}}else if(n>=25)add(pick('alone',ALONE),'p1_1',{fx:'fire',day:false});
+193:  for(const x of pregs()){const m=mon(x);if((x.told||x.know)&&m>=1&&!(st&&st.nx&&/birth|ho_child|tell/.test(st.nx.id)))add(carrier(x)?`You are in month ${m} of 9 now. ${m>=5?'The belly goes through the door first, and the rest of you comes after.':'It does not show much yet, but you know it, and it makes you smile at strange moments.'}`:`${first(x.by)} is in month ${m} of 9 now. ${m>=5?'Everybody in Alder Bay has an opinion about whether it is a boy or a girl.':'It does not show much yet, but the two of you know it.'}`,'p1_1')}
+194:  /* the children, the smallest last */
+195:  for(const [k,i] of kids.slice(0,5)){cast.push(kidCast(k,i));const a=kage(k),N=top2(k),sg=a<3?0:a<6?0:a<11?1:a<15?2:3;let t=a<1?pick('baby',BABY):a<3?once('todd',TODD)||'{k.name} is into everything.':KID[N[big&&N[1]&&Math.random()<.35?1:0]][sg];
+196:   if(big&&a>=3){const o=close(k.h);const by=k.by||W.spouse,y=[once('near'+o,NEARK[o]),OTHER[by]?once('ot'+by,OTHER[by]):''].filter(Boolean).join(' ');if(y)t+='\n\n'+y}
+197:   if(big)t=`{k.name} is ${kidAge(k)} now. `+t;add(at_(k,i,t),['p1_2','p1_1','p1_4','p4_3'][i%4])}
+198:  if(c.kidlog.length)add('It has also happened, while the days went by, that '+c.kidlog.join(' And ').replace(/\.( And)/g,'.$1'),'p1_1');
+199:  if(kids.length>1&&big){const [a,b]=[kids[0],kids[kids.length-1]];if(kage(b[0])>=2)add(`${a[0].name} and ${b[0].name} quarrel from the time they wake up. But last week somebody else was unkind to ${b[0].name}, and ${a[0].name} got up from the table without a word and went out. You did not ask. Since then it has been very peaceful by the well.`,'p1_2')}
+200:  /* the others */
+201:  let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]);if(p)cast.push(aged(p));add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
+202:  if(n>=25&&!A.length||n>=700)add(pick('hap',HAP),'p1_2');
+203:  for(const x of['bergny','grelod','njal','torgrim','hroar','thorolf','oddveig','yusuf','ubbe'])if(!cast.some(y=>y.id===x))cast.push(person(x));
+204:  if(W.log)W.sum=W.day;
+205:  const nx=st&&st.nx;return{id:'time',title:n===1?'The Next Day':nx||n<14?dur(n).replace(/(^|\s)./g,x=>x.toUpperCase())+' Later':n>=1500?'Five Years in Alder Bay':n>=330?'A Year in Alder Bay':n>=150?'Half a Year Goes By':'A Month Goes By',where:['farm'],needs:{},cast,time_:1,nx,start:'a',steps:{a:{parts:P_,text:'',choices:nx?[{t:st.l,k:'adv',go:()=>nx}]:[{t:st&&st.tip?st.tip:'Go on with your life',k:'adv',bye:1}]}}}}
+206: /* the page where you choose */
+207: const SPAN=[[7,'One week'],[30,'One month'],[180,'Half a year'],[360,'One year'],[1800,'Five years']];
+208: const waiting=()=>{const L=[];for(const q of HP.town.quests){if(!flags.has(q.start)||flags.has(q.end)||q.start==='ho_start_done')continue;L.push(q)}return L};
+209: /* some quests are over if you come too late */
+210: const holdLeft=q=>Math.max(0,q.hold.days-(W.day-((W.qday||{})[q.start]||W.day))),dropQ=q=>{flags.delete(q.start);flags.add(q.start+'_lost');logIt(q.hold.lost)};
+211: function tooLate(){const q=waiting().find(q=>q.hold&&q.hold.strict&&W.day-((W.qday||{})[q.start]||W.day)>q.hold.days);if(!q)return'';dropQ(q);return q.hold.lost}
+212: function timePage(){const Q=waiting(),id=other(),h=hope(),F=W.focus||'family',b=(d,t,sm,off,on)=>`<button class="wood${off?' off':''}${on?' go':''}" ${off?'disabled':d}><span>${esc(t)}${off||sm?`<small>${esc(off||sm)}</small>`:''}</span></button>`;
+213:  const why=n=>{if(flags.has('ho_engaged')&&!W.spouse&&n>30)return'You are getting married! The guests cannot wait that long';const q=Q.find(q=>q.hold&&n>(q.hold.strict?holdLeft(q):q.hold.days));if(q)return q.hold.why;if(W.day+n>lastDay()+1)return'This story is written for '+(loveOn()?'fifty':'twenty')+' years, so far';return''},hold=Q.filter(q=>q.hold);
+214:  const till=n=>{const d=W.day+n;return`Until ${seasonOf(d)}, year ${yearNo(d)}`};
+215:  m.innerHTML=`<div class="home">${head('p1_1','Let time pass')}<p>You live your life, and the days go by. Children grow, people change, and you are told what happened. If something important comes up, time stops, so that you can be there.</p>
+216:  ${Q.length?`<h2 class="sec">This is waiting for you</h2><ul class="wt">${Q.map(q=>`<li><b>${esc(q.title)}</b>${q.hold?' (cannot wait long)':q.moon?` (at the full moon, ${moonIn()?'in '+moonIn()+' nights':'tonight'})`:''}</li>`).join('')}</ul>`:''}
+217:  ${hold.map((q,i)=>`<div class="list">${b(`data-h="${i}"`,q.hold.drop,q.hold.lost)}</div>`).join('')}
+218:  <h2 class="sec">Spend most of the time on</h2><div class="duo">${[['family','My family and home','You grow closer'],['work','Work','More silver'],['friends','Friends','Everybody likes you more'],['wander','Wandering','You find strange things']].map(x=>b(`data-f="${x[0]}"`,x[1],x[2],'',x[0]===F)).join('')}</div>
+219:  ${canHave(id)&&!pregs().length?`<h2 class="sec">You and ${esc(first(id))}</h2><div class="duo">${Object.keys(HOPE).map(k=>b(`data-c="${k}"`,HOPE[k][0],'','',k===h)).join('')}</div><p class="hint">There is always a chance for a child.</p>`:''}
+220:  <h2 class="sec">How long?</h2><div class="list">${Q.some(q=>q.moon)&&moonIn()>0?b(`data-d="${moonIn()}"`,'Until the full moon','In '+moonIn()+' nights'):''}${SPAN.map(([n,t])=>b(`data-d="${n}"`,t,till(n),why(n))).join('')}</div><div class="row"><button class="wood" id="b">‹ Back to the fire</button></div></div></div>`;scrollTo(0,0);tip='';
+221:  $('#b').onclick=()=>place('home','camp');const y=f=>{const s=scrollY;f();timePage();scrollTo(0,s)};
+222:  m.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>y(()=>W.focus=x.dataset.f));m.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>y(()=>W.hope=x.dataset.c));m.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>y(()=>{dropQ(hold[+x.dataset.h])}));
+223:  m.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>scene(pass(+x.dataset.d)))}
+224: 
+
+##### truelove.js
+1: /* ---- TRUE LOVE (Mawk): the golden wind, two who never grow old, and how their story ends ---- */
+2: /* gold dust in the picture. 'glitter' drifts through the room, 'swirl' goes around the two of them */
+3: let glitOn='';
+4: function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx==='swirl'?fx:'';let c=st.querySelector('canvas');if(c&&glitOn===mode)return;if(c)c.remove();glitOn=mode;if(!mode)return;
+5:  c=document.createElement('canvas');c.setAttribute('aria-hidden','true');st.querySelector('.fxl').append(c);const w=st.clientWidth,h=st.clientHeight,d=Math.min(2,devicePixelRatio||1),g=c.getContext('2d'),R=Math.random,sw=mode==='swirl';c.width=w*d;c.height=h*d;g.scale(d,d);
+6:  const s=document.createElement('canvas');s.width=s.height=32;const q=s.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.18,'#ffe08a');gr.addColorStop(.5,'#f0a83055');gr.addColorStop(1,'#f0a83000');q.fillStyle=gr;q.fillRect(0,0,32,32);
+7:  const P_=Array.from({length:sw?280:130},()=>({a:R()*6.28,r:.55+R()*.6,y:R(),x:R(),v:.5+R(),p:R()*6.28,z:3+R()*R()*13})),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0;
+8:  const draw=now=>{if(!c.isConnected)return;t0=t0==null?now:t0;const t=(now-t0)/1000,on=still?1:Math.min(1,t/1.2);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+9:   for(const o of P_){let x,y,z=o.z,a=.45+.55*Math.sin(t*4*o.v+o.p);if(sw){const k=o.a+t*1.9*o.v;y=((o.y-t*.09*o.v)%1+1)%1;const r=o.r*(.24+.2*(1-Math.abs(y-.5)));x=w/2+Math.cos(k)*r*Math.min(w*1.15,h*1.3);y=h*(1.05-y*1.1)+Math.sin(k)*h*.07;const f=(Math.sin(k)+1)/2;z*=.55+f*.75;a*=.45+f*.55}else{x=((o.x+t*.06*o.v)%1.1-.05)*w;y=((o.y+Math.sin(t*.7*o.v+o.p)*.05-t*.012*o.v)%1+1)%1*h}g.globalAlpha=Math.max(0,a)*on;g.drawImage(s,x-z,y-z,z*2,z*2)}
+10:   if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
+12: /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
+13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
+14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
+15: const freeName=L=>L.filter(n=>!used().has(n)&&n!==H.name)[0]||L[0];
+16: function grower(){const o=oldest();if(o)return kage(o[0])>=21?{own:1,i:o[1],c:{...kidCast(o[0],o[1]),id:'gk'},girl:o[0].gender==='girl'}:null;if(pregs().length||W.day-W.wed<20*YEAR)return null;const id=flags.has('ho_leif_home')&&yrs('leif')>=12?'leif':flags.has('ho_rurik1_done')&&yrs('tora')>=14?'tora':'ubbe',p=person(id);return{own:0,id,c:{...p,id:'gk',name:first(id),fixed:1,...(p.pic?{pic:p.pic}:{})},girl:p.gender==='woman'}}
+17: const mate=g=>{const k=W.kin;return{id:'gs',name:k.name,gender:g.girl?'man':'woman',age:g.c.age>30?30:Math.max(20,g.c.age),being:'human',role:g.girl?'boat builder':'weaver',pic:g.girl?'a9_4':'a4_2',fixed:1}};
+18: const tsteps=(id,title,cast,steps)=>({id,title,adult:true,where:['farm'],needs:{},cast:[...cast,person('bergny')],start:Object.keys(steps)[0],steps});
+19: const to=(o,next)=>{o.win.next=next;return o};
+20: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
+21:  if(!W.kin)W.kin={name:freeName(g.girl?['Sigurd','Ottar','Hallvard','Kjartan']:['Solveig','Asta','Ingrid','Thyra']),day:W.day,i:g.i};
+22:  if(g.own&&!flags.has('ho_tl_match'))return matchScene(g);if(W.kin.wed&&W.day<W.kin.wed+480)return null;return grandScene(g)}
+23: /* the child brings somebody home. Both of them are grown up */
+24: function matchScene(g){const t=person('toste'),kd=h=>({kid:{i:g.i,h}}),sc_=mate(g),wk=sc_.gender==='man'?'builds boats':'weaves sails';
+25:  return tsteps('ho_tl_match','Somebody Behind the Storehouse',[g.c,sc_,t],{
+26:  a:{pic:'p1_1',day:false,fx:'fire',text:`{gk.name} is ${g.c.age} years old now, and has a boat of {gk.his} own. This evening {gk.he} has come home for supper with clean nails. Your aunt notices it before anybody else. "Who is it?" asks Bergny, before {gk.name} has even sat down.
+27: 
+28: It turns out that somebody is standing outside, behind the storehouse, and has been standing there for quite some time. {gs.His} name is {gs.name}. {gs.He} is from the next bay, and {gs.he} ${wk}. {gs.He} has not dared to knock.
+29: 
+30: Toste has become quite silent. He knows all about standing outside a door like that. He gets up, takes the best cup down from the shelf and fills it right to the edge. "Come in," he calls out into the dark. "Mind the goat."
+31: 
+32: {gk.name} looks at you, and {gk.his} ears are bright red. "We want to get married," {gk.he} says.`,choices:[
+33:   to(ch('Get up, and give both of them a hug',`{gs.name} is as stiff as a plank at first. Then {gs.he} lets out {gs.his} breath, and hugs you back so hard that you lose yours. "I thought that you would ask me about silver," {gs.he} says into your shoulder.
+34: 
+35: "We are not that sort of family," says your aunt. "Do you eat fish?" There is a new chair at the table that evening. Nobody has to fetch it. Toste made it last winter, just in case.`,{...kd(8),xp:15}),'wed'),
+36:   to(ch('Ask {gs.name} what {gs.he} likes best about {gk.name}',`{gs.name} thinks about it for so long that {gk.name} begins to look worried. "{gk.He} never pretends," {gs.he} says at last. "When {gk.he} is happy, one can hear it from the harbour. And when {gk.he} is angry, one can hear it from my bay."
+37: 
+38: "Yes," you say, "that is {gk.him}." You move over on the bench, so that there is room for one more.`,{...kd(8),xp:15}),'wed'),
+39:   to(ch('Let Toste ask the questions',`Toste puts down his spoon. He looks at {gs.name} with a very serious face. He has only got one question, he says, but it is an important one. "Do you steal the blanket?"
+40: 
+41: {gs.name} looks at {gk.name}, and then down at the table. "Yes," {gs.he} says honestly. "Good," says Toste, and fills up {gs.his} cup. "Then neither of you will ever sleep too long." He looks at you across the table, and winks.`,{...kd(6),people:[{id:'toste',bond:6}],xp:15}),'wed')]},
+42:  wed:{pic:'p5_2',day:true,text:`They are married in the meadow below the hall, while the grass is still green. The two families race up the hill, and your aunt, who is far too old for it, uses her elbows and wins.
+43: 
+44: In the evening you dance with Toste. One of the guests from the next bay is watching you. "How nice that {gk.name} has a brother and a sister who can dance," he says to Bergny.
+45: 
+46: "That is not {gk.his} brother," says your aunt. The guest looks at Toste's fair braids, and at your smooth face, and counts on his fingers. He gets it wrong, and starts again. "It must be the sea air," he says at last.
+47: 
+48: "It is the soup," says Bergny.`.replace('a brother and a sister',heroW()?'a brother and a sister':'two brothers').replace('That is not {gk.his} brother','Those are not {gk.his} '+(heroW()?'brother and sister':'brothers')),choices:[
+49:   ch('Dance until the lamps burn down',`You dance until the drum breaks, and then you go on without it. Toste sings the tune into your ear, warm and a little crooked. Over by the well stand {gk.name} and {gs.name}, holding hands, and believe that nobody can see them.
+50: 
+51: "Did we look like that?" asks Toste. "You did," you say. "You still do." The two young ones move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{flags:['ho_tl_match'],people:[{id:'toste',bond:8}],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'do'),
+52:   ch('Take {gk.name} aside, and say what you have wanted to say',`You had thought of something long and wise. When you stand there, it is gone. "You were so small," you say. "You could sleep in the bread basket."
+53: 
+54: "I know," says {gk.name}. "You say it every year." Then {gk.he} puts {gk.his} arms around you, and you stand like that until somebody shouts for the bride and the groom. They move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{...kd(12),flags:['ho_tl_match'],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'talk')]}})}
+55: /* the first grandchild, and the evening by the fire. This is where the story ends */
+56: function grandScene(g){const t=person('toste'),s_=mate(g),k=W.kin;k.baby=k.baby||(Math.random()<.5?'girl':'boy');const bn=k.bn=k.bn||freeName(k.baby==='girl'?['Signy','Embla','Runa','Hild']:['Audun','Orm','Torstein','Vidar']),gb={id:'gb',name:bn,gender:k.baby==='girl'?'woman':'man',age:0,being:'baby',fixed:1},m=g.girl?'gk':'gs',f=g.girl?'gs':'gk',gr=heroW()?'grandmother':'grandfather',own=g.own;
+57:  const hold=(o)=>to(o,'fire');
+58:  return tsteps('ho_tl_grand','A Fire by the Water',[g.c,s_,gb,t],{
+59:  a:{pic:'p1_1',day:false,fx:'fire',text:`${own?'':`{gk.name} has grown up, and has a house by the harbour, and is married to {gs.name}. Last winter {gk.he} came to see you, and turned {gk.his} hat around and around in {gk.his} hands. "The child is going to need somebody to spoil it," {gk.he} said. "And you two were always the ones who had a chair free for me. Will you be the grandparents?" Toste had to go out and talk to the goat for a while. But he nodded all the way to the door.
+60: 
+61: `}Tonight there is a light in the house by the harbour, and nobody in the family is asleep. {${m}.name} is having her first child.
+62: 
+63: You and Toste are sitting on the bench outside the door. He has tuned the fiddle four times. He has asked you eleven times if it usually takes this long. He has walked down to the water and back again so often that there is a path in the grass.
+64: 
+65: "It takes the time it takes," you say, for the eleventh time.
+66: 
+67: And then you hear it. It is a small sound, thin and absolutely furious.
+68: 
+69: The door flies open. {${f}.name} is standing there with {${f}.his} hair straight up. "It is a ${k.baby}!" {${f}.he} shouts. "{gb.He} is angry with everybody!"
+70: 
+71: "Then {gb.he} takes after Bergny," says Toste, and bursts into tears.`,choices:[
+72:   hold(ch('Take the child in your arms',`{${m}.name} is lying in the bed, pale and proud, and holds out a small bundle to you. It weighs almost nothing. It looks at you with one eye, as if it was not quite sure about you yet.
+73: 
+74: "This is your ${gr}," {${m}.name} says to it. "And this is {gb.name}." A tiny hand comes out of the blanket. It finds your finger, and closes around it, and it does not let go for the rest of the evening.`,{xp:20})),
+75:   hold(ch('Let Toste hold {gb.him} first',`He sits down before he dares to take the bundle. He holds it as if it was made of light. "Good evening," he whispers. "I am Toste. I sing a little."
+76: 
+77: Then he sings. It is the one about the troll that cannot find anybody with enough teeth. The child stops crying in the middle of the first verse and listens. "{gb.He} has not got any either," says Toste, quite overcome. "What is {gb.his} name?" "{gb.Name}," says {${m}.name}. He tries it out, very softly, until it fits the tune.`.replace('{gb.Name}',bn),{people:[{id:'toste',bond:15}],xp:20})),
+78:   hold(ch('Ask what the child is going to be called',`"{gb.name}," say {gk.name} and {gs.name} at the same time. They look at each other. It is plain to see that they have quarrelled about it all winter, and that both of them believe that they have won.
+79: 
+80: "{gb.name}," you say to the bundle. It sneezes. Your aunt leans over your shoulder. She has held every single child in this family, and she looks this one over from top to toe. "Good," says Bergny. "That one we will keep."`,{xp:20}))]},
+81:  fire:{pic:'p4_3',day:false,fx:'fire',text:`Late in the evening, when all the others have fallen asleep where they were sitting, you and Toste make a fire down by the water. It is a clear, quiet night. You share a log, and a blanket, and what is left of the honey cake.
+82: 
+83: "Grandfather," says Toste. He tastes the word. "Grandfather Toste. It sounds like somebody with a bad back."
+84: 
+85: "Have you got a bad back?" you ask. He moves his shoulders, and listens. "No," he says. He sounds almost disappointed.
+86: 
+87: You look at him in the light from the fire. There are the fair braids and the crooked nose, and there is not one line in his face that was not there on the day you were married. He is looking at you in the same way.
+88: 
+89: "Grelod asked me today what you wash your face with," he says. "And {gk.name} has got a wrinkle. Here." He points between his eyebrows. "I have carried {gk.him} on my shoulders. And now {gk.he} has got a wrinkle, and you have not."
+90: 
+91: For a while there is only the sound of the fire. "We are never going to grow old, are we?" you say.
+92: 
+93: "No," says Toste. "I do not think that we are."`,choices:[
+94:   to(ch('Say that he must learn to walk with a stick, or people will talk',`He gets up at once. He finds a piece of driftwood, bends his back and limps around the fire. "Oh, my knee," he groans. "In my day the herring was much bigger!" He steps on the end of the blanket, and sits down in the water.
+95: 
+96: Then you have to show him how it is really done. You take the other stick. Two people who will never grow old hobble around a fire in the middle of the night, and complain about the young, and each time one of you manages to stop laughing, the other one says "Oh, my knee" again.`,{people:[{id:'toste',bond:20}],xp:30},'do'),'end'),
+97:   to(ch('Ask him if he has ever been sorry that he shared it with you',`"Once," says Toste. Your heart stops. "It was the winter when you wanted to learn to play the fiddle."
+98: 
+99: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
+100:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
+101: 
+102: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
+103:  end:{pic:'p4_3',day:false,text:'',parts:[
+104:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
+105:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
+106: 
+107: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
+108: 
+109: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
+110: 
+111: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
+112:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
+113: 
+
+=== END OF FILE code-8.txt

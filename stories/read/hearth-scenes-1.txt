@@ -1,0 +1,160 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 1 of 35
+
+======================================================================
+SCENE ho_start: The Empty Chairs
+k: talk, repeat: False, adult: False, where: [village], needs: not_flags: [ho_start_done], min_age: 18, start: goat
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step goat] pic: p1_1
+It is the first warm morning of spring in Alder Bay. You live on a small farm with your aunt Bergny. She raised you, she feeds you, and this morning she is angry with you.
+"Look at this table," she says. "Eight chairs. When I was young, every one of them was full. Now it is you, me, and six places for dust." She puts a bowl of porridge in front of you, hard enough to make it jump. "I am fifty-seven. I would like to hear somebody laugh in this house before I am dead."
+Before you can answer, something walks across the roof. The roof is made of turf, with grass growing on it, and the neighbour's goat has climbed up to eat. You both look up. There is a long, slow, tearing sound.
+Then a hoof comes through the ceiling, right above your aunt's head.
+  * Pull your aunt away from the table   (roll: stat: DEX, dc: 12)
+    goes well: You grab her by the apron and pull. A moment later the goat comes down through the roof together with half a cartload of earth, and lands on the table with all four legs out. It looks at you. Then it eats your porridge.
+      Bergny stands with her back against the wall and earth in her hair. She starts to laugh. She laughs until she has to hold on to you. "Well," she says at last, and wipes her eyes. "Seven chairs. The goat broke one."
+      -> effects: people: [id: bergny, bond: 10], xp: 15, next: talk
+    goes wrong: You grab her by the apron, but the apron comes off and Bergny does not. The goat falls through the roof with half a cartload of earth, bounces off the table and knocks you flat on the floor.
+      When the dust settles, your aunt is standing exactly where she stood before, without a mark on her. The goat is sitting on your chest. "Good," says Bergny. "Now there are three of us." She helps you up and feels your ribs with hard, careful fingers.
+      -> effects: hp: -1, people: [id: bergny, bond: 8], next: talk
+  * Climb up and get the goat down before it falls   (roll: stat: STR, dc: 12)
+    goes well: You run outside and climb the wall. The goat is standing with one leg through the roof, and it is too proud to look worried. You talk to it, lift the leg free and carry it down over your shoulder while it chews on your hair.
+      Half the village has stopped to watch. A woman with a carpenter's axe in her belt claps her hands. A big man with a sheep under his arm nods at you, very seriously, like one worker to another. You go back in with burning ears. There is a hole in the roof, but the house is still a house.
+      -> effects: xp: 20, silver: 1, next: talk
+    goes wrong: You run outside and climb up. The goat sees you coming, jumps, and lands safely on the grass. You do not. You go straight through the hole it made, and land on the table, in the porridge.
+      Your aunt looks down at you for a while. "I asked for more people at the table," she says. "This is not what I meant."
+      -> effects: hp: -1, people: [id: bergny, bond: 5], next: talk
+  * Ask your aunt what she really wants from you
+    then: You move your bowl a little to the left and ask her, while earth begins to fall between you. Bergny does not look up. "I want to know that somebody sits here with you when I am gone," she says quietly. "That is all. I am tired of being angry about it, but I do not know how else to say it."
+      Then the goat comes down. It takes the table, two bowls and most of the good moment with it. But your aunt has taken your hand, and she does not let go until the dust has settled.
+      -> effects: people: [id: bergny, bond: 15], next: talk
+  + extra choice: Greet the goat politely and offer it a chair   (same result as choice 3)
+    then: "Good morning," you say to the hoof. "We have room for six more." Your aunt makes a sound as if she had swallowed a spoon.
+      Then the rest of the goat arrives, together with most of the roof. It lands on a chair, all four feet at once, and looks around the table. "There," says Bergny when she can speak again. "Now you have invited it. Now it will never leave." She is quite right about that.
+  + extra choice: Move the porridge, and let the roof do as it likes   (same result as choice 3)
+    then: You take a bowl in each hand and step two steps to the left. The roof comes down, the goat comes down, and not one spoonful is spilled.
+      Your aunt looks at the hole, the goat and the porridge. "You saved the food," she says slowly. "Your mother would have saved the goat, and I would have saved the table." She takes the bowl out of your hand. "It is good that there are different kinds of us."
+
+[step talk] pic: p1_1
+You carry the goat home, sweep the floor and stretch an old sail over the hole. By midday the two of you are sitting on the doorstep in the sun, eating what is left of the bread.
+"I will say this once," says Bergny. "I am not going to choose anybody for you. My father chose for me, and that man snored for nineteen years." She points down at the village with her knife. "But go out. Talk to people. Work, so that you have some silver. There is Ylva down in the boatyard, who shouts at her own father. There is Rurik up on the hill, who talks only to sheep. In the evening there are always strangers in the hall. And if you want no husband or wife at all, bring home a friend. Bring home a child who needs a bed. Just bring somebody."
+She cuts the last piece of bread in two, and gives you the bigger half.
+"And remember one thing. In this village you do not only marry a person. You marry the old ones around them too. Ask people about them before you knock on the door."
+  * Promise to fill the chairs
+    then: You promise. Bergny nods, as if you had promised to fetch water. But a little later you hear her inside the house, singing while she washes the bowls. She has not sung since the winter you were ill.
+      You walk to the gate. From here you can see all of Alder Bay: the boatyard, the hall, the pasture and the dark edge of the forest. You can go wherever you like.
+      -> effects: people: [id: bergny, bond: 10], xp: 10, flags: [ho_start_done]
+  * Say that you will do it in your own time
+    then: "Of course you will," says Bergny. "You were three weeks late when you were born, too." She stands up slowly, with one hand on your shoulder. "Take the time you need. But take it outside. I have a floor to dry."
+      She shuts the door behind you, and you are standing at the gate with bread in your hand. All of Alder Bay lies below you: the boatyard, the hall, the pasture and the dark edge of the forest.
+      -> effects: people: [id: bergny, bond: 5], xp: 10, flags: [ho_start_done]
+  * Ask what she knows about Ylva's father and Rurik's family
+    then: Your aunt smiles for the first time today. "Now you are thinking," she says. "Ylva's father, Torgrim, hates it when people praise his ships. He says that a person who praises a ship they have not looked under is a fool or a thief. Ask him something real instead."
+      "And Rurik was married to old Oddveig's daughter. She died four winters ago. Nobody gets near that man or his little girl without passing Oddveig first. But what she wants to hear, I do not know. Ask somebody with sharper ears than mine. Ask Drifa in the hall."
+      -> effects: facts: [torgrim_praise], people: [id: bergny, bond: 5], xp: 10, flags: [ho_start_done]
+  + extra choice: Say that you are afraid nobody will want you   (same result as choice 2)
+    then: It just slips out of you. Bergny stops with the bread halfway to her mouth. "Who has said so?" she asks, and she looks as if she was going to fetch the frying pan.
+      "Nobody," you say. "Good," says your aunt. She wipes a crumb off your chin, quite hard. "I have had you in my house since you were small. I would have noticed if there was something wrong with you." She gives you a push towards the gate. "Out. Go and let them have a look at you."
+  + extra choice: Bet her that all eight chairs will be full   (same result as choice 1)
+    then: "What do you bet?" says Bergny at once. "If I win, you must dance on the table," you say. "And if I win, you do the dishes until I die." You shake hands on it, and she squeezes harder than she needs to.
+      When you look back from the gate, she is standing in the doorway, trying out a dance step when she thinks that nobody can see her.
+
+======================================================================
+SCENE ho_drifa: What Drifa Hears
+label: Talk to Drifa while she washes cups, k: talk, at: hall, who: drifa, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_drifa_done], min_age: 18, start: cups
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.
+
+[step cups] pic: p2_1
+The hall is almost empty in the daytime. Drifa is on her knees beside a tub of water with more than forty dirty cups. She is a thrall, which means that she belongs to the hall and works without pay. But she also plays the drum on feast nights, and people give her small pieces of silver for it. When she has enough, she will buy her freedom.
+"Sit down," she says. "If you stand there, somebody will think I am talking. If you wash, we are working." She throws you a wet cloth.
+For a while you wash cups together. Then she looks at you from the side. "I pour the beer in here every night," she says. "People think that a thrall has no ears. So I know who owes silver, who loves whom, and who cried behind the woodshed on Thursday." She holds up a cup against the light. "You have a question in your face. You get one answer for free. I am in a good mood."
+  * Ask what old Oddveig wants to hear
+    then: Drifa stops washing. "Not what you think," she says. "Everybody comes to Oddveig and says how sorry they are about her daughter. She hates it. They all say that she is dead. Nobody says what she was like."
+      She looks towards the door before she goes on. "Her name was Signy. She was terribly loud. She laughed so much at her own wedding that she fell off the bench. If you go to Oddveig, ask her about that. Ask her to tell you about the laughing."
+      -> effects: facts: [oddveig_signy], people: [id: drifa, bond: 8], xp: 15, flags: [ho_drifa_done]
+  * Ask why Torgrim never lets Ylva sail
+    then: "He had a son too," says Drifa in a low voice. "Eirik. He was nineteen. He took out a boat that was not finished, because he wanted to show his father that he could. They found the boat."
+      She puts the cup down very carefully. "Torgrim built that boat. He has never said one word about it, but every autumn, on the same day, he is drunk in that corner, and I am the one who puts a blanket over him. If you want to talk to Torgrim about his daughter, you must know that you are also talking about his son."
+      -> effects: facts: [torgrim_son], people: [id: drifa, bond: 8], xp: 15, flags: [ho_drifa_done]
+  * Ask her nothing, and wash the cups with her   (roll: stat: WIS, dc: 12)
+    goes well: You say that you have no question, and you go on washing. Drifa looks at you for a long time. "Nobody has ever done that," she says.
+      When the last cup is dry, she dries her hands and speaks quickly, as if it was a present she was not used to giving. "Oddveig is tired of people who are sorry. Ask her about her daughter's laugh. Her name was Signy. And Torgrim lost a son in one of his own boats. His name was Eirik. Be kind to them both." Then she pushes you out of the door before you can thank her.
+      -> effects: facts: [oddveig_signy; torgrim_son], people: [id: drifa, bond: 20], xp: 20, flags: [ho_drifa_done]
+    goes wrong: You say that you have no question, and you wash cups until your fingers are white. Then you drop one, and it breaks. Both of you stand still and listen. Heavy steps come closer. "That was me," says Drifa quickly to the steward who looks in. "My hands were wet."
+      When he has gone, she lets out her breath. "Now you owe me," she whispers. "But since you wanted to be kind: Torgrim lost a son in one of his own boats. Eirik. Remember the name."
+      -> effects: facts: [torgrim_son], people: [id: drifa, bond: 10], silver: -1, flags: [ho_drifa_done]
+  + extra choice: Answer that your question is why the cups have ears and people do not listen   (same result as choice 1)
+    then: Drifa stares at you, and then at the ear of the cup in her hand. She laughs so suddenly that she has to hide her face in the wet cloth. "I have been washing these for nine years," she says, "and that is the first funny thing anybody has said to them."
+      She leans closer. "Here is something for people with ears, then. Everybody tells Oddveig how sorry they are about her daughter, and she cannot stand it. Her name was Signy, and she laughed so much at her own wedding that she fell off the bench. Ask about THAT."
+  + extra choice: Ask how much she still needs to buy her freedom   (same result as choice 3)
+    then: Drifa's hands stop in the water. "Nobody asks about that," she says. "They think that it is bad manners." She tells you the number, almost without a sound. It is still a big number, for somebody who gets paid in small change. She has most of it, and only the wall knows where.
+      "Now you know my secret," she says, "so you shall have two of mine to carry with it. Oddveig wants to hear about her daughter Signy's laugh, not about her grave. And Torgrim had a son, Eirik, who drowned in a boat they had built. Be careful with them."
+
+======================================================================
+SCENE ho_ylva1: The Ship That Would Not Wait
+label: See what all the shouting at the boatyard is about, k: adv, at: harbour, who: ylva, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_ylva1_done], min_age: 18, start: launch
+People: id: ylva, name: Ylva Stormhand, gender: woman, age: 28, role: Builds ships with her father. Quick, proud and full of plans.; id: torgrim, name: Torgrim Oakhand, gender: man, age: 61, role: Master shipbuilder and Ylva's father. Speaks little.
+
+[step launch] pic: p4_3
+Half the village stands on the beach below the boatyard. Today Torgrim Oakhand is putting a new ship on the water. It is a big, beautiful trading ship, and it lies high up on the beach on a row of round logs. Twenty men hold it back with ropes. When Torgrim gives the sign, they will let it roll slowly down into the sea.
+"Wait!" somebody shouts. A young woman with an axe in her belt and tar on her cheek is lying on her stomach under the ship. This is Ylva, Torgrim's daughter. "The third log is cracked! Father, stop them!"
+"I looked at the logs this morning," says Torgrim.
+"Then look again!"
+There is a loud crack. The third log breaks in two. The ship jerks forward, and one after another the ropes are pulled out of the men's hands. The whole ship begins to roll towards the water, faster and faster. And Ylva is still under it. Her sleeve is caught on a nail in the hull, and it is dragging her along.
+  * Throw yourself down and cut her sleeve loose   (roll: stat: DEX, dc: 12)
+    goes well: You run beside the ship, throw yourself flat and get your knife into the cloth. One cut, two, and she is free. You roll away together, over and over, while the hull thunders past so close that you feel the wind from it. Then the ship hits the water and throws a wave over the whole village.
+      You are lying in the wet sand with Ylva half on top of you. She has one sleeve, a bloody elbow and very wide eyes. "I said that the log was cracked," she says. Then she starts to shake, and holds on to your shirt until it stops.
+      -> effects: people: [id: ylva, bond: 18], xp: 25, next: after
+    goes wrong: You run beside the ship, throw yourself flat and catch her arm. The cloth does not give way, so now the ship is dragging both of you. Stones scrape your back. Then Ylva gets her axe out and cuts off her own sleeve, a finger's width from your nose, and you roll away together while the hull thunders past.
+      The ship hits the water and throws a wave over the whole village. "You were in the way," says Ylva, breathing hard. Then she sees your back, and her face changes. "You came in under it," she says. "Are you mad?"
+      -> effects: hp: -3, people: [id: ylva, bond: 15], next: after
+  * Kick a log across the path of the ship   (roll: stat: STR, dc: 12)
+    goes well: You put your shoulder to the biggest log on the beach and push it in front of the ship. The hull hits it with a noise like thunder, slides sideways, and slows down for the space of one breath. That is enough. Ylva tears herself loose and rolls out between your feet.
+      The ship slides past and into the water. It floats, a little crooked, with a long white scratch on its side. Torgrim looks at the scratch. Then he looks at his daughter, who is alive, and he has to sit down on a barrel.
+      -> effects: people: [id: ylva, bond: 14; id: torgrim, bond: 8], flags: [ho_scratch], xp: 25, next: after
+    goes wrong: You put your shoulder to the biggest log on the beach. It is heavier than it looks. When it finally rolls, it rolls over your foot. But the men have seen what you are trying to do. Five of them throw themselves at the log together with you, and it lands in front of the ship.
+      The hull hits it and slows down, just long enough. Ylva comes crawling out with sand in her mouth. She sees you hopping on one leg and points at you. "That one," she says to the others. "That one was thinking."
+      -> effects: hp: -2, people: [id: ylva, bond: 12], next: after
+  * Shout to the men to pull on one side only   (roll: stat: CHA, dc: 12)
+    goes well: "Left side!" you roar. "Everybody on the left rope!" There is something in your voice that makes twenty frightened men obey. They throw themselves at one rope. The ship swings, digs its keel into the sand, and stops with a groan, half in the water and leaning like a drunk man.
+      It is very quiet. Then a hand with tar on it comes out from under the hull. "Whoever shouted that," says Ylva's voice, "please help me out. And please do not tell my father that he was wrong. I want to do it myself."
+      -> effects: people: [id: ylva, bond: 16], xp: 25, renown: 1, next: after
+    goes wrong: "Left side!" you roar. Half of the men pull to the left, and the other half pull to their own left, which is the other side. The ship swings back and forth like an angry cow. It does not stop, but it swings enough for the nail to let go. Ylva is thrown out on the sand and slides all the way to your feet.
+      She looks up at you. "That was the worst order I have ever heard," she says. "Thank you."
+      -> effects: people: [id: ylva, bond: 10], next: after
+  + extra choice: Throw sand on the logs to slow the ship   (same result as choice 1)
+    then: You grab the nearest bucket, and then one more, and throw wet sand under the logs as you run. It crunches. It shrieks. The ship slows down from a gallop to a trot, and that gives Ylva time to bite through the last threads herself.
+      She rolls out with cloth between her teeth, and spits. "SAND," she says to the twenty men with ropes. "It is a beach. There was sand EVERYWHERE, and only one of you thought of it."
+  + extra choice: Jump on board and throw out the anchor   (same result as choice 3)
+    then: You catch a rope, climb over the side and get your arms around the anchor. It weighs as much as a calf. You heave it over the edge with a roar. The rope runs out, jerks, and the whole ship stops with its nose in the first wave.
+      It is very quiet. A hand with tar on it comes out from under the hull and feels its way along the anchor rope. "Who did that?" says a muffled voice. "I did," you call from above. "Then I owe you a beer," says Ylva, "and a sleeve. No, YOU owe ME a sleeve. No. Wait."
+
+[step after] pic: p4_3
+The ship is tied up, and people go home to talk about it. You are sitting on an upturned boat while Ylva puts a wet cloth on everything that hurts. Some of it is yours and some of it is hers.
+Her father comes over. Torgrim is a big, grey man with hands like oak roots. He stops in front of his daughter, opens his mouth, and closes it again. "You shall not work under a hull again," he says at last.
+"I am a shipbuilder, Father. That is where the ship is."
+"You shall not," he says, much louder than he needs to, and walks away. Ylva throws the cloth into the bucket so that the water splashes. "I am twenty-eight years old!" she shouts after him. He does not turn around.
+She sits down beside you. She is still angry, but her hands are shaking a little. "Everybody saw that," she says. "Tomorrow they will say that I am a child who plays with boats." She looks at you. "What did you see?"
+  * Say: "I saw the only one who had looked at the log"
+    then: She says nothing for a moment. Then she smiles, slowly, and it changes her whole face. "Say that again tomorrow," she says. "Loudly. In the hall."
+      When you get up to go, she puts something in your hand. It is a nail made of iron, bent and still warm from her fist. It is the one that caught her sleeve. "Keep it," she says. "So that you remember to come back and tell me what else you see."
+      -> effects: people: [id: ylva, bond: 14], flags: [ho_ylva_nail; ho_ylva1_done], xp: 10
+  * Say: "I saw a father who was very frightened"
+    then: Ylva looks down the beach, where her father is standing alone with his hand on the ship. "He is never frightened," she says. But she says it slowly.
+      After a while she leans her shoulder against yours. "Nobody else would have said that to me today," she says. "They would have said that I was right, or that I was stupid." She stays there until the cloth has dried. "Come back," she says. "I think better when you are sitting here."
+      -> effects: people: [id: ylva, bond: 12; id: torgrim, bond: 5], xp: 15, flags: [ho_ylva1_done]
+  * Make her laugh by copying her father's walk   (roll: stat: CHA, dc: 12)
+    goes well: You get up, pull your shoulders to your ears, and stamp along the beach with your arms out like two oars. "You shall not!" you growl at a seagull. Ylva laughs so hard that she slides off the boat.
+      Then you see that Torgrim has turned around. He is looking straight at you. For a terrible moment nobody breathes. The corner of his mouth moves. "The left foot," he says. "I drag it more." And he goes in and shuts the door.
+      -> effects: people: [id: ylva, bond: 14; id: torgrim, bond: 10], xp: 15, flags: [ho_ylva1_done]
+    goes wrong: You get up, pull your shoulders to your ears and stamp along the beach. Ylva is not looking at you. She is looking at something behind you. You turn around. Torgrim is standing there with a hammer in his hand.
+      "Go on," he says. You do not go on. He walks past you without another word. Behind you, Ylva is holding both hands over her mouth, and tears are running down her cheeks. "Oh, you poor thing," she says when she can speak. "You have to come back tomorrow. I must know if you live."
+      -> effects: people: [id: ylva, bond: 12; id: torgrim, bond: -6], flags: [ho_ylva1_done]
+  + extra choice: Say that you were too scared to see anything at all   (same result as choice 2)
+    then: Ylva turns her head and looks at you. "You were scared?" she says. "You came running." "One can do both at once," you say.
+      She looks down at her hands, which will not stop shaking, and puts them in her lap where you can see them. "I was, too," she says very quietly. "Do not tell them." She sits closer after that, and by the time the cloth has dried neither of you is shaking any more.
+  + extra choice: Climb up on the boat and shout to everybody that she was right   (same result as choice 1)
+    then: "THE LOG WAS CRACKED!" you shout over the entire beach. "SHE SAID SO! TWICE!" People stop. Somebody drops a fish. Far away you see Torgrim's back become stiff, but he does not contradict you.
+      Ylva has both hands over her face. "Come down," she hisses, "you are mad." But she is smiling between her fingers. When you come down, she puts a bent iron nail in your hand, the one that caught her sleeve. "Keep it," she says. "You have earned it. Come back tomorrow, and bring that voice."
+
+=== END OF FILE hearth-scenes-1.txt

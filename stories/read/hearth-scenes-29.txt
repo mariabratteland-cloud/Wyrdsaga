@@ -1,0 +1,184 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 29 of 35
+
+======================================================================
+SCENE ho_f2_chg: Two Names for One Life
+repeat: False, adult: False, where: [village], label: Knock on the mound and ask for the other one, k: adv, at: mound, time: [evening], needs: flags: [ho_f1_chg_done], not_flags: [ho_f2_chg_done], min_age: 18, folk: [Changeling], start: a
+People: id: other, name: Dagny, gender: woman, age: 25, role: The human child who was taken to the hill
+
+[step a] pic: p7_2, day: False
+You knock, and the mound opens as if it had been waiting. A woman comes out. She has your mother's chin and your aunt's angry eyebrows. She walks carefully, as one does when the grass is new. On her head there is a crown of silver leaves, a bit crooked.
+You look at each other for a long time.
+"You have my life," says Dagny at last. She does not sound angry. She sounds curious. "Is it a good one?" She bites her lip. "I am a sort of princess in there. I have eleven servants. Nobody has ever been cross with me. I have heard an old woman shout about knives through the ceiling all my life, and I have always wondered what it is like to have somebody shout like that at *me*." 
+  * Take her home to your aunt, and see what happens
+    then: Bergny is standing at the hearth with her back to you. "You are late," she says. "And you have mud on..." Then she turns.
+      Nobody says anything. The soup boils over. "There are TWO of you with mud on your feet," shouts Bergny, and her voice breaks in the middle. Dagny bursts into tears. "That," she sobs, "was even better than I thought." There is somebody in the seventh chair now, every full moon.
+      -> effects: xp: 35, people: [id: bergny, bond: 20], flags: [ho_f2_chg_done], gear_add: [One silver leaf]
+  * Offer to swap for one single day   (roll: stat: INT, dc: 12)
+    goes well: You sit on a throne and are given honey by eleven servants. After an hour you want to go home. Dagny carries water, falls in the pigsty, and is called a wet hen by three different people.
+      In the evening you meet on the top of the mound. Both of you are laughing so much that you have to hold on to each other. "Yours is better," you say at the same time. Then you each go home.
+      -> effects: xp: 35, silver: 8, people: [id: bergny, bond: 12], flags: [ho_f2_chg_done], gear_add: [One silver leaf]
+    goes wrong: It is a good plan, until Dagny is asked to milk the goat. Bergny sees through it at once. "My child knows which end one starts at," she says.
+      When you come back, they are both sitting on the floor of the barn, covered in milk. Bergny has shown her how. "Next week she will learn to make cheese," says your aunt. "And you may come too, if you have time, your highness."
+      -> effects: xp: 30, people: [id: bergny, bond: 18], flags: [ho_f2_chg_done], gear_add: [One silver leaf]
+  * Ask her what your own mother is like, down there
+    then: Dagny thinks about it. "She sings when she thinks that nobody can hear," she says. "She keeps a wooden spoon with teeth marks in it. Eight months old, they are. She says that the milk was running out under the hill, and that she chose the house with the best smell of soup."
+      You have to sit down. All these years you thought that you had been thrown away. The next day there is a spoon lying on the mound, and a small, thin hand that waves, very quickly, before the grass closes.
+      -> effects: xp: 35, people: [id: bergny, bond: 8], flags: [ho_f2_chg_done], gear_add: [One silver leaf]
+  + extra choice: Shout at her, as well as you can, about knives   (same result as choice 1)
+    then: "WHO," you roar, with your hands on your hips and your aunt's exact voice, "HAS TAKEN MY GOOD KNIFE?" All the birds fly up from the mound. Dagny gasps. Two red patches appear on her cheeks. "Do it again," she whispers. You do it again. The crown slides down over one ear.
+      "But that's only the copy," you say. "Come. You have to hear the real one." She takes your arm. When Bergny turns away from the hearth and sees two people with mud on their feet, she is silent for as long as it takes the soup to boil over. And then it comes. The whole village can hear it. Dagny stands there with tears running down her face, as happy as a child in the rain.
+
+======================================================================
+SCENE ho_f1_hid: Somebody Is Knocking on the Floor
+repeat: False, adult: False, where: [village], label: Ask Bergny who is knocking under the floor, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_hid_done], min_age: 18, folk: [Hidden-folk-born], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1
+There is a knocking under the floor. Three short ones and a long one. Your aunt takes the broom and knocks back, as if it was the most natural thing in the world.
+"That is your grandmother," she says. "The one on your father's side. She has lived under this house since before it was a house." She sweeps a little, so as not to have to look at you. "Your father could walk through walls, but he always used the door when he came to see my sister. That was how she knew that he meant it."
+The knocking comes again, faster. Bergny listens, and frowns. "She says that somebody is building a barn on top of them. Up on the hill. The posts are coming down through the ceiling. She says that they have asked nicely, and that they are nearly finished with being nice." 
+  * Say that you will speak for the hidden folk, openly
+    then: "Then you will be the first who ever did," says Bergny. "They usually just take the milk." She puts bread in your bag, one big piece and one very small one. "The small one is for your grandmother."
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_hid_done; ho_f_open]
+  * Say that you will arrange it quietly, so that nobody notices
+    then: "That is how they do it," says Bergny. "And that is how things get as they are. But try." She knocks on the floor and says something you do not catch. The floor laughs.
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_hid_done; ho_f_quiet]
+  + extra choice: Knock back: "Tell her that I will bring soup"   (same result as choice 1)
+    then: You take the broom. Two short, one long, and a little scratch, the way you have always done without knowing why. It goes quiet down there. Then comes a rattle of knocks, like peas on a lid. "She says that you have a dreadful accent," Bergny translates. "And what KIND of soup."
+      "I've been able to talk to her all this time?" you say. "You said good night to her every evening when you were small," says your aunt. "With your heel. I thought that you knew." You sit down on the floor and put your palm against the boards. Somebody puts theirs against it from the other side. "I'll speak to that builder," you say. "In broad daylight."
+  + extra choice: Ask why nobody has ever told people that there are families living down there   (same result as choice 2)
+    then: "They have," says Bergny. "Every single grandmother has. 'Don't build there. Don't pour hot water there.' And then people nod, and then they build there." She leans on the broom. "It's hard to feel sorry for somebody one can't see."
+      The knocking has become slow and tired. It is an old woman who is knocking. You have never thought of her as somebody who could get tired. "I'll do it their way first," you say. "Quietly." Your aunt nods and gives you bread, one large piece and one tiny one. "But if THAT doesn't work," says Bergny, "then I have a frying pan as well. Tell her that. We are two."
+
+======================================================================
+SCENE ho_f2_hid: A Barn on Top of a Bedroom
+repeat: False, adult: False, where: [village], label: Stop the barn that is being built on your family, k: adv, at: pasture, time: [morning; midday], needs: flags: [ho_f1_hid_done], not_flags: [ho_f2_hid_done], min_age: 18, folk: [Hidden-folk-born], start: a
+People: id: gudrod, name: Gudrod, gender: man, age: 50, role: A stubborn farmer who is building a barn; id: grandma, name: Grandmother, gender: woman, age: ancient, role: Your grandmother, who lives under the hill
+
+[step a] pic: p1_4, day: True
+Gudrod has put up four posts, and all four of them are leaning in different directions. He is hammering at a fifth. "Every night somebody moves them!" he shouts at you. "I have dogs, I have a lamp, I have not slept for a week!"
+You can see what he cannot. A very small, very old woman is standing on his foot, with a frying pan in her hand. There is a hole in the frying pan, and it fits the post exactly.
+"That was our bedroom," says your grandmother. "Tell the big one that. Then tell him what happens to the cows of people who do not listen." She pats his boot, and Gudrod shivers without knowing why.
+  * Tell Gudrod exactly who he is standing on   (roll: stat: CHA, dc: 12)
+    goes well: He laughs. Then his cap rises slowly off his head, turns around in the air, and is put back the wrong way.
+      "Good day," says Gudrod to the air, in a very thin voice. "I am... I am sorry about the bedroom." Your grandmother is so surprised that she drops the frying pan. Nobody has said sorry to her for four hundred years. She becomes visible, out of pure confusion. In the end they move the barn together, ten steps to the left. The posts stand as straight as candles.
+      -> effects: xp: 35, silver: 3, people: [id: bergny, bond: 8], flags: [ho_f2_hid_done], gear_add: [A frying pan with a hole in it]
+    goes wrong: He does not believe a word. He swings the hammer. The post goes down, and there is a scream under the ground, and then everything he owns falls over: the posts, the ladder, the cow.
+      Gudrod stands in the middle of it. "Ten steps to the left?" he asks at last. "Ten steps to the left," you say. The cow gets up again. She has a small bow in her tail, and it was not there before.
+      -> effects: xp: 30, people: [id: bergny, bond: 6], flags: [ho_f2_hid_done], gear_add: [A frying pan with a hole in it]
+  * Ask your grandmother if one can have a barn and a bedroom in the same place
+    then: "NEVER," says your grandmother. Then she thinks. "Would there be cows in it? Warm ones?" There would. "Our ceiling has been cold since the ice went," she says.
+      And that is how it is done. Cows on top, bedroom below, and a small door between them. Gudrod's milk becomes the best in Alder Bay. He never asks why there is always one bowl less in the morning.
+      -> effects: xp: 35, food: 2, people: [id: grelod, bond: 4], flags: [ho_f2_hid_done], gear_add: [A frying pan with a hole in it]
+  * Move the posts yourself in the night, with the whole family
+    then: There are forty-one of you. You have never known that there were so many. They pass the posts along over their heads and sing, so low that it sounds like wind. A tiny uncle claps you on the knee. "{hero.He} is like us," he says. "But long."
+      In the morning the barn is finished, ten steps to the left, with a roof on it. Gudrod walks around it three times. Then he takes off his cap to the grass.
+      -> effects: xp: 35, hp: -1, people: [id: bergny, bond: 6], flags: [ho_f2_hid_done], gear_add: [A frying pan with a hole in it]
+  + extra choice: Bet Gudrod that he cannot make a post stand still while you count to ten   (same result as choice 1)
+    then: "Easy," says Gudrod. He hits it in with three mighty blows. "One," you say. The post leans to the left. "Two." It leans to the right. "Three." It walks. There is no other word for it. It walks ten steps to the left, turns round and sits down. Your grandmother dusts off her hands.
+      "I haven't had anything to drink," says Gudrod in a very small voice. "No," you say. "But you've put a post through somebody's bed." He takes off his cap. He looks at the grass, and at you, and at the grass. "Tell them I'm sorry," he whispers. "I didn't know that it was anybody's." The frying pan falls to the ground with a clang. Suddenly he can see who was holding it.
+
+======================================================================
+SCENE ho_f1_sea: The Shell That Answers
+repeat: False, adult: False, where: [village], label: Ask Bergny about the shell on the shelf, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_sea_done], min_age: 18, folk: [Sea-born], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1
+There is a big white shell on the shelf over the door. You have always been told that you may not touch it. Today it is humming.
+"He comes when there is a storm on the way," says Bergny, and she takes it down. "Your father. My sister pulled him out of a net. He had seaweed in his beard and no trousers, and he bowed." She rubs the shell with her apron. "He cannot come up, and she could not go down. So they sat on the edge, one on each side of the water, for three summers. That is where you come from. From the edge."
+She holds the shell to your ear. You expect to hear the sea. Instead you hear a deep voice, very far away. It is saying your name.
+  * Run straight down to the sea and shout back
+    then: You shout until your voice breaks. All along the harbour people put down their nets. Then the answer comes, from far out: a long, low note that makes the boats tremble.
+      Nobody can say any longer that they do not know whose child you are. "He says evening," you tell Bergny. "When it is getting dark." "Then put on something warm," says your aunt, to somebody who has never been cold.
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_sea_done; ho_f_open]
+  * Whisper into the shell that you have heard him
+    then: It becomes quiet. Then somebody laughs, or cries. It is hard to tell the difference through so much water. "Evening," says the voice. "By the harbour."
+      "What did he say?" asks Bergny. She pretends that she is only dusting the shelf. "He asked how you were," you say. It is not quite true. She dusts it once more.
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_sea_done; ho_f_quiet]
+  + extra choice: Say into the shell: "There is nobody home. This is the goat"   (same result as choice 1)
+    then: It is quiet in there for a while. Then the deep voice says: "Baa?" It is a question. Bergny grabs the shell out of your hands. "He believed it," she says. "He believes EVERYTHING. My sister once told him that trousers grew on trees." She is laughing, and she has tears in her eyes, and she hugs the shell to her chest.
+      "It's ME!" you shout, and you do not need the shell for it, you run down to the harbour and shout it straight out over the water, so that everybody hears. And from far, far out it comes, low and long, so that the boats tremble. He is laughing. Then: "Evening," says the sea.
+  + extra choice: Ask her why she never told you that it was him   (same result as choice 2)
+    then: "Because you would have gone down there," says Bergny. She has taken the shell on her lap, like a cat. "You already went straight out into the water before you could walk. I had you on a rope. You had one of those ropes till you were four." You remember the rope. You had thought that all children had one.
+      "I am not much good against the sea," says your aunt. "I'm good against people." You take her hand, and hold the shell against both your ears. A long way away somebody is breathing. "Evening," he says. "By the harbour." "Ask him if he has got himself some trousers," says Bergny.
+
+======================================================================
+SCENE ho_f2_sea: Eleven Boats
+repeat: False, adult: False, where: [village], label: Meet your father at the harbour, k: adv, at: harbour, time: [evening], needs: flags: [ho_f1_sea_done], not_flags: [ho_f2_sea_done], min_age: 18, folk: [Sea-born], start: a
+People: id: havmann, name: Your father, gender: man, age: ancient, role: A man of the sea; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
+
+[step a] pic: p4_4, day: False
+He rises out of the water by the last pole of the pier, big and grey-green, with shells in his beard. He looks at you as if you were something he had lost on the bottom and never stopped looking for.
+But he does not smile. "The storm," says your father. "It is coming tonight, not tomorrow. I have tried to hold it. I am old." He points out to sea with a hand that has skin between the fingers. "There are eleven boats out there."
+You turn round. Njal is standing on the pier with his cap in his hands. He has heard it. He is quite white. "The whole village is fishing," he says. "They will not see the harbour. There is no moon." 
+  * Dive in, and swim out to lead them home   (roll: stat: CON, dc: 12)
+    goes well: You swim side by side with your father, faster than you knew that it was possible. The waves are as high as houses. You reach the first boat, take the rope in your teeth and turn.
+      Behind you comes the next one, and the next. Eleven boats, one after another, like ducklings. When you crawl up on the beach, Torgrim Oakhand is standing there. He has a blanket. He puts it around your shoulders, and then he turns to the big, grey shape out in the waves, and bows his head.
+      -> effects: xp: 40, hp: -2, people: [id: torgrim, bond: 20; id: njal, bond: 10], flags: [ho_f2_sea_done], gear_add: [The white shell]
+    goes wrong: You get nine of them. Then you have no more strength, and the sea closes over your head.
+      A hand takes you by the collar. When you wake up, you are lying on the beach, and beside you lie two boats, upside down, with all their men alive and coughing. There is a row of enormous, wet footprints going back into the water. Torgrim is standing there, looking at them. "This time it gave them back," he says.
+      -> effects: xp: 35, hp: -4, people: [id: torgrim, bond: 20; id: njal, bond: 10], flags: [ho_f2_sea_done], gear_add: [The white shell]
+  * Light a fire on the outermost rock, and blow in the shell
+    then: You and Njal carry everything that will burn: nets, barrels, his own old boat. The fire stands up like a tree. You blow in the shell, and out in the dark your father answers, from the other side of the rocks. Sail between the two sounds, and you are home.
+      Eleven boats come in. Njal counts them, and counts them again. "That was my boat," he says, looking at the fire. "The one with the holes." The next morning there is a new one at the pier. It is made of wood from a ship that nobody has seen for a hundred years.
+      -> effects: xp: 40, people: [id: njal, bond: 20; id: torgrim, bond: 10], flags: [ho_f2_sea_done], gear_add: [The white shell]
+  * Ask your father to teach you how to hold a storm
+    then: "Sing with me," he says. "And do not be afraid of it. It is only a child that nobody has held." You stand in the water up to your chest, with his arm around your shoulders, and sing. The wind hits you in the face like a slap. You go on singing.
+      Little by little it turns, grumbles and lies down. When the boats come in, the sea is like a floor. "What nice weather," says one of the fishermen. You and your father look at each other.
+      -> effects: xp: 40, hp: -1, people: [id: njal, bond: 12], flags: [ho_f2_sea_done], gear_add: [The white shell]
+  + extra choice: Ask Njal to ring the names out over the water, one by one   (same result as choice 2)
+    then: "The names?" says Njal. "Everybody turns round when they hear their own," you say. You get the fire going on the outermost rock, and he stands there beside it with his cap in his hand. He knows all of them. He has sold them bait since they were boys. He shouts, and you blow in the shell, and your father takes the names out there in the dark and carries them on.
+      "HALF-ODD!" the storm roars. "LITTLE GRIM!" One sail after another turns towards the sound. Eleven. Njal counts them in, and touches each one of them on the shoulder as they come ashore. "Even the wind said my name," says the last one, grey in the face. "It said it NICELY."
+
+======================================================================
+SCENE ho_f1_fos: A Leg of Mutton for a Tune
+repeat: False, adult: False, where: [village], label: Ask Bergny why there is a fiddle in the well, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_fos_done], min_age: 18, folk: [Fossegrim-born], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1
+When you let down the bucket this morning, it comes up with a fiddle in it. It is black and shining, and there is not a drop of water inside it.
+"Oh, no," says Bergny. "Is it already so long ago?" She dries her hands on her apron, many times. "Your father lives in the waterfall. He plays. My sister went there with a leg of mutton, the way people do when they want to learn. He asked her what she wished to play. She said that she only wanted to hear. Nobody had ever said that to him before."
+You touch a string. The whole kitchen answers, every pot and every spoon. "He said that he would call for you when you were ready for the last tune," says Bergny. "The one that nobody can stop." She has turned pale. "I hoped that you would be bad at it." 
+  * Play so that all of Alder Bay can hear it
+    then: You play in the open door. The sound goes over the fields. The hens stop. The sheep on the hill turn around. When you lower the bow, there is a row of people standing at the fence. Nobody has asked them to come.
+      "So much for keeping it in the family," says Bergny. "Go to the waterfall, then. And take a leg of mutton. One should be polite."
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_fos_done; ho_f_open]
+  * Put the fiddle away, and say that you will only listen first
+    then: Bergny looks at you, and something in her face softens. "You are like her," she says. "She also wanted to hear before she wanted to play." She wraps a leg of mutton in a cloth. "Here. Go to the waterfall. And come home while it is still the same year."
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_fos_done; ho_f_quiet]
+  + extra choice: Ask the pots what they would like to hear   (same result as choice 1)
+    then: You draw the bow over one string. The big pot answers. It is a deep, sad sort of pot. The spoons want something quicker. Before you know it you have a whole kitchen in the air, and Bergny is standing in the middle of it with a ladle. The ladle is trying to dance. "NO," she says to it. It obeys. Everything obeys. She is stronger than any tune.
+      But outside there is a line of people at the fence, tapping their feet. The goat is up on two legs. "So much for keeping it in the family," sighs your aunt. She wraps up a leg of mutton. "Tell him that he owes me a pot," she says. "The green one ran away with the rake."
+  + extra choice: Say that you are afraid you will like it too much   (same result as choice 2)
+    then: "Yes," says Bergny. "That's just it." She sits down on the edge of the well with the fiddle between you. A drop runs along a string and sings. "He was so good that people forgot to eat," she says. "She had to go home at night to bake, my sister. She said that it was the bread that saved her."
+      "I like bread," you say. "I know you do," says your aunt. She takes a loaf and puts it into the bag beside the leg of mutton, right at the top, where you will see it first. "If you forget who you are," says Bergny, "then eat THAT." She holds on to the bag a bit too long. "And come home while it's still the same year."
+
+======================================================================
+SCENE ho_f2_fos: The Tune That Nobody Can Stop
+repeat: False, adult: False, where: [village], label: Go to your father's waterfall, k: adv, at: forest, time: [evening], needs: flags: [ho_f1_fos_done], not_flags: [ho_f2_fos_done], min_age: 18, folk: [Fossegrim-born], start: a
+People: id: fosse, name: The fossegrim, gender: man, age: ancient, role: Your father, the fiddler of the waterfall
+
+[step a] pic: p7_3, day: False
+The water falls white and heavy between the black rocks, and in the middle of it sits an old man with a fiddle. He eats the whole leg of mutton before he says anything.
+"You have your mother's ears," says your father. "I heard you all the way up here. You play well." He dries his fingers. "Now you shall have the last tune. When you play it, everybody must dance. People, animals, trees. Nobody can stop until you do." He lowers his voice. "And you will not want to stop. That is the danger. I once danced a whole wedding into the river."
+He puts the bow to the strings. "Are you ready? I play it only once in every life." The spray hangs still in the air.
+  * Learn it, and find a way to end it   (roll: stat: WIS, dc: 12)
+    goes well: It goes into you like cold water and hot iron. Your fingers bleed. The birches pull up their roots and dance. You play, and you do not want to stop, ever.
+      Then you think of a woman with a leg of mutton, who only wanted to hear. You lift the bow. It becomes quiet. The fossegrim stares at you with water running down his face. "There is an end," he says. "Four hundred years, and I never knew that there was an end. Play it again. Slowly. Teach me."
+      -> effects: xp: 40, hp: -1, flags: [ho_f2_fos_done], gear_add: [A black fiddle that is never wet]
+    goes wrong: You play until the moon has gone down. You do not know that you have stopped until you feel that somebody is holding your wrist. It is Bergny. She has walked through the dancing forest with wool in her ears.
+      "ENOUGH," she shouts, much too loudly, because of the wool. The fossegrim looks at her with respect. "So that is how one ends it," he says. You have learned the tune. You have also learned who you need to have beside you when you play it.
+      -> effects: xp: 35, hp: -3, people: [id: bergny, bond: 15], flags: [ho_f2_fos_done], gear_add: [A black fiddle that is never wet]
+  * Say no to the tune, and play your own for him instead
+    then: You play about soup, a goat on the roof and an empty chair. It is not a big tune. Nobody has to dance.
+      But the waterfall becomes quieter and quieter, until you can hear every note. Your father sits with his chin on the fiddle. "I did not teach you that one," he says. "No," you say. "What is it called?" You think. "Home," you say. He asks if he may borrow it. Every Thursday evening after that, one can hear it from the forest, almost right.
+      -> effects: xp: 40, people: [id: bergny, bond: 10], flags: [ho_f2_fos_done], gear_add: [A black fiddle that is never wet]
+  * Ask him to play it while you hold on to each other
+    then: He has never thought of that. You put your arms around each other's shoulders, in the middle of the waterfall, and he plays with one hand on the bow and you with the other.
+      Everything dances: the trees, the trout, two very surprised foxes. But you stand still, because you are holding on. When it is over, he does not let go at once. "So that is what the wedding should have done," says the old man.
+      -> effects: xp: 40, flags: [ho_f2_fos_done], gear_add: [A black fiddle that is never wet]
+  + extra choice: Say that you have not come for the tune. You came to see what he was like   (same result as choice 2)
+    then: The bow stops in the air. The water stops, too. "Nobody comes for that," says the old man. He looks down at himself: the wet beard, the crooked fingers, the bone from the leg of mutton. "I'm mostly like this," he says. You sit down on the stone beside him. It is ice cold.
+      "I can play you what it is like at home," you say. And you do. It has soup in it, and an empty chair, and the rain on the roof. He listens with his whole face. Afterwards it is a long time before the waterfall gets going again. "I would have liked to live in that one," says your father. "You can borrow it," you say. Every Thursday you hear it from the forest, almost right.
+
+=== END OF FILE hearth-scenes-29.txt

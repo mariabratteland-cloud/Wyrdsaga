@@ -1,0 +1,121 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 21 of 35
+
+======================================================================
+SCENE ho_old_guest: The Man in Your Mother's Chair
+label: See who has taken the end seat at the feast, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_old_guest_done], min_age: 18, start: table
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: styr, name: Styr Broadfield, gender: man, age: 73, role: The neighbour who took your family's hay meadow.
+
+[step table] pic: p1_1, fx: fire, day: False
+The feast at your farm is going well. There is plenty of meat, the bread has a good crust and nobody has asked Bergny to tell the story about the year she mistook the jarl's steward for a man who had come to clean out the byre.
+Then Styr Broadfield comes in and sits down in your mother's chair. You know the chair by the marks her rocking wore into the floor. You know Styr by the bit missing from his ear. Your aunt has been very clear about who bit it off.
+"You have your own table," says Bergny.
+"I have," says Styr. "I've come to give something back."
+When your mother was too ill to walk the boundary of the farm, Styr moved the stones and took the best part of her hay meadow. Your family had to sell cattle because there was nothing to feed them. Now he lays a piece of turf on your clean table.
+  * Ask him to move out of that chair before he tells you anything
+    then: He stands up at once. "I didn't know it was hers." Bergny tells him he knew well enough whose grass he was cutting. He sits by the door with the turf on his knees.
+      "I've brought witnesses," he says. Two grey men lift their hands from the far end of the table. "I want you to have the meadow back. I want them to hear me say where the line was."
+      -> effects: people: [id: bergny, bond: 8], xp: 10, next: ground
+  * Ask him to tell the guests where the ditch meets the split alder   (req: facts: [old_cut])
+    then: Styr looks down at the turf and puts a finger on a root sticking out of it. "It goes through the middle of the roots. I cut that piece from the bank myself."
+      You ask him which side of the ditch his stones stand on now. "Well inside your land," he says. The guests nearest the door turn on the bench so they can see the man who said it.
+      -> effects: xp: 20, people: [id: bergny, bond: 10], next: ground
+  * Make him tell the whole room how much hay the meadow gives him   (roll: stat: CHA, dc: 15)
+    goes well: You take a loaf and cut off a slice for each cartload as he counts. Styr stops. A man who has worked for him calls out that there's another load off the strip behind the alder. You cut another slice.
+      Bergny takes the loaf out of your hand. "That was a good milking cow's worth every winter," she says. Styr looks up. "Yes. It was."
+      -> effects: renown: 3, xp: 15, next: ground
+    goes wrong: You name a number first. Half the guests burst out laughing. "You'd have to grow the grass up the sides of the cows as well," says Styr. Suddenly everybody is telling you what a meadow can grow.
+      Bergny brings the carving knife down flat on the table. "I remember exactly what it cost us. If you can't give us the weight in hay, Styr, give us the weight in hungry animals."
+      -> effects: renown: -2, people: [id: styr, bond: -5], next: ground
+  + extra choice: Put a cup in front of him, and ask who he thinks used to sit there   (same result as choice 1)
+    then: Styr looks at the cup. He looks at the marks in the floor. You see it dawn on him slowly, as cold water rises in a boat. "She rocked," he says. "I remember that. She sat there rocking when I came to ask for the loan of a bull." He gets up as if the chair was burning.
+      "Then you do remember her," you say. "I have never managed not to," says Styr. He stands there in the middle of your floor with a piece of turf in his hands, and he is old, and has a bite taken out of his ear. The feast has gone quiet. "I have brought witnesses," he says. "I would like to say it out loud."
+  + extra choice: Ask Bergny which ear she would like to have this time   (same result as choice 1)
+    then: "The other one," says Bergny at once. "So that he'll be even." There is a gasp, and then the whole room laughs, and it is not entirely friendly. Styr puts his hand up to his ear. He has not forgotten what it was like. He moves out of the chair all by himself.
+      "I have earned that one as well," he says. It becomes quiet at the nearest bench. That was not what people had expected. "I moved the stones. I want to say it where people can hear, before I get so old that I start to believe my own story." Bergny lowers the knife. She had not even noticed that she had picked it up.
+
+[step ground] pic: p1_1, fx: fire, day: False
+Styr holds up the piece of turf so even the guests at the far end can see it. "The old line went along the ditch to the split alder. That's where it will go again. I give back all the land on your side." He asks the guests to remember his words. With neighbours to say what they heard, your family can defend the boundary if anyone moves the stones again.
+"What made you come here tonight?" asks Bergny.
+"I'm dividing the farm between my sons. I told them where the land came from. Neither of them would take that field." He reaches for the turf. "I'd like to tell them you and I have eaten together and the matter is finished."
+Your aunt looks at you. "He'll go home with a full belly. Your mother walked to the next farm for milk in the snow. I carried the jug coming back. Don't let him tell you what that cost."
+Styr waits for your answer. His plate is still empty.
+  * Accept the field and ask for a cow before you settle the rest
+    then: Styr offers a young cow. Bergny asks whether it has given milk yet. "No," he says. "Then you're offering us another winter of walking," she tells him. He names a red cow that gives good milk and asks the guests to remember that too.
+      You cut him some meat. Your aunt takes the piece of turf off the table and sets it carefully in the empty place beside her.
+      -> effects: flags: [ho_meadow_cow; ho_old_guest_done], people: [id: bergny, bond: 12], renown: 2
+  * Give him supper and tell him the land and forgiveness are different things
+    then: You hand him bread and tell him what he can say at home. "You gave us our land back and we fed you. That's as far as we've got." He nods. "I suppose my boys will want to hear the rest from you."
+      "Good," says Bergny. "Send them round." She fills his plate. "I'll show them where I stood when I bit your ear. You always get that part wrong."
+      -> effects: flags: [ho_meadow_open; ho_old_guest_done], people: [id: bergny, bond: 8], xp: 15
+  * Offer peace if he will tell the truth about your mother before everyone
+    then: Styr puts his hands on the table. "I told people she sold me that land for medicine. She never did. I moved the stones while she was ill and she fought me for it until she couldn't get out of bed."
+      You give him your word that the quarrel over the field ends here. Bergny listens to the guests repeating what they heard. "Say it again down that end," she calls. "Some of them are deaf."
+      -> effects: flags: [ho_meadow_name; ho_old_guest_done], renown: 3, people: [id: styr, bond: 8]
+  + extra choice: Say that you cannot forgive him on behalf of somebody who is dead   (same result as choice 2)
+    then: "No," says Styr. He nods for a while. "I had thought about that. On the way here." He looks towards your mother's chair. "I was hoping that you would not have." You put bread and meat on his plate. The land is yours, and he shall go home with a full stomach. That is what you can give.
+      "The rest is between you and her," you say. When people have started to eat again, you see him over by the wall. He is standing in front of the empty chair with his cap in his hands and his lips are moving. Bergny has seen it, too. She does not interrupt him. She only lets him stand there until he is done.
+  + extra choice: Ask him to walk the boundary with you on his own feet, tonight   (same result as choice 3)
+    then: "Now?" says Styr. "It's dark." "She walked it in the snow," says Bergny. So the entire feast gets up, with torches and cups, and follows him out over the fields: along the ditch, past the split alder, all the way round. At every stone he has to say it. "This was hers. I moved it." His voice gets hoarser, and clearer.
+      By the last one he is crying. Two of the grey men take the stone between them and carry it back to where it stood. "HERE," says your aunt, and stamps on the grass. "Say it once more. There's a cow down there that didn't hear you." After that there is peace. She pours his ale herself.
+
+======================================================================
+SCENE ho_two_cups: Which Side Did You Sleep On?
+label: Sit down together after supper, k: talk, at: home, who: partner, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_two_cups_done], min_age: 18, wed: 10, start: cups
+People: id: partner
+
+[step cups] pic: p1_1, fx: fire, day: False
+You and {partner.name} are alone by the fire after supper. The rain is coming in under the door again. You put down an old cloth without getting up from your chair. {partner.name} reaches out a foot and pushes the other end into the corner where the water collects.
+"We do that very well," {partner.he} says. "Do you remember the first time we had to do it? We took the door off."
+There are two cups on the table. {partner.name} moves one to the left and the other to the right. "This is the bed on our first evening here together. That's you. That's me. I slept on the side next to the wall."
+You remember it the other way round. When you tell {partner.him} so, {partner.he} moves the cups back again. "We ought to know this. We've been together all this time. How can we both remember the same room so well and have put each other on the wrong side of it?"
+  * Get up and look for the mark the bed left in the wall
+    then: You run your hand along the boards. There is a little hole where the head of the bed used to rub. You put a finger into it and pull out a very old hazelnut.
+      "I put nuts there," says {partner.name} behind you. "I could reach it without getting up. There you are. I was by the wall." You point to the other end of the bed. "Then why is the hole down by our feet?"
+      -> effects: xp: 10, next: wall
+  * Ask what {partner.he} remembers about coming in through the door
+    then: {partner.name} walks to the door and turns to face the room. "Flowers on every chair. You were standing there. I had a bit of grass in my hair and I couldn't get it out because I had both hands full."
+      "Full of what?" you ask. {partner.He} looks down at two open hands. "I don't know. I can remember wanting somewhere to put everything down so I could hold on to you."
+      -> effects: people: [id: partner, bond: 8], next: wall
+  * Move the cups round to show how the bed stood before you turned it
+    then: You turn the cups round together. {partner.name} puts the bread board on its side to stand for the wall. "There's the trouble. We turned the bed because the door caught the foot of it. Look."
+      You move the little door made out of a piece of bread. It catches your cup and tips it over. {partner.name} takes off a piece of crust with a knife. "There. That's what we should have done to the door."
+      -> effects: xp: 10, people: [id: partner, bond: 6], next: wall
+  + extra choice: Say that neither of you had a side. The goat was in the middle   (same result as choice 3)
+    then: {partner.name} looks at the cups. Slowly {partner.he} fetches the salt bowl and puts it down between them. You both look at it. "By all the gods," says {partner.name}. "You're RIGHT." She had come in when nobody was looking. She had lain there with her hooves in your stomach and her horns in {partner.his} armpit.
+      "I thought that it was you," you say. "I thought that it was YOU," says {partner.name}. "I whispered to it. I said the most beautiful things I knew." It takes a while until any of you is able to speak again. "She has never told anybody," {partner.name} says at last. "You have to give her that."
+  + extra choice: Say that you remember it as if you had been lying on both sides   (same result as choice 2)
+    then: {partner.name} lets go of the cups. "So do I," {partner.he} says, surprised. "I can see the wall. And I can see the door as well." You think about it. All those nights lie on top of each other now, like leaves on the ground, and it is not possible to pull out just the first one.
+      "Then perhaps it doesn't matter," you say. {partner.He} puts the cups so close together that they clink. "One wants to have the first one, though," says {partner.name}. "You had grass in your hair," you say. "You cannot have been sure about anything, with that much grass." {partner.He} laughs and pulls the cloth a bit closer to the door with one foot.
+
+[step wall] pic: p1_1, fx: fire, day: False
+You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, when we were old, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
+The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
+"I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
+{partner.He} lets go of the cloth. "What are you glad you remember?"
+(alt)
+  1:
+    flag: ho_true_love
+    text: You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, in a hundred years, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
+      The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
+      "I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
+      {partner.He} lets go of the cloth. "What are you glad you remember?"
+  * Tell {partner.him} about the way you crossed the room to each other after that quarrel
+    then: You remember putting a hand out. You remember {partner.name} coming towards you with the bowl still in one hand and the spoon in the other. "I was afraid if I put them down you'd think I wanted more soup," {partner.he} says.
+      You ask if {partner.he} would like a kiss. "Very much." This time the bowl is on the table. You meet halfway across the room with both hands free.
+      -> effects: flags: [ho_cups_quarrel; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
+  * Tell {partner.him} about a very ordinary morning and ask for another one just like it
+    then: You describe the morning you both woke up early and lay quite still because it was the other person's turn to get up and light the fire. "I could tell you were awake," says {partner.name}. "You kept trying to breathe slowly. You nearly choked."
+      You put your hand on the table between the cups. {partner.He} puts a warm hand over yours. "You can have that morning again. It's your turn."
+      -> effects: flags: [ho_cups_morning; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
+  * Ask if the hens have been fed   (req: flags: [ho_door_words])
+    then: {partner.name} looks up at once. "Would you like to go outside?" You say you're glad {partner.he} still remembers what to ask when a room gets too full for you. "I remember," {partner.he} says. "Even when it's just us."
+      You sit close together on the dry end of the step. After a little while {partner.name} asks if you would mind answering the question about the hens. "Because I've done it twice. If you've done it too we'll have to widen the door of the hen house."
+      -> effects: flags: [ho_cups_hens; ho_two_cups_done], people: [id: partner, bond: 15], romance: partner
+  + extra choice: Say: "I am glad I remember what your face looked like when the goat fell through the roof"   (same result as choice 2)
+    then: "WHICH time?" says {partner.name}. You have to count. There was the one with the porridge, but that was before {partner.his} time. There was the one in the winter. And the one on the feast night, when she landed in Yusuf. {partner.name} plays all the parts. {partner.He} is best as Yusuf.
+      Somewhere in the middle of the third fall your aunt bangs on the wall. You hold on to each other and laugh without a sound until your ribs hurt. "I'll remember this," says {partner.name} when {partner.he} is able to. "This one here. That we sat and laughed about the others." You put your cup beside {partner.his}. The rain drips in the corner, exactly where it should.
+  + extra choice: Say that you are glad you remember {partner.his} hands, all the times they have changed   (same result as choice 1)
+    then: You take one of them and lay it on the table between the cups. You show {partner.him}. That scar was from the first winter. That one from the wedding wood. That finger got stuck in the gate, and {partner.he} said something that nobody has dared to repeat since. "I had forgotten that," says {partner.name}.
+      "I haven't," you say. {partner.He} sits there quite quietly while you go over the whole hand. When you come to the last finger, {partner.he} turns it around, takes yours, and begins with the thumb. "This one," says {partner.name}, "held up a sail over me, once." You do not notice when the fire goes out.
+
+=== END OF FILE hearth-scenes-21.txt

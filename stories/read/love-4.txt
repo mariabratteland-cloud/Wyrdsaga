@@ -1,0 +1,196 @@
+WYRDSAGA: STORIES. Love, file 4 of 4
+
+======================================================================
+SCENE keys_at_the_belt: Keys at the Belt
+adult: True, where: [hall], season: [any], time: [day], needs: flags: [ask_betrothed], not_flags: [keys_at_the_belt_done], state: [lover], min_age: 18, start: feast
+People: id: ask, gender: match, age: 44, role: Net maker. Speaks in short, careful promises.; id: vigla, name: Vigla, gender: woman, age: 58, role: Elder cousin. Counts the gifts aloud.; id: ketil, name: Ketil, gender: man, age: 52, role: Speaker for your kin. Quotes an old family saying.
+
+[step feast] 
+The wedding ale stands ready in the hall. Nobody has touched it yet. Vigla has counted the silver for the bride price in front of both families. Ketil has thanked the cooks for their work and himself for choosing such fine cooks.
+You wait by the high seat in your best clothes. A set of iron keys rests on a length of red wool. Across the room {ask.name} bends to speak to Vigla. The old cousin shakes her head so hard that a pin falls out.
+Your promised love comes across the floor with the pin in {ask.his} palm.
+"Before we give our answers I need you to hear something about the house."
+  * Notice what Vigla hides   (roll: stat: PER, dc: 12)
+    goes well: A corner of carved wood sticks out of Vigla's sleeve. It bears the house mark and a long fresh cut. You ask to see it beside the wedding gifts. {ask.name} calls Ketil over. You can look at the claim in front of both families.
+      -> effects: xp: 10, next: gifts
+    goes wrong: You look too long at the wrong sleeve. Vigla tips a handful of onion skins onto the table and asks if you want to count those too. {ask.name} takes you outside. You have lost the chance to hear the cousin's account first.
+      -> effects: renown: -1, next: walk
+  * Hold the heavy hall door against the wind   (roll: stat: STR, dc: 12)
+    goes well: You brace your shoulder against the door until {ask.name} slips through with the pin still safe in {ask.his} palm. Outside the wind carries every sound away from the hall. You can hear the truth about the house before anyone else joins you.
+      -> effects: people: [id: ask, bond: 6], next: walk
+    goes wrong: The door blows open and sweeps Ketil's fine speech stick under a bench. Everyone turns to see why the wedding pair is leaving. {ask.name} turns back to face the room. You have to hear the news with both families listening.
+      -> effects: renown: -2, next: gifts
+  * Bring the broken band to Vigla   (req: flags: [split_band])
+    then: Vigla takes the scrap of wool saved from your betrothal and puts it beside the piece your family kept. "I knew something would break." {ask.name} asks for the carved wood as well. The cousin agrees to lay out the whole matter before the witnesses.
+      -> effects: people: [id: ask, bond: 6], next: gifts
+  * Call both speakers over to hear the news
+    then: Ketil comes at once with a speech ready. Vigla takes the pin back and fixes the loose hair without looking up. {ask.name} asks them to bring the carving out into the light. You will hear the terms of the house bargain together.
+      -> next: gifts, effects: xp: 5
+
+[step walk] 
+In the lee of the hall {ask.name} speaks quickly. "Vigla rents our back room to a sail maker. The rent paid for the feast. I found out this morning. I want to marry you. I am ashamed of how we paid for it."
+  * Ask whose shame {ask.he} is carrying   (roll: stat: WIS, dc: 12)
+    goes well: {ask.name} opens {ask.his} hand. The pin has left a mark in the skin. "I should have counted the cost. I liked seeing the whole village come." You let the silence settle. Your promised love is ready to tell the room the truth alongside you.
+      -> effects: people: [id: ask, bond: 10], next: promise
+    goes wrong: You ask whether Vigla planned to keep the rent. {ask.name} stiffens. "I wanted to tell you what I did. You keep asking about Vigla." The cook sends word that the food is cooling. The wedding must wait while you work out whether to go on.
+      -> effects: people: [id: ask, bond: -3], next: promise
+  * Count the weeks of rent against the feast   (roll: stat: INT, dc: 12)
+    goes well: You count the meat, bread and ale against what a sail maker pays for dry work space. By the time the first frost comes the debt will be clear. {ask.name} goes back in beside you. You can give the guests an end to the bargain.
+      -> effects: xp: 15, next: promise
+    goes wrong: You forget the cost of the roof over the cooking fire. Ketil calls out the missing sum from the doorway and {ask.name} turns away. The rent may run through another winter. You have to decide whether to wait for a clear price.
+      -> effects: people: [id: ask, bond: -4], next: promise
+  * Put the ceremony on hold
+    then: You send word inside that the food can come out while the family talks. Ketil carries the word down the benches and the cooks bring out steaming bowls. After the meal you return to the high seat together. You have had time to consider your answer.
+      -> effects: moral: honor: 1, next: promise
+
+[step gifts] 
+The carving gives a sail maker the back room in return for paying for the feast. Vigla points out that the front room is large. {ask.name} says, "You promised us the whole house."
+  * Ask Ketil to speak for both of you   (roll: stat: CHA, dc: 12)
+    goes well: Ketil stands and quotes a grandmother who once made a whole farm pay for a broken promise. Vigla offers a room above the net shed to the sail maker instead. Both families agree to stand behind the offer. Your house will be yours alone.
+      -> effects: moral: honor: 2, next: promise
+    goes wrong: Ketil tells a story about a grandmother who rented out a whole field twice. The workers start shouting before the tale ends. Vigla pushes the carved wood towards them. Your speaker has lost the room and the net makers take over the talk.
+      -> effects: renown: -2, next: claim
+  * Read the old house mark under the cut   (roll: stat: HIS, dc: 12)
+    goes well: The mark below the cut belongs to the whole fishing household. You show the speakers the small line that means common use. Vigla has promised a room that belongs to many hands. The workers have a right to speak before the wedding.
+      -> effects: xp: 15, next: claim
+    goes wrong: Ketil turns the carving the right way up. The mark you read as a boundary means a shelf for drying shoes. A laugh goes round the benches and Vigla keeps the rent. The facts are out and the choice to marry is still yours.
+      -> effects: renown: -2, next: promise
+  * Return the house keys to the family
+    then: You set the keys in Vigla's open hand. {ask.name} lays the red wool on top of them. "We asked for a home. You gave us a quarrel." The workers rise from the lower benches. The fate of the house now belongs to the whole gathering.
+      -> effects: moral: courage: 2, next: claim
+
+[step claim] 
+A row of net makers stands before Vigla. They offer you a small empty loft above the shore if the house goes back to the workers. {ask.name} says yes to the loft and asks if you still want a wedding.
+  * Say yes and carry the wedding chest to the loft   (roll: stat: STR, dc: 12)
+    goes well: You say yes and {ask.name} gives a clear yes in return. Both families hear the vows before you kiss. You lift the chest and lead the wedding guests down to the shore. You are married and the net makers have their house back.
+      -> effects: flags: [ask_vows], romance: ask, people: [id: ask, bond: 10], next: loft
+    goes wrong: You and {ask.name} both say yes before the witnesses. The chest proves heavier than pride allows. Half the bench has to help you move it and the cook gets the best view. You reach the loft as a married pair with a very public weakness.
+      -> effects: flags: [ask_vows], renown: -2, next: loft
+  * Ask the workers for a season to think   (roll: stat: CHA, dc: 12)
+    goes well: You ask for time to learn what life in the loft would mean. {ask.name} nods before the workers can answer. They offer you the space until the fishing season ends. You keep your betrothal and agree to try the loft before marrying.
+      -> effects: flags: [ask_postponed; keys_at_the_belt_done], moral: honor: 2
+    goes wrong: The workers hear doubt in your voice and offer the loft to the sail maker instead. {ask.name} refuses to give a wedding answer in the middle of the shouting. The guests carry the chest back inside. You postpone the wedding without securing a home.
+      -> effects: flags: [ask_no_house; keys_at_the_belt_done], people: [id: ask, bond: -5]
+  * Say no to marriage today
+    then: {ask.name} takes the answer in silence and then turns to the benches. "You heard us. Eat while the bread is warm." Vigla sits down slowly with the keys in both hands. The workers keep their house and you leave the gathering unmarried.
+      -> effects: flags: [ask_wedding_no; keys_at_the_belt_done], people: [id: ask, bond: -6]
+
+[step promise] 
+{ask.name} faces you across the red wool. "I want this marriage. Nobody here can answer for you. Do you want it too?" Vigla puts the keys down and steps away.
+  * Say yes and tie the wedding knot   (roll: stat: DEX, dc: 12)
+    goes well: You say yes before the witnesses and {ask.name} repeats a clear yes of {ask.his} own. Your fingers tie the red wool neatly round the ring of keys. You share a kiss to loud cheers. The wedding ale goes round the hall to mark your marriage.
+      -> effects: flags: [ask_vows], romance: ask, people: [id: ask, bond: 12], next: keys
+    goes wrong: You give your free yes and {ask.name} answers yes again. The knot slips and the keys land in the butter. Vigla fishes them out while Ketil calls for the wedding ale. You are married and the keys bear the marks of the feast.
+      -> effects: flags: [ask_vows], renown: -1, next: keys
+  * Say yes and speak the old words for a shared hearth   (roll: stat: HIS, dc: 12)
+    goes well: You both say yes and name the people who gave you shelter before you had a hearth to share. Vigla quietly adds the cook. Ketil calls for the wedding ale and the guests lift their cups. The families welcome you as a married pair.
+      -> effects: flags: [ask_vows], moral: honor: 2, next: keys
+    goes wrong: You both say yes before the families. Then you ask the hearth to grant a fine crop of onions. The cook answers with a deep bow and brings out the wedding ale. Your marriage begins with a blessing meant for a kitchen garden.
+      -> effects: flags: [ask_vows], renown: -1, next: keys
+  * Say you cannot give a free yes today
+    then: {ask.name} lays the wool beside the keys. "Then we stop here." Ketil sends the guests towards the food and leaves the high seat empty. Nobody asks you to explain yourself in front of the hall. The ceremony ends without a marriage.
+      -> effects: flags: [ask_wedding_no; keys_at_the_belt_done], moral: honor: 3
+  * Give a final no and return the gifts
+    then: {ask.name} asks to speak the answer to the families with you. The words come slowly but nobody interrupts. Vigla counts the gifts back into their owners' hands and leaves the food on the tables. Your betrothal ends without a marriage or a debt between you.
+      -> effects: flags: [ask_wedding_no; ask_ended; keys_at_the_belt_done]
+  * Keep the betrothal and wait for a smaller wedding
+    then: You ask for time to settle the matter of the house. {ask.name} nods. "Next time, let us invite only the people who can fit round our table." Vigla starts counting places under her breath. You keep your betrothal and agree to a smaller wedding later.
+      -> effects: flags: [ask_postponed; keys_at_the_belt_done], xp: 15
+
+[step keys] 
+Vigla lifts the keys. "By custom the bride wears these at the belt." {ask.name} tests their weight and looks at you. "We could give the heaviest one to whoever gets up first to feed the fire."
+  * Find which key opens the back room   (roll: stat: PER, dc: 12)
+    goes well: You find a thread of sailcloth in the teeth of a small key. {ask.name} ties it to your belt with your leave and keeps the hearth key. You lean together as the music starts. You begin married life with a key for each of you.
+      -> effects: flags: [ask_married; back_key; keys_at_the_belt_done], romance: ask, people: [id: ask, bond: 12]
+    goes wrong: You choose a key that opens the hen house. By the time the mistake comes to light the hens are halfway up the wedding table. Your spouse catches the fattest against a fine coat. You spend your first married evening rounding up the family birds.
+      -> effects: flags: [ask_married; wrong_key; keys_at_the_belt_done], renown: -2
+  * Lead your spouse through the crowded benches   (roll: stat: DEX, dc: 12)
+    goes well: You take the hand {ask.name} offers and turn between the benches. The keys ring against your belts as you dance. {ask.He} asks for a kiss in the middle of a turn and you agree. You open your wedding feast with a dance of your own.
+      -> effects: flags: [ask_married; dancing_keys; keys_at_the_belt_done], romance: ask
+    goes wrong: The ring catches on a bench and the biggest key falls through a gap in the floor. {ask.name} looks down at the boards. "I suppose we sleep here." You spend your wedding evening together on the high seat while the family takes up the floor.
+      -> effects: flags: [ask_married; lost_key; keys_at_the_belt_done], people: [id: ask, bond: 6]
+  * Hang the keys beside the hearth for both to use
+    then: You carry the ring home together after the feast and hang it on the hook that waited through your betrothal. {ask.name} tests its weight and grins. Vigla counts the keys from the doorway for the last time. You begin your marriage with equal use of the household stores.
+      -> effects: flags: [ask_married; shared_keys; keys_at_the_belt_done], people: [id: ask, bond: 12]
+
+[step loft] 
+The loft has a low roof and a fine view of the bay. The guests send up a jug of wedding ale and a ring of keys. Vigla calls up the custom of wearing the bride's keys at the belt.
+  * Carry the guests' benches upstairs   (roll: stat: CON, dc: 12)
+    goes well: You climb until the last bench stands under the rafters. {ask.name} opens the shutters and the sound of singing carries out over the bay. The wedding ale goes round in wooden bowls. You hold the first gathering of your married life in your own home.
+      -> effects: flags: [ask_married; loft_feast; keys_at_the_belt_done], renown: 3
+    goes wrong: Your legs give out halfway up the narrow stair. Ketil brings the bench back down and calls everyone to the sand. {ask.name} sits beside you on the lowest step. Your wedding feast moves to the shore where the whole fishing crew can join in.
+      -> effects: flags: [ask_married; shore_feast; keys_at_the_belt_done], renown: -1
+  * Ask {ask.him} what to do with the keys   (roll: stat: WIS, dc: 12)
+    goes well: You see {ask.his} fingers close over the smallest key. "The net shed. I want to go on working there." You tie it to {ask.his} belt with permission and share a kiss by the shutter. Your spouse keeps a place among the net makers.
+      -> effects: flags: [ask_married; loft_keys; keys_at_the_belt_done], romance: ask, people: [id: ask, bond: 12]
+    goes wrong: You offer the whole ring before {ask.name} has time to answer. "I hoped we might share the work as well." The guests below start another song. You spend the end of your wedding feast working out who will carry water up those stairs.
+      -> effects: flags: [ask_married; loft_doubt; keys_at_the_belt_done], people: [id: ask, bond: -4]
+  * Give the old keys back and keep the loft key
+    then: Vigla receives the old ring with a solemn nod. {ask.name} hangs the little loft key from a nail low enough for both of you. Downstairs Ketil starts a speech about the fine house you have given up. You begin your marriage in a home of your choosing.
+      -> effects: flags: [ask_married; loft_home; keys_at_the_belt_done], moral: honor: 2
+
+======================================================================
+SCENE the_warm_side: The Warm Side
+adult: True, where: [farm; village], season: [winter], time: [night], needs: flags: [ask_married], not_flags: [the_warm_side_done], state: [married], min_age: 18, start: bed
+People: id: ask, gender: match, age: 53, role: Spouse and net maker. Speaks in short, careful promises.
+
+[step bed] 
+Snow lies deep against the door. Your spouse has already warmed the bed with a stone wrapped in wool. You know this because the stone is on your side and {ask.name} is sitting up on the cold side wearing a hat.
+Many winters have passed since your wedding. The grey streak you used to see above {ask.his} ear has spread across most of {ask.his} head. Tonight there is a fresh cut in the brim of the hat where a needle has gone wrong.
+"Do you remember when we used to sit up talking because morning came too soon?" {ask.he} asks. "I have been awake beside you for weeks. I miss you."
+  * Ask what happens while you sleep   (roll: stat: WIS, dc: 12)
+    goes well: You leave a little room after the question. {ask.name} twists the hat round until the cut sits above {ask.his} nose. "I practise telling you I am lonely. By morning I can only ask where the bucket is." You hear what the long nights have cost your spouse.
+      -> effects: people: [id: ask, bond: 8], next: lamp
+    goes wrong: You ask whether the roof creaks again. {ask.name} pulls the hat lower and gets out of bed. "I am going out to sit where you first looked at me." You follow with a blanket. Your spouse needs a change of place before the talk can continue.
+      -> effects: people: [id: ask, bond: -3], next: snow
+  * Get up and clear a path to the old net rail   (roll: stat: STR, dc: 12)
+    goes well: You push the door open against the drift and clear a narrow way to the rail. {ask.name} follows with a blanket and the old stools. Snow fills the marks on the seats. You have made a place to sit together where the courtship began.
+      -> effects: xp: 15, next: snow
+    goes wrong: The snow lets the door open just far enough to put out the nearest flame. {ask.name} pulls it shut. "There you go. A job to do before you answer." The only light left falls on the bed. You have to talk here in the quiet room.
+      -> effects: people: [id: ask, bond: -3], next: lamp
+  * Take the keys from the hook you chose together   (req: flags: [shared_keys])
+    then: You bring the ring to the bed and lay it on the blanket. The hook has worn a deep groove into the iron. {ask.name} fits a thumb into it. "We shared every job. When did we stop sharing the good hours?" You have found where to begin.
+      -> effects: people: [id: ask, bond: 8], next: lamp
+  * Ask for the blanket and a walk in the snow
+    then: {ask.name} gets up in the hat and finds a pair of dry socks for each of you. Outside the wind has dropped. You follow the old track towards the drying rail. For the first time in weeks you are both awake under the same sky.
+      -> effects: people: [id: ask, bond: 6], next: snow
+  * Offer a second wedding dance without the noise   (req: flags: [dancing_keys])
+    then: You shake the ring of keys to the old beat. {ask.name} laughs for the first time tonight. "Outside, then. The floor in here has had enough." You dance down the snowy path together. By the time you reach the old rail you remember every step.
+      -> effects: people: [id: ask, bond: 6], next: snow
+
+[step lamp] 
+{ask.name} pulls a small bag out from under the bed. Inside are the first courting gifts, a broken needle and a folded piece of wool. "I thought we could begin again. I am a little frightened you might say no."
+  * Remember the order of the old courting gifts   (roll: stat: HIS, dc: 12)
+    goes well: You offer each gift back in the order it came to you. {ask.name} asks you to stay close tonight. You say yes and kiss until the light goes out. In the morning the warm stone lies cold on the floor. You have begun courting your spouse again.
+      -> effects: romance: ask, intimacy: ask, flags: [ask_renewed; the_warm_side_done], people: [id: ask, bond: 15]
+    goes wrong: You put the broken needle first. {ask.name} tells you it broke on the day you had your worst quarrel. The gifts go back into the bag. You spend the night talking across the blanket about a hurt that neither of you had put to rest.
+      -> effects: flags: [ask_old_hurt; the_warm_side_done], people: [id: ask, bond: -4]
+  * Notice what is folded in the wool   (roll: stat: PER, dc: 12)
+    goes well: Inside lies a little strip of wood covered in tiny marks for the days you spent apart last summer. You ask to hold {ask.him} and hear a quiet yes. {ask.name} rests against you until dawn. You agree to spend the next fishing season together.
+      -> effects: romance: ask, flags: [ask_letter; the_warm_side_done], people: [id: ask, bond: 12]
+    goes wrong: You smooth the wool and set it aside without opening it. {ask.name} puts it back in the bag and asks to sleep alone tonight. You make a bed by the fire. Your spouse keeps a private sorrow and you give {ask.him} the space to carry it.
+      -> effects: flags: [ask_space; the_warm_side_done], people: [id: ask, bond: -3]
+  * Say you want a different kind of closeness now
+    then: {ask.name} takes off the hat. "I would like you to brush my hair. I miss that more than I can say." You work the comb gently through the long grey strands. Your spouse falls asleep against your shoulder. You find a way to be close without making love.
+      -> effects: romance: ask, flags: [ask_quiet; the_warm_side_done], people: [id: ask, bond: 10]
+  * Say the marriage no longer feels right
+    then: {ask.name} puts the gifts beside you. The hat comes off at last and the tears come with it. You both stay at the table until the morning fire catches. You agree to live apart through spring before speaking to your kin about ending the marriage.
+      -> effects: flags: [ask_apart; the_warm_side_done], people: [id: ask, bond: -12]
+
+[step snow] 
+At the old rail {ask.name} sits with both feet on a stool. "I used to come out here to think of something clever to say to you. All I ever came up with was a chair."
+  * Stay wrapped together until the stars fade   (roll: stat: CON, dc: 12)
+    goes well: You offer the warm end of the blanket. {ask.name} moves close with a happy sigh. You ask for a kiss and the answer comes softly against your cheek. Dawn finds you sharing the same stool. You have spent a whole night together without speaking of work.
+      -> effects: romance: ask, flags: [ask_stars; the_warm_side_done], people: [id: ask, bond: 15]
+    goes wrong: The cold gets through the blanket before the talk can start. {ask.name} marches you both home and puts the stone back by the fire. "Next time, summer." You spend the rest of the night on separate benches waiting for your clothes to dry.
+      -> effects: flags: [ask_cold; the_warm_side_done], people: [id: ask, bond: -2]
+  * Make a riddle whose answer is the old stool   (roll: stat: INT, dc: 12)
+    goes well: You ask what has more legs than a lover and stays where you leave it. "A very faithful flea," says {ask.name} at once. You both laugh until {ask.he} asks to kiss you. You say yes. Your old game of foolish riddles begins again tonight.
+      -> effects: romance: ask, flags: [ask_laugh; the_warm_side_done], people: [id: ask, bond: 12]
+    goes wrong: The answer sounds too much like a joke about growing old alone. {ask.name} tries to laugh and starts crying instead. You put the riddle aside and listen until the snow begins again. Your spouse finally tells you how much the long silences hurt.
+      -> effects: flags: [ask_tears; the_warm_side_done], people: [id: ask, bond: -3]
+  * Ask for a new courting stool
+    then: {ask.name} taps the empty place beside {ask.him}. "I have a better idea." You sit together and {ask.he} asks before slipping an arm round your shoulders. In the morning you carry a wide plank out to the rail. You start building a bench made for both of you.
+      -> effects: flags: [ask_new_stool; the_warm_side_done], romance: ask, people: [id: ask, bond: 14]
+
+=== END OF FILE love-4.txt

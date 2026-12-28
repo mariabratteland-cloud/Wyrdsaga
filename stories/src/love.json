@@ -1,0 +1,5019 @@
+{
+ "pack": "love",
+ "version": 1,
+ "scenes": [
+  {
+   "id": "blue_ears",
+   "title": "Blue Ears",
+   "adult": true,
+   "where": [
+    "market"
+   ],
+   "season": [
+    "spring"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "blue_ears_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "rim",
+     "gender": "match",
+     "age": 39,
+     "being": "human",
+     "role": "Market dyer. Speaks in questions with very long pauses.",
+     "wish": "Be seen in public with someone dear.",
+     "flaw": "Hides hurt behind jokes.",
+     "names": {
+      "woman": "Rimdis",
+      "man": "Rimulf"
+     }
+    }
+   ],
+   "steps": {
+    "dye": {
+     "text": "Rain drives you under the awning of a cloth stall at the edge of the spring market. A broad person with a gap between the front teeth is tying up a bale of blue wool. The tips of both ears are blue too.\n\n\"Before you ask,\" says {rim.name}, \"the vat is deeper than it looks.\"\n\nA drop of rain slides off the awning onto {rim.his} nose. {rim.He} makes no move to wipe it away. Instead {rim.he} gives you a long look across the wool.\n\n\"Do you come here often? Take your time. I have been trying to ask you that since the ground was hard.\"",
+     "choices": [
+      {
+       "t": "Follow {rim.his} glance",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Your eyes meet in the bright side of a brass bowl. Behind you the rain has stopped. {rim.name} reaches up and shakes a little more water off the roof. \"Terrible weather,\" {rim.he} says. {rim.He} wants you to stay under the awning a little longer.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "awning"
+       },
+       "lose": {
+        "text": "You turn to see who stands behind you and step straight out into the lane. A trader across the way calls out that the answer is taking rather long. {rim.name} comes out laughing. Your neighbours have heard the question too.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "lane"
+       }
+      },
+      {
+       "t": "Answer with a riddle",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask what comes to market empty and goes home full without buying a thing. \"My ears,\" says {rim.name} after a long pause. \"If you walk with me and tell me everything.\" {rim.He} offers you a walk through the busy lane.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "lane"
+       },
+       "lose": {
+        "text": "The answer slips into the question before you can stop it. {rim.name} waits a little while in case more is coming. \"I can forget that if you can forget the ears.\" You have a chance to start again in private.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "awning"
+       }
+      },
+      {
+       "t": "Say you have time until the next shower",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The dyer gives the sky a careful look. \"Wind from the west. Best make good use of it.\" {rim.He} lets the front of the awning down and pulls up a stool. You have a quiet place to talk out of the wind.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "awning"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask whether the blue wool weighs what the trader claims",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "fair_weights"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "{rim.name} brings out a pair of scales. \"I saw you catch that cloth seller with the hollow weight. I hoped you would come over and catch me too.\" {rim.He} puts a flower on the pan. You have an open invitation to flirt by the scales.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "awning"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "awning": {
+     "text": "{rim.name} sets a scrap of blue wool on your knee. \"I make this colour for people who can pay. I keep the ends for people I like.\" A whole basket of ends stands by {rim.his} foot.",
+     "choices": [
+      {
+       "t": "Ask how long the basket took to fill",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The oldest scraps are faded almost white. \"Since I first saw you,\" {rim.he} says. You offer your hand. {rim.He} takes it and rubs a blue thumb over your palm. You agree to meet at the dye house after the next market.",
+        "effects": {
+         "romance": "rim",
+         "flags": [
+          "rim_invited",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You ask too lightly. \"A great many sweethearts. All very short,\" says {rim.name}. {rim.He} puts the scrap back with the others and lifts the awning. You leave with an invitation to buy wool at the usual price next time. The little basket stays firmly shut.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "rim_shy",
+          "blue_ears_done"
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Braid a pair of wrist ties",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You twist the scraps into matching cords. {rim.name} holds out a wrist and ties yours in turn. \"May I kiss you?\" You say yes and {rim.his} lips brush yours, warm and quick. You arrange a meeting at the dye house.",
+        "effects": {
+         "romance": "rim",
+         "flags": [
+          "rim_invited",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The loose ends pull tight into a lump that looks rather like a dead mouse. {rim.name} gives it ears and puts it by the scales. \"It needs a name by morning.\" Your failed gift gives you a reason to come back as friends.",
+        "effects": {
+         "flags": [
+          "rim_knots",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say you only want friendship",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{rim.name} sits very still for a moment. \"Then you should have the good stuff.\" {rim.He} takes a length of strong grey yarn from under the stool. \"For mending socks. Friends tell you when they notice.\" You part as friends with warm work ahead.",
+        "effects": {
+         "flags": [
+          "rim_friend",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "lane": {
+     "text": "{rim.name} stops beside a stone that buyers lift to show off their strength. \"Every spring I come here to watch people make fools of themselves. Would you like company?\"",
+     "choices": [
+      {
+       "t": "Lift the stone together",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You get your hands under the stone together and stand up laughing. {rim.name} asks to stay close after you set it down. You nod and {rim.he} kisses your cheek in full view of the stalls. You agree to meet at the dye house.",
+        "effects": {
+         "flags": [
+          "rim_invited",
+          "blue_ears_done"
+         ],
+         "romance": "rim",
+         "people": [
+          {
+           "id": "rim",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The stone stays put. Your boots slide apart and {rim.name} sits down in a basket of onions. A trader declares the stone unbeaten for another spring. {rim.name} offers you a place beside {rim.him}. The market has found a new pair of fools to cheer.",
+        "effects": {
+         "renown": -2,
+         "flags": [
+          "rim_team",
+          "blue_ears_done"
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Keep a straight face through the boasting",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You listen without a smile while {rim.name} claims to have lifted the hill behind the market. At last {rim.he} breaks into helpless laughter. \"Come to the dye house. I have a smaller hill there.\" You have an invitation to see {rim.him} alone.",
+        "effects": {
+         "flags": [
+          "rim_invited",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You laugh just as a passing farmer claims the stone is lighter than last year. The farmer takes it badly and calls for witnesses. {rim.name} spends the afternoon settling the matter. Your walk ends before either of you can suggest another meeting.",
+        "effects": {
+         "flags": [
+          "rim_blush",
+          "blue_ears_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Invite {rim.him} to share a meal instead",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You find a dry bench and divide a hot onion cake. {rim.name} eats the burnt edge first. \"I was hoping you would ask. I missed breakfast practising that question.\" Before you leave you agree to meet again at the dye house.",
+        "effects": {
+         "flags": [
+          "rim_invited",
+          "blue_ears_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 9
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "dye"
+  },
+  {
+   "id": "room_for_a_chair",
+   "title": "Room for a Chair",
+   "adult": true,
+   "where": [
+    "coast"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "room_for_a_chair_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "ask",
+     "gender": "match",
+     "age": 44,
+     "being": "human",
+     "role": "Net maker. Speaks in short, careful promises.",
+     "wish": "Build a home with room for both families.",
+     "flaw": "Makes plans for others without asking.",
+     "names": {
+      "woman": "Asgerd",
+      "man": "Askel"
+     }
+    },
+    {
+     "name": "Vigla",
+     "id": "vigla",
+     "gender": "woman",
+     "age": 58,
+     "being": "human",
+     "role": "Elder cousin. Counts everything aloud.",
+     "wish": "Keep the net shed in the family.",
+     "flaw": "Assumes every visitor wants land."
+    }
+   ],
+   "steps": {
+    "nets": {
+     "text": "You find {ask.name} on the shore under a fishing net spread wide to dry. {ask.He} sits on a little stool with a bone needle in {ask.his} hand. A grey streak runs through the hair above {ask.his} ear. You have seen that streak bent over your torn nets for most of the summer.\n\nThis morning a new stool stands beside {ask.him}. Someone has cut your mark into the seat.\n\n\"I want to court you,\" says {ask.name}. \"I thought we could start sitting down.\"\n\nUp in the net shed a cousin called Vigla counts floats aloud. Vigla has counted the same row often enough to know it by heart.",
+     "choices": [
+      {
+       "t": "Ask about the custom of marked seats",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "In this bay a seat with a mark gives a worker a voice in the shed. You ask if the family knows about yours. {ask.name} turns towards the open door. \"Vigla knows. The whole bay will know by supper.\" Your courtship has a family witness.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "shed"
+       },
+       "lose": {
+        "text": "You name a custom from the wrong side of the bay. Vigla calls out that you have just claimed a seat among the people who clean fish. {ask.name} leads you down towards the tide pools. Your first answer has become a family joke.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "tide"
+       }
+      },
+      {
+       "t": "Speak clearly enough for Vigla to hear",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You say that an offer made on such a fine stool deserves a hearing. Vigla sticks her head out and invites you both inside. {ask.name} picks up the stools with a wide grin. The family welcomes you to talk about courting.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 7
+          }
+         ]
+        },
+        "next": "shed"
+       },
+       "lose": {
+        "text": "The wind carries only the word \"offer\" into the shed. Vigla calls back a price for the whole summer catch. {ask.name} turns red to the neck and heads for the water. You can discuss the offer away from the family.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "tide"
+       }
+      },
+      {
+       "t": "Take the stool down to the tide pools",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You carry the seat over the wet stones. {ask.name} follows with a bundle of net for each of you. \"I can talk better with my hands busy.\" Behind you the counting grows faint. You have the length of the beach to yourselves.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 4
+          }
+         ]
+        },
+        "next": "tide"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask about the safe channel you found for Gro",
+       "k": "exp",
+       "req": {
+        "flags": [
+         "safe_channel"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You trace the way past the sandbar with a finger in the sand. Vigla comes running out to see how Gro got through. \"A useful guest at last.\" The cousin takes your stool inside. You have a welcome at the family table.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "shed"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "shed": {
+     "text": "Vigla sets a wooden bowl between you. \"Put in what you bring to this house.\" {ask.name} lays down the net needle. \"I asked for a walk and a talk,\" {ask.he} says quietly. \"This is going fast.\"",
+     "choices": [
+      {
+       "t": "Find out what Vigla fears",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "Vigla keeps touching a bare patch on the wall where tools once hung. The last person who courted a cousin took them when the match fell through. You leave the bowl empty. Vigla gives you the yard to discuss what belongs to whom.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "You ask whether Vigla fears losing a good worker. The cousin takes it as a request for work and puts a net across your shoulders. {ask.name} bites back a reply. You must finish a task before you can speak in private.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "work"
+       }
+      },
+      {
+       "t": "Show what you can do with a loaded net",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You shoulder a wet net and carry it up the ladder to the drying rail. Vigla counts every step aloud. {ask.name} starts laughing halfway up the ladder behind you. You have earned an offer to work alongside the family this season.",
+        "effects": {
+         "renown": 2
+        },
+        "next": "work"
+       },
+       "lose": {
+        "text": "The wet net pulls you down onto the stool. A leg gives way and Vigla adds the cost to the count. {ask.name} brings the broken seat out into the yard. You have a little time together while the family finishes laughing.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "yard"
+       }
+      },
+      {
+       "t": "Tell Vigla your answer belongs to {ask.name}",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigla looks into the empty bowl. \"A modest catch.\" {ask.name} takes the needle back and holds the door open for you. In the yard the smell of hot tar hangs over everything. You can give your answer without the family listening.",
+        "effects": {
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "yard"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "tide": {
+     "text": "A little crab walks over {ask.his} boot. \"Last time I sat here with someone, I promised to leave the bay. I went as far as the headland and came back. I want to stay this time.\"",
+     "choices": [
+      {
+       "t": "Look for the old path to the headland",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You spot a narrow line of bare stone above the weed. {ask.name} follows your gaze. \"Would you walk that far with me?\" The tide is still low enough to cross on foot. You can see the place where the last courtship ended.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "point"
+       },
+       "lose": {
+        "text": "You miss the narrow track and point at a sheep trail ending in deep mud. {ask.name} gathers the nets and leads you back towards the drying rail. The tide covers the lower path behind you. Your walk ends at the work yard.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "work"
+       }
+      },
+      {
+       "t": "Mend a row of holes together",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "Your fingers pass the needle back and forth through the torn edge. After a while {ask.name} stops reaching for the next loop before you finish. \"I could get used to that.\" You have found a way to work at the same pace.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "work"
+       },
+       "lose": {
+        "text": "You catch the net on the stool and open a fresh hole. {ask.name} rolls the work up with a long sigh. \"Come on. The headland is harder to break.\" Your lesson ends early and you take the path up the shore.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "point"
+       }
+      },
+      {
+       "t": "Decline the courtship and finish the work",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} sets the needle down until {ask.his} hands stop shaking. \"Thank you for telling me here. Vigla would have counted the tears.\" You finish the torn edge in quiet company. {ask.He} takes back the marked stool and keeps you as a customer.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 5
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "yard": {
+     "text": "{ask.name} leans against the warm wall. \"Vigla wants a worker. I want someone who comes looking for me when the work is done. What would you come for?\"",
+     "choices": [
+      {
+       "t": "Tell {ask.him} exactly what first caught your eye",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You describe the grey streak and the way it lifts when {ask.he} looks up. \"All summer I tried to smooth it down.\" {ask.He} asks for a kiss. You agree and kiss beside the open door. You and {ask.name} begin a courtship as lovers.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your praise of those strong hands sounds very like a list of useful tools. {ask.name} holds them up and looks at the palms. \"I have work enough.\" {ask.He} goes back inside alone. Your chance to court {ask.him} ends at the shed door.",
+        "effects": {
+         "flags": [
+          "ask_pride",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Wait through the long silence without filling it",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "A whole net dries on the rail before {ask.name} speaks again. \"I can stand a silence like that.\" You hold out your hand and {ask.he} takes it with a little sigh. You agree to be lovers and keep your work separate.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The heat drives you into the shade before an answer comes. {ask.name} takes the move for a farewell and calls Vigla out to help with the floats. You lose the quiet moment. The offer stays open but you leave without an agreement.",
+        "effects": {
+         "flags": [
+          "ask_wait",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say you want a share of the work alone",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} looks away towards the floats. \"Then I will give you the same wage as anyone else.\" Vigla comes out with a bowl of hot fish for the new hand. You gain a place in the shed as a worker and nothing more.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "ask_work",
+          "room_for_a_chair_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "work": {
+     "text": "At the rail {ask.name} offers you a choice of tools. \"If we work together I will try to keep my hands on the net.\" A smile gets through. \"Some days I may need reminding.\"",
+     "choices": [
+      {
+       "t": "Plan a fair division of the catch",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You divide the work by days at sea and days ashore. {ask.name} adds a day with both needles put away. You accept and {ask.he} kisses your open palm with your leave. You begin a courtship with time set aside for each other.",
+        "effects": {
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your shares leave nothing for replacing old nets. Vigla spots the gap before you finish and takes the tools back. {ask.name} stays to argue while you wait outside. The family refuses the bargain and the offer of courtship goes unanswered.",
+        "effects": {
+         "flags": [
+          "ask_business",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Offer a small courting gift in the local way",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tie a loose knot in a scrap of red cord and offer the ends. {ask.name} draws it tight and ties it round {ask.his} wrist. \"Yes. Even on working days.\" You share a gentle kiss and leave the shore as lovers.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You offer the knot used between fishing partners. {ask.name} shows you the difference with a rueful smile. \"Perhaps we should see how we do in a boat first.\" {ask.He} invites you out at dawn. You have a fishing partner for now.",
+        "effects": {
+         "flags": [
+          "ask_friend",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Leave the tools and ask for a walk as lovers",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} sets every tool down with great care. \"I was hoping we could start today.\" You walk along the beach with your fingers linked until the lamps come out in the houses. Your courtship begins with a whole evening away from work.",
+        "effects": {
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "point": {
+     "text": "From the headland you can see every roof in the bay. {ask.name} points out a little house beside the shed. \"Mine. Before you say anything, the roof leaks and the door bites.\"",
+     "choices": [
+      {
+       "t": "Scramble up to see the other side",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You climb the last ledge and offer a hand. {ask.name} joins you above a sheltered garden hidden behind the house. You ask for a kiss and hear a warm yes. By the time you climb down you have agreed to court each other.",
+        "effects": {
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The ledge crumbles and your climb sends stones down onto the path. {ask.name} steps away from the edge. \"Always a little farther. I know that road.\" {ask.He} takes the low path home. The thought of another restless lover ends the courtship here.",
+        "effects": {
+         "flags": [
+          "ask_distance",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Read {ask.his} face at the mention of home",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{ask.He} watches the little house even while talking about the door. You say that staying can take courage too. {ask.name} presses a cheek to your offered hand. You agree to be lovers without asking {ask.him} to leave the bay for you.",
+        "effects": {
+         "flags": [
+          "ask_lovers",
+          "room_for_a_chair_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You offer to repair the door. {ask.name} looks at you for a long time. \"I can do that. I was asking if you could live near it.\" The tide cuts the walk short. You go home with the question still between you.",
+        "effects": {
+         "flags": [
+          "ask_wait",
+          "room_for_a_chair_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Admit you cannot promise to stay",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} nods at the far shore. \"I wish I had said that much back then.\" On the walk down {ask.he} points out every patch of loose stone. You return the little stool at the shed. You part with no promises to break.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "room_for_a_chair_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "nets"
+  },
+  {
+   "id": "a_missing_beat",
+   "title": "A Missing Beat",
+   "adult": true,
+   "where": [
+    "hall"
+   ],
+   "season": [
+    "autumn"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "a_missing_beat_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "lind",
+     "gender": "match",
+     "age": 32,
+     "being": "human",
+     "role": "Drummer. Speaks to the beat, even in a quarrel.",
+     "wish": "Find a partner who stays after the music.",
+     "flaw": "Reads too much into a glance.",
+     "names": {
+      "woman": "Lindis",
+      "man": "Lindar"
+     }
+    }
+   ],
+   "steps": {
+    "ring": {
+     "text": "Every time the dancers turn, the drum misses a beat. You can see the trouble from the end of the bench. The drummer looks at you just before it happens.\n\n{lind.name} has a crooked nose and the best coat in the hall. There is a fresh patch of soup on the front. {lind.He} has been trying to hide it under the drum for most of the evening.\n\nAt last {lind.he} puts the drum down and walks across the open floor. The dancers keep turning to the sound of their own boots.\n\n\"Will you dance with me? I seem to have lost the use of my hands.\"",
+     "choices": [
+      {
+       "t": "Join the ring on the turn",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You catch the step between a stamp and a turn. {lind.name} slips into the space beside you. A row of shoulders closes behind you and the whole floor begins to shake. You and {lind.name} have the middle of the ring to yourselves.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "ringdance"
+       },
+       "lose": {
+        "text": "You turn the wrong way and the ring folds round you. {lind.name} helps untangle a long sleeve from a belt buckle. By the time you are free the dancers have closed ranks. You end up beside the abandoned drum together.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "bench"
+       }
+      },
+      {
+       "t": "Find the beat hidden in the steps",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "The boots fall in a pattern that leaves a space just where the drummer stopped. You tap it out on the bench. {lind.name} sits beside you with a look of pure delight. You have discovered a tune you can play together.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "bench"
+       },
+       "lose": {
+        "text": "You start to clap too early. The nearest dancers take it as a call to change places. {lind.name} gives a short yelp as the crowd sweeps you both along. You have to learn the dance in the middle of the ring.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "ringdance"
+       }
+      },
+      {
+       "t": "Ask for a slow dance away from the crowd",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{lind.name} looks down at the patch of soup. \"Good. It was beginning to spread.\" {lind.He} leads you to the far door where the boards are smooth and the music comes through the wall. You have space for a slower dance outside.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "door"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "ringdance": {
+     "text": "The ring turns faster. {lind.name} laughs so hard that tears run down {lind.his} cheeks. \"I have played for them for years. I had no idea I was this cruel.\"",
+     "choices": [
+      {
+       "t": "Keep dancing until the ring breaks",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 15
+       },
+       "win": {
+        "text": "The last pair gives up and drops onto a bench. {lind.name} holds both hands out to you. \"Stay with me after the music?\" You say yes and share a breathless kiss while the floor still shakes. You leave the dance as lovers.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your breath runs short before the next turn. A dancer calls for a stool and another calls for a cart. {lind.name} leads you out through the far door to cool off. You lose the floor but gain a little privacy.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "door"
+       }
+      },
+      {
+       "t": "Lift {lind.him} through the last turn with permission",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "{lind.name} gives you a firm nod and jumps on the beat. You turn together above a roar of boots. Back on the boards {lind.he} asks for a kiss and you agree. The whole hall sees the beginning of your love affair.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The heavy coat catches on your belt. You both come down sitting and the soup leaves a mark on your shirt too. {lind.name} gets up without laughing this time. You go outside together to free the buckle away from watching eyes.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "door"
+       }
+      },
+      {
+       "t": "Bow and let another partner take your place",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You bow low enough to make {lind.name} grin again. A waiting dancer steps into your place and takes up the turn. When the drum starts again the beat stays steady. You and the drummer share a dance to remember as friends.",
+        "effects": {
+         "flags": [
+          "lind_dance_friend",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "bench": {
+     "text": "{lind.name} gives you a stick. \"If you take the drum I can ask someone to dance. I mean you. There is a small fault in this plan.\"",
+     "choices": [
+      {
+       "t": "Call for a dance to the sound of voices",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "The benches take up your tune. {lind.name} lays the sticks across the drum and dances with you until the singing fades. You ask to kiss {lind.him}. \"Yes. And tomorrow too, please.\" Your dance ends with a kiss and a promise to meet as lovers.",
+        "effects": {
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "romance": "lind",
+         "people": [
+          {
+           "id": "lind",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The room takes up an old rowing song. Everyone sits down to pull at imaginary oars. {lind.name} stares at the seated crew and starts beating time. Your dance has become a fine voyage. You finish the evening playing music together instead.",
+        "effects": {
+         "renown": -2,
+         "flags": [
+          "lind_duet",
+          "a_missing_beat_done"
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Recall a dance done sitting down",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You show {lind.him} the old hand dance from the islands. Palms meet and part until {lind.he} asks if yours might stay a little longer. You lace your fingers together and talk quietly. Before the hall empties you agree to become lovers.",
+        "effects": {
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "romance": "lind",
+         "people": [
+          {
+           "id": "lind",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You remember the pattern used to teach counting at a loom. {lind.name} follows along until you reach the part about missing threads. \"I have learnt a trade tonight.\" {lind.He} offers you a lesson in drumming in return. You gain a teacher and a friend.",
+        "effects": {
+         "flags": [
+          "lind_teacher",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Play while {lind.he} dances with the others",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You strike the drum and {lind.name} walks into the ring without a partner. Soon the dancers follow every turn of that fine coat. When the music ends {lind.he} bows to you alone. You give the drummer a whole dance without having to keep time.",
+        "effects": {
+         "flags": [
+          "lind_free",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "door": {
+     "text": "Outside, {lind.name} opens the coat to show a clean patch on the lining. \"I wore this to catch your eye. Did it work?\" Warm light spills through the cracks in the wall.",
+     "choices": [
+      {
+       "t": "Notice where {lind.his} eyes settle",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "{lind.His} eyes go to your mouth and back again. You ask in plain words and {lind.he} says yes before you finish asking. The kiss lasts until someone inside tries the door. You agree to meet again as lovers after the next dance.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You follow {lind.his} gaze to the soup on the fine coat and start searching for a clean cloth to offer. \"There goes my courage,\" says {lind.name} softly. {lind.He} goes inside to play. The chance for a private answer slips away.",
+        "effects": {
+         "flags": [
+          "lind_blush",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask why tonight matters so much",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{lind.name} smooths the patch over and over. \"I go home alone after every dance. I wanted someone to wait for me.\" You offer to wait and {lind.he} rests against your shoulder. You begin a courtship with a promise to walk home together.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_lovers",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The question comes out louder than you mean. A face appears in a crack in the wall. {lind.name} pulls the coat shut right up to the chin. \"Some other night.\" You give {lind.him} space and the rest of the dance passes apart.",
+        "effects": {
+         "flags": [
+          "lind_space",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say yes to a dance and nothing more",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{lind.name} nods and offers a hand at a proper distance. The dance is slow enough for you to hear a mouse moving in the thatch. When the last note dies {lind.he} bows. You go back inside with a new friend.",
+        "effects": {
+         "flags": [
+          "lind_friend",
+          "a_missing_beat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "ring"
+  },
+  {
+   "id": "before_the_boats_go",
+   "title": "Before the Boats Go",
+   "adult": true,
+   "where": [
+    "coast"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "before_the_boats_go_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "skar",
+     "gender": "match",
+     "age": 55,
+     "being": "human",
+     "role": "Boat pilot. Gives plain answers after long silences.",
+     "wish": "Enjoy closeness without giving up the sea.",
+     "flaw": "Leaves before saying goodbye.",
+     "names": {
+      "woman": "Skarna",
+      "man": "Skarvi"
+     }
+    }
+   ],
+   "steps": {
+    "quay": {
+     "text": "The last pot of hot fish has gone round the boat sheds. Down by the water a pilot called {skar.name} sits on a coil of rope sewing a loose sole back onto a shoe. {skar.His} hair is white and cut short with a knife. A long scar pulls one corner of {skar.his} mouth up even when {skar.he} looks sad.\n\n\"I sail with the morning tide,\" {skar.he} says. \"I have a bed in the loft. I would like to share it with you tonight.\"\n\nThe needle goes through the thick leather with a little pop.\n\n\"I can offer tonight. I would rather say that while we still have our shoes on.\"",
+     "choices": [
+      {
+       "t": "Ask what the morning would look like",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{skar.name} stops sewing. \"I would like to say goodbye for once. I usually get as far as the door and let the hinges do it.\" You agree to talk a little more upstairs. You both know the morning means a parting.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "loft"
+       },
+       "lose": {
+        "text": "The question sounds like a request for a longer promise. {skar.name} draws the thread tight. \"I cannot give you that.\" {skar.He} puts the invitation aside and opens a bag of wooden ships. The rest of the evening is a meeting between friends.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "shore"
+       }
+      },
+      {
+       "t": "Stay for the cold watch by the sea",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You sit through the long drop in the tide. {skar.name} tells you the names of dangerous rocks and which captains found them. By the end of the watch the shoe is whole. You have the quiet shore to yourselves until the tide turns.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "shore"
+       },
+       "lose": {
+        "text": "Your teeth begin to knock together in the middle of a very fine tale about a ship stuck in ice. {skar.name} puts the shoe on and offers a warm place by the loft fire. You go upstairs to get warm with no promise to stay.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "loft"
+       }
+      },
+      {
+       "t": "Accept the invitation for tonight",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} ties the last knot with great care. \"Good. I would have sewn my sleeve to the shoe if that took much longer.\" You climb the outside stair side by side. You have agreed to a night together and can still change your minds.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "loft"
+       },
+       "lose": null
+      },
+      {
+       "t": "Decline and offer company by the water",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} takes the answer with a nod. \"I could use a good listener. The sea has heard all my stories.\" {skar.He} moves the rope over to make room for you. The invitation is settled and the evening is yours as friends.",
+        "effects": {
+         "flags": [
+          "skar_friend"
+         ]
+        },
+        "next": "shore"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "loft": {
+     "text": "A low lamp burns on a shelf. {skar.name} puts the needle away and faces you. \"Do you still want the night with me? I do.\" The door stands open behind you.",
+     "choices": [
+      {
+       "t": "Say yes and draw the heavy door shut",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 8
+       },
+       "win": {
+        "text": "The door slides home. {skar.name} asks for a kiss and you meet {skar.him} halfway. The lamp goes out. At dawn the pilot leans close and says goodbye very carefully into your hair. You share the night and part with the tide.",
+        "effects": {
+         "romance": "skar",
+         "intimacy": "skar",
+         "flags": [
+          "skar_night",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The door comes off its track with a crash. Every head on the quay turns. You both laugh, find a private room and say yes again before the light goes out. At dawn the pilot says goodbye into your hair. By morning the whole harbour knows you spent the night together.",
+        "effects": {
+         "romance": "skar",
+         "intimacy": "skar",
+         "flags": [
+          "skar_night",
+          "skar_seen",
+          "before_the_boats_go_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Find the words sewn into the bed cover",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You spot names stitched along the hem. {skar.name} runs a finger over the smallest letters. \"My first crew. The sea took most of them.\" You ask to hear their stories instead of sharing the bed. You leave before dawn knowing the names of the lost.",
+        "effects": {
+         "flags": [
+          "skar_story",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You mistake the marks for a row of past sweethearts. {skar.name} folds the cover away. \"My crew. We lost the ship.\" The pilot asks for quiet and you go downstairs. You spend the rest of the night apart after opening an old wound.",
+        "effects": {
+         "flags": [
+          "skar_sorrow",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask for a kiss and leave before sleep",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} says yes. The kiss is slow and warm and ends with {skar.his} forehead resting against yours. \"There. I can do this part.\" {skar.He} walks down to the quay with you and says goodbye. You part with a kiss before the boats leave.",
+        "effects": {
+         "romance": "skar",
+         "flags": [
+          "skar_kiss",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say you have changed your mind",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} steps aside to give you the full width of the door. \"Thank you for coming up to tell me.\" {skar.He} lends you the lamp for the stairs and waits until you reach the quay. You leave alone on good terms.",
+        "effects": {
+         "flags": [
+          "skar_refused",
+          "before_the_boats_go_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "shore": {
+     "text": "{skar.name} spreads a sea chest lid between you. Scratched into the wood is a game of ships and islands. \"Last captain to lose a ship gets to name the rock outside this bay.\"",
+     "choices": [
+      {
+       "t": "Steer a fleet through the narrow gaps",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You leave a way out behind every ship. {skar.name} shuts the lid on a fleet stuck between islands and accepts defeat with a deep sigh. At dawn the pilot calls the rock by your name. You gain a place in the sailing directions for the bay.",
+        "effects": {
+         "flags": [
+          "skar_rock",
+          "before_the_boats_go_done"
+         ],
+         "renown": 2
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your fleet ends up in a neat row on a sandbank. {skar.name} names the rock Good Intentions and makes you repeat the warning to keep clear of it. You lose the honour of naming the rock and gain a joke you share with the pilot.",
+        "effects": {
+         "flags": [
+          "skar_shoal",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Trade a true story for the name of the rock",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell a story that gets a laugh and then a long silence. {skar.name} closes the lid. \"Keep the name. I would rather have another story.\" You talk until the crews arrive to load the boats. The pilot trusts you with a private sorrow.",
+        "effects": {
+         "flags": [
+          "skar_confidant",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your story carries across the water to a crew mending a sail. Someone calls back a much better ending. {skar.name} gives the rock to the crew for making both of you laugh. Your tale leaves the harbour in somebody else's telling.",
+        "effects": {
+         "renown": -2,
+         "flags": [
+          "skar_tale",
+          "before_the_boats_go_done"
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Pack away the game and see {skar.him} off",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You put the little ships back in their bag and carry the lid down to the boat. {skar.name} fits it onto the chest and sits there looking up at you. \"Goodbye,\" {skar.he} says at last. The pilot leaves with a friend on the shore.",
+        "effects": {
+         "flags": [
+          "skar_farewell",
+          "before_the_boats_go_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 7
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "quay"
+  },
+  {
+   "id": "no_blue_today",
+   "title": "No Blue Today",
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [
+    "any"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [
+     "rim_invited"
+    ],
+    "not_flags": [
+     "no_blue_today_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "rim",
+     "gender": "match",
+     "age": 39,
+     "being": "human",
+     "role": "Market dyer. Speaks in questions with very long pauses.",
+     "wish": "Be seen in public with someone dear.",
+     "flaw": "Hides hurt behind jokes.",
+     "names": {
+      "woman": "Rimdis",
+      "man": "Rimulf"
+     }
+    },
+    {
+     "name": "Asger",
+     "id": "asger",
+     "gender": "man",
+     "age": 46,
+     "being": "human",
+     "role": "Dyer's brother. Whispers like a man calling cattle.",
+     "wish": "Keep the family business together.",
+     "flaw": "Reads private marks on other people's goods."
+    }
+   ],
+   "steps": {
+    "gate": {
+     "text": "At the last market {rim.name} asked you to come to the dye house. Now a twist of undyed wool hangs on the gate. You know the sign. It means to come round the back where the old vats stand empty.\n\n{rim.name} waits there in a plain grey coat. For once even {rim.his} ears are clean. A little bundle stands ready beside the wall.\n\n\"I wanted an hour with you before my brother hears. Asger has found a buyer for my half of the shed. I could take the silver and go anywhere.\"\n\nA large voice whispers from inside the nearest vat. \"Has the guest arrived yet?\"",
+     "choices": [
+      {
+       "t": "Tip the vat towards the light",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You rock the empty vat until a pair of boots slides out into the light. Asger comes after the boots wearing a strip of blue cloth as a headband. {rim.name} picks up the cloth. You have caught the brother listening to a private meeting.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "brother"
+       },
+       "lose": {
+        "text": "The vat rolls back against the wall with a hollow boom. Dogs bark all along the lane. {rim.name} waves you round the corner before anyone can come out. You reach the far yard but the neighbours know somebody is visiting tonight.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "yard"
+       }
+      },
+      {
+       "t": "Recall why dyers tie white wool to a gate",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You remember what the old dyers here hang out when a family divides a workshop. The white wool tells buyers to wait. You point it out to {rim.name}. {rim.He} takes you round the wall. You know the sale can still be stopped.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "You call out the old words for the opening of a new workshop. Asger answers from the vat and a neighbour throws open a door. {rim.name} pulls the lid away with a sigh. Your quiet meeting has become a family gathering.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "brother"
+       }
+      },
+      {
+       "t": "Take the bundle and walk away together",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{rim.name} gives you the bundle with a nod. You walk past the vats while Asger whispers a loud account of the weather to himself. The bundle rattles at every step. You reach the far side of the yard without being followed.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "yard"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask if the hidden neighbours need warning too",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "hidden_path"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You call the warning Duna taught you to give before pouring out hot water. Asger climbs out of the vat with remarkable speed. {rim.name} laughs until {rim.he} has to lean on the wall. You have got the listener out into the open.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "brother"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "brother": {
+     "text": "Asger holds up a strip of blue cloth. \"I thought this was for a buyer. Then I saw the mark.\" It bears your name. {rim.name} reaches for it. Asger hands it back at once.",
+     "choices": [
+      {
+       "t": "Check the other side of the cloth",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "A different hand has sewn a price in silver on the back. Asger admits using the strip to show a buyer the colour. {rim.name} goes very quiet. The buyer has already seen your name on a private gift from the dyer.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "sale"
+       },
+       "lose": {
+        "text": "You miss a mark in the fold and ask Asger to read it aloud. Asger gives your name and the price in a voice that carries over the roofs. The neighbours now think you mean to buy the shed yourself.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "sale"
+       }
+      },
+      {
+       "t": "Ask for the private hour back",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask Asger how much a quiet hour costs in a house full of empty vats. \"More than you have,\" comes the answer. Still, the brother goes inside and shuts the door. You and {rim.name} have the yard to yourselves.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "yard"
+       },
+       "lose": {
+        "text": "Asger hears the word \"hour\" and starts shouting for the buyer to wait outside until the talk is done. Footsteps stop beyond the gate. {rim.name} folds the strip away. The buyer now expects an answer before the end of the evening.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "sale"
+       }
+      },
+      {
+       "t": "Give Asger the gate sign and send the buyer away",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Asger takes the wool down the street. {rim.name} watches until the last twist of white goes round the corner. \"I asked you here because I wanted to choose for myself.\" {rim.He} picks up the bundle and goes inside. The sale and your meeting both end tonight.",
+        "effects": {
+         "flags": [
+          "rim_delay",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "yard": {
+     "text": "{rim.name} opens the bundle. Inside are little clay pots of colour and a new pair of shoes. \"Every road I thought of ended where you were. That frightened me more than the travelling.\"",
+     "choices": [
+      {
+       "t": "Ask what {rim.he} would choose alone",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{rim.name} takes a long time over the laces of the new shoes. \"The coast. There is a blue there I have never managed to make.\" {rim.He} lifts a pot to the moon. You know where the dyer wants to go for {rim.his} own sake.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "road"
+       },
+       "lose": {
+        "text": "{rim.name} hears the word \"alone\" and starts putting the pots away. \"I was getting rather good at that.\" {rim.He} carries the bundle down to the wash room. You have a chance to explain yourself before the last work is done.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "vat"
+       }
+      },
+      {
+       "t": "Help {rim.him} carry the pots over the wall",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You pass the pots over the stones and set them down on the grass beyond the gate. {rim.name} climbs after them with both shoes under an arm. A cart waits on the road. You have slipped out of the yard without waking the neighbours.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "road"
+       },
+       "lose": {
+        "text": "A clay pot taps the wall and the bottom drops out. Blue runs all over the new shoes. {rim.name} gathers up the pieces and walks towards the wash vat. The journey has to wait while you clean the dye off the leather.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "vat"
+       }
+      },
+      {
+       "t": "Stay to see the last batch of blue",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You set the bundle beside the wall again. {rim.name} leads you down a narrow stair to a stone room where a vat still holds the last of the summer dye. There is a bench beside it. You have a private place for a farewell.",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "vat"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "sale": {
+     "text": "The buyer waits outside. Asger puts a bag of silver on the wall. {rim.name} says, \"If I sell, I leave tonight. Will you tell me what you want before I answer?\"",
+     "choices": [
+      {
+       "t": "Offer to walk the first mile together",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "{rim.name} takes the bag and puts the keys into Asger's hand. At the first bend {rim.he} asks for a kiss and you say yes. You walk on until the road divides. The dyer leaves the village with a promise to visit you again.",
+        "effects": {
+         "flags": [
+          "rim_road",
+          "no_blue_today_done"
+         ],
+         "romance": "rim",
+         "people": [
+          {
+           "id": "rim",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Asger starts telling the buyer that you mean to take the whole family away. {rim.name} shouts over the noise for everyone to go home. By the time the gate closes the cart has gone. You lose your last quiet walk together.",
+        "effects": {
+         "flags": [
+          "rim_goodbye",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Check the terms before {rim.he} sells",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "The price covers the vats and the roof but leaves the right to use the family mark with {rim.name}. You point that out before the silver changes hands. {rim.He} laughs aloud at the thought. The dyer can open a shop under the old name anywhere.",
+        "effects": {
+         "flags": [
+          "rim_shop",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You count the vats and overlook the right to the mark. Asger sees the mistake after the buyer carries the keys away. {rim.name} draws a line through the blue sign on the wall. The dyer leaves home without the family name for the new shop.",
+        "effects": {
+         "flags": [
+          "rim_loss",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -8
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Step away and let {rim.him} decide",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You go out to the street and wait beside the buyer. After a long pause {rim.name} puts the silver back in the buyer's hands. \"Come in daylight tomorrow,\" {rim.he} tells you. The dyer keeps the shed and invites you back openly.",
+        "effects": {
+         "flags": [
+          "rim_stays",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 7
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "road": {
+     "text": "{rim.name} sets a foot on the cart. \"I asked you here in secret. I would rather say goodbye where everyone can see. Will you stay until we leave?\"",
+     "choices": [
+      {
+       "t": "Wait through the cold until dawn",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "Daylight reaches the yard wall. {rim.name} offers you a blue hand and you hold it in sight of the whole waking street. A kiss follows a quiet yes from you both. The village knows you are lovers when the cart leaves.",
+        "effects": {
+         "romance": "rim",
+         "flags": [
+          "rim_open",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The cold drives you inside the gate to warm up. The driver takes a side road while you are gone. A blue hand waves above the last house as the wheels turn. You miss the public farewell the dyer had hoped for.",
+        "effects": {
+         "flags": [
+          "rim_missed",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Give the old farewell for a returning traveller",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You leave the last line of the blessing for the traveller to finish. \"And find my welcome where I left it,\" {rim.name} says. {rim.He} kisses your offered hand before climbing aboard. You promise a place beside you when the dyer comes back.",
+        "effects": {
+         "flags": [
+          "rim_return",
+          "no_blue_today_done"
+         ],
+         "romance": "rim",
+         "people": [
+          {
+           "id": "rim",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You give the farewell spoken over a boat leaving for good. {rim.name} knows the words and answers them to the end. \"Better cleanly, then.\" The driver lifts the reins. You part with no promise of a place in each other's future.",
+        "effects": {
+         "flags": [
+          "rim_parted",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say goodbye as friends in private",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{rim.name} steps down from the cart and walks with you behind the wall. \"I did hope for more. I am glad you came.\" {rim.He} gives you the smallest pot of blue. The dyer leaves with a friend to look for on the way home.",
+        "effects": {
+         "flags": [
+          "rim_friend",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "vat": {
+     "text": "Blue stains the stones around the vat. {rim.name} holds up a clean cloth. \"Last chance to put our marks together. It can mean whatever we agree it means.\"",
+     "choices": [
+      {
+       "t": "Twist the cloth into a double knot",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "The cloth comes out of the dye with your marks touching in a white circle. {rim.name} asks to keep it above the bed. You say yes and share a kiss beside the warm vat. You agree to be lovers even while the dyer travels.",
+        "effects": {
+         "romance": "rim",
+         "flags": [
+          "rim_lovers",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The knot slips and the cloth comes out entirely blue. {rim.name} holds it up to the lamp. \"A fine picture of us in a snowstorm. At night.\" You both laugh and hang it up. You leave the meaning of the meeting open.",
+        "effects": {
+         "flags": [
+          "rim_blur",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Watch for a sign of doubt",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You notice {rim.his} thumb hiding the family mark under the fold. You ask whether the cloth can wait. {rim.name} lets out a long breath. \"Please. I have chosen enough things today.\" You agree to meet again without making a promise tonight.",
+        "effects": {
+         "flags": [
+          "rim_slow",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You miss the shadow at the stair. Before the cloth goes into the vat Asger asks from above what the marks will mean. {rim.name} pulls the cloth apart down the middle. Your private choice has become a question the whole family will ask.",
+        "effects": {
+         "flags": [
+          "rim_secret",
+          "no_blue_today_done"
+         ],
+         "people": [
+          {
+           "id": "rim",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Leave the cloth plain and end the courtship",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{rim.name} folds the cloth until it fits inside a closed hand. \"I will make something useful of it in the morning.\" {rim.He} shows you the way up the dark stair and holds the lamp high. You part knowing the courtship has ended.",
+        "effects": {
+         "flags": [
+          "rim_refused",
+          "no_blue_today_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "gate"
+  },
+  {
+   "id": "the_second_coat",
+   "title": "The Second Coat",
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [
+    "winter"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [
+     "lind_lovers"
+    ],
+    "not_flags": [
+     "the_second_coat_done"
+    ],
+    "state": [
+     "lover"
+    ],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "lind",
+     "gender": "match",
+     "age": 32,
+     "being": "human",
+     "role": "Drummer. Speaks to the beat, even in a quarrel.",
+     "wish": "Find a partner who stays after the music.",
+     "flaw": "Reads too much into a glance.",
+     "names": {
+      "woman": "Lindis",
+      "man": "Lindar"
+     }
+    },
+    {
+     "name": "Vedis",
+     "id": "vedis",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Tailor and former lover. Finishes other people's sentences.",
+     "wish": "Have a last keepsake of the years on the road.",
+     "flaw": "Mistakes shared memories for shared wishes."
+    }
+   ],
+   "steps": {
+    "snow": {
+     "text": "On the way to meet your lover you pass a tailor shaking snow from a fine coat. You know the patch on the front. You were there when {lind.name} wore it to the dance. A little circle of new cloth covers the old soup mark.\n\n\"I always mend this part,\" the tailor tells you. \"Vedis. We used to travel together. We used to sleep together too.\"\n\n{lind.name} comes round the corner carrying a drum and a coat just like the one in Vedis's hands. At the sight of you {lind.he} stops short.\n\nVedis smiles. \"Did you know we used to wear a pair?\"",
+     "choices": [
+      {
+       "t": "Compare the coats",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The cloth on the second coat is new. There is still chalk along a sleeve and a pin at the neck. Vedis follows your glance and opens the shop door. You can find out who ordered a new coat to match your lover's old one.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "shop"
+       },
+       "lose": {
+        "text": "You reach for the new collar to check the stitching. {lind.name} pulls the coat back before you can see inside. \"Please. Give me a moment.\" Vedis gathers up the cloth. The chance to look is gone and your lover leads you down the lane.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "lane"
+       }
+      },
+      {
+       "t": "Ask {lind.name} for a quiet word",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You speak softly enough to keep the talk between you. {lind.name} leaves the drum on the step and joins you by the frozen trough. Vedis takes both coats inside. You can ask your lover about the old pair without an audience.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "lane"
+       },
+       "lose": {
+        "text": "You try to sound calm and the words come out sharp enough to stop a passing cart. Vedis waves everyone inside before the driver can hear more. {lind.name} goes in ahead of you. You have to face both old lovers together.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "shop"
+       }
+      },
+      {
+       "t": "Ask Vedis to finish the story",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vedis steps back into the shop and invites you to sit near the cutting table. {lind.name} puts the drum in the doorway and stays outside for a moment. Vedis lays the coats side by side. You will hear the tailor's account first.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "shop"
+       },
+       "lose": null
+      },
+      {
+       "t": "Take the drum and walk down the lane",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You hold out your hand for the drum. {lind.name} gives it to you and follows with both thumbs in {lind.his} belt. Vedis watches from the step until the lane turns. Your lover follows you away from the shop to talk in private.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "lane"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "shop": {
+     "text": "Vedis turns the new coat inside out. Your mark is sewn at the neck. \"A gift for you. My idea was to copy the old one.\" {lind.name} comes to the table. \"I should have told you where the pattern came from.\"",
+     "choices": [
+      {
+       "t": "Work out what the cloth cost",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You count the fine panels and see where {lind.name} has given up a season of new drum skins for the coat. You thank {lind.him} and ask for a hug. {lind.He} wraps the coat round you both. You accept the gift and the story behind it.",
+        "effects": {
+         "flags": [
+          "lind_gift",
+          "the_second_coat_done"
+         ],
+         "romance": "lind",
+         "people": [
+          {
+           "id": "lind",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You count too little and offer to pay Vedis on the spot. The tailor names a price that takes the smile off {lind.his} face. {lind.name} admits the last payment is still due. Your lover has to play for Vedis all winter to clear the debt.",
+        "effects": {
+         "flags": [
+          "lind_debt",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask Vedis what the old pattern means",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "Vedis strokes the old sleeve. \"I thought if I saw us walking away together again I might stop missing it.\" {lind.name} asks you to choose a different cut. You pick a short coat with room to move. Vedis starts a new pattern for you.",
+        "effects": {
+         "flags": [
+          "lind_new_pattern",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your question brings a quick answer from Vedis. \"It means I still love the person who wore it.\" {lind.name} puts the coat down and walks outside. The tailor offers to send the work on. Your lover ends a long friendship with Vedis today.",
+        "effects": {
+         "flags": [
+          "lind_rift",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -6
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Refuse the coat but invite Vedis to supper",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vedis takes your mark out with a small knife. At supper the old travellers tell the story of the soup from different ends of the table. {lind.name} saves you the place beside the drum. You keep the friendship without wearing the old lovers' pattern.",
+        "effects": {
+         "flags": [
+          "lind_honest",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "lane": {
+     "text": "{lind.name} leans against a post. \"I saw you smiling at Vedis. Then I thought how easily you might leave together. I hated you both for the length of that street.\" {lind.He} looks down. \"There. Now you know.\"",
+     "choices": [
+      {
+       "t": "Keep the drum steady in the rising wind",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "A gust catches the wide skin. You hold the frame against the post and {lind.name} catches the flying strap. The drum gives a deep note between you. {lind.He} starts to laugh at the noise. The anger eases enough for a longer talk.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "walk"
+       },
+       "lose": {
+        "text": "The drum spins out of your hands and rolls down the road. {lind.name} runs after it and finds a split in the rim. You carry the broken frame together. Your lover has lost the use of the drum for the coming feast.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "walk"
+       }
+      },
+      {
+       "t": "Tell the old tale of the jealous seal hunter",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell how the hunter followed a stranger's tracks around an island until the tide showed the same hole in both boots. {lind.name} looks down at {lind.his} own feet. \"I know where this ends.\" Your lover can laugh at the fear now.",
+        "effects": {
+         "people": [
+          {
+           "id": "lind",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "walk"
+       },
+       "lose": {
+        "text": "You remember too late that the hunter ends the tale alone. {lind.name} listens to the last word and takes the drum back. \"If that is a warning, I heard it.\" You spend the winter feast apart after a quarrel in the lane.",
+        "effects": {
+         "flags": [
+          "lind_quarrel",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -10
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say you will not stay with someone who distrusts you",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{lind.name} opens {lind.his} mouth and then shuts it again. \"I heard you. I will send your things home.\" {lind.He} takes the drum and stands by the post as you go. Your love affair ends on the far side of the tailor's shop.",
+        "effects": {
+         "flags": [
+          "lind_ended",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "walk": {
+     "text": "You reach a stretch of clean snow. {lind.name} sets the drum down. \"When I am away playing, what can we promise each other? I cannot ask you to sit indoors all winter.\"",
+     "choices": [
+      {
+       "t": "Draw your journeys side by side in the snow",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "With the tip of a stick you draw a path that crosses the winter route at every market. {lind.name} adds a little drum where the paths meet. You kiss at {lind.his} invitation beside the last mark. You agree to meet throughout the winter.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_visits",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The stick slips through the crust and spoils the line of the road. {lind.name} tries to draw it again from memory and stops halfway. Neither of you knows where the crew will play. You face the winter without a fixed place to meet.",
+        "effects": {
+         "flags": [
+          "lind_apart",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Walk until you can speak without shouting over the wind",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "Beyond the last house the wind drops. You tell {lind.him} how it sounded to hear Vedis speak of their bed. {lind.name} asks to hold you and you agree. You promise to tell each other about old loves before someone else does it for you.",
+        "effects": {
+         "romance": "lind",
+         "flags": [
+          "lind_trust",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The wind goes straight through your clothes and drives you back to the village. {lind.name} takes shelter in the shop while you wait beside the hearth next door. The crew leaves before the storm passes. Your lover goes away with the quarrel still open.",
+        "effects": {
+         "flags": [
+          "lind_silence",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Promise honesty and ask for the same",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{lind.name} considers the words for a while. \"I can do that. I ordered you a coat and let Vedis choose the pattern. I am already sorry about the pattern.\" You hear the rest on the walk home. You both agree to speak plainly about jealousy.",
+        "effects": {
+         "flags": [
+          "lind_trust",
+          "the_second_coat_done"
+         ],
+         "people": [
+          {
+           "id": "lind",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "snow"
+  },
+  {
+   "id": "a_kind_no",
+   "title": "A Kind No",
+   "adult": true,
+   "where": [
+    "coast"
+   ],
+   "season": [
+    "autumn"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [
+     "before_the_boats_go_done"
+    ],
+    "not_flags": [
+     "a_kind_no_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "skar",
+     "gender": "match",
+     "age": 55,
+     "being": "human",
+     "role": "Boat pilot. Gives plain answers after long silences.",
+     "wish": "Enjoy closeness without giving up the sea.",
+     "flaw": "Leaves before saying goodbye.",
+     "names": {
+      "woman": "Skarna",
+      "man": "Skarvi"
+     }
+    }
+   ],
+   "steps": {
+    "steps": {
+     "text": "A pilot sits on the landing steps waiting for a ship to come in. {skar.name} has a piece of sailcloth over {skar.his} knees and a bag of little wooden ships at {skar.his} side. From the top step you can see a white line of foam on the outer rocks.\n\n\"Somebody told me you might want more from me than a seat on the steps,\" {skar.he} says. \"I would rather hear it from you.\"\n\n{skar.He} puts the sewing away. The bag tips over. Tiny ships slide down the wet steps towards the sea. The pilot watches them go with a look of deep regret.",
+     "choices": [
+      {
+       "t": "Catch the ships before they fall",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You spread the sailcloth across the bottom step. The little fleet comes to rest in a fold. {skar.name} picks out a boat with a green nose and gives it to you. \"I can offer friendship,\" says {skar.name}. \"Nothing more.\" The pilot invites you to play as friends.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "game"
+       },
+       "lose": {
+        "text": "The boats slide through the gap under your hands. You ask if there could be a life together as you watch them float away. {skar.name} shakes {skar.his} head. \"No. I know that much.\" You have a clear answer and a fleet drifting out to sea.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "water"
+       }
+      },
+      {
+       "t": "Ask if {skar.he} has room for a lasting love",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask without a speech. {skar.name} takes the question seriously enough to sit in silence until a gull lands beside you. \"With you? No. I want to be clear because I like you.\" The pilot gives you a kind and final answer.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "water"
+       },
+       "lose": {
+        "text": "You start with a fine speech about safe harbours and run out of words at the first reef. {skar.name} picks up a wet little boat. \"I know what you mean. I cannot be your lover.\" The pilot offers a game as friends instead.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "game"
+       }
+      },
+      {
+       "t": "Speak of your night together and ask what remains",
+       "k": "adv",
+       "req": {
+        "flags": [
+         "skar_night"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "{skar.name} touches the scar beside {skar.his} mouth. \"I remember saying goodbye into your hair. I meant the goodbye too. There will be no more nights like that for us.\" {skar.He} offers you a seat by the water. The night you shared will stand alone.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "water"
+       },
+       "lose": null
+      },
+      {
+       "t": "Say you came to ask for friendship",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} gives a little nod. \"Good. I could never offer you a life together. I can offer you a very poor fleet.\" {skar.He} picks up the boats that caught against the posts. You both agree to leave love out of the meeting.",
+        "effects": {
+         "flags": [
+          "skar_friend"
+         ]
+        },
+        "next": "game"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "game": {
+     "text": "{skar.name} draws islands on the cloth. \"I used to play this with someone who wanted me to stay. I kept saying perhaps. That little word cost us years.\"",
+     "choices": [
+      {
+       "t": "Find the harbour with room for both fleets",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You turn the cloth sideways and bring both fleets in behind the same island. {skar.name} looks at the safe harbour and shakes {skar.his} head. \"All these years I have been sinking perfectly good boats.\" The pilot gives you the game to teach other travellers.",
+        "effects": {
+         "flags": [
+          "skar_port",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your ships block the narrow entrance. The tide takes the last boat off the step while you try to make room. {skar.name} calls it a proper sea burial and packs up the pieces. You lose the game and gain an invitation to play again next autumn.",
+        "effects": {
+         "flags": [
+          "skar_loss",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask which boat belonged to the old friend",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The pilot touches a plain boat with a crooked mast. \"We still play when I come home. Sometimes we even finish.\" {skar.He} asks if you will join them next time. You gain a place at a table where an old love became a friendship.",
+        "effects": {
+         "flags": [
+          "skar_memory",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You point to the finest boat. {skar.name} folds the cloth over it and puts the whole fleet away. \"I would like to keep something of that time for myself.\" You change the subject. The pilot keeps the old friend's name and story private.",
+        "effects": {
+         "flags": [
+          "skar_private",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Give back the boats and leave quietly",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You gather the wet boats in the bag and pull the cord tight. {skar.name} accepts it with both hands. \"Thank you for hearing me the first time.\" The ship outside turns towards the landing. You part in peace before the crew arrives.",
+        "effects": {
+         "flags": [
+          "skar_part",
+          "a_kind_no_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "water": {
+     "text": "{skar.name} points to a line of white birds beyond the rocks. \"When I am away I miss this place so badly I taste the mud. When I am here I count the days until I leave.\"",
+     "choices": [
+      {
+       "t": "Stay against the spray to watch the ship come in",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You sit beside the pilot through the spray until the sail comes down. Neither of you has to say anything useful. As the crew throws the line {skar.name} hands you the dry end of the cloth. You find you can share a comfortable silence as friends.",
+        "effects": {
+         "flags": [
+          "skar_watch",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "A wave climbs the steps and leaves you soaked to the waist. You have to get up before the ship comes in. {skar.name} calls after you that the upper path is dry. The cold cuts short your chance to talk about staying friends.",
+        "effects": {
+         "flags": [
+          "skar_early",
+          "a_kind_no_done"
+         ],
+         "people": [
+          {
+           "id": "skar",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Help bring the heavy boat alongside",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "The wet rope strains against your shoulder. {skar.name} calls the pull and you bring the hull in close enough for the crew to step ashore. The pilot tells them exactly who took the weight. The crew offers you paid work on the next crossing.",
+        "effects": {
+         "flags": [
+          "skar_crew",
+          "a_kind_no_done"
+         ],
+         "renown": 3
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The rope slips and the hull knocks a basket of fish into the water. The crew calls out a price for every fish that swims away. {skar.name} hands you a lighter line. You lose the heavy work but find a place helping passengers ashore.",
+        "effects": {
+         "renown": -2,
+         "flags": [
+          "skar_second",
+          "a_kind_no_done"
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Thank {skar.him} for a clear answer and go",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{skar.name} gets up when you do. \"I was afraid I would say perhaps again.\" You wish the pilot a safe voyage and walk up the landing steps. Behind you the first rope hits the boards. You leave knowing neither of you owes the other a promise.",
+        "effects": {
+         "flags": [
+          "skar_closed",
+          "a_kind_no_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "steps"
+  },
+  {
+   "id": "the_empty_hook",
+   "title": "The Empty Hook",
+   "adult": true,
+   "where": [
+    "farm"
+   ],
+   "season": [
+    "spring"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [
+     "ask_lovers"
+    ],
+    "not_flags": [
+     "the_empty_hook_done"
+    ],
+    "state": [
+     "lover"
+    ],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "ask",
+     "gender": "match",
+     "age": 44,
+     "being": "human",
+     "role": "Net maker. Speaks in short, careful promises.",
+     "wish": "Build a home with room for both families.",
+     "flaw": "Makes plans for others without asking.",
+     "names": {
+      "woman": "Asgerd",
+      "man": "Askel"
+     }
+    },
+    {
+     "name": "Vigla",
+     "id": "vigla",
+     "gender": "woman",
+     "age": 58,
+     "being": "human",
+     "role": "Elder cousin. Counts everything aloud.",
+     "wish": "Keep the net shed in the family.",
+     "flaw": "Assumes every visitor wants land."
+    },
+    {
+     "name": "Ketil",
+     "id": "ketil",
+     "gender": "man",
+     "age": 52,
+     "being": "human",
+     "role": "Speaker for your kin. Quotes an old family saying.",
+     "wish": "Secure a fair share of land for you.",
+     "flaw": "Offers property that belongs to others."
+    }
+   ],
+   "steps": {
+    "hook": {
+     "text": "Your lover has taken the old nets down from the kitchen wall. A new iron hook stands empty between the door and the hearth. {ask.name} looks at it every time someone moves.\n\nVigla has come to speak for the family from the bay. Ketil sits beside you to speak for your kin. They have brought silver, cloth and a remarkable number of opinions about cows.\n\n{ask.name} leans close enough to whisper. \"I asked them here to talk about marriage. I meant to ask you first. Then Vigla arrived early. In spring, apparently, early means yesterday.\"\n\nOutside a cow puts a long wet nose through the open door.",
+     "choices": [
+      {
+       "t": "Ask the families to give you room",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell both speakers that the cow has a better claim to a seat than anyone who arrived before the invitation. Ketil laughs and leads Vigla outside to inspect the animal. You can talk to your lover alone before any terms are set.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "private"
+       },
+       "lose": {
+        "text": "Ketil thinks the joke means it is time to discuss the cow. Vigla gives its age and the value of the milk before you can speak again. {ask.name} reaches across to quiet the table. The proposal will have to happen in front of your kin.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "table"
+       }
+      },
+      {
+       "t": "Identify the gift on the table",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The silver lies on folded cloth in the old way of offering a bride price. You name the gift before Vigla can count it into the household goods as well. Ketil puts a hand over the pile. The families must discuss each gift separately.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "table"
+       },
+       "lose": {
+        "text": "You mistake the silver for a wedding morning gift. Vigla starts a long account of the difference and Ketil follows the cow outside for relief. {ask.name} opens the back door for you. You escape the lesson together before the proposal begins.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "private"
+       }
+      },
+      {
+       "t": "Ask {ask.him} to walk out to the old net rail",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} takes a coat off the peg and drops it twice before getting the sleeve right. Outside the old stools stand side by side at the rail. You have a place to hear the question away from both families and the cow.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 5
+          }
+         ]
+        },
+        "next": "private"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "private": {
+     "text": "{ask.name} sits on the old stool. \"I want to marry you. I also want to stay near the bay. If those wishes ever fight, I cannot tell you which will win. Will you marry me knowing that?\"",
+     "choices": [
+      {
+       "t": "Say yes and lift the old stools onto the rail",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You say yes and lift the stools high enough for the whole yard to see your marks together. {ask.name} gives a shout of joy and asks for a kiss. You meet {ask.him} halfway. Both families know you freely want to marry each other.",
+        "effects": {
+         "flags": [
+          "ask_yes"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": "vows"
+       },
+       "lose": {
+        "text": "You say yes. A leg catches in the rail and the stools come down on the dry nets with a crack. Vigla runs out expecting a fight. {ask.name} announces the good news from the wreckage. You have agreed to marry and broken the family drying rail.",
+        "effects": {
+         "flags": [
+          "ask_yes"
+         ],
+         "renown": -1
+        },
+        "next": "vows"
+       }
+      },
+      {
+       "t": "Ask what {ask.he} fears losing",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You wait long enough for the first easy answer to pass. \"My work. I saw my mother give up the boat. By the end nobody asked what the weather meant.\" {ask.He} holds your gaze. You know what must stay free in any marriage bargain.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "terms"
+       },
+       "lose": {
+        "text": "You guess the trouble is Vigla. {ask.name} turns the stool round to face the sea. \"It worries me that you think I need someone to tell me where to live.\" You both go inside to hear the terms before giving an answer.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "terms"
+       }
+      },
+      {
+       "t": "Say no and ask to stay lovers",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} wipes {ask.his} eyes with a rough sleeve. \"Yes to that. Please tell them with me.\" You hold hands at the door and give both families the answer together. The silver goes back into the bags. You stay lovers without a wedding date.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "ask_still_lovers",
+          "the_empty_hook_done"
+         ],
+         "romance": "ask"
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say no and end the courtship",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} looks out over the empty rail for a long time. \"I will tell Vigla. Will you tell Ketil?\" You take the front way back and {ask.he} stays by the water. You leave the bay with the courtship and the marriage talks both over.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "ask_ended",
+          "the_empty_hook_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "table": {
+     "text": "Ketil offers a meadow that belongs to your kin together. Vigla demands a cow as well. {ask.name} puts a palm flat on the table. \"Before anyone gives away a meadow, will you marry me? My answer is yes.\"",
+     "choices": [
+      {
+       "t": "Count what the meadow can feed",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You lay stalks of straw beside the cloth for the animals already fed on that ground. There is barely room for a hungry goose. Ketil withdraws the offer before the other owners hear. You can discuss marriage without promising someone else's hay.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "terms"
+       },
+       "lose": {
+        "text": "You leave out the winter feed. Vigla points to the barn and asks how long the cow can live on a speech. Ketil refuses to speak again until you answer for the land. Your family must settle an angry claim before any meadow changes hands.",
+        "effects": {
+         "renown": -3
+        },
+        "next": "terms"
+       }
+      },
+      {
+       "t": "Say yes and hold your ground through the long speeches",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You say yes to {ask.name} and stay beside {ask.him} until both speakers run out of breath. \"You heard us,\" {ask.he} says into the quiet. \"Start with that.\" The cow starts chewing the table cloth. Both families accept your choice before setting a price.",
+        "effects": {
+         "flags": [
+          "ask_yes"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "vows"
+       },
+       "lose": {
+        "text": "You say yes. Halfway through Ketil's long reply you have to step outside for air. By the time you return Vigla has told the neighbours you fainted from joy. Your agreement to marry is public and so is an embarrassing story about you.",
+        "effects": {
+         "flags": [
+          "ask_yes"
+         ],
+         "renown": -2
+        },
+        "next": "vows"
+       }
+      },
+      {
+       "t": "Refuse the proposal kindly before anyone offers more",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You give your answer to {ask.name} across the table. {ask.He} nods and asks Vigla to pack the cloth. Ketil quietly takes the cow back out into the yard. The families go home without an agreement. Your lover asks for time apart after the refusal.",
+        "effects": {
+         "flags": [
+          "ask_refused",
+          "the_empty_hook_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "terms": {
+     "text": "{ask.name} sets the net needle on the cloth. \"I want us to keep our trades and have equal use of the house. I still want to marry you. Is your answer yes?\"",
+     "choices": [
+      {
+       "t": "Say yes and put the terms into a short verse",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You give each trade a line and end the verse with a door that opens from both sides. {ask.name} repeats the words and says yes again. You kiss before the assembled kin. Both families witness your betrothal and the promise to keep your trades.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "free_trades",
+          "the_empty_hook_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You say yes but your verse gives the house to a fishing net. Ketil repeats it with delight. {ask.name} states the terms again in plain words and both families agree. You are betrothed and the bay has a new verse to sing at your expense.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "muddled_verse",
+          "the_empty_hook_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say yes and check the boundaries on the carved staff",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You answer yes and find the little mark for the landing cut beside the house. Vigla confirms you may both land boats there. {ask.name} repeats the promise before the speakers. You are betrothed with a right to use the shore together.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "shared_shore",
+          "the_empty_hook_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You say yes and accept the house mark without noticing where the landing ends. Vigla points out the fee for bringing boats ashore after the witnesses speak. {ask.name} stands by the promise to marry. You are betrothed but owe rent for the landing.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "shore_debt",
+          "the_empty_hook_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask to wait until next spring",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} puts the needle back into a leather pouch. \"I can wait. I would like a whole spring without counting cows.\" Vigla packs up the silver and Ketil shuts the door on the wet nose. You remain lovers and put off the decision for a year.",
+        "effects": {
+         "flags": [
+          "ask_wait",
+          "the_empty_hook_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 5
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "vows": {
+     "text": "The hook is for the household keys. Vigla lays out the bride price and Ketil names the goods your kin will bring. {ask.name} asks you to choose how to mark your promise before the witnesses.",
+     "choices": [
+      {
+       "t": "Weave a band from both families' wool",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "The colours cross in a firm narrow band. {ask.name} holds the ends while you hang it from the empty hook. You both repeat your yes and share a kiss beside the hearth. The families accept the gifts and witness your betrothal under the woven band.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "woven_band",
+          "the_empty_hook_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The wool parts in your hands. Vigla goes pale until {ask.name} puts a piece into each speaker's palm. \"Now both houses have a witness who can remember the colour.\" You both confirm your yes. The betrothal stands despite a bad sign that troubles Vigla.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "split_band",
+          "the_empty_hook_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask each speaker to repeat your promise exactly",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "Ketil tries to slip the meadow back into the promise. You ask Ketil to start again. At last both voices give the words you and {ask.name} chose together. Vigla counts the silver into the waiting hands. Your families witness the betrothal on your own terms.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "exact_vows",
+          "the_empty_hook_done"
+         ],
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The speakers start together and argue about who goes first. You and {ask.name} repeat your own promise over the noise. The neighbours at the open door hear every word. You are betrothed with half the village as witnesses to a family quarrel.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "loud_kin",
+          "the_empty_hook_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Hang both stool marks on the hook",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You cut the old marks into scraps of wood and hang them side by side. {ask.name} asks to kiss you before Vigla starts counting again. You say yes just in time. Both families accept the gifts and set the day for your wedding.",
+        "effects": {
+         "flags": [
+          "ask_betrothed",
+          "stool_marks",
+          "the_empty_hook_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "hook"
+  },
+  {
+   "id": "keys_at_the_belt",
+   "title": "Keys at the Belt",
+   "adult": true,
+   "where": [
+    "hall"
+   ],
+   "season": [
+    "any"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [
+     "ask_betrothed"
+    ],
+    "not_flags": [
+     "keys_at_the_belt_done"
+    ],
+    "state": [
+     "lover"
+    ],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "ask",
+     "gender": "match",
+     "age": 44,
+     "being": "human",
+     "role": "Net maker. Speaks in short, careful promises.",
+     "wish": "Build a home with room for both families.",
+     "flaw": "Makes plans for others without asking.",
+     "names": {
+      "woman": "Asgerd",
+      "man": "Askel"
+     }
+    },
+    {
+     "name": "Vigla",
+     "id": "vigla",
+     "gender": "woman",
+     "age": 58,
+     "being": "human",
+     "role": "Elder cousin. Counts the gifts aloud.",
+     "wish": "See every promise kept.",
+     "flaw": "Calls any accident a bad sign."
+    },
+    {
+     "name": "Ketil",
+     "id": "ketil",
+     "gender": "man",
+     "age": 52,
+     "being": "human",
+     "role": "Speaker for your kin. Quotes an old family saying.",
+     "wish": "Give a wedding speech people remember.",
+     "flaw": "Takes credit for the work of others."
+    }
+   ],
+   "steps": {
+    "feast": {
+     "text": "The wedding ale stands ready in the hall. Nobody has touched it yet. Vigla has counted the silver for the bride price in front of both families. Ketil has thanked the cooks for their work and himself for choosing such fine cooks.\n\nYou wait by the high seat in your best clothes. A set of iron keys rests on a length of red wool. Across the room {ask.name} bends to speak to Vigla. The old cousin shakes her head so hard that a pin falls out.\n\nYour promised love comes across the floor with the pin in {ask.his} palm.\n\n\"Before we give our answers I need you to hear something about the house.\"",
+     "choices": [
+      {
+       "t": "Notice what Vigla hides",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "A corner of carved wood sticks out of Vigla's sleeve. It bears the house mark and a long fresh cut. You ask to see it beside the wedding gifts. {ask.name} calls Ketil over. You can look at the claim in front of both families.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "gifts"
+       },
+       "lose": {
+        "text": "You look too long at the wrong sleeve. Vigla tips a handful of onion skins onto the table and asks if you want to count those too. {ask.name} takes you outside. You have lost the chance to hear the cousin's account first.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "walk"
+       }
+      },
+      {
+       "t": "Hold the heavy hall door against the wind",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You brace your shoulder against the door until {ask.name} slips through with the pin still safe in {ask.his} palm. Outside the wind carries every sound away from the hall. You can hear the truth about the house before anyone else joins you.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "walk"
+       },
+       "lose": {
+        "text": "The door blows open and sweeps Ketil's fine speech stick under a bench. Everyone turns to see why the wedding pair is leaving. {ask.name} turns back to face the room. You have to hear the news with both families listening.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "gifts"
+       }
+      },
+      {
+       "t": "Bring the broken band to Vigla",
+       "k": "adv",
+       "req": {
+        "flags": [
+         "split_band"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "Vigla takes the scrap of wool saved from your betrothal and puts it beside the piece your family kept. \"I knew something would break.\" {ask.name} asks for the carved wood as well. The cousin agrees to lay out the whole matter before the witnesses.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "gifts"
+       },
+       "lose": null
+      },
+      {
+       "t": "Call both speakers over to hear the news",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Ketil comes at once with a speech ready. Vigla takes the pin back and fixes the loose hair without looking up. {ask.name} asks them to bring the carving out into the light. You will hear the terms of the house bargain together.",
+        "next": "gifts",
+        "effects": {
+         "xp": 5
+        }
+       },
+       "lose": null
+      }
+     ]
+    },
+    "walk": {
+     "text": "In the lee of the hall {ask.name} speaks quickly. \"Vigla rents our back room to a sail maker. The rent paid for the feast. I found out this morning. I want to marry you. I am ashamed of how we paid for it.\"",
+     "choices": [
+      {
+       "t": "Ask whose shame {ask.he} is carrying",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{ask.name} opens {ask.his} hand. The pin has left a mark in the skin. \"I should have counted the cost. I liked seeing the whole village come.\" You let the silence settle. Your promised love is ready to tell the room the truth alongside you.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "promise"
+       },
+       "lose": {
+        "text": "You ask whether Vigla planned to keep the rent. {ask.name} stiffens. \"I wanted to tell you what I did. You keep asking about Vigla.\" The cook sends word that the food is cooling. The wedding must wait while you work out whether to go on.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "promise"
+       }
+      },
+      {
+       "t": "Count the weeks of rent against the feast",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You count the meat, bread and ale against what a sail maker pays for dry work space. By the time the first frost comes the debt will be clear. {ask.name} goes back in beside you. You can give the guests an end to the bargain.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "promise"
+       },
+       "lose": {
+        "text": "You forget the cost of the roof over the cooking fire. Ketil calls out the missing sum from the doorway and {ask.name} turns away. The rent may run through another winter. You have to decide whether to wait for a clear price.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "promise"
+       }
+      },
+      {
+       "t": "Put the ceremony on hold",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You send word inside that the food can come out while the family talks. Ketil carries the word down the benches and the cooks bring out steaming bowls. After the meal you return to the high seat together. You have had time to consider your answer.",
+        "effects": {
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": "promise"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "gifts": {
+     "text": "The carving gives a sail maker the back room in return for paying for the feast. Vigla points out that the front room is large. {ask.name} says, \"You promised us the whole house.\"",
+     "choices": [
+      {
+       "t": "Ask Ketil to speak for both of you",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "Ketil stands and quotes a grandmother who once made a whole farm pay for a broken promise. Vigla offers a room above the net shed to the sail maker instead. Both families agree to stand behind the offer. Your house will be yours alone.",
+        "effects": {
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "promise"
+       },
+       "lose": {
+        "text": "Ketil tells a story about a grandmother who rented out a whole field twice. The workers start shouting before the tale ends. Vigla pushes the carved wood towards them. Your speaker has lost the room and the net makers take over the talk.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "claim"
+       }
+      },
+      {
+       "t": "Read the old house mark under the cut",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "The mark below the cut belongs to the whole fishing household. You show the speakers the small line that means common use. Vigla has promised a room that belongs to many hands. The workers have a right to speak before the wedding.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "claim"
+       },
+       "lose": {
+        "text": "Ketil turns the carving the right way up. The mark you read as a boundary means a shelf for drying shoes. A laugh goes round the benches and Vigla keeps the rent. The facts are out and the choice to marry is still yours.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "promise"
+       }
+      },
+      {
+       "t": "Return the house keys to the family",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You set the keys in Vigla's open hand. {ask.name} lays the red wool on top of them. \"We asked for a home. You gave us a quarrel.\" The workers rise from the lower benches. The fate of the house now belongs to the whole gathering.",
+        "effects": {
+         "moral": {
+          "courage": 2
+         }
+        },
+        "next": "claim"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "claim": {
+     "text": "A row of net makers stands before Vigla. They offer you a small empty loft above the shore if the house goes back to the workers. {ask.name} says yes to the loft and asks if you still want a wedding.",
+     "choices": [
+      {
+       "t": "Say yes and carry the wedding chest to the loft",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You say yes and {ask.name} gives a clear yes in return. Both families hear the vows before you kiss. You lift the chest and lead the wedding guests down to the shore. You are married and the net makers have their house back.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "loft"
+       },
+       "lose": {
+        "text": "You and {ask.name} both say yes before the witnesses. The chest proves heavier than pride allows. Half the bench has to help you move it and the cook gets the best view. You reach the loft as a married pair with a very public weakness.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "renown": -2
+        },
+        "next": "loft"
+       }
+      },
+      {
+       "t": "Ask the workers for a season to think",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask for time to learn what life in the loft would mean. {ask.name} nods before the workers can answer. They offer you the space until the fishing season ends. You keep your betrothal and agree to try the loft before marrying.",
+        "effects": {
+         "flags": [
+          "ask_postponed",
+          "keys_at_the_belt_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The workers hear doubt in your voice and offer the loft to the sail maker instead. {ask.name} refuses to give a wedding answer in the middle of the shouting. The guests carry the chest back inside. You postpone the wedding without securing a home.",
+        "effects": {
+         "flags": [
+          "ask_no_house",
+          "keys_at_the_belt_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say no to marriage today",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} takes the answer in silence and then turns to the benches. \"You heard us. Eat while the bread is warm.\" Vigla sits down slowly with the keys in both hands. The workers keep their house and you leave the gathering unmarried.",
+        "effects": {
+         "flags": [
+          "ask_wedding_no",
+          "keys_at_the_belt_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -6
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "promise": {
+     "text": "{ask.name} faces you across the red wool. \"I want this marriage. Nobody here can answer for you. Do you want it too?\" Vigla puts the keys down and steps away.",
+     "choices": [
+      {
+       "t": "Say yes and tie the wedding knot",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You say yes before the witnesses and {ask.name} repeats a clear yes of {ask.his} own. Your fingers tie the red wool neatly round the ring of keys. You share a kiss to loud cheers. The wedding ale goes round the hall to mark your marriage.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": "keys"
+       },
+       "lose": {
+        "text": "You give your free yes and {ask.name} answers yes again. The knot slips and the keys land in the butter. Vigla fishes them out while Ketil calls for the wedding ale. You are married and the keys bear the marks of the feast.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "renown": -1
+        },
+        "next": "keys"
+       }
+      },
+      {
+       "t": "Say yes and speak the old words for a shared hearth",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You both say yes and name the people who gave you shelter before you had a hearth to share. Vigla quietly adds the cook. Ketil calls for the wedding ale and the guests lift their cups. The families welcome you as a married pair.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "keys"
+       },
+       "lose": {
+        "text": "You both say yes before the families. Then you ask the hearth to grant a fine crop of onions. The cook answers with a deep bow and brings out the wedding ale. Your marriage begins with a blessing meant for a kitchen garden.",
+        "effects": {
+         "flags": [
+          "ask_vows"
+         ],
+         "renown": -1
+        },
+        "next": "keys"
+       }
+      },
+      {
+       "t": "Say you cannot give a free yes today",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} lays the wool beside the keys. \"Then we stop here.\" Ketil sends the guests towards the food and leaves the high seat empty. Nobody asks you to explain yourself in front of the hall. The ceremony ends without a marriage.",
+        "effects": {
+         "flags": [
+          "ask_wedding_no",
+          "keys_at_the_belt_done"
+         ],
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give a final no and return the gifts",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} asks to speak the answer to the families with you. The words come slowly but nobody interrupts. Vigla counts the gifts back into their owners' hands and leaves the food on the tables. Your betrothal ends without a marriage or a debt between you.",
+        "effects": {
+         "flags": [
+          "ask_wedding_no",
+          "ask_ended",
+          "keys_at_the_belt_done"
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Keep the betrothal and wait for a smaller wedding",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You ask for time to settle the matter of the house. {ask.name} nods. \"Next time, let us invite only the people who can fit round our table.\" Vigla starts counting places under her breath. You keep your betrothal and agree to a smaller wedding later.",
+        "effects": {
+         "flags": [
+          "ask_postponed",
+          "keys_at_the_belt_done"
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "keys": {
+     "text": "Vigla lifts the keys. \"By custom the bride wears these at the belt.\" {ask.name} tests their weight and looks at you. \"We could give the heaviest one to whoever gets up first to feed the fire.\"",
+     "choices": [
+      {
+       "t": "Find which key opens the back room",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You find a thread of sailcloth in the teeth of a small key. {ask.name} ties it to your belt with your leave and keeps the hearth key. You lean together as the music starts. You begin married life with a key for each of you.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "back_key",
+          "keys_at_the_belt_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You choose a key that opens the hen house. By the time the mistake comes to light the hens are halfway up the wedding table. Your spouse catches the fattest against a fine coat. You spend your first married evening rounding up the family birds.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "wrong_key",
+          "keys_at_the_belt_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Lead your spouse through the crowded benches",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You take the hand {ask.name} offers and turn between the benches. The keys ring against your belts as you dance. {ask.He} asks for a kiss in the middle of a turn and you agree. You open your wedding feast with a dance of your own.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "dancing_keys",
+          "keys_at_the_belt_done"
+         ],
+         "romance": "ask"
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The ring catches on a bench and the biggest key falls through a gap in the floor. {ask.name} looks down at the boards. \"I suppose we sleep here.\" You spend your wedding evening together on the high seat while the family takes up the floor.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "lost_key",
+          "keys_at_the_belt_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 6
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Hang the keys beside the hearth for both to use",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You carry the ring home together after the feast and hang it on the hook that waited through your betrothal. {ask.name} tests its weight and grins. Vigla counts the keys from the doorway for the last time. You begin your marriage with equal use of the household stores.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "shared_keys",
+          "keys_at_the_belt_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "loft": {
+     "text": "The loft has a low roof and a fine view of the bay. The guests send up a jug of wedding ale and a ring of keys. Vigla calls up the custom of wearing the bride's keys at the belt.",
+     "choices": [
+      {
+       "t": "Carry the guests' benches upstairs",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You climb until the last bench stands under the rafters. {ask.name} opens the shutters and the sound of singing carries out over the bay. The wedding ale goes round in wooden bowls. You hold the first gathering of your married life in your own home.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "loft_feast",
+          "keys_at_the_belt_done"
+         ],
+         "renown": 3
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your legs give out halfway up the narrow stair. Ketil brings the bench back down and calls everyone to the sand. {ask.name} sits beside you on the lowest step. Your wedding feast moves to the shore where the whole fishing crew can join in.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "shore_feast",
+          "keys_at_the_belt_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask {ask.him} what to do with the keys",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You see {ask.his} fingers close over the smallest key. \"The net shed. I want to go on working there.\" You tie it to {ask.his} belt with permission and share a kiss by the shutter. Your spouse keeps a place among the net makers.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "loft_keys",
+          "keys_at_the_belt_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You offer the whole ring before {ask.name} has time to answer. \"I hoped we might share the work as well.\" The guests below start another song. You spend the end of your wedding feast working out who will carry water up those stairs.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "loft_doubt",
+          "keys_at_the_belt_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Give the old keys back and keep the loft key",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Vigla receives the old ring with a solemn nod. {ask.name} hangs the little loft key from a nail low enough for both of you. Downstairs Ketil starts a speech about the fine house you have given up. You begin your marriage in a home of your choosing.",
+        "effects": {
+         "flags": [
+          "ask_married",
+          "loft_home",
+          "keys_at_the_belt_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "feast"
+  },
+  {
+   "id": "the_warm_side",
+   "title": "The Warm Side",
+   "adult": true,
+   "where": [
+    "farm",
+    "village"
+   ],
+   "season": [
+    "winter"
+   ],
+   "time": [
+    "night"
+   ],
+   "needs": {
+    "flags": [
+     "ask_married"
+    ],
+    "not_flags": [
+     "the_warm_side_done"
+    ],
+    "state": [
+     "married"
+    ],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "ask",
+     "gender": "match",
+     "age": 53,
+     "being": "human",
+     "role": "Spouse and net maker. Speaks in short, careful promises.",
+     "wish": "Build a home with room for both families.",
+     "flaw": "Makes plans for others without asking.",
+     "names": {
+      "woman": "Asgerd",
+      "man": "Askel"
+     }
+    }
+   ],
+   "steps": {
+    "bed": {
+     "text": "Snow lies deep against the door. Your spouse has already warmed the bed with a stone wrapped in wool. You know this because the stone is on your side and {ask.name} is sitting up on the cold side wearing a hat.\n\nMany winters have passed since your wedding. The grey streak you used to see above {ask.his} ear has spread across most of {ask.his} head. Tonight there is a fresh cut in the brim of the hat where a needle has gone wrong.\n\n\"Do you remember when we used to sit up talking because morning came too soon?\" {ask.he} asks. \"I have been awake beside you for weeks. I miss you.\"",
+     "choices": [
+      {
+       "t": "Ask what happens while you sleep",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You leave a little room after the question. {ask.name} twists the hat round until the cut sits above {ask.his} nose. \"I practise telling you I am lonely. By morning I can only ask where the bucket is.\" You hear what the long nights have cost your spouse.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "lamp"
+       },
+       "lose": {
+        "text": "You ask whether the roof creaks again. {ask.name} pulls the hat lower and gets out of bed. \"I am going out to sit where you first looked at me.\" You follow with a blanket. Your spouse needs a change of place before the talk can continue.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "snow"
+       }
+      },
+      {
+       "t": "Get up and clear a path to the old net rail",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You push the door open against the drift and clear a narrow way to the rail. {ask.name} follows with a blanket and the old stools. Snow fills the marks on the seats. You have made a place to sit together where the courtship began.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "snow"
+       },
+       "lose": {
+        "text": "The snow lets the door open just far enough to put out the nearest flame. {ask.name} pulls it shut. \"There you go. A job to do before you answer.\" The only light left falls on the bed. You have to talk here in the quiet room.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "lamp"
+       }
+      },
+      {
+       "t": "Take the keys from the hook you chose together",
+       "k": "exp",
+       "req": {
+        "flags": [
+         "shared_keys"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You bring the ring to the bed and lay it on the blanket. The hook has worn a deep groove into the iron. {ask.name} fits a thumb into it. \"We shared every job. When did we stop sharing the good hours?\" You have found where to begin.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "lamp"
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask for the blanket and a walk in the snow",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} gets up in the hat and finds a pair of dry socks for each of you. Outside the wind has dropped. You follow the old track towards the drying rail. For the first time in weeks you are both awake under the same sky.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "snow"
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer a second wedding dance without the noise",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "dancing_keys"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You shake the ring of keys to the old beat. {ask.name} laughs for the first time tonight. \"Outside, then. The floor in here has had enough.\" You dance down the snowy path together. By the time you reach the old rail you remember every step.",
+        "effects": {
+         "people": [
+          {
+           "id": "ask",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "snow"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "lamp": {
+     "text": "{ask.name} pulls a small bag out from under the bed. Inside are the first courting gifts, a broken needle and a folded piece of wool. \"I thought we could begin again. I am a little frightened you might say no.\"",
+     "choices": [
+      {
+       "t": "Remember the order of the old courting gifts",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You offer each gift back in the order it came to you. {ask.name} asks you to stay close tonight. You say yes and kiss until the light goes out. In the morning the warm stone lies cold on the floor. You have begun courting your spouse again.",
+        "effects": {
+         "romance": "ask",
+         "intimacy": "ask",
+         "flags": [
+          "ask_renewed",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You put the broken needle first. {ask.name} tells you it broke on the day you had your worst quarrel. The gifts go back into the bag. You spend the night talking across the blanket about a hurt that neither of you had put to rest.",
+        "effects": {
+         "flags": [
+          "ask_old_hurt",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Notice what is folded in the wool",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Inside lies a little strip of wood covered in tiny marks for the days you spent apart last summer. You ask to hold {ask.him} and hear a quiet yes. {ask.name} rests against you until dawn. You agree to spend the next fishing season together.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_letter",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You smooth the wool and set it aside without opening it. {ask.name} puts it back in the bag and asks to sleep alone tonight. You make a bed by the fire. Your spouse keeps a private sorrow and you give {ask.him} the space to carry it.",
+        "effects": {
+         "flags": [
+          "ask_space",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say you want a different kind of closeness now",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} takes off the hat. \"I would like you to brush my hair. I miss that more than I can say.\" You work the comb gently through the long grey strands. Your spouse falls asleep against your shoulder. You find a way to be close without making love.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_quiet",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say the marriage no longer feels right",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} puts the gifts beside you. The hat comes off at last and the tears come with it. You both stay at the table until the morning fire catches. You agree to live apart through spring before speaking to your kin about ending the marriage.",
+        "effects": {
+         "flags": [
+          "ask_apart",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "snow": {
+     "text": "At the old rail {ask.name} sits with both feet on a stool. \"I used to come out here to think of something clever to say to you. All I ever came up with was a chair.\"",
+     "choices": [
+      {
+       "t": "Stay wrapped together until the stars fade",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You offer the warm end of the blanket. {ask.name} moves close with a happy sigh. You ask for a kiss and the answer comes softly against your cheek. Dawn finds you sharing the same stool. You have spent a whole night together without speaking of work.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_stars",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The cold gets through the blanket before the talk can start. {ask.name} marches you both home and puts the stone back by the fire. \"Next time, summer.\" You spend the rest of the night on separate benches waiting for your clothes to dry.",
+        "effects": {
+         "flags": [
+          "ask_cold",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Make a riddle whose answer is the old stool",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask what has more legs than a lover and stays where you leave it. \"A very faithful flea,\" says {ask.name} at once. You both laugh until {ask.he} asks to kiss you. You say yes. Your old game of foolish riddles begins again tonight.",
+        "effects": {
+         "romance": "ask",
+         "flags": [
+          "ask_laugh",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The answer sounds too much like a joke about growing old alone. {ask.name} tries to laugh and starts crying instead. You put the riddle aside and listen until the snow begins again. Your spouse finally tells you how much the long silences hurt.",
+        "effects": {
+         "flags": [
+          "ask_tears",
+          "the_warm_side_done"
+         ],
+         "people": [
+          {
+           "id": "ask",
+           "bond": -3
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Ask for a new courting stool",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ask.name} taps the empty place beside {ask.him}. \"I have a better idea.\" You sit together and {ask.he} asks before slipping an arm round your shoulders. In the morning you carry a wide plank out to the rail. You start building a bench made for both of you.",
+        "effects": {
+         "flags": [
+          "ask_new_stool",
+          "the_warm_side_done"
+         ],
+         "romance": "ask",
+         "people": [
+          {
+           "id": "ask",
+           "bond": 14
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "bed"
+  }
+ ]
+}

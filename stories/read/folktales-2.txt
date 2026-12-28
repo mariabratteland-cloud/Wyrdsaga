@@ -1,0 +1,234 @@
+WYRDSAGA: STORIES. Folktales, file 2 of 3
+
+======================================================================
+SCENE the_red_cow: The Red Cow
+adult: False, where: [forest], season: [summer], time: [day], needs: not_flags: [the_red_cow_done], min_age: 0, start: bells
+People: id: hrafna, name: Hrafna, gender: woman, age: ancient, role: Forest herder. She calls people by the colour of their clothes.; id: oddrun, name: Oddrun, gender: woman, age: 37, role: Cattle keeper. She speaks to beasts more freely than to people.
+
+[step bells] 
+You hear cowbells high in the pines. Down on the path Oddrun drives a red cow with a bell stuffed full of moss. She keeps a hand over its ear.
+"Easy, my beauty. Nobody sees."
+A woman in a blue skirt steps out behind her. A long cow tail swings below the hem. Oddrun walks straight past her.
+"Grey sleeves," the woman calls after her. "You left something up there."
+Every bell in the trees falls silent. A drop of warm milk lands on your wrist.
+  * Look up through the branches
+    then: Hooves rest on the high branches. Oddrun's herd stands among the needles with heads hanging low. A calf tries to reach its mother across a gap. The branch under it bends a little farther with each breath. Sap drips onto the red cow.
+      -> effects: xp: 10, next: pine
+  * Ask the woman what she has lost   (roll: stat: CHA, dc: 12)
+    goes well: "My red girl. She knows the way inside the hill." Hrafna lifts her skirt over a stump. From behind you can see right into her hollow back. A handful of fresh grass lies there for the cow. The cow reaches for it with her tongue.
+      -> effects: people: [id: hrafna, bond: 6], next: pine
+    goes wrong: "Have you lost your eyes?" Hrafna flicks her tail across your face. When your sight clears, the path home has gone. Oddrun stands under a pine with the red cow pressed hard against her side. Above her a calf cries.
+      -> effects: people: [id: hrafna, bond: -5], next: pine
+  * Pull the moss from the bell
+    then: The bell gives a dull clank. The red cow turns towards Hrafna so fast that Oddrun loses her grip. Up in the pine a calf answers. The cow plants her feet halfway between the women and calls back. Milk drips freely from her udder.
+      -> effects: people: [id: oddrun, bond: -6], next: pine
+  * Lead Oddrun out by the cattle tracks
+    then: The tracks take you out to the summer sheds. Oddrun bars the red cow inside. At milking time the empty stalls fill with the sound of chewing. Pine needles fall into every pail she sets beneath the sound. Oddrun carries the empty pails inside.
+      -> effects: flags: [lost_herd; the_red_cow_done], people: [id: oddrun, bond: 8]
+
+[step pine] 
+A calf hangs by its forelegs over a branch. Its ear bears Oddrun's mark. The red cow calls up to it. "Born in my shed," Oddrun says. Hrafna bares her small teeth. "Out of my cow."
+  * Climb out to the calf   (roll: stat: DEX, dc: 15)
+    goes well: You crawl along the branch and get a shoulder under the calf. The pine bends gently down until your feet touch moss. Hrafna picks a needle from your hair. "Mind the horns when the little thing starts feeding." The calf pushes past her knee.
+      -> effects: moral: courage: 2, next: milk
+    goes wrong: The bark peels away under your belly. You land among the roots with the calf across your legs. Oddrun lifts it clear. Hrafna runs a hand along its back and pulls a long splinter from its hide. The splinter smells of fresh pine.
+      -> effects: hp: -4, next: milk
+  * Ask Hrafna to call the calf down
+    then: Hrafna sings a high cattle call. The calf steps onto the air and walks down towards her. Halfway down it starts to slip. Oddrun catches it against her shoulder. The song breaks off with a little gasp. Oddrun holds on until the calf kicks.
+      -> effects: people: [id: hrafna, bond: 5], next: milk
+  * Show both women the milk on your sleeve
+    then: Oddrun smells the cloth. "She's been feeding it up there." Hrafna looks away. Her tail winds round the trunk and lowers the branch. The calf tumbles off into the moss and gets up looking for milk. The red cow is already on her knees.
+      -> effects: xp: 10, next: milk
+  * Take the red cow while they look up
+    then: The cow follows you beyond the last pine. Behind you wood cracks and Oddrun screams at somebody to keep still. Every time the cow stops to graze, a small patch of ground under her feet rings hollow. A distant bell answers each step.
+      -> effects: gear_add: [Red hill cow], people: [id: hrafna, bond: -18], flags: [the_red_cow_done]
+
+[step milk] 
+The calf drinks. High above you the rest of the herd shifts its weight. "I can bring them down fast," says Hrafna. Oddrun takes a knife from her belt. "Cut my mark away and I lose my claim."
+  * Give Hrafna the cow and calf for the herd
+    then: Hrafna leads them into a crack in the hill. The trees bow down to let the herd walk off. Before the rock shuts she calls back, "Wear a sprig of pine at my door. I'll know you by that." A sprig falls from the closing seam.
+      -> effects: flags: [hill_pass; the_red_cow_done], people: [id: hrafna, bond: 14]
+  * Hold the calf back for Oddrun
+    then: The red cow goes into the hill alone. Hrafna lets the herd down at a run. By dusk the calf has worn a path along the stone. Its mother walks the same path on the other side. You can hear the bell.
+      -> effects: people: [id: oddrun, bond: 10; id: hrafna, bond: -12], flags: [the_red_cow_done]
+  * Divide the grazing by season
+    then: "Summer here. Winter inside." Hrafna ties a blue thread to your sleeve for the journey back. Oddrun nods against the cow's neck. The pines straighten slowly. A smell of deep snow stays in the clearing long after the herd comes down.
+      -> effects: quests_add: [Guide the red cow home at first frost], moral: honor: 2, flags: [the_red_cow_done]
+  * Break the bell and scatter the herd
+    then: The bell splits against a root. Cattle hit the ground running. A horn catches your side. Oddrun runs after the calf while Hrafna stands very still. Behind her the hillside opens wide and cattle pour out into the woods. Their bells have no clappers.
+      -> effects: hp: -3, flags: [hill_cattle_loose; the_red_cow_done]
+
+======================================================================
+SCENE butter_underneath: Butter Underneath
+adult: False, where: [farm], season: [winter], time: [night], needs: not_flags: [butter_underneath_done], min_age: 0, start: bowl
+People: id: grim, name: Grim, gender: man, age: ancient, role: Farm keeper. He mutters lists of chores.; id: valka, name: Valka, gender: woman, age: 46, role: Farmer. She gives praise with a sting in it.
+
+[step bowl] 
+The spoon stands straight up in the porridge. Across the table Valka watches it lean slowly towards the barn.
+"Good thick oats. Fit for a king with short legs."
+She puts the bowl outside. You hear the scrape of a bench being dragged over frozen ground. The spoon taps the rim. Then comes a long pause.
+Valka covers her mouth to keep from laughing. Through a gap in the door you see a little man in a red cap tip the spoon over and examine its back.
+"Hay in. Roof mended. Butter due."
+  * Ask Valka where she put the butter
+    then: "Underneath. Clever of him if he finds it." She lifts the lid of the butter tub to show you the deep scoop mark. Outside, the spoon snaps. The little man walks towards the barn with a stool over his head.
+      -> effects: people: [id: valka, bond: 5], next: barn
+  * Stir the bowl before he leaves   (roll: stat: DEX, dc: 12)
+    goes well: Yellow butter wells up through the oats behind Grim's back. From the barn comes a heavy thud. "Gate shut. Latch set." He slips behind the bench that blocks the barn door. "Cow down." You hear a rope creak under a sudden strain.
+      -> effects: people: [id: grim, bond: 8], next: barn
+    goes wrong: The hot bowl turns over onto your hand. Butter melts into the snow. Grim is already at the barn. He sets the bench against the door and pulls a wooden pin from the wall. Inside a cow bellows in pain.
+      -> effects: hp: -2, next: barn
+  * Check the barn latch
+    then: A heavy bench blocks the door. Through the gap above it you see a red cap moving along the stall rail. The cow pulls against a rope round her neck. The loose end winds itself tight round a wooden pin. The pin turns with a dry squeal.
+      -> effects: xp: 10, next: barn
+  * Stay at the table for the joke
+    then: Valka laughs until the cow gives a low cough. Then she runs. By the time you reach the barn Grim is licking butter from the bottom of the bowl. He looks at the still cow. "Hide to scrape," he says.
+      -> effects: flags: [empty_byre; butter_underneath_done], moral: mercy: -3
+
+[step barn] 
+The cow lies against the stall with her neck rope tight. Grim stands on her shoulder. "Winter hay. Warm straw. Where is my due?" Valka reaches through the boards with a pitchfork.
+  * Force the stall rail loose   (roll: stat: STR, dc: 12)
+    goes well: The rail lifts clear of its pegs. The rope slides off the end and the cow draws in air. Grim hops down into the straw. He looks up at the loose rail. "Oak to cut. Pegs to shape." He adds your name to the list.
+      -> effects: xp: 15, next: reckoning
+    goes wrong: The rail comes loose at your end and hits your chin. Valka saws through the rope with the edge of the fork. The cow breathes again. Grim picks up a broken tooth from the straw and hands it to you.
+      -> effects: hp: -3, next: reckoning
+  * Tell him to smell the bowl
+    then: You fetch the bowl. Grim sniffs the wood. His ears turn as red as his cap. He loosens the rope himself and rubs the cow's neck until she coughs. "Butter underneath," he says. Valka draws the fork back for a thrust.
+      -> effects: people: [id: grim, bond: 6], next: reckoning
+  * Slip a sailor's hitch over the pin   (req: flags: [brim_paid])
+    then: The knot you saw on Brim's basket takes the strain. You ease the rope out slowly until the cow can breathe. Grim studies your work. "Fine knot. Good for sacks." He tries it on the end of Valka's skirt. Valka pulls the cloth away.
+      -> effects: xp: 20, next: reckoning
+  * Let Valka drive the fork home
+    then: The fork pins a red cap to the stall. A thin cry goes up into the hay. The cow staggers to her feet. Valka carries the cap indoors in triumph. By morning every tool on the farm has lost its handle.
+      -> effects: flags: [grim_wounded; butter_underneath_done], people: [id: valka, bond: 12]
+
+[step reckoning] 
+Valka lowers the fork and bars the way out. "He owes me a cow for the fright." Grim pats the heaving flank. "Cow next door. Same colour. Better teeth." Grim takes his cap off to think and reaches for the halter.
+  * Demand a winter of extra work instead
+    then: Grim counts the chores on his fingers. Before you leave he has begun to thresh in the dark. Valka adds your name to a beam beside the door. "In case he needs reminding who set him to it." The beam already bears many names.
+      -> effects: flags: [grim_labor; butter_underneath_done], people: [id: valka, bond: 8]
+  * Go with Grim to steal the neighbour's cow
+    then: Grim carries the cow over his head. Its hooves brush snow from the eaves. Valka pays you for keeping watch. At dawn a little man in a brown cap comes up the lane measuring your tracks with a stick. He puts the stick against your door.
+      -> effects: silver: 12, moral: honor: -4, flags: [stolen_cow; butter_underneath_done]
+  * Give Grim fresh porridge with butter on top
+    then: Valka watches you take the last lump from the tub. Grim eats slowly. He leaves a spoonful for the cow and pats a place beside him on the bench. "Long road tomorrow. Boots to mend." He holds out his hand.
+      -> effects: flags: [grim_guest; butter_underneath_done], people: [id: grim, bond: 15]
+  * Turn his cap inside out and drive him away
+    then: Grim walks backwards out of the yard, naming every task he leaves undone. Valka bolts the gate behind him. A corner of the barn roof lifts in the wind. From the road comes a small, sharp whistle of approval. Valka reaches for a ladder.
+      -> effects: flags: [grim_exiled; butter_underneath_done], renown: -2
+
+======================================================================
+SCENE the_shadow_bridge: The Shadow Bridge
+adult: False, where: [mountain], season: [summer], time: [night], needs: not_flags: [the_shadow_bridge_done], min_age: 0, start: arch
+People: id: hallveig, name: Hallveig, gender: woman, age: ancient, role: Bridge builder. She draws out the last word of a bargain.; id: brand, name: Brand, gender: man, age: 49, role: Stone cutter. He talks in blunt commands.; id: egil, name: Egil, gender: man, age: 40, role: Captive mason. He hums between phrases.
+
+[step arch] 
+A mountain stream runs high above your head. You walk dry beneath it on a bed of loose stones. Ahead, Brand holds a torch against the roof of a new stone arch. Water drips from a gap at its crown.
+"Listen. My brother."
+A man hums up there between the stones. A much deeper voice hums along. When the tune ends, a great grey nose comes down through the gap. It sniffs the torch.
+"Day already?"
+Brand puts the flame out against his coat.
+  * Ask what the last stone costs
+    then: "A back to carry it. A good long baaack." The nose slides away. Brand leads you up a stair cut into the bank. At the top a troll crouches over a man with a rope round his middle. His boots hang clear of the ground.
+      -> effects: xp: 10, next: ledge
+  * Judge the light on the peaks   (roll: stat: PER, dc: 12)
+    goes well: A red line touches the tallest peak. The shadow of the east cliff still reaches across the stream. You climb towards it and find a rope stretched across the stair. Egil holds the end between his teeth. His hands are busy shaping stone.
+      -> effects: xp: 15, next: ledge
+    goes wrong: Cloud hides the high ground. You miss a step on the bank and slide down a fall of sharp stone. A huge hand picks you up by the belt and sets you beside a mason on the ledge. Brand comes scrambling up behind you.
+      -> effects: hp: -3, next: ledge
+  * Call up that the sun is rising
+    then: A great foot comes down beside the arch. The stream spills over its toes. Brand grabs the thick hair on the ankle and holds out a hand to you. The foot lifts you both to the ledge above. Brand drops beside his brother.
+      -> effects: people: [id: brand, bond: 8], next: ledge
+  * Cross under the arch while it holds
+    then: You reach the far slope before the humming stops. From here you can see the missing stone beside the stream. A troll lifts it high. A rope runs from its underside to a man who has just seen you too.
+      -> effects: flags: [brand_abandoned; the_shadow_bridge_done]
+
+[step ledge] 
+Hallveig has tied Egil to the stone. "He promised to set it. Then I give him the road hoooome." Egil hums a little. "Fits like a tooth. Help me swing it in." Brand draws an axe behind her heel.
+  * Swing the stone by its rope   (roll: stat: STR, dc: 15)
+    goes well: The stone swings over the gap. Egil kicks its edge and it drops neatly into place. The arch takes the weight of the stream. Hallveig claps hard enough to shake grit from the cliff and bends to untie him. Egil holds still under her fingers.
+      -> effects: people: [id: egil, bond: 12], next: light
+    goes wrong: The rope runs hot through your hands. Egil goes over the edge. Hallveig catches him and jams her elbow into the gap to hold back the stream. Brand hacks through the rope and drags his brother onto dry stone. The axe rings against the ledge.
+      -> effects: hp: -4, next: light
+  * Remind her that Egil needs both hands
+    then: Hallveig loosens the rope with a nail the length of your arm. Egil puts both hands to the stone. With a soft hum he tips it over the lip. It settles a finger too high on the sunny side. Egil points to the gap with his chin.
+      -> effects: people: [id: hallveig, bond: 6], next: light
+  * Cut the rope while Brand distracts her
+    then: Brand strikes the rock beside her foot. Hallveig turns and you cut Egil free. He gives the stone a shove as he goes. It rolls into the gap with a grinding sound that carries across the valley. Dust spills out beneath your boots.
+      -> effects: people: [id: brand, bond: 10], next: light
+  * Trade Brand for his brother
+    then: Hallveig winds the rope round Brand before he can lift the axe. "Another bridge upstream. A small one. Smaaall." Egil walks down the mountain beside you. He hums until you reach the trees. Then he asks for your name. He asks it again at the ford.
+      -> effects: flags: [brand_bound; the_shadow_bridge_done], people: [id: egil, bond: -14]
+
+[step light] 
+Sunlight moves down the cliff. Egil stands free beside Brand. Hallveig needs to cross the arch to reach the shade. Brand puts his axe into the narrow path between the stones. "Leave it there. Let her see morning."
+  * Pull the axe out
+    then: Hallveig strides across. Light catches the tip of her heel and a lump of granite breaks off. From the shade she rolls it to your feet. "Show that on the high road. My sisters know my stooone." The granite is warm against your palm.
+      -> effects: flags: [troll_road; the_shadow_bridge_done], people: [id: hallveig, bond: 15]
+  * Stand aside for the sun
+    then: The light touches her cheek. Hallveig brings a hand up to shield her eyes. Small birds settle along the fingers before the arm stops moving. Brand takes his axe back. Egil puts an ear to the stone and listens. A faint tune comes through the rock.
+      -> effects: flags: [stone_troll; the_shadow_bridge_done], people: [id: brand, bond: 12]
+  * Sell her the shadow of your cloak
+    then: Silver rattles at your feet. You hold the cloak above her head as she crawls past the axe. The sun takes a strip of her back. In the shade she asks how much you charge for a strip of yours.
+      -> effects: silver: 18, people: [id: hallveig, bond: -8], flags: [the_shadow_bridge_done]
+  * Break the bank to raise a curtain of spray
+    then: Water takes you down the slope with a load of gravel. Through the spray a vast shape moves into shadow. Egil helps you out below the arch. His humming has stopped. The road below lies under a lake of mud.
+      -> effects: hp: -3, flags: [bridge_flood; the_shadow_bridge_done]
+
+======================================================================
+SCENE leave_room_for_the_door: Leave Room for the Door
+adult: False, where: [farm], season: [autumn], time: [day], needs: not_flags: [leave_room_for_the_door_done], min_age: 0, start: floor
+People: id: svanhild, name: Svanhild, gender: woman, age: 63, role: House builder. She says please when giving orders.; id: duna, name: Duna, gender: woman, age: ancient, role: Keeper of a hidden house. She speaks very precisely.
+
+[step floor] 
+Before you pour the wash water away, Svanhild catches your elbow. "Call out first, please. Give those below time to move."
+You stand on the packed earth of her new house. The roof still needs turf. Rain has left a dark patch on the floor exactly the shape of a door.
+Under the earth someone clears a throat.
+Svanhild turns the bucket gently until the water runs down the wall instead. The dark patch opens a little. You see clean straw on the other side, and the toe of a very fine shoe.
+  * Give warning and ask who lives below
+    then: "Duna of the lower house. Thank you for the warning. Yesterday it came rather late." A shoe comes up through the floor. Water drips from the toe. Svanhild takes a sudden interest in the roof beams. Her ears turn a deep red.
+      -> effects: people: [id: duna, bond: 6], next: way
+  * Lift the mat by the wall   (roll: stat: PER, dc: 12)
+    goes well: Under the mat lies a row of little carved roof posts. Each has a black mark where Svanhild plans to set her hearth. A hand comes up between them and straightens a post you have brushed with your sleeve. The hand waits for you to finish.
+      -> effects: xp: 15, next: way
+    goes wrong: A sharp peg goes under your nail. You drop the mat. From below comes a polite request to take your hand off the roof. Svanhild pulls you clear just as the floor tilts up against the wall. A little shoe steps onto the mat.
+      -> effects: hp: -2, next: way
+  * Lay a pine sprig at the opening   (req: flags: [hill_pass])
+    then: "Ah. You have been at the cattle door." A woman steps out of the floor and takes the sprig. She tucks it behind her ear. For a moment you see a whole valley of lit houses through the opening. Smoke drifts out at your feet.
+      -> effects: people: [id: duna, bond: 12], next: way
+  * Tip the bucket through and help lay the hearth
+    then: Svanhild pays you before the stones are cold. On your way out you hear a woman below asking for a dry cloth. A little farther down the lane you hear her again. This time the voice comes from inside your boots.
+      -> effects: silver: 7, people: [id: duna, bond: -18], flags: [leave_room_for_the_door_done]
+
+[step way] 
+Duna stands level with your knees. She wears a black wool cloak. "We carry our dead out at dusk. Your post stands where the bearers turn." Svanhild shakes her head. "Pull it and the roof comes down. Please explain that to her."
+  * Find a place for a brace   (roll: stat: INT, dc: 12)
+    goes well: You find a forked birch among the spare poles. It fits under the main beam with room for the bearers to turn. Duna measures the gap with a black cord. "Allow for the hands on the handles too." She spreads her fingers to show you.
+      -> effects: xp: 15, next: beam
+    goes wrong: A rotten pole snaps under the beam. Your shoulder takes the blow. Svanhild drives a wedge into the joint and holds it there. Duna brings up a coil of black cord. "Perhaps this will help you measure more carefully." The cord smells of damp wool.
+      -> effects: hp: -3, next: beam
+  * Ask to see how they carry their dead
+    then: Duna calls down. A long empty bier rises through the earth. The handles pass through the wall but stop hard against the post. "Living wood," she explains. A small green leaf has opened on the side facing the hearth. The leaf turns towards your breath.
+      -> effects: people: [id: duna, bond: 8], next: beam
+  * Scrape the earth away from the post
+    then: The post ends in a spreading mass of roots. Svanhild has built her house round a living tree. "Saved me a long haul. Please leave those alone." Duna lays a black cord along the largest root and waits. The cord begins to sink into the bark.
+      -> effects: people: [id: svanhild, bond: -5], next: beam
+  * Bar the opening until the roof is done
+    then: Svanhild gives you a day's wages and a dry place by the fire. At dusk the bearers start to turn below. Each time they strike the post a little more earth falls into the dark gap under your bed. Dust settles on your lips.
+      -> effects: flags: [lower_house_shut; leave_room_for_the_door_done], silver: 9
+
+[step beam] 
+Duna stretches the cord from the post to the outer wall. "We can go round if you leave us this strip. Nothing hot may ever touch it." The strip cuts straight through the place marked for the hearth.
+  * Move the hearth to the sleeping end
+    then: You dig out a fresh bed for the stones. Svanhild measures what remains for sleeping with her own body. Her feet stick through the door. At dusk the smell of sweet grass passes through the house at the height of your knees.
+      -> effects: flags: [hidden_path; leave_room_for_the_door_done], people: [id: duna, bond: 12]
+  * Cut the post and lower the roof
+    then: You clear the house before the beam falls. Svanhild sits in the rain beside her good tools. The bearers pass through the wreckage with their heads bowed. Each leaves a small white stone on the stump of the tree. Svanhild keeps the stones for a hearth.
+      -> effects: people: [id: svanhild, bond: -12], renown: 2, flags: [leave_room_for_the_door_done]
+  * Ask Duna to carry the house aside
+    then: "In return you will roof a house for us." Duna stamps on the earth. The whole house moves sideways a little at a time. When it stops, the tree stands outside. Small shoulders have left deep marks under the beams.
+      -> effects: quests_add: [Raise a roof for Duna], people: [id: duna, bond: 5], flags: [leave_room_for_the_door_done]
+  * Take the cord away and deny them passage
+    then: The opening closes. Svanhild sets the hearth while you wind the cord round your hand. At dusk it draws tight. Far under the floor a woman gives careful orders for measuring a new way out through the house next door.
+      -> effects: gear_add: [Black measuring cord], people: [id: svanhild, bond: 8], flags: [leave_room_for_the_door_done]
+
+=== END OF FILE folktales-2.txt

@@ -1,0 +1,88 @@
+WYRDSAGA: STORIES. The man no curse can touch, file 8 of 8
+
+======================================================================
+SCENE th_lamps: The Lamps Under the Peat
+adult: False, where: [mountain; forest], season: [any], time: [night], needs: flags: [th_to_lost], not_flags: [th_lamps_done; th_end], min_age: 0, start: bog
+People: id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She counts breaths under her voice.
+
+[step bog] 
+Vala lies flat on the bog with her ear to the ground. The last wheel tracks on the high road are full of rain. Somewhere beyond the pass Toste is walking away with his fiddle. Here beneath your feet a crowd of people sing the tune he whistled for the hunt.
+"They keep singing so I can hear where they are," Vala says. "There used to be a house down there. The hill fell on it while I was out looking for herbs."
+A small flame shows through the brown water. Then another. The ground sinks under your knees. A hand comes up through the moss holding a burning lamp.
+  * Pull the lamp bearer up   (roll: stat: STR, dc: 12)
+    goes well: You get both hands round a wet wrist. An old woman comes up shouting that you have left her good shoe behind. She spits peat out of her mouth and points to a line of stones. "That's the roof. Get the smoke hole open!"
+      -> effects: moral: courage: 2, next: roof
+    goes wrong: The bank gives way under your weight. You fall hard onto a stone lip and the hand slips away. Vala catches your belt before you go under. The burning lamp spins down a narrow ditch and stops against a wall of sticks.
+      -> effects: hp: -4, next: drain
+  * Listen for the deep notes   (roll: stat: PER, dc: 12)
+    goes well: Under the high sweet tune you hear a low note that breaks each time the water rises. You follow it along the ditch. At the foot of the bank somebody is blowing through a hollow reed. A dam of sticks holds the water above the reed.
+      -> effects: xp: 15, next: drain
+    goes wrong: You follow a sound out over the moss until Vala screams at you to stop. Your foot goes through a roof of thin poles. Below you a sick man cries out in pain. "Off his hand!" Vala shouts. "Go round by the smoke hole!"
+      -> effects: people: [id: vala, bond: -5], next: roof
+  * Ask Vala where the hearth stands
+    then: Vala measures the old hall in long strides. "Bed. Bed. Bed. Here I used to burn the broth." She drives her staff into a patch of black earth. Soot comes up on the wood. You scrape the moss away from the smoke hole.
+      -> effects: people: [id: vala, bond: 5], next: roof
+
+[step roof] 
+The smoke hole is wide enough for a strong back. Below it the sick lie on beds that float a little higher each time the roof bends. A woman at the hearth holds a painted board above her head. "Take the singers first!"
+  * Brace the roof with Vala's staff   (roll: stat: STR, dc: 15)
+    goes well: The wood bows against your shoulder. Vala slides down and gets the staff upright between the hearth stones. Now the beds can pass beneath the beam. As the sick come up they carry strips of painted wood under their arms. The woman comes last.
+      -> effects: xp: 20, next: hall
+    goes wrong: The staff splits. You go down with the beam and cold water closes over your head. Vala pulls you up by the hair. Out of the broken roof come beds and people and a great deal of shouting. The current takes you all downhill.
+      -> effects: hp: -3, next: bank
+  * Ask who the singers are
+    then: The woman lifts the board higher. On it you see a line of open mouths. "My sisters. All gone now. I promised to keep them singing." Vala takes the board and passes down a rope. You haul the last bed out into the rain.
+      -> effects: xp: 10, next: hall
+  * Slip a rope round the bed posts   (roll: stat: DEX, dc: 12)
+    goes well: You make a chain of beds with a little rope between them. At Vala's shout the people below kick out the loose wall at the end of the hall. Water pours out. You run beside the ditch with the rope tight in your hands.
+      -> effects: moral: courage: 2, next: bank
+    goes wrong: Your knot slides down the smooth post and the bed turns over. Vala goes in after the sick man. When she comes up she has him by the neck of his tunic. She takes the rope from you without a word. You carry the wet boards uphill.
+      -> effects: people: [id: vala, bond: -6], next: hall
+
+[step drain] 
+Behind the dam a man breathes through a reed. His fingers work at the sticks from below. The water has almost reached the tip. Vala points down the slope at her cart. "Break that dam and we lose the winter stores."
+  * Find a way round the cart   (roll: stat: INT, dc: 15)
+    goes well: You cut a shallow line through the turf with a sharp stone. The water does the rest. A stream runs past the cart and widens into a dark pool. The man spits out his reed. Behind him the beds come sailing out of the hill.
+      -> effects: xp: 20, next: bank
+    goes wrong: The water cuts back across your ditch. Vala's cart turns slowly on its side. Little bags of meal burst on the rocks below. When the water falls you help the sick out through the open drain. Vala picks up an empty sack and folds it carefully.
+      -> effects: flags: [th_stores_lost], next: hall
+  * Break the dam now
+    then: The man gets his mouth clear as the sticks give way. Down the slope the cart breaks apart against a rock. Vala watches her winter meal go past in a long white cloud. Then she wades in to guide the floating beds ashore.
+      -> effects: flags: [th_stores_lost], moral: mercy: 3, next: bank
+  * Hold the reed above water while Vala digs   (roll: stat: CON, dc: 12)
+    goes well: Cold eats into your arms. The man keeps breathing. At last you can see his face beneath the water. Vala opens a gap beside his head and the pool drains away. He crawls out dragging a bundle of painted boards tied together with hair.
+      -> effects: people: [id: vala, bond: 10], next: hall
+    goes wrong: Your hands go stiff. The reed tips and the man begins to choke. Vala breaks the dam with her heel. The water carries you down among the beds. By the time you can stand again the man is coughing up mud on the bank.
+      -> effects: hp: -5, next: bank
+
+[step hall] 
+On high ground Vala lights a fire. The old woman sets the boards in a ring. Each has a face and a few words in runes. You know the crooked mouth on the last board. Your grandmother used to pull that face before she sang. "She left us the rest of the song," the woman says.
+  * Ask to hear the part your grandmother kept here
+    then: The old woman sings of a girl who follows a fiddler and comes back leading a whole village out of the snow. Your grandmother gave the girl your name. By dawn the pass is shut for winter. You sit among her friends and sing your part.
+      -> effects: flags: [th_end; th_lost_choir; th_lamps_done], moral: honor: 2
+  * Read the order of the faces   (roll: stat: HIS, dc: 12)
+    goes well: The little cuts under the mouths tell you when each singer comes in. You lead them through the whole song. In spring you carry the boards home and set them above the hearth. Every winter the survivors come to sing with you under your grandmother's eye.
+      -> effects: flags: [th_end; th_sisters; th_lamps_done], xp: 30
+    goes wrong: You set the eldest face first. The woman snatches the boards away. "That's the order they died in." She will not let you touch them again. But when you sing the lines your grandmother taught you, a dozen voices answer in words you have never heard.
+      -> effects: flags: [th_end; th_boards; th_lamps_done]
+  * Give the singers your winter labour
+    then: You stay to build on the dry ground. Toste's tracks vanish under the snow. In the spring a traveller asks the price of a bed. Vala points to the painted mouths above the door. "A song if you have one. A snore if you haven't."
+      -> effects: flags: [th_end; th_new_hall; th_lamps_done], people: [id: vala, bond: 15]
+
+[step bank] 
+The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. "All here. So who in the wide world is carrying those?" From the gravel comes your grandmother's voice calling you home.
+  * Pick out the voice beneath the echo   (roll: stat: WIS, dc: 12)
+    goes well: You hear a catch in the high notes that your grandmother never had. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. "You've got her ears," she says. She takes you home to meet the rest.
+      -> effects: flags: [th_end; th_living_voice; th_lamps_done], xp: 25
+    goes wrong: The voice draws you waist deep before Vala hauls you back. The lights go under. All winter you hear that voice in your sleep. Each morning you teach Vala a little more of the song your grandmother never lived to finish.
+      -> effects: flags: [th_end; th_bog_song; th_lamps_done], hp: -3
+  * Call back with the rhyme about Toste
+    then: At the last word the lamps rise high enough to show a line of boats. Your grandmother's people have come in from the islands to take the sick away. There is room for you. A grey head bends over the side. "We thought her song had died with her."
+      -> effects: flags: [th_end; th_lamps_reply; th_lamps_done], renown: 5
+  * Keep the sick warm until dawn   (roll: stat: CON, dc: 15)
+    goes well: You walk the bank all night rubbing cold hands between yours. At dawn the lamps are gone. Vala shows you how to listen for water in a sick chest. You spend the next winter beside her. By spring people come over the pass asking for you by name.
+      -> effects: flags: [th_end; th_warm_bank; th_lamps_done], people: [id: vala, bond: 15]
+    goes wrong: Your legs fold under you before the sky grows light. When you wake the sick have spread their cloaks over you. A familiar tune comes from the far bank. You let it go by. The man beside you is teaching you how to make a lamp burn under water.
+      -> effects: flags: [th_end; th_saved; th_lamps_done], hp: -5
+
+=== END OF FILE tostehunt-8.txt

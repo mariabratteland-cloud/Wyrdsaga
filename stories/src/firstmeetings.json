@@ -1,0 +1,3227 @@
+{
+ "pack": "firstmeetings",
+ "version": 1,
+ "scenes": [
+  {
+   "id": "fm_birk",
+   "title": "The Row by the Boats",
+   "adult": true,
+   "where": [
+    "coast"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "birk_only",
+     "fm_birk_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "birk",
+     "gender": "match",
+     "age": 48,
+     "being": "human",
+     "role": "Pear grower. Speaks softly until the shouting starts.",
+     "wish": "Hear a whole promise and see it kept.",
+     "flaw": "Waits too long to say what hurts.",
+     "names": {
+      "woman": "Birka",
+      "man": "Birkar"
+     }
+    }
+   ],
+   "steps": {
+    "ladder": {
+     "text": "At the end of the landing a ladder rises out of an empty boat into a pear tree. The tide is going out. Every time the boat drops a little, the ladder slips a little farther down the trunk.\n\nA voice in the leaves says, \"I know.\"\n\nA bare foot comes out to test the top rung. It goes back in.\n\n\"Would you mind drawing the boat in? My name is {birk.name}. I grow pears. In a good year I come down to sell them.\"\n\nOn the bank a man with a measuring cord drives a stake into the ground. A line of stakes runs through the orchard. He is already halfway to the tree.",
+     "choices": [
+      {
+       "t": "Haul the boat under the branch",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You draw the boat up until the wood grinds on gravel. {birk.name} climbs down with a little brown pear held between {birk.his} teeth. Once on firm ground {birk.he} offers you the rest of the basket. You get to taste the first fruit of the summer.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "tree"
+       },
+       "lose": {
+        "text": "Your heels slide through the shingle. The boat drags you into the water and the man on the bank has to fish you out with his measuring cord. He asks you to hold his stake instead. You get a close look at the work along the shore.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "stake"
+       }
+      },
+      {
+       "t": "See what the man is measuring",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The cord has a loop at each end just wide enough to go over a boat post. You see where the man has cut away a patch of bark for his mark. The boat owners plan to clear this row for a wider landing.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "stake"
+       },
+       "lose": {
+        "text": "You step on the taut cord. The man drops his stake and calls you several kinds of fool. Up in the branches {birk.name} laughs so hard that a shower of pears comes down. You have to gather the fruit before the man walks on it.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "tree"
+       }
+      },
+      {
+       "t": "Ask {birk.him} to drop the rope from the basket",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A long coil falls into your hands. You tie it round the trunk and {birk.name} slides down neatly beside you. \"I had thought of that. I was saving it for winter.\" {birk.He} unhooks the basket. You have company for the wait until the next boat.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "tree"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "tree": {
+     "text": "{birk.name} cuts a pear and holds it up to the light. The flesh is clear near the seeds. \"My father liked them like this. You have about as long as a sneeze between ripe and rotten.\"",
+     "choices": [
+      {
+       "t": "Ask about the empty place beside the oldest tree",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You wait while {birk.he} eats the slice. \"He had a seat there. Used to make the crews bring him news from every place they landed.\" {birk.name} pushes the grass back with a heel. You find a low stone big enough for you both.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "seat"
+       },
+       "lose": {
+        "text": "You ask whether the family means to plant another tree in the gap. {birk.name} shuts the knife with a snap. \"They mean to sell the lot.\" The man with the cord holds out a stick. You learn the family has already asked for a price.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "stakes"
+       }
+      },
+      {
+       "t": "Cut a thin slice without losing the juice",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You catch a bead of juice on the flat of the blade. {birk.name} takes the offered slice and watches you cut another. \"I usually eat the good ones alone. I may have been wrong about that.\" {birk.He} asks you to sit a while under the trees.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "seat"
+       },
+       "lose": {
+        "text": "The pear folds over the blade and the best part lands on a fresh stake. The man with the cord wipes it off and asks how much longer the fruit will be in his way. You have to hear what the landing will cost.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "stakes"
+       }
+      },
+      {
+       "t": "Ask for your share in fruit and work",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You ask what a morning of picking pays. {birk.name} counts the pears still hanging over the boats. \"Depends whether I own the trees by supper.\" {birk.He} takes you over to a man winding up his cord. The future of your job rests on a sale.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "stakes"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "stake": {
+     "text": "{birk.name} comes down by a rope and steps onto the bank. The man on the bank offers a winter's worth of silver for the row. \"He wants the ground,\" {birk.name} says. \"I keep the pears. He thinks that makes it funny.\"",
+     "choices": [
+      {
+       "t": "Find room for boats without cutting the trees",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You lay the cord along the bank at an angle. The boats can turn if the old fish racks move uphill. The man takes the measure back to his crew. {birk.name} pats a flat stone under the tree. You have bought the grower time to think.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "seat"
+       },
+       "lose": {
+        "text": "You measure from the water at low tide. The man asks whether you will carry his boats up the bank each morning and put them back at night. {birk.name} folds the offer into a belt pouch. The sale is still the only plan on the table.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "stakes"
+       }
+      },
+      {
+       "t": "Hold the line at high water until the men return",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You stand in the sun with the cord stretched tight until the crew comes back. The wet line on the post proves the landing needs less ground than the men asked for. They offer to leave the oldest tree. You give {birk.name} a better bargain to consider.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "stakes"
+       },
+       "lose": {
+        "text": "The glare off the water brings on a pounding ache behind your eyes. {birk.name} takes the line from you and sends the men away for the day. \"I know what grows well in shade.\" You get a wet cloth and a seat beneath the oldest tree.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "seat"
+       }
+      },
+      {
+       "t": "Tell how you found Gro a way past the sandbar",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "safe_channel"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "The man knows Gro's boat. You show him the break in the waves and he goes to see if the crews could land farther along the shore. {birk.name} waves you over to a stone in the shade. You have given the boats another way in.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "seat"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "stakes": {
+     "text": "The men leave their price cut on a stick. {birk.name} pulls up a stake and drives it back into the same hole. \"I could keep the row if I had help in winter. Everyone likes to come in summer.\"",
+     "choices": [
+      {
+       "t": "Mark the work you can promise on the stick",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You cut a little saw for winter pruning and show exactly where your help will end. {birk.name} runs a thumb over the teeth. \"I can work with that. I can trust that.\" You agree to return for the trees by the boats when the leaves fall.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "thread"
+       },
+       "lose": {
+        "text": "Your little saw comes out looking like a row of pigs. {birk.name} asks very quietly whether you intend to eat the fallen fruit yourself. You start again on a stone under the tree. Your plan for winter work still needs putting into words.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "seat"
+       }
+      },
+      {
+       "t": "Ask for the whole story behind that last word",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask how long {birk.he} waited last winter. \"Until the last pear went soft. I had put it aside for someone.\" {birk.He} pulls the stake out again and lays it down. You know why this grower needs to hear a promise all the way through.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "thread"
+       },
+       "lose": {
+        "text": "Your question sounds too much like a joke about summer visitors. {birk.name} drives the stake clean through the bottom of the basket. For a moment neither of you moves. \"I owe that basket an apology.\" You sit down together to mend the broken weave.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "seat"
+       }
+      },
+      {
+       "t": "Leave the sale to the grower and go back aboard",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You give back the stick and step into the boat. {birk.name} pushes you out into deeper water. \"Mind the low branch. It has had a very good day.\" A pear lands beside your foot. You leave the orchard without making a promise you might break.",
+        "effects": {
+         "flags": [
+          "birk_declined",
+          "fm_birk_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "seat": {
+     "text": "{birk.name} takes a length of red thread out of a belt pouch. \"If I tied this round a pear and sent it across a crowded hall, would you come and find me?\" The question comes so quietly you hear the thread pull through the cloth.",
+     "choices": [
+      {
+       "t": "Ask what answer the old gift asks for",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You remember a game played at harvest. A thread round a stem asks for a private word. \"I would ask for a kiss,\" {birk.name} says. \"The word might be no. I do know that.\" You know what the grower hopes for when the hall fills up.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "thread"
+       },
+       "lose": {
+        "text": "You recall the custom of sending a pear to a fine singer. {birk.name} gives you a taste of a voice that would wake a buried crew. A boatman calls for mercy from the bay. You learn the grower wants a kiss rather than a song.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "thread"
+       }
+      },
+      {
+       "t": "Say you would rather have a friend and a place to work",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The thread goes back into the pouch. \"Then I shall use it to mend my good shirt.\" You offer a morning of work in the row by the boats and {birk.he} accepts. You find a friend who will keep the sweetest fruit for your visits.",
+        "effects": {
+         "flags": [
+          "birk_friend",
+          "fm_birk_done"
+         ],
+         "people": [
+          {
+           "id": "birk",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Say no and catch the evening boat",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{birk.name} nods and wraps the last slices in leaves for the crossing. At the landing {birk.he} holds the boat still until you have a seat. The measuring cord lies coiled under the tree. You sail away with a meal and no claim on each other.",
+        "effects": {
+         "flags": [
+          "birk_declined",
+          "fm_birk_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Wait beside the grower until the last boat leaves",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You let the question hang while the last crew loads its nets. At last {birk.name} smiles. \"I can sit with you without finding work for my hands. That is new.\" The rope drops from the post. You have the whole landing to yourselves for an answer.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "thread"
+       },
+       "lose": {
+        "text": "The long day catches up with you and your head dips towards the basket. {birk.name} raps a knuckle on the lid. \"I shall speak up. It appears I have put you to sleep.\" Your tired silence costs you a tender moment but the offer still stands.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "thread"
+       }
+      }
+     ]
+    },
+    "thread": {
+     "text": "{birk.name} turns the fruit slowly in {birk.his} hands. \"I would like you for a lover. I can hear about other loves. What I cannot bear is waiting for a person who never meant to come. What can you promise me here?\"",
+     "choices": [
+      {
+       "t": "Promise the winter pruning and ask for a kiss",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell {birk.him} about your other ties and promise to help cut back the row by the boats. {birk.name} says yes to the kiss and sets the fruit down very carefully. After a long warm kiss {birk.he} picks it up again. You become lovers with a winter promise and a private sign for the feast.",
+        "effects": {
+         "flags": [
+          "birk_lovers",
+          "birk_winter",
+          "fm_birk_done"
+         ],
+         "romance": "birk",
+         "people": [
+          {
+           "id": "birk",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer a morning among the blossoms and be honest about your travels",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You speak plainly about your other loves. You name the row by the boats and promise to come when the flowers open. \"I will keep it standing,\" {birk.name} whispers. You both ask for a kiss at once and laugh into it. You leave as lovers with a morning in spring to look forward to.",
+        "effects": {
+         "flags": [
+          "birk_lovers",
+          "birk_blossom",
+          "fm_birk_done"
+         ],
+         "romance": "birk",
+         "people": [
+          {
+           "id": "birk",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Tie a friendship knot instead",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You work out how to tie the old knot that opens from either end. \"Friends, then,\" {birk.name} says, and gives the loop a gentle pull. You promise to help in the row by the boats. You gain a friend and a place at the winter work.",
+        "effects": {
+         "flags": [
+          "birk_friend",
+          "fm_birk_done"
+         ],
+         "people": [
+          {
+           "id": "birk",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "The knot jams. You explain that friendship is all you can offer. {birk.name} listens and cuts the thread with a sharp little knife. \"Perhaps another summer. I need a little time.\" You respect the answer and leave the grower to the evening tide.",
+        "effects": {
+         "flags": [
+          "birk_declined",
+          "fm_birk_done"
+         ],
+         "people": [
+          {
+           "id": "birk",
+           "bond": -2
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Offer to hold the ladder and help finish the picking as friends",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask for friendship and {birk.name} puts the red thread away. You hold the ladder firm until the last ripe pear comes down. \"Best footing I have had all summer.\" You promise a return visit to the row by the boats. Your new friend saves a basket for you.",
+        "effects": {
+         "flags": [
+          "birk_friend",
+          "fm_birk_done"
+         ],
+         "people": [
+          {
+           "id": "birk",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "{birk.name} accepts a helping hand as a friend. The ladder leans into you and the basket tips. Pears hit the water all along the landing. You wade out together, laughing at the speed of the current. You lose most of the fruit but keep a friend.",
+        "effects": {
+         "flags": [
+          "birk_friend",
+          "fm_birk_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ]
+    }
+   },
+   "start": "ladder"
+  },
+  {
+   "id": "fm_eld",
+   "title": "A Fine Set of Teeth",
+   "adult": true,
+   "where": [
+    "road"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "birk_only",
+     "fm_eld_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "eld",
+     "gender": "match",
+     "age": 26,
+     "being": "human",
+     "role": "Horse trader. Makes outrageous offers with a straight face.",
+     "wish": "Be welcomed openly by every lover.",
+     "flaw": "Turns a slight into a public show.",
+     "names": {
+      "woman": "Eldrid",
+      "man": "Eldar"
+     }
+    }
+   ],
+   "steps": {
+    "rope": {
+     "text": "You stop to let a string of horses pass on the hill road. A grey mare leaves the line, walks up to you and puts her chin on your shoulder. The rest stop to see how it goes.\n\nThe trader rides back along the ditch. A pair of dark eyes looks you over from under a hat with a very long feather.\n\n\"Good legs. Fine back. How are the teeth?\"\n\nYou have time to look at the mare before {eld.name} leans down and adds, \"Yours. She wants to buy you. I have offered her my best saddle and the winter use of my bed if she lets me have you instead.\"\n\n{eld.His} face stays perfectly still.",
+     "choices": [
+      {
+       "t": "Ask for winter use of the hat as well",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "{eld.name} takes it off and sets it on your head with the solemn care of a jarl giving land. \"If you want the feather too I shall need to speak to my kin.\" You have the trader's hat and an invitation to walk beside {eld.him}.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "hat"
+       },
+       "lose": {
+        "text": "A gust lifts the feather as you reach for it. The trader draws back with a wounded expression and announces to the passing riders that a hat has just refused you. The little crowd laughs and moves on. You are left holding the mare.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "mare"
+       }
+      },
+      {
+       "t": "Find out what the mare has actually come for",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "Her nose follows the scent from your food bag. You take out an apple and the mare lifts her lip in a splendid display of teeth. {eld.name} gets down to see what she found. You discover the only offer she really cares about.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "mare"
+       },
+       "lose": {
+        "text": "You bend to inspect the mare and she takes a good mouthful of your hair. {eld.name} frees you with a quiet word and offers the feathered hat to cover the damage. You get a fine hat and a very poor opinion of the buyer.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "hat"
+       }
+      },
+      {
+       "t": "Ask for a proper introduction to the mare instead",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The trader gets down at once. \"A sensible request indeed. Her name is Butter. I answer to almost anything if you have food.\" {eld.He} lets the mare smell your empty hand. You get a proper introduction and the talk turns to horses alone.",
+        "effects": {
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": "mare"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "hat": {
+     "text": "A gust carries the feather over the hedge into a field of geese. {eld.name} takes a slow breath. \"That feather cost me the better part of a song. I had to sing it myself.\"",
+     "choices": [
+      {
+       "t": "Slip through the flock for the feather",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You walk sideways between the birds and lift the feather cleanly from the grass. {eld.name} watches from the rail. \"I have seen that very walk at a wedding.\" The geese fall in behind you. You arrive at the horse fair leading an impressive little herd.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "fair"
+       },
+       "lose": {
+        "text": "A gander gets hold of your sleeve and beats your elbow with a wing. You escape over the ditch with a handful of ordinary tail feathers. {eld.name} leads the laughing riders away from you. You get a quiet walk down to the water.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "ford"
+       }
+      },
+      {
+       "t": "Hold the gate while {eld.name} goes in",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You brace the gate against a wall of flapping wings. {eld.name} gets the feather back and loses a strip of wool from the seat of {eld.his} trousers. \"A fair exchange,\" {eld.he} says through clenched teeth. The trader chooses a quiet path down to the ford.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "ford"
+       },
+       "lose": {
+        "text": "The gate opens straight into the road. Geese pour through and a farmer charges you for the use of a dog to bring them home. {eld.name} collects a feather from the dust. You reach the fair with a smaller purse and a story the farmer tells first.",
+        "effects": {
+         "silver": -2
+        },
+        "next": "fair"
+       }
+      },
+      {
+       "t": "Offer to wear the hat just as it is",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{eld.name} gives the bare hat a critical look. \"You improve it. I shall have to carry you about on my head.\" {eld.He} hands you the lead rope and falls into step beside you. The fair gets a good look at you arriving in the trader's hat.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "fair"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "mare": {
+     "text": "Butter stands with her front feet planted and her eyes shut. {eld.name} sighs. \"She does this when she hears a crowd. I promised her a quiet retirement. I should have asked which field.\"",
+     "choices": [
+      {
+       "t": "Listen for the sound that troubles her",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "Her ears turn at every crack of the whip in the lower field. You point out the ford beyond the trees. {eld.name} changes the order of the string so Butter can lead away from the noise. You find a quiet way round the fair.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "ford"
+       },
+       "lose": {
+        "text": "You blame the shouting and lead Butter straight towards the oat stall. A whip cracks and she sits down in the dust with a sigh of deep disgust. {eld.name} gives you the rope to hold. You must wait in public for the mare to stand again.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "fair"
+       }
+      },
+      {
+       "t": "Walk at her pace all the way down",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "Butter examines each strip of green along the ditch. By the time her hooves reach the ford you know which horses {eld.name} trained and which ones trained {eld.him}. The trader takes the old mare off the sale rope. You give her a last day in the string.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "ford"
+       },
+       "lose": {
+        "text": "You sit on a bank to rest your legs. Butter promptly walks off at a smart pace towards a stall selling oats. {eld.name} has to run the length of the field to catch her. The mare chooses the busiest part of the fair for her rest.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "fair"
+       }
+      },
+      {
+       "t": "Tell the trader about Eira's bed on wheels",
+       "k": "talk",
+       "req": {
+        "flags": [
+         "hill_teacher"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You tell how an old shepherd got back to the high pasture. {eld.name} looks up the hill. \"Butter used to carry salt up there. I know where she can go.\" You take the ford path to look for Eira's shepherd. Butter has a chance of a summer job.",
+        "effects": {
+         "people": [
+          {
+           "id": "eld",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "ford"
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer to find Butter a gentler owner",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "A woman at the oat stall wants a horse to turn a light mill and eat the grain that spills. \"You describe her life's ambition,\" {eld.name} tells the woman. You bring the mare down to meet the miller. Butter has a possible home close to the fair.",
+        "effects": {
+         "moral": {
+          "mercy": 1
+         }
+        },
+        "next": "fair"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "fair": {
+     "text": "The oat seller asks how much you cost with a saddle thrown in. {eld.name} puts a foot on a stool. \"I have been trying to find out. I think the answer may ruin me.\" A ring of buyers waits for your reply.",
+     "choices": [
+      {
+       "t": "Bid for the trader's company until the next fair",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You name a price of a walk and a kiss if you both want it. {eld.name} steps down and asks you privately. You speak openly about your other ties. You say yes and the trader lifts a broad hat between you and the crowd. Behind it you kiss and agree to be lovers on the road.",
+        "effects": {
+         "flags": [
+          "eld_lovers",
+          "eld_hat",
+          "fm_eld_done"
+         ],
+         "romance": "eld",
+         "people": [
+          {
+           "id": "eld",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Someone calls a higher bid before you finish. {eld.name} starts selling the stool out of sheer spite and gets a good price for it. When the ring breaks up the trader asks to be left alone. You respect the answer and lose your chance to walk together.",
+        "effects": {
+         "flags": [
+          "eld_offer",
+          "fm_eld_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Recall the old price of a travelling companion",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You offer the old traveller's bargain of a share of bread and a hand with the packs. {eld.name} climbs down and shakes on it. \"I eat a great deal of bread.\" You take the road as friends with the day's work divided between you.",
+        "effects": {
+         "flags": [
+          "eld_friend",
+          "fm_eld_done"
+         ],
+         "people": [
+          {
+           "id": "eld",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You give the words for taking a pack animal on loan. {eld.name} looks deeply offended and asks whether you mean to return the animal in better condition. The traders howl. You apologise and part with a new story about yourself going round the fair.",
+        "effects": {
+         "flags": [
+          "eld_fool",
+          "fm_eld_done"
+         ],
+         "renown": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Stop the sale and go your own way",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You call an end to the bidding. {eld.name} steps off the stool and clears a way for you with a sweep of {eld.his} arm. \"Nobody here could afford you anyway.\" The buyers turn to the next horse. You leave without a bargain or a promise.",
+        "effects": {
+         "flags": [
+          "eld_declined",
+          "fm_eld_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "ford": {
+     "text": "At the ford {eld.name} takes off wet boots and pours out enough water to float a cup. \"I have a winter road to ride. We could share it as friends. If you want a lover too, I would be glad to hear it plainly.\"",
+     "choices": [
+      {
+       "t": "Say you want a lover and name your other promises",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{eld.name} listens to every name. \"I will knock at the front door. Tell them that.\" You agree and ask for a kiss. {eld.He} says yes and pulls you close with a wet hand at your back. You become lovers and promise to help move the horses in winter.",
+        "effects": {
+         "flags": [
+          "eld_lovers",
+          "eld_winter",
+          "fm_eld_done"
+         ],
+         "romance": "eld",
+         "people": [
+          {
+           "id": "eld",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Work out how to share the road as friends",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You lay a row of stones along the bank for the best stopping places. {eld.name} shifts a stone to a farm famous for warm bread. \"I have a weakness. Now you know it.\" You agree to travel as friends and share the cost of fodder.",
+        "effects": {
+         "flags": [
+          "eld_friend",
+          "fm_eld_done"
+         ],
+         "people": [
+          {
+           "id": "eld",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "Your path leads through a stretch of bare stone where the horses will need bought hay. {eld.name} names the price and you cover your share to the next farm. The long journey falls through. You stay companions only as far as the night's shelter.",
+        "effects": {
+         "flags": [
+          "eld_short",
+          "fm_eld_done"
+         ],
+         "silver": -3
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Invite {eld.him} to sit close and see who laughs first",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "{eld.name} agrees and sits knee to knee with you. Butter puts her warm nose between your faces. The trader breaks first. \"I want you. Still.\" You speak of your other promises, say yes and kiss once the mare moves aside. You begin a love affair with a witness who eats apples.",
+        "effects": {
+         "flags": [
+          "eld_lovers",
+          "eld_laugh",
+          "fm_eld_done"
+         ],
+         "romance": "eld",
+         "people": [
+          {
+           "id": "eld",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You laugh first and fall back into the grass. {eld.name} laughs too, then sits up with a more careful look. \"Friends for me, I think. A friend can still steal my hat.\" You accept the answer. You leave the ford with a friend who enjoys being outwitted.",
+        "effects": {
+         "flags": [
+          "eld_friend",
+          "fm_eld_done"
+         ],
+         "people": [
+          {
+           "id": "eld",
+           "bond": 5
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say no to both offers",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{eld.name} nods and takes an apple from a saddlebag. \"Then I shall have to spoil the horse instead. She is going to be unbearable.\" Butter crunches it beside the water. You part on good terms and choose your own road down the hill.",
+        "effects": {
+         "flags": [
+          "eld_declined",
+          "fm_eld_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    }
+   },
+   "start": "rope"
+  },
+  {
+   "id": "fm_vig",
+   "title": "The Colour of a Debt",
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [
+    "any"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "birk_only",
+     "fm_vig_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "vig",
+     "gender": "match",
+     "age": 31,
+     "being": "human",
+     "role": "Shield painter. Names colours even in a fight.",
+     "wish": "Choose a future free of family debts.",
+     "flaw": "Hides bills until someone comes to collect.",
+     "names": {
+      "woman": "Vigrun",
+      "man": "Vigmar"
+     }
+    },
+    {
+     "name": "Arnfinn",
+     "id": "arnfinn",
+     "gender": "man",
+     "age": 56,
+     "being": "human",
+     "role": "Uncle of the painter. Barks out sums.",
+     "wish": "Recover the cost of a feast.",
+     "flaw": "Calls every warm look a wedding vow."
+    }
+   ],
+   "steps": {
+    "shop": {
+     "text": "A round shield comes rolling out of a workshop. It crosses the lane, turns a lazy circle and goes back through the door. A voice inside says, \"Coward.\"\n\nThe next shield stops against your leg. A bright red fox runs across it. Where the head ought to be somebody has scratched a row of cuts deep into the wood.\n\n{vig.name} steps out holding a brush in each hand. \"Do me a kindness. Carry that out of my sight before I put my head through it.\"\n\nAt the far end of the lane a big man with a flock of sheep turns towards the noise. {vig.name} grabs the rim again. \"Anywhere but there.\"",
+     "choices": [
+      {
+       "t": "Read the cuts across the fox",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "A cut crosses the others at the angle used to mark an unpaid load. The small sign below it belongs to a seller of red earth. {vig.name} pulls you through the door. You have recognised a demand for silver on a shield meant for sale.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "bill"
+       },
+       "lose": {
+        "text": "You read the cuts aloud as a price for the finished shield. The man with the sheep bellows that you have just offered enough silver to buy the workshop. He comes up to collect. You have to explain the mistake to a very interested stranger.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "uncle"
+       }
+      },
+      {
+       "t": "Roll the shield round the corner",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "The shield turns into a side yard full of drying boards. {vig.name} follows and kicks the gate shut with a heel. A narrow stick drops from behind the latch. You have found the tally the painter hid where nobody would look for a bill.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "bill"
+       },
+       "lose": {
+        "text": "The fox takes a sudden turn and lands at the feet of the man with the sheep. He picks it up and calls across the lane for his kin to come and explain. Your part in hiding the shield ends in front of the entire flock.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "uncle"
+       }
+      },
+      {
+       "t": "Ask why the man with the sheep matters",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"Uncle Arnfinn. He can smell a debt through a wall of fresh tar.\" {vig.name} makes a poor attempt to hide behind you. Arnfinn counts the boots and comes over grinning. You meet the painter's uncle before you even get inside the workshop.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "uncle"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "bill": {
+     "text": "{vig.name} lays the tally beside the shield. The cuts match. \"The red costs more than I have. The buyer wants blue now. I called him a yellow little worm. That part was free.\"",
+     "choices": [
+      {
+       "t": "Work out what a blue head would cost",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "The fox needs only a small patch of blue behind its ears for the buyer's ship mark. You measure it with a strip of cloth. {vig.name} opens a little pot and grins. You can finish the work with the paint already in the yard.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "fox"
+       },
+       "lose": {
+        "text": "You measure the whole rim in blue and come up short of paint. The painter calls your sum a dirty shade of brown. Then {vig.he} sees the empty pot and goes quiet. You take the problem back to the workbench with the debt still unpaid.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "bench"
+       }
+      },
+      {
+       "t": "Ask why the buyer changed the colour",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{vig.name} rubs the brush along a thumbnail. \"I agreed to blue. I thought if he saw my red he would like it better.\" The admission comes out in a rush. You learn how much of the bill belongs to the painter's pride.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "bench"
+       },
+       "lose": {
+        "text": "You ask if the buyer has seen someone else's work. A pot lid hits the wall. \"There is nobody else in this bay who can paint a fox worth feeding.\" {vig.name} thrusts a brush at you. You get a chance to prove your own eye for colour.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "fox"
+       }
+      },
+      {
+       "t": "Turn the shield over and look for the order",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The buyer has cut a little blue mark under the grip. You set it in front of {vig.name} and wait. \"Blue. Yes. I see the cursed blue.\" {vig.He} pulls out a bench and sits down hard. The painter stops blaming the buyer and shows you the bargain.",
+        "effects": {
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": "bench"
+       },
+       "lose": null
+      },
+      {
+       "t": "Use the true weights from the porters' market",
+       "k": "exp",
+       "req": {
+        "flags": [
+         "fair_weights"
+        ]
+       },
+       "roll": null,
+       "win": {
+        "text": "You weigh the red earth against a piece of silver checked at the cloth market. The seller has charged for the weight of the jar as well. {vig.name} lets out a long whistle. You find enough wrong with the bill to give the painter room to bargain.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "fox"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "uncle": {
+     "text": "Arnfinn sees the cuts and names the debt to the last scrap of silver. \"I will pay. Paint enough shields for the family and give me a feast worth coming to.\" He looks from you to {vig.name}. \"Soon.\"",
+     "choices": [
+      {
+       "t": "Tell him you met over a runaway shield",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You describe how the first shield came back of its own accord. Arnfinn laughs. \"More sense than most of the family.\" He takes his sheep up the lane to tell the story. You get a quiet bench and a very wary painter for company.",
+        "effects": {
+         "renown": 2
+        },
+        "next": "bench"
+       },
+       "lose": {
+        "text": "Arnfinn hears only that the shield came back. \"A sign. Even a fool can read a sign.\" He shouts down the lane for the cook to keep the good cuts. You fail to stop the rumour before the family starts planning a feast.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "flock"
+       }
+      },
+      {
+       "t": "Haul the wet shields out of reach of his sheep",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You lift a whole stack onto the high shelf as woolly heads appear round the door. {vig.name} shouts at Arnfinn to count his flock outside. He goes, counting loudly enough to be heard at sea. You save the finished work and clear a space to paint.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "fox"
+       },
+       "lose": {
+        "text": "A ewe rubs a lovely streak of blue across her neck. Arnfinn charges you for the stained wool while {vig.name} yells that the blue is worth more than the whole animal. You pay to settle the noise. The uncle spots the tally hidden behind the shield.",
+        "effects": {
+         "silver": -2
+        },
+        "next": "flock"
+       }
+      },
+      {
+       "t": "Ask what sort of feast he has in mind",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "\"A large one.\" He names the number of sheep it will take by pointing at the entire flock. {vig.name} swears into a pot of green. Arnfinn gives you a place of honour beside him. You have been taken for a possible match before the painter knows your name.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "flock"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "flock": {
+     "text": "Arnfinn sets the price of a wedding feast against the bill. {vig.name} snatches the tally from him. \"I can pay for my own mistakes. I have had years of practice.\" A wet shield begins to slide off the rail.",
+     "choices": [
+      {
+       "t": "Save the shield and follow the painter inside",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You catch it by the grip. {vig.name} bars the door while Arnfinn is still explaining the finer points of mutton. \"You have lovely hands. I am sorry about my family.\" The painter clears a bench for you. You can finally talk without an uncle setting a price.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "bench"
+       },
+       "lose": {
+        "text": "The shield lands face down in a heap of straw. {vig.name} swears in shades of yellow until even Arnfinn leaves the yard. You pick stalks out of the wet paint in silence. Your help is needed to finish a shield before the buyer arrives.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "fox"
+       }
+      },
+      {
+       "t": "Give Arnfinn the old rule for speaking for kin",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask him to name the person who gave him leave to arrange a wedding. He counts names on his fingers and comes up short. {vig.name} holds the gate wide open for him. The uncle withdraws his offer and leaves you to finish the fox.",
+        "effects": {
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "fox"
+       },
+       "lose": {
+        "text": "You quote a saying about joining fishing crews. \"I can get a boat,\" Arnfinn says at once. {vig.name} kicks the gate shut on the rest of his plans. You lose the argument outside but gain a private talk with the painter at the workbench.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "bench"
+       }
+      },
+      {
+       "t": "Tell him you want no part of his bargain",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "Arnfinn starts to speak. The painter puts a hand flat over his open mouth. \"You heard the answer. Leave it alone.\" You walk away to the sound of sheep filling the sudden silence. You leave the family to settle its debt without you.",
+        "effects": {
+         "flags": [
+          "vig_declined",
+          "fm_vig_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "fox": {
+     "text": "{vig.name} takes a fresh brush. \"You can give a fox a blue head or make the sea red. I have had a dreadful morning. I am leaning towards the sea.\" {vig.He} has saved a little pot of gold for the eye.",
+     "choices": [
+      {
+       "t": "Find a way to hide the cuts in the design",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You turn the cuts into reeds at the edge of a blue stream. The fox lifts its nose through them with a bright gold eye. The buyer pays enough to clear the hidden bill. {vig.name} asks you to stay after the shop shuts for a private word.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "blue"
+       },
+       "lose": {
+        "text": "The reeds come out looking like a row of spears pointed at the fox. The buyer takes a look and walks away shaking his head. {vig.name} pulls you down onto the bench to start again. The hidden debt must wait another day.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "bench"
+       }
+      },
+      {
+       "t": "Hold the board through the last long coat",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You keep the curve steady while {vig.name} draws a narrow strip of blue sea around the fox. The buyer takes the shield and leaves payment under the pot. {vig.name} slams the door on his departing back. The debt is paid and the painter wants a word alone.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "blue"
+       },
+       "lose": {
+        "text": "Your arms begin to shake and the sea climbs the fox's back. {vig.name} lets out a roar of pure fury. Then a wet rag lands beside you on the bench. \"Sit down. I should have given you a stand.\" The shield needs another day's work before it can sell.",
+        "effects": {
+         "people": [
+          {
+           "id": "vig",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "bench"
+       }
+      },
+      {
+       "t": "Take your leave before the buyer comes",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{vig.name} wipes a spot of ochre from your sleeve with a damp cloth and asks if you would like to stay. You say no. \"Good road to you, then.\" {vig.He} goes back to the fox. You leave with clean clothes and no share in a stranger's quarrel.",
+        "effects": {
+         "flags": [
+          "vig_declined",
+          "fm_vig_done"
+         ],
+         "xp": 5
+        },
+        "next": null
+       },
+       "lose": null
+      }
+     ]
+    },
+    "bench": {
+     "text": "{vig.name} brings out a heel of bread and the hidden bill. \"There. You have seen my worst habit. Would you like to hear my best?\" {vig.He} leans towards you over the bench. \"I ask before I kiss anyone. May I?\"",
+     "choices": [
+      {
+       "t": "Say yes and tell {vig.him} honestly what you want",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You speak of your other ties and ask for a place in {vig.his} life as a lover. \"Yes. Mind the green.\" {vig.He} kisses you slowly over the bread. When you sit back there is green on both your sleeves. You begin an affair with the bill still on the table.",
+        "effects": {
+         "flags": [
+          "vig_lovers",
+          "vig_bill_known",
+          "fm_vig_done"
+         ],
+         "romance": "vig",
+         "people": [
+          {
+           "id": "vig",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer a hand in friendship and test the wet colours",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You offer friendship. {vig.name} shakes your hand and shows you the pots. You spot a skin forming on the blue before the whole pot goes hard. \"Friends who save paint get bread here for life.\" You have a friend at the workshop and a standing invitation to lunch.",
+        "effects": {
+         "flags": [
+          "vig_friend",
+          "fm_vig_done"
+         ],
+         "people": [
+          {
+           "id": "vig",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You ask for friendship instead and {vig.name} agrees. You try to save the blue but find a hard lump under the wet surface. The pair of you share the cost of fresh colour. Your first day as friends ends with another small bill.",
+        "effects": {
+         "flags": [
+          "vig_friend",
+          "fm_vig_done"
+         ],
+         "silver": -2
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Say no and leave the painter to the work",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{vig.name} sits back at once. \"Thank you for a straight answer. I could have used one from myself this morning.\" {vig.He} breaks the bread and wraps a piece for your journey. You leave on good terms while the painter sorts out the price of red.",
+        "effects": {
+         "flags": [
+          "vig_declined",
+          "fm_vig_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Lay out a fair price for a working partnership instead",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You decline the kiss and offer to handle the sums. {vig.name} names a price for each pot and waits while you divide the cost among the shields. \"That much left over? I could eat meat.\" You agree to work together and keep the tally in plain sight.",
+        "effects": {
+         "flags": [
+          "vig_partner",
+          "fm_vig_done"
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You decline the kiss and suggest a partnership. The first sum you work out would leave you both owing Arnfinn a flock of sheep by winter. {vig.name} slides the tally gently out of reach. You part with no wish to share a bed or a bill.",
+        "effects": {
+         "flags": [
+          "vig_declined",
+          "fm_vig_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ]
+    },
+    "blue": {
+     "text": "The bar drops across the door. {vig.name} notices it, lifts it again and steps away from the doorway. \"I keep wanting to put my hands on your face. Is that a good idea? I have washed them. Mostly.\"",
+     "choices": [
+      {
+       "t": "Say yes and ask for a kiss by the open door",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell {vig.him} about your other ties and ask if {vig.he} wants to be your lover. \"Very much.\" Warm hands cup your cheeks and a kiss takes the last of the words away. You become lovers with a gold thumbprint beside your mouth and the door wide open.",
+        "effects": {
+         "flags": [
+          "vig_lovers",
+          "fm_vig_done"
+         ],
+         "romance": "vig",
+         "people": [
+          {
+           "id": "vig",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer friendship and help clean up",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "{vig.name} takes the offer of friendship and puts you to work scraping boards. You stay until the last patch of blue comes off the floor. \"I had forgotten the wood was that colour.\" The painter gives you a place among the friends who eat in the yard.",
+        "effects": {
+         "flags": [
+          "vig_friend",
+          "fm_vig_done"
+         ],
+         "people": [
+          {
+           "id": "vig",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You agree to be friends and try to scrub the red out of the threshold. By dark you have spread it half a yard into the lane. Arnfinn follows the trail to ask about the wedding. Your new friend has to explain to Arnfinn what friendship means.",
+        "effects": {
+         "flags": [
+          "vig_friend",
+          "fm_vig_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Leave with a clear no",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{vig.name} lowers both hands and bows. \"Then I will do the sensible thing and wash my ears.\" You point out a line of red under {vig.his} chin on the way out. The painter accepts your answer and the workshop door stays open behind you.",
+        "effects": {
+         "flags": [
+          "vig_declined",
+          "fm_vig_done"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask to learn the fox pattern as a pupil instead",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "{vig.name} accepts your answer and sets out a clean board. You copy the brush strokes from the ears down to the pointed nose. \"That fox knows where the hens sleep.\" The painter offers to teach you on quiet mornings. You gain a teacher in the village.",
+        "effects": {
+         "flags": [
+          "vig_pupil",
+          "fm_vig_done"
+         ],
+         "xp": 20
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You ask for a lesson instead of a kiss. {vig.name} agrees. Your brush leaves a tail on the wrong end of the fox and the painter howls with laughter. You trade the ruined board for a sweeping broom. You pay for your lesson with an evening of work.",
+        "effects": {
+         "flags": [
+          "vig_lesson",
+          "fm_vig_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ]
+    }
+   },
+   "start": "shop"
+  },
+  {
+   "id": "fm_market",
+   "title": "Come Home, Little Snout",
+   "adult": true,
+   "where": [
+    "market"
+   ],
+   "season": [
+    "summer"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "birk_only",
+     "fm_market_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "mild",
+     "gender": "match",
+     "age": 18,
+     "being": "human",
+     "role": "Young potter. Says the last word twice when angry.",
+     "wish": "Be trusted with the whole truth.",
+     "flaw": "Repeats gossip to test it.",
+     "names": {
+      "woman": "Mildrid",
+      "man": "Mildar"
+     }
+    },
+    {
+     "id": "ravn",
+     "gender": "match",
+     "age": 67,
+     "being": "human",
+     "role": "Retired law speaker. Asks very short questions.",
+     "wish": "Enjoy love without owning anyone.",
+     "flaw": "Keeps evidence against friends.",
+     "names": {
+      "woman": "Ravnhild",
+      "man": "Ravnkel"
+     }
+    }
+   ],
+   "steps": {
+    "pots": {
+     "text": "A pig walks through the morning market with a clay pot over its head. From the sound of it the pig is calling for help. Somebody behind a stack of bowls is calling for the pot.\n\nYou catch up with both at the honey stall. The potter gives a name, {mild.name}, and an account of the pig's sins since sunrise. A streak of white clay runs from {mild.his} ear to the tip of {mild.his} nose.\n\n\"I put a crust inside to see if the mouth was wide enough. For a hand. A hand.\"\n\nThe pig turns towards your voice. You know a little tune that brings pigs home from the woods.",
+     "choices": [
+      {
+       "t": "Ease the pot off while the pig stands still",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You scratch a bristly ear through the gap and turn the pot gently. Out comes a pink nose with a crust balanced across it. {mild.name} catches the pot and hugs it. The pig follows you both to the stall in hope of another meal.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "clay"
+       },
+       "lose": {
+        "text": "The pig shakes its head at the wrong moment. The pot rolls off and you pay for the honey jar it takes with it. While you gather the pieces the seller whispers your name into the potter's ear. You have become the subject of a market rumour.",
+        "effects": {
+         "silver": -2
+        },
+        "next": "rumour"
+       }
+      },
+      {
+       "t": "Get the honey seller to part with a sticky spoon",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "The honey seller taps the spoon against the pot. The pig backs out of its own accord to lick the handle. As you help {mild.name} gather up the pieces of a broken bowl the seller whispers something to the potter. You catch your own name in the whisper.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "rumour"
+       },
+       "lose": {
+        "text": "The honey seller charges you for the spoon before the pig even smells it. {mild.name} gets the pot off while the beast is busy licking your boots. \"A dear breakfast. For the pig.\" You have paid for a clean pot and a very sticky companion.",
+        "effects": {
+         "silver": -1
+        },
+        "next": "clay"
+       }
+      },
+      {
+       "t": "Ask the potter whether the pot or the pig comes first",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{mild.name} lifts a small hammer. \"The pig, of course. I hate that pig.\" The pot cracks open with a tap and the animal sneezes crumbs down your front. The potter takes you back to the stall. You can help replace the morning's lost work.",
+        "effects": {
+         "moral": {
+          "mercy": 1
+         }
+        },
+        "next": "clay"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "clay": {
+     "text": "You sing to call the pig out from under the table. \"Come home, little snout, come home through the rye. The moon has a bowl and so have I.\" {mild.name} looks up from the clay. \"Do you sing that when you want a kiss?\"",
+     "choices": [
+      {
+       "t": "Shape a little snout on the next bowl",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You give the snout wide nostrils and a mouth ready to sing. {mild.name} adds a pair of ears. \"There. Now it knows what we are saying about it.\" The potter puts the bowl aside to dry. You earn an invitation to walk down to the landing for a private word.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "lip"
+       },
+       "lose": {
+        "text": "Your snout slides off the wet rim and lands on the pig. {mild.name} drops the bowl into the clay bucket. \"That was dry enough to sell. To sell.\" The boat horn interrupts your apology. You have the walk to the landing to make peace.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": -2
+          }
+         ]
+        },
+        "next": "lip"
+       }
+      },
+      {
+       "t": "Ask if {mild.he} would like to hear it again",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{mild.name} glances at your lips and pretends to examine a pot behind your head. You wait. \"I would. Especially if you mean it the way I asked.\" {mild.He} shuts the stall for a little while. You can talk in peace on the walk down to the landing.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "lip"
+       },
+       "lose": {
+        "text": "You lean close to sing and {mild.name} lifts a muddy hand to stop you. \"I was trying to hear the last word. You swallowed it.\" You give the potter room. A boat horn sounds below the stalls. You have only the walk to the landing left together.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "lip"
+       }
+      },
+      {
+       "t": "Tell {mild.him} the pig is your best listener",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{mild.name} looks down. The pig is asleep with its nose in a heap of damp clay. \"I will try to do better on the walk down.\" {mild.He} gives you a basket to carry if you like. You join the potter on the way to the morning boat.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "lip"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "rumour": {
+     "text": "You lead the pig back with a song. \"Come home, little snout, come home through the rye. The moon has a bowl and so have I.\" {mild.name} puts the pot down. \"I hear you sing for kisses. Is that what this is?\"",
+     "choices": [
+      {
+       "t": "Spot who is still listening",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "The honey seller is holding an empty jar to the ear nearest you. You point it out to {mild.name}. The potter shouts into the jar that the price of honey is a disgrace. You walk down to the landing alone with the potter.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "lip"
+       },
+       "lose": {
+        "text": "The honey seller repeats your song with a loud smacking sound at the end. {mild.name} shouts that the price of silence must be very high indeed. You escape down to the landing together. The rest of your talk will have to wait until the loading stops.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "lip"
+       }
+      },
+      {
+       "t": "Give {mild.him} the truth about the old pig call",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You explain how farmers fit the names of their pigs into the tune. {mild.name} tries it with your name and gets a verse too rude to finish in public. The potter takes you down the path behind the stall to the landing. Your song has turned into a private joke.",
+        "effects": {
+         "people": [
+          {
+           "id": "mild",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "lip"
+       },
+       "lose": {
+        "text": "You give the wrong village credit for the tune. The honey seller sings the old ending so loudly that every pig on the street starts walking this way. {mild.name} grabs the pots and runs. You reach the river together with a herd at your heels.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "lip"
+       }
+      },
+      {
+       "t": "Walk the pig down to its owner",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "The owner gives you a handful of peas for bringing the pig back. {mild.name} takes a pea with your leave and holds it up beside your nose. \"I could make a face out of that.\" You still have time to talk while the crew loads the boat.",
+        "effects": {
+         "moral": {
+          "mercy": 1
+         }
+        },
+        "next": "lip"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "lip": {
+     "text": "At the landing {mild.name} sets the last basket down. {mild.He} brushes the clay off {mild.his} mouth. \"I want to kiss you. I would like to see you after market days too. What would you like?\"",
+     "choices": [
+      {
+       "t": "Tell the truth about your other ties and ask to be lovers",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You speak plainly about anyone else in your life. {mild.name} agrees to be your lover and asks for the tune once more. You sing it against {mild.his} cheek before you kiss. By noon the potter is homeward bound with a promise to meet again.",
+        "effects": {
+         "flags": [
+          "mild_lovers"
+         ],
+         "romance": "mild",
+         "people": [
+          {
+           "id": "mild",
+           "bond": 15
+          }
+         ]
+        },
+        "next": "afternoon"
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer friendship and help lash the baskets aboard",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You offer friendship. {mild.name} accepts and gives you the heaviest basket at once. You pull the rope tight enough to carry the pots through rough water. \"You make a useful friend.\" The boat clears the bend at noon with your new friend waving from the stern.",
+        "effects": {
+         "flags": [
+          "mild_friend"
+         ],
+         "people": [
+          {
+           "id": "mild",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "afternoon"
+       },
+       "lose": {
+        "text": "{mild.name} agrees to be friends and you take the strain on a wet rope. A basket slides into the shallows and a cup cracks. You pay for the loss before the boat leaves. Your new friend sails home with the price of a cup and the tune.",
+        "effects": {
+         "flags": [
+          "mild_friend"
+         ],
+         "silver": -2
+        },
+        "next": "afternoon"
+       }
+      },
+      {
+       "t": "Wish {mild.him} well without making plans",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{mild.name} accepts the answer and holds up the last bowl to show a little pig scratched underneath. \"At least I can sell the story.\" The crew pushes off and the river takes the boat out of sight. You return to the market on your own.",
+        "effects": {
+         "flags": [
+          "mild_declined"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": "afternoon"
+       },
+       "lose": null
+      },
+      {
+       "t": "Give an honest answer in verse and ask to be lovers",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You name your other ties plainly before singing what you hope for. {mild.name} says yes, then asks for a kiss. You meet {mild.him} halfway. The boatman has to knock on the post to get your attention. Your new lover sails away humming your song.",
+        "effects": {
+         "romance": "mild",
+         "flags": [
+          "mild_lovers"
+         ],
+         "people": [
+          {
+           "id": "mild",
+           "bond": 12
+          }
+         ]
+        },
+        "next": "afternoon"
+       },
+       "lose": {
+        "text": "You get the rhyme wrong and ask to share a life with a pig. {mild.name} laughs, then shakes {mild.his} head. \"I want to be sure when I say yes. Quite sure.\" You leave it there. The potter sails home before noon without making a promise.",
+        "effects": {
+         "flags": [
+          "mild_declined"
+         ],
+         "renown": -1
+        },
+        "next": "afternoon"
+       }
+      }
+     ]
+    },
+    "afternoon": {
+     "text": "Late in the day a road wagon brings {ravn.name} to market. White hair hangs to {ravn.his} waist. The retired law speaker hears you humming at the empty honey stall. \"Know the words?\" You sing, \"Come home, little snout, come home through the rye. The moon has a bowl and so have I.\"\n\n{ravn.He} leans on a stick. \"Whose rye?\"",
+     "choices": [
+      {
+       "t": "Remember who pays for pigs in a standing crop",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell the old rule about gates left open at harvest. {ravn.name} taps the stick against a gate that hangs wide behind the stall. \"Witnesses?\" The question comes with a slow grin. You take the judge's seat in a little court of your own.",
+        "effects": {
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "judge"
+       },
+       "lose": {
+        "text": "You give the law for a stray horse. {ravn.name} trots down the lane making a surprisingly fine pig noise to show where your argument went wrong. The wagon driver joins in. You lose the case and get an invitation to hear the real rule beside the wagon.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "cart"
+       }
+      },
+      {
+       "t": "Carry the low bench to a patch of sun",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You put the bench where the sun lies warm on the wall. {ravn.name} settles on it, tests the boards with a heel and offers you the higher end. \"You judge. I steal the rye.\" You have an eager partner in a game of law.",
+        "effects": {
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "judge"
+       },
+       "lose": {
+        "text": "The seat lifts clean off the rotten legs. {ravn.name} raises an eyebrow. \"Did it confess?\" The stall owner asks you to take the wreckage away before the next customers arrive. You carry the board to the wagon with the retired law speaker walking beside you.",
+        "effects": {
+         "renown": -1
+        },
+        "next": "cart"
+       }
+      },
+      {
+       "t": "Admit you only care about the rhyme",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ravn.name} answers with a verse about a pig that inherits a barley field and eats the witnesses. \"I had a long career. I saved the best cases.\" {ravn.He} walks you to the wagon for the ending. You have the old speaker's attention until the driver returns.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "cart"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "judge": {
+     "text": "{ravn.name} sets a dried pea on the bench as payment for the rye. \"Guilty. What else do I owe?\" {ravn.He} lowers {ravn.his} voice. \"I would like to kiss you. A separate question. No law against asking.\"",
+     "choices": [
+      {
+       "t": "Say yes and ask if {ravn.he} wants a lover with other ties",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell {ravn.him} honestly about the people in your life. \"Good. I have a life too.\" {ravn.name} asks for the pig tune again and you sing it softly. The kiss lasts longer than the song. You become lovers with no promise to belong to each other alone.",
+        "effects": {
+         "flags": [
+          "ravn_lovers",
+          "fm_market_done"
+         ],
+         "romance": "ravn",
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer friendship and argue for a higher fine",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "{ravn.name} accepts your friendship and listens to your case for a sack of peas. You point to the size of the pig. \"Sound judgment.\" {ravn.He} puts the pea in your palm. You gain a friend who will bring a new case every market day.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You agree to be friends and try to charge a fine for every stalk. {ravn.name} asks who counted the stalks. You lose the case before the driver comes back and have to admit it in public. You keep a friend who enjoys making you prove things.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Refuse the kiss and close the court",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ravn.name} rises slowly and gives you a bow. \"A fair hearing. Rare enough.\" {ravn.He} leaves the pea behind for the wronged farmer and goes back to the waiting wagon. You finish the market day with a judgment nobody has any wish to challenge.",
+        "effects": {
+         "flags": [
+          "ravn_declined",
+          "fm_market_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Look for the trick in the pea and offer a rematch as friends",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You ask for friendship. {ravn.name} agrees and tries to sweep the pea away. You catch a glimpse of a hole through its middle. A thread leads to {ravn.his} wrist. \"I always recover my fines.\" You leave with a new friend and a useful warning about playing games against {ravn.him}.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You agree on friendship and lean close to inspect the pea. A tug sends it up the old speaker's sleeve. The driver laughs at the look on your face. {ravn.name} promises to show you how it works next time. Your new friend takes back the fine before you can collect it.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ]
+    },
+    "cart": {
+     "text": "{ravn.name} pulls a little bag of carved sticks from under the seat. \"Cases I won. Some against friends.\" {ravn.He} puts them away. \"I want to hear you sing that song again. This time I would like a kiss afterwards. Would you?\"",
+     "choices": [
+      {
+       "t": "Say yes and offer an honest place among your loves",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell {ravn.him} what you can promise and who else shares your life. \"Good terms. I accept.\" You sing the little tune and {ravn.name} meets your kiss with a hand warm against your cheek. You agree to see each other as lovers when the wagon returns.",
+        "effects": {
+         "flags": [
+          "ravn_lovers",
+          "fm_market_done"
+         ],
+         "romance": "ravn",
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Offer friendship and stay through the long tale of the pig",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "{ravn.name} agrees to friendship. The tale lasts through the loading of the wagon and the closing of the stalls. You wait to learn what happened to the farmer. \"Bought the pig.\" You gain a friend who saves the best line for the very last moment.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You settle on friendship and take a seat for the rest of the tale. You yawn halfway through the names of the witnesses. {ravn.name} stops at once. \"Sensible. I did too.\" Your new friend saves the ending for another day and leaves with the driver.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "people": [
+          {
+           "id": "ravn",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Decline and send {ravn.him} off with a wave",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "{ravn.name} accepts your answer with a nod and asks the driver if the road is dry. The wagon rattles over the stones. You hear a soft voice testing the words about the moon. The old law speaker takes only the tune away from the market.",
+        "effects": {
+         "flags": [
+          "ravn_declined",
+          "fm_market_done"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask to share a tale as friends and read the oldest case stick",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "{ravn.name} takes your offer of friendship and hands you a stick. You read out the old words for a boundary quarrel. \"My neighbour moved a stone. I moved the fence.\" You pass the rest of the afternoon comparing bad neighbours. You have a new friend who remembers every quarrel.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "xp": 15
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You agree to stay friends. Then you read a fine for stealing goats as a reward for finding them. {ravn.name} gives a long whistle. \"You would have been very popular with thieves.\" Your new friend keeps the stick to remind you of your first mistake in law.",
+        "effects": {
+         "flags": [
+          "ravn_friend",
+          "fm_market_done"
+         ],
+         "renown": -1
+        },
+        "next": null
+       }
+      }
+     ]
+    }
+   },
+   "start": "pots"
+  },
+  {
+   "id": "the_dry_bowl_mother",
+   "title": "The Dry Bowl",
+   "adult": false,
+   "where": [
+    "farm",
+    "hall"
+   ],
+   "season": [
+    "any"
+   ],
+   "time": [
+    "day"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [
+     "the_dry_bowl_done"
+    ],
+    "state": [
+     "grown_child"
+    ],
+    "min_age": 42,
+    "hero": "mother"
+   },
+   "cast": [
+    {
+     "name": "Yrsael",
+     "id": "yrsael",
+     "gender": "woman",
+     "age": 24,
+     "being": "human",
+     "role": "Your grown daughter. Asks a question and waits.",
+     "wish": "Know why her mother left her with kin and stayed away.",
+     "flaw": "Tests people with painful little lies."
+    },
+    {
+     "name": "Tinna",
+     "id": "tinna",
+     "gender": "woman",
+     "age": 40,
+     "being": "human",
+     "role": "Your sister. Sings bad news to make it bearable.",
+     "wish": "Let every branch of the family meet.",
+     "flaw": "Never leaves a secret alone."
+    }
+   ],
+   "steps": {
+    "wash": {
+     "text": "You come in from feeding the hens to find your sister Tinna washing a perfectly clean bowl. A young woman takes it from her, dries it on her sleeve and sets it in front of you.\n\nYou know the split in the rim. Your thumb fits the little hollow you wore in the wood while you waited for the pains to pass. You gave birth to a girl in this house. Your kin took her on a knee and gave her water from that bowl. You spoke her name yourself.\n\n\"Yrsael,\" you say.\n\n\"Good. That saves me asking if you remember.\" She pushes a stool towards you with her foot. \"Why did you leave me here?\"",
+     "choices": [
+      {
+       "t": "Tell her about the winter the barley failed",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You tell her how the barley went black before it filled out. The only farm offering grain wanted a woman to nurse a baby across the water. Tinna stops washing the table. Yrsael pulls up a stool of her own. She stays to hear the terms.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "grain"
+       },
+       "lose": {
+        "text": "You speak over Tinna when she tries to tell her part. She shuts her mouth and begins to hum through her nose. Yrsael knows the tune and turns to her at once. Your sister takes the telling away from you with a cradle song.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": -3
+          }
+         ]
+        },
+        "next": "song"
+       }
+      },
+      {
+       "t": "Look at what Tinna is trying to wash off",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "A little boat shows through the wet wood. Under it Tinna has cut a line from a cradle song about a woman sailing home. You remember singing it before you left to earn grain as a nurse. Your sister kept singing that promise after you sailed.",
+        "effects": {
+         "xp": 10
+        },
+        "next": "song"
+       },
+       "lose": {
+        "text": "You reach across the table for the bowl. Tinna yanks it away and knocks the lid off the grain chest. \"Show her how much a hungry house can hold,\" she snaps. Yrsael looks into the chest. Your sister has chosen where the telling will begin.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "grain"
+       }
+      },
+      {
+       "t": "Set the old grain measure on the table",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You bring out the cup Tinna used to scrape the bottom of the grain chest. The edge has worn flat along the rim. You tell Yrsael that another household offered food in return for your milk. Your daughter wants to know whose milk she drank instead.",
+        "effects": {
+         "xp": 5
+        },
+        "next": "grain"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "grain": {
+     "text": "Tinna sets the measure upright. \"Our cousin fed you with her own baby. Your mother went to feed the rich farmer's son. Her wages kept us all alive.\" Yrsael turns the cup over. \"And when the grain grew again?\"",
+     "choices": [
+      {
+       "t": "Lay out the terms of the bargain",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You use beans to mark the loads of grain and the months of service. Tinna moves the last bean back a place. \"They let you go early. The boy was eating bread.\" The table shows a summer when you were free to come home.",
+        "effects": {
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "summer"
+       },
+       "lose": {
+        "text": "You count a load sent after your service ended as wages you still owed the farmer. Tinna pushes the bean away. \"That was a gift. You had the keys by then.\" Yrsael takes the bowl outside. She wants to see where you stopped on the way home.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "road"
+       }
+      },
+      {
+       "t": "Ask Tinna to say how old she was when you left",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "She sings the answer under her breath. She was still sleeping beside your mother and borrowing a good dress to wear at feasts. \"You left your little sister to walk the floor at night.\" Yrsael reaches for her hand. Tinna finally gets to name what she gave up.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "summer"
+       },
+       "lose": {
+        "text": "You start to tell Yrsael how young Tinna was. \"Old enough to scrub sour milk out of your blankets,\" your sister shouts. She opens the door and points down the hill. \"Ask her about the day she got as far as the gate.\" Your daughter walks outside.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": -6
+          }
+         ]
+        },
+        "next": "road"
+       }
+      },
+      {
+       "t": "Admit that you took a second place for wages of your own",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell them the farmer offered you a place running his stores after the boy no longer needed you. For the first time in your life the keys and wages were yours. Yrsael sits back. She knows you chose to stay after the hunger ended.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "summer"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "song": {
+     "text": "Tinna sings a little of the old tune. \"Sleep in the hollow my shoulder made. Wake when the oar comes in.\" Yrsael sings the rest. \"She changed the words each winter. By the end it was a song about a duck.\"",
+     "choices": [
+      {
+       "t": "Ask to hear the part about the duck",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "Yrsael gives the duck a fine low voice. Tinna laughs into her hands, then cries without taking them away. \"I could keep a promise about a duck,\" she says. Yrsael takes the bowl towards the door. She wants to show you where she waited for your boat.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 6
+          }
+         ]
+        },
+        "next": "road"
+       },
+       "lose": {
+        "text": "You laugh at the wrong moment and Tinna bangs the bowl against the table. \"I sang until my mouth went dry. You could have come when the grain was safe.\" The room falls quiet. Your sister is ready to speak about the summer you stayed away.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": -5
+          }
+         ]
+        },
+        "next": "summer"
+       }
+      },
+      {
+       "t": "Read the family marks beneath the boat",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "HIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You trace the cuts made by the women who stood up for Yrsael at her naming. A later mark records the end of your service as a nurse. Tinna watches your thumb stop there. The bowl itself tells your daughter when you could have come back.",
+        "effects": {
+         "xp": 15
+        },
+        "next": "summer"
+       },
+       "lose": {
+        "text": "You point to the boat and say Tinna made it. \"I cut it,\" Yrsael says. \"She gave me the words. I wanted something that could bring you here.\" She takes the bowl outside. You have mistaken your grown daughter's work for your sister's.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "road"
+       }
+      },
+      {
+       "t": "Tell her the song was easier to send home than the truth",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell her you earned grain for the household by nursing another child. After that you earned silver for yourself. You kept sending songs with boatmen because they never asked you why you stayed. Yrsael opens the door. She asks you to walk the last part of that road.",
+        "effects": {
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": "road"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "summer": {
+     "text": "Tinna picks up the measure. \"You came up the path in summer. She was asleep across my knees. You stood by the gate and went away.\" Yrsael looks at you. \"Did I look so well without you?\"",
+     "choices": [
+      {
+       "t": "Admit you were glad she was safe and ashamed of the relief",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell her you had a paid place keeping the farm stores by then. You slept through whole nights. You liked waking to work you could finish. At the gate you heard her stir and walked away before she could start crying. Yrsael asks Tinna for the room. Your daughter wants the rest from you alone.",
+        "effects": {
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": "alone"
+       },
+       "lose": null
+      },
+      {
+       "t": "Stay at the table through your sister's anger",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "Tinna shouts until her voice breaks. She names the fevers, the bad teeth and the mornings she had to go out to work without sleep. You stay and hear her to the end. When the shouting stops the household is at the door. Your family has heard her account.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": 10
+          }
+         ]
+        },
+        "next": "door"
+       },
+       "lose": {
+        "text": "You stand up before she finishes. Tinna sweeps the cup off the table and goes out past you. \"I have had enough of watching your back.\" The yard gate bangs shut. Your sister leaves you to tell Yrsael why you chose the easier house.",
+        "effects": {
+         "people": [
+          {
+           "id": "tinna",
+           "bond": -8
+          }
+         ]
+        },
+        "next": "alone"
+       }
+      },
+      {
+       "t": "Ask what Yrsael wishes you had done that morning",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "You wait and let her turn the bowl slowly in her hands. \"I wanted you to wake me. I would have cried. I know that.\" She asks Tinna to leave the door shut behind her. Your daughter gives you the chance to answer without an audience.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "alone"
+       },
+       "lose": {
+        "text": "You ask if she would have known you by then. She stands so fast her stool goes over. \"How could I? Who would have taught me?\" Her voice brings the household running. Your daughter opens the door wide enough for everyone to hear the answer.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -4
+          }
+         ]
+        },
+        "next": "door"
+       }
+      }
+     ]
+    },
+    "road": {
+     "text": "At the gate Yrsael points to a nail in the post. \"My aunt used to hang a red cap here when I was sick. You sent the cap. She said you would see it from the water and come.\" Tinna stands in the doorway behind you.",
+     "choices": [
+      {
+       "t": "Look down the road from the height of a child",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "PER",
+        "dc": 12
+       },
+       "win": {
+        "text": "You crouch at the post. The bend hides the water completely. All a child can see is the last stretch of road where a familiar pair of boots might appear. Yrsael sits down on the bank. She asks you to stay there with her out of Tinna's hearing.",
+        "effects": {
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 8
+          }
+         ]
+        },
+        "next": "alone"
+       },
+       "lose": {
+        "text": "You point out a strip of blue through the branches. \"That is the roof of the dye shed,\" she says. \"You would know if you had walked me home once.\" She calls Tinna out of the house. The neighbours stop their work to listen.",
+        "effects": {
+         "renown": -2
+        },
+        "next": "door"
+       }
+      },
+      {
+       "t": "Offer to pull the old nail free",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "She nods. You work the nail loose and put it into her open hand. She feels along the rust with her thumb. \"Now nobody has to hang anything here for me.\" She leads you beyond the bend. You have a stretch of road where your answer belongs to her alone.",
+        "effects": {
+         "moral": {
+          "mercy": 2
+         }
+        },
+        "next": "alone"
+       },
+       "lose": {
+        "text": "The rusted head comes off against your palm. Tinna brings a clean rag and calls over a neighbour with a pair of tongs. Yrsael refuses to move until the iron is out. Your private talk at the gate has drawn a ring of witnesses.",
+        "effects": {
+         "hp": -1
+        },
+        "next": "door"
+       }
+      },
+      {
+       "t": "Call the household out and name your part in it",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You call Tinna and the people working in the yard. You tell them you came back once, saw your daughter safe on your sister's knee and walked away. After the bad harvest you wanted your wages and your sleep. Yrsael hears you admit the choice in public.",
+        "effects": {
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": "door"
+       },
+       "lose": null
+      }
+     ]
+    },
+    "alone": {
+     "text": "Yrsael rests the dry bowl on her knees. \"Tinna said you came home every winter after dark and put your hand on my head.\" She waits. Then she says, \"I made that up. Please don't take it. I need something that belongs to me.\"",
+     "choices": [
+      {
+       "t": "Tell her the hardest part without asking her to forgive you",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You tell her the first winter bought grain. After that you had keys, good wages and nights when nobody called for you. Each year you feared her question more and liked your freedom just as much. \"That I believe,\" she says. Your daughter stays to hear what you remember of her birth.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_truth"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 12
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Ask if she wants to hear what you called her before the naming",
+       "k": "exp",
+       "req": null,
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "She nods. \"Little Fist,\" you tell her. \"You held my finger so hard it went white.\" You tell her you missed that grip even while choosing quiet nights and wages over coming home. She puts a finger into your palm. Your daughter lets you hold her hand for a little while.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_truth"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 10
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You tell her you stayed away for your own peace. Then you start with the baby name before she can answer. \"You knew me for a handful of mornings. Tinna knows what I take in my broth.\" She takes the bowl away from you. Your attempt to reach back to her birth costs you the rest of the visit.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_rift"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -12
+          }
+         ]
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Tell her why you stayed away and offer to leave her in peace",
+       "k": "do",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You admit you could have returned when the hunger passed. You wanted the life you had found and left Tinna to carry the rest. Yrsael asks you to go on ahead without waiting for her. She keeps the bowl and the right to choose when you meet again.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_distance"
+         ],
+         "moral": {
+          "honor": 1
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Use a handful of grain to show how long you stayed away",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "INT",
+        "dc": 12
+       },
+       "win": {
+        "text": "You take a head of barley from the path and let a grain fall for every harvest you stayed away. Only the first pays for hunger. The rest stand for a good place, the wages you kept and the fear of coming back. Yrsael touches each grain with a fingertip. Your daughter finally has an honest count of the years.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_truth"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You count out your years away with barley from a fallen stalk. You run out of grain. Yrsael marks the missing years with little holes in the dirt. \"My first boat. My first pay. Tinna's bad winter.\" You admit you could have come home for all of them. Your daughter asks to finish counting alone.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_distance"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -4
+          }
+         ]
+        },
+        "next": null
+       }
+      }
+     ]
+    },
+    "door": {
+     "text": "Yrsael holds the bowl where everyone can see the cuts. \"You named me when I had no words. I have plenty now. Will you say I am your daughter before these people and give me a place beside your other children?\"",
+     "choices": [
+      {
+       "t": "Name her and give her a share before witnesses",
+       "k": "talk",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You name Yrsael as your daughter and give her a share of the goods you own. You tell the witnesses why you stayed away after the hungry winter. She asks Tinna to keep the account. Your daughter gains a recognised claim without having to call you mother.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_claim"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": 15
+          }
+         ],
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Give the whole account and let Yrsael answer",
+       "k": "talk",
+       "req": null,
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "You name your daughter and tell the household you chose a paid place elsewhere when you could have come home. Yrsael listens until you finish. Then she names Tinna and every woman who raised her. Your family hears both accounts and knows who did the work.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_public"
+         ],
+         "moral": {
+          "honor": 2
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You get as far as the failed harvest and start explaining the price of grain. Tinna interrupts. \"I fed her. You fed another house. Then you kept the keys.\" Yrsael makes you say whether that is true. The household hears your admission in your sister's words.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_public"
+         ],
+         "renown": -4
+        },
+        "next": null
+       }
+      },
+      {
+       "t": "Acknowledge her birth but deny her a share",
+       "k": "adv",
+       "req": null,
+       "roll": null,
+       "win": {
+        "text": "You say that you gave birth to her and that you left her here. You admit you kept the paid work long after the hunger ended. You refuse to divide your goods again. Yrsael hands the bowl to Tinna. \"Keep it safe. We will need the marks.\" Your daughter takes her claim to the assembly with your sister as her witness.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_denied"
+         ],
+         "moral": {
+          "honor": -4
+         },
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -15
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null
+      },
+      {
+       "t": "Hold your place and hear every witness before you answer",
+       "k": "do",
+       "req": null,
+       "roll": {
+        "stat": "CON",
+        "dc": 12
+       },
+       "win": {
+        "text": "You listen until the lamps burn low. A neighbour remembers the grain. Tinna remembers making your bed every spring. You name the work that kept you away and the comfort you chose over returning. Then you give Yrsael a share before them all. Your daughter leaves with her claim witnessed.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_claim"
+         ],
+         "moral": {
+          "honor": 3
+         }
+        },
+        "next": null
+       },
+       "lose": {
+        "text": "You sit down halfway through Tinna's list of the times you could have come. When you start explaining the first winter again, Yrsael walks out. Her bowl still stands in front of you. You lose the chance to answer her before the people who raised her.",
+        "effects": {
+         "flags": [
+          "the_dry_bowl_done",
+          "yrsael_rift"
+         ],
+         "people": [
+          {
+           "id": "yrsael",
+           "bond": -9
+          }
+         ]
+        },
+        "next": null
+       }
+      }
+     ]
+    }
+   },
+   "start": "wash"
+  }
+ ]
+}

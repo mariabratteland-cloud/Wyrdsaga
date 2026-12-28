@@ -1,0 +1,346 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 2 of 26
+
+--- talks / drifa
+p:
+  id: drifa
+  name: Drifa
+  gender: woman
+  age: 33
+  being: human
+  role: Thrall and drummer in the hall. Hears everything.
+  wish: Earn enough silver to buy her freedom.
+  flaw: Lies too fast.
+  pic: a6_2
+where: [at: hall, part: evening, needs: flags: [ho_drifa_done]; at: home, part: evening, needs: bond: drifa: 15]
+greet:
+  1: text: Drifa is tightening the skin on her drum. She gives it a small knock and listens. "Dead cow," she says. "But a happy one."
+  2:
+    text: Drifa has come by with her drum on her back. She sits down by your fire as if she had always sat there, and puts her bare feet close to the flames.
+    needs: at: home
+  3:
+    text: Drifa is sitting in the middle of the bench, in the best seat. She pays for her own ale these days, and she puts the silver on the table with a small bang each time, only to hear the sound.
+    needs: flags: [ho_drifa_free]
+more: Drifa drums a little with two fingers, as if she was thinking out loud.
+topics:
+  1:
+    id: dr1
+    t: Ask how much silver she still needs
+    text: "Eleven pieces," she says at once. "Yesterday it was twelve. I have a hole in the wall that nobody knows about. Except you, now." She looks at you sharply, and then she breathes out. "It feels good to tell somebody. I have counted it alone for six years."
+    repeat: False
+    needs: not_flags: [ho_drifa_free]
+    effects: people: [id: drifa, bond: 10]
+  2:
+    id: dr2
+    t: Give her 3 silver
+    text: She looks at the silver in your hand and does not take it. "I do not want to be bought free," she says. "I want to buy myself." You think about it. "Then play for me," you say. "I am paying for a whole evening."
+      A smile spreads slowly over her face. And then she plays, just for you, until the roof is dancing. "Eight," she says when she is done, and closes her hand around the silver.
+    repeat: False
+    needs: silver: 3, heard: [dr1], not_flags: [ho_drifa_free]
+    effects: silver: -3, people: [id: drifa, bond: 20], flags: [ho_drifa_silver], xp: 15
+  3:
+    id: dr3
+    t: Ask what she will do on her first free day
+    text: "Sleep," she says. "Then I am going to wake up, and see that it is late. And then I will turn around and go back to sleep, on purpose." She closes her eyes, as if she was already there. "And after that I will go to a feast and sit down on a bench. And somebody else will have to bring ME the beer."
+    repeat: False
+    needs: not_flags: [ho_drifa_free]
+    effects: people: [id: drifa, bond: 8]
+  4:
+    id: dr4
+    t: Ask how she met Toste
+    text: "He came in here with a broken string and asked if he could borrow a hair from my horse," says Drifa. "I said that I did not own a horse. I do not even own my shoes. Then he sat down on the floor beside me and said: 'What do you own, then?' And I said: 'The beat.'"
+      She gives the drum a knock. "Since then he has never started a song without looking at me first."
+    repeat: False
+    needs: flags: [ta_first_bench_done]
+    effects: people: [id: drifa, bond: 5; id: toste, bond: 2]
+  5:
+    id: dr5
+    t: Ask her how it feels to be free
+    text: "Tiring," says Drifa. "I have to decide everything myself. Yesterday I stood in front of two cheeses until it got dark." She laughs, and then she looks down at her hands. "I took them both," she says.
+    repeat: False
+    needs: flags: [ho_drifa_free]
+    effects: people: [id: drifa, bond: 10]
+
+--- talks / ylva
+p:
+  id: ylva
+  name: Ylva Stormhand
+  gender: woman
+  age: 28
+  being: human
+  role: Builds ships with her father. Quick, proud and full of plans.
+  wish: Sail to a coast nobody has named.
+  flaw: Would rather drown than ask for help.
+  pic: a9_1
+where:
+  1: at: harbour, part: day, needs: flags: [ho_ylva1_done]
+  2: at: home, part: evening, needs: bond: ylva: 25, not_flags: [ho_married]
+  3: at: home, part: evening, needs: married: ylva
+greet:
+  1: text: Ylva has a row of nails between her lips and cannot talk. She waves the hammer at you instead. You take a step back.
+  2: text: Ylva sees you from far away and hits her thumb. "That was your fault," she calls happily., needs: flags: [ho_ylva_love]
+  3:
+    text: Ylva has come up from the harbour to sit by your fire. She smells of tar and salt, and she has brought fish. "I was just passing," she says. Nobody just passes your farm. It lies at the end of the road.
+    needs: at: home
+  4:
+    text: Your wife sits with her feet on the table, drawing ships on the tabletop with a piece of coal. "Your aunt has not seen it yet," she whispers.
+    needs: married: ylva
+more: Ylva takes a deep breath and looks out towards the sea, the way other people look at a friend.
+topics:
+  1:
+    id: yl1
+    t: Ask how the ship in the cave is doing
+    text: "She misses me," says Ylva. "I was down there last night and tightened the ropes. I have carved something under the front bench, where nobody can see it." She becomes a little shy. "It is a goat. So that you are on board, in a way."
+    repeat: False
+    needs: flags: [ho_ylva2_done]
+    effects: people: [id: ylva, bond: 6]
+  2:
+    id: yl2
+    t: Ask about her brother
+    text: "Eirik laughed with his mouth full," says Ylva. "He could not swim. He said that a good shipbuilder does not need to." She hammers in a nail, very exactly. "I am angry with him. Is that terrible? I love him, and I am so angry with him that I could scream."
+      "It is not terrible," you say. She nods many times without looking up.
+    repeat: False
+    needs: facts: [torgrim_son], bond: ylva: 20
+    effects: people: [id: ylva, bond: 9], xp: 5
+  3:
+    id: yl3
+    t: Tell her that she is beautiful
+    text: "I have tar in my ears," says Ylva. "I know," you say. She looks at you with narrow eyes to see if you are making fun of her. Then she forgets what she was going to do, picks up the saw, puts it down, and picks up the bread. "Go away," she says. "No. Stay."
+    repeat: False
+    needs: flags: [ho_ylva2_done], not_flags: [ho_ylva_friend]
+    effects: people: [id: ylva, bond: 7]
+  4:
+    id: yl4
+    t: Ask what kind of wedding she wants
+    text: "A short one," says Ylva. "With good food. And I am not going to wear shoes that hurt." She is quiet for a moment. "And I want one empty chair by the wall, with a cup on it. For Eirik. Do you think that people will find it strange?" "I will pour the ale in it myself," you say. She has to look at the sea for a while.
+    repeat: False
+    needs: flags: [ho_with_ylva], not_flags: [ho_married]
+    effects: people: [id: ylva, bond: 12]
+  5:
+    id: yl5
+    t: Ask if she misses the open sea
+    text: "Every day," says your wife. "And every evening I am glad that I am here. It is very annoying." She takes your hand and puts it on the map she has drawn. "In the summer," she says. "Four weeks. You, me and the ship. And then home again, before your aunt has had time to rearrange everything."
+    repeat: False
+    needs: married: ylva
+    effects: people: [id: ylva, bond: 8]
+  6:
+    id: yl6
+    t: Say that you are thinking about last night
+    text: She misses the nail. She misses it once more. "I am working," says Ylva sternly. Then she looks around to make sure that nobody is watching, takes hold of your shirt and gives you a quick kiss that tastes of salt. "There," she says. "Now I shall have to do this whole plank again."
+    repeat: False
+    needs: flags: [ho_night_ylva]
+    effects: people: [id: ylva, bond: 5]
+
+--- talks / rurik
+p:
+  id: rurik
+  name: Rurik Ashmane
+  gender: man
+  age: 34
+  being: human
+  role: Shepherd with a raider's scars. A widower with a small daughter.
+  wish: Give his daughter a quiet life.
+  flaw: Thinks he does not deserve a good one.
+  pic: a4_1
+where:
+  1: at: pasture, needs: flags: [ho_rurik1_done]
+  2: at: home, part: evening, needs: bond: rurik: 25, not_flags: [ho_married]
+  3: at: home, part: evening, needs: married: rurik
+greet:
+  1:
+    text: Rurik is sitting on a stone with his bone needle and his wool. When he hears steps, he hides it under his cloak. Then he sees that it is you, and takes it out again.
+  2: text: Rurik stands up so fast when you come that he drops a sheep., needs: flags: [ho_rurik_love]
+  3:
+    text: Rurik fills the whole doorway. He has brought a cheese, and he is holding it in front of him like a shield. "Tora is with her grandmother," he says. "It was so quiet up there."
+    needs: at: home
+  4:
+    text: Your husband is sitting on the floor with a pile of wool in his lap. He is making something very small. When you come in, he holds it up without a word, and his eyes are shining.
+    needs: married: rurik
+more: Rurik nods slowly. He is a man who thinks that a silence is also a kind of conversation.
+topics:
+  1:
+    id: ru1
+    t: Ask him what he is making
+    text: "A hat," he says. "For Oddveig. She has cold ears, and she will never say so." He turns it over. There are tiny fish all around the edge. "I leave it on the step. She thinks that it is from the goði's wife." "The goði has no wife," you say. "No," says Rurik. "She has not thought of that yet."
+    repeat: False
+    needs: not_flags: [ho_oddveig_done]
+    effects: people: [id: rurik, bond: 8]
+  2:
+    id: ru2
+    t: Ask him about the time when he was a raider
+    text: He looks at his hands for a long time. "I was good at it," he says. "That is the worst thing about it. People think that it was the fighting I dream about. It is not. It is a door. I kicked it in, and inside there was a table laid for supper. Five bowls. Nobody was there. They had run."
+      "I ate their soup," he says. "I think about that soup every day."
+    repeat: False
+    needs: bond: rurik: 20
+    effects: people: [id: rurik, bond: 12], xp: 10
+  3:
+    id: ru3
+    t: Ask him how Tora is
+    text: His whole face changes. "She has taught the lamb to sit," he says. "And she has asked me where the moon goes, why worms have no face, and if you are coming to supper." He looks at you, and then very quickly at a sheep. "I could only answer one of them. I said that I hoped so."
+    repeat: False
+    needs: not_flags: [ho_married]
+    effects: people: [id: rurik, bond: 7; id: tora, bond: 3]
+  4:
+    id: ru4
+    t: Ask him if he is nervous about the wedding
+    text: "No," says Rurik. The sheep behind him has got ribbons on its horns. He sees that you see it. "That was to practise," he says. After a while he adds: "Yes."
+    repeat: False
+    needs: flags: [ho_with_rurik], not_flags: [ho_married]
+    effects: people: [id: rurik, bond: 10]
+  5:
+    id: ru5
+    t: Tell him that he is a good man
+    text: He opens his mouth to say no. You hold up a finger. He closes it again. You can see how hard he is working. "Thank you," says your husband at last, as if it was a word in a foreign language. "You said it yesterday, too." "I am going to say it tomorrow as well," you say.
+    repeat: True
+    needs: married: rurik
+    effects: people: [id: rurik, bond: 5]
+  6:
+    id: ru6
+    t: Ask him if he slept well
+    text: "Yes," says Rurik. He thinks. "I did not know that one could," he adds. He turns around to look for something, and you see that he has his shirt on inside out. You decide not to tell him. The sheep already know.
+    repeat: False
+    needs: flags: [ho_night_rurik]
+    effects: people: [id: rurik, bond: 5]
+
+--- talks / oddveig
+p:
+  id: oddveig
+  name: Oddveig
+  gender: woman
+  age: 79
+  being: human
+  role: The oldest woman in Alder Bay. Lost her only daughter.
+  wish: Keep her granddaughter safe.
+  flaw: Never forgives anything quickly.
+  pic: a7_2
+where: [at: well, part: day]
+greet:
+  1: text: Old Oddveig is sitting on her bench in the sun with a bucket of fish. She looks at you, and then at the fish, as if she was comparing.
+  2: text: Oddveig moves her stick, so that there is room for you on the bench. From her that is the same as a hug., needs: bond: oddveig: 15
+more: Oddveig sucks on her one good tooth. "Do not stand there and block the sun," she says.
+topics:
+  1:
+    id: od1
+    t: Ask her how one gets to be seventy-nine
+    text: "Spite," says Oddveig. She cuts the head off a herring. "And leeks."
+    repeat: False
+    effects: people: [id: oddveig, bond: 5]
+  2:
+    id: od2
+    t: Ask her if she has really met Toste before
+    text: The knife stops. "He sang at my mother's wedding," she says. "I was not born yet, but she told me about it all her life. A man with a crooked nose, who carried in the benches. She said that he danced with every old woman in the hall before he danced with a single young one."
+      "When he came here this spring, he carried in a bench and asked me to dance. I am seventy-nine," says Oddveig. "I danced."
+    repeat: False
+    needs: flags: [ta_first_bench_done]
+    effects: people: [id: oddveig, bond: 8; id: toste, bond: 3], xp: 10
+  3:
+    id: od3
+    t: Bring her something to eat (1 food)
+    text: She looks into the bag. She smells it. "Too much salt," says Oddveig, and eats all of it. When you get up to go, she gets hold of your sleeve. "Tomorrow, too," she says, "if you happen to have nothing better to do."
+    repeat: True
+    needs: food: 1
+    effects: food: -1, people: [id: oddveig, bond: 7]
+
+--- talks / torgrim
+p:
+  id: torgrim
+  name: Torgrim Oakhand
+  gender: man
+  age: 61
+  being: human
+  role: Master shipbuilder and Ylva's father. Speaks little.
+  wish: Never lose another child to the sea.
+  flaw: Hides fear behind anger.
+  pic: a1_2
+where: [at: harbour, part: day, needs: flags: [ho_ylva1_done]]
+greet:
+  1: text: Torgrim is planing a plank. He nods at you. It is a very small nod, and it uses up all the friendliness he had planned for today.
+  2:
+    text: "There you are," says Torgrim. He shoves a bench towards you with his foot. "Sit. You can hold the end of this."
+    needs: flags: [ho_engaged; ho_with_ylva]
+more: Torgrim blows the dust off the plank and looks along it with one eye.
+topics:
+  1:
+    id: to1
+    t: Ask him how he chooses the right tree
+    text: He stops planing. "You ask it," he says. "You put your ear against it when the wind is blowing. A tree that creaks has got a crack inside it. A tree that hums will carry you to Iceland." He has never said so many words to you at one time. He seems to notice it himself, and closes his mouth.
+    repeat: False
+    effects: people: [id: torgrim, bond: 8], facts: [torgrim_praise]
+  2:
+    id: to2
+    t: Tell him that his ships are beautiful
+    text: "Hm," says Torgrim. He turns his back on you. The conversation is over, and so is the sunshine.
+    repeat: False
+    needs: not_flags: [ho_engaged]
+    effects: people: [id: torgrim, bond: -4]
+  3:
+    id: to3
+    t: Ask how it is to work with Ylva now
+    text: "She is better than me," he says. He looks around to make sure that nobody has heard it. "She has been so for three years. I have hung up his axe, and she uses it." He runs his thumb along the plank. "The first morning I heard it, that sound, his axe. I thought for one moment." He does not say the rest. "It is a good sound," he says.
+    repeat: False
+    needs: flags: [ho_ship_blessed]
+    effects: people: [id: torgrim, bond: 10; id: ylva, bond: 3]
+
+--- talks / leif
+p:
+  id: leif
+  name: Leif
+  gender: man
+  age: 8
+  being: human
+  role: The boy who takes cheese. Lives with you now.
+  wish: Belong to somebody.
+  flaw: Always thinks that he has to pay.
+  pic: a8_1
+where: [at: home, needs: flags: [ho_leif_home]]
+greet:
+  1:
+    text: Leif is stacking firewood. The pile is so neat that it looks like a wall. When he sees you, he stands up straight. "I have only had one piece of bread," he says at once.
+    needs: yrs: [leif; 0; 3]
+  2:
+    text: Leif comes running and throws his arms around your waist. Then he remembers himself, lets go, and pretends that he stumbled.
+    needs: bond: leif: 15, yrs: [leif; 0; 3]
+  3:
+    text: Leif has soot on his nose and has grown out of his trousers again. "Have we got anything to eat?" he asks, with his head in the food chest. He has not asked if he may for a long time.
+    needs: yrs: [leif; 4; 8]
+  4:
+    text: Leif ducks under the door frame, as he has to do now. He puts a new iron hook on the table, as if it was nothing. "You said that the old one was loose," he says.
+    needs: yrs: [leif; 9; 99]
+more: Leif sits down on the woodpile and dangles his legs.
+topics:
+  1:
+    id: le1
+    t: Tell him that he does not have to pay for bread
+    text: He looks at you for a long time to find out where the trick is. "Not even with work?" he asks. "Not even with work," you say. "But who is going to stack the wood?" "You can stack it if you think it is fun," you say. Leif looks at the woodpile. "I think it is a LOT of fun," he says, with great relief.
+    repeat: False
+    needs: yrs: [leif; 0; 3]
+    effects: people: [id: leif, bond: 15]
+  2:
+    id: le2
+    t: Ask him what he wants to be when he grows up
+    text: "Somebody who has a door," says Leif. He thinks about it. "And then I would open it."
+    repeat: False
+    needs: yrs: [leif; 0; 3]
+    effects: people: [id: leif, bond: 8]
+  3:
+    id: le3
+    t: Teach him to whistle
+    text: It takes the whole afternoon. First he only blows, and then he spits, and then the goat leaves. And then it comes, a thin, clear little note. Leif gets quite scared by it. Then he runs three times around the house and whistles to everybody he can find, including the soup.
+    repeat: False
+    needs: bond: leif: 10, yrs: [leif; 0; 3]
+    effects: people: [id: leif, bond: 10], xp: 5
+  4:
+    id: le4
+    t: Ask him how it is going at the smithy
+    text: "I made a nail today," says Leif, "and Hroar did not swear at it. He looked at it for a long time, and then he swore at the hammer." He puts the nail on the table in front of you. It is a very good nail. You are allowed to keep it.
+    repeat: False
+    needs: yrs: [leif; 4; 8]
+    effects: people: [id: leif, bond: 8]
+  5:
+    id: le5
+    t: Ask him if he still remembers the first winter
+    text: "I remember that I counted the bread," says Leif. "I had to know how much there was, in case it came to an end." He turns the cup around between his big hands. "I do not know when I stopped. That is the best thing about it. I did not notice."
+    repeat: False
+    needs: yrs: [leif; 9; 99]
+    effects: people: [id: leif, bond: 10]
+
+=== END OF FILE hearth-people-2.txt

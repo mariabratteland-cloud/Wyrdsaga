@@ -1,0 +1,27 @@
+/* More ways to answer, what people think of you, and choices that come back later (Mawk 28.12).
+   more.json: extra choices in every scene (more_src.py). react.json: how people react when you answer them in a talk (react_src.py). hearth8.json: what came of it (echo_src.py) */
+const MORE=@@MOREDATA@@,RE=@@REACTDATA@@;
+/* every scene gets its extra choices. An extra one copies the consequences of an old one, with its own words. _i = which old one it follows */
+function addMore(s){const X=MORE[s.id]||[];if(s.talk)return s;const steps={};for(const k in s.steps){const st=s.steps[k];steps[k]={...st,choices:st.choices.map((c,i)=>({...c,_i:i}))};
+  for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...w.effects,...x.e,flags:[...(w.effects.flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
+ return{...s,steps}}
+/* what kind of person you are: counted from the choices you make */
+const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};
+const toneOf=c=>c.tone||(c.roll&&/STR|CON/.test(c.roll.stat)?'bold':/\b(joke|laugh|sing|dance|pretend|funny)\b/i.test(c.t)?'funny':/\b(trick|lie|sneak|bargain|distract|secretly|bet|hide)\b/i.test(c.t)?'sly':/\b(truth|honest|exactly|admit|straight out|say that you)\b/i.test(c.t)?'honest':/\b(help|comfort|hold|thank|give|share|offer|sit down|sit with|stay|invite|take care)\b/i.test(c.t)?'kind':/\b(run|jump|climb|challenge|shout|fight|grab|throw)\b/i.test(c.t)?'bold':'');
+const tones=()=>W.tone||(W.tone={}),toneSum=()=>Object.values(tones()).reduce((a,b)=>a+b,0),repute=()=>{if(!W||toneSum()<12)return'';const t=tones();return Object.keys(TONE).reduce((a,b)=>(t[b]||0)>(t[a]||0)?b:a)},repBon=k=>{const r=typeof W!=='undefined'&&repute();return r&&TONE[r][2]===k?1:0};
+function remember(c){if(!W)return;const t=toneOf(c);if(t){tones()[t]=(tones()[t]||0)+1;if(tones()[t]===5)flags.add('ho_tone_'+t);if(toneSum()>=20)flags.add('ho_known')}if(!S.talk&&c._i!=null)(W.picks||(W.picks={}))[S.id+'.'+S.k]=c._i}
+const fameBox=()=>{const r=repute(),t=tones(),mx=Math.max(1,...Object.values(t));return`<h3>What people think of you</h3><p>${r?`<b>${W.byname?esc(W.byname)+'. ':''}</b>${TONE[r][1]}. <b>+1 to ${STAT[TONE[r][2]]}.</b>`:'They are still making up their minds. It depends on what you choose to say and do.'}</p>${toneSum()?`<div class="tn">${Object.keys(TONE).map(k=>`<span>${cap(TONE[k][0])}</span><div class="bar"><i style="width:${Math.round(100*(t[k]||0)/mx)}%"></i></div>`).join('')}</div>`:''}`};
+/* a choice comes back some days later. After two years it is old news */
+const later=n=>Object.keys(n.after||{}).every(k=>{const d=W.did[k];return d!=null&&W.day-d>=n.after[k]&&W.day-d<=720})&&Object.keys(n.pick||{}).every(k=>W.picks&&n.pick[k].includes(W.picks[k]));
+/* after something new has been said: how do you answer? First their own reply, then replies that fit how they are */
+const answers=(id,c)=>!!RE.who[id]&&!c.rep&&!!c.tid&&!(c.win.effects&&(c.win.effects.flags||[]).length);
+function reply(id,tone){const[tp]=RE.who[id],n=(W.re||(W.re={}))[id+tone]||0,P_=RE.pool[tp][tone],h=[...id].reduce((a,x)=>a+x.charCodeAt(0),0),L=[...((RE.own[id]||{})[tone]?[RE.own[id][tone]]:[]),...P_.map((x,i)=>P_[(i+h)%P_.length])];return words(L[n%L.length],id)}
+function answer(id){const[,like,dis]=RE.who[id],w=W.re||(W.re={}),n=W.heard.length;
+ return{text:'',pic:pic,day:!night,choices:[...['kind','funny','honest','bold','own'].map(t=>({t:words(RE.ask[t][n%3],id),k:'talk',tone:t==='own'?'honest':t,note:w[id+t]&&t===like?first(id)+' likes this':'',re:id+t,win:{text:reply(id,t),effects:{people:[{id,bond:t===like?4:t===dis?-1:1}]},next:'more'}})),{t:'Just nod and listen',k:'exp',win:{text:words(['{n} nods back. It is a good sort of silence.','You nod. {n} looks as if that was quite enough.','You do not say anything. {n} does not seem to mind.'][n%3],id),effects:{},next:'more'}}]}}
+
+/* Admired from Afar: people look at you, and now and then something comes of it. At most twice a day, only the first time you come to a place that day.
+   Before Toste dares to speak to you (ta_cap), it can also be a small sign that he has been there */
+function glance(at){const G_=HP.town.glance;if(!W.adm||!G_)return'';if(W.glDay!==W.day){W.glDay=W.day;W.gl={}}const g=W.gl;if(!(at in g)){g[at]='';const n=Object.values(g).filter(Boolean).length,shy=flags.has('ta_ash_tree_done')&&!flags.has('ta_cap_done')&&!Object.values(g).some(x=>x&&x.tr);
+  if(n<2&&W.day>1&&Math.random()<.6){const tr=shy&&at!=='hall'&&Math.random()<.6,L=tr?G_.trace:G_.at[at]||[],sn=W.glSeen||(W.glSeen=[]),key=i=>(tr?'t':at)+i;let I=L.map((_,i)=>i).filter(i=>!sn.includes(key(i)));if(!I.length&&!tr){W.glSeen=sn.filter(k=>!k.startsWith(at));I=L.map((_,i)=>i)}
+   if(I.length){const i=I[Math.floor(Math.random()*I.length)],e=L[i][1];W.glSeen.push(key(i));g[at]={t:L[i][0],tr,e};if(e.food)W.food+=e.food;if(e.silver)H.silver+=e.silver;if(e.hp)H.hp=Math.min(maxhp(),H.hp+e.hp);saveW()}}}
+ const x=g[at];return x?`<p class="gl">${esc(x.t)}${Object.keys(x.e).map(k=>` <b>+${x.e[k]} ${{food:'food',silver:'silver',hp:'health'}[k]}</b>`).join('')}</p>`:''}

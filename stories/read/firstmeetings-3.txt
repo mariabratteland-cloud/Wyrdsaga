@@ -1,0 +1,133 @@
+WYRDSAGA: STORIES. First meetings, file 3 of 4
+
+======================================================================
+SCENE fm_market: Come Home, Little Snout
+adult: True, where: [market], season: [summer], time: [day], needs: not_flags: [birk_only; fm_market_done], min_age: 18, start: pots
+People: id: mild, gender: match, age: 18, role: Young potter. Says the last word twice when angry.; id: ravn, gender: match, age: 67, role: Retired law speaker. Asks very short questions.
+
+[step pots] 
+A pig walks through the morning market with a clay pot over its head. From the sound of it the pig is calling for help. Somebody behind a stack of bowls is calling for the pot.
+You catch up with both at the honey stall. The potter gives a name, {mild.name}, and an account of the pig's sins since sunrise. A streak of white clay runs from {mild.his} ear to the tip of {mild.his} nose.
+"I put a crust inside to see if the mouth was wide enough. For a hand. A hand."
+The pig turns towards your voice. You know a little tune that brings pigs home from the woods.
+  * Ease the pot off while the pig stands still   (roll: stat: DEX, dc: 12)
+    goes well: You scratch a bristly ear through the gap and turn the pot gently. Out comes a pink nose with a crust balanced across it. {mild.name} catches the pot and hugs it. The pig follows you both to the stall in hope of another meal.
+      -> effects: people: [id: mild, bond: 6], next: clay
+    goes wrong: The pig shakes its head at the wrong moment. The pot rolls off and you pay for the honey jar it takes with it. While you gather the pieces the seller whispers your name into the potter's ear. You have become the subject of a market rumour.
+      -> effects: silver: -2, next: rumour
+  * Get the honey seller to part with a sticky spoon   (roll: stat: CHA, dc: 12)
+    goes well: The honey seller taps the spoon against the pot. The pig backs out of its own accord to lick the handle. As you help {mild.name} gather up the pieces of a broken bowl the seller whispers something to the potter. You catch your own name in the whisper.
+      -> effects: xp: 10, next: rumour
+    goes wrong: The honey seller charges you for the spoon before the pig even smells it. {mild.name} gets the pot off while the beast is busy licking your boots. "A dear breakfast. For the pig." You have paid for a clean pot and a very sticky companion.
+      -> effects: silver: -1, next: clay
+  * Ask the potter whether the pot or the pig comes first
+    then: {mild.name} lifts a small hammer. "The pig, of course. I hate that pig." The pot cracks open with a tap and the animal sneezes crumbs down your front. The potter takes you back to the stall. You can help replace the morning's lost work.
+      -> effects: moral: mercy: 1, next: clay
+
+[step clay] 
+You sing to call the pig out from under the table. "Come home, little snout, come home through the rye. The moon has a bowl and so have I." {mild.name} looks up from the clay. "Do you sing that when you want a kiss?"
+  * Shape a little snout on the next bowl   (roll: stat: DEX, dc: 12)
+    goes well: You give the snout wide nostrils and a mouth ready to sing. {mild.name} adds a pair of ears. "There. Now it knows what we are saying about it." The potter puts the bowl aside to dry. You earn an invitation to walk down to the landing for a private word.
+      -> effects: people: [id: mild, bond: 8], next: lip
+    goes wrong: Your snout slides off the wet rim and lands on the pig. {mild.name} drops the bowl into the clay bucket. "That was dry enough to sell. To sell." The boat horn interrupts your apology. You have the walk to the landing to make peace.
+      -> effects: people: [id: mild, bond: -2], next: lip
+  * Ask if {mild.he} would like to hear it again   (roll: stat: WIS, dc: 12)
+    goes well: {mild.name} glances at your lips and pretends to examine a pot behind your head. You wait. "I would. Especially if you mean it the way I asked." {mild.He} shuts the stall for a little while. You can talk in peace on the walk down to the landing.
+      -> effects: people: [id: mild, bond: 8], next: lip
+    goes wrong: You lean close to sing and {mild.name} lifts a muddy hand to stop you. "I was trying to hear the last word. You swallowed it." You give the potter room. A boat horn sounds below the stalls. You have only the walk to the landing left together.
+      -> effects: people: [id: mild, bond: -3], next: lip
+  * Tell {mild.him} the pig is your best listener
+    then: {mild.name} looks down. The pig is asleep with its nose in a heap of damp clay. "I will try to do better on the walk down." {mild.He} gives you a basket to carry if you like. You join the potter on the way to the morning boat.
+      -> effects: xp: 5, next: lip
+
+[step rumour] 
+You lead the pig back with a song. "Come home, little snout, come home through the rye. The moon has a bowl and so have I." {mild.name} puts the pot down. "I hear you sing for kisses. Is that what this is?"
+  * Spot who is still listening   (roll: stat: PER, dc: 12)
+    goes well: The honey seller is holding an empty jar to the ear nearest you. You point it out to {mild.name}. The potter shouts into the jar that the price of honey is a disgrace. You walk down to the landing alone with the potter.
+      -> effects: xp: 10, next: lip
+    goes wrong: The honey seller repeats your song with a loud smacking sound at the end. {mild.name} shouts that the price of silence must be very high indeed. You escape down to the landing together. The rest of your talk will have to wait until the loading stops.
+      -> effects: renown: -1, next: lip
+  * Give {mild.him} the truth about the old pig call   (roll: stat: HIS, dc: 12)
+    goes well: You explain how farmers fit the names of their pigs into the tune. {mild.name} tries it with your name and gets a verse too rude to finish in public. The potter takes you down the path behind the stall to the landing. Your song has turned into a private joke.
+      -> effects: people: [id: mild, bond: 8], next: lip
+    goes wrong: You give the wrong village credit for the tune. The honey seller sings the old ending so loudly that every pig on the street starts walking this way. {mild.name} grabs the pots and runs. You reach the river together with a herd at your heels.
+      -> effects: renown: -2, next: lip
+  * Walk the pig down to its owner
+    then: The owner gives you a handful of peas for bringing the pig back. {mild.name} takes a pea with your leave and holds it up beside your nose. "I could make a face out of that." You still have time to talk while the crew loads the boat.
+      -> effects: moral: mercy: 1, next: lip
+
+[step lip] 
+At the landing {mild.name} sets the last basket down. {mild.He} brushes the clay off {mild.his} mouth. "I want to kiss you. I would like to see you after market days too. What would you like?"
+  * Tell the truth about your other ties and ask to be lovers
+    then: You speak plainly about anyone else in your life. {mild.name} agrees to be your lover and asks for the tune once more. You sing it against {mild.his} cheek before you kiss. By noon the potter is homeward bound with a promise to meet again.
+      -> effects: flags: [mild_lovers], romance: mild, people: [id: mild, bond: 15], next: afternoon
+  * Offer friendship and help lash the baskets aboard   (roll: stat: STR, dc: 12)
+    goes well: You offer friendship. {mild.name} accepts and gives you the heaviest basket at once. You pull the rope tight enough to carry the pots through rough water. "You make a useful friend." The boat clears the bend at noon with your new friend waving from the stern.
+      -> effects: flags: [mild_friend], people: [id: mild, bond: 8], next: afternoon
+    goes wrong: {mild.name} agrees to be friends and you take the strain on a wet rope. A basket slides into the shallows and a cup cracks. You pay for the loss before the boat leaves. Your new friend sails home with the price of a cup and the tune.
+      -> effects: flags: [mild_friend], silver: -2, next: afternoon
+  * Wish {mild.him} well without making plans
+    then: {mild.name} accepts the answer and holds up the last bowl to show a little pig scratched underneath. "At least I can sell the story." The crew pushes off and the river takes the boat out of sight. You return to the market on your own.
+      -> effects: flags: [mild_declined], moral: honor: 1, next: afternoon
+  * Give an honest answer in verse and ask to be lovers   (roll: stat: CHA, dc: 12)
+    goes well: You name your other ties plainly before singing what you hope for. {mild.name} says yes, then asks for a kiss. You meet {mild.him} halfway. The boatman has to knock on the post to get your attention. Your new lover sails away humming your song.
+      -> effects: romance: mild, flags: [mild_lovers], people: [id: mild, bond: 12], next: afternoon
+    goes wrong: You get the rhyme wrong and ask to share a life with a pig. {mild.name} laughs, then shakes {mild.his} head. "I want to be sure when I say yes. Quite sure." You leave it there. The potter sails home before noon without making a promise.
+      -> effects: flags: [mild_declined], renown: -1, next: afternoon
+
+[step afternoon] 
+Late in the day a road wagon brings {ravn.name} to market. White hair hangs to {ravn.his} waist. The retired law speaker hears you humming at the empty honey stall. "Know the words?" You sing, "Come home, little snout, come home through the rye. The moon has a bowl and so have I."
+{ravn.He} leans on a stick. "Whose rye?"
+  * Remember who pays for pigs in a standing crop   (roll: stat: HIS, dc: 12)
+    goes well: You tell the old rule about gates left open at harvest. {ravn.name} taps the stick against a gate that hangs wide behind the stall. "Witnesses?" The question comes with a slow grin. You take the judge's seat in a little court of your own.
+      -> effects: people: [id: ravn, bond: 8], next: judge
+    goes wrong: You give the law for a stray horse. {ravn.name} trots down the lane making a surprisingly fine pig noise to show where your argument went wrong. The wagon driver joins in. You lose the case and get an invitation to hear the real rule beside the wagon.
+      -> effects: renown: -1, next: cart
+  * Carry the low bench to a patch of sun   (roll: stat: STR, dc: 12)
+    goes well: You put the bench where the sun lies warm on the wall. {ravn.name} settles on it, tests the boards with a heel and offers you the higher end. "You judge. I steal the rye." You have an eager partner in a game of law.
+      -> effects: people: [id: ravn, bond: 6], next: judge
+    goes wrong: The seat lifts clean off the rotten legs. {ravn.name} raises an eyebrow. "Did it confess?" The stall owner asks you to take the wreckage away before the next customers arrive. You carry the board to the wagon with the retired law speaker walking beside you.
+      -> effects: renown: -1, next: cart
+  * Admit you only care about the rhyme
+    then: {ravn.name} answers with a verse about a pig that inherits a barley field and eats the witnesses. "I had a long career. I saved the best cases." {ravn.He} walks you to the wagon for the ending. You have the old speaker's attention until the driver returns.
+      -> effects: xp: 5, next: cart
+
+[step judge] 
+{ravn.name} sets a dried pea on the bench as payment for the rye. "Guilty. What else do I owe?" {ravn.He} lowers {ravn.his} voice. "I would like to kiss you. A separate question. No law against asking."
+  * Say yes and ask if {ravn.he} wants a lover with other ties
+    then: You tell {ravn.him} honestly about the people in your life. "Good. I have a life too." {ravn.name} asks for the pig tune again and you sing it softly. The kiss lasts longer than the song. You become lovers with no promise to belong to each other alone.
+      -> effects: flags: [ravn_lovers; fm_market_done], romance: ravn, people: [id: ravn, bond: 15]
+  * Offer friendship and argue for a higher fine   (roll: stat: CHA, dc: 12)
+    goes well: {ravn.name} accepts your friendship and listens to your case for a sack of peas. You point to the size of the pig. "Sound judgment." {ravn.He} puts the pea in your palm. You gain a friend who will bring a new case every market day.
+      -> effects: flags: [ravn_friend; fm_market_done], people: [id: ravn, bond: 10]
+    goes wrong: You agree to be friends and try to charge a fine for every stalk. {ravn.name} asks who counted the stalks. You lose the case before the driver comes back and have to admit it in public. You keep a friend who enjoys making you prove things.
+      -> effects: flags: [ravn_friend; fm_market_done], renown: -1
+  * Refuse the kiss and close the court
+    then: {ravn.name} rises slowly and gives you a bow. "A fair hearing. Rare enough." {ravn.He} leaves the pea behind for the wronged farmer and goes back to the waiting wagon. You finish the market day with a judgment nobody has any wish to challenge.
+      -> effects: flags: [ravn_declined; fm_market_done], moral: honor: 1
+  * Look for the trick in the pea and offer a rematch as friends   (roll: stat: PER, dc: 12)
+    goes well: You ask for friendship. {ravn.name} agrees and tries to sweep the pea away. You catch a glimpse of a hole through its middle. A thread leads to {ravn.his} wrist. "I always recover my fines." You leave with a new friend and a useful warning about playing games against {ravn.him}.
+      -> effects: flags: [ravn_friend; fm_market_done], xp: 15
+    goes wrong: You agree on friendship and lean close to inspect the pea. A tug sends it up the old speaker's sleeve. The driver laughs at the look on your face. {ravn.name} promises to show you how it works next time. Your new friend takes back the fine before you can collect it.
+      -> effects: flags: [ravn_friend; fm_market_done], renown: -1
+
+[step cart] 
+{ravn.name} pulls a little bag of carved sticks from under the seat. "Cases I won. Some against friends." {ravn.He} puts them away. "I want to hear you sing that song again. This time I would like a kiss afterwards. Would you?"
+  * Say yes and offer an honest place among your loves
+    then: You tell {ravn.him} what you can promise and who else shares your life. "Good terms. I accept." You sing the little tune and {ravn.name} meets your kiss with a hand warm against your cheek. You agree to see each other as lovers when the wagon returns.
+      -> effects: flags: [ravn_lovers; fm_market_done], romance: ravn, people: [id: ravn, bond: 15]
+  * Offer friendship and stay through the long tale of the pig   (roll: stat: CON, dc: 12)
+    goes well: {ravn.name} agrees to friendship. The tale lasts through the loading of the wagon and the closing of the stalls. You wait to learn what happened to the farmer. "Bought the pig." You gain a friend who saves the best line for the very last moment.
+      -> effects: flags: [ravn_friend; fm_market_done], people: [id: ravn, bond: 12]
+    goes wrong: You settle on friendship and take a seat for the rest of the tale. You yawn halfway through the names of the witnesses. {ravn.name} stops at once. "Sensible. I did too." Your new friend saves the ending for another day and leaves with the driver.
+      -> effects: flags: [ravn_friend; fm_market_done], people: [id: ravn, bond: 4]
+  * Decline and send {ravn.him} off with a wave
+    then: {ravn.name} accepts your answer with a nod and asks the driver if the road is dry. The wagon rattles over the stones. You hear a soft voice testing the words about the moon. The old law speaker takes only the tune away from the market.
+      -> effects: flags: [ravn_declined; fm_market_done], moral: honor: 1
+  * Ask to share a tale as friends and read the oldest case stick   (roll: stat: HIS, dc: 12)
+    goes well: {ravn.name} takes your offer of friendship and hands you a stick. You read out the old words for a boundary quarrel. "My neighbour moved a stone. I moved the fence." You pass the rest of the afternoon comparing bad neighbours. You have a new friend who remembers every quarrel.
+      -> effects: flags: [ravn_friend; fm_market_done], xp: 15
+    goes wrong: You agree to stay friends. Then you read a fine for stealing goats as a reward for finding them. {ravn.name} gives a long whistle. "You would have been very popular with thieves." Your new friend keeps the stick to remind you of your first mistake in law.
+      -> effects: flags: [ravn_friend; fm_market_done], renown: -1
+
+=== END OF FILE firstmeetings-3.txt

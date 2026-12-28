@@ -1,0 +1,183 @@
+WYRDSAGA: STORIES. Many lovers, file 3 of 6
+
+======================================================================
+SCENE two_smoke_holes: Two Smoke Holes
+adult: False, where: [farm], season: [spring], time: [day], needs: not_flags: [two_smoke_holes_done], state: [child], min_age: 27, start: boots
+People: id: jor, gender: match, age: 43, role: Former lover and parent. Repeats important words slowly.; id: eydun, name: Eydun, gender: woman, age: 9, role: Your daughter. Gives direct orders to adults.; id: salka, name: Salka, gender: woman, age: 51, role: Boat builder and possible foster mother. Talks with her hands.; id: brandulv, name: Brandulv, gender: man, age: 59, role: Farmer and possible foster father. Talks to his animals first.
+
+[step boots] 
+A small pair of boots stands in the middle of the farm track. Beside them an old lover sits on a chest with a broken lid. {jor.name} points to the boots.
+"Our child. Eydun. She knows about you. It is time you knew her."
+A girl in wool socks looks down from an ash tree. "I know more. I know about the other houses too."
+{jor.name} lets you take that in. "My roof came down under the snow. I can build again. I want a fair foster home for her while I do. She needs kin on both sides who will come when she calls."
+Eydun throws down a wooden boat.
+  * Catch the boat and inspect it   (roll: stat: DEX, dc: 12)
+    goes well: You catch the little hull before it hits a stone. Eydun slides down the tree to show you where she wants a mast. She points to a yard where Salka builds boats. Your daughter has already picked a trade she wants to learn.
+      -> effects: xp: 10, next: yard
+    goes wrong: The boat bounces off your palm and loses its mast on the stones. Eydun comes down in a fury. "Brandulv can mend that. You can carry my boots." Your daughter leads you to the farm with a poor opinion of your hands.
+      -> effects: people: [id: eydun, bond: -3], next: farm
+  * Ask {jor.name} what the other families expect   (roll: stat: WIS, dc: 12)
+    goes well: {jor.name} looks at the boots instead of you. "Brandulv thinks I can send him grain every autumn. I have no grain." The farmer calls from beyond a gate. You can meet the man before he counts on a promise nobody can keep.
+      -> effects: people: [id: jor, bond: 6], next: farm
+    goes wrong: You guess {jor.name} wants a purse of silver. "I want a roof. Roof." Eydun shoves her feet into her boots and stamps away towards the boat yard. You follow her and leave the old quarrel behind. Your daughter gets to show you her choice first.
+      -> effects: people: [id: jor, bond: -5], next: yard
+  * Ask Eydun for a tour of both homes
+    then: She climbs down and puts her boots on the wrong feet in her hurry. "We start with the farm. It has a pig that answers questions." {jor.name} carries the chest behind you. Eydun takes charge of showing you the possible homes.
+      -> effects: moral: mercy: 1, next: farm
+  * Offer the safe road past the stone troll   (req: flags: [troll_road])
+    then: You tell them how Hallveig gave you leave to pass her sisters on the high road. Salka uses that road to haul timber. Eydun jumps down and takes your hand. A foster place at the boat yard would still let her visit home.
+      -> effects: xp: 10, next: yard
+
+[step yard] 
+Salka puts a little plane in Eydun's hands. She shows her how to curl a shaving and lets her try. "She can live with me if she rises before the crew and sweeps up after them."
+  * Try a full turn at the heavy plane   (roll: stat: STR, dc: 12)
+    goes well: You push the big plane along a plank until your shoulders burn. Eydun works beside you with her little tool. Salka stops her after a short stretch and sends her out to play. You see that the builder gives small hands lighter work.
+      -> effects: moral: courage: 1, next: boat
+    goes wrong: The plane sticks in a knot and the whole bench slides backwards. Salka calls you a fine judge of labour for someone who cannot set a blade. She sends for the farmer to settle the argument. Both homes will have to explain their daily work.
+      -> effects: people: [id: salka, bond: -3], next: hearth
+  * Check the sleeping space under the roof   (roll: stat: PER, dc: 12)
+    goes well: Beyond the hanging sail you find a dry bed and a shelf low enough for a girl to reach. Eydun's name is already cut into it. Salka admits she hoped for this long before today. The boat builder has made a place for your daughter.
+      -> effects: xp: 10, next: boat
+    goes wrong: You mistake a stack of folded sails for bedding and ask where a child can sleep in such damp. Salka flings back a curtain to show a clean bed. She sends for Brandulv. Both possible foster families will hear your doubts together.
+      -> effects: renown: -1, next: hearth
+  * Refuse a place tied to a full day's labour
+    then: Salka slaps the plane down. "I mean to teach her everything I know. I will speak to the farmer if you think he offers better." Eydun hides the little boat under her coat of wool. You bring both offers to the same hearth for a hearing.
+      -> effects: moral: honor: 2, next: hearth
+
+[step farm] 
+Brandulv lifts a piglet over the gate. "Tell them how well we eat." The piglet screams. Eydun laughs for the first time. Behind him the door of a great empty house stands open.
+  * Count the hands needed to keep this farm   (roll: stat: INT, dc: 12)
+    goes well: You count stalls, milk pails and beds. Brandulv has work for a full household and a single pair of boots by the door. He admits his last helper left at the thaw. You call Salka over to discuss a home with enough grown hands.
+      -> effects: xp: 15, next: hearth
+    goes wrong: You count every stall as full. Brandulv opens the doors to show you a lot of empty straw. "Best count the boats next. They move less." He sends you across to Salka. You leave the farm without learning how much help he has.
+      -> effects: people: [id: brandulv, bond: -3], next: boat
+  * Stay through the evening round of chores   (roll: stat: CON, dc: 12)
+    goes well: By dark Brandulv has done the work himself. Eydun spends the whole evening building a fleet out of bark beside his trough. He invites Salka in to see it. You can weigh both offers knowing the farmer expects no heavy work from the girl.
+      -> effects: people: [id: brandulv, bond: 8], next: hearth
+    goes wrong: You sink onto a bench before the last goats come in. Brandulv asks Eydun to finish a long list of chores. {jor.name} shuts the gate on him halfway through the list. You take your daughter to hear Salka's offer at the boat yard instead.
+      -> effects: people: [id: jor, bond: -3], next: boat
+  * Take Eydun to ask about learning a trade
+    then: Brandulv calls after you that he can make a fine gate. Eydun waves the little boat over her head in answer. {jor.name} carries the chest down the path towards the smell of tar. Your daughter brings her own plan to the boat builder.
+      -> effects: xp: 5, next: boat
+
+[step boat] 
+Salka kneels beside Eydun. "You would be my foster daughter. I would teach you to build. Your own family stays yours." Eydun asks if she can go home whenever the new roof is ready.
+  * Set the terms of the foster bond before witnesses   (roll: stat: HIS, dc: 12)
+    goes well: You name Eydun as your daughter and Salka as the woman who will feed and teach her. Both families promise help in times of loss. Eydun accepts the little plane and asks when the lessons start. She gains a foster home and keeps her right to come home.
+      -> effects: flags: [eydun_ship; two_smoke_holes_done], people: [id: eydun, bond: 15; id: salka, bond: 10]
+    goes wrong: You use the words for giving a worker into service. Salka nearly bites through her lip before stopping you. She refuses those terms and offers lessons in daylight instead. Eydun stays with family friends at night and learns the trade without a foster bond.
+      -> effects: flags: [eydun_visits; two_smoke_holes_done], people: [id: salka, bond: -4]
+  * Get Salka to agree to visits both ways   (roll: stat: CHA, dc: 12)
+    goes well: You suggest that Salka bring Eydun to see the roof go up and that {jor.name} come here to help launch boats. Eydun shouts yes before the grown voices can finish. The families seal the foster bond with a meal. Your daughter grows up between both homes.
+      -> effects: flags: [eydun_ship; two_smoke_holes_done], people: [id: jor, bond: 10; id: eydun, bond: 12]
+    goes wrong: Salka counts the days lost to travel and refuses a full season on those terms. {jor.name} bangs the chest lid shut. Eydun opens it again and asks for a shorter stay. Both families agree to a trial until the first new plank goes on the roof.
+      -> effects: flags: [eydun_short; two_smoke_holes_done], people: [id: jor, bond: -4]
+  * Offer your own help rebuilding instead
+    then: You put your hands on the chest and offer to carry it back with them. Salka lends a spare sail to keep the rain out. Eydun claims the little boat as her share of the load. Your daughter stays with {jor.name} while you help rebuild their home.
+      -> effects: flags: [eydun_home; two_smoke_holes_done], moral: loyalty: 3
+
+[step hearth] 
+Brandulv wants to foster Eydun on the farm. Salka offers to teach her by day. "I want to see both smoke holes from my bed," Eydun says. "Then I know where everyone is."
+  * Find a bed with the view she asks for   (roll: stat: PER, dc: 12)
+    goes well: You climb into the loft and move a hanging hide. Through a gap under the eaves you can see smoke above the boat yard and the farm kitchen. Eydun brings up her boots. The farmer becomes her foster father and Salka takes her as a pupil.
+      -> effects: flags: [eydun_farm; two_smoke_holes_done], people: [id: eydun, bond: 15; id: brandulv, bond: 10]
+    goes wrong: You promise the view before checking the angle. Eydun climbs up and sees only the back of a very large barn. "You tell stories too." She chooses a bed beside the hearth for a short stay. Brandulv must wait before the families seal the bond.
+      -> effects: flags: [eydun_near; two_smoke_holes_done], people: [id: brandulv, bond: -5]
+  * Build a smaller table for her boat work   (roll: stat: DEX, dc: 12)
+    goes well: You fit a low board between the benches. Salka lays out light tools and Brandulv brings the girl a pile of soft wood. She sits down and orders everyone to keep clear of the shavings. The farmer takes her into foster care with both families present.
+      -> effects: flags: [eydun_farm; two_smoke_holes_done], people: [id: salka, bond: 8; id: brandulv, bond: 8]
+    goes wrong: The board rocks and the little boat sails straight into the soup. Brandulv laughs until Eydun starts to cry. You pay for fresh wood and Salka takes the boat home to mend it. Eydun chooses the boat yard for weekdays and the farm for feast days.
+      -> effects: flags: [eydun_split; two_smoke_holes_done], silver: -4
+  * Let Eydun say no to both houses
+    then: She whispers into the piglet's ear and lifts its nose towards you. "We want our own roof." Brandulv lends his spare room to {jor.name} as well and Salka offers beams. Your daughter stays with the parent she knows while both households help them rebuild.
+      -> effects: flags: [eydun_home; two_smoke_holes_done], moral: mercy: 3
+
+======================================================================
+SCENE the_same_song_twice: The Same Song Twice
+adult: True, where: [market], season: [any], time: [day], needs: flags: [mild_lovers; ravn_lovers], not_flags: [the_same_song_twice_done; birk_only], state: [lover], min_age: 18, start: clay
+People: id: mild, gender: match, age: 18, role: Young potter. Says the last word twice when angry.; id: ravn, gender: match, age: 67, role: Retired law speaker. Asks very short questions.
+
+[step clay] 
+A lump of wet clay strikes the post beside your head. At the potter's stall {mild.name} is rolling another one. Your young lover has a very good arm.
+"I was aiming at the post. I am still aiming at the post."
+A voice from behind the stall says, "Give me a turn." Your oldest lover {ravn.name} steps into view. White hair hangs loose to {ravn.his} waist. There is clay on the end of it.
+They met this morning. They have spent the hours since then teaching each other the little song you sing when you want a kiss. They both thought you made it for them alone.
+  * Admit where you learnt the tune   (roll: stat: CHA, dc: 12)
+    goes well: You sing the old tune for calling pigs home and show where you changed the words. {mild.name} falls against the stall laughing. {ravn.name} has to sit down. The lovers agree to hear your account of the words while they finish a batch of pots.
+      -> effects: moral: honor: 2, next: pots
+    goes wrong: You sing the opening line and a passing drover whistles the rest before you get to the love words. {mild.name} puts a fist through a soft pot. {ravn.name} calls for witnesses. The traders gather to hear what else you borrowed from the pig yard.
+      -> effects: renown: -1, next: law
+  * Shape a better target for their throws   (roll: stat: DEX, dc: 12)
+    goes well: You give the clay face your nose and the worst of your hair. {mild.name} adds a mouth big enough for several promises. {ravn.name} sets it on the highest shelf. Your lovers have a common project and a much better target than the post.
+      -> effects: xp: 10, next: pots
+    goes wrong: The clay face slides sideways and lands in a good bowl. {mild.name} demands the price of it. {ravn.name} raises a hand for silence and calls the neighbouring traders over. You face a public hearing about the price of a promise.
+      -> effects: renown: -2, next: law
+  * Ask them to tell you what they have found
+    then: {ravn.name} takes a stick and draws a ring in the dust. "This will be our assembly. No fine for laughing unless you laugh first." {mild.name} sets a broken jar in the middle. Your lovers invite the market to judge what a private song is worth.
+      -> effects: moral: courage: 1, next: law
+
+[step pots] 
+{mild.name} puts a hand inside a pot and {ravn.name} presses a shell against the outside. A neat row of little waves runs round the rim. "We have had quite a morning," says {mild.name}. "Quite a morning."
+  * Notice what has changed between them   (roll: stat: PER, dc: 12)
+    goes well: Every time the shell sticks, {mild.name} slows the pot before {ravn.name} needs to ask. A row of finished bowls already stands behind them. They have agreed to share a stall next market. You have a chance to join their work if they want you.
+      -> effects: xp: 10, next: allies
+    goes wrong: You assume the two are laughing about you again. They turn the bowl round to show you a fine picture of a whale. "You have flatter teeth," says {mild.name}. Your mistake gives them a new idea for a verse at your expense.
+      -> effects: people: [id: mild, bond: -3], next: verse
+  * Tread clay until the last hard lump is gone   (roll: stat: CON, dc: 12)
+    goes well: You tread the cold clay until the sun reaches the back of the stall. The lovers pass you bread and tell each other stories of your worst gifts. You earn a hearing from two people who now know each other's tastes better than you do.
+      -> effects: people: [id: mild, bond: 6; id: ravn, bond: 6], next: allies
+    goes wrong: You step out of the clay too soon. A hard lump tears a strip out of a bowl and {mild.name} hurls it back into the pit. {ravn.name} suggests a task better suited to your mouth. They want a new verse before they let you near the work again.
+      -> effects: renown: -2, next: verse
+  * Ask whether either of them wants you to go
+    then: They look at each other for a good long time. "Stay for the singing," says {ravn.name}. "After that we shall see." {mild.name} taps the wet rim with a reed to give you the note. Your lovers have agreed on a test for your song.
+      -> effects: moral: honor: 1, next: verse
+
+[step law] 
+{ravn.name} calls the hearing to order. "Did you ever actually say the song belonged to either of us?" {mild.name} opens {mild.his} mouth and closes it. A woman selling onions offers to swear that you sang it to her mule.
+  * Recall the rules for a mocking verse   (roll: stat: HIS, dc: 12)
+    goes well: You remind the crowd that a verse meant to shame someone should carry the maker's name. {ravn.name} hands you the stick. "Put yours on this one." The market gives you the floor to make a verse about yourself in front of your lovers.
+      -> effects: xp: 15, next: verse
+    goes wrong: You quote the rule for stealing sheep. {ravn.name} looks down at the wool on your back and asks who really owns it. The traders wander off laughing. Your lovers take you behind the stall to hear the truth without any more help from the law.
+      -> effects: renown: -2, next: allies
+  * Count the claims against the days you were in town   (roll: stat: INT, dc: 12)
+    goes well: You account for your visits by the market days. The onion seller has to admit you were away when the mule heard the tune. {mild.name} and {ravn.name} turn on her together. Your lovers clear you of the charge involving the mule and dismiss the crowd.
+      -> effects: xp: 10, next: allies
+    goes wrong: You leave out a whole wool market. The onion seller recalls what you wore and how well the mule took the high note. The crowd demands a song from you and a beast of your choosing. Your lovers let you sing alone as a small mercy.
+      -> effects: renown: -3, next: verse
+  * Admit you enjoyed letting them think they were alone
+    then: {mild.name} puts the clay down. "That part hurts. That part." {ravn.name} takes the stick and wipes the ring out of the dust. The two walk behind the stall and call you after them. Your admission ends the joke and starts a private reckoning.
+      -> effects: moral: honor: -2, next: allies
+
+[step allies] 
+The lovers have agreed to tell each other when you visit. {mild.name} looks you in the eye. "We like each other. We might both still like you. Are you going to make that difficult?"
+  * Ask what each wants to keep private   (roll: stat: WIS, dc: 12)
+    goes well: {mild.name} wants the songs shared and the letters cut on wood kept private. {ravn.name} wants the same for old griefs. You agree and the pair shake on it over a bowl of wet clay. You keep both lovers and they gain a trusted friend in each other.
+      -> effects: flags: [clay_friends; the_same_song_twice_done], people: [id: mild, bond: 12; id: ravn, bond: 12]
+    goes wrong: You offer to tell them every word the other says in bed. {mild.name} turns the pot upside down. {ravn.name} puts the stick across it. "Court closed." They send you out of the stall together. Your lovers trust each other with their secrets and leave you out.
+      -> effects: flags: [clay_against; the_same_song_twice_done], people: [id: mild, bond: -8; id: ravn, bond: -6]
+  * Help lift their new stall into place   (roll: stat: STR, dc: 12)
+    goes well: You lift the end beam while they drive the pegs. By sunset their marks share a board above the new stall. {mild.name} paints your clay face on the back for luck. Both lovers welcome you to visit their new business openly.
+      -> effects: flags: [clay_friends; the_same_song_twice_done], renown: 2
+    goes wrong: The beam rolls off the post and crushes a stack of bowls. Your lovers look at the wreckage and name the same price at the same moment. They burst out laughing while you count silver. Their first deal as partners comes at your expense.
+      -> effects: flags: [clay_debt; the_same_song_twice_done], silver: -6
+  * Say you want no part of their bargain
+    then: {ravn.name} gives your answer a slow nod. {mild.name} puts your clay cup on the public shelf and scratches out the little mark that saved it for you. They walk off together for supper. Their friendship lasts and both affairs end at the stall.
+      -> effects: flags: [clay_against; the_same_song_twice_done], people: [id: mild, bond: -10; id: ravn, bond: -10]
+
+[step verse] 
+{mild.name} taps out a beat. {ravn.name} leans close to catch the words. "Make us something we can sing when you are gone." The traders stop packing to listen.
+  * Sing a different verse for each lover   (roll: stat: CHA, dc: 15)
+    goes well: You sing about white hair dipped in clay and a young hand that can make a bird out of mud. Each lover takes up the other's verse. The market answers with the tune for calling pigs. Your lovers keep the song and agree to share your company.
+      -> effects: flags: [clay_friends; the_same_song_twice_done], renown: 4
+    goes wrong: You give the potter white hair and the old law speaker the strong arm of youth. The pair roar out a verse about a lover who needs a stick to count noses. They leave arm in arm. You go home alone with the whole market singing behind you.
+      -> effects: flags: [clay_against; the_same_song_twice_done], renown: -4
+  * Keep the high note longer than the onion seller   (roll: stat: CON, dc: 12)
+    goes well: The onion seller runs out of breath first. Her mule comes in on the last note and carries it all the way down the lane. Your lovers have to hold each other up. The hearing ends in laughter and both invite you to sing at their supper.
+      -> effects: flags: [clay_chorus; the_same_song_twice_done], people: [id: ravn, bond: 10; id: mild, bond: 8]
+    goes wrong: Your voice cracks. The mule answers from the road and the crowd declares it the better singer. {mild.name} hangs a little clay sun on its harness while {ravn.name} gives the closing words. Your lovers hire the onion seller for their next feast instead of you.
+      -> effects: flags: [clay_mule; the_same_song_twice_done], renown: -2
+  * Give them the tune and keep no claim on it
+    then: You bow and hand the beat over to the potter. {mild.name} sings about a greedy mouth and {ravn.name} supplies a long list of things to put in it. They take the song away to finish together. You lose your favourite verse for winning a kiss.
+      -> effects: flags: [clay_song; the_same_song_twice_done], moral: honor: 2
+
+=== END OF FILE manylovers-3.txt

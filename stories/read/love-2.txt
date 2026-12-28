@@ -1,0 +1,247 @@
+WYRDSAGA: STORIES. Love, file 2 of 4
+
+======================================================================
+SCENE before_the_boats_go: Before the Boats Go
+adult: True, where: [coast], season: [summer], time: [night], needs: not_flags: [before_the_boats_go_done], min_age: 18, start: quay
+People: id: skar, gender: match, age: 55, role: Boat pilot. Gives plain answers after long silences.
+
+[step quay] 
+The last pot of hot fish has gone round the boat sheds. Down by the water a pilot called {skar.name} sits on a coil of rope sewing a loose sole back onto a shoe. {skar.His} hair is white and cut short with a knife. A long scar pulls one corner of {skar.his} mouth up even when {skar.he} looks sad.
+"I sail with the morning tide," {skar.he} says. "I have a bed in the loft. I would like to share it with you tonight."
+The needle goes through the thick leather with a little pop.
+"I can offer tonight. I would rather say that while we still have our shoes on."
+  * Ask what the morning would look like   (roll: stat: WIS, dc: 12)
+    goes well: {skar.name} stops sewing. "I would like to say goodbye for once. I usually get as far as the door and let the hinges do it." You agree to talk a little more upstairs. You both know the morning means a parting.
+      -> effects: people: [id: skar, bond: 8], next: loft
+    goes wrong: The question sounds like a request for a longer promise. {skar.name} draws the thread tight. "I cannot give you that." {skar.He} puts the invitation aside and opens a bag of wooden ships. The rest of the evening is a meeting between friends.
+      -> effects: people: [id: skar, bond: -3], next: shore
+  * Stay for the cold watch by the sea   (roll: stat: CON, dc: 12)
+    goes well: You sit through the long drop in the tide. {skar.name} tells you the names of dangerous rocks and which captains found them. By the end of the watch the shoe is whole. You have the quiet shore to yourselves until the tide turns.
+      -> effects: people: [id: skar, bond: 6], next: shore
+    goes wrong: Your teeth begin to knock together in the middle of a very fine tale about a ship stuck in ice. {skar.name} puts the shoe on and offers a warm place by the loft fire. You go upstairs to get warm with no promise to stay.
+      -> effects: renown: -1, next: loft
+  * Accept the invitation for tonight
+    then: {skar.name} ties the last knot with great care. "Good. I would have sewn my sleeve to the shoe if that took much longer." You climb the outside stair side by side. You have agreed to a night together and can still change your minds.
+      -> effects: people: [id: skar, bond: 8], next: loft
+  * Decline and offer company by the water
+    then: {skar.name} takes the answer with a nod. "I could use a good listener. The sea has heard all my stories." {skar.He} moves the rope over to make room for you. The invitation is settled and the evening is yours as friends.
+      -> effects: flags: [skar_friend], next: shore
+
+[step loft] 
+A low lamp burns on a shelf. {skar.name} puts the needle away and faces you. "Do you still want the night with me? I do." The door stands open behind you.
+  * Say yes and draw the heavy door shut   (roll: stat: STR, dc: 8)
+    goes well: The door slides home. {skar.name} asks for a kiss and you meet {skar.him} halfway. The lamp goes out. At dawn the pilot leans close and says goodbye very carefully into your hair. You share the night and part with the tide.
+      -> effects: romance: skar, intimacy: skar, flags: [skar_night; before_the_boats_go_done], people: [id: skar, bond: 12]
+    goes wrong: The door comes off its track with a crash. Every head on the quay turns. You both laugh, find a private room and say yes again before the light goes out. At dawn the pilot says goodbye into your hair. By morning the whole harbour knows you spent the night together.
+      -> effects: romance: skar, intimacy: skar, flags: [skar_night; skar_seen; before_the_boats_go_done], renown: -2
+  * Find the words sewn into the bed cover   (roll: stat: PER, dc: 12)
+    goes well: You spot names stitched along the hem. {skar.name} runs a finger over the smallest letters. "My first crew. The sea took most of them." You ask to hear their stories instead of sharing the bed. You leave before dawn knowing the names of the lost.
+      -> effects: flags: [skar_story; before_the_boats_go_done], people: [id: skar, bond: 10]
+    goes wrong: You mistake the marks for a row of past sweethearts. {skar.name} folds the cover away. "My crew. We lost the ship." The pilot asks for quiet and you go downstairs. You spend the rest of the night apart after opening an old wound.
+      -> effects: flags: [skar_sorrow; before_the_boats_go_done], people: [id: skar, bond: -3]
+  * Ask for a kiss and leave before sleep
+    then: {skar.name} says yes. The kiss is slow and warm and ends with {skar.his} forehead resting against yours. "There. I can do this part." {skar.He} walks down to the quay with you and says goodbye. You part with a kiss before the boats leave.
+      -> effects: romance: skar, flags: [skar_kiss; before_the_boats_go_done], people: [id: skar, bond: 8]
+  * Say you have changed your mind
+    then: {skar.name} steps aside to give you the full width of the door. "Thank you for coming up to tell me." {skar.He} lends you the lamp for the stairs and waits until you reach the quay. You leave alone on good terms.
+      -> effects: flags: [skar_refused; before_the_boats_go_done], moral: honor: 1
+
+[step shore] 
+{skar.name} spreads a sea chest lid between you. Scratched into the wood is a game of ships and islands. "Last captain to lose a ship gets to name the rock outside this bay."
+  * Steer a fleet through the narrow gaps   (roll: stat: INT, dc: 12)
+    goes well: You leave a way out behind every ship. {skar.name} shuts the lid on a fleet stuck between islands and accepts defeat with a deep sigh. At dawn the pilot calls the rock by your name. You gain a place in the sailing directions for the bay.
+      -> effects: flags: [skar_rock; before_the_boats_go_done], renown: 2
+    goes wrong: Your fleet ends up in a neat row on a sandbank. {skar.name} names the rock Good Intentions and makes you repeat the warning to keep clear of it. You lose the honour of naming the rock and gain a joke you share with the pilot.
+      -> effects: flags: [skar_shoal; before_the_boats_go_done], people: [id: skar, bond: 6]
+  * Trade a true story for the name of the rock   (roll: stat: CHA, dc: 12)
+    goes well: You tell a story that gets a laugh and then a long silence. {skar.name} closes the lid. "Keep the name. I would rather have another story." You talk until the crews arrive to load the boats. The pilot trusts you with a private sorrow.
+      -> effects: flags: [skar_confidant; before_the_boats_go_done], people: [id: skar, bond: 12]
+    goes wrong: Your story carries across the water to a crew mending a sail. Someone calls back a much better ending. {skar.name} gives the rock to the crew for making both of you laugh. Your tale leaves the harbour in somebody else's telling.
+      -> effects: renown: -2, flags: [skar_tale; before_the_boats_go_done]
+  * Pack away the game and see {skar.him} off
+    then: You put the little ships back in their bag and carry the lid down to the boat. {skar.name} fits it onto the chest and sits there looking up at you. "Goodbye," {skar.he} says at last. The pilot leaves with a friend on the shore.
+      -> effects: flags: [skar_farewell; before_the_boats_go_done], people: [id: skar, bond: 7]
+
+======================================================================
+SCENE no_blue_today: No Blue Today
+adult: True, where: [village], season: [any], time: [night], needs: flags: [rim_invited], not_flags: [no_blue_today_done], min_age: 18, start: gate
+People: id: rim, gender: match, age: 39, role: Market dyer. Speaks in questions with very long pauses.; id: asger, name: Asger, gender: man, age: 46, role: Dyer's brother. Whispers like a man calling cattle.
+
+[step gate] 
+At the last market {rim.name} asked you to come to the dye house. Now a twist of undyed wool hangs on the gate. You know the sign. It means to come round the back where the old vats stand empty.
+{rim.name} waits there in a plain grey coat. For once even {rim.his} ears are clean. A little bundle stands ready beside the wall.
+"I wanted an hour with you before my brother hears. Asger has found a buyer for my half of the shed. I could take the silver and go anywhere."
+A large voice whispers from inside the nearest vat. "Has the guest arrived yet?"
+  * Tip the vat towards the light   (roll: stat: STR, dc: 12)
+    goes well: You rock the empty vat until a pair of boots slides out into the light. Asger comes after the boots wearing a strip of blue cloth as a headband. {rim.name} picks up the cloth. You have caught the brother listening to a private meeting.
+      -> effects: xp: 10, next: brother
+    goes wrong: The vat rolls back against the wall with a hollow boom. Dogs bark all along the lane. {rim.name} waves you round the corner before anyone can come out. You reach the far yard but the neighbours know somebody is visiting tonight.
+      -> effects: renown: -2, next: yard
+  * Recall why dyers tie white wool to a gate   (roll: stat: HIS, dc: 12)
+    goes well: You remember what the old dyers here hang out when a family divides a workshop. The white wool tells buyers to wait. You point it out to {rim.name}. {rim.He} takes you round the wall. You know the sale can still be stopped.
+      -> effects: people: [id: rim, bond: 6], next: yard
+    goes wrong: You call out the old words for the opening of a new workshop. Asger answers from the vat and a neighbour throws open a door. {rim.name} pulls the lid away with a sigh. Your quiet meeting has become a family gathering.
+      -> effects: renown: -2, next: brother
+  * Take the bundle and walk away together
+    then: {rim.name} gives you the bundle with a nod. You walk past the vats while Asger whispers a loud account of the weather to himself. The bundle rattles at every step. You reach the far side of the yard without being followed.
+      -> effects: people: [id: rim, bond: 5], next: yard
+  * Ask if the hidden neighbours need warning too   (req: flags: [hidden_path])
+    then: You call the warning Duna taught you to give before pouring out hot water. Asger climbs out of the vat with remarkable speed. {rim.name} laughs until {rim.he} has to lean on the wall. You have got the listener out into the open.
+      -> effects: people: [id: rim, bond: 8], next: brother
+
+[step brother] 
+Asger holds up a strip of blue cloth. "I thought this was for a buyer. Then I saw the mark." It bears your name. {rim.name} reaches for it. Asger hands it back at once.
+  * Check the other side of the cloth   (roll: stat: PER, dc: 12)
+    goes well: A different hand has sewn a price in silver on the back. Asger admits using the strip to show a buyer the colour. {rim.name} goes very quiet. The buyer has already seen your name on a private gift from the dyer.
+      -> effects: xp: 10, next: sale
+    goes wrong: You miss a mark in the fold and ask Asger to read it aloud. Asger gives your name and the price in a voice that carries over the roofs. The neighbours now think you mean to buy the shed yourself.
+      -> effects: people: [id: rim, bond: -3], next: sale
+  * Ask for the private hour back   (roll: stat: CHA, dc: 12)
+    goes well: You ask Asger how much a quiet hour costs in a house full of empty vats. "More than you have," comes the answer. Still, the brother goes inside and shuts the door. You and {rim.name} have the yard to yourselves.
+      -> effects: people: [id: rim, bond: 10], next: yard
+    goes wrong: Asger hears the word "hour" and starts shouting for the buyer to wait outside until the talk is done. Footsteps stop beyond the gate. {rim.name} folds the strip away. The buyer now expects an answer before the end of the evening.
+      -> effects: renown: -2, next: sale
+  * Give Asger the gate sign and send the buyer away
+    then: Asger takes the wool down the street. {rim.name} watches until the last twist of white goes round the corner. "I asked you here because I wanted to choose for myself." {rim.He} picks up the bundle and goes inside. The sale and your meeting both end tonight.
+      -> effects: flags: [rim_delay; no_blue_today_done], people: [id: rim, bond: -6]
+
+[step yard] 
+{rim.name} opens the bundle. Inside are little clay pots of colour and a new pair of shoes. "Every road I thought of ended where you were. That frightened me more than the travelling."
+  * Ask what {rim.he} would choose alone   (roll: stat: WIS, dc: 12)
+    goes well: {rim.name} takes a long time over the laces of the new shoes. "The coast. There is a blue there I have never managed to make." {rim.He} lifts a pot to the moon. You know where the dyer wants to go for {rim.his} own sake.
+      -> effects: people: [id: rim, bond: 10], next: road
+    goes wrong: {rim.name} hears the word "alone" and starts putting the pots away. "I was getting rather good at that." {rim.He} carries the bundle down to the wash room. You have a chance to explain yourself before the last work is done.
+      -> effects: people: [id: rim, bond: -3], next: vat
+  * Help {rim.him} carry the pots over the wall   (roll: stat: DEX, dc: 12)
+    goes well: You pass the pots over the stones and set them down on the grass beyond the gate. {rim.name} climbs after them with both shoes under an arm. A cart waits on the road. You have slipped out of the yard without waking the neighbours.
+      -> effects: xp: 15, next: road
+    goes wrong: A clay pot taps the wall and the bottom drops out. Blue runs all over the new shoes. {rim.name} gathers up the pieces and walks towards the wash vat. The journey has to wait while you clean the dye off the leather.
+      -> effects: people: [id: rim, bond: -4], next: vat
+  * Stay to see the last batch of blue
+    then: You set the bundle beside the wall again. {rim.name} leads you down a narrow stair to a stone room where a vat still holds the last of the summer dye. There is a bench beside it. You have a private place for a farewell.
+      -> effects: people: [id: rim, bond: 6], next: vat
+
+[step sale] 
+The buyer waits outside. Asger puts a bag of silver on the wall. {rim.name} says, "If I sell, I leave tonight. Will you tell me what you want before I answer?"
+  * Offer to walk the first mile together   (roll: stat: CHA, dc: 12)
+    goes well: {rim.name} takes the bag and puts the keys into Asger's hand. At the first bend {rim.he} asks for a kiss and you say yes. You walk on until the road divides. The dyer leaves the village with a promise to visit you again.
+      -> effects: flags: [rim_road; no_blue_today_done], romance: rim, people: [id: rim, bond: 12]
+    goes wrong: Asger starts telling the buyer that you mean to take the whole family away. {rim.name} shouts over the noise for everyone to go home. By the time the gate closes the cart has gone. You lose your last quiet walk together.
+      -> effects: flags: [rim_goodbye; no_blue_today_done], people: [id: rim, bond: -5]
+  * Check the terms before {rim.he} sells   (roll: stat: INT, dc: 12)
+    goes well: The price covers the vats and the roof but leaves the right to use the family mark with {rim.name}. You point that out before the silver changes hands. {rim.He} laughs aloud at the thought. The dyer can open a shop under the old name anywhere.
+      -> effects: flags: [rim_shop; no_blue_today_done], people: [id: rim, bond: 10]
+    goes wrong: You count the vats and overlook the right to the mark. Asger sees the mistake after the buyer carries the keys away. {rim.name} draws a line through the blue sign on the wall. The dyer leaves home without the family name for the new shop.
+      -> effects: flags: [rim_loss; no_blue_today_done], people: [id: rim, bond: -8]
+  * Step away and let {rim.him} decide
+    then: You go out to the street and wait beside the buyer. After a long pause {rim.name} puts the silver back in the buyer's hands. "Come in daylight tomorrow," {rim.he} tells you. The dyer keeps the shed and invites you back openly.
+      -> effects: flags: [rim_stays; no_blue_today_done], people: [id: rim, bond: 7]
+
+[step road] 
+{rim.name} sets a foot on the cart. "I asked you here in secret. I would rather say goodbye where everyone can see. Will you stay until we leave?"
+  * Wait through the cold until dawn   (roll: stat: CON, dc: 12)
+    goes well: Daylight reaches the yard wall. {rim.name} offers you a blue hand and you hold it in sight of the whole waking street. A kiss follows a quiet yes from you both. The village knows you are lovers when the cart leaves.
+      -> effects: romance: rim, flags: [rim_open; no_blue_today_done], people: [id: rim, bond: 15]
+    goes wrong: The cold drives you inside the gate to warm up. The driver takes a side road while you are gone. A blue hand waves above the last house as the wheels turn. You miss the public farewell the dyer had hoped for.
+      -> effects: flags: [rim_missed; no_blue_today_done], people: [id: rim, bond: -4]
+  * Give the old farewell for a returning traveller   (roll: stat: HIS, dc: 12)
+    goes well: You leave the last line of the blessing for the traveller to finish. "And find my welcome where I left it," {rim.name} says. {rim.He} kisses your offered hand before climbing aboard. You promise a place beside you when the dyer comes back.
+      -> effects: flags: [rim_return; no_blue_today_done], romance: rim, people: [id: rim, bond: 12]
+    goes wrong: You give the farewell spoken over a boat leaving for good. {rim.name} knows the words and answers them to the end. "Better cleanly, then." The driver lifts the reins. You part with no promise of a place in each other's future.
+      -> effects: flags: [rim_parted; no_blue_today_done], people: [id: rim, bond: -3]
+  * Say goodbye as friends in private
+    then: {rim.name} steps down from the cart and walks with you behind the wall. "I did hope for more. I am glad you came." {rim.He} gives you the smallest pot of blue. The dyer leaves with a friend to look for on the way home.
+      -> effects: flags: [rim_friend; no_blue_today_done], people: [id: rim, bond: 6]
+
+[step vat] 
+Blue stains the stones around the vat. {rim.name} holds up a clean cloth. "Last chance to put our marks together. It can mean whatever we agree it means."
+  * Twist the cloth into a double knot   (roll: stat: DEX, dc: 12)
+    goes well: The cloth comes out of the dye with your marks touching in a white circle. {rim.name} asks to keep it above the bed. You say yes and share a kiss beside the warm vat. You agree to be lovers even while the dyer travels.
+      -> effects: romance: rim, flags: [rim_lovers; no_blue_today_done], people: [id: rim, bond: 15]
+    goes wrong: The knot slips and the cloth comes out entirely blue. {rim.name} holds it up to the lamp. "A fine picture of us in a snowstorm. At night." You both laugh and hang it up. You leave the meaning of the meeting open.
+      -> effects: flags: [rim_blur; no_blue_today_done], people: [id: rim, bond: 4]
+  * Watch for a sign of doubt   (roll: stat: PER, dc: 12)
+    goes well: You notice {rim.his} thumb hiding the family mark under the fold. You ask whether the cloth can wait. {rim.name} lets out a long breath. "Please. I have chosen enough things today." You agree to meet again without making a promise tonight.
+      -> effects: flags: [rim_slow; no_blue_today_done], people: [id: rim, bond: 10]
+    goes wrong: You miss the shadow at the stair. Before the cloth goes into the vat Asger asks from above what the marks will mean. {rim.name} pulls the cloth apart down the middle. Your private choice has become a question the whole family will ask.
+      -> effects: flags: [rim_secret; no_blue_today_done], people: [id: rim, bond: -4]
+  * Leave the cloth plain and end the courtship
+    then: {rim.name} folds the cloth until it fits inside a closed hand. "I will make something useful of it in the morning." {rim.He} shows you the way up the dark stair and holds the lamp high. You part knowing the courtship has ended.
+      -> effects: flags: [rim_refused; no_blue_today_done], moral: honor: 2
+
+======================================================================
+SCENE the_second_coat: The Second Coat
+adult: True, where: [village], season: [winter], time: [day], needs: flags: [lind_lovers], not_flags: [the_second_coat_done], state: [lover], min_age: 18, start: snow
+People: id: lind, gender: match, age: 32, role: Drummer. Speaks to the beat, even in a quarrel.; id: vedis, name: Vedis, gender: woman, age: 36, role: Tailor and former lover. Finishes other people's sentences.
+
+[step snow] 
+On the way to meet your lover you pass a tailor shaking snow from a fine coat. You know the patch on the front. You were there when {lind.name} wore it to the dance. A little circle of new cloth covers the old soup mark.
+"I always mend this part," the tailor tells you. "Vedis. We used to travel together. We used to sleep together too."
+{lind.name} comes round the corner carrying a drum and a coat just like the one in Vedis's hands. At the sight of you {lind.he} stops short.
+Vedis smiles. "Did you know we used to wear a pair?"
+  * Compare the coats   (roll: stat: PER, dc: 12)
+    goes well: The cloth on the second coat is new. There is still chalk along a sleeve and a pin at the neck. Vedis follows your glance and opens the shop door. You can find out who ordered a new coat to match your lover's old one.
+      -> effects: xp: 10, next: shop
+    goes wrong: You reach for the new collar to check the stitching. {lind.name} pulls the coat back before you can see inside. "Please. Give me a moment." Vedis gathers up the cloth. The chance to look is gone and your lover leads you down the lane.
+      -> effects: people: [id: lind, bond: -3], next: lane
+  * Ask {lind.name} for a quiet word   (roll: stat: CHA, dc: 12)
+    goes well: You speak softly enough to keep the talk between you. {lind.name} leaves the drum on the step and joins you by the frozen trough. Vedis takes both coats inside. You can ask your lover about the old pair without an audience.
+      -> effects: people: [id: lind, bond: 6], next: lane
+    goes wrong: You try to sound calm and the words come out sharp enough to stop a passing cart. Vedis waves everyone inside before the driver can hear more. {lind.name} goes in ahead of you. You have to face both old lovers together.
+      -> effects: people: [id: lind, bond: -4], next: shop
+  * Ask Vedis to finish the story
+    then: Vedis steps back into the shop and invites you to sit near the cutting table. {lind.name} puts the drum in the doorway and stays outside for a moment. Vedis lays the coats side by side. You will hear the tailor's account first.
+      -> effects: xp: 5, next: shop
+  * Take the drum and walk down the lane
+    then: You hold out your hand for the drum. {lind.name} gives it to you and follows with both thumbs in {lind.his} belt. Vedis watches from the step until the lane turns. Your lover follows you away from the shop to talk in private.
+      -> effects: people: [id: lind, bond: -2], next: lane
+
+[step shop] 
+Vedis turns the new coat inside out. Your mark is sewn at the neck. "A gift for you. My idea was to copy the old one." {lind.name} comes to the table. "I should have told you where the pattern came from."
+  * Work out what the cloth cost   (roll: stat: INT, dc: 12)
+    goes well: You count the fine panels and see where {lind.name} has given up a season of new drum skins for the coat. You thank {lind.him} and ask for a hug. {lind.He} wraps the coat round you both. You accept the gift and the story behind it.
+      -> effects: flags: [lind_gift; the_second_coat_done], romance: lind, people: [id: lind, bond: 12]
+    goes wrong: You count too little and offer to pay Vedis on the spot. The tailor names a price that takes the smile off {lind.his} face. {lind.name} admits the last payment is still due. Your lover has to play for Vedis all winter to clear the debt.
+      -> effects: flags: [lind_debt; the_second_coat_done], people: [id: lind, bond: -5]
+  * Ask Vedis what the old pattern means   (roll: stat: WIS, dc: 12)
+    goes well: Vedis strokes the old sleeve. "I thought if I saw us walking away together again I might stop missing it." {lind.name} asks you to choose a different cut. You pick a short coat with room to move. Vedis starts a new pattern for you.
+      -> effects: flags: [lind_new_pattern; the_second_coat_done], people: [id: lind, bond: 10]
+    goes wrong: Your question brings a quick answer from Vedis. "It means I still love the person who wore it." {lind.name} puts the coat down and walks outside. The tailor offers to send the work on. Your lover ends a long friendship with Vedis today.
+      -> effects: flags: [lind_rift; the_second_coat_done], people: [id: lind, bond: -6]
+  * Refuse the coat but invite Vedis to supper
+    then: Vedis takes your mark out with a small knife. At supper the old travellers tell the story of the soup from different ends of the table. {lind.name} saves you the place beside the drum. You keep the friendship without wearing the old lovers' pattern.
+      -> effects: flags: [lind_honest; the_second_coat_done], people: [id: lind, bond: 8]
+
+[step lane] 
+{lind.name} leans against a post. "I saw you smiling at Vedis. Then I thought how easily you might leave together. I hated you both for the length of that street." {lind.He} looks down. "There. Now you know."
+  * Keep the drum steady in the rising wind   (roll: stat: STR, dc: 12)
+    goes well: A gust catches the wide skin. You hold the frame against the post and {lind.name} catches the flying strap. The drum gives a deep note between you. {lind.He} starts to laugh at the noise. The anger eases enough for a longer talk.
+      -> effects: people: [id: lind, bond: 6], next: walk
+    goes wrong: The drum spins out of your hands and rolls down the road. {lind.name} runs after it and finds a split in the rim. You carry the broken frame together. Your lover has lost the use of the drum for the coming feast.
+      -> effects: people: [id: lind, bond: -3], next: walk
+  * Tell the old tale of the jealous seal hunter   (roll: stat: HIS, dc: 12)
+    goes well: You tell how the hunter followed a stranger's tracks around an island until the tide showed the same hole in both boots. {lind.name} looks down at {lind.his} own feet. "I know where this ends." Your lover can laugh at the fear now.
+      -> effects: people: [id: lind, bond: 8], next: walk
+    goes wrong: You remember too late that the hunter ends the tale alone. {lind.name} listens to the last word and takes the drum back. "If that is a warning, I heard it." You spend the winter feast apart after a quarrel in the lane.
+      -> effects: flags: [lind_quarrel; the_second_coat_done], people: [id: lind, bond: -10]
+  * Say you will not stay with someone who distrusts you
+    then: {lind.name} opens {lind.his} mouth and then shuts it again. "I heard you. I will send your things home." {lind.He} takes the drum and stands by the post as you go. Your love affair ends on the far side of the tailor's shop.
+      -> effects: flags: [lind_ended; the_second_coat_done], people: [id: lind, bond: -12]
+
+[step walk] 
+You reach a stretch of clean snow. {lind.name} sets the drum down. "When I am away playing, what can we promise each other? I cannot ask you to sit indoors all winter."
+  * Draw your journeys side by side in the snow   (roll: stat: DEX, dc: 12)
+    goes well: With the tip of a stick you draw a path that crosses the winter route at every market. {lind.name} adds a little drum where the paths meet. You kiss at {lind.his} invitation beside the last mark. You agree to meet throughout the winter.
+      -> effects: romance: lind, flags: [lind_visits; the_second_coat_done], people: [id: lind, bond: 12]
+    goes wrong: The stick slips through the crust and spoils the line of the road. {lind.name} tries to draw it again from memory and stops halfway. Neither of you knows where the crew will play. You face the winter without a fixed place to meet.
+      -> effects: flags: [lind_apart; the_second_coat_done], people: [id: lind, bond: -4]
+  * Walk until you can speak without shouting over the wind   (roll: stat: CON, dc: 12)
+    goes well: Beyond the last house the wind drops. You tell {lind.him} how it sounded to hear Vedis speak of their bed. {lind.name} asks to hold you and you agree. You promise to tell each other about old loves before someone else does it for you.
+      -> effects: romance: lind, flags: [lind_trust; the_second_coat_done], people: [id: lind, bond: 14]
+    goes wrong: The wind goes straight through your clothes and drives you back to the village. {lind.name} takes shelter in the shop while you wait beside the hearth next door. The crew leaves before the storm passes. Your lover goes away with the quarrel still open.
+      -> effects: flags: [lind_silence; the_second_coat_done], people: [id: lind, bond: -5]
+  * Promise honesty and ask for the same
+    then: {lind.name} considers the words for a while. "I can do that. I ordered you a coat and let Vedis choose the pattern. I am already sorry about the pattern." You hear the rest on the walk home. You both agree to speak plainly about jealousy.
+      -> effects: flags: [lind_trust; the_second_coat_done], people: [id: lind, bond: 10]
+
+=== END OF FILE love-2.txt

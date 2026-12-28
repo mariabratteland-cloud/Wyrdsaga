@@ -1,0 +1,125 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 15 of 35
+
+======================================================================
+SCENE ho_leeks: The Case of the Brown Leeks
+label: Hear the neighbours at the thing, k: exp, at: grove, who: thorolf, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_start_done], not_flags: [ho_leeks_done], min_age: 18, start: thing
+People: id: thorolf, name: Thorolf Greycloak, gender: man, age: 70, role: The goði. Leads the offerings to the gods in the grove.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.
+
+[step thing] pic: p2_3
+The thing is meeting on the open ground beside the grove. This is where the free people of Alder Bay come to settle their quarrels in front of witnesses. Today the witnesses have been given a handful of dead leeks each.
+Grelod and Hroar the smith have fields next to each other below the harbour. Grelod says Hroar emptied water from his smithy onto her land and killed a whole bed of leeks. Hroar says he has never carried a bucket past her fence. He says this very loudly.
+"I know what hot iron smells like," says Grelod. "I found bits of it round the roots."
+Thorolf Greycloak, who leads the meeting, holds up a leek and looks along it. "Could somebody tell me which end I'm supposed to be looking at?"
+A little behind his father, Ubbe is trying to hide a wet bucket between his feet.
+  * Show where the sea came through the cut in the wall   (req: facts: [salt_cut])
+    then: You lay the leeks on the ground in the same line as the water you saw running into the field. Grelod gets down beside you. "Yes. That's the way they died. Right up to the last one at the gate."
+      Hroar begins to smile. Then Ubbe moves his foot and the bucket rolls over. Little black flakes fall out. Grelod picks one up. "That's what I found. Now explain that."
+      -> effects: xp: 20, next: pail
+  * Compare the roots with the mud on Ubbe's bucket   (roll: stat: INT, dc: 15)
+    goes well: You rub the mud between your fingers. It comes off in hard little black flakes. The white stuff on the leeks comes off in the dew on the grass. You ask Grelod what happens if the sea gets in through the wall.
+      "They die," she says. "Just like this." She takes the bucket away from Ubbe. "So why did I find what's in here on the same bit of ground?"
+      -> effects: xp: 15, next: pail
+    goes wrong: You give Thorolf a very clear account of how the bucket must have been carried over the fence. Ubbe looks at his father. "Couldn't I have used the gate?"
+      Half the people there begin arguing about which way the gate opens. Thorolf sends everyone back behind the stones. "Go down below the old landing at the harbour," he tells you. "Look at what comes through the wall. We'll hear you again when you've seen it."
+      -> effects: xp: 5
+  * Ask Ubbe what his father told him to do   (roll: stat: WIS, dc: 16)
+    goes well: You ask about the work instead of the leeks. Ubbe looks relieved. "Father told me to take the loose bits of iron out of the water tub and carry them to the wall. I got there just before the tide came through."
+      "Through what?" asks Thorolf. "The hole where the board goes." Ubbe looks down. "I put my bucket there. I thought it would stop the sea."
+      -> effects: xp: 15, next: pail
+    goes wrong: You ask Ubbe to speak up for his father. He stands on a stone and shouts, "FATHER HAS NEVER CARRIED A BUCKET IN HIS LIFE." His father makes a sound that sends the nearest crow out of the grove.
+      Thorolf calls for quiet. "I'd rather hear from somebody who has looked at the sea wall. Try the beach under the old landing. Come back and tell us what you find."
+      -> effects: people: [id: hroar, bond: -2]
+  + extra choice: Taste one of the dead leeks   (same result as choice 1)
+    then: Everybody goes quiet. You chew. It is the worst thing that you have ever had in your mouth, and it is SALT. "It has already been seasoned," you say when you can speak. Thorolf licks his own leek carefully. His eyes open wide. Then forty people are standing in a holy grove, licking leeks.
+      "That's the sea," says Njal from the back. "I'd know her anywhere." Grelod has turned pale. "From the shore?" she says. "Then what is THIS?" And she turns Ubbe's bucket over, and out fall little black flakes of iron. Ubbe looks as if he would like to be a leek.
+  + extra choice: Ask Ubbe to come and stand next to you, and to take all the time he needs   (same result as choice 1)
+    then: He comes, with the bucket in his arms like a baby. You do not ask him anything. You only stand there, shoulder to shoulder, and look at the grass. The whole thing holds its breath. "It was the sea," says Ubbe to the bucket. "It came through the hole. I tried to stop it."
+      "With what?" asks Thorolf gently. Ubbe holds up the bucket. There are black flakes in the bottom of it, the same ones that Grelod has in her hand. A sigh goes through the crowd. Hroar has become very red, and he is not looking at his son. He is looking at his own feet.
+
+[step pail] pic: p2_3
+Thorolf puts the bucket where everybody can see it. Ubbe comes forward. "Father took the wooden gate out of the sea wall to mend the iron peg it turns on. He asked me to take a bucket of waste from the smithy to the shore and put a sack of clay in the gap until he got back. I used my bucket instead. The sea knocked it over. That's how the iron got into the field. The salt water killed the leeks."
+"And when you told your father?" asks Thorolf.
+"He said he never carried a bucket past her fence. Which is true. I carried it."
+Hroar's face goes dark red. "I knew what had happened when she came to me. I should have told her. I was hoping some of the leeks might come back up."
+Grelod takes the worst of them out of Thorolf's hand. "This one would need the help of the gods." The neighbours ask what you think Hroar owes her for the lie and the lost crop.
+  * Ask Hroar to pay for the crop and mend the gate for good
+    then: Hroar offers the price of a full bed and an iron pin too big for anyone to pull out by mistake. The people at the thing agree. Grelod holds out her hand. "And if anything breaks again?"
+      "I come and tell you," says Hroar. "Before you get a chance to think about it," she adds.
+      "That's when I do most things," says Hroar. Ubbe nods very hard until his father turns round.
+      -> effects: flags: [ho_leeks_paid; ho_leeks_done], people: [id: grelod, bond: 9], renown: 2
+  * Ask both men to work beside Grelod until the bed is fit to plant
+    then: Grelod agrees if they will also give her enough good soil to replace the salty earth. Hroar shakes her hand on it. Ubbe asks which tools he should bring.
+      "A spade," she says. "And bring that bucket. Every time you empty it you can tell me one thing your father said when he saw what you'd done." Hroar raises his hand. "I'd rather pay for the whole field."
+      -> effects: flags: [ho_leeks_work; ho_leeks_done], people: [id: ubbe, bond: 10], xp: 15
+  * Ask Grelod to name a fair price in front of the neighbours
+    then: She asks for seed, a load of good earth and a catch for her gate that no goat can open. Thorolf asks if the goat had anything to do with the leeks. "It would have done," says Grelod.
+      Hroar agrees. He draws a little catch in the dirt with a stick. Several people lean in to look. From the very back of the crowd comes a long and thoughtful bleat.
+      -> effects: flags: [ho_leeks_fence; ho_leeks_done], people: [id: hroar, bond: 7; id: grelod, bond: 7]
+  + extra choice: Sentence Hroar to apologise to every single leek   (same result as choice 2)
+    then: "There are forty of them," says Hroar. "Then you'd better begin," says Grelod. She has folded her arms. So the smith of Alder Bay goes down on one knee in front of the first one. "I'm sorry," he says to it. "LOUDER," says Grelod. "He's dead. He can't hear very well."
+      By the seventh leek people are crying with laughter, and by the twelfth so is Grelod. She pulls him up by the ear. "You'll dig in new earth," she says, "both of you. Tomorrow. And you, boy, bring that bucket. I want to hear everything he said when you told him."
+  + extra choice: Say that the lie was worse than the salt   (same result as choice 3)
+    then: It becomes very quiet. "Yes," says Hroar. He takes off his cap. "The sea can't help it. I could." He turns towards Grelod, that big, black man, and he does not swear one single time. "I was ashamed of the gate. So I let you shout at me instead of telling you. It was easier."
+      Grelod looks at him for a long time. "I LIKE shouting at you," she says at last. "You could have told me, and I'd have done it all the same." She wants seed, good earth, and a catch on her gate that no goat can open. He promises. The goat, who is listening at the back, looks thoughtful.
+
+======================================================================
+SCENE ho_drum_silver: Six Years in a Wall
+label: Find out why Drifa has stopped playing, k: adv, at: hall, who: drifa, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_drum_silver_done; ho_drifa_free], min_age: 18, start: hole
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.; id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.; id: grani, name: Grani, gender: man, age: 32, role: A trader who buys skins and sells them overseas.; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
+
+[step hole] pic: p2_1
+Drifa takes you behind the hanging cloth at the back of the hall. She puts your hand into a hole in the wall. Your fingers touch bare wood. "That's six years of playing the drum," she says. "Or it was when I put my hand in there before the meal."
+Drifa is a thrall, which means the hall owns her work and she gets no wages. The silver people give her for playing is her own. She has nearly enough to buy her freedom. Now even the little leather bag is gone.
+"Somebody cut the cord I tied across the hole. Look." A scrap of fresh leather still hangs from a nail. "Alva saw Grani come out from behind here. He said he was looking for his coat. He's still at the front table. Alva says he's been down under the old landing at the harbour looking for a bit of his new purse."
+A little white piece of bone lies in the fold of the hanging. Drifa lifts it out. "Do you know what this is?"
+  * Tell Drifa about the matching fish on Grani's purse   (req: facts: [bone_clasp])
+    then: You turn the little piece over. It's the head of a fish with a black eye. At the shore Grani showed you its twin on his new purse. He carved the pair himself. Only his have those little eyes of black horn. Drifa takes it to the edge of the cloth and looks out.
+      "His other purse is tied shut with a bit of my cord," she says. "Get Yusuf. I want a witness when I ask him to open it."
+      -> effects: people: [id: drifa, bond: 10], xp: 20, next: table
+  * Look for the other end of the cut cord   (roll: stat: PER, dc: 15)
+    goes well: The scrap of leather has a line of red stitches close together at one end. Through the gap in the hanging you see the same bright stitches on a bit of cord tied round Grani's purse. You call Alva over to look.
+      "I put those stitches in," she says. "With the last of the red thread off my dress." Drifa sends her for Yusuf and walks out towards the table.
+      -> effects: people: [id: drifa, bond: 8], xp: 15, next: table
+    goes wrong: You follow a red thread along the wall and pull it. A row of wooden cups tips off the shelf onto your head. The guests cheer. Drifa catches the last cup and spends a moment with her face inside it.
+      "He's watching us now," she whispers. "I need to know whose pouch that bit of bone came off. Look under the old landing at the harbour. Alva says he often goes there looking for things he has dropped between the boards. Come straight back."
+      -> effects: hp: -1
+  * Ask Grani to show Yusuf how much he can pay for a private song   (roll: stat: CHA, dc: 16)
+    goes well: You call across the tables that Drifa is taking requests. Grani asks how much a song costs. "Depends on the song," says Drifa. "Show me what you've got."
+      He unties his purse. A smaller bag falls out. Drifa steps on the end of its long cord before he can pick it up. "Yusuf," she calls. "Bring a light over here. Alva, come and look at this cord."
+      -> effects: people: [id: drifa, bond: 8], xp: 20, next: table
+    goes wrong: Grani asks you to pay for the first song to show him how it's done. You put a little silver in Drifa's hand. She gives the drum a single hard knock. "That was a short one," she says.
+      Grani keeps his purse shut. Alva comes round behind your seat. "He was down under the old landing looking for a bit of that clasp. See if you can tell what broke off it. Then try him again."
+      -> effects: silver: -1
+  + extra choice: Ask Drifa to play the song she always plays when somebody is lying   (same result as choice 3)
+    then: "I haven't got a song like that," whispers Drifa. "He doesn't know that," you whisper back. A smile spreads over her face. She sits down with the drum right in front of Grani, and hits it, softly, once for every beat of a heart. Duh-dum. "She can hear it when people have something on their conscience," you explain to the table. "It makes the skin sing."
+      Duh-dum. Grani laughs. Duh-dum. He stops laughing. His hand goes down to his purse to hold it still, and there they are, the red stitches, for everybody to see. "Yusuf," says Drifa without missing a beat. "Bring a light."
+  + extra choice: Go straight up to Grani and put the bone fish in front of him   (same result as choice 3)
+    then: You lay the little white fish head on the table, between his cup and his hand. You do not say a word. Grani looks at it. It looks at him with its black eye. All along the bench people stop chewing.
+      "Where did you find that?" he says. It is the wrong question, and he hears it himself. "In my wall," says Drifa behind you. She has the drum under one arm. "What was it doing in my wall, Grani?" His hand closes around the purse. It is tied shut with a piece of cord that has red stitches in it. "Yusuf," says Drifa. "Come here with the lamp."
+
+[step table] pic: p2_1
+Yusuf brings a lamp to the front table. Alva shows him the red stitches she put in the cord. Yusuf makes sure the big purse is empty. Drifa recognises her own little bag by the patch she sewed on the bottom. She opens it and tips out the silver. She knows the weight of every piece.
+"I took it," says Grani. "I owe the crew money. I was going to put it back when I sold the skins. She can't buy herself free yet anyway."
+Drifa stops counting. "You knew what it was for?" He looks at the floor. "I heard you telling Alva."
+Yusuf stands in front of the door. "Nobody goes out until she says so." He looks at Drifa. "What do you want?"
+"I want that man to hear me say what he took. And I want somebody to stand beside me while I say it." She looks across the silver at you.
+  * Stand beside her and let her speak to the whole hall
+    then: Drifa takes the drum under her arm. "I played when your father died," she tells Grani. "You gave me this bent piece. You said my playing helped you cry. I kept it bent so I'd remember."
+      She makes him count every piece back into her hand in front of the guests. When he comes to the bent one his voice fails. "Go on," she says. "You know what it weighs."
+      -> effects: flags: [ho_drum_public; ho_drum_silver_done], people: [id: drifa, bond: 15], renown: 3
+  * Ask her if she wants the crew to hear it too
+    then: She nods. Yusuf calls the crew in from the yard. Drifa tells them where Grani got the silver he meant to pay them with. A sailor steps forward and lays the key to the storehouse on the table.
+      "Then he can sell his skins before we sail," he says. "We're quite good at waiting." Drifa closes the bag herself. "So am I. I've had a great deal of practice."
+      -> effects: flags: [ho_drum_crew; ho_drum_silver_done], people: [id: drifa, bond: 12], xp: 20
+  * Offer to witness a claim for payment as well as the return of her silver
+    then: Drifa tells Grani she wants payment for the work he took from her while she was looking for the bag. "People have been asking for music. I've been on my knees digging in a wall."
+      He pays for the songs she missed. She takes back her own silver and ties the bag inside her belt. Yusuf asks if she'd like to play now. "No," she says. She sits down. "Bring me something hot."
+      -> effects: flags: [ho_drum_witness; ho_drum_silver_done], people: [id: drifa, bond: 14], xp: 20
+  + extra choice: Count the silver together with her, out loud, one piece at a time   (same result as choice 1)
+    then: "One," says Drifa. "That was from the harvest feast. Two. A woman gave me that because I made her mother dance." She knows them all. The hall gets quieter with every number. "Twenty-six," you both say. "That one is yours," she tells Grani. "You cried."
+      He has got his hands over his face. When you come to the last one, somebody at the back of the hall gets up, walks forward, and lays one more down on the table. Then somebody else does. "No," says Drifa. Her voice shakes. "Put them away. I will take them when I have PLAYED for them." She ties the bag shut. "Get up on the benches," she says.
+  + extra choice: Suggest that Grani should wash the forty cups   (same result as choice 3)
+    then: There is a moment of silence. Then the cook laughs, back in the kitchen, loud and long. Drifa looks at Grani's hands. They are white and soft, with a ring on each. "With sand," she says slowly. "The way I do it. And he mustn't break any."
+      He breaks one. Drifa writes it on the wall. She sits on the front bench all evening, with her silver inside her belt and her feet on a stool, and is served ale by a trader with wet sleeves. "This one has a mark on it," she says, and holds a cup up to the light. She is having the best evening of her life.
+
+=== END OF FILE hearth-scenes-15.txt

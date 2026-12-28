@@ -1,0 +1,211 @@
+WYRDSAGA: STORIES. Many lovers, file 4 of 6
+
+======================================================================
+SCENE a_longer_table: A Longer Table
+adult: True, where: [farm], season: [summer], time: [day], needs: not_flags: [a_longer_table_done; birk_only], min_age: 18, start: table
+People: id: hald, gender: match, age: 38, role: Goat keeper. Plans aloud in great detail.; id: ask, gender: match, age: 44, role: Net maker and spouse. Chooses words with care.
+
+[step table] 
+You tell {hald.name} you want so many children that a guest will have to walk round the house to reach the far end of the table. The goat keeper sets down a saw. Sawdust hangs from {hald.his} thick eyebrows.
+"You had better mean that. I have been waiting years to hear somebody say it without laughing."
+{hald.He} opens the barn door. Inside stands a table so long that the far end goes through a gap in the wall.
+"I started before I met you. Saves time."
+{hald.name} takes your hand after you offer it. "Now tell me how many houses will need a place at this table."
+  * Name your other loves and all your family   (roll: stat: CHA, dc: 12)
+    goes well: You give each name its own little story. {hald.name} laughs at some and asks you to repeat others. "Good. I want their names before I need their help." {hald.He} puts a row of bowls on the long board. You can plan for the households you already have.
+      -> effects: moral: honor: 2, next: kin
+    goes wrong: You lose your place among the names and tell the same story twice. {hald.name} puts the saw between you. "I want to know people, not hear your favourite song again." {hald.He} points under the table. You must look at the past before making plans.
+      -> effects: people: [id: hald, bond: -3], next: wood
+  * Slide the long table clear of the wall   (roll: stat: STR, dc: 12)
+    goes well: You put a shoulder against the end while {hald.name} takes the other side. The table moves far enough to show a loose joint hidden in the wall. "There goes my great secret." The table comes apart into boards fit for several different homes.
+      -> effects: xp: 10, next: wood
+    goes wrong: The table sticks. From outside comes the sound of a goat falling into a tub. {hald.name} runs round to let it out and comes back carrying a stack of bowls. Your grand show of strength ends with a lesson in counting mouths instead.
+      -> effects: renown: -1, next: kin
+  * Put the promise you made to {ask.name} on the table   (req: flags: [ask_married])
+    then: You tell {hald.him} about your marriage. {hald.name} sets a bowl at the head of the board for {ask.name}. "Then {ask.he} hears this before we agree to anything that touches the house." You send word to your spouse and leave the place open for an answer.
+      -> effects: moral: honor: 3, next: kin
+  * Ask to see where a family could live
+    then: {hald.name} ducks under the table and knocks out a peg with the heel of the saw. "Come and look. Mind your head. I have lost good thoughts under here." You find a set of boards made to travel between homes as the family grows.
+      -> effects: people: [id: hald, bond: 5], next: wood
+
+[step kin] 
+{hald.name} sets an empty cup by each bowl. "If we make a child and you die at sea, who speaks for our child? I want names. I have buried a good talker already."
+  * Find a place under your family's old custom   (roll: stat: HIS, dc: 12)
+    goes well: You describe how your kin take a child on a knee and give water with the name. You name the people willing to speak if you never come home. {hald.name} sets a bright cup beside yours. The child you hope for will have witnesses in both families.
+      -> effects: xp: 15, next: pledge
+    goes wrong: You give the words used to welcome a visiting crew. {hald.name} takes the cup away. "Will the child need an oar to get breakfast?" The joke wears thin in a hurry. You agree to wait until your kin can speak for themselves.
+      -> effects: renown: -2, next: wait
+  * Divide the winter stores fairly   (roll: stat: INT, dc: 12)
+    goes well: You mark a full winter share for every household before setting aside anything for a new one. The grain lasts if both farms keep a field for barley. {hald.name} turns a cup upright. You have a way to feed another child without taking from the others.
+      -> effects: xp: 15, next: pledge
+    goes wrong: The last bowls stand empty when the grain runs out. {hald.name} tips your share into them. "That helps until you fall over in the field." {hald.He} puts the empty sack on the table. You need a better plan before the family grows.
+      -> effects: people: [id: hald, bond: -5], next: wait
+  * Admit that some of your family may refuse
+    then: {hald.name} stops counting. "Good. I had a whole speech ready about people who promise their sisters will do the work." {hald.He} puts the spare cups away. You agree to ask the other households before counting on their land or labour.
+      -> effects: moral: honor: 2, next: wait
+
+[step wood] 
+Under the boards you find dates cut for winters long past. {hald.name} rubs a mark almost smooth. "I made this with someone who died before we could fill a bench. I still want every seat full."
+  * Give the silence time to change   (roll: stat: WIS, dc: 12)
+    goes well: You wait beside the old marks. At last {hald.name} takes your offered hand again. "I want a family with you. I want to keep these names too." You tell {hald.him} about every other household in your life. You both know who else belongs in the story.
+      -> effects: people: [id: hald, bond: 10], next: pledge
+    goes wrong: You try to fill the quiet with a list of names for children. {hald.name} kicks a loose peg across the dirt. "I was still speaking about the dead." The saw goes back on the wall. You put the plan aside for the evening.
+      -> effects: people: [id: hald, bond: -5], next: wait
+  * Fit the loose joints together   (roll: stat: DEX, dc: 12)
+    goes well: You fit a wedge into the loose end and the boards hold. {hald.name} raps hard on the wood and gives you a delighted look. You sit underneath a little longer and trade the names of the people you love. Neither of you expects an empty past.
+      -> effects: people: [id: hald, bond: 6], next: pledge
+    goes wrong: The wedge comes loose in your hand and an old carved date splits down the middle. {hald.name} snatches the wood back. "Give me a moment. Give me several." You climb out separately. The talk of a new household must wait until the hurt passes.
+      -> effects: people: [id: hald, bond: -3], next: wait
+  * Tell {hald.him} you need to slow down
+    then: {hald.name} sits up too fast and bangs the underside of the board. "There. Another good thought gone." You carry the spare boards out into the sun and speak of the other people in your life. You agree to put family plans aside for today.
+      -> effects: moral: honor: 1, next: wait
+
+[step pledge] 
+You both name your duties to other partners. Word goes home to each of them. {hald.name} draws near. "I want many children with you. I want you tonight too. Say yes to either, both or neither."
+  * Say yes to both and keep the long morning watch   (roll: stat: CON, dc: 12)
+    goes well: {hald.name} says yes again against your lips. The barn lamp goes dark. Before dawn you get up together and tend the goats while the farm sleeps. Over warm bread you set the terms for work and visits. You begin a love affair with a shared hope for children.
+      -> effects: romance: hald, intimacy: hald, flags: [hald_house; early_watch; a_longer_table_done; new_love_reported], people: [id: hald, bond: 15]
+    goes wrong: You both say yes and kiss until the light goes out. After a night of making love you sleep through the morning call. The goats eat a strip of drying linen. You agree to pay for it together. Your new household plan begins with a shared debt.
+      -> effects: romance: hald, intimacy: hald, flags: [hald_house; late_watch; a_longer_table_done; new_love_reported], renown: -2
+  * Accept the family plan and test the terms for hidden gaps   (roll: stat: PER, dc: 12)
+    goes well: You spot the empty place where a name should stand for each household that may need care. {hald.name} fills it with your names together. You leave the night for another time. You agree that every child will have a home and a share wherever you travel.
+      -> effects: flags: [hald_house; a_longer_table_done], people: [id: hald, bond: 12]
+    goes wrong: You overlook a cut that puts all the winter care on the goat farm. {hald.name} sees it when you read the terms aloud and shouts loud enough to wake the dogs. You put the plan aside. The work must be shared before either of you agrees.
+      -> effects: flags: [hald_wait; a_longer_table_done], people: [id: hald, bond: -3]
+  * Say yes to children someday and ask for a kiss now
+    then: {hald.name} answers yes and draws you in by the ends of your offered hands. The kiss goes on until a goat puts its head between your elbows. You pull apart laughing. You agree to court openly and plan for children without promising when.
+      -> effects: romance: hald, flags: [hald_house; a_longer_table_done], people: [id: hald, bond: 12]
+  * Decline both and leave as friends
+    then: {hald.name} runs a hand over the long table. "I am going to sulk until supper. Come back after that." You leave the saw where you found it and go out through the gate. You part as friends with no promise of love or children.
+      -> effects: flags: [hald_friend; a_longer_table_done], moral: honor: 2
+
+[step wait] 
+Outside, {hald.name} sets a short board across a pair of barrels. "Perhaps we should try supper before we try a lifetime." A goat promptly climbs onto the board.
+  * Guard the supper through a long evening   (roll: stat: CON, dc: 12)
+    goes well: You keep the goats away with a switch of leaves while {hald.name} brings fresh bread. By moonrise you have heard the names of every animal on the farm and most of the neighbours. You agree to meet again for supper before making any promises.
+      -> effects: flags: [hald_slow; a_longer_table_done], people: [id: hald, bond: 10]
+    goes wrong: Your eyes turn towards the sunset for a little too long. A goat takes the loaf down the lane with half the farm in pursuit. {hald.name} comes back out of breath and cross. You leave hungry and the next supper is yours to provide.
+      -> effects: flags: [hald_goat; a_longer_table_done], renown: -1
+  * Suggest a meal with all the households   (roll: stat: CHA, dc: 12)
+    goes well: {hald.name} looks from the board to the barn and laughs. "I knew I had the right length after all." You agree that every household will speak for itself and anyone can stay away. The plan for a larger family goes before the people it would affect.
+      -> effects: flags: [hald_council; a_longer_table_done], moral: honor: 2
+    goes wrong: You start naming guests before {hald.name} can answer. The board lands on the ground with a crack. "I offered you supper. I am done feeding a dream tonight." You help put the barrels away. The goat keeper asks you to leave the question alone until winter.
+      -> effects: flags: [hald_quiet; a_longer_table_done], people: [id: hald, bond: -5]
+  * Share the bread and leave the future open
+    then: You divide the bread into pieces small enough to defend. {hald.name} steals the crust you saved for last and gives you half back with a grin. No family plans come up again before sunset. You keep a friend who understands why you want a long table.
+      -> effects: flags: [hald_friend; a_longer_table_done], people: [id: hald, bond: 6]
+
+======================================================================
+SCENE half_a_keel: Half a Keel
+adult: False, where: [coast], season: [autumn], time: [day], needs: flags: [the_dry_bowl_done], not_flags: [half_a_keel_done], state: [grown_child], min_age: 46, start: cut
+People: id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: ulv, name: Ulv, gender: man, age: 28, role: Your grown son. Shouts when embarrassed.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.
+
+[step cut] 
+Your son Ulv has laid a rope down the middle of the family boat shed. Your daughter Yrsael stands on the far side with a saw. The rope passes along the length of a new keel and ends between your boots.
+"Give the word," she says. "He wants half. I can do half."
+Ulv shouts that the yard belongs to the house where vows were spoken. He has spent years working under this roof. Yrsael was named by kin outside a marriage. She has come for a share of what you mean to leave behind.
+Your sister Tinna leans close. "They started dividing things before I could tell them you were still alive."
+  * Pull the keel clear of the saw   (roll: stat: STR, dc: 12)
+    goes well: Ulv catches the far end and you swing the keel onto its blocks before the teeth bite. Yrsael throws the saw onto a pile of shavings. She kicks the rope aside. You have time to ask who paid for the new timber.
+      -> effects: moral: courage: 1, next: yard
+    goes wrong: The keel stays put and your belt gives way. Tinna takes the saw from Yrsael while the yard enjoys the sight of you gathering your clothes. She brings out a stool for each child. The question of family standing goes to your sister first.
+      -> effects: renown: -2, next: kin
+  * Recall how the family accepts an heir   (roll: stat: HIS, dc: 12)
+    goes well: You name the local custom that lets kin recognise a child and give a share before witnesses. Ulv turns towards Tinna. "Did you know about this?" She answers that she held the water herself. Your daughter has a witness to her place in the family.
+      -> effects: moral: honor: 2, next: kin
+    goes wrong: You quote a rule about land held by a whole district. Ulv points at the roof. "We have been promoted." Yrsael lifts the saw again and Tinna swears at both of them. You must settle who owns the timber before anyone listens to law.
+      -> effects: renown: -2, next: yard
+  * Show them the name you carved beside yours   (req: flags: [yrsael_claim])
+    then: You ask Yrsael for the bowl. She unwraps it and holds the names up to the light. Ulv runs his thumb across your cuts and sits down hard on a block. He has proof that you recognised his sister before this quarrel began.
+      -> effects: people: [id: yrsael, bond: 10], next: kin
+  * Let Yrsael bring the claim you refused   (req: flags: [yrsael_denied])
+    then: She calls in the people she found for the assembly and makes you hear what you would not say at home. Tinna repeats the story of the freight money. Ulv throws down his hammer. Your old refusal comes out before the whole yard.
+      -> effects: moral: honor: -2, next: kin
+
+[step yard] 
+Ulv shows you his account stick. Every winter he put his wages into the hull. Yrsael takes out another stick. "And who do you think kept sending oak down from the hills?" The cuts look painfully alike.
+  * Match the sticks along the split edge   (roll: stat: INT, dc: 12)
+    goes well: The edges fit. Every time Ulv paid for a load of oak the trader took a matching load from Yrsael on a promise of future payment. You have the whole account between your hands. The trader has taken payment twice for the same timber.
+      -> effects: xp: 15, next: ship
+    goes wrong: You hold the sticks end to end and announce a debt bigger than the whole bay. Tinna turns them over and starts again. Neither child will trust your reading of the old cuts. You have to make a division they can see and touch.
+      -> effects: renown: -2, next: shares
+  * Rub soot into the faint marks   (roll: stat: DEX, dc: 12)
+    goes well: Black dust settles into the cuts and brings out a small mark at each end. Ulv knows the trader who used it. Yrsael names the same man before he can finish. Your children have a common claim against the man who sold the wood.
+      -> effects: xp: 10, next: ship
+    goes wrong: The old wood flakes away under your thumb. Ulv grabs the stick too late to save his last winter of marks. He shouts until the workers outside go quiet. You have to divide the value of the yard without a full account.
+      -> effects: people: [id: ulv, bond: -4], next: shares
+  * Honour their work separately from the inheritance
+    then: You put a tool in each hand and ask who shaped the wood before you came in. They answer together and stop to glare at each other. Tinna makes them answer again. Both agree to settle their wages before taking any gift from you.
+      -> effects: moral: honor: 2, next: shares
+
+[step kin] 
+Tinna sits between them. "I held you both on my knee. He screamed. She bit me." Ulv turns away. He says he gave up his chance to travel because he thought the yard would be his.
+  * Ask Ulv what he would choose now   (roll: stat: WIS, dc: 12)
+    goes well: He looks past you at a sail clearing the point. "I want to see the place where the sun never quite sets. I wanted it so badly I used to sleep in the boat." Yrsael lowers the saw. Your son names a wish his sister can help him reach.
+      -> effects: people: [id: ulv, bond: 10], next: sea
+    goes wrong: You ask whether he wants a bigger house. He kicks a stool so hard it hits the door. "I have lived in this shed since I had teeth. Keep your house." Tinna calls for a count of everything. Ulv demands his full wages before any gifts.
+      -> effects: people: [id: ulv, bond: -4], next: shares
+  * Watch Yrsael while he speaks   (roll: stat: PER, dc: 12)
+    goes well: She follows the sail with her eyes too. A little ship is cut into the handle of her saw. You ask what she would build if she had a yard. "Something that gets us both away from here." Your children want the same voyage for different reasons.
+      -> effects: people: [id: yrsael, bond: 8], next: sea
+    goes wrong: You mistake the tight mouth for a grin. She slams the saw onto the bench. "I lost years too. I spent mine paying for the wood he worked." Ulv shouts back about his wages. The family has to hear both claims in full.
+      -> effects: people: [id: yrsael, bond: -5], next: shares
+  * Promise her a share outright
+    then: You say before Tinna that Yrsael is your daughter and will have a share of what belongs to you. Ulv walks out and comes straight back for his stick. "Then count what belongs to me first." Her place is secure and his wages still need settling.
+      -> effects: people: [id: yrsael, bond: 10; id: ulv, bond: -3], next: shares
+  * Ask who paid for the keel by the door
+    then: Ulv points at his chest. Yrsael points at hers. Tinna says a word she usually saves for winter roads. She marches the whole family back to the wood pile and asks for their accounts. You have a chance to check both claims against the timber.
+      -> effects: xp: 5, next: yard
+
+[step ship] 
+The trader's ship is taking on water barrels nearby. Yrsael wants the master called ashore. Ulv wants to seize the spare mast. Tinna catches his sleeve. "Try a word before a war."
+  * Call the crew to hear the double account   (roll: stat: CHA, dc: 12)
+    goes well: The crew hears both sticks read together. A sailor produces another with the same cuts. The master returns enough oak to build a smaller boat and cuts his mark on the debt before witnesses. Your children take the timber together and keep equal shares in the yard.
+      -> effects: flags: [oak_won; half_a_keel_done], renown: 4, people: [id: ulv, bond: 8; id: yrsael, bond: 8]
+    goes wrong: The crew shouts you down before the last cuts are read. The ship leaves under full sail while Ulv swears into the wind. Yrsael puts both sticks in his hand. Your children agree to own the yard together until they recover the missing wages.
+      -> effects: flags: [oak_dispute; half_a_keel_done], renown: -3
+  * Keep watch on the timber through the loading   (roll: stat: CON, dc: 12)
+    goes well: You sit on the pile through cold rain and a long night of loading. At dawn the master brings a third stick and admits what he owes. Your children choose timber in payment. Ulv keeps the yard and Yrsael gains wood for a boat of her own.
+      -> effects: flags: [oak_proof; half_a_keel_done], moral: courage: 2
+    goes wrong: Cold rain sends you under a roof before the last load goes aboard. By sunrise the trader has taken every loose plank. The children sell the new keel to cover their losses. They divide the empty yard equally and start the winter without a boat to build.
+      -> effects: flags: [oak_lost; half_a_keel_done], hp: -2
+  * Let them take the mast and answer for it
+    then: You stand beside them while they drag the spare mast ashore. The master shouts a charge of theft from the deck. Tinna quietly gathers the sticks for the hearing. Your children share the mast and all of you face a charge at the assembly.
+      -> effects: flags: [mast_claim; half_a_keel_done], moral: honor: -3
+  * Leave the trader to his crew and settle the family shares first
+    then: You hand the matching sticks to the sailors. They gather round the master while your children carry the loose tools back inside. Tinna puts the rope away and clears a bench. Your children agree to finish the division before they go after the missing oak.
+      -> effects: xp: 10, next: shares
+
+[step shares] 
+Tinna sets out stones for the yard, wages and timber. "You can give what you own. Try giving what he owns and I will throw these at you." She has chosen heavy stones.
+  * Give each child the value of their work first   (roll: stat: INT, dc: 12)
+    goes well: You set aside the wages and the worth of the oak. A much smaller pile remains for you to give. You name both children as yours and divide it equally before witnesses. They inherit equal parts of your share and keep everything they earned.
+      -> effects: flags: [fair_yard; half_a_keel_done], moral: honor: 3, people: [id: yrsael, bond: 10; id: ulv, bond: 10]
+    goes wrong: You forget the cost of hauling oak down the river. Ulv catches the mistake just after Yrsael takes the last loose silver. He claims the use of the shed until the missing wages are paid. Both own the yard but only your son can work there this winter.
+      -> effects: flags: [yard_short; half_a_keel_done], people: [id: ulv, bond: -8]
+  * Ask them to choose shares in front of Tinna   (roll: stat: CHA, dc: 12)
+    goes well: Yrsael asks for the boats and Ulv takes the shed. Tinna repeats their choices before you name them both as heirs. They quarrel for a little while over a bucket and then laugh. Your children accept different gifts of equal worth from your estate.
+      -> effects: flags: [yard_chosen; half_a_keel_done], moral: honor: 2
+    goes wrong: They both choose the shed. Tinna gives them until sundown to choose again and spends the wait singing every bad bargain you ever made. The neighbours learn the whole matter. Both children retain their claims and nobody agrees who will work the yard.
+      -> effects: flags: [yard_fight; half_a_keel_done], renown: -3
+  * Give Yrsael your own share now
+    then: You place your stones in Yrsael's hands and name her before the workers. Ulv counts his wages again and keeps his tools on his own side of the rope. Your daughter holds your share outright and your son keeps his claim for unpaid work.
+      -> effects: flags: [yard_gift; half_a_keel_done], people: [id: yrsael, bond: 15; id: ulv, bond: -6]
+
+[step sea] 
+Ulv rolls out a sail. Yrsael points out a leak of daylight near the top. "The yard can wait for us," she says. "Can you?" They want to take the family boat north together.
+  * Work through the night to ready the boat   (roll: stat: CON, dc: 12)
+    goes well: You take the late watch at the seam while they argue over food and finally fall asleep against the same sail. At dawn you give them the boat together before Tinna. Your grown children sail north as equal owners and leave you to mind the yard.
+      -> effects: flags: [north_pair; half_a_keel_done], moral: loyalty: 3
+    goes wrong: You fall asleep with the needle stuck through a fold. Yrsael finds the gap when the tide is already turning. Ulv swears and then sits down beside her to sew. They miss the last safe crossing and spend winter working together as owners of the boat.
+      -> effects: flags: [north_delayed; half_a_keel_done], hp: -1
+  * Check the rigging before you give your blessing   (roll: stat: PER, dc: 12)
+    goes well: You find a rotten rope hidden under fresh binding. Ulv cuts it out and Yrsael brings a sound length from her pack. You name both of them before handing over the boat. Your children take their share together and leave with sound gear.
+      -> effects: flags: [north_safe; half_a_keel_done], xp: 15
+    goes wrong: You miss the rot under a new binding. The rope parts just beyond the landing and the boat comes back under oars. The whole crew sees your children take turns at the repair. They decide to keep the boat together and make their own checks from now on.
+      -> effects: flags: [north_return; half_a_keel_done], renown: -2
+  * Give them the yard and take the voyage yourself
+    then: Tinna witnesses the gift while both children stand with their mouths open. You take the boat out on the evening tide. On shore they pull the rope out of the shed and wave it furiously. Your children own the yard together and share a very good reason to curse you.
+      -> effects: flags: [north_alone; half_a_keel_done], people: [id: ulv, bond: -10; id: yrsael, bond: -8]
+
+=== END OF FILE manylovers-4.txt

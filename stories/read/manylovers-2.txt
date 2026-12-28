@@ -1,0 +1,182 @@
+WYRDSAGA: STORIES. Many lovers, file 2 of 6
+
+======================================================================
+SCENE the_dry_bowl: The Dry Bowl
+adult: False, where: [farm; hall], season: [any], time: [night], needs: not_flags: [the_dry_bowl_done], state: [grown_child], min_age: 42, hero: father, start: door
+People: id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.
+
+[step door] 
+A woman with a travelling pack stands at your door. She has your way of putting her head on one side when somebody lies. Your sister Tinna is telling her you are away until spring. You stand close enough behind Tinna to hear her swallow.
+"I am Yrsael," the woman says. "I am your daughter. I have come a long way for a short answer."
+She takes a wooden bowl from her pack. The inside is clean and dry. Tinna reaches for a belt pouch.
+"Put that away," Yrsael says. "I want to know why you stayed away on the day they gave me my name."
+  * Read the marks under the bowl   (roll: stat: HIS, dc: 12)
+    goes well: You recognise the family cut beside the place where the bowl split years ago. It shows that your kin accepted her when they gave her water and a name. Tinna stops reaching for silver. Yrsael brings the proof of her place inside.
+      -> effects: xp: 10, next: hearth
+    goes wrong: You read the first mark as a price. Yrsael laughs so sharply that Tinna flinches. "You really do see silver everywhere." She puts the bowl under her arm and looks to your sister. Tinna must explain the family marks you have forgotten.
+      -> effects: renown: -1, next: sister
+  * Ask Tinna why she turned your daughter away   (roll: stat: WIS, dc: 12)
+    goes well: Tinna looks past the young woman at the road. "I thought she would bring the others." She has rehearsed that answer often enough to sing it. Yrsael sets her pack down. Your sister is ready to tell you what she feared.
+      -> effects: people: [id: tinna, bond: 5], next: sister
+    goes wrong: You guess Tinna wants to keep the silver for herself. She hurls the pouch through the door. "Count it yourself." Yrsael steps over the scattered pieces and takes a seat by the fire. Your daughter gets the first word and your sister leaves you to it.
+      -> effects: people: [id: tinna, bond: -6], next: hearth
+  * Invite Yrsael in and leave the money outside
+    then: She walks in with her wet clothes still on. You clear a place for the bowl among the dishes. Tinna gathers the silver and disappears into the yard. Yrsael takes the chair opposite yours. You can hear her question without your sister answering for you.
+      -> effects: people: [id: yrsael, bond: 6], next: hearth
+  * Tell Tinna what a name meant to Eydis   (req: flags: [eydis_named])
+    then: You tell your sister about the little voice at the bog and the weight that lifted when a name was spoken. She looks at the bowl and steps aside. "I held that over her head," she says. Tinna agrees to speak as a witness.
+      -> effects: moral: honor: 2, next: sister
+
+[step sister] 
+Tinna grips the doorpost. "A message came to the boats. I told you there was time for another trip. I wanted the freight money." Yrsael turns to you. "Did you know about me before you sailed?"
+  * Put the sailings in order   (roll: stat: INT, dc: 12)
+    goes well: You count back from the day the old pier broke. The messenger reached the boats before the spring cargo went aboard. You remember hearing that the family had a child to name. Yrsael can now place you at the harbour when the call came.
+      -> effects: xp: 15, next: harbour
+    goes wrong: You place the voyage after the first frost. Tinna points out that the harbour froze shut that year. Yrsael picks up the bowl and turns her back on you. She wants to hear from the people who can still remember the day properly.
+      -> effects: people: [id: yrsael, bond: -4], next: names
+  * Stay outside through Tinna's full account   (roll: stat: CON, dc: 12)
+    goes well: Rain works down the back of your neck as Tinna sings the names of everyone around the bowl. At the end she adds a name she left out at first. Yrsael recognises it. Your daughter learns that her oldest neighbour stood for you that day.
+      -> effects: people: [id: tinna, bond: 8], next: names
+    goes wrong: The cold drives you inside before Tinna reaches the end. She slams the door and carries the rest of her song away down the road. Yrsael spreads an old sail on the floor. Your daughter has brought her own proof from the harbour.
+      -> effects: people: [id: tinna, bond: -4], next: harbour
+  * Admit you knew and chose the voyage
+    then: Tinna starts to explain the price of flour that spring. Yrsael holds up a hand and your sister falls silent. "Good. I can hate a choice. I have had enough of hating fog." Your daughter finally has a plain answer about the voyage.
+      -> effects: moral: honor: 3, next: harbour
+
+[step hearth] 
+Yrsael turns the dry bowl over. "I was told you came at night and washed me yourself. Then I heard you were already at sea. I have been carrying both stories since I could talk."
+  * Find what she holds back   (roll: stat: PER, dc: 12)
+    goes well: Her thumb hides a tiny cut shaped like a boat. You ask who made it. "The neighbour who held me. I told you the washing story to see if you would take it." She admits the test and shows you the witness mark.
+      -> effects: people: [id: yrsael, bond: 8], next: names
+    goes wrong: You repeat the part about the washing while you search her face. She pushes the bowl away. "I made that up. You were gone." She pulls a piece of sailcloth from her pack. You have lost her trust and must answer the evidence she brought.
+      -> effects: people: [id: yrsael, bond: -5], next: harbour
+  * Give her the hard answer without excuses   (roll: stat: CHA, dc: 12)
+    goes well: You say you chose a paying voyage after the message came. The words carry to the last bench. Yrsael stares at the flames until her eyes run. "I thought you never heard." Your daughter knows you made a choice and understands why the others lied.
+      -> effects: people: [id: yrsael, bond: 10], next: harbour
+    goes wrong: You start with the price of a berth and end up explaining a debt nobody asked about. She strikes the bowl against the bench. "Who gave me my name while you earned all that silver?" Your daughter demands the names of the people who stayed.
+      -> effects: people: [id: yrsael, bond: -4], next: names
+  * Pour fresh water into the bowl
+    then: Yrsael stops you before the water reaches the rim. "I have a name. You need to learn who gave it to me." She draws a circle of wet marks around the bowl. You can give credit to the family who brought her up.
+      -> effects: moral: mercy: 2, next: names
+
+[step harbour] 
+Yrsael shows you the edge of a sail with your mark on it. "I bought this off the boat you chose. I wanted to see how much cloth it took to carry you away." Her voice breaks on the last word.
+  * Tear your mark from the sail at her request   (roll: stat: STR, dc: 12)
+    goes well: You ask whether she wants the whole strip gone. She nods. The thick seam gives under your hands and she throws the mark into the fire. "Now I can use the rest." Your daughter stays until morning to hear about the life you led after leaving.
+      -> effects: flags: [yrsael_truth; the_dry_bowl_done], people: [id: yrsael, bond: 12]
+    goes wrong: The wet cloth stretches and holds. Yrsael takes it back before you try again. "Even now you have to wrestle with a sail when I am talking." She leaves the cloth hanging from your door. Your daughter goes home without asking for another meeting.
+      -> effects: flags: [yrsael_rift; the_dry_bowl_done], people: [id: yrsael, bond: -6]
+  * Put your choice into the family account   (roll: stat: HIS, dc: 12)
+    goes well: You speak her name with the family names and add where you were when the water touched her. Yrsael makes you repeat the part about choosing to sail in front of the household. Your family hears the truth from you and accepts her as your daughter.
+      -> effects: flags: [yrsael_truth; public_kin; the_dry_bowl_done], moral: honor: 3
+    goes wrong: You stumble over the name of the farm where she grew up. Yrsael finishes the account herself and gives every name in full. Tinna hears from the doorway and starts crying. The house accepts your daughter on her own word and doubts yours.
+      -> effects: flags: [yrsael_public; the_dry_bowl_done], renown: -3
+  * Tell her you cannot give back those years
+    then: She rolls the sail tight and ties it with a piece of old rope. "I know. I came for the truth. I have it." She lets you walk with her to the gate. Yrsael keeps her own home and leaves the door open for a visit.
+      -> effects: flags: [yrsael_distance; the_dry_bowl_done], moral: honor: 1
+
+[step names] 
+Yrsael runs a finger round the rim. "They took me on a knee and gave me water. They called me family. Can you name me as yours where your other children can hear?"
+  * Carve her name beside yours   (roll: stat: DEX, dc: 12)
+    goes well: You tell her you knew and chose the voyage. Then you follow her slow spelling with the knife. She stops you once to get the last cut right and calls the household over to read the names together. Yrsael gains a public claim to a place among your children.
+      -> effects: flags: [yrsael_claim; the_dry_bowl_done], people: [id: yrsael, bond: 14]
+    goes wrong: You admit you chose the voyage. The dry wood splits along the old repair under your knife. Yrsael snatches the pieces away and wraps them in her good cloak. You name her aloud before the household instead. She gets her place but loses the bowl she carried here.
+      -> effects: flags: [yrsael_mark; the_dry_bowl_done], people: [id: yrsael, bond: -3]
+  * Call the household together and speak plainly   (roll: stat: CHA, dc: 12)
+    goes well: You name her as your daughter and tell everyone you chose the ship after hearing the news. Tinna starts to sing an excuse. You ask her to sing Yrsael's name instead. The household welcomes your daughter with a song she can take home.
+      -> effects: flags: [yrsael_claim; the_dry_bowl_done], people: [id: yrsael, bond: 15]
+    goes wrong: You call for witnesses and your voice gives out halfway through the story. Tinna finishes it, including the freight money and your choice to go. Yrsael thanks her by name. The family hears the truth from your sister and trusts her to speak for your daughter.
+      -> effects: flags: [yrsael_public; the_dry_bowl_done], renown: -3
+  * Admit the truth to her but refuse a public claim
+    then: You tell her you heard the message before you sailed and went anyway. When you refuse to say it in company she strikes the bowl against the wall. "Then listen at the next assembly." Your daughter leaves to make her own claim before the whole district.
+      -> effects: flags: [yrsael_denied; the_dry_bowl_done], moral: honor: -4
+
+======================================================================
+SCENE the_red_shields: The Red Shields
+adult: True, where: [village], season: [any], time: [day], needs: flags: [vig_lovers], not_flags: [the_red_shields_done; birk_only], state: [lover], min_age: 18, start: wall
+People: id: vig, gender: match, age: 31, role: Shield painter. Names colours even in a fight.; id: arnfinn, name: Arnfinn, gender: man, age: 56, role: Uncle of the painter. Barks out sums.
+
+[step wall] 
+Red shields cover the front of the house where your lover {vig.name} works. Each bears your mark beside {vig.his} own. In the lane a very large uncle counts sheep as they come through the gate. At the sight of you he stops counting and starts shouting.
+"There is the missing half of my wedding! Get inside or pay for every beast I have sent to the cook."
+{vig.name} leans out through the open door. Red paint runs down {vig.his} arms. "Uncle Arnfinn ordered the shields before either of us spoke a vow. I may have let him pay for the paint."
+A sheep eats the end of his belt.
+  * Look for a promise in the painted marks   (roll: stat: HIS, dc: 12)
+    goes well: The marks sit inside the old sign for work done together. You point it out to Arnfinn. He shouts that nobody buys a whole flock to celebrate a business deal. You can challenge the supposed wedding promise by showing the painter's original design.
+      -> effects: xp: 10, next: paint
+    goes wrong: You call the painted sign a trader's mark used inland. Arnfinn names a dozen local couples who have it over their beds. The cook waves at you from behind the sheep. Your best hope of cutting the bill lies in counting the flock.
+      -> effects: renown: -2, next: flock
+  * Turn the flock away from the cook   (roll: stat: STR, dc: 12)
+    goes well: You swing a hurdle across the lane and shoulder it upright against a wall of wool. The cook waves a grateful spoon. He has only just got the fire going. You can still save the sheep and most of the money spent on the feast.
+      -> effects: moral: courage: 2, next: flock
+    goes wrong: A heavy ram pushes the hurdle over. You stumble through the workshop door in a rush of sheep. {vig.name} slams it behind you and counts the new hoof marks in the paint. The flock has ruined the floor but left the shields within reach.
+      -> effects: renown: -2, next: paint
+  * Demand to hear what {vig.name} actually promised
+    then: Arnfinn opens his mouth. You wait until he shuts it. {vig.name} wipes a hand on the door and points to a board behind the shields. "I have the bargain here." Your lover will show you the terms away from the uncle's shouting.
+      -> effects: moral: honor: 1, next: paint
+
+[step paint] 
+A row of cuts on the board records a loan for paint. Below it {vig.name} has drawn a wedding party. "He gave me twice as much when I added that bit. I thought we might want it someday."
+  * Match the cuts to the jars   (roll: stat: INT, dc: 12)
+    goes well: The jars account for less than half the loan. Behind them lies a little bag of untouched silver. {vig.name} pulls it out and sets it before you. "I was saving that for a roof." You can return the spare silver and settle the real debt.
+      -> effects: xp: 15, next: debt
+    goes wrong: You count the same jar twice and the painter knocks it over in a rage. Red runs all the way out into the lane. Arnfinn calls his brothers in to see the waste. The argument goes before the whole family.
+      -> effects: people: [id: vig, bond: -3], next: kin
+  * Ask if {vig.he} meant to marry you   (roll: stat: WIS, dc: 12)
+    goes well: {vig.name} looks at the painted pair for a long time. "I wanted you to ask me when I had enough to give you a good house. I made a fine mess of that." You know there is a wish behind the lie and no binding vow.
+      -> effects: people: [id: vig, bond: 8], next: kin
+    goes wrong: You ask if the price was high enough to make you worth marrying. A wet brush hits the wall beside your head. "I wanted a roof, you fool." {vig.name} calls the uncle in to count the jars. The talk turns from love to money.
+      -> effects: people: [id: vig, bond: -5], next: debt
+  * Carry the board outside for all to see
+    then: Arnfinn reads the cuts and stops shouting halfway along the row. He looks at the painted wedding and rubs his face. "I told my brothers. They came all the way from the islands." His kin now know the picture was never a promise.
+      -> effects: moral: honor: 2, next: kin
+
+[step flock] 
+The cook counts live sheep. Arnfinn counts the ones already in the pot. The sums agree until a muffled sound comes from his own storehouse. He plants his back against the door.
+  * Listen for the size of the hidden flock   (roll: stat: PER, dc: 12)
+    goes well: A deep bleat gets an answer from the loft. You call the cook over and he opens the side shutter. More sheep stare out at him than he has seen all day. Arnfinn has charged you for animals he means to keep.
+      -> effects: xp: 15, next: debt
+    goes wrong: You put your ear to the wall just as the ram inside hits it. You jump back into a tub of cold water. The island kin laugh until Arnfinn tells them to go home. You get a hearing with his brothers at his expense.
+      -> effects: renown: -2, next: kin
+  * Lift the gate latch from the far side   (roll: stat: DEX, dc: 12)
+    goes well: You reach through a gap and flick the latch up. Sheep burst into the yard between the waiting relatives. Arnfinn shouts for someone to catch his winter flock. His brothers hear him claim the very animals he wants you to pay for.
+      -> effects: moral: courage: 1, next: kin
+    goes wrong: The latch catches the cord of your belt pouch. Silver drops into the straw and the cook puts his boot over it for his wages. Arnfinn opens the door to collect the rest. You can finally count the sheep he kept back.
+      -> effects: silver: -2, next: debt
+  * Offer to buy only what is already cooked
+    then: The cook lifts the lid. A remarkably small piece of meat floats in a great deal of broth. Arnfinn peers over his shoulder and swears at him for being careful. You have proof that the feast itself cost far less than the uncle claims.
+      -> effects: xp: 5, next: debt
+
+[step kin] 
+Arnfinn's brothers order him to withdraw his demand. He does, red to the ears. They take the debt away to settle among themselves. {vig.name} sits beside you on the step. "I still want you. What do you want?"
+  * Ask for a fresh courtship without a wedding day   (roll: stat: CHA, dc: 12)
+    goes well: {vig.name} says yes and asks if the first visit can start now. You agree. A kiss on the step leaves red paint across your cheek and the brothers cheer too early. You start courting again with no promise to marry and no debt between you.
+      -> effects: romance: vig, flags: [vig_again; the_red_shields_done], people: [id: vig, bond: 12]
+    goes wrong: You start explaining how to keep a courtship quiet. {vig.name} stands up and slams the door. A breath later it opens again. "I am sorry about the door. I still need time." Your lover asks for a season apart before answering.
+      -> effects: flags: [vig_pause; the_red_shields_done], people: [id: vig, bond: -4]
+  * Sit through the full family account   (roll: stat: CON, dc: 12)
+    goes well: You hear the price of every jar and the history of every sheep until even Arnfinn starts yawning. At last he tells the painter he is sorry. {vig.name} leans back against the step. You keep your lover and the kin give up planning your wedding.
+      -> effects: flags: [vig_clear; the_red_shields_done], moral: honor: 2
+    goes wrong: Your eyes close during the account of the oldest ewe. Arnfinn wakes you by finishing his speech into your ear. His brothers have voted to put him in charge of family feasts again. You escape the wedding but lose your welcome at their table.
+      -> effects: flags: [vig_family; the_red_shields_done], renown: -2
+  * End the affair over the lie
+    then: {vig.name} stares at the wet red marks on both arms. "I should have told you before I bought the paint." {vig.He} brings out your cloak and gives you time to pin it. You leave the house with your word free and the affair over.
+      -> effects: flags: [vig_ended; the_red_shields_done], moral: honor: 2
+
+[step debt] 
+Arnfinn drops the wedding demand in front of the cook. "The silver for the paint is still mine." {vig.name} sets out a stack of finished shields. There are buyers down at the landing.
+  * Carry the shields to the last boat   (roll: stat: CON, dc: 12)
+    goes well: The straps dig into your shoulders all the way to the landing. A captain buys the stack before the sail goes up. {vig.name} counts the silver into the uncle's hands and keeps the empty bag. The debt is paid from the painter's work alone.
+      -> effects: flags: [vig_trade; the_red_shields_done], people: [id: vig, bond: 10]
+    goes wrong: You stop for breath on the hill and the last boat pulls away below you. Arnfinn takes a small payment now and keeps the shields until market day. {vig.name} kicks a post in fury. Your lover loses the use of the winter stock.
+      -> effects: flags: [vig_lien; the_red_shields_done], silver: -5
+  * Get the cook to name a fair price   (roll: stat: CHA, dc: 12)
+    goes well: The cook names the price of the meat and adds a fee for listening to Arnfinn. His laugh gets the brothers on his side. You pay for supper while the painter returns the loan in shields. Both families accept the settlement without a wedding.
+      -> effects: silver: -4, flags: [vig_settled; the_red_shields_done]
+    goes wrong: The cook remembers who pays him and names enough meat to feed an army. Arnfinn takes your silver and gives you the entire pot. {vig.name} pours a bowl and finds a turnip. You buy peace with the uncle at a price neither lover forgets.
+      -> effects: silver: -9, flags: [vig_bitter; the_red_shields_done]
+  * Leave the debt to the painter
+    then: You push the tally back. {vig.name} swears at you, then takes a slow look down the cuts. "I drew the wedding. I can paint my way out." The uncle accepts a winter of work. The painter owes him a season and you owe him nothing.
+      -> effects: flags: [vig_alone; the_red_shields_done], people: [id: vig, bond: -8]
+
+=== END OF FILE manylovers-2.txt
