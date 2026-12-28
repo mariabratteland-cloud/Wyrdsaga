@@ -176,8 +176,8 @@ const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We 
  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
 /* one day goes by. Returns something when the clock has to stop */
-function dayOn(c){W.day++;W.season=seasonOf();const id=other();
- if(canHave(id)&&!pregs().length&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
+function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
+ if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
  const nw=news();if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
@@ -209,7 +209,7 @@ function summary(c,n,st,sv,found){const F=W.focus||'family',P_=[],big=n>=120,A=[
   if(big)t=`{k.name} is ${kidAge(k)} now. `+t;add(at_(k,i,t),['p1_2','p1_1','p1_4','p4_3'][i%4])}
  if(kids.length>1&&big){const [a,b]=[kids[0],kids[kids.length-1]];if(kage(b[0])>=2)add(`${a[0].name} and ${b[0].name} quarrel from the time they wake up. But last week somebody else was unkind to ${b[0].name}, and ${a[0].name} got up from the table without a word and went out. You did not ask. Since then it has been very peaceful by the well.`,'p1_2')}
  /* the others */
- let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||aged(HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]));if(p)cast.push(p);add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
+ let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;const au=(a[4]||[]).find(f=>/^ho_au\d$/.test(f));if(au){if(!arcFree())continue;W.arc[j]=W.day;flags.add(au);arcLife(au);A.push(a[0]);continue}W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||aged(HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]));if(p)cast.push(p);add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
  if(n>=25&&!A.length||n>=700)add(pick('hap',HAP),'p1_2');
  for(const x of['bergny','grelod','njal','torgrim','hroar','thorolf','oddveig','yusuf','ubbe'])if(!cast.some(y=>y.id===x))cast.push(person(x));
  if(W.log)W.sum=W.day;

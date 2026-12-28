@@ -1,0 +1,16 @@
+WYRDSAGA: STORIES. The game code, file 10 of 10
+76:  const old=k&&W.day-k.day>=YEAR+90;return{o,text:lifeText(id,old?'grown':x.t,o,k),L:reactTo(/quarrel|over/.test(x.t)?'bad':k?'kid':'good',id,o,k).slice(0,old?1:2)}}
+77: /* once a day you can ask about the one they love, and about their child */
+78: function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk),o=c?mateOf(c,id):'',O=[];if(W.did['lf_'+id]===W.day)return O;
+79:  if(c)O.push(lsay('Ask about {o}',pick('lf_ask',LF.ask),{did:'lf_'+id,people:[{id,bond:2}]},id,o));
+80:  if(K.length){const k=K[W.day%K.length],a=(W.day-k.day)/YEAR,p=k.f===id?k.m:k.f;if(a<18)O.push(lsay('Ask about little {child}'.replace(a<6?'':'little ',''),pick('lf_kid'+(a<2?0:a<10?1:2),LF.kid[a<2?0:a<10?1:2]),{did:'lf_'+id,people:[{id,bond:2}]},id,p,k))}return O}
+81: /* a companion tells it by the fire in the evening */
+82: function compTells(){const id=comp();if(!id)return null;const z=snap(),t=lifeTalk(id);if(!t)return null;return[{id:'life_'+id,title:'By the Fire with '+first(id),at:'home',where:['farm'],needs:{},cast:[person(id),...(t.o?[person(t.o)]:[])],start:'a',steps:{a:{text:t.text,pic:'p1_1',day:W.part!==2,fx:'fire',choices:t.L.map(c=>({...c,win:{...c.win,next:undefined},...(c.lose?{lose:{...c.lose,next:undefined}}:{})}))}}},z]}
+83: /* only what the hero has been told, or has understood */
+84: function lifeTie(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k),x=L.p.find(x=>x.f===id&&x.hk),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk);return[c&&(c.k===1?c.a===id?'in love with '+first(c.b):'':(c.k===3?'married to ':'together with ')+first(mateOf(c,id))),x&&'expecting a child',K.length&&(K[0].f===id?'mother of ':'father of ')+K.map(k=>k.name).join(', ').replace(/, ([^,]*)$/,' and $1')].filter(Boolean).join(', ')}
+85: const lifeHint=id=>lifeTalk(id,1)?'Has something to tell you':'';
+86: /* scenes and talks that lead to a love story with somebody who belongs with another */
+87: const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[s],r=new Set();for(const o of O)if(o&&o.effects){for(const f of o.effects.flags||[]){const y=/^ho_with_(\w+)$/.exec(f)||/^ho_(\w+)_love$/.exec(f);if(y)r.add(y[1])}if(o.effects.intimacy)r.add(o.effects.intimacy)}COURT.set(s,[...r])}return COURT.get(s)},heldIn=s=>courtsOf(s).find(id=>HP.town.talks[id]&&held(id));
+88: 
+
+=== END OF FILE code-10.txt

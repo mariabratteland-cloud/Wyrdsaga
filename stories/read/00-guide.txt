@@ -38,6 +38,9 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - His eyes are grey-green. In firelight they look light brown.
 
 ## Wanted, so do not report it
+
+- Grown-ups in the village have lives of their own in the background (`lives.js`, texts in `read/lives-*`): they fall in love, spend a night together, marry, quarrel, part and have children. The hero only hears about it from the people themselves, or from a companion in the evening. Nobody gossips about a pregnancy: it is told, seen as a sign, or sensed by the hero's folk. The father can be the last one to understand it.
+- Aunt Bergny, the children and Toste are never part of this. Ylva, Rurik, Vigdis, Aslak, Alva and Yusuf only find a steady partner when the hero has chosen somebody else, or after a year. Somebody who has a partner says no to the hero, unless the cheat Freyja's allure is on.
 - Cheats override the normal rules and make the game easier. Never suggest weakening them. Only the age and consent rule stands above a cheat.
 - The village has more love and more jokes than a real one would have.
 - A save made in the middle of a scene is from just before the scene. A scene counts when it is finished: the button Leave (then called "Undo and leave") puts everything back to how it was before it.

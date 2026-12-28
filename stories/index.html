@@ -165,7 +165,7 @@ const pimg=id=>(person(id)||{}).pv?pvOf(person(id)):MOODS[id]&&MOODS[id].include
 function fill(s){const p=spouse();return{...s,cast:s.cast.map(c=>c.fixed?c:c.id==='partner'&&p?{...p,id:'partner',real:p.id,name:p.name.split(' ')[0],img:pimg(p.id)}:c.id==='child'?((i,k)=>k?{...kidCast(k,i),id:'child'}:{id:'child',name:(W.child||{}).name||'The child',gender:(W.child||{}).gender==='girl'?'woman':'man',being:'baby',age:0})(...(i=>[i,(W.kids||[])[i]])((W.kids||[]).findIndex(k=>k.name===(W.child||{}).name))):c)}}
 /* every change of a bond stays between -50 and 100 */
 const bondUp=(id,n)=>W.bond[id]=Math.max(-50,Math.min(100,(W.bond[id]||0)+n));
-function world(e,L){if((e.flags||[]).includes('ho_true_love')&&!W.windDay)W.windDay=W.day;for(const f of e.drop||[])flags.delete(f);if(e.did)W.did[e.did]=W.day;if((e.flags||[]).includes('ta_goodbye'))W.did.ta_goodbye=W.day;if(e.sleep){W.sleep=1;W.night=W.day}if(e.hurt)W.hurt=e.hurt;if(e.comp){W.comp={id:e.comp,d:W.day};L.push(['rot/i_people',first(e.comp)+' is with you today'])}if(e.secret)hear(L);for(const p of e.people||[]){const c=S.cast.find(c=>c.id===p.id),id=c&&c.real||p.id;bondUp(id,p.bond)}for(const f of e.facts||[])if(!W.facts.includes(f)){W.facts.push(f);L.push(['rot/i_lore','You learned something useful'])}for(const g of e.gear_add||[])W.gear.push(g);for(const g of e.gear_drop||[]){const i=W.gear.indexOf(g);if(i>=0)W.gear.splice(i,1)}if(e.marry){W.spouse=spouse().id;W.wed=W.day;logIt(`You were married to ${spouse().name.split(' ')[0]}.`);L.push(['rot/i_family','You are married to '+spouse().name.split(' ')[0]+'!'])}if(e.child){if(e.by){(W.kids=W.kids||[]).push({...e.child,by:e.by});W.preg=pregs().filter(x=>x.by!==e.by)}else{W.child=e.child;(W.kids=W.kids||[]).push({...e.child,by:W.spouse});W.preg=pregs().filter(x=>x.by!==W.spouse)}W.born=W.day;if(W.hope!=='wait')W.hope='';const k=W.kids[W.kids.length-1];k.day=W.day;if(!e.by&&kind()==='foster'){k.day=W.day-240;k.by=null}kidInit(k);logIt(`${k.name} came into the family.`)}if(e.kid){kidGrow(e.kid);const k=W.kids[e.kid.i];L.push(['rot/i_family',k.name+(e.kid.h>0?' is closer to you':' is a little further away')])}if(e.log)logIt(e.log);if(e.byname){W.byname=e.byname;L.push(['rot/i_hero','They call you '+e.byname])}if(e.kin&&W.kin)W.kin.wed=W.day;if(e.appoint){W.meet=W.meet||{};W.meet[e.appoint.id]=W.day+e.appoint.in}if(S.cast.some(c=>c.id==='child'))S=fill(S);if((flags.has('ta_wed')||flags.has('ta_wedding'))&&flags.has('ta_end')&&!W.spouse){W.spouse='toste';W.wed=W.day;flags.add('ho_spouse_toste');flags.add('ho_married');flags.add('ho_engaged')}}
+function world(e,L){if((e.flags||[]).includes('ho_true_love')&&!W.windDay)W.windDay=W.day;for(const f of e.drop||[])flags.delete(f);if(e.did)W.did[e.did]=W.day;if(e.life)lifeDo(e.life);if(e.pairs){const c=steady(e.pairs);if(c){c.k=c.s;const n=lives().n;for(const y of[c.a,c.b])if(n[y])n[y]=n[y].filter(z=>!/courting|wed/.test(z.t))}}if((e.flags||[]).includes('ta_goodbye'))W.did.ta_goodbye=W.day;if(e.sleep){W.sleep=1;W.night=W.day}if(e.hurt)W.hurt=e.hurt;if(e.comp){W.comp={id:e.comp,d:W.day};L.push(['rot/i_people',first(e.comp)+' is with you today'])}if(e.secret)hear(L);for(const p of e.people||[]){const c=S.cast.find(c=>c.id===p.id),id=c&&c.real||p.id;bondUp(id,p.bond)}for(const f of e.facts||[])if(!W.facts.includes(f)){W.facts.push(f);L.push(['rot/i_lore','You learned something useful'])}for(const g of e.gear_add||[])W.gear.push(g);for(const g of e.gear_drop||[]){const i=W.gear.indexOf(g);if(i>=0)W.gear.splice(i,1)}if(e.marry){W.spouse=spouse().id;W.wed=W.day;logIt(`You were married to ${spouse().name.split(' ')[0]}.`);L.push(['rot/i_family','You are married to '+spouse().name.split(' ')[0]+'!'])}if(e.child){if(e.by){(W.kids=W.kids||[]).push({...e.child,by:e.by});W.preg=pregs().filter(x=>x.by!==e.by)}else{W.child=e.child;(W.kids=W.kids||[]).push({...e.child,by:W.spouse});W.preg=pregs().filter(x=>x.by!==W.spouse)}W.born=W.day;if(W.hope!=='wait')W.hope='';const k=W.kids[W.kids.length-1];k.day=W.day;if(!e.by&&kind()==='foster'){k.day=W.day-240;k.by=null}kidInit(k);logIt(`${k.name} came into the family.`)}if(e.kid){kidGrow(e.kid);const k=W.kids[e.kid.i];L.push(['rot/i_family',k.name+(e.kid.h>0?' is closer to you':' is a little further away')])}if(e.log)logIt(e.log);if(e.byname){W.byname=e.byname;L.push(['rot/i_hero','They call you '+e.byname])}if(e.kin&&W.kin)W.kin.wed=W.day;if(e.appoint){W.meet=W.meet||{};W.meet[e.appoint.id]=W.day+e.appoint.in}if(S.cast.some(c=>c.id==='child'))S=fill(S);if((flags.has('ta_wed')||flags.has('ta_wedding'))&&flags.has('ta_end')&&!W.spouse){W.spouse='toste';W.wed=W.day;flags.add('ho_spouse_toste');flags.add('ho_married');flags.add('ho_engaged')}}
 /* are there children at home? Then the story says where they are before two people spend the night together */
 const young=()=>!!(W&&(W.child||(W.kids||[]).length||flags.has('ho_leif_home')||flags.has('ho_with_rurik'))),holds=x=>x.not&&flags.has(x.not)?false:x.kids?!!(W&&(W.child||(W.kids||[]).length)):x.fact?!!W&&W.facts.includes(x.fact):x.flag?flags.has(x.flag):!!x.not;
 /* "extra" sentences on a step: at the end, first ("first"), or right after the words in "after". "flag" must be set, "not" must not be set */
@@ -180,21 +180,21 @@ const WAKE=['The goat wakes you by standing on your chest.','Your aunt is alread
 let tip='';
 /* what happens to you this morning. W.ev in the save means that something is still waiting for your answer */
 function happens(){delete W.ev;const nw=heardOf()||news()||kidEvent();if(nw&&nw.ev)W.ev=1;return nw}
-function wake(){const ate=W.food>0;if(ate)W.food--;H.hp=ate?maxhp():Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));W.sleep=null;W.part=0;W.day++;W.rests=0;W.season=seasonOf();tip=`A new morning. ${WAKE[W.day%WAKE.length]} ${ate?'You ate well and slept well. Your health is full.':'You went to bed hungry, so you are only a little better.'}`;const gone=tooLate();if(gone)tip+=' '+gone;cleanPreg();const pt=pregTip();if(pt)tip+=' '+pt;W.here='home';W.from=null;const nw=happens();saveW();point('Morning at the farm',1,autoGet());if(nw)return scene(nw);place('home')}
-function rest(k){if(k==='time')return timePage();if(k==='left')return scene(pass(W.left));if(k==='short'){W.food--;W.rests++;H.hp=Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));tip='You sit down by the fire, eat something and rest your feet. You feel better.'}else if(k==='eve'){W.part=2;tip='The sun goes down over the bay. Lamps are lit, and people come in from their work.'}else{W.part=2;W.sleep=1;const L=W.night!=null&&W.day-W.night<2?[]:HP.scenes.filter(s=>s.at==='camp_night'&&!block(s));if(L.length){W.night=W.day;return scene(L[W.day%L.length])}const a=asks();if(a){W.night=W.day;return scene(a)}return wake()}saveW();place('home','camp')}
+function wake(){const ate=W.food>0;if(ate)W.food--;H.hp=ate?maxhp():Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));W.sleep=null;W.part=0;W.day++;W.rests=0;W.season=seasonOf();liveDay();tip=`A new morning. ${WAKE[W.day%WAKE.length]} ${ate?'You ate well and slept well. Your health is full.':'You went to bed hungry, so you are only a little better.'}`;const gone=tooLate();if(gone)tip+=' '+gone;cleanPreg();const pt=pregTip();if(pt)tip+=' '+pt;W.here='home';W.from=null;const nw=happens();saveW();point('Morning at the farm',1,autoGet());if(nw)return scene(nw);place('home')}
+function rest(k){if(k==='time')return timePage();if(k==='left')return scene(pass(W.left));if(k==='eve'||k==='long'){const t=compTells();if(t)return scene(...t)}if(k==='short'){W.food--;W.rests++;H.hp=Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));tip='You sit down by the fire, eat something and rest your feet. You feel better.'}else if(k==='eve'){W.part=2;tip='The sun goes down over the bay. Lamps are lit, and people come in from their work.'}else{W.part=2;W.sleep=1;const L=W.night!=null&&W.day-W.night<2?[]:HP.scenes.filter(s=>s.at==='camp_night'&&!block(s));if(L.length){W.night=W.day;return scene(L[W.day%L.length])}const a=asks();if(a){W.night=W.day;return scene(a)}return wake()}saveW();place('home','camp')}
 /* love by the fire: they ask in their own way, the player says yes or no. A no changes nothing. It is only ever mentioned, and everybody is an adult who wants it. */
 const pregs=()=>W.preg||(W.preg=[]),real=id=>{const c=S&&S.cast.find(c=>c.id===id);return c&&c.real||(id==='partner'&&W.spouse)||id},heroW=()=>H.f[0]==='w',first=id=>person(id).name.split(' ')[0];
 const loved=id=>!apart(id)&&(W.spouse===id||flags.has('ho_with_'+id)||flags.has('ho_'+id+'_love')||id==='toste'||(W.bond[id]||0)>=45);
 const nightLine=id=>{id=real(id);return`${called()||'You'} and ${first(id)} ${loved(id)?'made love':'hooked up'}.`};
 function nightOf(id,L){id=real(id);const lv=loved(id);if(lv&&!flags.has('ho_lover_'+id)){flags.add('ho_lover_'+id);if(W.spouse!==id)L.push(['rot/i_family','You are lovers now'])}flags.add('ho_night_'+id);
  /* the same chance as in the real game: 17 or more on a hidden d20, only between a woman and a man, and only she can carry. A married couple who are trying for a child need 11 */
- if((person(id).gender==='woman')!==heroW()&&!pregs().some(x=>carrier(x)||x.by===id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(person(id).gender!=='woman'||person(id).age==='ancient'||person(id).age<46)&&canBear()&&Math.floor(Math.random()*20)+1>=(fert()?fert()[1]:W.spouse===id&&flags.has('ho_want_child')&&!flags.has('ho_child_done')?11:17))pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
+ if((person(id).gender==='woman')!==heroW()&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(person(id).gender!=='woman'||person(id).age==='ancient'||person(id).age<46)&&canBear()&&Math.floor(Math.random()*20)+1>=(fert()?fert()[1]:W.spouse===id&&flags.has('ho_want_child')&&!flags.has('ho_child_done')?11:17))pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
 /* a night that has been is a memory. While the two are friends, undecided or apart, Toste is nobody's lover; a new yes (ta_lovers) makes them sweethearts again */
 const apart=id=>id==='toste'&&W.spouse!=='toste'&&['ta_m_friendnow','ta_undecided','ta_goodbye','ta_spring'].some(f=>flags.has(f)),tosteAway=()=>W.spouse!=='toste'&&['ta_goodbye','ta_spring','ta_keep_away'].some(f=>flags.has(f));
 const lovers=()=>[...new Set([...(flags.has('ta_lovers')&&flags.has('ho_night_toste')?['toste']:[]),...[...flags].filter(f=>f.startsWith('ho_lover_')).map(f=>f.slice(9))])].filter(id=>!apart(id));
 const taken=()=>W.spouse||([...flags].find(f=>f.startsWith('ho_with_'))||'').slice(8)||(flags.has('ta_engaged')?'toste':'');
 const homeAlone=id=>id==='oddveig'?young()?' Your aunt has taken the whole household with her to Grelod\'s for the night, and it is quiet in the house.':' Your aunt has gone to Grelod\'s for the night, and it is quiet in the house.':young()?' Your aunt has taken the whole household with her to Oddveig\'s for the night, and it is quiet in the house.':' Your aunt is staying with Oddveig tonight, and it is quiet in the house.';
-function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
+function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||held(id)||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
  const home=id!=='alva'||lv==='love';ask[id]=W.day+2;
  return{id:'ask_'+id,title:lv==='spouse'?'Before You Sleep':'Somebody by Your Fire',adult:true,where:['farm'],needs:{},cast:[p,...(lv==='spouse'?[{id:'partner'}]:[])],start:'a',steps:{a:{text:(home?!/your aunt/i.test(a.ask)?'The day is over.'+homeAlone(id)+'\n\n':young()?'The day is over. '+(id==='oddveig'?'Grelod':'Oddveig')+' has taken everybody young in the house home with her for the night.\n\n':'':'')+a.ask,pic:'p1_1',fx:'fire',day:false,choices:[{t:lv==='casual'?'Say yes to a night together':'Say yes, and make love',k:'talk',win:{text:a.yes,effects:{intimacy:id,people:[{id,bond:lv==='casual'?4:6}]}}},{t:'Say no, not tonight',k:'talk',win:{text:a.no,effects:{}}}]}}}}
 /* ---- pregnancy: the same rules as the real game (Mawk). Only a woman can carry a child, and only a man can father it.
@@ -255,6 +255,8 @@ function sheTells(x){const id=x.by,n=first(id),p={...person(id),id:'partner',rea
 
 "I am going to say it quickly, before I start to laugh," {partner.he} says. "I went to Oddveig. She looked at my tongue, and under my eyes, and asked me what I had dreamed about. I said eggs. She laughed so much that she lost her tooth. I am going to have a child. We are."`)+(knew?`\n\n"I know," you say. ${n} stares at you. "You KNEW?" "I wanted you to be the one to say it," you say.`:'')+'\n\n'+HP.town.news[id],[...wedWords(id),ch('Lift '+n+' up in the air',`You lift her up, and then you put her down again very quickly, because you do not know if that is allowed. She laughs at your face. Behind you there is a crash. Your aunt has dropped a whole pile of bowls. "I HEARD NOTHING!" she shouts.`,{people:[{id,bond:14}],xp:15},'do'),ch('Say that you are afraid, but that you will be there',`"I know nothing about children," you say. "But I will be there. Every single day." ${n} takes your hand and squeezes it. "That was all I needed to know," she says. And then she eats your breakfast.`,{people:[{id,bond:15}],xp:15})])}
 const NG=['Thora','Gudrun','Ragna','Hild','Yrsa','Solveig','Astrid','Ingrid','Thordis','Gudny','Alfhild','Ingeborg','Steinunn','Ragnhild','Sigrun','Oddny','Hallgerd','Jorunn','Bergljot','Arnhild'],NB=['Bjorn','Arne','Sigurd','Orm','Halvard','Trygve','Ivar','Kare','Eystein','Kolbein','Ulfar','Hakon','Gunnar','Ketil','Asmund','Brand','Eyvind','Sigvald','Thorgeir','Finn'];
+/* names nobody in the village has. After many years the short list is used up, and then the long lists of the real game help */
+const babyNames=girl=>{const busy=used(),free=n=>!busy.has(n)&&n!==called(),L=(girl?NG:NB).filter(free);if(L.length>5)return L;const k=girl?'woman':'man',M=[...new Set([...L,...RU.nm.all[k].filter(free)])];/* in the end a name may be given again, but never twice in the same family */if(M.length>5)return M;const near=new Set([...Object.keys(HP.town.talks).map(first),...(W.kids||[]).map(x=>x.name),called()]);return[...M,...RU.nm.all[k].filter(n=>!near.has(n)&&!M.includes(n))]};
 /* what happens this morning? At most one thing a day */
 function news(){cleanPreg();const a=JSON.stringify(pregs()),sc=news0();if(!sc||sc.id.startsWith('ho_'))return sc;const b=W.preg;W.preg=JSON.parse(a);return{...sc,ev:1,now:()=>{W.preg=b}}}
 function news0(){const tl=trueLove();if(tl)return tl;for(const x of pregs()){const me=carrier(x),id=x.by,m=mon(x),sp=id===W.spouse,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},au=person('bergny'),od=person('oddveig'),s=x.s||(x.s={}),B=BLOOD[H.folk],once=k=>!s[k]&&(s[k]=W.day),know=()=>{x.know=W.day},kn={flags:['ho_exp']};
@@ -336,7 +338,7 @@ And then there comes a kick, so hard that his hand is lifted up. ${n} looks at h
 And then there comes a kick, so hard that your hand is lifted up. You look at your hand. Somebody lives in there. You have known it for months, but it is only now that you understand it.`,[ch('Sing something for the child',`You sing the one about the goat on the roof. There is one kick for every beat. "It has a better sense of rhythm than you," says your aunt from her corner. ${n} laughs so much that the child gets hiccups.`,{people:[{id,bond:8}],xp:10}),ch('Tell the child about everybody who is waiting for it',`You tell it about the aunt with the frying pan, about the eight chairs, about the goat, and about the old man who once met a fish with eyes like two moons. When you have finished, it is quiet in there. "It has fallen asleep," whispers ${n}. "I think it felt safe."`,{people:[{id,bond:9}],xp:10})],{fx:'fire',day:false});
  if(m<9||!x.told)continue;
  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
- const sib=(W.kids||[]).length,girl=(x.day+sib)%2,busy=used(),pool=(girl?NG:NB).filter(k=>!busy.has(k)&&k!==called()),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
+ const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
  return mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od],`Nine months have gone by, and tonight it is time.
 
 Oddveig comes with her sleeves rolled up and opens every knot in the house, so that nothing will hold the child back. ${me?`${n} is holding your hand. He has been told to be quiet, and is trying.`:`${n} has got hold of your hand, and you will never be able to use it again.`}
@@ -538,8 +540,8 @@ const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We 
  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
 /* one day goes by. Returns something when the clock has to stop */
-function dayOn(c){W.day++;W.season=seasonOf();const id=other();
- if(canHave(id)&&!pregs().length&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
+function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
+ if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
  const nw=news();if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
@@ -571,7 +573,7 @@ function summary(c,n,st,sv,found){const F=W.focus||'family',P_=[],big=n>=120,A=[
   if(big)t=`{k.name} is ${kidAge(k)} now. `+t;add(at_(k,i,t),['p1_2','p1_1','p1_4','p4_3'][i%4])}
  if(kids.length>1&&big){const [a,b]=[kids[0],kids[kids.length-1]];if(kage(b[0])>=2)add(`${a[0].name} and ${b[0].name} quarrel from the time they wake up. But last week somebody else was unkind to ${b[0].name}, and ${a[0].name} got up from the table without a word and went out. You did not ask. Since then it has been very peaceful by the well.`,'p1_2')}
  /* the others */
- let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||aged(HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]));if(p)cast.push(p);add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
+ let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;const au=(a[4]||[]).find(f=>/^ho_au\d$/.test(f));if(au){if(!arcFree())continue;W.arc[j]=W.day;flags.add(au);arcLife(au);A.push(a[0]);continue}W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||aged(HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]));if(p)cast.push(p);add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
  if(n>=25&&!A.length||n>=700)add(pick('hap',HAP),'p1_2');
  for(const x of['bergny','grelod','njal','torgrim','hroar','thorolf','oddveig','yusuf','ubbe'])if(!cast.some(y=>y.id===x))cast.push(person(x));
  if(W.log)W.sum=W.day;
@@ -610,7 +612,7 @@ function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx=
 const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
 /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
 const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
-const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
+const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
 const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
 /* Ubbe may have married Alva already. Then it is their son Thorir who grows up, and who asks */
 const thorir=()=>{const d=W.arc&&W.arc[ARC.findIndex(a=>a[4].includes('ho_au3'))];return d==null?0:Math.floor((W.day-d)/YEAR)};
@@ -764,16 +766,17 @@ const words=(t,id)=>{const w=person(id).gender==='woman',c=x=>x[0].toUpperCase()
 const busyWith=id=>!!CR[id]&&!!CR[id].quest&&flags.has(CR[id].quest+'_on')&&!flags.has(CR[id].quest+'_done');
 function present(at){const F=talkers(at),old=F.filter(id=>!(CR[id]&&CR[id].new)),nw=F.filter(id=>!old.includes(id)),I=Object.keys(CR),known=nw.filter(id=>(W.bond[id]||0)>=15||busyWith(id)),str=nw.filter(id=>!known.includes(id)).sort((a,b)=>(I.indexOf(a)*17+W.day*5)%47-(I.indexOf(b)*17+W.day*5)%47),all=W.look===at+W.day||!!trick('eyes');
  return{F:[...old,...known,...(all?str:str.slice(0,3))],more:all?0:Math.max(0,str.length-3)}}
-const aboutThem=(id,at)=>CR[id]&&CR[id].new&&!W.bond[id]?person(id).role:CR[id]&&CR[id].quest&&!flags.has(CR[id].quest+'_on')&&topics(id,at).length?'Something is on '+words('{p.his}',id)+' mind':busyWith(id)?'Is waiting for your help':topics(id,at).some(t=>!t.repeat)?'Has something new to talk about':'';
+const aboutThem=(id,at)=>W.bond[id]&&lifeHint(id)||about0(id,at),about0=(id,at)=>CR[id]&&CR[id].new&&!W.bond[id]?person(id).role:CR[id]&&CR[id].quest&&!flags.has(CR[id].quest+'_on')&&topics(id,at).length?'Something is on '+words('{p.his}',id)+' mind':busyWith(id)?'Is waiting for your help':topics(id,at).some(t=>!t.repeat)?'Has something new to talk about':'';
 const SIT=['You sit down beside {n} without any plan at all. You talk about soup, about snoring, and about whether a hen can feel shame. The sun has moved a good way before you notice it.','{n} tells you about the worst day of {p.his} life, and then about the best one. It turns out that it was the same day.','You help {n} with what {p.he} is doing. You do it wrong. {n} shows you once more, and stands a little closer than {p.he} needs to.','"Tell me something true," says {n}. You think about it, and then you do. {p.He} is quiet for a while. "Now it is my turn," says {n}.','You and {n} try to skip stones. Yours sink. {n} applauds each one of them, as if it had been the whole point.','{n} has saved the best bit of {p.his} food for you. {p.He} says that {p.he} was full. {p.His} stomach rumbles, loudly.'];
 const COME=['{n} does not say anything. {p.He} only takes your hand, and it is as if {p.he} had been waiting all day for you to ask. You walk through the village together, and tonight neither of you is in any hurry.','"I hoped that you would say that," says {n}. "I have aired the blankets." You share a bowl of soup from the same spoon, and then somebody blows out the lamp.','"Again?" says {n}, and smiles all the way up to the ears. "I was beginning to think that I would have to pretend that I had lost something at your house." You laugh about it all the way there.','It begins to rain just as you ask. {n} holds {p.his} cloak over both of you, and you run. You are soaking wet when you get there, and it does not matter in the least.','{n} looks up at the evening star, and then at you. "I choose you," {p.he} says. In the morning there are two cups on the table, and somebody has put a flower in one of them.'];
 /* what the hero can do with somebody: spend time, flirt, ask for a night */
 function woo(id){const c=CR[id];if(!c||!grown(person(id))||id==='bergny')return[];const n=first(id),b=W.bond[id]||0,L=[],tk=taken(),oth=tk&&tk!==id?tk:'';
  if(b>=10&&W.did['sit_'+id]!==W.day)L.push({t:`Spend a little time with ${n}`,k:'talk',win:{text:words(oneOf(SIT),id),effects:{did:'sit_'+id,people:[{id,bond:4}]},next:'more'}});
  if(b<5&&!trick('charm')||!iLike(id)||W.spouse===id||!(c.needs.flags||[]).every(f=>flags.has(f))||(c.needs.not_flags||[]).some(f=>flags.has(f)))return L;
+ const hc=held(id)&&steady(id);if(hc){const o=mateOf(hc,id);if((hc.k||0)<2)L.push({t:`Flirt with ${n}`,k:'talk',win:{text:lwords(LF.held,id,o),effects:{pairs:id},next:'more'}});return L}
  if(!likesMe(id)){if(!flags.has('ho_noflirt_'+id))L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.no,effects:{flags:['ho_noflirt_'+id]},next:'more'}});return L}
  if(!flags.has('ho_flirt_'+id)){L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.flirt,effects:{flags:['ho_flirt_'+id],people:[{id,bond:8}]},next:'more'}});return L}
- const open=flags.has('ho_open_'+oth),pre=!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`;
+ const cp_=steady(id),open=flags.has('ho_open_'+oth),pre=(cp_?`"${first(mateOf(cp_,id))} knows that I am with you tonight, and wishes us a good evening," says ${n}.\n\n`:'')+(!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`);
  const kidsOut=young()?`\n\nYour aunt has taken the whole household to ${id==='oddveig'?'Grelod':'Oddveig'}'s for the night, and the young ones have already decided which stories they want to hear.`:'';
  L.push({t:`Ask ${n} to spend the night with you`,k:'talk',off:b<15&&!trick('charm')?`Get to know ${n} a little better first`:c.wait&&!flags.has(c.wait.flag)&&!trick('charm')?c.wait.why:W.part!==2?'Come back in the evening':'',note:oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day',win:{text:pre+(flags.has('ho_night_'+id)?words(oneOf(COME),id):c.come2&&flags.has(c.come2.flag)?c.come2.text:c.come)+kidsOut,effects:{intimacy:id,sleep:1,people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})}}});return L}
 /* the one you belong with hears about it the next morning */
@@ -811,6 +814,420 @@ function glance(at){const G_=HP.town.glance;if(!W.adm||!G_)return'';if(W.glDay!=
   if(n<2&&W.day>1&&Math.random()<.6){const tr=shy&&at!=='hall'&&Math.random()<.6,L=tr?G_.trace:G_.at[at]||[],sn=W.glSeen||(W.glSeen=[]),key=i=>(tr?'t':at)+i;let I=L.map((_,i)=>i).filter(i=>!sn.includes(key(i)));if(!I.length&&!tr){W.glSeen=sn.filter(k=>!k.startsWith(at));I=L.map((_,i)=>i)}
    if(I.length){const i=I[Math.floor(Math.random()*I.length)],e=L[i][1];W.glSeen.push(key(i));g[at]={t:L[i][0],tr,e};if(e.food)W.food+=e.food;if(e.silver)H.silver+=e.silver;if(e.hp)H.hp=Math.min(maxhp(),H.hp+e.hp);saveW()}}}
  const x=g[at];return x?`<p class="gl">${esc(x.t)}${Object.keys(x.e).map(k=>` <b>+${x.e[k]} ${{food:'food',silver:'silver',hp:'health'}[k]}</b>`).join('')}</p>`:''}
+
+/* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
+   The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
+   Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
+const LF={
+"T": {
+"in_love": {
+"warm": [
+"{n} pours you a cup of ale, and goes on pouring until it runs over the table and down into your shoe. \"I am sorry,\" {p.he} says. \"I was thinking about {o}.\" {p.He} dries your shoe with {p.his} sleeve. \"I think about {o} when I am working, too. And when I am asleep. Do you think that it can be love, or have I got a fever?\""
+],
+"gruff": [
+"\"Can I ask you something?\" says {n}, and looks angrily at the ground. \"If a person looks at another person, and gets a pain here.\" {p.He} hits {p.his} own chest. \"Is that the heart, or is it the cheese?\" You ask who the other person is. It takes a long time. \"{o},\" says {n}. \"Tell nobody. I will deny it.\""
+],
+"shy": [
+"{n} is standing behind a corner, and pulls you in beside {p.him}. \"Is {o} still there?\" {p.he} whispers. You look. {o} is still there. {n} leans against the wall and breathes out. \"I wanted to say good morning,\" says {n}. \"I have practised it since yesterday. But then {o.he} smiled at me, and I walked into a cart.\""
+],
+"proud": [
+"\"I do not fall in love,\" says {n}. \"People fall in love with me. That is how it has always been.\" {p.He} is quiet for a moment. \"But {o} did not even look up when I walked past,\" {p.he} says. \"I walked past seven times.\" {p.He} straightens {p.his} back. \"I am going to try an eighth time. Do I look all right?\""
+],
+"merry": [
+"\"Do you know what the most beautiful word in the world is?\" asks {n}. You guess \"supper\". \"It is {o}!\" says {n}, and throws both arms up in the air, so that a gull gets a fright. \"I have said it to the hens the whole morning. I have not said it to {o} yet. That is the next step.\""
+],
+"odd": [
+"{n} is lying on {p.his} back on the ground, looking at the clouds. \"That one looks like {o},\" {p.he} says, and points. \"And that one is {o} from the side.\" You think that both of them look like sheep. \"I have counted eleven of them today,\" says {n} happily. \"I believe that the sky is trying to tell me something.\""
+]
+},
+"courting": {
+"warm": [
+"{n} takes both your hands before you have said a word. \"{o} and I belong together now,\" {p.he} says. \"I asked, and {o.he} said yes before I had finished asking.\" {p.He} laughs, and wipes {p.his} eyes. \"Sit down. I am going to tell you everything, and you have to look surprised in the right places.\" You do your very best."
+],
+"gruff": [
+"\"{o} and I eat supper together now,\" says {n}. You wait. \"Every day,\" says {n}. You wait a little more. {p.His} ears become red. \"And breakfast,\" {p.he} says in the end, very loudly. \"So now you know. Do not stand there and grin.\" But {p.he} is grinning a bit, too, in the corner where {p.he} thinks that it cannot be seen."
+],
+"shy": [
+"{n} opens {p.his} mouth, and shuts it again. Then {p.he} holds up {p.his} hand. There is a small ring of braided grass around one finger. \"{o} made it,\" {p.he} whispers. \"We are sweethearts. Since the last new moon.\" It is the first time that {p.he} has said it out loud. {p.He} looks around quickly, to see if the world has changed. \"Oh,\" says {n}. \"That went well.\""
+],
+"proud": [
+"\"You may congratulate {o},\" says {n}. \"{o.He} has won me.\" Then {p.he} cannot keep it up any longer, and {p.his} whole face begins to shine. \"No, it is not true,\" says {n}. \"I went to {o.his} door three evenings in a row, and made a fool of myself each time. The third time {o.he} let me in. I have never been so proud of anything.\""
+],
+"merry": [
+"\"Guess who snores like a walrus?\" says {n}. You have no idea. \"{o}!\" says {n}. \"And guess how I know it?\" {p.He} waits, with both eyebrows as high as they can go, until you understand. \"We are together!\" shouts {n}. An old man by the wall says that he had not needed to know that. \"Everybody needs to know it!\" says {n}."
+],
+"odd": [
+"\"{o} gave me a stone,\" says {n}, and shows it to you. It is grey. \"I gave {o.him} one back. So now it is decided.\" You ask what is decided. {n} looks at you with great patience. \"That we are sweethearts,\" says {n}. \"Where you come from, how do people do it?\" You think about it. This way is really no worse than the others."
+]
+},
+"hooked": {
+"warm": [
+"{n} blushes when {p.he} sees you. \"You will understand this,\" {p.he} says. \"{o} came by with a borrowed bowl, and it was raining, and we began to talk.\" {p.He} looks at the bowl. It is still there. \"{n} and {o} hooked up,\" says {n}, as if it was about two other people. \"We are not sweethearts. But I sang the whole of the next day.\""
+],
+"gruff": [
+"\"{o} and I hooked up,\" says {n}. \"After the last feast. It was cold, and there was one blanket.\" {p.He} looks at you hard, in case you want to say something. You do not. \"It was a good night,\" says {n}. \"Nobody is getting married. We nodded to each other at the well this morning. That is all there is to say about it.\""
+],
+"shy": [
+"{n} has pulled {p.his} hood all the way down to {p.his} nose. \"If {o} asks, I have gone to Iceland,\" {p.he} says. It comes out bit by bit. There was a feast, and there was ale, and {n} and {o} hooked up. \"It was nice,\" says the hood. \"It was very nice. But now I do not know what to do with my face when we meet.\""
+],
+"proud": [
+"\"I had a guest the other night,\" says {n}, and looks at {p.his} nails. \"{o}. We hooked up. I say it before you hear it from {o}, who will make it sound as if it was {o.his} idea.\" You ask if they are sweethearts now. \"By all the gods, no,\" says {n}. \"We are both much too fond of having the last word.\""
+],
+"merry": [
+"\"I have done something either very stupid or very clever,\" says {n}. \"{o} and I hooked up.\" You ask which of the two it was. {n} thinks. \"We laughed so much that the bed broke,\" {p.he} says. \"So it was clever, and now I have to buy a bed.\" {p.He} is not sorry at all. \"We are friends,\" {p.he} says. \"Only with one good story more.\""
+],
+"odd": [
+"\"{o} and I hooked up,\" says {n}, just as another person would tell you that it had rained. \"The moon was in the right place. This morning it had moved, and we said thank you and went home.\" {p.He} gives you half of {p.his} apple. \"It will perhaps never happen again,\" says {n}. \"Or on Thursday.\""
+]
+},
+"wed": {
+"warm": [
+"{n} has a silver ring on {p.his} finger, and hides it behind {p.his} back, and then shows it to you at once. \"{o} and I got married,\" {p.he} says. \"The goði said the words, and everybody cried, and the soup was too salty because of it.\" {p.He} has saved a piece of the honey cake for you. It is as hard as a stone by now. You eat it all the same."
+],
+"gruff": [
+"\"You were not here,\" says {n}, \"so I have to tell it. {o} and I got married.\" {p.He} takes something out of {p.his} pocket, wrapped in a cloth. It is a sausage from the wedding. \"I kept it for you,\" {p.he} says. \"The dog wanted it. I said no to the dog.\" You understand that this is the warmest thing that {n} has ever said to you."
+],
+"shy": [
+"\"May I introduce you to my...\" says {n}, and stops, and becomes red all the way down the neck. There is nobody beside {p.him}. \"{o} is at home,\" says {n}. \"I am only practising. We got married.\" {p.He} tries the word a few times, first quietly and then a little louder. The last time {p.he} says it, two people turn around, and {n} waves to them."
+],
+"proud": [
+"\"We had a hundred candles, and four kinds of meat,\" says {n}. \"I was the most beautiful one there. {o} was the second most beautiful one, and that is what I am most pleased with.\" {p.He} holds out {p.his} hand with the ring, so that the light falls on it. \"I am married,\" says {n}, in quite another voice, a small one. \"Imagine that. Me.\""
+],
+"merry": [
+"\"We did it!\" shouts {n}, from so far away that you have to wait before {p.he} is close enough to explain. {n} and {o} are married. The goði sneezed in the middle of the vows, and {o} said \"yes\" to the sneeze. \"So now {o.he} has promised {o.him}self to Thorolf's nose as well,\" says {n}. \"But I came first.\""
+],
+"odd": [
+"{n} is wearing two hats, one on top of the other. \"This one is {o}'s,\" {p.he} says, and points at the upper one. \"We have married each other, so now all hats are common.\" You congratulate {p.him}. \"Thank you,\" says {n}. \"The trees knew it already, but it is nice to tell somebody who can answer.\""
+]
+},
+"quarrel": {
+"warm": [
+"{n} is cutting onions, and does not stop when there are no onions left. \"{o} and I have quarrelled,\" {p.he} says. \"It was about a spoon. And then it was not about the spoon at all.\" {p.He} puts the knife down. \"I said something stupid. I am going to go home and say that I am sorry. I am only waiting until my nose is less red.\""
+],
+"gruff": [
+"\"I sleep in the shed,\" says {n}. You ask why. \"Because {o} sleeps in the house.\" It takes three more questions before you have the whole story, and it is about a gate that was left open, and a cow, and a word that {n} called somebody's mother. \"I am right,\" says {n}. After a while {p.he} adds: \"It is cold in the shed.\""
+],
+"shy": [
+"{n} has not slept, you can see that. \"{o} is angry with me,\" {p.he} says. \"I do not know why, so I have said that I am sorry for everything. I began with last winter.\" {p.He} has written a list of it with notches in a stick. It is a long stick. \"I think that {o.he} got angrier somewhere around the ninth notch,\" says {n}."
+],
+"proud": [
+"\"{o} and I are not speaking to each other,\" says {n}. \"I have told {o.him} so, several times a day.\" {p.He} throws {p.his} head back. \"{o.He} said that I always have to be right. I explained to {o.him} why that was wrong. It took the whole evening.\" There is a silence. \"Do I always have to be right?\" asks {n}. You decide to look at the weather."
+],
+"merry": [
+"\"{o} threw a fish at me,\" says {n}. {p.He} sounds almost proud of it. \"I had told a joke about {o.his} soup, in front of guests. It was a good joke.\" {p.He} smiles, but the smile does not stay. \"{o.He} did not laugh,\" {p.he} says. \"I did not know that it was possible to miss a sound that much. I have to go and mend it.\""
+],
+"odd": [
+"\"{o} says that I do not listen,\" says {n}. \"At least I think that it was what {o.he} said. There was a bird.\" {p.He} digs a small hole in the ground with {p.his} toe. \"I am going to bring {o.him} the bird,\" {p.he} says. \"Then {o.he} can hear for {o.him}self how difficult it was.\""
+]
+},
+"over": {
+"warm": [
+"\"It is over between {o} and me,\" says {n}. {p.He} says it calmly, and goes on wiping the same cup. \"Nobody was mean. We only woke up one day, and each of us was homesick for somewhere else.\" {p.He} puts the cup down. It is very clean. \"I still set out two of them in the evenings,\" says {n}. \"I will have to stop that.\""
+],
+"gruff": [
+"\"{o} has fetched {o.his} things,\" says {n}. There is not much more to get out of {p.him}. {p.He} chops wood while you stand there, and {p.he} chops it into very small pieces. \"It is fine,\" says {n}. One more piece. \"I have a lot of firewood now,\" {p.he} says, and that is true. It reaches up to the roof."
+],
+"shy": [
+"{n} is feeding the ducks, one crumb at a time. \"{o} and I are not together any longer,\" {p.he} says to the ducks. \"It was I who said it. I have never said such a thing to anybody before.\" {p.His} voice is trembling a little. \"I was so afraid of it that I had not noticed that {o.he} wanted the same.\" The ducks come a little closer."
+],
+"proud": [
+"\"I am free again,\" says {n}. \"{o} and I have parted. It was my decision.\" {p.He} looks at you. \"It was {o.his} decision,\" says {n}. \"But I agreed with it very quickly.\" {p.He} has washed {p.his} hair and put on {p.his} best clothes, and has nowhere to go in them. \"Walk with me across the square,\" {p.he} says. \"Slowly. And laugh at something.\""
+],
+"merry": [
+"\"Do you know what {o} and I had in common?\" asks {n}. \"Nothing! It took us such a long time to find it out, because we laughed so much.\" It is over between them. {n} tells it as a funny story, and it is a funny story, but at the end {p.he} forgets to laugh. \"Well,\" says {n}. \"Now I can have the whole blanket.\""
+],
+"odd": [
+"\"{o} gave me my stone back,\" says {n}. {p.He} shows it to you. \"So now it is over. I have put it with the others.\" You ask if {p.he} is sad. {n} considers it carefully. \"On the left side,\" {p.he} says. \"The right side is mostly hungry.\" You find a piece of bread for the right side, and sit there for a while with the left one."
+]
+},
+"newborn": {
+"warm": [
+"{n} puts a finger to {p.his} lips and pulls a blanket aside. There is a very small face under it, asleep and rather cross. \"This is {child},\" whispers {n}. \"My {kid}. {o}'s and mine.\" You are allowed to hold {k.him}. {k.He} weighs almost nothing. \"I have counted the toes four times,\" says {n}. \"There are still ten.\""
+],
+"gruff": [
+"{n} is carrying something inside {p.his} coat, and holds one big hand over it. \"Speak quietly,\" {p.he} growls. The coat sneezes. \"It is {child},\" says {n}. \"{o} and I have had a {kid}.\" {p.He} opens the coat a tiny bit, so that you can see one ear. \"That is enough,\" says {n}, and shuts it. \"There is a draught.\""
+],
+"shy": [
+"\"Do you want to see something?\" asks {n}. {p.He} has never looked straight at you for so long before. In the basket beside {p.him} lies a newborn child. \"{child},\" says {n}. \"Our {kid}. {o} is asleep, so I am the one on guard.\" The child gets hold of {p.his} finger and does not let go. \"I have been standing like this since sunrise,\" says {n} happily."
+],
+"proud": [
+"\"Have you ever seen such a nose?\" asks {n}. It is a very ordinary nose, on a very new child. \"It is my nose,\" says {n}. \"{o} gets the ears.\" The {kid} is called {child}, and {n} holds {k.him} up so that the whole of Alder Bay can see. {child} answers with a sound that nobody would have believed that such a small body could make. \"And my voice!\" says {n}."
+],
+"merry": [
+"\"I have not slept for nine nights, and I am in love with everybody!\" says {n}. {p.He} has {p.his} shirt on back to front, and porridge in {p.his} hair. {n} and {o} have had a {kid}, and {k.he} is called {child}. \"{k.He} looks like a boiled turnip,\" says {n}, and tears come into {p.his} eyes. \"The most beautiful turnip in the world.\""
+],
+"odd": [
+"\"There is one more of us,\" says {n}. {p.He} moves to the side, and behind {p.him} lies a small child in a basket of moss, looking at the leaves. \"{child}. {o}'s and mine. {k.He} is new.\" You bend down. The {kid} looks at you as if {k.he} had known you for a long time and had expected somewhat more. \"{k.He} does that to everybody,\" says {n} proudly."
+]
+},
+"grown": {
+"warm": [
+"A child comes running, and hides behind {n}. \"This is {child},\" says {n}. \"{o}'s and mine. {k.He} is {age} now. Is it really so long since we talked?\" {child} looks out at you from behind {p.his} leg. \"Is that the one you told me about?\" {k.he} asks. \"What have you told?\" you ask. {n} suddenly has a lot to do."
+],
+"gruff": [
+"\"Say good day to the guest,\" says {n}. A child of {age} looks at you with exactly the same frown as {n}. \"Good day to the guest,\" says the child. \"{child},\" says {n}. \"My {kid}. {o} is the other half.\" They both cross their arms at the same moment, and neither of them notices it."
+],
+"shy": [
+"\"You have not met {child},\" says {n}. \"My {kid}. {o} and I...\" That is as far as {p.he} gets, because {child}, who is {age}, has already taken you by the hand and wants to show you a dead crab. {k.He} talks without a pause all the way there. {n} walks behind you, and looks as if {p.he} was wondering where it comes from."
+],
+"proud": [
+"\"{child}, come here and be looked at!\" calls {n}. The {kid} is {age} years old and climbs down from a roof to be looked at. \"{o}'s eyes,\" says {n}. \"The rest is from me.\" {child} asks if you can walk on your hands. You cannot. \"I can,\" says {child}. \"The rest is from me,\" says {n} once more."
+],
+"merry": [
+"\"Do you see the one who is painting the goat blue?\" asks {n}. You see a child of about {age}. The goat does not seem to mind. \"That is {child}. {o} and I made {k.him},\" says {n}. \"We take turns to say that it was the other one's idea.\" {child} waves at you with a blue hand. You wave back, from a safe distance."
+],
+"odd": [
+"\"{k.He} came, and now {k.he} is {age},\" says {n}, and nods towards a child who is talking to a beetle. \"{child}. {o} says that {k.he} is like me. I do not know what {o.he} means.\" {n} turns around and wishes the fence a good morning. \"{k.He} is a very clever child,\" says {n}. \"The beetle thinks so, too.\""
+]
+}
+},
+"B": {
+"sign": {
+"soft": [
+"{n} stops in the middle of a sentence, holds on to the wall, and breathes slowly through {p.his} nose. \"It is nothing,\" {p.he} says. \"I got up too fast.\" {p.He} was already standing when you came. Then {p.he} asks if you are going to eat that raw onion, and {p.he} eats it before you have answered."
+],
+"hard": [
+"{n} is quite grey in the face. \"Who is frying fish?\" {p.he} asks angrily. Nobody is frying fish. The nearest fish is still swimming. {n} walks away, stands for a while behind the shed, and comes back as if nothing had happened. \"What are you staring at?\" says {n}. \"Have you never seen anybody look at a shed?\""
+],
+"light": [
+"{n} is laughing at something you said, and suddenly there are tears running down {p.his} cheeks. \"I do not know why I am doing this,\" {p.he} says, and dries them. \"I cried at a butter knife this morning.\" {p.He} yawns so that you can see every tooth {p.he} has. \"And I sleep like a bear,\" says {n}. \"It must be the weather.\""
+]
+},
+"tells_friend": {
+"soft": [
+"{n} looks around, and then {p.he} takes your hand and lays it flat against {p.his} belly. \"I am going to have a child,\" {p.he} says, very quietly. \"{o}'s. I wanted to tell a friend before I told the whole world.\" {p.His} eyes are wet, and {p.he} is smiling. \"Say something,\" says {n}. \"Anything at all. I have been alone with it since the last moon.\""
+],
+"hard": [
+"\"I am not fat,\" says {n}. You had not said anything. \"I am going to have a child. {o} is the father.\" {p.He} folds {p.his} arms on top of the belly, where they have already begun to find a good place to rest. \"You are allowed to be happy for me,\" says {n}. \"You are not allowed to carry my bucket. If you touch the bucket, I will bite you.\""
+],
+"light": [
+"\"I have a secret, and it kicks,\" says {n}. It takes you a moment. Then your mouth falls open, and {n} laughs so much that {p.he} has to sit down. \"{o} and I did not plan it,\" {p.he} says. \"It planned itself. I am going to be somebody's mother! Me! I cannot even keep a turnip alive!\""
+]
+},
+"not_told": {
+"soft": [
+"\"{o} does not know it yet,\" says {n}, and looks down at {p.his} hands. \"I have tried three times. The first time he had soap in his ears. The second time I said that I was going to have a goat.\" You ask about the third time. \"He congratulated me on the goat,\" says {n}."
+],
+"hard": [
+"\"No, I have not told {o},\" says {n}, before you have asked. \"I will do it when I know what I want to say, and not before. He is going to look at me with those eyes, and then I will have to be kind, and I am much too tired to be kind today.\" {p.He} kicks a stone. \"Tomorrow,\" says {n}."
+],
+"light": [
+"\"I want to tell {o} in a clever way,\" says {n}. \"So I gave him a tiny pair of shoes.\" That is a very good idea, you say. {n} shakes {p.his} head. \"He put them on two hens,\" {p.he} says. \"He was so pleased with it that I did not have the heart. Now I have to think of something that he cannot put on a hen.\""
+]
+},
+"belly": {
+"soft": [
+"There is no doubt about it any more. {n} has a round belly, and walks with one hand under it, as if {p.he} was carrying a big loaf that must not be dropped. \"Yes,\" says {n}, when {p.he} sees where you are looking. \"{o}'s and mine. You may say hello to it. It likes low voices.\" You say hello, in your lowest voice."
+],
+"hard": [
+"{n} comes around the corner, and {p.his} belly comes first. \"One word about melons,\" says {n}, \"and you are dead.\" You did not even know what a melon was. \"A sailor told me,\" says {n}. \"I have sent him home.\" The child is {o}'s. {n} sits down heavily, and then {p.he} smiles, in spite of {p.him}self. \"It has got the hiccups,\" {p.he} says."
+],
+"light": [
+"{n} has put a cup of ale and a piece of cheese on top of {p.his} own belly, and is sitting there quite free with both hands. \"Look!\" {p.he} says. \"I have become a table!\" Then the table gets a kick from the inside, and the ale lands in your lap. \"That was {o}'s side of the family,\" says {n}."
+]
+},
+"kick": {
+"soft": [
+"{n} gives a small jump, and grabs your wrist. \"There!\" {p.he} says. You feel it, too. It is like a little fish that turns around under a blanket. Neither of you says anything for a while. \"{o} talks to it in the evenings,\" says {n}. \"He tells it what the weather has been like, so that it knows what to wear.\""
+],
+"hard": [
+"\"Ow,\" says {n}, and looks down at {p.his} belly with great respect. \"That was the ribs. That was on purpose.\" {p.He} gives the belly a small push back. It answers at once. \"I have never lost a fight,\" says {n}, \"and now I am losing to somebody who has no teeth.\""
+],
+"light": [
+"\"Quick, sing something!\" says {n}, and puts your hand on {p.his} belly. You sing the first song you can think of. There is a kick, and then another one, and none of them are in time with the song. \"Just like {o},\" says {n}, and nods. \"He dances like that as well.\""
+]
+},
+"heavy": {
+"soft": [
+"{n} has sat down, and has understood too late that {p.he} cannot get up again by {p.him}self. \"I have been here since breakfast,\" {p.he} says. \"I have had a very nice day. Many people have come by.\" You take {p.his} hands and pull. It goes on the third try. \"Not long now,\" says {n}, and leans on you until {p.he} has got {p.his} breath back."
+],
+"hard": [
+"\"I cannot see my feet,\" says {n}. \"Are they there?\" You tell {p.him} that they are there. \"Are my shoes the same colour?\" They are not. {n} closes {p.his} eyes for a moment. \"Everybody has seen that today, and nobody has dared to say it,\" says {n}. \"You are a real friend. Now help me to get them off, or hold your tongue for ever.\""
+],
+"light": [
+"\"I rolled over in bed last night, and {o} fell out,\" says {n}. {p.He} is enormous now, and walks like a duck in a strong wind. {p.He} has already untied every knot in the house, so that the birth will be easy. \"Also the one that held up the shelf,\" says {n}. \"We have no plates any more. But the child is going to come out like a greased seal!\""
+]
+},
+"father_by_other": {
+"soft": [
+"{n} has to try three times before {p.his} voice will work. \"I am going to be a father,\" {p.he} says. \"{o} told me. {o.He} is going to have a child, and it is mine.\" {p.He} looks at {p.his} own hands, and turns them over. \"Are they big enough?\" asks {n}. \"I mean, for holding somebody. How do people know that?\""
+],
+"hard": [
+"\"I have built a cradle,\" says {n}. It is a good cradle. It looks as if it could survive a war. \"It is for {o},\" says {n}. \"No. It is for the child. {o} is going to have a child, and I am the father.\" {p.He} shakes the cradle as hard as {p.he} can. Nothing moves. \"Good,\" says {n}, and blows {p.his} nose in a wood shaving."
+],
+"light": [
+"\"Look at me!\" says {n}. \"What do you see?\" You see {n}. \"You see a FATHER!\" says {n}. \"{o} told me about it. I asked who the father was. It was me!\" {p.He} has already given the child nine names and one goat. \"I fainted a little,\" says {n}. \"But I fainted out of joy, and I landed in the hay.\""
+]
+},
+"does_not_know": {
+"soft": [
+"\"I am worried about {o},\" says {n}. \"{o.He} is sick in the mornings and sleeps all day. I have made soup out of every herb I know, and nothing helps.\" You think of what you know about {o}, and you say nothing. \"And yesterday {o.he} cried because I was carrying the soup so nicely,\" says {n}. \"Do you think that it is the lungs?\""
+],
+"hard": [
+"\"{o} has thrown a shoe at me,\" says {n}. \"I only said that {o.he} had begun to eat like two men.\" You look at {n}. {n} looks at you. There is nothing at all going on behind those eyes. \"What?\" says {n}. \"It was meant as praise.\""
+],
+"light": [
+"\"{o} is making tiny clothes,\" says {n}. \"Tiny, tiny shirts. I asked who they were for. {o.He} just looked at me.\" {p.He} scratches {p.his} head. \"I think that they are for the cat,\" says {n}. You have to look at the sky for a while. \"It is going to be such a well-dressed cat,\" says {n}."
+]
+}
+},
+"say": {
+"good": [
+[
+"Say that you are happy for {p.him}",
+"You say it, and you mean it. {n} stands there for a moment and lets it sink in. Then {p.he} gives you a hug that lifts both your feet from the ground, and puts you down again as if nothing had happened."
+],
+[
+"Ask how it all began",
+"{n} has only been waiting for somebody to ask. You hear about a rainy evening, and about a borrowed ladder, and what {o} said, and what {n} ought to have answered. When the story is finished, {p.he} begins again, because {p.he} had forgotten the best part."
+]
+],
+"bad": [
+[
+"Sit down beside {p.him} for a while",
+"You do not say anything wise. You only sit there. After a while {n} leans a shoulder against yours. \"Thank you,\" {p.he} says. \"Everybody else had advice.\""
+],
+[
+"Try to make {p.him} laugh",
+"You tell {p.him} about the time you greeted a scarecrow, and asked it how its mother was. {n} tries to go on being sad. It does not work. \"What did it answer?\" {p.he} asks in the end, with a very small smile."
+]
+],
+"kid": [
+[
+"Wish the child a long life and good friends",
+"\"A long life, good friends, and dry feet,\" you say. It is an old wish, and a good one. {n} says it again under {p.his} breath, to remember it. \"I will tell {k.him} that it came from you,\" {p.he} says."
+],
+[
+"Ask if {p.he} gets any sleep at all",
+"\"Sleep?\" says {n}, as if you had asked about a country far away. \"{o} sleeps on the left side, and I sleep on the right side, and {child} sleeps never.\" {p.He} yawns, and you catch it, and then you stand there and yawn at each other."
+]
+]
+},
+"ask": [
+"\"{o}?\" says {n}, and {p.his} face becomes soft all at once. \"{o.He} has begun to talk in {o.his} sleep. Last night {o.he} sold me a horse. I got a good price.\"",
+"\"{o} is well,\" says {n}. \"{o.He} has mended the roof. It rains in another place now.\" {p.He} says it with great love.",
+"\"We tried to cook together yesterday,\" says {n}. \"Do not ask about the ceiling.\"",
+"\"{o} laughed at me for a whole evening,\" says {n}, \"and I would like to know what I did, so that I can do it again.\"",
+"\"{o.He} always leaves the last bite for me,\" says {n}. \"And I leave it for {o.him}. We have a lot of last bites lying around.\"",
+"\"{o} says that I snore,\" says {n}. \"I have never heard anything.\""
+],
+"kid": [
+[
+"\"{child} has learned to blow bubbles,\" says {n}. \"{o} says that it is spit. {o} has no feeling for art.\"",
+"\"{child} laughed for the first time yesterday,\" says {n}. \"At my singing. I am trying not to take it badly.\"",
+"\"{child} sleeps only when somebody is walking,\" says {n}. \"I have walked to Denmark by now, around the table.\""
+],
+[
+"\"{child} has asked me why the sea is wet,\" says {n}. \"I said that I would think about it. That was four days ago. {k.He} is still waiting.\"",
+"\"{child} has made friends with a pig,\" says {n}. \"We had other plans for that pig. We do not have them any more.\"",
+"\"{child} has lost a tooth,\" says {n}, \"and wants to sell it. {k.He} asks for two pieces of silver. {k.He} will go far.\""
+],
+[
+"\"{child} knows everything now,\" says {n}. \"{k.He} tells me so every morning. It is very restful. I do not have to know anything myself.\"",
+"\"{child} did my work for me the whole day yesterday, and did it better,\" says {n}. \"I went behind the house and cried a little. Then I took a nap.\"",
+"\"{child} has begun to shut the door when {k.he} is thinking,\" says {n}. \"{o} says that we were like that, too. I was never like that.\""
+]
+],
+"held": "{n} smiles, but takes a small step back. \"That was kindly said,\" {p.he} answers, \"and a year ago I would have blushed for a week. But I belong with {o} now, and I want nobody else.\" {p.He} gives you a friendly push on the shoulder. \"You will have to make do with my company,\" says {n}. \"It is quite good.\"",
+"au": {
+"courting": [
+"Ubbe is standing by the wall with a cup in each hand, and he is not moving at all. \"I am practising,\" he says. \"Alva and I walk by the harbour every evening. We are sweethearts!\" He is so glad that he waves with both hands. You hear two cups break. \"I have broken nothing for almost a month,\" says Ubbe. \"Apart from that. And the bench.\"",
+"\"It is true,\" says Alva. \"I am together with Ubbe. We walk by the harbour in the evenings, and he has broken nothing for almost a month.\" She stops to think. \"Apart from a bench,\" she says. \"The bench had it coming.\""
+],
+"wed": [
+"\"We are married!\" says Ubbe. \"I carried nine cups to the high table, all at once, to show her that I had learned it.\" He holds up nine fingers, and then he folds eight of them down again. \"Alva kissed me in the middle of all the pieces,\" he says. \"People cheered so loudly that the ninth one fell down by itself.\"",
+"Alva holds up a hand with a ring on it, without putting down the cups. \"I know what I have always said about getting married,\" she says. \"Do not say it. It was Ubbe who asked, and he had practised on the anvil.\" She laughs. \"He carried nine cups to the high table to show that he had learned it. He dropped eight. So I had to kiss him.\""
+],
+"newborn": [
+"Ubbe is walking towards you with his arms stretched out in front of him, and there is a small child lying in them. He puts his feet down as if the ground was made of eggs. \"This is Thorir,\" he whispers. \"He was born in the middle of the thunderstorm. I have not dropped him. I am never going to drop him.\"",
+"\"Meet Thorir,\" says Alva. She has the child on one arm and six cups on the other. \"He came in the middle of a thunderstorm, and he shouted louder than Thor.\" She looks over at Ubbe, who is walking behind her with his arms stretched out, in case somebody falls. \"He has walked like that for weeks,\" says Alva. \"Both of them are being very well looked after.\""
+]
+},
+"own": {}
+},NEVER=['bergny','leif','toste'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
+ SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
+const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
+ same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
+/* steady = sweethearts or married. Then they say no to the hero, unless the cheat for allure is on */
+const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('charm')&&!!steady(id);
+/* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
+const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
+const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
+const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
+const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
+/* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
+const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
+const likes_=(a,b)=>{const l=CR[a]?CR[a].likes:'all';return l==='all'||(l==='women')===isW(b)};
+const suits=(a,b)=>{if(a===b||KIN.some(k=>k.includes(a)&&k.includes(b))||!likes_(a,b)||!likes_(b,a))return false;const x=person(a).age,y=person(b).age;return x==='ancient'||y==='ancient'||Math.abs(x-y)<=20};
+/* only a woman can carry a child, and only a man can be the father */
+const canCarry=id=>isW(id)&&(person(id).age==='ancient'||person(id).age<46)&&!carries(id)&&!pregs().some(x=>x.by===id)&&!lives().k.some(k=>k.f===id&&W.day-k.day<330),
+ begin=(a,b,near)=>{if(isW(a)===isW(b))return;const[f,mm]=isW(a)?[a,b]:[b,a];if(canCarry(f))lives().p.push({f,m:mm,day:W.day,near:near?1:0,r:40+Math.floor(Math.random()*36),w:near?5+Math.floor(Math.random()*16):25+Math.floor(Math.random()*66),kf:0,km:0,hk:0,s:{}})};
+/* something to tell. A newer thing about the same two replaces the older one, but a wedding and a child are always told */
+function tellLater(id,t,o,x){const n=lives().n,L=(n[id]||[]).filter(y=>y.t==='newborn'||y.o!==o||y.t==='wed'&&t!=='over');L.push({t,o,d:W.day,...x});n[id]=L.filter(y=>y.t!=='newborn').slice(-2).concat(L.filter(y=>y.t==='newborn').slice(-2)).sort((a,b)=>a.d-b.d||(b.t==='newborn')-(a.t==='newborn'))}
+const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
+function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
+const anyOf=L=>L[Math.floor(Math.random()*L.length)];
+/* one day in the lives of the others */
+function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
+ for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
+ if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
+ for(const c of [...L.c]){const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
+  if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
+  if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
+  if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
+  else if(c.s===2&&!c.arc&&!kids&&!carries(c.a)&&!carries(c.b)&&R()<1/420){part(c);continue}
+  if(kids<3&&R()<(c.s===3?.07:.035)/30)begin(c.a,c.b,1)}
+ for(const x of [...L.p]){const n=d-x.day,sees=id=>{const B=BLOOD[SENSE_[person(id).being]];return B&&n>=(B[0]===1?12:40)};
+  if(!x.kf&&(sees(x.f)||n>=x.r))x.kf=d;
+  /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
+  if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
+  if(n>=270)birth_(x)}}
+function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
+ if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
+/* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
+function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
+const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
+function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
+/* ---- words ---- */
+const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
+ return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
+const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
+function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
+/* ---- what the hero gets to know ---- */
+const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
+const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
+/* the hero has understood it, or somebody hears it from the hero */
+function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
+const lmon=x=>(W.day-x.day)/30;
+function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
+ for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
+  if(x.f===id){const o=x.m;
+   if(!x.hk){
+    if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
+    if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,'belly',o),L:reactTo('good',id,o)});
+    /* the blood of the hero's folk needs no dice */
+    if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
+    if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'})]})
+   }else{
+    if(x.kf&&!x.km&&!s.nt&&W.day>x.hk)return peek?'tell':(s.nt=1,{o,text:lifeText(id,'not_told',o),L:[lsay('Say that {o} would want to hear it from {p.him}','"I know," says {n}. {p.He} gets up, brushes {p.his} clothes, and takes a deep breath. "Now," {p.he} says. "Before I get hungry again." You see {p.him} walk away with long steps, straight to {o}.',{people:[{id,bond:5}],xp:10,life:{f:id,k:'km'}},id,o),lsay('Say that {p.he} must take the time {p.he} needs','{n} lets {p.his} shoulders sink. "Thank you," {p.he} says. "Everything goes so fast now, apart from me."',{people:[{id,bond:6}]},id,o)]});
+    if(x.kf)for(const[k,m0]of[['heavy',8],['kick',6],['belly',5]])if(mo>=m0){if(s[k])break;return peek?'tell':(s[k]=1,{o,text:lifeText(id,k,o),L:reactTo('good',id,o).slice(0,1)})}}
+  }else if(x.m===id){const o=x.f;
+   if(x.km&&!s.fk&&(b>=5||along_)&&W.day>=x.km){return peek?'tell':(s.fk=1,(k0=>{x.hk=x.hk||W.day;return{o,text:lifeText(id,'father_by_other',o)+(k0?'\n\nYou do your very best to look surprised.':''),L:reactTo('good',id,o)}})(x.hk))}
+   if(!x.km&&x.hk&&!s.dn&&W.day>x.hk&&lmon(x)>=2)return peek?'':(s.dn=1,{o,text:lifeText(id,'does_not_know',o),L:[lsay('Say nothing. It is not your news','You talk about the weather. You talk about it for much longer than the weather deserves. "You are strange today," says {n}.',{xp:10},id,o),lsay('Ask when he last took a proper look at {o}','"What do you mean?" says {n}. You only look at {p.him}. It takes a while. You can see it travel through {p.his} whole head, from one side to the other. Then {p.he} drops what {p.he} is holding, and runs.',{xp:10,people:[{id,bond:5},{id:o,bond:-3}],life:{f:o,k:'km'}},id,o)]})}}
+ const N=L.n[id]||[];if(!N.length)return peek?'':null;if(peek)return'tell';const x=N.shift(),o=x.o;if(!N.length)delete L.n[id];if(!/wed|newborn/.test(x.t)&&L.n[o])L.n[o]=L.n[o].filter(y=>!(y.t===x.t&&y.o===id));
+ const c=L.c.find(c=>same(id,o,c)),k=x.k?L.k.find(k=>k.name===x.k):null;if(c&&/in_love|courting|wed|newborn/.test(x.t))c.k=Math.max(c.k||0,{in_love:1,courting:2,wed:3,newborn:c.s}[x.t]);if(x.t==='wed'&&!x.log&&!(c&&c.log)){if(c)c.log=1;logIt(`${first(id)} and ${first(o)} are married.`)}if(k&&!k.hk){k.hk=1;logIt(`${first(k.f)} and ${first(k.m)} have a ${k.gender==='girl'?'daughter':'son'}, ${k.name}.`)}
+ const old=k&&W.day-k.day>=YEAR+90;return{o,text:lifeText(id,old?'grown':x.t,o,k),L:reactTo(/quarrel|over/.test(x.t)?'bad':k?'kid':'good',id,o,k).slice(0,old?1:2)}}
+/* once a day you can ask about the one they love, and about their child */
+function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk),o=c?mateOf(c,id):'',O=[];if(W.did['lf_'+id]===W.day)return O;
+ if(c)O.push(lsay('Ask about {o}',pick('lf_ask',LF.ask),{did:'lf_'+id,people:[{id,bond:2}]},id,o));
+ if(K.length){const k=K[W.day%K.length],a=(W.day-k.day)/YEAR,p=k.f===id?k.m:k.f;if(a<18)O.push(lsay('Ask about little {child}'.replace(a<6?'':'little ',''),pick('lf_kid'+(a<2?0:a<10?1:2),LF.kid[a<2?0:a<10?1:2]),{did:'lf_'+id,people:[{id,bond:2}]},id,p,k))}return O}
+/* a companion tells it by the fire in the evening */
+function compTells(){const id=comp();if(!id)return null;const z=snap(),t=lifeTalk(id);if(!t)return null;return[{id:'life_'+id,title:'By the Fire with '+first(id),at:'home',where:['farm'],needs:{},cast:[person(id),...(t.o?[person(t.o)]:[])],start:'a',steps:{a:{text:t.text,pic:'p1_1',day:W.part!==2,fx:'fire',choices:t.L.map(c=>({...c,win:{...c.win,next:undefined},...(c.lose?{lose:{...c.lose,next:undefined}}:{})}))}}},z]}
+/* only what the hero has been told, or has understood */
+function lifeTie(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k),x=L.p.find(x=>x.f===id&&x.hk),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk);return[c&&(c.k===1?c.a===id?'in love with '+first(c.b):'':(c.k===3?'married to ':'together with ')+first(mateOf(c,id))),x&&'expecting a child',K.length&&(K[0].f===id?'mother of ':'father of ')+K.map(k=>k.name).join(', ').replace(/, ([^,]*)$/,' and $1')].filter(Boolean).join(', ')}
+const lifeHint=id=>lifeTalk(id,1)?'Has something to tell you':'';
+/* scenes and talks that lead to a love story with somebody who belongs with another */
+const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[s],r=new Set();for(const o of O)if(o&&o.effects){for(const f of o.effects.flags||[]){const y=/^ho_with_(\w+)$/.exec(f)||/^ho_(\w+)_love$/.exec(f);if(y)r.add(y[1])}if(o.effects.intimacy)r.add(o.effects.intimacy)}COURT.set(s,[...r])}return COURT.get(s)},heldIn=s=>courtsOf(s).find(id=>HP.town.talks[id]&&held(id));
 
 /* What do you want to do now? After every talk and every scene the player comes back to this menu (Mawk 28.12):
    Talk with, Explore, What is happening, Go to camp (rest, companions, party) and Travel. Texts: explore_src.py -> hearth7.json */
@@ -852,7 +1269,7 @@ const side=document.createElement('div');side.id='sd';document.body.append(side)
 const LV=[0,100,250,450,700,1000,1400,1900,2500,3200],lvl=()=>W?LV.filter(x=>(W.xp||0)>=x).length:1;
 const mood_=n=>n>=60?'Would do anything for you':n>=35?'Very fond of you':n>=15?'Likes you':n>=0?'Knows you':'Is angry with you';
 const tie=id=>W.spouse===id?loveOn()?'married to you, true love':'married to you':taken()===id||id==='toste'&&flags.has('ta_lovers')&&!apart(id)?'your sweetheart':lovers().includes(id)?'your lover':flags.has('ho_night_'+id)?'you have spent a night together':'';
-const row=(id,x)=>`<div class="jr">${pimg(id)?`<img src="${pimg(id)}" alt="">`:''}<div><b>${esc(person(id).name)}</b>${tie(id)?`<div class="ti">${esc(tie(id))}</div>`:''}<div>${esc(x||mood_(W.bond[id]||0))}</div><div class="bar"><i style="width:${Math.max(3,W.bond[id]||0)}%"></i></div></div></div>`;
+const row=(id,x)=>`<div class="jr">${pimg(id)?`<img src="${pimg(id)}" alt="">`:''}<div><b>${esc(person(id).name)}</b>${[tie(id),lifeTie(id)].filter(Boolean).map(t=>`<div class="ti">${esc(t[0].toUpperCase()+t.slice(1))}</div>`).join('')}<div>${esc(x||mood_(W.bond[id]||0))}</div><div class="bar"><i style="width:${Math.max(3,W.bond[id]||0)}%"></i></div></div></div>`;
 const PAGE={
 Hero(){const f=myFolk(),n=lvl(),x=W.xp||0,a=LV[n-1],b=LV[n]||a;return`<div class="me"><img src="${face()}" alt=""><div><b class="nm_">${esc(W.byname?called()?called()+' '+W.byname:W.byname:H.name||'Your hero')}</b><div>${esc(H.folk)}, ${esc(H.cls)}, ${heroAge()} years old</div><div>Level ${n} · ${b>a?`${x} of ${b} XP`:x+' XP'}</div><div class="bar"><i style="width:${b>a?Math.round(100*(x-a)/(b-a)):100}%"></i></div></div></div><div class="nums"><span><img src="img/stat/hp.webp" alt="">Health ${H.hp} of ${maxhp()}</span><span><img src="img/stat/silver.webp" alt="">Silver ${H.silver}</span><span><img src="img/rot/i_gear.webp" alt="">Food ${W.food}</span>${W.fame?`<span><img src="img/rot/i_hero.webp" alt="">Fame ${W.fame}</span>`:''}${Object.keys(W.moral||{}).filter(k=>W.moral[k]).map(k=>`<span><img src="img/rot/i_story.webp" alt="">${cap(k)} ${sg(W.moral[k])}</span>`).join('')}</div><div class="six">${AB.map(k=>`<div><img src="img/stat/${k}.webp" alt=""><small>${STAT[k]}</small><b>${val(k)}</b><em>${sg(bon(k))}</em></div>`).join('')}</div>${f?`<p><b>✨ ${esc(f.gift[0])}.</b> ${esc(f.gift[2])}</p><p><b>Your own path:</b> ${esc(f.goal)}${pathDone()?' ✓':''}.</p>`:''}${fameBox()}<p><b>Falls for:</b> ${heart?heart.toLowerCase():'anyone'}.</p>${pregs().some(y=>carrier(y)&&y.know)?`<p><b>You are expecting a child.</b> Month ${mon(pregs().find(y=>carrier(y)))} of 9.</p>`:''}`},
 Party(){const c=comp(),fr=friends().filter(id=>id!==c),k=W.kids||[];return`<h3>With you today</h3>${c?row(c,'Helps you: '+PT.who[c].good):'<p>You are on your own today. Go to camp to choose who comes with you.</p>'}${W.spouse?`<h3>Married to</h3>${row(W.spouse)}`:''}<h3>Friends who can come along</h3>${fr.map(id=>row(id,'Good company: '+PT.who[id].good)).join('')||'<p>Nobody yet. Talk to people and help them, and some of them will want to come with you.</p>'}${k.length||pregs().some(x=>x.know||x.told)?`<h3>Your children</h3><ul>${k.map(k=>`<li><b>${esc(k.name)}</b>, ${k.gender==='girl'?'daughter':'son'}, ${kidAge(k)}${k.by?`, with ${esc(first(k.by))}`:''}. ${esc(kidSays(k))}.</li>`).join('')}${pregs().filter(x=>x.told||x.know).map(x=>`<li>${carrier(x)?'You are':esc(first(x.by))+' is'} expecting a child${carrier(x)?', with '+esc(first(x.by)):''}. Month ${mon(x)} of 9.${carrier(x)&&!x.told?' He does not know it yet.':''}</li>`).join('')}</ul>`:''}`},
@@ -974,12 +1391,12 @@ const ok=(n,at)=>later(n)&&(!n.folk||n.folk.includes(H.folk))&&(n.flags||[]).eve
 const heavy=n=>(n.married?9:0)+(n.at?3:0)+2*((n.flags||[]).length+(n.facts||[]).length+(n.heard||[]).length)+(n.season?2:0)+(n.part?2:0)+(n.bond?1:0);
 /* words about the baby are only right while there is a baby */
 const babyish=t=>!/\{child|cradle/i.test(t)||(W.kids||[]).length<1||kage(W.kids[0])<2;
-const topics=(id,at)=>HP.town.talks[id].topics.filter(t=>ok(t.needs,at)&&babyish(t.text)&&(t.repeat?t.needs.silver||t.needs.food||W.did['t_'+t.id]!==W.day:!W.heard.includes(t.id)));
+const topics=(id,at)=>HP.town.talks[id].topics.filter(t=>ok(t.needs,at)&&babyish(t.text)&&!heldIn(t)&&(t.repeat?t.needs.silver||t.needs.food||W.did['t_'+t.id]!==W.day:!W.heard.includes(t.id)));
 const talkers=at=>Object.keys(HP.town.talks).filter(id=>comp()!==id&&HP.town.talks[id].where.some(w=>w.at===at&&ok({...w.needs,part:w.part},at)));
-function hub(id,at,text){const px=pregs().find(x=>x.by===id&&carrier(x)&&x.know&&!x.told);const T=topics(id,at).map((t,i)=>[t,(t.repeat?-5:0)+Math.min(8,heavy(t.needs))-i/100]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),shop=T.filter(t=>t.repeat),L=[...T.filter(t=>!t.repeat).slice(0,4),...shop];return{text,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,fx:at==='home'&&W.part===2?'fire':undefined,choices:[...(px?[{t:'Tell him that you are going to have a child',k:'talk',go:()=>tellHim(px)}]:[]),...askAlong(id),...L.map(t=>({t:t.t,k:'talk',tid:t.id,rep:t.repeat,off:t.needs.silver>H.silver?'You do not have enough silver':t.needs.food>W.food?'You have no food with you':'',win:{text:t.text,effects:t.effects,next:'more'}})),...woo(id),{t:'Say goodbye',k:'adv',bye:1}]}}
-function talk(id,at){const T=HP.town.talks[id];let G=T.greet.map((g,i)=>({...g,key:'g_'+id+i})).filter(g=>ok(g.needs,at)&&babyish(g.text)&&!(g.once&&W.heard.includes(g.key)));if(comp()===id)G=PT.who[id].road.map((x,i)=>({text:x,needs:{},key:'r_'+id+i}));const fo=G.filter(g=>g.once);if(fo.length){G=fo;bondUp(id,2)}const sp=G.filter(g=>g.needs.married||at==='home'&&g.needs.at);if(sp.length)G=sp.some(g=>g.needs.married)?sp.filter(g=>g.needs.married):sp;const nw=G.filter(g=>!W.heard.includes(g.key)).sort((a,b)=>heavy(b.needs)-heavy(a.needs)),g=nw[0]||G[Math.floor(Math.random()*G.length)];if(nw[0])W.heard.push(g.key);const p=spouse(),cast=[person(id)];if(p&&p.id!==id)cast.push({id:'partner'});if(W.child)cast.push({id:'child'});if(!W.bond[id])W.bond[id]=W.bond[id]||1;
- scene({id:'talk_'+id,title:T.p.name,talk:id,at,where:['village'],needs:{},cast,start:'hub',steps:{hub:hub(id,at,g.text)}})}
-const block=s=>{const n=s.needs||{};if(s.id==='ho_child'&&(kind()!=='foster'||!flags.has('ho_winter_done')))return'no';if(s.id==='ho_winter'&&(!isWinterNight()||flags.has('ho_child_done')))return'no';if(!ok({yrs:n.yrs,wed:n.wed,after:n.after,pick:n.pick,flags:n.flags}))return'no';if(n.folk&&!n.folk.includes(H.folk)||s.at==null||!(n.flags||[]).every(f=>flags.has(f))||(n.not_flags||[]).some(f=>flags.has(f)))return'no';if(n.season&&n.season!==W.season||n.day&&W.day<n.day)return'no';if(n.moon&&moonIn())return'At the full moon, in '+moonIn()+' night'+(moonIn()>1?'s':'');if(n.meet){const d=(W.meet||{})[n.meet];if(d==null||W.day>d)return'no';if(W.day<d)return'In '+(d-W.day)+' day'+(d-W.day>1?'s':'')}for(const k in n.bond||{})if((W.bond[k]||0)<n.bond[k]&&!(trick('charm')&&grown(person(k))))return'Get to know '+person(k).name.split(' ')[0]+' better first';if((n.facts||[]).some(f=>!W.facts.includes(f)))return'Find out more first. Ask people about it.';if(s.time&&s.time.length&&!(W.part===2?s.time.includes('evening'):s.time.some(t=>t!=='evening')))return s.time.includes('evening')?'Come back in the evening':'Come back in the daytime';if(W.did[s.id]===W.day)return'You have done this today';if(n.silver>H.silver)return'You need '+n.silver+' silver';return''};
+function hub(id,at,text,life){const px=pregs().find(x=>x.by===id&&carrier(x)&&x.know&&!x.told);const T=topics(id,at).map((t,i)=>[t,(t.repeat?-5:0)+Math.min(8,heavy(t.needs))-i/100]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),shop=T.filter(t=>t.repeat),L=[...T.filter(t=>!t.repeat).slice(0,4),...shop];return{text,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,fx:at==='home'&&W.part===2?'fire':undefined,choices:[...(life||[]),...(px?[{t:'Tell him that you are going to have a child',k:'talk',go:()=>tellHim(px)}]:[]),...askAlong(id),...L.map(t=>({t:t.t,k:'talk',tid:t.id,rep:t.repeat,off:t.needs.silver>H.silver?'You do not have enough silver':t.needs.food>W.food?'You have no food with you':'',win:{text:t.text,effects:t.effects,next:'more'}})),...lifeAsk(id),...woo(id),{t:'Say goodbye',k:'adv',bye:1}]}}
+function talk(id,at){const T=HP.town.talks[id],lf=lifeTalk(id);let G=T.greet.map((g,i)=>({...g,key:'g_'+id+i})).filter(g=>ok(g.needs,at)&&babyish(g.text)&&!(g.once&&W.heard.includes(g.key)));if(comp()===id)G=PT.who[id].road.map((x,i)=>({text:x,needs:{},key:'r_'+id+i}));const fo=G.filter(g=>g.once);if(fo.length){G=fo;bondUp(id,2)}const sp=G.filter(g=>g.needs.married||at==='home'&&g.needs.at);if(sp.length)G=sp.some(g=>g.needs.married)?sp.filter(g=>g.needs.married):sp;const nw=G.filter(g=>!W.heard.includes(g.key)).sort((a,b)=>heavy(b.needs)-heavy(a.needs)),g=nw[0]||G[Math.floor(Math.random()*G.length)];if(nw[0]&&!lf)W.heard.push(g.key);const p=spouse(),cast=[person(id)];if(p&&p.id!==id)cast.push({id:'partner'});if(W.child)cast.push({id:'child'});if(lf&&lf.o&&!cast.some(c=>c.id===lf.o))cast.push(person(lf.o));if(!W.bond[id])W.bond[id]=W.bond[id]||1;
+ scene({id:'talk_'+id,title:T.p.name,talk:id,at,where:['village'],needs:{},cast,start:'hub',steps:{hub:lf?hub(id,at,lf.text,lf.L):hub(id,at,g.text)}})}
+const block=s=>{const n=s.needs||{},hd=heldIn(s);if(hd)return(steady(hd).k||0)>1?first(hd)+' belongs with '+first(mateOf(steady(hd),hd))+' now':'no';if(s.id==='ho_child'&&(kind()!=='foster'||!flags.has('ho_winter_done')))return'no';if(s.id==='ho_winter'&&(!isWinterNight()||flags.has('ho_child_done')))return'no';if(!ok({yrs:n.yrs,wed:n.wed,after:n.after,pick:n.pick,flags:n.flags}))return'no';if(n.folk&&!n.folk.includes(H.folk)||s.at==null||!(n.flags||[]).every(f=>flags.has(f))||(n.not_flags||[]).some(f=>flags.has(f)))return'no';if(n.season&&n.season!==W.season||n.day&&W.day<n.day)return'no';if(n.moon&&moonIn())return'At the full moon, in '+moonIn()+' night'+(moonIn()>1?'s':'');if(n.meet){const d=(W.meet||{})[n.meet];if(d==null||W.day>d)return'no';if(W.day<d)return'In '+(d-W.day)+' day'+(d-W.day>1?'s':'')}for(const k in n.bond||{})if((W.bond[k]||0)<n.bond[k]&&!(trick('charm')&&grown(person(k))))return'Get to know '+person(k).name.split(' ')[0]+' better first';if((n.facts||[]).some(f=>!W.facts.includes(f)))return'Find out more first. Ask people about it.';if(s.time&&s.time.length&&!(W.part===2?s.time.includes('evening'):s.time.some(t=>t!=='evening')))return s.time.includes('evening')?'Come back in the evening':'Come back in the daytime';if(W.did[s.id]===W.day)return'You have done this today';if(n.silver>H.silver)return'You need '+n.silver+' silver';return''};
 function guest(){const g=HP.town.guest_pack,p=P.find(p=>p.pack===g.pack);if(!p||flags.has('ta_end')||W.day<2||!flags.has('ho_start_done')||W.tday===W.day)return null;if((W.spouse||flags.has('ho_engaged'))&&!flags.has('ta_first_bench_done'))path='Friend';const s=p.scenes.find(s=>mine(s.needs)&&(s.needs.flags||[]).every(f=>flags.has(f))&&!(s.needs.not_flags||[]).some(f=>flags.has(f)));if(!s)return null;const ev=(s.time||[])[0]==='night';return{s,at:g.where[s.where[0]]||'well',why:ev===(W.part===2)?'':ev?'Come back in the evening':'Come back in the daytime'}}
 const doors=at=>{const L=HP.scenes.filter(s=>s.at===at).map(s=>({s,why:block(s),l:s.label,w:s.who,k:s.k})).filter(x=>x.why!=='no'),g=guest();if(g&&g.at===at)L.unshift({s:g.s,why:g.why,w:'toste',k:'talk',l:flags.has('ta_first_bench_done')?'Toste: '+g.s.title:'A stranger with a fiddle has come to the feast'});return L.sort((a,b)=>!!a.why-!!b.why||!!a.s.repeat-!!b.s.repeat)};
 const lab=(s,l)=>{S=fill(s);const t=tk(l);S=null;return t};

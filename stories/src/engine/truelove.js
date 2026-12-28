@@ -11,7 +11,7 @@ function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx=
 const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
 /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
 const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
-const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
+const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
 const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
 /* Ubbe may have married Alva already. Then it is their son Thorir who grows up, and who asks */
 const thorir=()=>{const d=W.arc&&W.arc[ARC.findIndex(a=>a[4].includes('ho_au3'))];return d==null?0:Math.floor((W.day-d)/YEAR)};
