@@ -17,7 +17,7 @@ for(let r=0;r<4;r++){start(r%2?'ma':'wa',1);for(const id of all)if(r>1)W.bond[id
  for(let k=0;k<5;k++){for(const id of all){W.here='well';talk(id,'well');const t=hist.map(x=>x.t).join(' ');T(!tag.test(t),'words '+t.slice(0,90));for(const c of S.steps.hub.choices)T(!tag.test(tk(c.t)+(c.win?tk(c.win.text):'')),'choice '+c.t);T(S.steps.hub.choices.some(c=>c.bye),'bye');back()}W.day++}
  T(lives().c.filter(c=>c.s>1).some(c=>c.k>1),'never told '+r)}
 /* every text, for every person, with a girl and a boy */
-for(const id of all.filter(x=>!NEVER.includes(x)))for(const o of['skorri','una'])for(const key of[...Object.keys(LF.T),...Object.keys(LF.B)])for(const g of['girl','boy']){const t=lifeText(id,key,o,{name:'Asta',gender:g,f:id,m:o,day:W.day-720});T(!tag.test(t)&&t.length>60&&(t.match(/"/g).length%2===0),'text '+key+id+t.slice(0,60))}
+for(const id of all.filter(x=>!NEVER.includes(x)))for(const o of['skorri','una'])for(const key of[...Object.keys(LF.T),...Object.keys(LF.B)])for(const g of['girl','boy']){const t=lifeText(id,key,o,{name:'Asta',gender:g,f:id,m:o,day:W.day-720});T(!tag.test(t)&&t.length>60&&((t.match(/"/g)||[]).length%2===0),'text '+key+id+t.slice(0,60))}
 /* a pregnancy, step by step */
 const preg=(o={})=>{start(o.f||'wa',400,o.folk);const L=lives();L.p=[{f:'una',m:'kolbein',day:400-(o.n||60),near:0,r:50,w:60,kf:0,km:0,hk:0,s:{},...o.x}];W.bond.una=o.b||5;W.bond.kolbein=5;return L.p[0]};
 let x=preg();let t=lifeTalk('una');T(!x.hk&&t&&t.L[0].roll&&!t.o,'sign');T(!lifeTie('una')&&!lifeHint('una'),'sign leaks');T(!lifeTalk('una'),'sign twice');T(!lifeTalk('kolbein'),'he does not know, and neither do you');lifeDo(t.L[0].win.effects.life);T(x.hk===400&&/expecting/.test(lifeTie('una')),'understood');

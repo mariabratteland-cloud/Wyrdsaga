@@ -115,7 +115,7 @@ WYRDSAGA: STORIES. The game code, file 5 of 10
 36:  ch('Say that you want to wait with a wedding',`You take his hands and say that you want him close, but that you will not marry in a hurry. ${n} breathes in, and then out again. "Then we wait," he says. "I am not going anywhere. The child will have my name in front of witnesses, whatever you decide."`,{})]}
 37: /* the father hears it */
 38: function tellHim(x,late){const id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},offer=freeTo(id)?{rurik:'\n\nThen he goes down on one knee in the mud. "I am not asking because I must," he says. "I am asking because I have wanted to for a long time, and now I have finally got a reason to dare. Will you marry me?"',yusuf:'\n\nHe takes the ring off his little finger. It is thin and old, and it has come a long way. "It was my mother\'s," he says. "A child ought to have a home with two names on the door. Will you marry me?"',aslak:'\n\nHe has got hold of both your hands. "I have made four songs about how I was going to ask you this," he says, "and I cannot remember one single line. Will you marry me? That is the whole song."'}[id]||'':id==='toste'&&!W.spouse?'\n\n"I want to do this properly," he says and wipes his face with his sleeve. "With a wedding, and benches, and far too much ale. Give me a little time. I want to ask you in a way that you will remember."':'',e=late?{fx:'fire'}:{};
-39:  const L=freeTo(id)?wedWords(id):[],T=HP.town.news[id];x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
+39:  const L=freeTo(id)?wedWords(id):[],T=hisAnswer(id);x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
 40:  return mk('tell_'+id,'Something to Tell',[p,person('bergny')],(late?`You cannot hide the belly any more, and people have begun to talk. ${n} is standing in the doorway. He has run the whole way. "They are saying something down there," he says, "and I did not want to hear it from them. I would like to hear it from you."
 41: 
 42: "It is true," you say. "I did not know how to tell you."
@@ -126,8 +126,8 @@ WYRDSAGA: STORIES. The game code, file 5 of 10
 47: 
 48: The next morning there is a whole basket of apples outside the door.`,{people:[{id,bond:12}],xp:15},'do'),ch('Tell him that you are afraid',`"So am I," he says at once. "We can be afraid in turns. You take the mornings, and I will take the nights." He keeps his word. Each time you wake up in the dark, somebody is there who says: "It is my turn now. You can sleep."`,{people:[{id,bond:14}],xp:15})],e)}
 49: /* she tells the hero that he is going to be a father */
-50: function sheTells(x){const id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},knew=!!x.know;x.told=x.know=W.day;if(id===W.spouse)flags.add('ho_expecting');
-51:  return mk('tell_'+id,'Something to Tell',[p,person('bergny'),person('oddveig')],(id==='ylva'?`Ylva is waiting for you by the gate, early in the morning. Her arms are crossed. "It was not the fish," she says.
+50: function sheTells(x){const own1=herNews(x.by),id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},knew=!!x.know;x.told=x.know=W.day;if(id===W.spouse)flags.add('ho_expecting');
+51:  return mk('tell_'+id,'Something to Tell',[p,person('bergny'),person('oddveig')],(own1?own1:id==='ylva'?`Ylva is waiting for you by the gate, early in the morning. Her arms are crossed. "It was not the fish," she says.
 52: 
 53: "No?" you say.
 54: 
