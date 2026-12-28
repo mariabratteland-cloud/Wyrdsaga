@@ -3,7 +3,7 @@
 const MORE=@@MOREDATA@@,RE=@@REACTDATA@@;
 /* every scene gets its extra choices. An extra one copies the consequences of an old one, with its own words. _i = which old one it follows */
 function addMore(s){const X=MORE[s.id]||[];if(s.talk)return s;const steps={};for(const k in s.steps){const st=s.steps[k];steps[k]={...st,choices:st.choices.map((c,i)=>({...c,_i:i}))};
-  for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...w.effects,...x.e,flags:[...(w.effects.flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
+  for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...(x.o||w.effects),...x.e,flags:[...((x.o||w.effects).flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
  return{...s,steps}}
 /* what kind of person you are: counted from the choices you make */
 const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};

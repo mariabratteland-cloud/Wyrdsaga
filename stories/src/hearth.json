@@ -1174,11 +1174,14 @@
      {
       "id": "be4",
       "t": "Ask her what she thinks of Toste",
-      "text": "Your aunt puts down the spoon. That does not happen often. \"He has mended my gate, my stool and my best pot,\" she says. \"I have looked for something wrong with him for weeks. All I can find is that he looks so sad when he thinks that nobody is watching. And that he stops looking like that when you walk in.\"\n\nShe picks up the spoon again. \"And that nose,\" she adds.",
+      "text": "Your aunt puts down the spoon. That does not happen often. \"He has mended my gate, my stool and my best pot,\" she says. \"I have looked for something wrong with him ever since he came here. All I can find is that he looks so sad when he thinks that nobody is watching. And that he stops looking like that when you walk in.\"\n\nShe picks up the spoon again. \"And that nose,\" she adds.",
       "repeat": false,
       "needs": {
        "flags": [
-        "ta_ash_tree_done"
+        "ta_cap_done"
+       ],
+       "not_flags": [
+        "ta_keep_away"
        ],
        "path": "Love"
       },
@@ -1278,7 +1281,8 @@
       "repeat": false,
       "needs": {
        "not_flags": [
-        "ho_drifa_free"
+        "ho_drifa_free",
+        "ta_drifa_saddle"
        ]
       },
       "effects": {
@@ -1301,7 +1305,8 @@
         "dr1"
        ],
        "not_flags": [
-        "ho_drifa_free"
+        "ho_drifa_free",
+        "ta_drifa_saddle"
        ]
       },
       "effects": {
@@ -1358,6 +1363,84 @@
          "bond": 2
         }
        ]
+      }
+     },
+     {
+      "id": "dr6",
+      "t": "Ask how much silver she still needs now",
+      "text": "\"Six pieces,\" she says at once. \"Kormak's saddle was worth five. He bought it before he had put it down.\" She holds up six fingers behind her drum, where only you can see them. \"I can count them on my HANDS now,\" says Drifa.",
+      "repeat": false,
+      "needs": {
+       "flags": [
+        "ta_drifa_saddle"
+       ],
+       "not_flags": [
+        "ho_drifa_free",
+        "ho_drifa_silver"
+       ]
+      },
+      "effects": {
+       "people": [
+        {
+         "id": "drifa",
+         "bond": 10
+        }
+       ]
+      }
+     },
+     {
+      "id": "dr7",
+      "t": "Ask how much silver she still needs now",
+      "text": "\"Three,\" says Drifa. She has to say it again. \"Three. One night with you, one saddle from Kormak, and six years of small change.\" She taps three beats on the edge of the drum, and then she puts her hand flat over it, as if she was afraid that it would run away.",
+      "repeat": false,
+      "needs": {
+       "flags": [
+        "ta_drifa_saddle",
+        "ho_drifa_silver"
+       ],
+       "not_flags": [
+        "ho_drifa_free"
+       ]
+      },
+      "effects": {
+       "people": [
+        {
+         "id": "drifa",
+         "bond": 10
+        }
+       ]
+      }
+     },
+     {
+      "id": "dr8",
+      "t": "Pay her 3 silver to play for you",
+      "text": "She looks at the silver in your hand and does not take it. \"I do not want to be bought free,\" she says. \"I want to buy myself.\" \"Then play for me,\" you say. \"I am paying for a whole evening.\"\n\nAnd she plays, just for you, until the roof is dancing. \"Three left,\" she says when she is done, and closes her hand around the silver.",
+      "repeat": false,
+      "needs": {
+       "silver": 3,
+       "heard": [
+        "dr6"
+       ],
+       "flags": [
+        "ta_drifa_saddle"
+       ],
+       "not_flags": [
+        "ho_drifa_free",
+        "ho_drifa_silver"
+       ]
+      },
+      "effects": {
+       "silver": -3,
+       "people": [
+        {
+         "id": "drifa",
+         "bond": 20
+        }
+       ],
+       "flags": [
+        "ho_drifa_silver"
+       ],
+       "xp": 15
       }
      },
      {
@@ -2172,7 +2255,8 @@
        ],
        "not_flags": [
         "ta_goodbye",
-        "ta_spring"
+        "ta_spring",
+        "ta_keep_away"
        ],
        "bond": {
         "toste": 15

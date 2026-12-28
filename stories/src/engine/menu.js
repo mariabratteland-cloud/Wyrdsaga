@@ -4,7 +4,7 @@ const XP_=HP&&HP.town.explore||{},ICO=u=>`img/rot/i_${u}.webp`,XI={look:'look',t
 const btn=(a,u,t,sm,c)=>`<button class="wood${c?' off':''}" ${c?'disabled':a}><img ${/npc|face|mood|av\/|foe/.test(u)?'class="fc" ':''}src="${u}" alt=""><span>${esc(t)}${sm||c?`<small>${esc(c||sm)}</small>`:''}</span></button>`;
 const placeOf=at=>HP.town.places.find(x=>x[0]===at),some=(n,one,many)=>n===1?one:n+' '+many;
 /* people who know you well enough come to your fire, wherever they were */
-const friends=()=>Object.keys(PT.who).filter(id=>(id!=='toste'||flags.has('ta_cap_done'))&&(W.bond[id]||0)>=15&&grown(person(id))),campers=F=>friends().filter(id=>!F.includes(id)&&id!==comp());
+const friends=()=>Object.keys(PT.who).filter(id=>(id!=='toste'||flags.has('ta_cap_done')&&!flags.has('ta_keep_away'))&&(W.bond[id]||0)>=15&&grown(person(id))),campers=F=>friends().filter(id=>!F.includes(id)&&id!==comp());
 const names=L=>{const n=L.map(first);return n.length<4?n.join(', ').replace(/, ([^,]*)$/,' and $1'):n.slice(0,3).join(', ')+' and '+(n.length-3)+' more'};
 const undone=at=>{const L=(XP_[at]||[]).filter(a=>!flags.has('ho_x_'+a.id));return L.slice(0,4)};
 function place(at,view){W.here=at;if(at!=='home')W.from=null;saveW();const p=placeOf(at),hm=at==='home',D=doors(at),{F,more}=present(at),mx=maxhp(),cp=comp(),cr=craftAt(at),cf=hm?campers(F):[],X=undone(at),walked=W.did['walk_'+at]===W.day,open=D.filter(x=>!x.why),fr=friends(),kids=hm?W.kids||[]:[],pd=W.party!=null?W.party+3-W.day:0;

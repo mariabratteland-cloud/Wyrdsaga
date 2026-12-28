@@ -49,6 +49,8 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Saying no never changes a bond.
 - `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.
 - "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
+- "its own effects" on an extra choice means that only the next step is borrowed.
+- If the hero asks Toste to keep away from the farm (`ta_keep_away`), he does not come there, and he asks his question by the well instead (`ta_ask`). Only the hero can open the gate again.
 - Alva's offer is lost when the seven days are over. That is meant to be strict.
 - Bergny hides far too many hams. That is the joke.
 - Thorgils (49) is new in the village.

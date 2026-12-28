@@ -16,6 +16,7 @@ for x in m1.L:
     y={'k':x['k'],'a':x['as_'],'i':x['i'],'tone':x['tone'],'t':x['t'],'x':x['x']}
     if x.get('mem'):y['mem']=x['mem']
     if x.get('e'):y['e']=x['e']
+    if x.get('o'):y['o']=x['o']
     r=c.get('req')
     if r and any(f.endswith('_love') for f in r.get('flags')or[]):y['req']=r
     O[x['s']].append(y)

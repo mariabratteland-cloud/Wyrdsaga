@@ -52,7 +52,7 @@ WYRDSAGA: STORIES. The game code, file 3 of 9
 4: const btn=(a,u,t,sm,c)=>`<button class="wood${c?' off':''}" ${c?'disabled':a}><img ${/npc|face|mood|av\/|foe/.test(u)?'class="fc" ':''}src="${u}" alt=""><span>${esc(t)}${sm||c?`<small>${esc(c||sm)}</small>`:''}</span></button>`;
 5: const placeOf=at=>HP.town.places.find(x=>x[0]===at),some=(n,one,many)=>n===1?one:n+' '+many;
 6: /* people who know you well enough come to your fire, wherever they were */
-7: const friends=()=>Object.keys(PT.who).filter(id=>(id!=='toste'||flags.has('ta_cap_done'))&&(W.bond[id]||0)>=15&&grown(person(id))),campers=F=>friends().filter(id=>!F.includes(id)&&id!==comp());
+7: const friends=()=>Object.keys(PT.who).filter(id=>(id!=='toste'||flags.has('ta_cap_done')&&!flags.has('ta_keep_away'))&&(W.bond[id]||0)>=15&&grown(person(id))),campers=F=>friends().filter(id=>!F.includes(id)&&id!==comp());
 8: const names=L=>{const n=L.map(first);return n.length<4?n.join(', ').replace(/, ([^,]*)$/,' and $1'):n.slice(0,3).join(', ')+' and '+(n.length-3)+' more'};
 9: const undone=at=>{const L=(XP_[at]||[]).filter(a=>!flags.has('ho_x_'+a.id));return L.slice(0,4)};
 10: function place(at,view){W.here=at;if(at!=='home')W.from=null;saveW();const p=placeOf(at),hm=at==='home',D=doors(at),{F,more}=present(at),mx=maxhp(),cp=comp(),cr=craftAt(at),cf=hm?campers(F):[],X=undone(at),walked=W.did['walk_'+at]===W.day,open=D.filter(x=>!x.why),fr=friends(),kids=hm?W.kids||[]:[],pd=W.party!=null?W.party+3-W.day:0;

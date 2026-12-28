@@ -23,6 +23,54 @@ d=json.load(open(R+'tosteadmired_old.json'));d['scenes']=[new.get(s['id'],s) for
 S={s['id']:s['steps'] for s in d['scenes']}
 st=S['ta_ladle']['pea'];st['alt']=[{'flag':'ho_drifa_free','text':st['text'].replace("bring her a good deal of the silver she needs to buy her freedom","bring her enough silver for a drum of her own")}]
 assert st['alt'][0]['text']!=st['text']
+# ---- ChatGPT's report, part 6 (28.12)
+def ed(s,k,*pairs):
+    t=json.dumps(S[s][k],ensure_ascii=False)
+    for a,b in pairs:
+        a,b=(json.dumps(x,ensure_ascii=False)[1:-1] for x in(a,b));assert t.count(a)>=1,(s,k,a);t=t.replace(a,b)
+    S[s][k]=json.loads(t)
+ed('ta_ash_tree','duck',("On the lid of the box and under the duck's wing the birds have the same long feet. Even the little toe turned back on itself is there.","She takes everything out and lifts the lining. In one corner there is an old wooden peg. The bird cut into its head has the same long feet as the one under the duck's wing. Even the little toe turned back on itself is there."),
+ ('"Well, I\'ve got this much of it."','"Well, I\'ve got this much of it." There was something cut into the end of it once. It is so worn that neither of you can see what.'))
+ed('ta_sun','pail',("There's a knock at the open door.","Beside the pail lies a second parcel, long and narrow, wrapped in a piece of linen. Your aunt has managed to leave that one alone. So far.\n\nThere's a knock at the open door."))
+for st in S['ta_sun'].values(): # the comb is yours, however the story of it ends
+    for c in st['choices']:
+        for w in('win','lose'):
+            e=(c.get(w)or{}).get('effects')or{}
+            if 'ta_sun_done' in(e.get('flags')or[]): e['gear_add']=['Dark horn comb']
+ed('ta_cap','gate',("You had no way of knowing who was coming and going.","You had no way of knowing that it was me, or who had been at your gate."))
+def eff(s,k,i,w='win'): return S[s][k]['choices'][i][w]['effects']
+eff('ta_cap','road',1)['flags'].insert(0,'ta_keep_away') # he keeps away from the farm until the hero asks him there
+eff('ta_ladle','meeting',0)['drop']=['ta_keep_away'];eff('ta_two_packs','hill',2)['drop']=['ta_keep_away']
+w=S['ta_ladle']['pea']['choices'][1]['win'];w['text']+='\n\nDrifa counts the silver twice. Then she closes her hand around it. "That brings the day a good deal nearer," she says. For once she has forgotten to make a joke.'
+w['effects'].update(flags=['ta_drifa_saddle'],alt={'flag':'ho_drifa_free','from':'That brings the day a good deal nearer','text':'Drifa counts the silver twice. "That will be a drum that nobody has ever hit before me," she says, and closes her hand around it.'})
+ed('ta_spare','fish',('"Come inside. Both of you. Bring the water." He lifts the jaw. As Drifa rocks the bowl again he opens a little door',
+ '"Come and look," he says, and lifts the jaw for you. "Drifa, would you keep the water moving out there?" You crawl in beside him. As Drifa rocks the bowl again he opens a little door'))
+ed('ta_spare','tide',('Give the fish a fit of hiccups and let it bring the boat up by mistake','Give the whale a fit of hiccups and let it bring the boat up by mistake'),('You give the fish its first hiccup with a knock under its wooden chin.','You give the whale its first hiccup with a knock under its wooden chin.'))
+ed('ta_spare','rescue',("All those times I've taken the roof off the whale to get that boat inside. He never told me it could do that.","All those times I've had to turn the boat on its side and push the mast through that little door first. He never told me it could do that."))
+# asked to keep away from the farm: then he asks his question by the well, and only the hero can open the gate again
+hay=next(s for s in d['scenes'] if s['id']=='ta_hay');hay['needs']['not_flags'].append('ta_keep_away')
+def ch(t,x,nx=None,k='talk',**e): return {'t':t,'k':k,'win':{'text':x,'effects':e,**({'next':nx} if nx else {})}}
+tb=lambda n:[{'id':'toste','bond':n}]
+ask={'id':'ta_ask','title':'On the Other Side of the Well','adult':True,'where':['village'],'season':hay['season'],'time':['day'],
+ 'needs':{'flags':['ta_ladle_done','ta_keep_away'],'not_flags':['ta_hay_done','ta_end'],'state':[],'min_age':18,'hero':'toste_love'},
+ 'cast':[json.loads(json.dumps(hay['cast'][0])),json.loads(json.dumps(next(c for s in d['scenes'] for c in s['cast'] if c['id']=='drifa')))],'start':'well','steps':{
+ 'well':{'pic':'p1_2','text':"""Toste and Drifa are carrying a bench past the well. When he sees you he puts his end down. Drifa's end is still up in the air. "I can hold this all day," she says. "No, I can't."
+
+He helps her set it down, and then he dries his hands on his tunic and stays where he is, on the other side of the well. "I said I'd leave the farm to you," says Toste. "I meant it. I've gone round by the beach every time. I know that beach very well now."
+
+He turns the rope of the bucket between his fingers. "There's something I'd like to ask you. Would you walk a little way with me? Here on the road, where everybody can see us?" Behind him Drifa sits down on the bench. It has a very good view.""",'choices':[
+  ch('Walk with him along the road','You go round the well, to his side. He looks at the place where you were standing, and then at the place where you are standing now. "That went much faster than I thought it would," says Toste.\n\n"Shall I come along and carry something?" asks Drifa. "No, thank you," you both say. She lies down on the bench with her hands under her head. "Then I\'ll be here," she says. "Somebody has to guard it."','road',people=tb(6)),
+  ch('Tell him that he may come to the farm again, and that there is hay to turn','"At the farm?" says Toste. "At the farm," you say. "In through the gate. I\'m asking you to." He has to think about it for a moment, to be sure that he heard it right. "I\'ll bring a rake," he says. "We have rakes." "I\'ll bring one anyway. I\'d like to have something to hold on to."\n\nHe bows, and walks off towards the beach out of old habit. Then he stops, turns round, and goes up the road past your farm instead. He walks very straight. "He forgot to ask his question," says Drifa. "He\'ll have to do it over the hay."',drop=['ta_keep_away'],people=tb(10)),
+  ch('Give him a kind no before he asks, and say goodbye','"Ah," says Toste. He lets go of the rope. "Thank you for telling me here, and not letting me walk all the way to the bend first." He smiles a little, and it is a real one. "I\'m glad I met you. I\'m even glad I met the tree."\n\nHe says goodbye, and then he takes his end of the bench, because it has to be carried anyway. Drifa takes hers. She doesn\'t make a joke. A bit down the road you see her say something to him, and he nods.',flags=['ta_kind_no','ta_goodbye','ta_end','ta_hay_done'],moral={'honor':2})]},
+ 'road':{'pic':'p1_2','text':"""You walk in the middle of the road, slowly, past the last of the houses. Two women with a basket say good day. A little later they come past again, from the same side. "They must have forgotten something," says Toste.
+
+At the old gravestone by the bend he stops. "I wrote that verse about the sun because I thought you were beautiful. I still do. And I'd like to court you. I'd like to come to your gate and ask for you by name, if you'll have me there. If you won't, then this is where I say thank you for the walk."
+
+This close you can see the little green flecks in his grey eyes. "I'd like to kiss you as well," he says. "But that's another question. You can say yes to one of them and no to the other. I won't be hurt. I'll only be very red.\"""",'choices':[
+  ch('Say yes to both, and tell him that the gate is open to him again','"Yes," you say. "And yes. And use the gate." He had got ready for one answer, and now there are three. "Could you say the middle one again?" says Toste. You say it again. He puts his hand against your cheek, as carefully as if it might ring, and then he kisses you.\n\nIt takes a good while. When you look up, the two women are standing by the bend with their basket. They have stopped pretending. "Good DAY," says one of them, deeply moved. Toste bows to her. He is still holding your hand, and he goes on holding it all the way to your gate. There he stops, and wipes his feet, out on the road.',flags=['ta_courting','ta_first_kiss','ta_hay_done'],drop=['ta_keep_away'],did='ta_hay',romance='toste',people=tb(15)),
+  ch('Say yes to courting and to the gate, but save the kiss','"Then I\'ll save mine, too," says Toste. "It\'ll keep. I\'ve had it since the feast." You hold out your hand, and he takes it, and you walk back the same way. It is a much shorter road than it was.\n\nYou stop outside your farm. He looks at the gate as other people look at a king\'s hall. "May I?" he asks. "You may," you say. He opens it, goes in, shuts it after him, and stands there in your yard with his cap in his hand. "Good evening," he says to the hens. "My name is Toste. I\'ve been invited."',flags=['ta_courting','ta_slow','ta_hay_done'],drop=['ta_keep_away'],did='ta_hay',romance='toste',people=tb(12)),
+  ch('Say no to both, and wish him well','He nods a few times. He is red, just as he said that he would be. "I\'m glad I asked," says Toste. "I\'d have gone round and round on that beach for the rest of my life." He thanks you for the walk, and he means it.\n\nYou shake hands by the gravestone. He goes on along the road, and you go home. When you pass the well, Drifa is still lying on the bench. She looks at you, and moves her feet, so that there is room for one more.',flags=['ta_kind_no','ta_goodbye','ta_end','ta_hay_done'],moral={'honor':2})]}}}
+S['ta_ask']=ask['steps'];d['scenes'].insert(d['scenes'].index(hay),ask)
 for x in S['ta_embers'].values(): x['pic']='p4_3'
 for i,ks in {'ta_sun':['table'],'ta_verse':['fire'],'ta_bride_chest':['model','goods','answer'],'ta_good_door':['door']}.items():
     for k in ks: S[i][k]['pic']='p1_1'

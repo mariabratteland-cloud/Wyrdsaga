@@ -45,4 +45,18 @@ T(t.every(Boolean),'greetings '+t);
 t=await ev(()=>{const r=[];W.spouse=null;heart='Anyone';H.f='wa';W.part=2;const W0=()=>woo('eilif').find(x=>/spend the night/.test(x.t));W.bond.eilif=40;['ho_flirt_eilif','ho_flirt_rannulf'].forEach(f=>flags.add(f));W.cheats={};flags.delete('ho_q_dream_done');r.push(/leave his post/.test(W0().off));flags.add('ho_q_dream_done');r.push(!W0().off);
  W.bond.rannulf=40;flags.delete('ho_night_rannulf');flags.delete('ho_q_mother_done');const q=()=>woo('rannulf').find(x=>/spend the night/.test(x.t)).win.text;r.push(/nice cave/.test(q()));flags.add('ho_q_mother_done');r.push(/three walls/.test(q()));return r});
 T(t.every(Boolean),'eilif '+t);
+/* report 6: Toste keeps away from the farm until the hero opens the gate again */
+t=await ev(()=>{const r=[],q=x=>document.querySelector(x),A=P.find(x=>x.pack==='tosteadmired').scenes,sc=i=>A.find(s=>s.id===i),e=(i,k,n,w='win')=>addMore(sc(i)).steps[k].choices[n][w].effects,X=(i,k,rx)=>addMore(sc(i)).steps[k].choices.find(c=>rx.test(c.t)).win;
+ ADM=1;W.adm=1;W.spouse=null;path='Love';heart='';W.cheats={};['ta_end','ta_goodbye','ta_spring','ta_hay_done','ta_courting','ho_engaged','ho_married'].forEach(f=>flags.delete(f));['ho_start_done','ta_first_bench_done','ta_ash_tree_done','ta_sun_done','ta_bark_read','ta_embers_done','ta_pit_done','ta_ladle_done'].forEach(f=>flags.add(f));W.day=40;W.tday=0;W.part=0;W.bond.toste=60;
+ r.push(e('ta_cap','road',1).flags.includes('ta_keep_away'),!X('ta_cap','road',/cap back on/).effects.flags.includes('ta_keep_away'));
+ flags.add('ta_cap_done');flags.add('ta_keep_away');let g=guest();r.push(g.s.id==='ta_ask'&&g.at==='well');r.push(!friends().includes('toste'));W.part=2;r.push(!present('home').F.includes('toste'));W.part=0;
+ r.push(topics('toste','well').some(x=>x.id==='ts40'));gains(e('ta_ask','well',1));r.push(!flags.has('ta_keep_away'));g=guest();r.push(g.s.id==='ta_hay'&&g.at==='home');r.push(friends().includes('toste'));
+ flags.add('ta_keep_away');gains(e('ta_ask','road',1));r.push(flags.has('ta_courting')&&flags.has('ta_slow')&&!flags.has('ta_keep_away'));flags.add('ta_verse_done');flags.delete('ta_hay_done');flags.delete('ta_verse_done');
+ /* own effects of extra choices */
+ r.push(!X('ta_first_bench','chest',/pepper/).effects.flags.includes('ta_temple')&&X('ta_first_bench','chest',/pepper/).effects.flags.includes('ta_m_pepper'));r.push(!X('ta_ladle','meeting',/whole village/).effects.flags.includes('ta_reader'));r.push(X('ta_ladle','cut',/anything/).effects.flags.includes('ta_m_rake'));
+ r.push(X('ta_ash_tree','duck',/politely/).effects.gear_add.includes('Alder duck whistle'));
+ r.push(Object.values(sc('ta_sun').steps).flatMap(s=>s.choices).flatMap(c=>[c.win,c.lose]).filter(x=>x&&(x.effects.flags||[]).includes('ta_sun_done')).every(x=>x.effects.gear_add.includes('Dark horn comb')));
+ const w=sc('ta_ladle').steps.pea.choices[1].win;flags.delete('ho_drifa_free');r.push(/good deal nearer/.test(outText(w)));flags.add('ho_drifa_free');r.push(!/good deal nearer/.test(outText(w))&&/drum that nobody/.test(outText(w)));flags.delete('ho_drifa_free');
+ const D=()=>topics('drifa','hall').map(x=>x.id);H.silver=9;W.heard=W.heard.filter(x=>!/^dr/.test(x));flags.delete('ta_drifa_saddle');flags.delete('ho_drifa_silver');r.push(D().includes('dr1')&&!D().includes('dr6'));flags.add('ta_drifa_saddle');r.push(!D().includes('dr1')&&D().includes('dr6')&&!D().includes('dr8'));W.heard.push('dr6');r.push(D().includes('dr8')&&!D().includes('dr2'));flags.add('ho_drifa_silver');r.push(D().includes('dr7')&&!D().includes('dr8'));return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
+T(!t.length,'report 6: '+t);
 await p.screenshot({path:`/tmp/cg_${w}.png`});console.log(w,'bad',JSON.stringify(bad))}));await b.close()})();

@@ -1,8 +1,59 @@
 WYRDSAGA: STORIES. Admired from Afar, file 9 of 19
 
 ======================================================================
+SCENE ta_ask: On the Other Side of the Well
+adult: True, where: [village], season: [summer], time: [day], needs: flags: [ta_ladle_done; ta_keep_away], not_flags: [ta_hay_done; ta_end], min_age: 18, hero: toste_love, start: well
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: drifa, name: Drifa, gender: woman, age: 33, role: Drummer and hall thrall. Delivers jokes without changing her face.
+
+[step well] pic: p1_2
+Toste and Drifa are carrying a bench past the well. When he sees you he puts his end down. Drifa's end is still up in the air. "I can hold this all day," she says. "No, I can't."
+He helps her set it down, and then he dries his hands on his tunic and stays where he is, on the other side of the well. "I said I'd leave the farm to you," says Toste. "I meant it. I've gone round by the beach every time. I know that beach very well now."
+He turns the rope of the bucket between his fingers. "There's something I'd like to ask you. Would you walk a little way with me? Here on the road, where everybody can see us?" Behind him Drifa sits down on the bench. It has a very good view.
+  * Walk with him along the road
+    then: You go round the well, to his side. He looks at the place where you were standing, and then at the place where you are standing now. "That went much faster than I thought it would," says Toste.
+      "Shall I come along and carry something?" asks Drifa. "No, thank you," you both say. She lies down on the bench with her hands under her head. "Then I'll be here," she says. "Somebody has to guard it."
+      -> effects: people: [id: toste, bond: 6], next: road
+  * Tell him that he may come to the farm again, and that there is hay to turn
+    then: "At the farm?" says Toste. "At the farm," you say. "In through the gate. I'm asking you to." He has to think about it for a moment, to be sure that he heard it right. "I'll bring a rake," he says. "We have rakes." "I'll bring one anyway. I'd like to have something to hold on to."
+      He bows, and walks off towards the beach out of old habit. Then he stops, turns round, and goes up the road past your farm instead. He walks very straight. "He forgot to ask his question," says Drifa. "He'll have to do it over the hay."
+      -> effects: drop: [ta_keep_away], people: [id: toste, bond: 10]
+  * Give him a kind no before he asks, and say goodbye
+    then: "Ah," says Toste. He lets go of the rope. "Thank you for telling me here, and not letting me walk all the way to the bend first." He smiles a little, and it is a real one. "I'm glad I met you. I'm even glad I met the tree."
+      He says goodbye, and then he takes his end of the bench, because it has to be carried anyway. Drifa takes hers. She doesn't make a joke. A bit down the road you see her say something to him, and he nods.
+      -> effects: flags: [ta_kind_no; ta_goodbye; ta_end; ta_hay_done], moral: honor: 2
+  + extra choice: Ask what he and the beach have been talking about   (same result as choice 1)
+    then: "Mostly about you," says Toste. It slips out of him. Drifa puts both hands over her mouth. "And about seaweed," he adds quickly. "It knows a lot about seaweed."
+      You go round the well and stand beside him. "Then I'd like to hear the rest," you say. "Not the bit about the seaweed." He offers you his arm. He offers you the wrong one first, the one that still has a bucket on it.
+  + extra choice: Say that he kept his word, and that you noticed it   (same result as choice 2)
+    then: Toste doesn't answer at once. "I nearly didn't," he says. "There was a hen of yours out on the road. I had to stand there and explain to her that I couldn't take her home." "Next time you may take her home," you say. "Through the gate. And there's hay to turn."
+      He looks at you to see if you mean it. You do. "I'll come tomorrow," says Toste. "With or without a hen."
+
+[step road] pic: p1_2
+You walk in the middle of the road, slowly, past the last of the houses. Two women with a basket say good day. A little later they come past again, from the same side. "They must have forgotten something," says Toste.
+At the old gravestone by the bend he stops. "I wrote that verse about the sun because I thought you were beautiful. I still do. And I'd like to court you. I'd like to come to your gate and ask for you by name, if you'll have me there. If you won't, then this is where I say thank you for the walk."
+This close you can see the little green flecks in his grey eyes. "I'd like to kiss you as well," he says. "But that's another question. You can say yes to one of them and no to the other. I won't be hurt. I'll only be very red."
+  * Say yes to both, and tell him that the gate is open to him again
+    then: "Yes," you say. "And yes. And use the gate." He had got ready for one answer, and now there are three. "Could you say the middle one again?" says Toste. You say it again. He puts his hand against your cheek, as carefully as if it might ring, and then he kisses you.
+      It takes a good while. When you look up, the two women are standing by the bend with their basket. They have stopped pretending. "Good DAY," says one of them, deeply moved. Toste bows to her. He is still holding your hand, and he goes on holding it all the way to your gate. There he stops, and wipes his feet, out on the road.
+      -> effects: flags: [ta_courting; ta_first_kiss; ta_hay_done], drop: [ta_keep_away], did: ta_hay, romance: toste, people: [id: toste, bond: 15]
+  * Say yes to courting and to the gate, but save the kiss
+    then: "Then I'll save mine, too," says Toste. "It'll keep. I've had it since the feast." You hold out your hand, and he takes it, and you walk back the same way. It is a much shorter road than it was.
+      You stop outside your farm. He looks at the gate as other people look at a king's hall. "May I?" he asks. "You may," you say. He opens it, goes in, shuts it after him, and stands there in your yard with his cap in his hand. "Good evening," he says to the hens. "My name is Toste. I've been invited."
+      -> effects: flags: [ta_courting; ta_slow; ta_hay_done], drop: [ta_keep_away], did: ta_hay, romance: toste, people: [id: toste, bond: 12]
+  * Say no to both, and wish him well
+    then: He nods a few times. He is red, just as he said that he would be. "I'm glad I asked," says Toste. "I'd have gone round and round on that beach for the rest of my life." He thanks you for the walk, and he means it.
+      You shake hands by the gravestone. He goes on along the road, and you go home. When you pass the well, Drifa is still lying on the bench. She looks at you, and moves her feet, so that there is room for one more.
+      -> effects: flags: [ta_kind_no; ta_goodbye; ta_end; ta_hay_done], moral: honor: 2
+  + extra choice: Say yes to everything, and kiss him yourself   (same result as choice 1)
+    then: "Yes," you say. "To the courting. To the gate. And to this." You take hold of his tunic with both hands. He has just enough time to say "oh". The cap falls off his head and rolls away down the road, and nobody runs after it.
+      One of the women with the basket picks it up. She holds it out to him. He doesn't see her. She waits for a while, and then she hangs it on the gravestone. You find it there the next morning, on your way to open the gate for him.
+  + extra choice: Say yes, but that you want to go slowly, because being afraid is not quite gone   (same result as choice 2)
+    then: He nods, and he doesn't look hurt. "Then we'll go as slowly as that wants to," says Toste. "I'll always come by the road, and in daylight, and I'll sing so that you can hear who it is." You think about it. "Then you may use the gate," you say.
+      You walk home hand in hand. From the bend you can see your own farm, and your aunt, who is sweeping the same step for the third time. Toste starts to sing, rather loudly. "It's ME!" he sings. "I'm coming by the ROAD!" You laugh so much that you have to stop.
+
+======================================================================
 SCENE ta_hay: The Long Way to the Gate
-adult: True, where: [farm], season: [summer], time: [day], needs: flags: [ta_ladle_done], not_flags: [ta_hay_done; ta_end], min_age: 18, hero: toste_love, start: track
+adult: True, where: [farm], season: [summer], time: [day], needs: flags: [ta_ladle_done], not_flags: [ta_hay_done; ta_end; ta_keep_away], min_age: 18, hero: toste_love, start: track
 People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Gives orders in pairs.; id: kormak, name: Kormak, gender: man, age: 36, role: Wrestler and horse breeder. Speaks as if a crowd is listening.
 
 [step track] pic: p1_2
@@ -109,8 +160,8 @@ He turns to face you. This close you can see the little green flecks in his grey
     then: Toste lets go of the rail and steps aside so the way back to the house is clear. "I'm glad I asked. I know I'd have gone on wondering. Goodbye, and thank you for the walk."
       He closes the gate from the road and lifts the latch once to make sure it holds. A little way down the track he stops to put the hammer safely inside his tunic. Then he takes the turning that leads down to the boats.
       -> effects: flags: [ta_kind_no; ta_goodbye; ta_end; ta_hay_done], moral: honor: 2
-  + extra choice: Take hold of the cord around his neck, and kiss him before he gets to the end of the sentence   (same result as choice 1)
-    then: He's got as far as "and if you". Then he says nothing more for a good while. The little hammer is squeezed between the two of you, and it's going to leave a mark. When you let go of him, he stands there with his eyes shut. "I had some more," says Toste. "I had a whole bit about the wind."
+  + extra choice: Say yes to courting, take hold of his little silver hammer, and kiss him before he has finished asking   (same result as choice 1)
+    then: "Yes," you say. "To both." He's got as far as "and if you". Then he says nothing more for a good while. The little hammer is squeezed between the two of you, and it's going to leave a mark. When you let go of him, he stands there with his eyes shut. "I had some more," says Toste. "I had a whole bit about the wind."
       "Tell me," you say. He opens his eyes. They're quite green. "No," he says. "I think you got the main point." And then he bends down and kisses you back, slowly, the way he does everything that he really cares about. The gate swings open behind him, and the two of you go with it, out into the road.
   + extra choice: Say yes, and that you would like to be allowed to take it slowly   (same result as choice 2)
     then: "Slowly," says Toste. All of him breathes out. "I'm so glad. I'm VERY good at slowly." He takes your hand as if it was something he had carved himself and wasn't quite finished with. It's a rough hand, with a hundred little scars. He tells you where he got some of them from while you walk.

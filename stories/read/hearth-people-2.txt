@@ -27,7 +27,7 @@ topics:
     t: Ask how much silver she still needs
     text: "Eleven pieces," she says at once. "Yesterday it was twelve. I have a hole in the wall that nobody knows about. Except you, now." She looks at you sharply, and then she breathes out. "It feels good to tell somebody. I have counted it alone for six years."
     repeat: False
-    needs: not_flags: [ho_drifa_free]
+    needs: not_flags: [ho_drifa_free; ta_drifa_saddle]
     effects: people: [id: drifa, bond: 10]
   2:
     id: dr2
@@ -35,7 +35,7 @@ topics:
     text: She looks at the silver in your hand and does not take it. "I do not want to be bought free," she says. "I want to buy myself." You think about it. "Then play for me," you say. "I am paying for a whole evening."
       A smile spreads slowly over her face. And then she plays, just for you, until the roof is dancing. "Eight," she says when she is done, and closes her hand around the silver.
     repeat: False
-    needs: silver: 3, heard: [dr1], not_flags: [ho_drifa_free]
+    needs: silver: 3, heard: [dr1], not_flags: [ho_drifa_free; ta_drifa_saddle]
     effects: silver: -3, people: [id: drifa, bond: 20], flags: [ho_drifa_silver], xp: 15
   3:
     id: dr3
@@ -53,6 +53,28 @@ topics:
     needs: flags: [ta_first_bench_done]
     effects: people: [id: drifa, bond: 5; id: toste, bond: 2]
   5:
+    id: dr6
+    t: Ask how much silver she still needs now
+    text: "Six pieces," she says at once. "Kormak's saddle was worth five. He bought it before he had put it down." She holds up six fingers behind her drum, where only you can see them. "I can count them on my HANDS now," says Drifa.
+    repeat: False
+    needs: flags: [ta_drifa_saddle], not_flags: [ho_drifa_free; ho_drifa_silver]
+    effects: people: [id: drifa, bond: 10]
+  6:
+    id: dr7
+    t: Ask how much silver she still needs now
+    text: "Three," says Drifa. She has to say it again. "Three. One night with you, one saddle from Kormak, and six years of small change." She taps three beats on the edge of the drum, and then she puts her hand flat over it, as if she was afraid that it would run away.
+    repeat: False
+    needs: flags: [ta_drifa_saddle; ho_drifa_silver], not_flags: [ho_drifa_free]
+    effects: people: [id: drifa, bond: 10]
+  7:
+    id: dr8
+    t: Pay her 3 silver to play for you
+    text: She looks at the silver in your hand and does not take it. "I do not want to be bought free," she says. "I want to buy myself." "Then play for me," you say. "I am paying for a whole evening."
+      And she plays, just for you, until the roof is dancing. "Three left," she says when she is done, and closes her hand around the silver.
+    repeat: False
+    needs: silver: 3, heard: [dr6], flags: [ta_drifa_saddle], not_flags: [ho_drifa_free; ho_drifa_silver]
+    effects: silver: -3, people: [id: drifa, bond: 20], flags: [ho_drifa_silver], xp: 15
+  8:
     id: dr5
     t: Ask her how it feels to be free
     text: "Tiring," says Drifa. "I have to decide everything myself. Yesterday I stood in front of two cheeses until it got dark." She laughs, and then she looks down at her hands. "I took them both," she says.
