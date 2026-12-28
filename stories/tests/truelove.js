@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),out=process.argv[2];(async()=>{const b=aw
 await p.evaluate(()=>{window.q=x=>document.querySelector(x);window.R=a=>a[Math.floor(Math.random()*a.length)];window.bad=new Set();window.gold={};
 window.chk=()=>{const t=q('#m').innerText,z=t.match(/.{0,50}([{}]|undefined|null|\[object|NaN).{0,40}/);if(z)bad.add((S&&S.id)+': '+z[0]);if(document.documentElement.scrollWidth>innerWidth)bad.add('wide '+(S&&S.id));if(S){const f=(hist[at]||{}).fx,c=!!q('#st canvas');if(c!==(f==='swirl'||f==='glitter'))bad.add('gold wrong '+S.id);if(c)gold[S.id+' '+f]=1}};
 window.play=(only)=>{for(let g=0;g<250&&S;g++){chk();if(q('#x')){q('#x').click();if(only)return}else if(q('#n'))q('#n').click();else{const c=[...document.querySelectorAll('[data-i]')].filter(x=>!/make the promise today|do not want the gift/.test(x.innerText));if(!c.length){bad.add('stuck '+S.id);return}R(c).click()}}};
-window.fresh=(f)=>{H.f=f;suggest();heart='';localStorage.removeItem('wt.world');openTown(HP);q('#t').value='Love';q('#nw').click();play()}});
+window.fresh=(f)=>{H.f=f;suggest();heart='';localStorage.removeItem('wt.world');delete AUTO['wt.world'];openTown(HP);q('#t').value='Love';q('#nw').click();play()}});
 console.log(w,await p.evaluate(()=>{const n={wed:0,night:0,match:0,end:0},who={},yrsEnd=[],t0=Date.now();let runs=0;while(Date.now()-t0<30000){runs++;fresh(['wa','ma'][runs%2]);const V=runs%4;
  for(const f of['ta_first_bench_done','ta_bride_chest_done','ta_engaged','ho_engaged'])flags.add(f);if(V===1)flags.add('ho_leif_home');if(V===2)flags.add('ho_rurik1_done');
  if(runs%5===0){flags.add('ta_wed');flags.add('ta_end');W.spouse='toste';W.wed=W.day;flags.add('ho_spouse_toste');flags.add('ho_married')} /* an old save */

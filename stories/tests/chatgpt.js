@@ -71,7 +71,7 @@ t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>addMore(
  r.push(a0.includes('ts11')&&!a1.includes('ts11')&&!a2.includes('ts11')&&!a2.includes('ts12')&&!a2.includes('ts10'));r.push(!a0.includes('ts42')&&['ts42','ts43','ts44'].every(x=>a1.includes(x))&&!a2.includes('ts43'));
  const N=HP.town.nights.toste.needs;F('ta_undecided');r.push(!ok(N));X('ta_undecided');r.push(ok({...N,path:undefined}));
  r.push(fx('ho_e_cuckoo','a','Answer him').flags.includes('ta_undecided')&&fx('ho_e_cuckoo','a','Ask him what he has').flags.includes('ta_undecided'));
- r.push(!fx('ta_good_door','ring','Lean your forehead').flags.includes('ta_first_kiss'));X('ta_first_kiss');F('ta_kiss_waits');W.spouse='toste';r.push(TT().includes('ts41'));F('ta_first_kiss');r.push(!TT().includes('ts41'));W.spouse='';X('ta_kiss_waits');
+ r.push(!fx('ta_good_door','ring','Lean your forehead').flags.includes('ta_first_kiss'));X('ta_first_kiss');F('ta_kiss_waits');W.spouse='toste';r.push(TT().includes('ts41'));F('ta_first_kiss');r.push(TT().includes('ts41'));X('ta_kiss_waits');r.push(!TT().includes('ts41'));W.spouse='';
  /* 12: the flower only when you kept one; the crack only when there is one */
  const o=ch('ho_e_horse','a','Go up to him').win;X('ta_m_woolflowers');r.push(!/belt/.test(outText(o)));F('ta_m_woolflowers');r.push(/belt/.test(outText(o)));const b=ch('ho_e_race','a',"Ask Toste").win;X('ta_m_boatcrack');r.push(!/dark line/.test(outText(b)));F('ta_m_boatcrack');r.push(/dark line/.test(outText(b)));
  delete W.did.ta_goodbye;F('ta_engaged');F('ta_goodbye');tidyToste();r.push(!flags.has('ta_engaged')&&W.did.ta_goodbye===W.day);

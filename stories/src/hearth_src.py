@@ -355,7 +355,7 @@ Then somebody comes up the path. It is a man with gold in his beard and a big sm
 
 "My old captain," he says to you in a low voice. "Hrafnar."
 
-"We sail west in the summer," says Hrafnar. "Three ships. Silver, wine, monks who cannot fight. I need you in front, as in the old days." He looks around at the hut, the sheep and the sleeping child, and laughs. "Look at you! The man who took the gate at Dorestad! Do you smell of sheep because you like it?" He throws a purse of silver on the ground. "That is only for saying yes."
+"We sail west in the summer," says Hrafnar. "Three ships. Silver, wine, traders who cannot fight. I need you in front, as in the old days." He looks around at the hut, the sheep and the sleeping child, and laughs. "Look at you! The man who took the gate at Dorestad! Do you smell of sheep because you like it?" He throws a purse of silver on the ground. "That is only for saying yes."
 
 Rurik looks at the purse. It is enough to feed Tora for three winters. His hand is shaking.""",
  c("Stand up beside him, and let him decide","do",o("""You do not say anything. You only get up and stand close enough for your shoulders to touch. You feel him breathe in.

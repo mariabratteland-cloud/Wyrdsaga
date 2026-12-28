@@ -40,17 +40,23 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 ## Wanted, so do not report it
 - Cheats override the normal rules and make the game easier. Never suggest weakening them. Only the age and consent rule stands above a cheat.
 - The village has more love and more jokes than a real one would have.
-- A save made in the middle of a scene is from just before the scene.
+- A save made in the middle of a scene is from just before the scene. A scene counts when it is finished: the button Leave (then called "Undo and leave") puts everything back to how it was before it.
+- Things that happen to the hero (news about a child, a big day for a child, a partner who has heard something) have no Leave button. `W.ev` in a save means that one of them is still waiting for an answer, and it comes back after loading.
+- `ho_lover_<id>` is a love that is alive, `ho_night_<id>` is a memory. While `ta_m_friendnow`, `ta_undecided`, `ta_goodbye` or `ta_spring` is set, Toste is nobody's lover (`apart()` in the template). `ta_lovers` makes them sweethearts again.
+- When time passes, two who have not spent a night together yet "wait with nights together" until the player chooses something else, and no child can come.
+- A child who is fostered at twelve is away for a year (`k.back`) and comes home in a scene of its own.
+- If Ubbe has married Alva, their son Thorir is the one who grows up and asks the hero and Toste to be grandparents.
+- When the hero first says no to the golden wind and changes their mind later, they stop growing older on that day (`W.windDay`).
 - Some packs (folktales, everyday, love, manylovers, firstmeetings, tostehunt, tostegrave) are single scenes without the village menu for now, and `tostegrave` is not finished.
 - Nobody dies of old age yet.
 - The game itself counts how old people are and changes ages that are named in a text (Oddveig, Njal, Bergny, Yusuf).
-- Texts with a cradle or `{child…}` disappear by themselves when the first child is two years old. Births come from `preg.js`; `ho_child` is only for a foster child after `ho_winter`.
+- Texts with a cradle or `{child…}` disappear by themselves when the first child is two years old. Pregnancy and the time of a birth come from `preg.js`. The first child with the husband or wife uses the scene `ho_child`; the ordinary menu opens it only for a foster child after `ho_winter`. Other births have a naming scene in `preg.js`.
 - In every invitation at the hero's home, the game first says that all the children are sleeping at Oddveig's or Grelod's. The buttons always say "Say yes to a night together" or "Say yes, and make love", and "Say no, not tonight".
 - Saying no never changes a bond.
 - `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.
 - `extra` can also have `not` (shown only when that flag is not set) and `first` (goes before the text). A choice can ask for `not_flags`. `effects.alt` gives a result another text when its flag is set.
 - The packs folktales, everyday, firstmeetings, love, manylovers and tostehunt are corrected in `src/packs_fix.py`, `src/love_fix.py` and `src/hunt_fix.py`. A choice that makes two people lovers must say so before it is taken.
-- In the single scenes, `min_age`, `state` and `not_flags` are notes for the day the scenes move into the village. Until then the owner can open any scene from the list, to try it. `ask_married` means married to the net maker (id `netmaker`).
+- In the single scenes, `state` and `not_flags` are notes for the day the scenes move into the village. Until then the owner can open any scene from the list, to try it. If `min_age` is higher than the hero's age, the story begins by saying how old the hero is there. A scene for a father or a mother is only open to a hero who fits. `ask_married` means married to the net maker (id `netmaker`).
 - When a love ends, `drop` takes away its flag (`ask_lovers`, `birk_lovers` and so on). A wedding that was put off (`ask_put_off`) comes back in `six_at_the_table`.
 - "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
 - "its own effects" on an extra choice means that only the next step is borrowed.

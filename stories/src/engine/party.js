@@ -1,6 +1,6 @@
 /* companions for the day, and what every folk can do: gift, craft, own path. Texts come from folk_src.py (hearth5.json) and party_src.py (party.json) */
 const PT=@@PARTYDATA@@,FK=HP&&HP.town.folk||{},myFolk=()=>FK[H.folk];
-const comp=()=>W&&W.comp&&W.comp.d===W.day?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
+const comp=()=>W&&W.comp&&W.comp.d===W.day&&!(W.comp.id==='toste'&&tosteAway())?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
 const compBon=k=>along()&&PT.who[along()].stats.includes(k)?2:0;
 /* can this person come into this scene? Not if they are already in it, and never into private moments */
 const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
@@ -8,14 +8,16 @@ const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(
 function together(s){const id=joins(s),X=[];s={...s,steps:{...s.steps},cast:[...s.cast]};
  for(const x of PT.folk)if(x.s===s.id&&x.f.includes(H.folk))X.push([x,{req:{folk:x.f}}]);
  if(id){s.comp=id;s.cast.push(person(id));const k=Array.isArray(s.start)?null:s.start_by?null:s.start,line=PT.who[id].kinds[PT.kind[s.id]];for(const n of k?[k]:Object.keys(s.steps))s.steps[n]={...s.steps[n],text:s.steps[n].text+'\n\n'+line};for(const x of PT.with)if(x.s===s.id&&x.w===id)X.push([x,{with:id}])}
- for(const [x,m] of X){const st=s.steps[x.k],o=st.choices[x.as_];s.steps[x.k]={...st,choices:[{t:x.t,k:o.k,...m,win:{...o.win,mood:undefined,text:x.x}},...st.choices]}}
+ /* x.as_ counts in the choices as they were written, before anything is put in front of them */
+ const orig={};for(const k in s.steps)orig[k]=s.steps[k].choices;
+ for(const [x,m] of X){const st=s.steps[x.k],o=orig[x.k][x.as_];s.steps[x.k]={...st,choices:[{t:x.t,k:o.k,...m,win:{...o.win,mood:undefined,text:x.x}},...st.choices]}}
  return s}
 /* what the companion says after a roll, once when it goes well and once when it does not */
 function cheer(w){const id=along();if(!id||S[w?'yay':'oh'])return'';S[w?'yay':'oh']=1;return'\n\n'+oneOf(PT.who[id][w?'win':'lose'])}
 /* after an outing you know each other better */
 function outing(){const id=S.comp;if(!id||S.paid)return;S.paid=1;W.bond[id]=Math.min(100,(W.bond[id]||0)+3);const f='ho_out_'+id;if(!flags.has(f)){flags.add(f);logIt(`${first(id)} came with you for the first time: ${S.title}.`)}}
 /* asking somebody to come */
-function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id)return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
+function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id||id==='toste'&&tosteAway())return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
 function goodbye(){const id=comp();if(!id)return;const at=W.here||'well';W.comp=null;scene({id:'bye_'+id,title:'Until next time',at,where:['village'],needs:{},cast:[person(id)],start:'a',steps:{a:{text:PT.who[id].bye,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,auto:{},choices:[]}}})}
 /* the gift of the folk: once a day, twice when your own path is walked */
 const pathDone=()=>myFolk()&&flags.has('ho_f2_'+myFolk().k+'_done'),giftLeft=()=>!W||!S||S.talk||!myFolk()||trick('nat20')?0:trick('disir')?99:(pathDone()?2:1)-(W.gift&&W.gift.d===W.day?W.gift.n:0),giftFor=k=>!!myFolk()&&(myFolk().gift[1]==='any'||myFolk().gift[1].includes(k));

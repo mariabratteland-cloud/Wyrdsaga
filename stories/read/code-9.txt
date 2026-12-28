@@ -1,45 +1,106 @@
 WYRDSAGA: STORIES. The game code, file 9 of 9
-81:  fire:{pic:'p4_3',day:false,fx:'fire',text:`Late in the evening, when all the others have fallen asleep where they were sitting, you and Toste make a fire down by the water. It is a clear, quiet night. You share a log, and a blanket, and what is left of the honey cake.
-82: 
-83: "Grandfather," says Toste. He tastes the word. "Grandfather Toste. It sounds like somebody with a bad back."
+22: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return flags.has('ho_wind_declined')?null:HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
+23:  if(!W.kin)W.kin={name:freeName(g.girl?['Sigurd','Ottar','Hallvard','Kjartan']:['Solveig','Asta','Ingrid','Thyra']),day:W.day,i:g.i};
+24:  if(g.own&&!flags.has('ho_tl_match'))return matchScene(g);if(W.kin.wed&&W.day<W.kin.wed+480)return null;return grandScene(g)}
+25: /* the child brings somebody home. Both of them are grown up */
+26: function matchScene(g){const t=person('toste'),kd=h=>({kid:{i:g.i,h}}),sc_=mate(g),wk=sc_.gender==='man'?'builds boats':'weaves sails';
+27:  return tsteps('ho_tl_match','Somebody Behind the Storehouse',[g.c,sc_,t],{
+28:  a:{pic:'p1_1',day:false,fx:'fire',text:`{gk.name} is ${g.c.age} years old now, and has a boat of {gk.his} own. This evening {gk.he} has come home for supper with clean nails. Your aunt notices it before anybody else. "Who is it?" asks Bergny, before {gk.name} has even sat down.
+29: 
+30: It turns out that somebody is standing outside, behind the storehouse, and has been standing there for quite some time. {gs.His} name is {gs.name}. {gs.He} is from the next bay, and {gs.he} ${wk}. {gs.He} has not dared to knock.
+31: 
+32: Toste has become quite silent. He knows all about standing outside a door like that. He gets up, takes the best cup down from the shelf and fills it right to the edge. "Come in," he calls out into the dark. "Mind the goat."
+33: 
+34: {gk.name} looks at you, and {gk.his} ears are bright red. "We want to get married," {gk.he} says.`,choices:[
+35:   to(ch('Get up, and give both of them a hug',`{gs.name} is as stiff as a plank at first. Then {gs.he} lets out {gs.his} breath, and hugs you back so hard that you lose yours. "I thought that you would ask me about silver," {gs.he} says into your shoulder.
+36: 
+37: "We are not that sort of family," says your aunt. "Do you eat fish?" There is a new chair at the table that evening. Nobody has to fetch it. Toste made it last winter, just in case.`,{...kd(8),xp:15}),'wed'),
+38:   to(ch('Ask {gs.name} what {gs.he} likes best about {gk.name}',`{gs.name} thinks about it for so long that {gk.name} begins to look worried. "{gk.He} never pretends," {gs.he} says at last. "When {gk.he} is happy, one can hear it from the harbour. And when {gk.he} is angry, one can hear it from my bay."
+39: 
+40: "Yes," you say, "that is {gk.him}." You move over on the bench, so that there is room for one more.`,{...kd(8),xp:15}),'wed'),
+41:   to(ch('Let Toste ask the questions',`Toste puts down his spoon. He looks at {gs.name} with a very serious face. He has only got one question, he says, but it is an important one. "Do you steal the blanket?"
+42: 
+43: {gs.name} looks at {gk.name}, and then down at the table. "Yes," {gs.he} says honestly. "Good," says Toste, and fills up {gs.his} cup. "Then neither of you will ever sleep too long." He looks at you across the table, and winks.`,{...kd(6),people:[{id:'toste',bond:6}],xp:15}),'wed')]},
+44:  wed:{pic:'p5_2',day:true,text:`They are married in the meadow below the hall, while the grass is still green. The two families race up the hill, and your aunt, who is far too old for it, uses her elbows and wins.
+45: 
+46: In the evening you dance with Toste. One of the guests from the next bay is watching you. "How nice that {gk.name} has a brother and a sister who can dance," he says to Bergny.
+47: 
+48: "That is not {gk.his} brother," says your aunt. The guest looks at Toste's fair braids, and at your smooth face, and counts on his fingers. He gets it wrong, and starts again. "It must be the sea air," he says at last.
+49: 
+50: "It is the soup," says Bergny.`.replace('a brother and a sister',heroW()?'a brother and a sister':'two brothers').replace('That is not {gk.his} brother','Those are not {gk.his} '+(heroW()?'brother and sister':'brothers')),choices:[
+51:   ch('Dance until the lamps burn down',`You dance until the drum breaks, and then you go on without it. Toste sings the tune into your ear, warm and a little crooked. Over by the well stand {gk.name} and {gs.name}, holding hands, and believe that nobody can see them.
+52: 
+53: "Did we look like that?" asks Toste. "You did," you say. "You still do." The two young ones move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{flags:['ho_tl_match'],people:[{id:'toste',bond:8}],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'do'),
+54:   ch('Take {gk.name} aside, and say what you have wanted to say',`You had thought of something long and wise. When you stand there, it is gone. "You were so small," you say. "You could sleep in the bread basket."
+55: 
+56: "I know," says {gk.name}. "You say it every year." Then {gk.he} puts {gk.his} arms around you, and you stand like that until somebody shouts for the bride and the groom. They move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{...kd(12),flags:['ho_tl_match'],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'talk')]}})}
+57: /* the first grandchild, and the evening by the fire. This is where the story ends */
+58: function grandScene(g){const t=person('toste'),s_=mate(g),k=W.kin;k.baby=k.baby||(Math.random()<.5?'girl':'boy');const bn=k.bn=k.bn||freeName(k.baby==='girl'?['Signy','Embla','Runa','Hild']:['Audun','Orm','Torstein','Vidar']),gb={id:'gb',name:bn,gender:k.baby==='girl'?'woman':'man',age:0,being:'baby',fixed:1},m=g.girl?'gk':'gs',f=g.girl?'gs':'gk',gr=heroW()?'grandmother':'grandfather',own=g.own;
+59:  const hold=(o)=>to(o,'fire');
+60:  return tsteps('ho_tl_grand','A Fire by the Water',[g.c,s_,gb,t],{
+61:  a:{pic:'p1_1',day:false,fx:'fire',text:`${own?'':`{gk.name}${g.id==='thorir'?', the son of Alva and Ubbe,':''} has grown up, and has a house by the harbour, and is married to {gs.name}. Last winter {gk.he} came to see you, and turned {gk.his} hat around and around in {gk.his} hands. "The child is going to need somebody to spoil it," {gk.he} said. "And you two were always the ones who had a chair free for me. Will you be the grandparents?" Toste had to go out and talk to the goat for a while. But he nodded all the way to the door.
+62: 
+63: `}Tonight there is a light in the house by the harbour, and nobody in the family is asleep. {${m}.name} is having her first child.
+64: 
+65: You and Toste are sitting on the bench outside the door. He has tuned the fiddle four times. He has asked you eleven times if it usually takes this long. He has walked down to the water and back again so often that there is a path in the grass.
+66: 
+67: "It takes the time it takes," you say, for the eleventh time.
+68: 
+69: And then you hear it. It is a small sound, thin and absolutely furious.
+70: 
+71: The door flies open. {${f}.name} is standing there with {${f}.his} hair straight up. "It is a ${k.baby}!" {${f}.he} shouts. "{gb.He} is angry with everybody!"
+72: 
+73: "Then {gb.he} takes after Bergny," says Toste, and bursts into tears.`,choices:[
+74:   hold(ch('Take the child in your arms',`{${m}.name} is lying in the bed, pale and proud, and holds out a small bundle to you. It weighs almost nothing. It looks at you with one eye, as if it was not quite sure about you yet.
+75: 
+76: "This is your ${gr}," {${m}.name} says to it. "And this is {gb.name}." A tiny hand comes out of the blanket. It finds your finger, and closes around it, and it does not let go for the rest of the evening.`,{xp:20})),
+77:   hold(ch('Let Toste hold {gb.him} first',`He sits down before he dares to take the bundle. He holds it as if it was made of light. "Good evening," he whispers. "I am Toste. I sing a little."
+78: 
+79: Then he sings. It is the one about the troll that cannot find anybody with enough teeth. The child stops crying in the middle of the first verse and listens. "{gb.He} has not got any either," says Toste, quite overcome. "What is {gb.his} name?" "{gb.Name}," says {${m}.name}. He tries it out, very softly, until it fits the tune.`.replace('{gb.Name}',bn),{people:[{id:'toste',bond:15}],xp:20})),
+80:   hold(ch('Ask what the child is going to be called',`"{gb.name}," say {gk.name} and {gs.name} at the same time. They look at each other. It is plain to see that they have quarrelled about it all winter, and that both of them believe that they have won.
+81: 
+82: "{gb.name}," you say to the bundle. It sneezes. Your aunt leans over your shoulder. She has held every single child in this family, and she looks this one over from top to toe. "Good," says Bergny. "That one we will keep."`,{xp:20}))]},
+83:  fire:{pic:'p4_3',day:false,fx:'fire',text:`Late in the evening, when all the others have fallen asleep where they were sitting, you and Toste make a fire down by the water. It is a clear, quiet night. You share a log, and a blanket, and what is left of the honey cake.
 84: 
-85: "Have you got a bad back?" you ask. He moves his shoulders, and listens. "No," he says. He sounds almost disappointed.
+85: "Grandfather," says Toste. He tastes the word. "Grandfather Toste. It sounds like somebody with a bad back."
 86: 
-87: You look at him in the light from the fire. There are the fair braids and the crooked nose, and there is not one line in his face that was not there on the day you were married. He is looking at you in the same way.
+87: "Have you got a bad back?" you ask. He moves his shoulders, and listens. "No," he says. He sounds almost disappointed.
 88: 
-89: "Grelod asked me today what you wash your face with," he says. "And {gk.name} has got a wrinkle. Here." He points between his eyebrows. "I have carried {gk.him} on my shoulders. And now {gk.he} has got a wrinkle, and you have not."
+89: You look at him in the light from the fire. There are the fair braids and the crooked nose, and there is not one line in his face that was not there on the day you were married. He is looking at you in the same way.
 90: 
-91: For a while there is only the sound of the fire. "We are never going to grow old, are we?" you say.
+91: "Grelod asked me today what you wash your face with," he says. "And {gk.name} has got a wrinkle. Here." He points between his eyebrows. "I have carried {gk.him} on my shoulders. And now {gk.he} has got a wrinkle, and you have not."
 92: 
-93: "No," says Toste. "I do not think that we are."`,choices:[
-94:   to(ch('Say that he must learn to walk with a stick, or people will talk',`He gets up at once. He finds a piece of driftwood, bends his back and limps around the fire. "Oh, my knee," he groans. "In my day the herring was much bigger!" He steps on the end of the blanket, and sits down in the water.
-95: 
-96: Then you have to show him how it is really done. You take the other stick. Two people who will never grow old hobble around a fire in the middle of the night, and complain about the young, and each time one of you manages to stop laughing, the other one says "Oh, my knee" again.`,{people:[{id:'toste',bond:20}],xp:30},'do'),'end'),
-97:   to(ch('Ask him if he has ever been sorry that he shared it with you',`"Once," says Toste. Your heart stops. "It was the winter when you wanted to learn to play the fiddle."
-98: 
-99: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
-100:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
-101: 
-102: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
-103:  end:{pic:'p4_3',day:false,text:'',parts:[
-104:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
-105:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
-106: 
-107: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
+93: For a while there is only the sound of the fire. "We are never going to grow old, are we?" you say.
+94: 
+95: "No," says Toste. "I do not think that we are."`,choices:[
+96:   to(ch('Say that he must learn to walk with a stick, or people will talk',`He gets up at once. He finds a piece of driftwood, bends his back and limps around the fire. "Oh, my knee," he groans. "In my day the herring was much bigger!" He steps on the end of the blanket, and sits down in the water.
+97: 
+98: Then you have to show him how it is really done. You take the other stick. Two people who will never grow old hobble around a fire in the middle of the night, and complain about the young, and each time one of you manages to stop laughing, the other one says "Oh, my knee" again.`,{people:[{id:'toste',bond:20}],xp:30},'do'),'end'),
+99:   to(ch('Ask him if he has ever been sorry that he shared it with you',`"Once," says Toste. Your heart stops. "It was the winter when you wanted to learn to play the fiddle."
+100: 
+101: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
+102:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
+103: 
+104: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
+105:  end:{pic:'p4_3',day:false,text:'',parts:[
+106:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
+107:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
 108: 
-109: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
+109: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
 110: 
-111: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
-112:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
-113: 
-114: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
+111: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
+112: 
+113: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
+114:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
 115: 
-116: "Lovely weather," they say to each other.`}],choices:[
-117:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
-118: /* the last page. The player may go on living there if they want to */
-119: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It took ${y} years to live it, and neither of you is one day older.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
-120: /* what people say about two who do not change */
-121: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
-122: 
+116: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
+117: 
+118: "Lovely weather," they say to each other.`}],choices:[
+119:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
+120: /* the last page. The player may go on living there if they want to */
+121: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It is year ${y} in Alder Bay now, and neither of you has grown one day older since the golden wind came to stay.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
+122: /* what people say about two who do not change */
+123: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
+124: 
 
 === END OF FILE code-9.txt

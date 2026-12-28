@@ -5,7 +5,7 @@ const cloud={};let up=true;await cx.exposeFunction('dbx',(a,id,v)=>{if(!up)throw
 await cx.addInitScript(()=>{window.claude={use:async n=>n==='user'?{id:async()=>'me1'}:n==='db'?{collection:()=>({doc:id=>({set:v=>dbx('set',id,v),delete:()=>dbx('del',id)}),get:async()=>({docs:Object.entries(await dbx('all')).map(([id,v])=>({id,exists:true,data:()=>v}))})})}:null}});
 const go=async()=>{await p.goto('file://'+D0+'/index.html');await p.waitForTimeout(700)},T=(ok,t)=>{if(!ok)bad.push(t)},ev=(f,a)=>p.evaluate(f,a),shot=n=>process.argv[3]&&p.screenshot({path:`/tmp/sv_${n}_${w}.png`}),tab=async t=>{if(await p.$(`#rail [data-tab=${t}][aria-pressed=false]`))await p.click(`#rail [data-tab=${t}]`)};
 const start=(F,f,n)=>ev(([F,f,n])=>{H.folk=F;H.f=f;H.name=n;suggest();heart='Men';keep();ADM=0;openTown(HP);document.querySelector('#nw').click();flags.add('ho_start_done');W.day=12;W.food=4;S=null;W.bond.ylva=30;place('harbour')},[F,f,n]);
-await go();T(!await p.$('#ld'),'load button without saves');await start('Hulder','wa','Astrid');
+await go();T(/backup code/.test(await p.textContent('#ld')),'no way to restore without saves');await start('Hulder','wa','Astrid');
 await tab('Save');await shot('empty');await p.fill('#sn','By the boats');await p.click('#sv');T((await p.textContent('#sm')).includes('By the boats'),'no message');T((await p.$$('.sv')).length===1,'one save');
 T(await ev(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#panel').scrollWidth<=document.querySelector('#panel').clientWidth),'wide');
 /* change much, load, all is back */

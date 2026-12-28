@@ -3,7 +3,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 console.log(w,await p.evaluate(()=>{const q=x=>document.querySelector(x),bad=new Set(),cnt={},n=(k,x=1)=>cnt[k]=(cnt[k]||0)+x,rnd=Math.random;
 const txt=(i,t)=>{const z=t.match(/.{0,40}([{}]|undefined|null|\[object|NaN).{0,40}/);if(z)bad.add(i+': '+z[0]);if(document.documentElement.scrollWidth>innerWidth)bad.add(i+' wide')},chk=i=>txt(i,q('#m').innerText);
 const next=()=>{for(let g=0;g<60&&q('#n');g++)q('#n').click()};
-const start=(F='Mortal human',f='wa')=>{H.folk=F;H.f=f;suggest();heart='';localStorage.removeItem('wt.world');openTown(HP);q('#nw').click();flags.add('ho_start_done');S=null;W.day=100;W.food=9;H.silver=50;town();rail()};
+const start=(F='Mortal human',f='wa')=>{H.folk=F;H.f=f;suggest();heart='';localStorage.removeItem('wt.world');delete AUTO['wt.world'];openTown(HP);q('#nw').click();flags.add('ho_start_done');S=null;W.day=100;W.food=9;H.silver=50;town();rail()};
 start();
 /* the rail */
 const T=['Hero','Party','Quests','People','Bag','Lore'];const railRect=q('#rail').getBoundingClientRect();if(railRect.left>1&&innerWidth>640)bad.add('rail not left');if(innerWidth<=640&&Math.abs(railRect.bottom-innerHeight)>1)bad.add('rail not at the bottom '+railRect.bottom);
