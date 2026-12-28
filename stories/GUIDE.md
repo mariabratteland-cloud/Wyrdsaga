@@ -102,3 +102,4 @@ For each finding: number, file, scene id and step, a short exact quote, what is 
 
 ## When you write new scenes
 Use the same JSON format as `src/hearth3.json`. Take ids that are not in use, set every flag that a later scene needs, give each step at least three choices that differ in nature, and give both outcomes of a roll something interesting. Send the file as `.json`.
+- Hair colour: the hero's hair can be chosen (as painted, or ten colours). Children of the hero's own blood inherit it as in real life (hair.js): red is hidden and must come from both parents, three genes make hair darker, grey and white are never inherited, and fair children often get darker around the age of eight. So never write a fixed hair colour for the hero or the hero's children.

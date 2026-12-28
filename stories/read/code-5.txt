@@ -1,4 +1,7 @@
 WYRDSAGA: STORIES. The game code, file 5 of 10
+18: function outing(){const id=S.comp;if(!id||S.paid)return;S.paid=1;W.bond[id]=Math.min(100,(W.bond[id]||0)+3);const f='ho_out_'+id;if(!flags.has(f)){flags.add(f);logIt(`${first(id)} came with you for the first time: ${S.title}.`)}}
+19: /* asking somebody to come */
+20: function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id||id==='toste'&&tosteAway())return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
 21: function goodbye(){const id=comp();if(!id)return;const at=W.here||'well';W.comp=null;scene({id:'bye_'+id,title:'Until next time',at,where:['village'],needs:{},cast:[person(id)],start:'a',steps:{a:{text:PT.who[id].bye,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,auto:{},choices:[]}}})}
 22: /* the gift of the folk: once a day, twice when your own path is walked */
 23: const pathDone=()=>myFolk()&&flags.has('ho_f2_'+myFolk().k+'_done'),giftLeft=()=>!W||!S||S.talk||!myFolk()||trick('nat20')?0:trick('disir')?99:(pathDone()?2:1)-(W.gift&&W.gift.d===W.day?W.gift.n:0),giftFor=k=>!!myFolk()&&(myFolk().gift[1]==='any'||myFolk().gift[1].includes(k));
@@ -131,7 +134,5 @@ WYRDSAGA: STORIES. The game code, file 5 of 10
 52: 
 53: "No?" you say.
 54: 
-55: "I have been sick for weeks, and I said that it was the fish. My belt did not fit, and I said that it had shrunk. And last night I was lying quite still in the dark, and then somebody kicked me. From the inside." She swallows. "I have been stupid. I am going to have a child. We are."`:`${n} is waiting for you by the gate, early in the morning. {partner.He} has flowers in one hand and a sour apple in the other.
-56: 
 
 === END OF FILE code-5.txt

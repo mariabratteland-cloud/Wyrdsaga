@@ -50,7 +50,7 @@ const HEAVY=(x,p,au)=>{const n=first(x.by),me=carrier(x);return mk('fheavy_'+x.b
 /* a child of the hero's own blood shows what it has from the family */
 const ownBlood=k=>!!k.by&&(person(k.by).gender==='woman')!==heroW(),
  newKid=k=>ownBlood(k)&&!k.fs&&k.day!=null&&W.day-k.day>=8&&W.day-k.day<200&&!gone(k),
- kidFirst=(k,i)=>pfText('child_first',i,{child:k.name});
+ kidFirst=(k,i)=>[pfText('child_first',i,{child:k.name}),hairLine(k)].filter(Boolean).join('\n\n');
 function firstDays(){if(PASSING)return null;const i=(W.kids||[]).findIndex(newKid);if(i<0)return weeksLater();const k=W.kids[i],n=first(k.by),p={...person(k.by),id:'partner',real:k.by,name:n,img:pimg(k.by),fixed:1};
  return{...mk('ffirst_'+i,`The First Days with ${k.name}`,[p,person('bergny')],kidFirst(k,i),[
   ch(`Tell ${n} what you have seen`,`${n} does not believe you at first. Then you both sit beside ${k.name} for half the evening, and wait for it to happen again. It does not. "Tomorrow," says ${n}. {partner.He} does not look sorry at all to have to come back and try once more.`,{people:[{id:k.by,bond:6}],xp:15}),

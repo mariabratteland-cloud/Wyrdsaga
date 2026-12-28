@@ -1,4 +1,11 @@
 WYRDSAGA: STORIES. The game code, file 9 of 10
+6:  const s=document.createElement('canvas');s.width=s.height=32;const q=s.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.18,'#ffe08a');gr.addColorStop(.5,'#f0a83055');gr.addColorStop(1,'#f0a83000');q.fillStyle=gr;q.fillRect(0,0,32,32);
+7:  const P_=Array.from({length:sw?280:130},()=>({a:R()*6.28,r:.55+R()*.6,y:R(),x:R(),v:.5+R(),p:R()*6.28,z:3+R()*R()*13})),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0;
+8:  const draw=now=>{if(!c.isConnected)return;t0=t0==null?now:t0;const t=(now-t0)/1000,on=still?1:Math.min(1,t/1.2);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+9:   for(const o of P_){let x,y,z=o.z,a=.45+.55*Math.sin(t*4*o.v+o.p);if(sw){const k=o.a+t*1.9*o.v;y=((o.y-t*.09*o.v)%1+1)%1;const r=o.r*(.24+.2*(1-Math.abs(y-.5)));x=w/2+Math.cos(k)*r*Math.min(w*1.15,h*1.3);y=h*(1.05-y*1.1)+Math.sin(k)*h*.07;const f=(Math.sin(k)+1)/2;z*=.55+f*.75;a*=.45+f*.55}else{x=((o.x+t*.06*o.v)%1.1-.05)*w;y=((o.y+Math.sin(t*.7*o.v+o.p)*.05-t*.012*o.v)%1+1)%1*h}g.globalAlpha=Math.max(0,a)*on;g.drawImage(s,x-z,y-z,z*2,z*2)}
+10:   if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
+12: /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
 13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
 14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
 15: const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
@@ -154,7 +161,7 @@ WYRDSAGA: STORIES. The game code, file 9 of 10
 39:   /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
 40:   if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
 41:   if(n>=270)birth_(x)}}
-42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
+42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};hairInit(k,x.f,x.m);L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
 43:  if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
 44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
 45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
@@ -182,10 +189,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 10
 67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
 68:    }else{
 69:     if(x.kf&&!x.km&&!s.nt&&W.day>x.hk)return peek?'tell':(s.nt=1,{o,text:lifeText(id,'not_told',o),L:[lsay('Say that {o} would want to hear it from {p.him}','"I know," says {n}. {p.He} gets up, brushes {p.his} clothes, and takes a deep breath. "Now," {p.he} says. "Before I get hungry again." You see {p.him} walk away with long steps, straight to {o}.',{people:[{id,bond:5}],xp:10,life:{f:id,k:'km'}},id,o),lsay('Say that {p.he} must take the time {p.he} needs','{n} lets {p.his} shoulders sink. "Thank you," {p.he} says. "Everything goes so fast now, apart from me."',{people:[{id,bond:6}]},id,o)]});
-70:     if(x.kf)for(const[k,m0]of[['heavy',8],['kick',6],['belly',5]])if(mo>=m0){if(s[k])break;return peek?'tell':(s[k]=1,{o,text:lifeText(id,k,o),L:reactTo('good',id,o).slice(0,1)})}}
-71:   }else if(x.m===id){const o=x.f;
-72:    if(x.km&&!s.fk&&(b>=5||along_)&&W.day>=x.km){return peek?'tell':(s.fk=1,(k0=>{x.hk=x.hk||W.day;return{o,text:lifeText(id,'father_by_other',o)+(k0?'\n\nYou do your very best to look surprised.':''),L:reactTo('good',id,o)}})(x.hk))}
-73:    if(!x.km&&x.hk&&!s.dn&&W.day>x.hk&&lmon(x)>=2)return peek?'':(s.dn=1,{o,text:lifeText(id,'does_not_know',o),L:[lsay('Say nothing. It is not your news','You talk about the weather. You talk about it for much longer than the weather deserves. "You are strange today," says {n}.',{xp:10},id,o),lsay('Ask when he last took a proper look at {o}','"What do you mean?" says {n}. You only look at {p.him}. It takes a while. You can see it travel through {p.his} whole head, from one side to the other. Then {p.he} drops what {p.he} is holding, and runs.',{xp:10,people:[{id,bond:5},{id:o,bond:-3}],life:{f:o,k:'km'}},id,o)]})}}
-74:  const N=L.n[id]||[];if(!N.length)return peek?'':null;if(peek)return'tell';const x=N.shift(),o=x.o;if(!N.length)delete L.n[id];if(!/wed|newborn/.test(x.t)&&L.n[o])L.n[o]=L.n[o].filter(y=>!(y.t===x.t&&y.o===id));
 
 === END OF FILE code-9.txt

@@ -1,7 +1,7 @@
 /* the hero on the stage, with a face that follows the text. Works for every hero with drawings in img/mood/hero_<folk>_<wa|wb|ma|mb>.webp: one sheet with all eight faces (an artifact holds at most 512 files), #feeling picks the face in template.html's CSS */
 const pre0=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[1],drawn=(f,p)=>MOODS['hero_'+pre0(f)+'_'+p]||null;
-const portrait=(f,p,g)=>{const L=drawn(f,p);return L&&L.length===8?`img/mood/hero_${pre0(f)}_${p}.webp#${L.includes(g)?g:'calm'}`:`img/av/${pre0(f)}_${p}.webp`};
-const face=g=>portrait(H.folk,H.f,g||'calm'),alive=()=>/img\/mood\//.test(face());
+const portrait=(f,p,g,h,one)=>{const L=drawn(f,p);return L&&L.length===8?h&&HAIRS[h]&&HLOOK[pre0(f)+'_'+p]?dress(`img/mood/hero_${pre0(f)}_${p}.webp`,h+(one?'t':''),one?'':'#'+(L.includes(g)?g:'calm')):`img/mood/hero_${pre0(f)}_${p}.webp#${L.includes(g)?g:'calm'}`:`img/av/${pre0(f)}_${p}.webp`};
+const face=g=>portrait(H.folk,H.f,g||'calm',H.hair),alive=()=>(drawn(H.folk,H.f)||[]).length===8;
 /* what the hero feels: only from sentences about "you", outside the quotes */
 const YOU=[['happy',/\byou (?:\w+ ){0,3}(?:laugh|laughing|smile|cheer|dance|grin|sing)\b|\byou (?:have never|are|feel|were)(?: \w+){0,2} (?:happy|glad|proud|pleased|rested|married)\b|\bboth of you (?:laugh|smile)|\byou .{0,40}and he laughs too\b/i],
 ['afraid',/\byou (?:are|feel|get|were)(?: \w+)? (?:afraid|frightened|scared|nervous|cold all)\b|\byou (?:\w+ )?(?:scream|hide|run for|freeze|hold your breath|cannot see the land)\b|\byour (?:heart (?:beats|hammers|pounds)|knees (?:shake|tremble|knock)|legs shake|hands (?:are )?shak)|\bteeth in your\b|past your face\b/i],

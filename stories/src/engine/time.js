@@ -8,7 +8,7 @@ const dur=n=>{const f=(x,w)=>{x=Math.max(1,Math.round(x));return x===1?'one '+w:
 const MET={tora:'ho_rurik1_done',leif:'ho_leif_home'},yrs=id=>{if(MET[id]){if(!flags.has(MET[id]))return 0;W.met=W.met||{};return Math.floor((W.day-(W.met[id]=W.met[id]||W.day))/YEAR)}return Math.floor((W.day-1)/YEAR)};
 const aged=p=>{if(!p||!W||!W.day||typeof p.age!=='number')return p;const y=yrs(p.id);if(!y)return p;const a=p.age+y;return{...p,age:a,pic:p.id==='tora'&&a>=15?'a4_3':p.id==='leif'&&a>=15?'a5_3':p.pic}};
 /* old saves counted one night as a month */
-function calendar(){if(!W.cal){for(const x of pregs()){const m=Math.min(9,W.day-x.day);x.day=W.day-m*30;for(const k of['know','told'])if(x[k])x[k]=Math.min(x[k],W.day)}for(const k of W.kids||[])if(k.day==null)k.day=W.born||W.day;W.cal=1}W.season=seasonOf();W.log=W.log||[];W.arc=W.arc||{};(W.kids||[]).forEach(kidInit)}
+function calendar(){if(!W.cal){for(const x of pregs()){const m=Math.min(9,W.day-x.day);x.day=W.day-m*30;for(const k of['know','told'])if(x[k])x[k]=Math.min(x[k],W.day)}for(const k of W.kids||[])if(k.day==null)k.day=W.born||W.day;W.cal=1}W.season=seasonOf();W.log=W.log||[];W.arc=W.arc||{};(W.kids||[]).forEach(k=>{kidInit(k);hairInit(k,k.by&&'hero',k.by)});for(const k of lives().k)hairInit(k,k.f,k.m)}
 const logIt=t=>{W.log=W.log||[];W.log.push({d:W.day,t})},when=d=>`${SEAS[Math.floor(yday(d)/90)]}, year ${yearNo(d)}`;
 /* the next piece in the pile, so that the same words come back as late as possible */
 const pick=(key,L)=>{const o=W.pk||(W.pk={});if(o[key]==null)o[key]=Math.floor(Math.random()*L.length);return L[o[key]=(o[key]+1)%L.length]};
@@ -16,7 +16,7 @@ const pick=(key,L)=>{const o=W.pk||(W.pk={});if(o[key]==null)o[key]=Math.floor(M
 const TRAITS=['bold','kind','clever','funny','stubborn','quiet'],INBORN={ylva:['bold','stubborn'],rurik:['kind','quiet'],toste:['funny','quiet'],alva:['funny','bold'],yusuf:['kind','funny'],vigdis:['clever','bold'],aslak:['funny','clever']};
 function kidInit(k){if(k.t)return;k.day=k.day==null?W.day:k.day;k.t={};const a=(INBORN[k.by]||TRAITS).concat(H.cls==='Skald'?'funny':TRAITS[Math.floor(Math.random()*6)]);k.t[a[Math.floor(Math.random()*a.length)]]=2;k.h=60;k.o=60;k.m={}}
 const kage=k=>Math.floor((W.day-k.day)/YEAR),kmon=k=>Math.floor((W.day-k.day)/30),top2=k=>Object.keys(k.t).sort((a,b)=>k.t[b]-k.t[a]).slice(0,2),kidPic=k=>{const g=k.gender==='girl',i=W.kids.filter(x=>x.gender===k.gender).indexOf(k)%2,a=kage(k);return a<2?null:a<15?(g?['a8_2','a8_4']:['a8_3','a8_1'])[i]:(g?['a1_4','a4_3']:['a9_2','a5_3'])[i]};
-const kidCast=(k,i)=>{const a=kage(k);return{id:'kid'+i,name:k.name,gender:k.gender==='girl'?'woman':'man',being:a<2?'baby':'human',age:a,pic:kidPic(k),fixed:1}};
+const kidCast=(k,i)=>{const a=kage(k);return{id:'kid'+i,name:k.name,gender:k.gender==='girl'?'woman':'man',being:a<2?'baby':'human',age:a,pic:kidPic(k),kid:k,fixed:1}};
 const kidAge=k=>{const m=kmon(k);return m<1?'newborn':m<24?`${m} month${m>1?'s':''} old`:`${kage(k)} years old`};
 const close=v=>v>=80?2:v>=45?1:0,kidSays=k=>kage(k)<1?'Too small to be anything but hungry':`${top2(k).join(' and ').replace(/^./,x=>x.toUpperCase())}. ${['Keeps a little distance from you','Fond of you','Would follow you anywhere'][close(k.h)]}`;
 const small=()=>(W.kids||[]).find(k=>kage(k)<2);
