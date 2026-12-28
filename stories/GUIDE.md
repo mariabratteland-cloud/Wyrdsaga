@@ -51,6 +51,10 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - "but with: …" on an extra choice means that its own effects are used in place of the ones it borrows.
 - "its own effects" on an extra choice means that only the next step is borrowed.
 - If the hero asks Toste to keep away from the farm (`ta_keep_away`), he does not come there, and he asks his question by the well instead (`ta_ask`). Only the hero can open the gate again.
+- After the cuckoo in spring the two may be sweethearts (`ta_lovers`), friends (`ta_m_friendnow`) or not decided (`ta_undecided`). When they are friends or not decided, nothing romantic comes up. The hero decides later by talking to Toste (ts42 to ts44).
+- At the wedding the kiss can wait (`ta_kiss_waits`). They still marry, the golden wind still comes, and the hero chooses the moment later (ts41).
+- A choice that leads to a night together says so in its label. A no never changes the bond.
+- The boy in "There Are No Peas Left" and "The Little Boats" is Tjorvi, not Leif, because Leif may not have been met yet.
 - Alva's offer is lost when the seven days are over. That is meant to be strict.
 - Bergny hides far too many hams. That is the joke.
 - Thorgils (49) is new in the village.

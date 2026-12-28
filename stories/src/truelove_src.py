@@ -35,7 +35,10 @@ It is your first kiss as a married couple. He tastes of honey cake. He must have
 "KISS!" shouts Oddveig. "I am an old woman, I cannot stand here all day!" So the long thing has to wait. Toste bends down, and stops just in front of your mouth, to be sure that you want it, too. You do. It is your first kiss as a married couple.""","swirl",flags=["ta_first_kiss"],romance="toste",people=b(8)),
  c("Wait, and let him find the courage by himself","exp","""He looks at the ring. He looks at you. You can see that he is counting to three, and that he has to start again. "May I?" asks Toste. He has kissed you with his eyes the whole day, and still he asks. You nod.
 
-It is your first kiss as a married couple. It is a little crooked, because of the nose. You would not have had it any other way.""","swirl",flags=["ta_first_kiss"],romance="toste",people=b(10))]}
+It is your first kiss as a married couple. It is a little crooked, because of the nose. You would not have had it any other way.""","swirl",flags=["ta_first_kiss"],romance="toste",people=b(10)),
+ c("Lean your forehead against his, and save the kiss until you are alone","talk","""You put your hands on both sides of his face, and lean your forehead against his. "The other one is ours," you whisper. "We shall have it when nobody is counting." Toste breathes out. "I would like that," he whispers back. "I did not know how to say it to forty people."
+
+"Is that ALL?" shouts Oddveig. "That is all YOU are getting," says Bergny, and she sounds very proud. You stay like that, with your eyes shut, nose to crooked nose. It is quite quiet in there.""","swirl",flags=["ta_kiss_waits"],romance="toste",people=b(10))]}
 S['swirl']={"text":"The wind comes back, and goes around the two of you.","pic":"p1_1","parts":[
  {"text":"""And then the wind comes back.
 

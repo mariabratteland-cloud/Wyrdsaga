@@ -7,7 +7,7 @@ People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest wom
 
 [step a] pic: p1_2, day: True
 There are eleven people standing in a line in front of the ash tree by the well. None of them has a bucket. The first one is Njal. He takes off his cap, lays one hand on the trunk and says, "I am sorry that I told my brother-in-law the net was new."
-He waits a little. He nods, puts his cap back on and walks away with a much lighter step. The next one moves up.
+He waits a little. He nods, puts his cap back on and steps aside with a much lighter face. The next one moves up.
 "It has been like this since sunrise," whispers Oddveig, so loudly that the whole line turns round. "People heard that a man had apologised to it. And somebody said that the tree answered him. Now they are all doing it." She looks at you sideways. "Everybody has got something they never said sorry for."
 (extra)
   1: flag: ta_gossip, text: Somebody has laid a cushion against the trunk, just at the height of a tall man's forehead. "In case he comes back," says Oddveig.
@@ -53,7 +53,7 @@ You can hear it before you have opened the door. The whole hall is singing the s
   * Say that you do not like being sung about when you are not there   (tone: honest)
     then: It gets very quiet, and it stays that way. "No," says Alva after a bit. "I would not have liked it, either." She has gone red. She takes the biggest man at the nearest table by the ear, because it was he who made the verse about the soup.
       "We thought that you KNEW," he says to the table. "Knew what?" you ask. "That everybody..." He makes a large, helpless movement with both hands, from your boots to your hair. "That everybody looks." You had not known it. Not like that. Drifa pours you a cup. "Now we will sing it about Kormak," she says. "He will love it."
-      -> effects: people: [id: alva, bond: 8; id: drifa, bond: 6], xp: 15, flags: [ho_e_song_done], log: A song about a person who walks through a door got loose in the hall.
+      -> effects: flags: [ta_m_songtold; ho_e_song_done], alt: flag: ho_e_admired_done, from: That everybody looks, text: "We thought that it was only FUNNY," he says to the table. "It is about how people look at you." "I know that they look," you say. "Oddveig told me. I would still like to be asked." He nods until his hair falls into his soup. Drifa pours you a cup. "Now we will sing it about Kormak," she says. "He will love it.", people: [id: alva, bond: 8; id: drifa, bond: 6], xp: 15, log: A song about a person who walks through a door got loose in the hall.
   * Ask who has written it, and whether they would like to be paid   (tone: kind)
     then: The big man at the end of the table puts up a finger. He looks as if he expects to be hanged. "It is mine," he says. "I carry barrels." He has never made a song before. He says that it just came, while he was thinking about the feast, and that it was so nice to have something in his head.
       You give him a silver piece in front of everybody. He holds it in his palm and looks at it. "For a SONG?" he says. "That is what they cost," says Drifa. She has already moved over on the players' bench. "Can you do one about a dead man?" she asks him. He can. He can do three.
@@ -76,9 +76,13 @@ People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest wom
 You have come to fetch water. That is all. But a man has taken your bucket and filled it. Another one has carried it three steps, and a third one is holding the rope, although there is nothing on it. Hroar the smith has walked straight past the well, with his face turned towards you, and into a cow.
 "Is it a holiday?" you ask. Oddveig puts down her chisel. She looks at Grelod. Grelod looks at her. "It is not possible," says Grelod. "I am afraid that it is," says Oddveig. "Child. Have you never WONDERED?"
 "Wondered about what?" you ask. Oddveig pats the stone beside her. "Sit down," she says. "Somebody ought to have told you this when you were seventeen. You are the best-looking person between here and the fjord. People have been walking into things because of you for years."
+(extra)
+  1:
+    flag: ta_m_songtold
+    text: "They said something like that in the hall," you say. "That everybody looks." "LOOKS," says Oddveig. "That is what one does at a boat."
   * Laugh, because it must be a joke   (tone: funny)
     then: You laugh. You are the only one. "It is not," says Grelod. "I had a man at my stall yesterday who paid for the same turnip twice." You look round. Four people are suddenly very busy with their shoes. The smith is saying sorry to the cow.
-      "But nobody has ever SAID anything," you say. "No," says Oddveig. "They thought that you knew, and they thought that you were too proud to talk about it. And you thought that nobody liked you." It becomes quite quiet. You have to sit there for a while with that. The water tastes just the same as before. Everything else has moved a little.
+      "I thought that they were only being kind," you say. "Kind?" says Oddveig. "Look at how they carry MY bucket." Nobody has ever carried her bucket. "They thought that you knew, and that you were too proud to talk about it. And you thought that it was nothing." It becomes quite quiet. You have to sit there for a while with that. The water tastes just the same as before. Everything else has moved a little.
       -> effects: people: [id: oddveig, bond: 8; id: grelod, bond: 6], xp: 15, flags: [ho_e_admired_done], log: Oddveig told you what everybody else in the village has known for years.
   * Say that you thought they were staring because something was wrong with you   (tone: honest)
     then: It slips out before you can stop it. Grelod's face changes. "Oh, no," she says. Oddveig takes your hand in both of hers. They are dry and hard as bark. "I ought to have said it," she says. "I sit here every single day. I say everything else."
@@ -94,7 +98,7 @@ You have come to fetch water. That is all. But a man has taken your bucket and f
       -> effects: food: 2, silver: -1, people: [id: oddveig, bond: 8; id: grelod, bond: 4], xp: 15, flags: [ho_e_admired_done], log: Oddveig told you what everybody else in the village has known for years.
   * Say that you would rather be known for something you have done   (tone: kind)
     then: Oddveig nods slowly. "That is a good answer," she says. "It is also the only one that lasts. I was pretty myself, for about a week. It rained most of it." She takes up her chisel. "What do you want it to be, then? I can carve it for you. When the time comes."
-      You think about it while you fill the bucket yourself. You carry it yourself, too, past three outstretched hands, and it is just as heavy as it ought to be. "I do not know yet," you call back. "Good!" shouts Oddveig. "Then I will leave the space open!" Behind you somebody walks into the ash tree. You do not turn round. You only smile a bit.
+      You pour the water out over the roots of the ash tree, and think about it while you fill the bucket again yourself. You carry it yourself, too, past three outstretched hands, and it is just as heavy as it ought to be. "I do not know yet," you call back. "Good!" shouts Oddveig. "Then I will leave the space open!" Behind you somebody walks into the ash tree. You do not turn round. You only smile a bit.
       -> effects: moral: honor: 1, people: [id: oddveig, bond: 12], xp: 15, flags: [ho_e_admired_done], log: Oddveig told you what everybody else in the village has known for years.
 
 ======================================================================
@@ -123,14 +127,14 @@ Up on the ridge, between the birches, a thin wolf is standing. It is not doing a
       "It is quite nice down here!" you call up. Toste looks as if he is going to be sick. Then he puts down the spade and climbs down to you. It takes him a while. You sit there side by side with your backs against the oak, and share an apple. "It was bigger," says Toste at last. "Yes," you say. Then you get up, and let them fill it.
       -> effects: moral: courage: 1, people: [id: toste, bond: 12; id: bergny, bond: -1], xp: 15, flags: [ho_e_pit_done]
   * Put the food from your bag out for the wolf   (tone: kind)
-    then: You go up along the ridge with bread and the fat from the ham, and lay it on a stone. The wolf has moved back between the trees. You can see its ribs. "It ate one of my SHEEP," says Bergny. "Nearly," says Grima. "It was nearly a sheep."
+    then: You go up along the ridge with bread and the fat from the ham, and lay it on a stone. The wolf has moved back between the trees. You can see its ribs. "It nearly ate one of my SHEEP," says Bergny. "Nobody gets fat on nearly," says Grima.
       Toste has come after you. He stops beside you, not too close to the stone. "I roared at it," he says. "It was only hungry." It comes when you have gone back to the pit. It eats with one eye on you, and then it trots over the hill to the other side, where there are deer. "It limps," says Grima. "Next time I will bring something for the leg." She means it.
       -> effects: food: -1, people: [id: toste, bond: 8; id: grima, bond: 10], xp: 15, flags: [ho_e_pit_done]
   * Tell everybody the story, and make the wolves bigger every time   (tone: funny)
     then: In the first version there are two of them. By midday there are seven, and one is white, and can talk. "What did it say?" asks a boy with a spade. "It asked if I had tried the porridge at my aunt's," you say. Bergny throws a lump of earth at you.
       Toste has sat down on the edge. He is laughing. You can see it getting easier for him with every wolf. "And then HE came," you say, "with a fire in each hand, twelve feet tall, and sang so badly that they left the country." Everybody turns to look at him. He gets up and bows, and he does not look at the hole again. He has got something better to look at.
       -> effects: renown: 2, people: [id: toste, bond: 10; id: bergny, bond: 4], xp: 15, flags: [ho_e_pit_done]
-  * Ask Toste what he would have done if he had not heard the bell   (tone: honest)
+  * Ask Toste what would have happened if he had walked on past the pit   (tone: honest)
     then: He could have said something nice. You can see him think about it. "I would have gone home," says Toste. "I would have had some soup. And in the morning they would have come and told me." He is holding on to the spade so hard that it creaks. "That is the thing I cannot get rid of."
       "I have thought about it, too," you say. You have not told anybody that. For a while you only stand there beside each other, two people who are afraid of the same soup. Then you take a shovel of earth, and he takes one. You talk the whole time, about the worst things, quite calmly, and the hole gets smaller and smaller.
       -> effects: people: [id: toste, bond: 14], xp: 15, flags: [ho_e_pit_done]

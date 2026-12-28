@@ -59,4 +59,23 @@ t=await ev(()=>{const r=[],q=x=>document.querySelector(x),A=P.find(x=>x.pack==='
  const w=sc('ta_ladle').steps.pea.choices[1].win;flags.delete('ho_drifa_free');r.push(/good deal nearer/.test(outText(w)));flags.add('ho_drifa_free');r.push(!/good deal nearer/.test(outText(w))&&/drum that nobody/.test(outText(w)));flags.delete('ho_drifa_free');
  const D=()=>topics('drifa','hall').map(x=>x.id);H.silver=9;W.heard=W.heard.filter(x=>!/^dr/.test(x));flags.delete('ta_drifa_saddle');flags.delete('ho_drifa_silver');r.push(D().includes('dr1')&&!D().includes('dr6'));flags.add('ta_drifa_saddle');r.push(!D().includes('dr1')&&D().includes('dr6')&&!D().includes('dr8'));W.heard.push('dr6');r.push(D().includes('dr8')&&!D().includes('dr2'));flags.add('ho_drifa_silver');r.push(D().includes('dr7')&&!D().includes('dr8'));return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
 T(!t.length,'report 6: '+t);
+t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),sc=i=>addMore(P.flatMap(p=>p.scenes).concat(HP.scenes).find(s=>s.id===i)),ch=(i,k,t)=>sc(i).steps[k].choices.find(c=>c.t.startsWith(t)),fx=(i,k,t,w='win')=>ch(i,k,t)[w].effects,all_=/undefined/;
+ const keep=[...flags],bond={...W.bond},sp=W.spouse;W.spouse='';['ta_goodbye','ta_spring','ta_m_friendnow','ta_undecided','ho_married','ho_spouse_toste','ta_wed','ta_wedding','ta_engaged','ho_engaged'].forEach(X);
+ /* 0: still asked to keep away: the farm step is the beach, and only the invitation opens the gate */
+ F('ta_keep_away');S=sc('ta_two_packs');hist=[];step('farm');r.push(/on an upturned boat/.test(all())&&S.steps.farm.alt[0].choices.map(c=>!!(c.win.effects.drop||[]).length).join()==='true,false,false');X('ta_keep_away');hist=[];step('farm');r.push(/opens the barn door/.test(all()));
+ r.push(/make love/.test(ch('ho_e_goats','a','Climb up').t)&&/make love/.test(ch('ta_verse','fire','Say that you love him too').t)&&/kiss him/.test(ch('ho_e_cuckoo','a','Say yes to a walk').t));
+ r.push(['Ask him to stay','Ask to meet','Say a kind'].every(t=>(fx('ta_good_door','outside',t).drop||[]).includes('ta_engaged')));
+ r.push(!fx('ta_verse','fire','Ask for a little time').people&&!fx('ta_verse','lamp','Say no to the kiss').people&&!fx('ho_e_cuckoo','a','Say goodbye').people);
+ /* 5: friends or undecided: nothing romantic */
+ const TT=()=>topics('toste','hall').map(x=>x.id);W.heard=W.heard.filter(x=>!/^ts/.test(x));F('ta_first_kiss');F('ta_end');F('ta_ash_tree_done');W.bond.toste=60;const a0=TT();F('ta_undecided');const a1=TT();X('ta_undecided');F('ta_m_friendnow');const a2=TT();X('ta_m_friendnow');
+ r.push(a0.includes('ts11')&&!a1.includes('ts11')&&!a2.includes('ts11')&&!a2.includes('ts12')&&!a2.includes('ts10'));r.push(!a0.includes('ts42')&&['ts42','ts43','ts44'].every(x=>a1.includes(x))&&!a2.includes('ts43'));
+ const N=HP.town.nights.toste.needs;F('ta_undecided');r.push(!ok(N));X('ta_undecided');r.push(ok({...N,path:undefined}));
+ r.push(fx('ho_e_cuckoo','a','Answer him').flags.includes('ta_undecided')&&fx('ho_e_cuckoo','a','Ask him what he has').flags.includes('ta_undecided'));
+ r.push(!fx('ta_good_door','ring','Lean your forehead').flags.includes('ta_first_kiss'));X('ta_first_kiss');F('ta_kiss_waits');W.spouse='toste';r.push(TT().includes('ts41'));F('ta_first_kiss');r.push(!TT().includes('ts41'));W.spouse='';X('ta_kiss_waits');
+ /* 12: the flower only when you kept one; the crack only when there is one */
+ const o=ch('ho_e_horse','a','Go up to him').win;X('ta_m_woolflowers');r.push(!/belt/.test(outText(o)));F('ta_m_woolflowers');r.push(/belt/.test(outText(o)));const b=ch('ho_e_race','a',"Ask Toste").win;X('ta_m_boatcrack');r.push(!/dark line/.test(outText(b)));F('ta_m_boatcrack');r.push(/dark line/.test(outText(b)));
+ delete W.did.ta_goodbye;F('ta_engaged');F('ta_goodbye');tidyToste();r.push(!flags.has('ta_engaged')&&W.did.ta_goodbye===W.day);
+ r.push(!/Leif/.test(JSON.stringify([sc('ho_e_peas'),sc('ho_e_race')])));r.push(fx('ta_cap','road','Ask him to come in').flags.includes('ta_logs'));
+ flags.clear();keep.forEach(F);W.bond=bond;W.spouse=sp;delete W.did.ta_goodbye;S=null;return r.map((x,i)=>x?'':i).filter(x=>x!=='')});
+T(!t.length,'report 7: '+t);
 await p.screenshot({path:`/tmp/cg_${w}.png`});console.log(w,'bad',JSON.stringify(bad))}));await b.close()})();
