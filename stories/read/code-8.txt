@@ -93,12 +93,12 @@ WYRDSAGA: STORIES. The game code, file 8 of 11
 179: function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
 180:  if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
 181:  PASSING=true;const nw=news();PASSING=false;if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
-182:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
+182:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
 183:  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
 184:  const late=tooLate();if(late)return{tip:late};
 185:  if(moonIn()===0&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end)))return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
 186:  return null}
-187: function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());const c={d0:W.day,s0:W.season};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}if(st&&n-i>=7)W.left=n-i;if(st&&st.nx&&st.nx.ev)W.ev=1;
+187: function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.part=W.late=0;const c={d0:W.day,s0:W.season};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}if(st&&n-i>=7)W.left=n-i;if(st&&st.nx&&st.nx.ev)W.ev=1;
 188:  W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';if(!(st&&st.nx&&st.nx.id==='ho_winter'))W.part=0;
 189:  const F=W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
 190:  if(F==='family'){for(const k of W.kids||[])k.h=Math.min(100,k.h+Math.min(15,Math.round(i/40)));if(W.spouse)W.bond[W.spouse]=Math.min(100,(W.bond[W.spouse]||0)+Math.min(10,Math.round(i/30)))}else if(i>=150)for(const k of W.kids||[])k.h=Math.max(0,k.h-Math.min(12,Math.round(i/60)));

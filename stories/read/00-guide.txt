@@ -44,6 +44,7 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Cheats override the normal rules and make the game easier. Never suggest weakening them. Only the age and consent rule stands above a cheat.
 - The village has more love and more jokes than a real one would have.
 - The story saves itself after every long rest. Every journey (`W.jid`) has its own folder with the hero's picture; a folder shows the five newest saves, the newest first, and the rest under "Older saves". Saves the player made are never removed automatically.
+- A day has a morning (`W.part` 0), an afternoon (1), an evening (2) and a night (2 with `W.late` 1). Time only moves when the player waits at the camp, has a party or rests. What needs the evening also works at night. Children sleep at night. A party always ends with a long rest.
 - A save made in the middle of a scene is from just before the scene. A scene counts when it is finished: the button Leave (then called "Undo and leave") puts everything back to how it was before it.
 - Things that happen to the hero (news about a child, a big day for a child, a partner who has heard something) have no Leave button. `W.ev` in a save means that one of them is still waiting for an answer, and it comes back after loading.
 - `ho_lover_<id>` is a love that is alive, `ho_night_<id>` is a memory. While `ta_m_friendnow`, `ta_undecided`, `ta_goodbye` or `ta_spring` is set, Toste is nobody's lover (`apart()` in the template). `ta_lovers` makes them sweethearts again.

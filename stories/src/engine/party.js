@@ -17,7 +17,7 @@ function cheer(w){const id=along();if(!id||S[w?'yay':'oh'])return'';S[w?'yay':'o
 /* after an outing you know each other better */
 function outing(){const id=S.comp;if(!id||S.paid)return;S.paid=1;W.bond[id]=Math.min(100,(W.bond[id]||0)+3);const f='ho_out_'+id;if(!flags.has(f)){flags.add(f);logIt(`${first(id)} came with you for the first time: ${S.title}.`)}}
 /* asking somebody to come */
-function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id||id==='toste'&&tosteAway())return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
+function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id||id==='toste'&&tosteAway())return[];const n=first(id);return[{t:`Ask ${n} to come along ${isNight()?'tonight':W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
 function goodbye(){const id=comp();if(!id)return;const at=W.here||'well';W.comp=null;scene({id:'bye_'+id,title:'Until next time',at,where:['village'],needs:{},cast:[person(id)],start:'a',steps:{a:{text:PT.who[id].bye,pic:HP.town.places.find(p=>p[0]===at)[2],day:W.part!==2,auto:{},choices:[]}}})}
 /* the gift of the folk: once a day, twice when your own path is walked */
 const pathDone=()=>myFolk()&&flags.has('ho_f2_'+myFolk().k+'_done'),giftLeft=()=>!W||!S||S.talk||!myFolk()||trick('nat20')?0:trick('disir')?99:(pathDone()?2:1)-(W.gift&&W.gift.d===W.day?W.gift.n:0),giftFor=k=>!!myFolk()&&(myFolk().gift[1]==='any'||myFolk().gift[1].includes(k));
