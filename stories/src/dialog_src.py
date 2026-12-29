@@ -6,6 +6,7 @@ except ImportError: FIX=[]
 TOWN={}
 for f in ['hearth.json']+[f'hearth{n}.json' for n in range(2,10)]: TOWN.update({k:v['p'] for k,v in json.load(open(f)).get('town',{}).get('talks',{}).items()} if f=='hearth.json' else {k:v['p'] for k,v in json.load(open(f)).get('talks',{}).items()})
 WOMAN={'sign','denies','tells_you','tells_friend','not_told'};MAN={'told_glad','told_afraid','guesses','father_by_other','does_not_know'};BOTH={'belly','kick','heavy','birth','after'}
+HELPS={'hallgerd':[5,6,1,7],'groa':[2,6,7,5],'oddveig':[4,5,7,6],'bergny':[1,4,7,7]}   # the month of the pregnancy each text fits from
 LIFE={'in_love','courting','hooked','wed','quarrel','over','newborn'}
 greet,topics,ids={},{},set()
 for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',x)[0])):
@@ -32,7 +33,10 @@ for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',
             for t in X:
                 bad=[p for p in re.findall(r'\{([^}]*)\}',t) if p not in('o','child','o.he','o.him','o.his','o.He','o.Him','o.His')];assert not bad,(who,k,bad)
                 if '{child}' in t: assert k in('newborn','after'),(who,k)
-        life[who]=L
+        if v.get('helps'):
+            assert len(HELPS[who])==len(v['helps']),who
+            L['helps']=[{'m':m,'text':t} for m,t in zip(HELPS[who],v['helps'])]
+        if L: life[who]=L
     json.dump(life,open(f'life/dialog{n}.json','w'),ensure_ascii=False,indent=0)
 json.dump({'pack':'hearth','scenes':[],'extra_greet':greet,'extra_topics':topics},open('hearth10.json','w'),ensure_ascii=False,indent=0)
 print('dialog ok',len(greet),'people',len(ids),'topics')

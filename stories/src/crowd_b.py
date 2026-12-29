@@ -69,7 +69,7 @@ no='"Thank you," says Yngvi warmly. "You are a gift to somebody. But I have alwa
 P('groa','Groa Farsight',W,66,'human','A völva, she sees what is coming','a3_1',[('grove','day'),('mound','evening')],'men',
 ['"You are late," says Groa. You had not agreed to meet. "I know," she says.','Groa answers a question that you have not asked yet. "And no, not with butter," she adds.','Groa\'s staff is standing by itself in the grass. She is a little way off, picking blueberries.'],
 [('Ask her what she sees for you','She takes your hand, turns it, and frowns. "Soup," says Groa. "Then a long, good life. Then more soup." She lets go. "It could be that I am hungry."'),
- ('Ask if it is hard to see the future','"The hard part is to act surprised," says Groa. "I have practised for forty years on birthdays."'),
+ ('Ask if it is hard to see the future','"The hard part is to act surprised," says Groa. "I have practised it every Yule for forty years."'),
  ('Ask if she can be wrong','"I said that I would never love anybody again," says Groa. She looks into the fire. "I have been wrong three times about that."')],
 '"I saw that one coming nine years ago," says Groa. "I even bought a new comb." She puts it in her hair now. It is a beautiful comb. "I have been waiting to be allowed to wear it."',
 '"Yes," says Groa a little before you ask. She has already put out two cups. She lives at the edge of the grove, in a house full of drying herbs and silence. "I have not looked at how it goes," she says. "I kept my eyes shut for that part. I wanted to have one surprise."',
