@@ -223,7 +223,7 @@ const pimg=id=>(person(id)||{}).pv?pvOf(person(id)):MOODS[id]&&MOODS[id].include
 function fill(s){const p=spouse();return{...s,cast:s.cast.map(c=>c.fixed?c:c.id==='partner'&&p?{...p,id:'partner',real:p.id,name:p.name.split(' ')[0],img:pimg(p.id)}:c.id==='child'?((i,k)=>k?{...kidCast(k,i),id:'child'}:{id:'child',name:(W.child||{}).name||'The child',gender:(W.child||{}).gender==='girl'?'woman':'man',being:'baby',age:0})(...(i=>[i,(W.kids||[])[i]])((W.kids||[]).findIndex(k=>k.name===(W.child||{}).name))):c)}}
 /* every change of a bond stays between -50 and 100 */
 const bondUp=(id,n)=>W.bond[id]=Math.max(-50,Math.min(100,(W.bond[id]||0)+n));
-function world(e,L){if((e.flags||[]).includes('ho_true_love')&&!W.windDay)W.windDay=W.day;for(const f of e.drop||[])flags.delete(f);if(e.did)W.did[e.did]=W.day;if(e.god)godComes(e.god,W.day+1);if(e.life)lifeDo(e.life);if(e.pairs){const c=steady(e.pairs);if(c){c.k=c.s;const n=lives().n;for(const y of[c.a,c.b])if(n[y])n[y]=n[y].filter(z=>!/courting|wed/.test(z.t))}}if((e.flags||[]).includes('ta_goodbye'))W.did.ta_goodbye=W.day;if(e.sleep){W.sleep=1;W.night=W.day}if(e.hurt)W.hurt=e.hurt;if(e.comp){W.comp={id:e.comp,d:W.day};L.push(['rot/i_people',first(e.comp)+' is with you today'])}if(e.secret)hear(L);for(const p of e.people||[]){const c=S.cast.find(c=>c.id===p.id),id=c&&c.real||p.id;bondUp(id,p.bond)}for(const f of e.facts||[])if(!W.facts.includes(f)){W.facts.push(f);L.push(['rot/i_lore','You learned something useful'])}for(const g of e.gear_add||[])W.gear.push(g);for(const g of e.gear_drop||[]){const i=W.gear.indexOf(g);if(i>=0)W.gear.splice(i,1)}if(e.marry){W.spouse=spouse().id;W.wed=W.day;logIt(`You were married to ${spouse().name.split(' ')[0]}.`);L.push(['rot/i_family','You are married to '+spouse().name.split(' ')[0]+'!'])}if(e.child){if(e.by){(W.kids=W.kids||[]).push({...e.child,by:e.by});W.preg=pregs().filter(x=>x.by!==e.by)}else{W.child=e.child;(W.kids=W.kids||[]).push({...e.child,by:W.spouse});W.preg=pregs().filter(x=>x.by!==W.spouse)}W.born=W.day;if(W.hope!=='wait')W.hope='';const k=W.kids[W.kids.length-1];k.day=W.day;if(!e.by&&kind()==='foster'){k.day=W.day-240;k.by=null}kidInit(k);hairInit(k,k.by&&'hero',k.by);logIt(`${k.name} came into the family.`)}if(e.kid){kidGrow(e.kid);const k=W.kids[e.kid.i];L.push(['rot/i_family',k.name+(e.kid.h>0?' is closer to you':' is a little further away')])}if(e.log)logIt(e.log);if(e.byname){W.byname=e.byname;L.push(['rot/i_hero','They call you '+e.byname])}if(e.kin&&W.kin)W.kin.wed=W.day;if(e.appoint){W.meet=W.meet||{};W.meet[e.appoint.id]=W.day+e.appoint.in}if(S.cast.some(c=>c.id==='child'))S=fill(S);if((flags.has('ta_wed')||flags.has('ta_wedding'))&&flags.has('ta_end')&&!W.spouse){W.spouse='toste';W.wed=W.day;flags.add('ho_spouse_toste');flags.add('ho_married');flags.add('ho_engaged')}}
+function world(e,L){if((e.flags||[]).includes('ho_true_love')&&!W.windDay)W.windDay=W.day;for(const f of e.drop||[])flags.delete(f);if(e.did)W.did[e.did]=W.day;if(e.god)godComes(e.god,W.day+1);if(e.said)(W.godSaid=W.godSaid||{})[e.said[0]]=e.said[1];if(e.life)lifeDo(e.life);if(e.pairs){const c=steady(e.pairs);if(c){c.k=c.s;const n=lives().n;for(const y of[c.a,c.b])if(n[y])n[y]=n[y].filter(z=>!/courting|wed/.test(z.t))}}if((e.flags||[]).includes('ta_goodbye'))W.did.ta_goodbye=W.day;if(e.sleep){W.sleep=1;W.night=W.day}if(e.hurt)W.hurt=e.hurt;if(e.comp){W.comp={id:e.comp,d:W.day};L.push(['rot/i_people',first(e.comp)+' is with you today'])}if(e.secret)hear(L);for(const p of e.people||[]){const c=S.cast.find(c=>c.id===p.id),id=c&&c.real||p.id;bondUp(id,p.bond)}for(const f of e.facts||[])if(!W.facts.includes(f)){W.facts.push(f);L.push(['rot/i_lore','You learned something useful'])}for(const g of e.gear_add||[])W.gear.push(g);for(const g of e.gear_drop||[]){const i=W.gear.indexOf(g);if(i>=0)W.gear.splice(i,1)}if(e.marry){W.spouse=spouse().id;W.wed=W.day;logIt(`You were married to ${spouse().name.split(' ')[0]}.`);L.push(['rot/i_family','You are married to '+spouse().name.split(' ')[0]+'!'])}if(e.child){if(e.by){(W.kids=W.kids||[]).push({...e.child,by:e.by});W.preg=pregs().filter(x=>x.by!==e.by)}else{W.child=e.child;(W.kids=W.kids||[]).push({...e.child,by:W.spouse});W.preg=pregs().filter(x=>x.by!==W.spouse)}W.born=W.day;if(W.hope!=='wait')W.hope='';const k=W.kids[W.kids.length-1];k.day=W.day;if(!e.by&&kind()==='foster'){k.day=W.day-240;k.by=null}kidInit(k);hairInit(k,k.by&&'hero',k.by);logIt(`${k.name} came into the family.`)}if(e.kid){kidGrow(e.kid);const k=W.kids[e.kid.i];L.push(['rot/i_family',k.name+(e.kid.h>0?' is closer to you':' is a little further away')])}if(e.log)logIt(e.log);if(e.byname){W.byname=e.byname;L.push(['rot/i_hero','They call you '+e.byname])}if(e.kin&&W.kin)W.kin.wed=W.day;if(e.appoint){W.meet=W.meet||{};W.meet[e.appoint.id]=W.day+e.appoint.in}if(S.cast.some(c=>c.id==='child'))S=fill(S);if((flags.has('ta_wed')||flags.has('ta_wedding'))&&flags.has('ta_end')&&!W.spouse){W.spouse='toste';W.wed=W.day;flags.add('ho_spouse_toste');flags.add('ho_married');flags.add('ho_engaged')}}
 /* are there children at home? Then the story says where they are before two people spend the night together */
 const young=()=>!!(W&&(W.child||(W.kids||[]).length||flags.has('ho_leif_home')||flags.has('ho_with_rurik'))),holds=x=>x.not&&flags.has(x.not)?false:x.kids?!!(W&&(W.child||(W.kids||[]).length)):x.fact?!!W&&W.facts.includes(x.fact):x.flag?flags.has(x.flag):!!x.not;
 /* "extra" sentences on a step: at the end, first ("first"), or right after the words in "after". "flag" must be set, "not" must not be set */
@@ -254,9 +254,9 @@ const apart=id=>id==='toste'&&W.spouse!=='toste'&&['ta_m_friendnow','ta_undecide
 const lovers=()=>[...new Set([...(flags.has('ta_lovers')&&flags.has('ho_night_toste')?['toste']:[]),...[...flags].filter(f=>f.startsWith('ho_lover_')).map(f=>f.slice(9))])].filter(id=>!apart(id));
 const taken=()=>W.spouse||([...flags].find(f=>f.startsWith('ho_with_'))||'').slice(8)||(flags.has('ta_engaged')?'toste':'');
 const homeAlone=id=>id==='oddveig'?young()?' Your aunt has taken the whole household with her to Grelod\'s for the night, and it is quiet in the house.':' Your aunt has gone to Grelod\'s for the night, and it is quiet in the house.':young()?' Your aunt has taken the whole household with her to Oddveig\'s for the night, and it is quiet in the house.':' Your aunt is staying with Oddveig tonight, and it is quiet in the house.';
-function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||held(id)||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
+function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||held(id)||isGod(id)&&(!godOut(id)||!godReady(id)||(W.godSaid||{})[id]==='no'||W.did[godStay(id)])||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&!isGod(id)&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
  const home=id!=='alva'||lv==='love';ask[id]=W.day+2;
- return{id:'ask_'+id,title:lv==='spouse'?'Before You Sleep':'Somebody by Your Fire',adult:true,where:['farm'],needs:{},cast:[p,...(lv==='spouse'?[{id:'partner'}]:[])],start:'a',steps:{a:{text:(home?!/your aunt/i.test(a.ask)?'The day is over.'+homeAlone(id)+'\n\n':young()?'The day is over. '+(id==='oddveig'?'Grelod':'Oddveig')+' has taken everybody young in the house home with her for the night.\n\n':'':'')+a.ask,pic:'p1_1',fx:'fire',day:false,choices:[{t:lv==='casual'?'Say yes to a night together':'Say yes, and make love',k:'talk',win:{text:a.yes,effects:{intimacy:id,people:[{id,bond:lv==='casual'?4:6}]}}},{t:'Say no, not tonight',k:'talk',win:{text:a.no,effects:{}}}]}}}}
+ return{id:'ask_'+id,title:lv==='spouse'?'Before You Sleep':'Somebody by Your Fire',adult:true,where:['farm'],needs:{},cast:[p,...(lv==='spouse'?[{id:'partner'}]:[])],start:'a',steps:{a:{text:(home?!/your aunt/i.test(a.ask)?'The day is over.'+homeAlone(id)+'\n\n':young()?'The day is over. '+(id==='oddveig'?'Grelod':'Oddveig')+' has taken everybody young in the house home with her for the night.\n\n':'':'')+a.ask,pic:'p1_1',fx:'fire',day:false,choices:[{t:lv==='casual'?'Say yes to a night together':'Say yes, and make love',k:'talk',win:{text:a.yes,effects:{intimacy:id,people:[{id,bond:lv==='casual'?4:6}]}}},...(isGod(id)?godNo(id):[{t:'Say no, not tonight',k:'talk',win:{text:a.no,effects:{}}}])]}}}}
 /* ---- pregnancy: the same rules as the real game (Mawk). Only a woman can carry a child, and only a man can father it.
    Signs come month by month, some see it at once and some refuse to, and the father must be told.
    A month is 30 days, and a long rest is one night. ---- */
@@ -1941,7 +1941,7 @@ const busyWith=id=>!!CR[id]&&!!CR[id].quest&&flags.has(CR[id].quest+'_on')&&!fla
 /* other people are out in the afternoon and at night than in the morning and in the evening, and at night there are few of them */
 function present(at){const seed=W.day*5+(W.part===1?19:isNight()?31:0),few=isNight()?1:3,F=talkers(at),old=F.filter(id=>!(CR[id]&&CR[id].new)||isGod(id)),nw=F.filter(id=>!old.includes(id)),I=Object.keys(CR),known=nw.filter(id=>(W.bond[id]||0)>=15||busyWith(id)),str=nw.filter(id=>!known.includes(id)).sort((a,b)=>(I.indexOf(a)*17+seed)%47-(I.indexOf(b)*17+seed)%47),all=W.look===at+W.day||!!trick('eyes');
  return{F:[...old,...known,...(all?str:str.slice(0,few))],more:all?0:Math.max(0,str.length-few)}}
-const aboutThem=(id,at)=>W.bond[id]&&lifeHint(id)||about0(id,at),about0=(id,at)=>(CR[id]&&CR[id].new||isGod(id))&&!W.bond[id]?person(id).role:CR[id]&&CR[id].quest&&!flags.has(CR[id].quest+'_on')&&topics(id,at).length?'Something is on '+words('{p.his}',id)+' mind':busyWith(id)?'Is waiting for your help':topics(id,at).some(t=>!t.repeat)?'Has something new to talk about':'';
+const aboutThem=(id,at)=>isGod(id)&&W.bond[id]&&godKeen(id)&&!W.godSaid[id]?GD.woo[id].eye:W.bond[id]&&lifeHint(id)||about0(id,at),about0=(id,at)=>(CR[id]&&CR[id].new||isGod(id))&&!W.bond[id]?person(id).role:CR[id]&&CR[id].quest&&!flags.has(CR[id].quest+'_on')&&topics(id,at).length?'Something is on '+words('{p.his}',id)+' mind':busyWith(id)?'Is waiting for your help':topics(id,at).some(t=>!t.repeat)?'Has something new to talk about':'';
 const SIT=['You sit down beside {n} without any plan at all. You talk about soup, about snoring, and about whether a hen can feel shame. The sun has moved a good way before you notice it.','{n} tells you about the worst day of {p.his} life, and then about the best one. It turns out that it was the same day.','You help {n} with what {p.he} is doing. You do it wrong. {n} shows you once more, and stands a little closer than {p.he} needs to.','"Tell me something true," says {n}. You think about it, and then you do. {p.He} is quiet for a while. "Now it is my turn," says {n}.','You and {n} try to skip stones. Yours sink. {n} applauds each one of them, as if it had been the whole point.','{n} has saved the best bit of {p.his} food for you. {p.He} says that {p.he} was full. {p.His} stomach rumbles, loudly.'];
 const COME=['{n} does not say anything. {p.He} only takes your hand, and it is as if {p.he} had been waiting all day for you to ask. You walk through the village together, and tonight neither of you is in any hurry.','"I hoped that you would say that," says {n}. "I have aired the blankets." You share a bowl of soup from the same spoon, and then somebody blows out the lamp.','"Again?" says {n}, and smiles all the way up to the ears. "I was beginning to think that I would have to pretend that I had lost something at your house." You laugh about it all the way there.','It begins to rain just as you ask. {n} holds {p.his} cloak over both of you, and you run. You are soaking wet when you get there, and it does not matter in the least.','{n} looks up at the evening star, and then at you. "I choose you," {p.he} says. In the morning there are two cups on the table, and somebody has put a flower in one of them.'];
 /* what the hero can do with somebody: spend time, flirt, ask for a night */
@@ -1951,6 +1951,7 @@ function woo(id){const c=CR[id];if(!c||!grown(person(id))||id==='bergny')return[
  const hc=held(id)&&steady(id);if(hc){const o=mateOf(hc,id);if((hc.k||0)<2)L.push({t:`Flirt with ${n}`,k:'talk',win:{text:lwords(LF.held,id,o),effects:{pairs:id},next:'more'}});return L}
  if(!likesMe(id)){if(!flags.has('ho_noflirt_'+id))L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.no,effects:{flags:['ho_noflirt_'+id]},next:'more'}});return L}
  if(!flags.has('ho_flirt_'+id)){L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.flirt,effects:{flags:['ho_flirt_'+id],people:[{id,bond:8}]},next:'more'}});return L}
+ if(isGod(id))return[...L,...godWoo(id)];
  const cp_=steady(id),open=flags.has('ho_open_'+oth),pre=(cp_?`"${first(mateOf(cp_,id))} knows that I am with you tonight, and wishes us a good evening," says ${n}.\n\n`:'')+(!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`);
  const kidsOut=young()?`\n\nYour aunt has taken the whole household to ${id==='oddveig'?'Grelod':'Oddveig'}'s for the night, and the young ones have already decided which stories they want to hear.`:'';
  L.push({t:`Ask ${n} to spend the night with you`,k:'talk',off:b<15&&!trick('charm')?`Get to know ${n} a little better first`:c.wait&&!flags.has(c.wait.flag)&&!trick('charm')?c.wait.why:W.part!==2?'Only in the evening. Wait for it at your camp':'',note:oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day',win:{text:pre+(flags.has('ho_night_'+id)?words(oneOf(COME),id):c.come2&&flags.has(c.come2.flag)?c.come2.text:c.come)+kidsOut,effects:{intimacy:id,sleep:1,people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})}}});return L}
@@ -6953,6 +6954,108 @@ const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[
    A sign in the morning tells it. In the grove the hero can lay down an offering and call on one. Good friends visit each other's dreams.
    Frigg and Eir come when a hero is giving birth. Data: gods_src.py -> gods.json, people: crowd_d.py, words: dialog13 */
 const GD={
+"woo": {
+"odin": {
+"need": 45,
+"hard": 10,
+"stat": "INT",
+"eye": "His one eye keeps coming back to you",
+"slow": "\"Careful,\" says Odin, but he is smiling into his beard. \"I have a habit of falling for clever people, and it has cost me an eye, a horse and a good deal of sleep. Let me hear you think a little more first.\"",
+"offer": "Odin does not answer the flirting. He answers what is behind it. \"Frigg and I have been married since before there were mountains,\" he says. \"She knows how I am, and she knows where I am, usually before I do.\" He turns his hat round in his hands. \"I would like to spend a night with you. What do you say?\"",
+"sad": "The brim of the hat sinks a little. \"I had seen this evening in a dream,\" says Odin. \"In the dream you said yes. One ought not to trust everything one sees.\" He gives you a crooked smile, and moves over so that there is room for you beside him. He goes on talking to you exactly as before.",
+"maybe": "\"Perhaps,\" says Odin, and tastes the word. \"I have waited nine nights on a tree for less than a perhaps.\" One of the ravens writes it down, in its own way. \"I will ask again when the road brings me here.\""
+},
+"thor": {
+"need": 45,
+"hard": 10,
+"stat": "STR",
+"eye": "Goes red when he sees you",
+"slow": "Thor laughs and scratches his neck, and a shower of rain falls on the next farm. \"You are good at that,\" he says. \"I am not. I need to eat with somebody a few times before I know where to put my hands.\" He puts them in his belt, to be on the safe side.",
+"offer": "Thor puts down the hammer. He puts it down very carefully, and it still leaves a hole. \"Sif says that I should say things straight out, because I am no good at the other way,\" he says. \"She does not mind. She says that I come home in a better mood.\" He breathes in. \"Would you like to spend the night with me?\"",
+"sad": "\"Oh,\" says Thor. His shoulders sink, and a small, grey cloud comes in over the hill and rains on nobody but him. \"No, no, that is quite all right,\" he says from inside the rain. Then he shakes himself like a dog, and you get wet too, and both of you have to laugh.",
+"maybe": "\"Perhaps next time!\" says Thor. His whole face lights up. \"That is nearly a yes! It is not a yes. I know. But it is a very good perhaps.\" He tells the goats about it. You can hear him all the way down the road."
+},
+"loki": {
+"need": 30,
+"hard": 8,
+"stat": "CHA",
+"eye": "Is pretending not to look at you",
+"slow": "\"Oh, that was nicely done,\" says Loki. \"I have used that one myself.\" He walks all the way around you with his hands behind his back. \"But I never know if people like me, or if they only like the show. Stay a while, and see what is left when I stop.\"",
+"offer": "\"I had a plan,\" says Loki. \"It had a horse in it, and a rope, and two false beards. In the end you would have thought that it was your idea.\" He lets out his breath. \"Sigyn told me to try just asking. She said that it would be a new experience for me. So: will you spend the night with me?\"",
+"sad": "For the length of one breath Loki has no expression at all. You did not know that he owned a face like that. Then he puts the smile back on, a little crooked. \"I should have used the horse,\" he says. He finds a hazelnut behind your ear, and gives you half of it.",
+"maybe": "\"Perhaps next time,\" Loki repeats. \"Do you know how dangerous it is to say that to somebody like me? I am going to think about it in every single council, and I shall laugh in the wrong places.\" He walks away backwards, so that he can go on looking at you. There is a bucket behind him."
+},
+"freyr": {
+"need": 35,
+"hard": 9,
+"stat": "WIS",
+"eye": "The sun comes out when you look at him",
+"slow": "Freyr smiles, and somewhere a bee wakes up. \"That is a good seed,\" he says. \"I would like to see what it turns into.\" He does not seem to be in a hurry. He has never pulled at anything to make it grow.",
+"offer": "There is a ring of clover around your feet that was not there a moment ago. \"Gerd says that I am like the sun,\" says Freyr. \"She says that she never expected to have it all to herself.\" He holds out his hand. There is earth under his nails, and it is warm. \"I would be glad to spend the night with you. Would you be glad of it, too?\"",
+"sad": "The clover around you closes its leaves, as it does before rain. Freyr looks down at it. \"Well, that was honest of it,\" he says, and laughs a little at himself. \"I had hoped. But nobody can make a field ripe by being sad at it.\" He picks one of the leaves and gives it to you. It has four parts.",
+"maybe": "\"Next time, perhaps,\" says Freyr happily. \"I like perhaps. Every spring begins with it.\" He sticks a twig in the ground, to remember the place. When you walk past in the morning, it has got leaves."
+},
+"njord": {
+"need": 50,
+"hard": 12,
+"stat": "CON",
+"eye": "The bay goes calm when he sees you",
+"slow": "Njord looks at you the way one looks at a nice wind from a direction one does not know. \"It feels good,\" he says. \"But I have married in haste once, and I spent nine nights at a time listening to wolves. Let us sail along the coast for a while first.\"",
+"offer": "\"I live alone in Noatun,\" says Njord. \"It is a fine house. One can hear the sea in every room. Skadi and I are good friends now that we have a mountain between us.\" He rolls up a rope that was rolled up already. \"I would like to have you beside me tonight. Do you want to?\"",
+"sad": "The tide goes out. It is not supposed to do that for hours yet. A row of surprised boats settle down in the mud. \"Forgive me,\" says Njord, and lets it in again, slowly. \"I had looked forward to it. That is my own business, and not yours.\" He asks how your nets are doing, and he really wants to know.",
+"maybe": "\"Then I will wait for the wind to turn,\" says Njord. \"I am quite good at that.\" He ties a knot in his belt, so that he will not forget it. As if he would. \"Ask me when I put in here again, or I will ask you.\""
+},
+"heimdall": {
+"need": 60,
+"hard": 15,
+"stat": "WIS",
+"eye": "Is listening to your footsteps",
+"slow": "The tips of Heimdall's ears turn red. \"I heard that,\" he says. \"I also heard that you meant it, and that is worth a great deal to me.\" He looks at his boots. \"I am slow at this. I have stood guard on the same bridge since the morning of time. Let me get to know the sound of you first.\"",
+"offer": "Heimdall is quiet for so long that you begin to hear things yourself, a beetle, a drop, the grass. \"I have never left my post for anybody,\" he says then. \"I have asked a friend to hold the horn tonight. He has promised not to blow it.\" He looks straight at you. \"I would like to spend the night with you, if you want the same. Take your time.\"",
+"sad": "Heimdall had heard it before you said it. He nods anyway, and lets you finish, because it is polite. \"I will go and get my horn back, then,\" he says. His voice is a little smaller than usual. After three steps he turns around. \"May I still listen for you when you walk home in the dark? Only so that I know you got there.\"",
+"maybe": "\"Perhaps next time,\" says Heimdall slowly. He puts the words away as if they could break. \"I will hear it when you make up your mind,\" he says. \"No. I will stop listening just before, so that you can tell me yourself.\""
+},
+"bragi": {
+"need": 40,
+"hard": 10,
+"stat": "CHA",
+"eye": "Is looking for a word that rhymes with your name",
+"slow": "\"Ah!\" says Bragi, and puts his hand on his heart. \"A first verse! But nobody should sing the last verse straight after the first. What would people do with their evening?\" He moves over on the bench. \"Tell me about yourself. I need material.\"",
+"offer": "Bragi takes a deep breath. Then he lets it out again without using it. \"Idun says that I talk until people fall asleep, and that it is a waste,\" he says. \"She told me to put it in eight words.\" He counts on his fingers. \"Would you like to be with me tonight?\" He counts once more, to be sure. \"Eight!\" he says, quite overcome. \"It CAN be done!\"",
+"sad": "Bragi's beard seems to get longer. \"No,\" he says, and listens to the word. \"It has such a hard ending. There is almost nothing that rhymes with it, apart from snow, and woe.\" He plucks one sad string. Then he hears how it sounds, and he begins to laugh. \"That was awful! May I start again, as your friend?\"",
+"maybe": "\"Perhaps next time!\" cries Bragi. \"What a refrain! It can be sung after every verse, and nobody gets tired of it.\" He hums it all the way over the hill. The day after, three children by the well are humming it, too, and they have no idea where it came from."
+},
+"freyja": {
+"need": 30,
+"hard": 8,
+"stat": "CHA",
+"eye": "Both of her cats have chosen you",
+"slow": "Freyja puts her head on one side. \"You are doing it well,\" she says, and she ought to know. \"But you are flirting with the necklace and the cats and the cart. That is what everybody sees first.\" She sits down on the grass and pulls off her shoes. \"Come here and talk to me instead.\"",
+"offer": "\"I like this part best,\" says Freyja, \"just before anybody has said it.\" She waits a little, to make it last. The cats sigh. \"I am going to say it now,\" she tells them. She leans closer, and she smells of apples and warm fur. \"I want to spend the night with you. Do you want that, too?\"",
+"sad": "Freyja's mouth turns down at the corners. She does not try to hide it. \"I am disappointed,\" she says. \"I am allowed to be, for as long as it takes to walk around the cart.\" She walks around the cart. When she comes back, she takes your arm. \"There. Now I am done. Did you see what the grey one did with that hen?\"",
+"maybe": "\"Perhaps next time,\" says Freyja, and she claps her hands. \"Oh, you do know how it is done!\" One of the cats gets a finger pointed at it. \"You see? One does not have to catch the mouse at once.\" She waves until the cart is out of sight."
+},
+"skadi": {
+"need": 55,
+"hard": 14,
+"stat": "DEX",
+"eye": "Has been following your tracks",
+"slow": "Skadi looks at you without moving a muscle. You have seen her look at an elk like that, for half a day. \"You make a lot of noise,\" she says in the end. It does not sound unfriendly. \"Come up on the mountain with me some day, and be quiet. I like people better when I have been quiet with them.\"",
+"offer": "\"I do not play about before I shoot,\" says Skadi. \"I want you to come up to the hut with me and stay the night.\" She looks away, up at the snow, and there is something red high up on her cheeks. It may be the wind. There is no wind. \"You can say what you want,\" she says. \"I can take it.\"",
+"sad": "Skadi nods, once. She takes an arrow, puts it on the string, and shoots it straight up in the air. Both of you stand and wait. It takes a long time to come down. It lands exactly in the hole it was shot from. \"That helped,\" says Skadi. She pulls it out and hands it to you. \"Now you. Elbow higher.\"",
+"maybe": "\"Hm,\" says Skadi. \"The best hunts take more than one day.\" You could swear that she is pleased. She cuts a small notch in her bow. \"I will know where to find you,\" she says. \"You walk like an ox.\""
+},
+"gefjon": {
+"need": 45,
+"hard": 11,
+"stat": "STR",
+"eye": "Has stopped her plough to look at you",
+"slow": "\"I can feel that there is good soil here,\" says Gefjon, and pokes you in the chest with one strong finger. \"But I always walk over the field first, and look for stones. Have you got any?\" You think about it. \"Some,\" you say. \"Good,\" says Gefjon. \"I do not trust people who say that they have none.\"",
+"offer": "\"Right,\" says Gefjon, and rubs her hands together, as she does before she starts on something heavy. \"I belong to nobody. I have a plough, four oxen who are my sons, and an island. I am missing company tonight.\" She looks you straight in the eye. \"I would like it to be yours. Is that something you want?\"",
+"sad": "\"Oh, bother,\" says Gefjon, from the bottom of her heart. She kicks a stone. It goes over the fence, over the barn, and into the sea. You hear the splash after a while. \"It is no fault of yours,\" she says. \"I had been looking forward to it the whole furrow.\" She slaps you on the back. \"Have you eaten?\"",
+"maybe": "\"Then we will let it lie fallow for a while,\" says Gefjon. \"The ground is only better for it.\" She marks the place with a stick, so straight that people will be admiring it for years. \"I will be back when I have turned the oxen.\""
+}
+},
 "else": {
 "thor": "Somebody with a red beard is taking up most of a bench in the hall. In front of him there are three empty bowls, and he is looking for the fourth.\n\n\"Sit down, sit down!\" he calls. The benches shake. He moves over, and four men at the other end have to stand up. \"I am Thor. I was on my way home. Then I smelled the stew.\"",
 "freyr": "It smells of rain and warm earth by the long fire, although the door is shut. A man with straw-yellow hair is sitting there with a loaf of bread in his hands. He has not started to eat it. He is only looking at it.\n\n\"It is quite something, isn't it?\" says Freyr. \"In spring it was a handful of seeds and somebody who hoped.\" He breaks it in two, and gives you the bigger half.",
@@ -7057,6 +7160,23 @@ function godLife(){const L=lives(),R=Math.random,d=W.day;if(!flags.has('ho_start
   if(R()<.5){bothTell(g,v,'hooked');if(R()<.2)begin(g,v,0)}else{L.c.push({a:g,b:v,s:2,d,god:1});tellLater(g,'in_love',v);tellLater(v,'courting',g)}}}
 /* Frigg and Eir take turns to help a hero who is giving birth */
 const birthHelp=x=>{if(!carrier(x))return null;const i=pfNo(x),id=i%2?'eir':'frigg',h=(LF.own[id]||{}).helps;return h?{id,text:h[(i>>1)%h.length].text}:null};
+
+/* a night with a god (Mawk 29.12). It takes a high bond, or a god who has taken an interest in the hero. How much it takes depends on who the god is (GD.woo: need, hard, stat).
+   What catches their eye: the ability they admire, answers that they like, and a little luck that is the same through the whole journey. Nobody marries a god.
+   The god asks after some flirting, and the hero says yes, no or perhaps next time. A no may disappoint, but it never costs bond and never counts for the ending */
+function godKeen(id){const w=GD.woo[id];W.godSaid=W.godSaid||{};if(!w||!grown(person(id))||!likesMe(id)||!iLike(id))return false;const luck=[...String(W.jid||'')+id].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7)%10,like=(RE.who[id]||[])[1];
+ return flags.has('ho_night_'+id)||luck+2*Math.max(0,bon(w.stat))+Math.min(6,2*((W.re||{})[id+like]||0))>=w.hard}
+const godReady=id=>!!GD.woo[id]&&(!!trick('charm')||(W.bond[id]||0)>=GD.woo[id].need||godKeen(id)),godStay=id=>'gno_'+id+'_'+(W.god?W.god.a:0);
+function godWoo(id){const n=first(id),w=GD.woo[id],sd=(W.godSaid=W.godSaid||{})[id];if(W.did[godStay(id)])return[];
+ if(!godReady(id))return W.did['gfl_'+id]===W.day?[]:[{t:`Flirt with ${n}`,k:'talk',note:'You need to know each other better before it can become more',win:{text:w.slow,effects:{did:'gfl_'+id,people:[{id,bond:3}]},next:'more'}}];
+ return[{t:sd==='maybe'?`Tell ${n} that you have thought about it`:`Flirt with ${n}`,k:'talk',go:()=>godOffer(id)}]}
+/* three answers. "stay" = the god does not ask again during this visit */
+function godNo(id){const n=first(id),w=GD.woo[id];return[ch('Say no',w.sad,{did:godStay(id),said:[id,'no']}),ch('Say perhaps, next time',w.maybe,{did:godStay(id),said:[id,'maybe']})]}
+function godOffer(id){const n=first(id),w=GD.woo[id],tk=taken(),oth=tk&&tk!==id?tk:'',open=flags.has('ho_open_'+oth),again=flags.has('ho_night_'+id),mb=(W.godSaid||{})[id]==='maybe';
+ const pre=!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`;
+ const kids=young()?'\n\nYour aunt has taken the whole household to Oddveig\'s for the night, and the young ones have already decided which stories they want to hear.':'';
+ const yes=ch(loved(id)?'Say yes, and make love':'Say yes to a night together',pre+(W.part===2?'':'You say yes. You agree to meet when it gets dark, and the day has never been so long.\n\n')+(again?words(oneOf(COME),id):CR[id].come)+kids,{intimacy:id,sleep:1,said:[id,'yes'],people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})});yes.note=oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day';
+ return mk('gask_'+id,again?'Once More':'What a God Would Like to Ask',[person(id)],again?words('{n} looks at you, and does not look away again. "I have thought about you on the road," {p.he} says. "Would you like to spend tonight with me, too?"',id):(mb?`You have thought about it since the last time, and ${n} can see it on you.\n\n`:'')+w.offer,[yes,...godNo(id)],{pic:(HP.town.places.find(p=>p[0]===W.here)||[])[2]||'p1_1',day:W.part!==2})}
 
 /* What do you want to do now? After every talk and every scene the player comes back to this menu (Mawk 28.12):
    Talk with, Explore, What is happening, Go to camp (rest, companions, party) and Travel. Texts: explore_src.py -> hearth7.json */

@@ -1,4 +1,14 @@
 WYRDSAGA: STORIES. The game code, file 3 of 11
+190: @@PARTY@@
+191: @@CROWD@@
+192: @@MORE@@
+193: @@LIVES@@
+194: @@GODS@@
+195: @@MENU@@
+196: @@SIDE@@
+197: @@SAVE@@
+198: @@CHEAT@@
+199: @@GUARD@@
 200: const back=()=>{S=Z=null;if(W.sleep==='party'){W.sleep=1;const n=nightScene();if(n)return scene(n)}if(W.sleep)return wake();W.here?place(W.here):town()};
 201: /* one test for everything a talk or a scene can ask for */
 202: const ok=(n,at)=>later(n)&&(!n.folk||n.folk.includes(H.folk))&&(n.flags||[]).every(f=>flags.has(f))&&!(n.not_flags||[]).some(f=>flags.has(f))&&(n.facts||[]).every(f=>W.facts.includes(f))&&(n.heard||[]).every(f=>W.heard.includes(f))&&Object.keys(n.bond||{}).every(k=>(W.bond[k]||0)>=n.bond[k])&&(!n.season||n.season===W.season)&&(!n.moon||moonIn()===0)&&(!n.wed||W.spouse&&W.day-W.wed>=n.wed*YEAR)&&(!n.yrs||yrs(n.yrs[0])>=n.yrs[1]&&yrs(n.yrs[0])<=n.yrs[2])&&(!n.married||n.married===W.spouse)&&(!n.path||n.path===path)&&(!n.heart||!heart||n.heart===(heart==='Women'?'woman':'man'))&&(!n.at||[].concat(n.at).includes(at))&&(!n.part||(n.part==='evening')===(W.part===2));

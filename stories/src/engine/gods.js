@@ -22,3 +22,20 @@ function godLife(){const L=lives(),R=Math.random,d=W.day;if(!flags.has('ho_start
   if(R()<.5){bothTell(g,v,'hooked');if(R()<.2)begin(g,v,0)}else{L.c.push({a:g,b:v,s:2,d,god:1});tellLater(g,'in_love',v);tellLater(v,'courting',g)}}}
 /* Frigg and Eir take turns to help a hero who is giving birth */
 const birthHelp=x=>{if(!carrier(x))return null;const i=pfNo(x),id=i%2?'eir':'frigg',h=(LF.own[id]||{}).helps;return h?{id,text:h[(i>>1)%h.length].text}:null};
+
+/* a night with a god (Mawk 29.12). It takes a high bond, or a god who has taken an interest in the hero. How much it takes depends on who the god is (GD.woo: need, hard, stat).
+   What catches their eye: the ability they admire, answers that they like, and a little luck that is the same through the whole journey. Nobody marries a god.
+   The god asks after some flirting, and the hero says yes, no or perhaps next time. A no may disappoint, but it never costs bond and never counts for the ending */
+function godKeen(id){const w=GD.woo[id];W.godSaid=W.godSaid||{};if(!w||!grown(person(id))||!likesMe(id)||!iLike(id))return false;const luck=[...String(W.jid||'')+id].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7)%10,like=(RE.who[id]||[])[1];
+ return flags.has('ho_night_'+id)||luck+2*Math.max(0,bon(w.stat))+Math.min(6,2*((W.re||{})[id+like]||0))>=w.hard}
+const godReady=id=>!!GD.woo[id]&&(!!trick('charm')||(W.bond[id]||0)>=GD.woo[id].need||godKeen(id)),godStay=id=>'gno_'+id+'_'+(W.god?W.god.a:0);
+function godWoo(id){const n=first(id),w=GD.woo[id],sd=(W.godSaid=W.godSaid||{})[id];if(W.did[godStay(id)])return[];
+ if(!godReady(id))return W.did['gfl_'+id]===W.day?[]:[{t:`Flirt with ${n}`,k:'talk',note:'You need to know each other better before it can become more',win:{text:w.slow,effects:{did:'gfl_'+id,people:[{id,bond:3}]},next:'more'}}];
+ return[{t:sd==='maybe'?`Tell ${n} that you have thought about it`:`Flirt with ${n}`,k:'talk',go:()=>godOffer(id)}]}
+/* three answers. "stay" = the god does not ask again during this visit */
+function godNo(id){const n=first(id),w=GD.woo[id];return[ch('Say no',w.sad,{did:godStay(id),said:[id,'no']}),ch('Say perhaps, next time',w.maybe,{did:godStay(id),said:[id,'maybe']})]}
+function godOffer(id){const n=first(id),w=GD.woo[id],tk=taken(),oth=tk&&tk!==id?tk:'',open=flags.has('ho_open_'+oth),again=flags.has('ho_night_'+id),mb=(W.godSaid||{})[id]==='maybe';
+ const pre=!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`;
+ const kids=young()?'\n\nYour aunt has taken the whole household to Oddveig\'s for the night, and the young ones have already decided which stories they want to hear.':'';
+ const yes=ch(loved(id)?'Say yes, and make love':'Say yes to a night together',pre+(W.part===2?'':'You say yes. You agree to meet when it gets dark, and the day has never been so long.\n\n')+(again?words(oneOf(COME),id):CR[id].come)+kids,{intimacy:id,sleep:1,said:[id,'yes'],people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})});yes.note=oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day';
+ return mk('gask_'+id,again?'Once More':'What a God Would Like to Ask',[person(id)],again?words('{n} looks at you, and does not look away again. "I have thought about you on the road," {p.he} says. "Would you like to spend tonight with me, too?"',id):(mb?`You have thought about it since the last time, and ${n} can see it on you.\n\n`:'')+w.offer,[yes,...godNo(id)],{pic:(HP.town.places.find(p=>p[0]===W.here)||[])[2]||'p1_1',day:W.part!==2})}
