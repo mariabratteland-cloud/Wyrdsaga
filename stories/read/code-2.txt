@@ -64,37 +64,39 @@ WYRDSAGA: STORIES. The game code, file 2 of 11
 164: let tip='';
 165: /* what happens to you this morning. W.ev in the save means that something is still waiting for your answer */
 166: function happens(){delete W.ev;const nw=heardOf()||news()||kidEvent();if(nw&&nw.ev)W.ev=1;return nw}
-167: function wake(){const ate=W.food>0;if(ate)W.food--;H.hp=ate?maxhp():Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));W.sleep=null;W.part=0;W.day++;W.rests=0;W.season=seasonOf();liveDay();tip=`A new morning. ${WAKE[W.day%WAKE.length]} ${ate?'You ate well and slept well. Your health is full.':'You went to bed hungry, so you are only a little better.'}`;const gone=tooLate();if(gone)tip+=' '+gone;cleanPreg();const pt=pregTip();if(pt)tip+=' '+pt;W.here='home';W.from=null;const nw=happens();saveW();point('Long rest',1,autoGet());if(it_ok)tip+=' Your journey is saved.';if(nw)return scene(nw);place('home')}
-168: function rest(k){if(k==='time')return timePage();if(k==='left')return scene(pass(W.left));if(k==='eve'||k==='long'){const t=compTells();if(t)return scene(...t)}if(k==='short'){W.food--;W.rests++;H.hp=Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));tip='You sit down by the fire, eat something and rest your feet. You feel better.'}else if(k==='eve'){W.part=2;tip='The sun goes down over the bay. Lamps are lit, and people come in from their work.'}else{W.part=2;W.sleep=1;const L=W.night!=null&&W.day-W.night<2?[]:HP.scenes.filter(s=>s.at==='camp_night'&&!block(s));if(L.length){W.night=W.day;return scene(L[W.day%L.length])}const a=asks();if(a){W.night=W.day;return scene(a)}return wake()}saveW();place('home','camp')}
-169: /* love by the fire: they ask in their own way, the player says yes or no. A no changes nothing. It is only ever mentioned, and everybody is an adult who wants it. */
-170: const pregs=()=>W.preg||(W.preg=[]),real=id=>{const c=S&&S.cast.find(c=>c.id===id);return c&&c.real||(id==='partner'&&W.spouse)||id},heroW=()=>H.f[0]==='w',first=id=>person(id).name.split(' ')[0];
-171: const loved=id=>!apart(id)&&(W.spouse===id||flags.has('ho_with_'+id)||flags.has('ho_'+id+'_love')||id==='toste'||(W.bond[id]||0)>=45);
-172: const nightLine=id=>{id=real(id);return`${called()||'You'} and ${first(id)} ${loved(id)?'made love':'hooked up'}.`};
-173: function nightOf(id,L){id=real(id);const lv=loved(id);if(lv&&!flags.has('ho_lover_'+id)){flags.add('ho_lover_'+id);if(W.spouse!==id)L.push(['rot/i_family','You are lovers now'])}flags.add('ho_night_'+id);
-174:  /* the same chance as in the real game: 17 or more on a hidden d20, only between a woman and a man, and only she can carry. A married couple who are trying for a child need 11 */
-175:  if((person(id).gender==='woman')!==heroW()&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(person(id).gender!=='woman'||person(id).age==='ancient'||person(id).age<46)&&canBear()&&Math.floor(Math.random()*20)+1>=(fert()?fert()[1]:W.spouse===id&&flags.has('ho_want_child')&&!flags.has('ho_child_done')?11:17))pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
-176: /* a night that has been is a memory. While the two are friends, undecided or apart, Toste is nobody's lover; a new yes (ta_lovers) makes them sweethearts again */
-177: const apart=id=>id==='toste'&&W.spouse!=='toste'&&['ta_m_friendnow','ta_undecided','ta_goodbye','ta_spring'].some(f=>flags.has(f)),tosteAway=()=>W.spouse!=='toste'&&['ta_goodbye','ta_spring','ta_keep_away'].some(f=>flags.has(f));
-178: const lovers=()=>[...new Set([...(flags.has('ta_lovers')&&flags.has('ho_night_toste')?['toste']:[]),...[...flags].filter(f=>f.startsWith('ho_lover_')).map(f=>f.slice(9))])].filter(id=>!apart(id));
-179: const taken=()=>W.spouse||([...flags].find(f=>f.startsWith('ho_with_'))||'').slice(8)||(flags.has('ta_engaged')?'toste':'');
-180: const homeAlone=id=>id==='oddveig'?young()?' Your aunt has taken the whole household with her to Grelod\'s for the night, and it is quiet in the house.':' Your aunt has gone to Grelod\'s for the night, and it is quiet in the house.':young()?' Your aunt has taken the whole household with her to Oddveig\'s for the night, and it is quiet in the house.':' Your aunt is staying with Oddveig tonight, and it is quiet in the house.';
-181: function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||held(id)||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
-182:  const home=id!=='alva'||lv==='love';ask[id]=W.day+2;
-183:  return{id:'ask_'+id,title:lv==='spouse'?'Before You Sleep':'Somebody by Your Fire',adult:true,where:['farm'],needs:{},cast:[p,...(lv==='spouse'?[{id:'partner'}]:[])],start:'a',steps:{a:{text:(home?!/your aunt/i.test(a.ask)?'The day is over.'+homeAlone(id)+'\n\n':young()?'The day is over. '+(id==='oddveig'?'Grelod':'Oddveig')+' has taken everybody young in the house home with her for the night.\n\n':'':'')+a.ask,pic:'p1_1',fx:'fire',day:false,choices:[{t:lv==='casual'?'Say yes to a night together':'Say yes, and make love',k:'talk',win:{text:a.yes,effects:{intimacy:id,people:[{id,bond:lv==='casual'?4:6}]}}},{t:'Say no, not tonight',k:'talk',win:{text:a.no,effects:{}}}]}}}}
-184: @@PREG@@
-185: @@PREGFOLK@@
-186: @@TIME@@
-187: @@LOVE@@
-188: @@PARTY@@
-189: @@CROWD@@
-190: @@MORE@@
-191: @@LIVES@@
-192: @@MENU@@
-193: @@SIDE@@
-194: @@SAVE@@
-195: @@CHEAT@@
-196: @@GUARD@@
-197: const back=()=>{S=Z=null;if(W.sleep)return wake();W.here?place(W.here):town()};
-198: /* one test for everything a talk or a scene can ask for */
+167: function wake(){const fed=W.fed===W.day,ate=fed||W.food>0;if(ate&&!fed)W.food--;H.hp=ate?maxhp():Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));W.sleep=null;W.part=0;W.day++;W.rests=0;W.season=seasonOf();liveDay();tip=`A new morning. ${WAKE[W.day%WAKE.length]} ${ate?'You ate well and slept well. Your health is full.':'You went to bed hungry, so you are only a little better.'}`;const gone=tooLate();if(gone)tip+=' '+gone;cleanPreg();const pt=pregTip();if(pt)tip+=' '+pt;W.here='home';W.from=null;const nw=happens();saveW();point('Long rest',1,autoGet());if(it_ok)tip+=' Your journey is saved.';if(nw)return scene(nw);place('home')}
+168: function rest(k){if(k==='time')return timePage();if(k==='left')return scene(pass(W.left));if(k==='eve'||k==='long'){const t=compTells();if(t)return scene(...t)}if(k==='short'){W.food--;W.rests++;H.hp=Math.min(maxhp(),H.hp+Math.ceil(maxhp()/2));tip='You sit down by the fire, eat something and rest your feet. You feel better.'}else if(k==='eve'){W.part=2;tip='The sun goes down over the bay. Lamps are lit, and people come in from their work.'}else{W.part=2;W.sleep=1;const n=nightScene();return n?scene(n):wake()}saveW();place('home','camp')}
+169: /* what may happen by the fire before you fall asleep */
+170: function nightScene(){const L=W.night!=null&&W.day-W.night<2?[]:HP.scenes.filter(s=>s.at==='camp_night'&&!block(s));if(L.length){W.night=W.day;return L[W.day%L.length]}const a=asks();if(a)W.night=W.day;return a||null}
+171: /* love by the fire: they ask in their own way, the player says yes or no. A no changes nothing. It is only ever mentioned, and everybody is an adult who wants it. */
+172: const pregs=()=>W.preg||(W.preg=[]),real=id=>{const c=S&&S.cast.find(c=>c.id===id);return c&&c.real||(id==='partner'&&W.spouse)||id},heroW=()=>H.f[0]==='w',first=id=>person(id).name.split(' ')[0];
+173: const loved=id=>!apart(id)&&(W.spouse===id||flags.has('ho_with_'+id)||flags.has('ho_'+id+'_love')||id==='toste'||(W.bond[id]||0)>=45);
+174: const nightLine=id=>{id=real(id);return`${called()||'You'} and ${first(id)} ${loved(id)?'made love':'hooked up'}.`};
+175: function nightOf(id,L){id=real(id);const lv=loved(id);if(lv&&!flags.has('ho_lover_'+id)){flags.add('ho_lover_'+id);if(W.spouse!==id)L.push(['rot/i_family','You are lovers now'])}flags.add('ho_night_'+id);
+176:  /* the same chance as in the real game: 17 or more on a hidden d20, only between a woman and a man, and only she can carry. A married couple who are trying for a child need 11 */
+177:  if((person(id).gender==='woman')!==heroW()&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(person(id).gender!=='woman'||person(id).age==='ancient'||person(id).age<46)&&canBear()&&Math.floor(Math.random()*20)+1>=(fert()?fert()[1]:W.spouse===id&&flags.has('ho_want_child')&&!flags.has('ho_child_done')?11:17))pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
+178: /* a night that has been is a memory. While the two are friends, undecided or apart, Toste is nobody's lover; a new yes (ta_lovers) makes them sweethearts again */
+179: const apart=id=>id==='toste'&&W.spouse!=='toste'&&['ta_m_friendnow','ta_undecided','ta_goodbye','ta_spring'].some(f=>flags.has(f)),tosteAway=()=>W.spouse!=='toste'&&['ta_goodbye','ta_spring','ta_keep_away'].some(f=>flags.has(f));
+180: const lovers=()=>[...new Set([...(flags.has('ta_lovers')&&flags.has('ho_night_toste')?['toste']:[]),...[...flags].filter(f=>f.startsWith('ho_lover_')).map(f=>f.slice(9))])].filter(id=>!apart(id));
+181: const taken=()=>W.spouse||([...flags].find(f=>f.startsWith('ho_with_'))||'').slice(8)||(flags.has('ta_engaged')?'toste':'');
+182: const homeAlone=id=>id==='oddveig'?young()?' Your aunt has taken the whole household with her to Grelod\'s for the night, and it is quiet in the house.':' Your aunt has gone to Grelod\'s for the night, and it is quiet in the house.':young()?' Your aunt has taken the whole household with her to Oddveig\'s for the night, and it is quiet in the house.':' Your aunt is staying with Oddveig tonight, and it is quiet in the house.';
+183: function asks(){const N=HP.town.nights,tk=taken(),ask=W.ask||(W.ask={});let L=Object.keys(N).filter(id=>{const p=person(id);if(!(p.age==='ancient'||p.age>=18)||held(id)||tk&&tk!==id&&!flags.has('ho_open_'+tk)||CR[id]&&!likesMe(id)||!trick('charm')&&(W.bond[id]||0)<N[id].bond||W.day<(ask[id]||0)-(W.spouse===id&&flags.has('ho_want_child')?1:0))return false;if(W.spouse===id)return!(id==='toste'&&flags.has('ta_kiss_waits'));return ok(N[id].needs)&&(!heart||(heart==='Women')===(p.gender==='woman'))});const want=W.spouse&&flags.has('ho_want_child')&&!flags.has('ho_child_done')&&!pregs().length;if(!L.length||!want&&Math.random()>.65)return null;const id=L[W.n++%L.length],lv=W.spouse===id?'spouse':loved(id)?'love':'casual',A=N[id].asks.filter(a=>a.lvl===(lv==='spouse'&&!N[id].asks.some(y=>y.lvl===lv)?'love':lv)),k='n_'+id+lv;if(!A.length)return null;W.did[k]=(W.did[k]||0)+1;const a=A[(W.did[k]-1)%A.length],p=person(id);
+184:  const home=id!=='alva'||lv==='love';ask[id]=W.day+2;
+185:  return{id:'ask_'+id,title:lv==='spouse'?'Before You Sleep':'Somebody by Your Fire',adult:true,where:['farm'],needs:{},cast:[p,...(lv==='spouse'?[{id:'partner'}]:[])],start:'a',steps:{a:{text:(home?!/your aunt/i.test(a.ask)?'The day is over.'+homeAlone(id)+'\n\n':young()?'The day is over. '+(id==='oddveig'?'Grelod':'Oddveig')+' has taken everybody young in the house home with her for the night.\n\n':'':'')+a.ask,pic:'p1_1',fx:'fire',day:false,choices:[{t:lv==='casual'?'Say yes to a night together':'Say yes, and make love',k:'talk',win:{text:a.yes,effects:{intimacy:id,people:[{id,bond:lv==='casual'?4:6}]}}},{t:'Say no, not tonight',k:'talk',win:{text:a.no,effects:{}}}]}}}}
+186: @@PREG@@
+187: @@PREGFOLK@@
+188: @@TIME@@
+189: @@LOVE@@
+190: @@PARTY@@
+191: @@CROWD@@
+192: @@MORE@@
+193: @@LIVES@@
+194: @@MENU@@
+195: @@SIDE@@
+196: @@SAVE@@
+197: @@CHEAT@@
+198: @@GUARD@@
+199: const back=()=>{S=Z=null;if(W.sleep==='party'){W.sleep=1;const n=nightScene();if(n)return scene(n)}if(W.sleep)return wake();W.here?place(W.here):town()};
+200: /* one test for everything a talk or a scene can ask for */
 
 === END OF FILE code-2.txt
