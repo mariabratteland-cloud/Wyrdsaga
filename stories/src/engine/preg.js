@@ -142,9 +142,9 @@ And then there comes a kick, so hard that your hand is lifted up. You look at yo
  if(m<9||!x.told)continue;
  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
  const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
- return mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od],`Nine months have gone by, and now it is time. Oddveig is the first one through the door, with her sleeves rolled up.
+ const bh=birthHelp(x);return mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],`Nine months have gone by, and now it is time. Oddveig is the first one through the door, with her sleeves rolled up.
 
-${folkBirth(x)}
+${bh?bh.text+'\n\n':''}${folkBirth(x)}
 
 "A ${girl?'girl':'boy'}," says Oddveig. Your aunt has already started to cry.${oth}`,N3.map(k=>ch(`"Your name is ${k}"`,`You sprinkle a little water on the child's forehead and say the name aloud, as the custom is. "${k}," you say. The child sneezes.
 

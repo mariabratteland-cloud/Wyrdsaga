@@ -117,6 +117,8 @@ O={
 'leidolf':dict(funny='Leidolf laughs. Then he takes out his tally stick, stops, and looks at you unhappily. "I am supposed to report if anything happens," he says. "I shall write that it was a quiet day."',kind='"You KNOW that I am spying on you?" says Leidolf. "Yes," you say. "And you are still nice to me?" He is quite beside himself. "I am so bad at this," says Leidolf.'),
 'gudny':dict(bold='Gudny takes off one hat, puts on another, and looks at you from under the brim. "Now you are talking to the other me," she says. "She does not put up with that. She is also cheaper."',own='"I have got a hat for that," says Gudny. She digs through the whole wagon until she finds it. It is grey and soft. "I wear it when I am thinking about home. Borrow it. I know where you live."'),
 'solva':dict(own='Solva\'s hand goes to her hip, where nothing hangs any more. "The hardest thing I ever put down," she says, "was not the sword. It was the feeling that I had to be ready." She lets the hand fall. "It takes practice."',honest='"I never wanted anybody to clap," says Solva. "I wanted somebody to say that. What you said just now." She looks out over the bay for a while.')}
+from gods_src import WHO as GW,OWN as GO
+W.update(GW);O.update(GO)
 TONES=['kind','funny','honest','bold','own']
 people=set()
 for f in['hearth.json','hearth2.json','hearth6.json']:

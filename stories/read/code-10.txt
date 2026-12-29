@@ -1,4 +1,5 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
 13: const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
 14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
@@ -17,8 +18,8 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 27: /* one day in the lives of the others */
 28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
 29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
-30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
-31:  for(const c of [...L.c]){const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
+30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
+31:  for(const c of [...L.c]){if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
 32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
 33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
 34:   if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
@@ -169,7 +170,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 89:   ch('Help her, and do not talk about it',`You do what has to be done, and talk about something else. After a while ${n} puts her hand on your arm. "Thank you," she says. "For not saying anything about my feet."`,{people:[{id:x.by,bond:6}],xp:10},'do'),
 90:   ch('Ask what she would like most of all',`"To sleep on my stomach," says ${n} at once. You cannot help her with that. But you find two more pillows, and in the evening you build something out of them that almost feels the same.`,{people:[{id:x.by,bond:7}],xp:10})])};
 91: /* a child of the hero's own blood shows what it has from the family */
-92: const ownBlood=k=>!!k.by&&(person(k.by).gender==='woman')!==heroW(),
-93:  newKid=k=>ownBlood(k)&&!k.fs&&k.day!=null&&W.day-k.day>=8&&W.day-k.day<200&&!gone(k),
 
 === END OF FILE code-10.txt

@@ -8,4 +8,5 @@ FIX=[
 ('8',"Halla has put a skin on the kitchen table.","Halla has put a sheepskin on the table."),
 ('9',"I can get all the way to the kitchen.","I can get all the way to the supper table."),
 ('12',"I have never run to the door with a mirror in my hand before.","I have never run to the door with half my hair in a braid before."),
+('13',"Freyr pulls you aside at the mill.","Freyr pulls you aside beside the grinding stones."),
 ]
