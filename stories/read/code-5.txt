@@ -1,4 +1,21 @@
 WYRDSAGA: STORIES. The game code, file 5 of 10
+1: /* companions for the day, and what every folk can do: gift, craft, own path. Texts come from folk_src.py (hearth5.json) and party_src.py (party.json) */
+2: const PT=@@PARTYDATA@@,FK=HP&&HP.town.folk||{},myFolk=()=>FK[H.folk];
+3: const comp=()=>W&&W.comp&&W.comp.d===W.day&&!(W.comp.id==='toste'&&tosteAway())?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
+4: const compBon=k=>along()&&PT.who[along()].stats.includes(k)?2:0;
+5: /* can this person come into this scene? Not if they are already in it, and never into private moments */
+6: const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
+7: /* adds the companion and the special choices to a scene. Works on a copy */
+8: function together(s){const id=joins(s),X=[];s={...s,steps:{...s.steps},cast:[...s.cast]};
+9:  for(const x of PT.folk)if(x.s===s.id&&x.f.includes(H.folk))X.push([x,{req:{folk:x.f}}]);
+10:  if(id){s.comp=id;s.cast.push(person(id));const k=Array.isArray(s.start)?null:s.start_by?null:s.start,line=PT.who[id].kinds[PT.kind[s.id]];for(const n of k?[k]:Object.keys(s.steps))s.steps[n]={...s.steps[n],text:s.steps[n].text+'\n\n'+line};for(const x of PT.with)if(x.s===s.id&&x.w===id)X.push([x,{with:id}])}
+11:  /* x.as_ counts in the choices as they were written, before anything is put in front of them */
+12:  const orig={};for(const k in s.steps)orig[k]=s.steps[k].choices;
+13:  for(const [x,m] of X){const st=s.steps[x.k],o=orig[x.k][x.as_];s.steps[x.k]={...st,choices:[{t:x.t,k:o.k,...m,win:{...o.win,mood:undefined,text:x.x}},...st.choices]}}
+14:  return s}
+15: /* what the companion says after a roll, once when it goes well and once when it does not */
+16: function cheer(w){const id=along();if(!id||S[w?'yay':'oh'])return'';S[w?'yay':'oh']=1;return'\n\n'+oneOf(PT.who[id][w?'win':'lose'])}
+17: /* after an outing you know each other better */
 18: function outing(){const id=S.comp;if(!id||S.paid)return;S.paid=1;W.bond[id]=Math.min(100,(W.bond[id]||0)+3);const f='ho_out_'+id;if(!flags.has(f)){flags.add(f);logIt(`${first(id)} came with you for the first time: ${S.title}.`)}}
 19: /* asking somebody to come */
 20: function askAlong(id){const c=PT.who[id],b=W.bond[id]||0;if(!c||b<5||comp()===id||id==='toste'&&tosteAway())return[];const n=first(id);return[{t:`Ask ${n} to come along ${W.part===2?'this evening':'today'}`,k:'adv',off:b<15?`Get to know ${n} better first`:'',note:`Good company: ${c.good}`,win:{text:c.yes,effects:{comp:id},next:'more'}}]}
@@ -121,18 +138,5 @@ WYRDSAGA: STORIES. The game code, file 5 of 10
 39:  const L=freeTo(id)?wedWords(id):[],T=hisAnswer(id);x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
 40:  return mk('tell_'+id,'Something to Tell',[p,person('bergny')],(late?`You cannot hide the belly any more, and people have begun to talk. ${n} is standing in the doorway. He has run the whole way. "They are saying something down there," he says, "and I did not want to hear it from them. I would like to hear it from you."
 41: 
-42: "It is true," you say. "I did not know how to tell you."
-43: 
-44: He is quiet for a moment, and it hurts him a little, you can see that. Then it is as if the rest of it reaches him. `:`You have practised on the way. All of it goes out of your head when he looks at you. "I am going to have a child," you say. "Yours."
-45: 
-46: `)+T+offer,[...L,ch('Hold him, and say nothing for a while',`You stand close together, and you feel his heart against your forehead. It is going very fast. "How long have you known?" he asks after a while. "Long enough to have eaten eleven sour apples today," you say. He starts to laugh.
-47: 
-48: The next morning there is a whole basket of apples outside the door.`,{people:[{id,bond:12}],xp:15},'do'),ch('Tell him that you are afraid',`"So am I," he says at once. "We can be afraid in turns. You take the mornings, and I will take the nights." He keeps his word. Each time you wake up in the dark, somebody is there who says: "It is my turn now. You can sleep."`,{people:[{id,bond:14}],xp:15})],e)}
-49: /* she tells the hero that he is going to be a father */
-50: function sheTells(x){const own1=herNews(x.by),id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},knew=!!x.know;x.told=x.know=W.day;if(id===W.spouse)flags.add('ho_expecting');
-51:  return mk('tell_'+id,'Something to Tell',[p,person('bergny'),person('oddveig')],(own1?own1:id==='ylva'?`Ylva is waiting for you by the gate, early in the morning. Her arms are crossed. "It was not the fish," she says.
-52: 
-53: "No?" you say.
-54: 
 
 === END OF FILE code-5.txt

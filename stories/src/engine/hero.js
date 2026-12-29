@@ -1,6 +1,6 @@
 /* the hero on the stage, with a face that follows the text. Works for every hero with drawings in img/mood/hero_<folk>_<wa|wb|ma|mb>.webp: one sheet with all eight faces (an artifact holds at most 512 files), #feeling picks the face in template.html's CSS */
 const pre0=f=>(FOLK.find(x=>x[0]===f)||FOLK[0])[1],drawn=(f,p)=>MOODS['hero_'+pre0(f)+'_'+p]||null;
-const portrait=(f,p,g,h,one)=>{const L=drawn(f,p);return L&&L.length===8?h&&HAIRS[h]&&HLOOK[pre0(f)+'_'+p]?dress(`img/mood/hero_${pre0(f)}_${p}.webp`,h+(one?'t':''),one?'':'#'+(L.includes(g)?g:'calm')):`img/mood/hero_${pre0(f)}_${p}.webp#${L.includes(g)?g:'calm'}`:`img/av/${pre0(f)}_${p}.webp`};
+const portrait=(f,p,g,h,one)=>{const L=drawn(f,p);return L&&L.length===8?h&&HAIRS[h]&&HLOOK[pre0(f)+'_'+p]?dress(`img/mood/hero_${pre0(f)}_${p}.webp`,h+(one?'t':''),one?'':'#'+(L.includes(g)?g:'calm')):`img/mood/hero_${pre0(f)}_${p}.webp#${L.includes(g)?g:'calm'}`:av(pre0(f)+'_'+p)};
 const face=g=>portrait(H.folk,H.f,g||'calm',H.hair),alive=()=>(drawn(H.folk,H.f)||[]).length===8;
 /* what the hero feels: only from sentences about "you", outside the quotes */
 const YOU=[['happy',/\byou (?:\w+ ){0,3}(?:laugh|laughing|smile|cheer|dance|grin|sing)\b|\byou (?:have never|are|feel|were)(?: \w+){0,2} (?:happy|glad|proud|pleased|rested|married)\b|\bboth of you (?:laugh|smile)|\byou .{0,40}and he laughs too\b/i],
@@ -15,7 +15,7 @@ const CHOSE=[['flirty',/^(?:kiss|flirt|wink|tease|dance with|take (?:his|her) ha
 const DREAD=/\b(?:wolf's teeth|swords?|torches|draug|claws|drown\w*|blood runs|dead man|corpse|growls)\b/i;
 const firstFeel=(L,t)=>{let g='',at=1e9;for(const [k,re] of L){const h=re.exec(t);if(h&&h.index<at&&!/\b(?:not|never|nobody|if|before|without)\b[^.,]*$/i.test(t.slice(Math.max(0,h.index-20),h.index))){at=h.index;g=k}}return g};
 function heroMood(c){if(c.die)return c.seen?c.die.w?'happy':'surprised':'calm';if(c.fx==='swirl')return'happy';const t=(c.t||'').replace(/"[^"]*"/g,' '),a=firstFeel(YOU,t)||(c.my?firstFeel(CHOSE,c.my.replace(/^[“"]/,'')):'');if(a)return a;
- const w=c.w;if(w&&w.main){const g=((moodOf(w.main,c.t||'',{main:w.main,mood:c.mood})||'').match(/[_#]([a-z]+)(?:\.webp)?$/)||[])[1]||feel(own(w.main,c.t||''));if(g==='flirty'&&/\bkiss|\blove you|\bbeautiful|\byour (?:hand|face|eyes|cheek|hair)/i.test(c.t))return'shy';if(g==='sad')return'sad';if(g==='happy'&&/\blaugh/i.test(t))return'happy'}
+ const w=c.w;if(w&&w.main){const g=((moodOf(w.main,c.t||'',{main:w.main,mood:c.mood})||'').match(/[_#]([a-z]+)\d?(?:\.webp)?$/)||[])[1]||feel(own(w.main,c.t||''));if(g==='flirty'&&/\bkiss|\blove you|\bbeautiful|\byour (?:hand|face|eyes|cheek|hair)/i.test(c.t))return'shy';if(g==='sad')return'sad';if(g==='happy'&&/\blaugh/i.test(t))return'happy'}
  return DREAD.test(t)?'afraid':'calm'}
 /* puts the hero to the left of the others. With three others there is only room for the small picture at the top */
 function heroShow(c){const wh=$('#wh'),n=c.w?Math.min(3,c.w.L.length):0,want=alive()&&(n<3||c.fx==='swirl');let f=wh.querySelector('[data-hero]');if(!want){if(f)f.remove();return}

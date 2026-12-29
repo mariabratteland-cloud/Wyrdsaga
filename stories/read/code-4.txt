@@ -1,4 +1,16 @@
 WYRDSAGA: STORIES. The game code, file 4 of 10
+26:  scene({id:'ex_'+id,title:a.title,at,where:['village'],needs:{},cast:(a.choices.flatMap(c=>[c.win,c.lose]).filter(Boolean).flatMap(o=>(o.effects.people||[]).map(p=>p.id))).filter((y,i,L)=>L.indexOf(y)===i&&y!==comp()).map(person),start:'a',steps:{a:{text:a.text,pic:a.pic||placeOf(at)[2],day:W.part!==2,choices:a.choices.map(c=>({...c,win:fx(c.win),...(c.lose?{lose:fx(c.lose)}:{})}))}}})}
+27: function walk(){const at=W.here,[t,e]=oneOf(HP.town.daily[at]);W.did['walk_'+at]=W.day;scene({id:'walk',title:'A Walk',at,where:['village'],needs:{},cast:[],start:'a',steps:{a:{text:t,pic:placeOf(at)[2],day:W.part!==2,auto:e,choices:[]}}})}
+28: /* choose who comes along, from the camp */
+29: function invite(id){const old=comp();scene({id:'join_'+id,title:'Who Comes With You',at:'home',where:['farm'],needs:{},cast:[person(id)],start:'a',steps:{a:{text:(old?`${first(old)} stays by the fire and keeps the soup warm.\n\n`:'')+PT.who[id].yes,pic:placeOf('home')[2],day:W.part!==2,auto:{comp:id},choices:[]}}})}
+30: /* a party by the fire, for everybody who likes you */
+31: function party(){const T=HP.town.party,all=friends(),st=W.n%all.length,G=[...all.slice(st),...all.slice(0,st)].slice(0,3),pp=(id,n)=>all.map(k=>({id:k,bond:k===id?n:2})),add=(o,id,n)=>({...o,effects:{...o.effects,people:[...pp(id,n),...(o.effects.people||[])]}});const z=snap();W.party=W.day;W.food-=2;
+32:  scene({id:'party',title:'A Party by the Fire',at:'home',where:['farm'],needs:{},cast:[...G.map(person),person('bergny')],start:'a',steps:{a:{text:[oneOf(T.open),...G.map(id=>T.who[id])].join('\n\n'),pic:'p1_1',day:false,fx:'fire',choices:[...G.map(id=>({t:'Dance with '+first(id),k:'do',win:{text:T.dance[id],effects:{xp:10,people:pp(id,7)}}})),...T.other.map(c=>({...c,win:add(c.win),...(c.lose?{lose:add(c.lose)}:{})}))]}}},z)}
+33: 
+
+##### side.js
+1: /* the menu that is always there (Mawk 28.12): on the left when the phone is unfolded, along the bottom when it is folded, as in the real game.
+2:    Look something up without leaving the scene: hero, party, quests, people, bag and what you know */
 3: const TABS=[['Hero','hero'],['Party','people'],['Quests','quests'],['People','party'],['Bag','gear'],['Lore','lore'],['Save','saga'],['Cheats','menu']];
 4: const side=document.createElement('div');side.id='sd';document.body.append(side);let tabNow='',backTo=null;
 5: const LV=[0,100,250,450,700,1000,1400,1900,2500,3200],lvl=()=>W?LV.filter(x=>(W.xp||0)>=x).length:1;
@@ -126,22 +138,5 @@ WYRDSAGA: STORIES. The game code, file 4 of 10
 36: 
 
 ##### party.js
-1: /* companions for the day, and what every folk can do: gift, craft, own path. Texts come from folk_src.py (hearth5.json) and party_src.py (party.json) */
-2: const PT=@@PARTYDATA@@,FK=HP&&HP.town.folk||{},myFolk=()=>FK[H.folk];
-3: const comp=()=>W&&W.comp&&W.comp.d===W.day&&!(W.comp.id==='toste'&&tosteAway())?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
-4: const compBon=k=>along()&&PT.who[along()].stats.includes(k)?2:0;
-5: /* can this person come into this scene? Not if they are already in it, and never into private moments */
-6: const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
-7: /* adds the companion and the special choices to a scene. Works on a copy */
-8: function together(s){const id=joins(s),X=[];s={...s,steps:{...s.steps},cast:[...s.cast]};
-9:  for(const x of PT.folk)if(x.s===s.id&&x.f.includes(H.folk))X.push([x,{req:{folk:x.f}}]);
-10:  if(id){s.comp=id;s.cast.push(person(id));const k=Array.isArray(s.start)?null:s.start_by?null:s.start,line=PT.who[id].kinds[PT.kind[s.id]];for(const n of k?[k]:Object.keys(s.steps))s.steps[n]={...s.steps[n],text:s.steps[n].text+'\n\n'+line};for(const x of PT.with)if(x.s===s.id&&x.w===id)X.push([x,{with:id}])}
-11:  /* x.as_ counts in the choices as they were written, before anything is put in front of them */
-12:  const orig={};for(const k in s.steps)orig[k]=s.steps[k].choices;
-13:  for(const [x,m] of X){const st=s.steps[x.k],o=orig[x.k][x.as_];s.steps[x.k]={...st,choices:[{t:x.t,k:o.k,...m,win:{...o.win,mood:undefined,text:x.x}},...st.choices]}}
-14:  return s}
-15: /* what the companion says after a roll, once when it goes well and once when it does not */
-16: function cheer(w){const id=along();if(!id||S[w?'yay':'oh'])return'';S[w?'yay':'oh']=1;return'\n\n'+oneOf(PT.who[id][w?'win':'lose'])}
-17: /* after an outing you know each other better */
 
 === END OF FILE code-4.txt
