@@ -137,6 +137,7 @@ And then there comes a kick, so hard that his hand is lifted up. ${n} looks at h
 {partner.He} lays your hand on {partner.his} belly and holds it there. You feel nothing. "Wait," {partner.he} whispers.
 
 And then there comes a kick, so hard that your hand is lifted up. You look at your hand. Somebody lives in there. You have known it for months, but it is only now that you understand it.`),[ch('Sing something for the child',`You sing the one about the goat on the roof. There is one kick for every beat. "It has a better sense of rhythm than you," says your aunt from her corner. ${n} laughs so much that the child gets hiccups.`,{people:[{id,bond:8}],xp:10}),ch('Tell the child about everybody who is waiting for it',`You tell it about the aunt with the frying pan, about the eight chairs, about the goat, and about the old man who once met a fish with eyes like two moons. When you have finished, it is quiet in there. "It has fallen asleep," whispers ${n}. "I think it felt safe."`,{people:[{id,bond:9}],xp:10})],{fx:'fire',day:false});
+ const tc=tosteCradle(x,p,au);if(tc)return tc;
  const fo=folkPreg(x,p,au,m);if(fo)return fo;
  if(m<9||!x.told)continue;
  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}

@@ -845,7 +845,7 @@ He never gets to the last verse, because you have turned around and kissed him.
  c("Fall asleep in his arms, and let the rest come another night","talk",o("""You lie down close to him with your nose against his neck. He smells of wood and smoke. "This is also a very good evening," he says. He pulls the blanket up around you, and tucks it in at the back, where you always get cold.
 
 You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "We are not in a hurry," he tells it. "But you are welcome." """,None,people=b("toste",22),xp=15))),
-},[toste,berg],pic="p1_1",who="toste",flags=["ho_married","ho_spouse_toste"],not_flags=["ho_family","ho_want_child"],time=["evening"],adult=True))
+},[toste,berg],pic="p1_1",who="toste",flags=["ho_married","ho_spouse_toste"],not_flags=["ho_family","ho_want_child","ho_cradle"],time=["evening"],adult=True))
 q=A[-1]["steps"]["cradle"]; own="I would like there to be somebody who is a little bit of you and a little bit of me. A child of our own blood, with your eyes and, if we are lucky, somebody else's nose."; assert own in q["text"]
 q["alt"]=[{"flag":"ho_two_alike","text":q["text"].replace(own,"There are children out there who have nobody. I would like one of them to have some of it.")}]
 A[-1]["steps"]["night"]["extra"]=[{"flag":"ho_leif_home","text":"Leif is spending the night at the smith's house. He has been looking forward to it all week.","after":"both the goat and the frying pan with her."},{"kids":1,"text":"The rest of the household has gone ahead, wrapped in blankets.","after":"both the goat and the frying pan with her."}]

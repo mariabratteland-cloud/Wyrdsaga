@@ -54,6 +54,7 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 - Nobody dies of old age yet.
 - The game itself counts how old people are and changes ages that are named in a text (Oddveig, Njal, Bergny, Yusuf).
 - Texts with a cradle or `{child…}` disappear by themselves when the first child is two years old. Pregnancy and the time of a birth come from `preg.js`. The first child with the husband or wife uses the scene `ho_child`; the ordinary menu opens it only for a foster child after `ho_winter`. Other births have a naming scene in `preg.js`.
+- Toste and the cradle: the scene `ho_toste_wish` comes after the wedding. When the hero carries his child before that scene, `tosteCradle` in `pregfolk.js` comes instead, a few days after he has been told: not married (he had thought that he would be married first, but he is glad anyway), engaged, or married. The flag `ho_cradle` keeps it from coming twice. Test: `tests/cradle.js`.
 - In every invitation at the hero's home, the game first says that all the children are sleeping at Oddveig's or Grelod's. The buttons always say "Say yes to a night together" or "Say yes, and make love", and "Say no, not tonight".
 - Saying no never changes a bond.
 - `extra` adds a sentence when something has happened, and `after` says where it goes in. `alt` replaces the text. `away` sends the household to Oddveig first. `gear_drop` takes a thing out of the bag.

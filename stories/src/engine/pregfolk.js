@@ -23,6 +23,47 @@ function folkPreg(x,p,au,m){if(PASSING||!x.told||m<2||m>8)return null;const s=x.
   ch('Sit down, and put your feet up',`You put your feet on a stool, and look at them. You have not seen them for a while. The child moves around a little, and then lies still as well. It is a good hour.`,{xp:15},'do'),
   ch('Ask your aunt if it is supposed to be like this',`"Exactly like this," says Bergny. She puts a rolled blanket behind your back, a little lower than you would have done, and at once it stops hurting. "I have learned that from Oddveig," she says. "Do not tell her that it works."`,{people:[{id:'bergny',bond:6}],xp:10})]);
  return null}
+/* Toste brings the cradle when the child came before the cradle scene (ho_toste_wish), also when the two are not married or have not spoken of it (Mawk 29.12) */
+function tosteCradle(x,p,au){if(x.by!=='toste'||!carrier(x)||!x.told||W.day<x.told+3||mon(x)>8||flags.has('ho_cradle')||W.did.ho_toste_wish!=null||tosteAway()||apart('toste')||(taken()&&taken()!=='toste')||(W.kids||[]).some(k=>k.by==='toste'))return null;
+ const wed=W.spouse==='toste',soon=!wed&&(flags.has('ta_engaged')||flags.has('ho_engaged'));
+ const order=wed?'':soon?`\n\nHe pushes a wood chip away with his foot. "I had thought that I would be married before I had a child," he says. "That is the order in all the songs. First the wedding, and then the cradle." He scratches his beard. "I have not even got a clean shirt for the wedding yet, and here I stand with a cradle."\n\n"Are you sorry about it?" you ask.\n\n"Sorry?" says Toste. "I am so glad that I have not slept since you told me. Somebody will just have to change the songs."`
+  :`\n\nHe pushes a wood chip away with his foot. "I had thought that I would be married before I had a child," he says. "That is the order in all the songs. First the wedding, and then the cradle." He looks at you quickly. "I am not saying it to make you hurry. I only noticed it, in the middle of the goat."\n\n"Are you sorry about it?" you ask.\n\n"Sorry?" says Toste. "I am so glad that I have not slept since you told me. Somebody will just have to change the songs."`;
+ const to=(c,n)=>{c.win.next=n;return c},F={flags:['ho_cradle']};
+ const s=mk('toste_cradle','What Toste Has Been Carving',[p,au],`When you come in this morning, Toste is standing in the middle of the floor with both hands behind his back. There are wood chips in his beard.
+
+"It is a bread trough," he says, before you have asked about anything.
+
+It is not a bread trough. It is too long for that, and it rocks. He sees that you see it. Slowly he puts it down on the floor between you. It is a cradle of light birch wood. Along the edge he has carved a row of small animals, and all of them are holding hands. One of them is a goat.
+
+"I started on it the same night that you told me," he says. "I have never wanted this before. I did not think that it was for me. I have walked past so many houses with a light in the window and children who laugh, and I have always walked on." He looks down at his hands. "And then you came. It is not that I wanted just any child. It is you. I love you so much that there is not room for all of it in the two of us. And now there is going to be somebody who is a little bit of you and a little bit of me. With your eyes and, if we are lucky, somebody else's nose."`+order+`
+
+He gives the cradle a small push with his foot. It rocks without a sound. "It can also hold bread," he says. "Until it is needed."`,[
+  to(ch('Step over the cradle, and put your arms around him',`You step over the cradle and hold him as tightly as you can. He makes a sound that is not a word. Then he lifts you up to spin you around, remembers in the middle of it, and puts you down again as if you were made of eggs.
+
+"Was that all right?" he asks, quite pale. "Are you both all right?" You say that you both are. He takes a step back to look at you, and hits his head on the beam so hard that all the pots jump. "That did not hurt," he says, with tears in his eyes. He is laughing.`,{...F,people:[{id:'toste',bond:20}],xp:20},'do'),'night'),
+  to(ch('Ask him what he is afraid of',`He sits down on the edge of the table. "That I shall be bad at it," he says. "That it will have my nose." He tries to smile, but it does not work. "And that I shall love it so much that I will not know where to put it. I have lost people. You do not get better at that by practising."
+
+You sit down beside him, close, and put your hand in his. After a while he squeezes it. "But I would rather be afraid together with you two than be brave alone," he says quietly. "I noticed that while I was carving the goat."`,{...F,people:[{id:'toste',bond:22}],xp:25},'exp'),'night'),
+  ...(wed?[]:[to(ch(soon?'Say that the child can dance at the wedding':'Say that the three of you can take things in your own order',soon?`"Then there will be three of us at the wedding," you say. "One way or another."
+
+Toste thinks about it. A smile spreads slowly over his whole face. "I shall have to make a very small bench," he says. He has already got his knife out. You take it from him, and give him a piece of bread instead.`:`"We can take it in our own order," you say. "The child first. Then breakfast. Then we will see."
+
+He laughs, and you can see his shoulders come down. "Breakfast is a good thing to have in the middle," says Toste. He takes your hand and holds it against his cheek. "I am not going anywhere, whatever order it comes in. I wanted you to know that. That is really what the cradle says. The goat is only there to be nice to look at."`,{...F,people:[{id:'toste',bond:20}],xp:20}),'night')])],{fx:'fire'});
+ s.steps.night={pic:'p1_1',day:false,fx:'fire',text:`That evening your aunt suddenly remembers that she has to sleep over at Oddveig's. She says so very loudly, and she takes both the goat and the frying pan with her. The door shuts. It becomes quiet.
+
+Toste puts more wood on the fire, although it does not need any. He moves the cradle a little closer to the warmth. He moves it back again. "I have stood in front of two hundred people with a wooden hand on a stick," he says, "and I have never been as nervous as this. And it has not even come yet."
+
+He sits down beside you. His eyes are grey-green in the daytime, but the firelight makes them light brown. He holds his hand out over your belly, and stops. "May I?" he asks.`,choices:[
+  ch('Take his hand, and put it there',`You put his hand where it is supposed to be. His palm is rough and very warm. He sits so still that you can hear the fire breathe.
+
+"Hello," he whispers at last. "I am the one with the nose." He is quiet for a while. "I have made you a goat," he says. Then he has to stop, because his voice does not hold any longer.`,{people:[{id:'toste',bond:15}],xp:15},'do'),
+  ch('Ask him to sing for the two of you',`He sings so softly that you feel it more than you hear it, through his chest and into your back. He has made the song himself. It is about a light in a window, and somebody who does not walk on this time.
+
+"There is a verse missing," you say when it is over. "Yes," says Toste. "I am waiting to find out what the name is."`,{people:[{id:'toste',bond:15}],xp:15}),
+  ch('Lean against him, and close your eyes',`You lean against him with your nose against his neck. He smells of wood and smoke. "This is a very good evening," he says. He pulls the blanket up around you, and tucks it in at the back, where you always get cold.
+
+You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "There is no hurry," he tells it. "But somebody is on the way."`,{people:[{id:'toste',bond:15}],xp:15},'do')]};
+ return s}
 /* the birth of a child outside the big scene with the husband or wife */
 const folkBirth=x=>{const i=pfNo(x),o=ownT(x.by,'birth',i>>1);return o&&i%2===0?o:pfText(carrier(x)?'carry_birth':'father_birth',o?i>>1:i,{n:first(x.by)})};
 /* ---- the other parent's own words, for those who have them (life/*.json from ChatGPT) ---- */
