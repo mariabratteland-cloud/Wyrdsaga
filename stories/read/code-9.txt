@@ -1,4 +1,10 @@
 WYRDSAGA: STORIES. The game code, file 9 of 11
+168: ['hroar',2,{},'Hroar has stopped swearing. It lasted for nine days. The iron became soft, the hens stopped laying, and Ubbe could not sleep. On the tenth day he hit his thumb, and the whole village breathed out.',[]],
+169: ['toste',.5,{flags:['ta_first_bench_done'],not_flags:['ta_goodbye','ta_spring','ho_spouse_toste','ta_first_kiss']},'Toste was away for a while, and then one evening he was sitting in the hall again, as if he had only been out to look at the moon. He had with him a new string, a black eye and a song about a drowned tax collector. He had also carried home somebody else\'s sack of flour, thirty miles, by mistake.',[]],
+170: ['toste',2,{flags:['ta_first_bench_done'],not_flags:['ta_goodbye','ta_spring','ho_spouse_toste']},'Some players came to the hall, and they had painted their faces white, as corpses. They played so loudly that a shutter fell off. In the middle of it Toste got up, borrowed some flour from the kitchen, and joined them. You have never seen anybody so happy. He could not speak for three days.',[]]];
+171: /* ---- letting time pass ---- */
+172: const other=()=>W.spouse||taken()||lovers()[0]||'';
+173: const canHave=id=>{if(!id)return false;const p=person(id);return !!p&&(p.age==='ancient'||p.age>=18)&&(p.gender==='woman')!==heroW()&&(p.gender==='woman'?p.age<46:canBear())};
 174: function conceive(id){pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
 175: const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We try to be careful',.006],wait:['We wait with nights together',0]},
 176:  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
@@ -180,10 +186,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 11
 113: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
 114:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
 115: 
-116: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
-117: 
-118: "Lovely weather," they say to each other.`}],choices:[
-119:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
-120: /* the last page. The player may go on living there if they want to */
 
 === END OF FILE code-9.txt

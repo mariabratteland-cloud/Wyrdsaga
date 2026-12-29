@@ -1,7 +1,7 @@
 /* somebody who plays and presses everything: real clicks on random buttons, in both stories, also tabs, cheats, saves and loads, back and leave. Everything that throws an error is written down */
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const SEC=+process.argv[2]||55;await Promise.all([[390,844],[840,900],[390,844],[840,900]].map(async([w,h],n)=>{const p=await b.newPage({viewport:{width:w,height:h}});const er=[];p.on('pageerror',e=>er.push(String(e.stack||e).slice(0,400)));p.on('requestfailed',r=>er.push('missing '+r.url().slice(-60)));p.on('dialog',d=>d.accept());
 await p.goto('file:///tmp/tcopy/index.html');await p.waitForTimeout(500);
-const r=await p.evaluate(async([sec,n])=>{const t0=Date.now(),c={},bad=new Set();let k=0,last='',same=0;const vis=e=>e.offsetParent&&!e.disabled&&e.getClientRects().length;
+const r=await p.evaluate(async([sec,n])=>{const t0=Date.now(),c={},bad=new Set();let k=0,last='',same=0;const vis=e=>e.id==='bk'?!e.disabled&&e.getBoundingClientRect().height>0:e.offsetParent&&!e.disabled&&e.getClientRects().length;
 matchMedia=()=>({matches:true});
 const sel='#m button,#m [role=button],#bk:not([disabled])';const recent=[];
 while(Date.now()-t0<sec*1000){k++;if($('#oops')){bad.add('OOPS '+localStorage.getItem('wt.problem')+' AFTER '+recent.slice(-6).join(' > '));$('#oops').remove()}

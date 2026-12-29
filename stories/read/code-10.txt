@@ -1,4 +1,9 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+116: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
+117: 
+118: "Lovely weather," they say to each other.`}],choices:[
+119:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
+120: /* the last page. The player may go on living there if they want to */
 121: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It is year ${y} in Alder Bay now, and neither of you has grown one day older since the golden wind came to stay.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
 122: /* what people say about two who do not change */
 123: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
@@ -161,10 +166,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 64: 
 65: You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "There is no hurry," he tells it. "But somebody is on the way."`,{people:[{id:'toste',bond:15}],xp:15},'do')]};
 66:  return s}
-67: /* the birth of a child outside the big scene with the husband or wife */
-68: const folkBirth=x=>{const i=pfNo(x),o=ownT(x.by,'birth',i>>1);return o&&i%2===0?o:pfText(carrier(x)?'carry_birth':'father_birth',o?i>>1:i,{n:first(x.by)})};
-69: /* ---- the other parent's own words, for those who have them (life/*.json from ChatGPT) ---- */
-70: const ownT=(id,key,i,k)=>{const L=(LF.own[id]||{})[key];return L&&L.length?lwords(L[i%L.length],id,null,k):''},ownL=(id,key)=>((LF.own[id]||{})[key]||[]).map(t=>lwords(t,id,null));
-71: /* he hears that he is going to be a father. Toste's answer about a child of their own blood always comes when the two have wished for one */
 
 === END OF FILE code-10.txt

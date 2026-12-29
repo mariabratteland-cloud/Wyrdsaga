@@ -1,4 +1,5 @@
 WYRDSAGA: STORIES. The game code, file 5 of 11
+62:  on('#bl',()=>{let n=0;try{const L=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^WYRD1/,'')))));for(const x of L)if(okItem(x)){const i=SV[x.id];if(i&&!i.gone&&i.at>=x.at)continue;putItem({id:x.id,slot:x.slot,label:String(x.label||'A save').slice(0,60),auto:x.auto?1:0,at:i&&i.gone?Date.now():+x.at||Date.now(),o:x.o});n++}}catch(e){return s('This code cannot be read. Check that all of it is there.')}again(n?`${n} ${n===1?'save':'saves'} came back.`:'You already have all of these saves.')})}
 63: const okItem=x=>!!x&&/^[\w.-]{2,60}$/.test(x.id)&&SLOTS.includes(x.slot)&&!!parse_(JSON.stringify(x.o||null))&&typeof x.o.W.day==='number'&&(!x.o.hero||FOLK.some(f=>f[0]===x.o.hero.folk)&&/^[wm][ab]$/.test(x.o.hero.f));
 64: /* the list from the front page, before a story is open */
 65: function loadPage(msg,from){S=null;if(!msg)openDir='';m.innerHTML=`<div class="home">${topp}<div class="in"><h1 class="sec" style="font-size:32px">Load a saved game</h1><p id="sm" role="status">${esc(msg||'')}</p>${items().length?'':'<p>There are no saved journeys on this device yet. If you have a backup code, open “Backup code” below and paste it there.</p>'}<div id="sl">${saveList(0)}</div><div class="row"><button class="wood" id="b">‹ Back</button></div></div></div>`;scrollTo(0,0);saveUI(m,0,t=>loadPage(t,from));$('#b').onclick=from||home}
@@ -148,7 +149,5 @@ WYRDSAGA: STORIES. The game code, file 5 of 11
 20:  return{text:'',pic:pic,day:!night,choices:[...['kind','funny','honest','bold','own'].map(t=>({t:words(RE.ask[t][n%3],id),k:'talk',tone:t==='own'?'honest':t,note:w[id+t]&&t===like?first(id)+' likes this':'',re:id+t,win:{text:reply(id,t),effects:{people:[{id,bond:t===like?4:t===dis?-1:1}]},next:'more'}})),{t:'Just nod and listen',k:'exp',win:{text:words(['{n} nods back. It is a good sort of silence.','You nod. {n} looks as if that was quite enough.','You do not say anything. {n} does not seem to mind.'][n%3],id),effects:{},next:'more'}}]}}
 21: 
 22: /* Admired from Afar: people look at you, and now and then something comes of it. At most twice a day, only the first time you come to a place that day.
-23:    Before Toste dares to speak to you (ta_cap), it can also be a small sign that he has been there */
-24: function glance(at){const G_=HP.town.glance;if(!W.adm||!G_)return'';if(W.glDay!==W.day){W.glDay=W.day;W.gl={}}const g=W.gl;if(!(at in g)){g[at]='';const n=Object.values(g).filter(Boolean).length,shy=flags.has('ta_ash_tree_done')&&!flags.has('ta_cap_done')&&!Object.values(g).some(x=>x&&x.tr);
 
 === END OF FILE code-5.txt

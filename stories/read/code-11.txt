@@ -1,4 +1,9 @@
 WYRDSAGA: STORIES. The game code, file 11 of 11
+67: /* the birth of a child outside the big scene with the husband or wife */
+68: const folkBirth=x=>{const i=pfNo(x),o=ownT(x.by,'birth',i>>1);return o&&i%2===0?o:pfText(carrier(x)?'carry_birth':'father_birth',o?i>>1:i,{n:first(x.by)})};
+69: /* ---- the other parent's own words, for those who have them (life/*.json from ChatGPT) ---- */
+70: const ownT=(id,key,i,k)=>{const L=(LF.own[id]||{})[key];return L&&L.length?lwords(L[i%L.length],id,null,k):''},ownL=(id,key)=>((LF.own[id]||{})[key]||[]).map(t=>lwords(t,id,null));
+71: /* he hears that he is going to be a father. Toste's answer about a child of their own blood always comes when the two have wished for one */
 72: const hisAnswer=id=>{const N=HP.town.news[id],L=[N,...ownL(id,'told_glad'),...ownL(id,'told_afraid')].filter(Boolean);return id==='toste'&&flags.has('ho_want_child')&&!(W.kids||[]).length?N:pick('ans'+id,L)};
 73: /* '' = the older words, which only Ylva and Alva have */
 74: const herNews=id=>{const L=ownL(id,'tells_you');return L.length?pick('new'+id,id==='ylva'||id==='alva'?['',...L]:L):''};
