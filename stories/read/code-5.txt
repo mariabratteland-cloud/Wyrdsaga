@@ -1,4 +1,11 @@
 WYRDSAGA: STORIES. The game code, file 5 of 11
+50: PAGE.Save=()=>`<p id="sm" role="status"></p><div id="mk"${openDir&&dirs().some(d=>d[0]===openDir)?' hidden':''}><p id="sst" role="status">${esc(saveState)}</p><label>Name of the save<input id="sn" maxlength="40" value="${esc(saveName())}"></label><div class="row"><button class="wood go" id="sv">Save now</button></div><p class="hint">The story also saves by itself after every long rest.${S?' You are in the middle of a scene now, so a save is from just before it.':''}</p></div><div id="sl">${saveList(1)}</div>`;
+51: const saveName=()=>W?`${cap(W.season)}, year ${yearNo()}`:'';
+52: function saveUI(p,inGame,again){const on=(q,f)=>{const e=p.querySelector(q);if(e)e.onclick=f};
+53:  on('#sv',()=>{const n=p.querySelector('#sn').value.trim()||saveName(),x=point(n,0);tellSaved(x,`Saved: ${n}`,again)});
+54:  /* into a folder and out again */
+55:  const show_=k=>{openDir=k;const e=p.querySelector('#sl'),mk=p.querySelector('#mk'),sm=p.querySelector('#sm');e.innerHTML=saveList(inGame);if(mk)mk.hidden=!!openDir;if(sm)sm.textContent='';saveUI(p,inGame,again);if(p===m)scrollTo(0,0);else p.scrollTop=0;const f=e.querySelector(openDir?'#dx':'.dir');if(f)f.focus({preventScroll:true})};
+56:  p.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>show_(b.dataset.dir));on('#dx',()=>show_(''));
 57:  p.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const r=b.parentNode.nextElementSibling;r.hidden=!r.hidden;b.setAttribute('aria-expanded',!r.hidden);b.textContent=r.hidden?'More':'Less'});
 58:  /* deleting and saving over ask once more, on the button itself */
 59:  p.querySelectorAll('[data-s] [data-do]').forEach(b=>b.onclick=()=>{const x=SV[b.closest('[data-s]').dataset.s],k=b.dataset.do;if(!x||!x.o)return;if(k==='load')return loadItem(x);if(!b.dataset.sure){p.querySelectorAll('[data-sure]').forEach(y=>{delete y.dataset.sure;y.textContent=y.dataset.do==='del'?'Delete':'Save over'});b.dataset.sure=1;b.textContent=k==='del'?'Tap again to delete':'Tap again to save over';return}if(k==='del'){dropItem(x.id);return again('Deleted: '+labelOf(x))}tellSaved(point(x.label,0,nowO(),slot(),x.id),'Saved over: '+x.label,again)});
@@ -142,9 +149,5 @@ WYRDSAGA: STORIES. The game code, file 5 of 11
 6:   for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...(x.o||w.effects),...x.e,flags:[...((x.o||w.effects).flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
 7:  return{...s,steps}}
 8: /* what kind of person you are: counted from the choices you make */
-9: const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};
-10: const toneOf=c=>c.tone||(c.roll&&/STR|CON/.test(c.roll.stat)?'bold':/\b(joke|laugh|sing|dance|pretend|funny)\b/i.test(c.t)?'funny':/\b(trick|lie|sneak|bargain|distract|secretly|bet|hide)\b/i.test(c.t)?'sly':/\b(truth|honest|exactly|admit|straight out|say that you)\b/i.test(c.t)?'honest':/\b(help|comfort|hold|thank|give|share|offer|sit down|sit with|stay|invite|take care)\b/i.test(c.t)?'kind':/\b(run|jump|climb|challenge|shout|fight|grab|throw)\b/i.test(c.t)?'bold':'');
-11: const tones=()=>W.tone||(W.tone={}),toneSum=()=>Object.values(tones()).reduce((a,b)=>a+b,0),repute=()=>{if(!W||toneSum()<12)return'';const t=tones();return Object.keys(TONE).reduce((a,b)=>(t[b]||0)>(t[a]||0)?b:a)},repBon=k=>{const r=typeof W!=='undefined'&&repute();return r&&TONE[r][2]===k?1:0};
-12: function remember(c){if(!W)return;const t=toneOf(c);if(t){tones()[t]=(tones()[t]||0)+1;if(tones()[t]===5)flags.add('ho_tone_'+t);if(toneSum()>=20)flags.add('ho_known')}if(!S.talk&&c._i!=null)(W.picks||(W.picks={}))[S.id+'.'+S.k]=c._i}
 
 === END OF FILE code-5.txt

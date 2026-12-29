@@ -19,6 +19,7 @@ def ed(s,k,*pairs):
 def flag(s,k,i,w,f): S[s][k]['choices'][i][w]['effects'].setdefault('flags',[]).insert(0,f)
 def extra(s,k,text,**x): S[s][k].setdefault('extra',[]).append({**x,'text':text})
 def alt(s,k,i,w,f,text): S[s][k]['choices'][i][w]['effects']['alt']={'flag':f,'text':text}
+ed('the_hole_in_the_door','ride',('long grey hair','long dark hair'))          # as she is drawn
 # ---- first meetings: a no costs nothing, and a choice that makes two people lovers says so before it is taken
 S['fm_birk']['thread']['choices'][2]['lose']['effects'].pop('people')
 ed('fm_birk','thread',('Offer a morning among the blossoms and be honest about your travels','Say yes to becoming lovers and promise a morning among the blossoms'),
