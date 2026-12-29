@@ -1,4 +1,10 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+101: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
+102:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
+103: 
+104: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
+105:  end:{pic:'p4_3',day:false,text:'',parts:[
+106:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
 107:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
 108: 
 109: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
@@ -31,7 +37,7 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-13: const inTown=id=>CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id];
+13: const inTown=id=>meant(id)&&(CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id]);
 14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
 15: /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
 16: const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
@@ -159,14 +165,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 48: 
 49: Toste thinks about it. A smile spreads slowly over his whole face. "I shall have to make a very small bench," he says. He has already got his knife out. You take it from him, and give him a piece of bread instead.`:`"We can take it in our own order," you say. "The child first. Then breakfast. Then we will see."
 50: 
-51: He laughs, and you can see his shoulders come down. "Breakfast is a good thing to have in the middle," says Toste. He takes your hand and holds it against his cheek. "I am not going anywhere, whatever order it comes in. I wanted you to know that. That is really what the cradle says. The goat is only there to be nice to look at."`,{...F,people:[{id:'toste',bond:20}],xp:20}),'night')])],{fx:'fire'});
-52:  s.steps.night={pic:'p1_1',day:false,fx:'fire',text:`That evening your aunt suddenly remembers that she has to sleep over at Oddveig's. She says so very loudly, and she takes both the goat and the frying pan with her. The door shuts. It becomes quiet.
-53: 
-54: Toste puts more wood on the fire, although it does not need any. He moves the cradle a little closer to the warmth. He moves it back again. "I have stood in front of two hundred people with a wooden hand on a stick," he says, "and I have never been as nervous as this. And it has not even come yet."
-55: 
-56: He sits down beside you. His eyes are grey-green in the daytime, but the firelight makes them light brown. He holds his hand out over your belly, and stops. "May I?" he asks.`,choices:[
-57:   ch('Take his hand, and put it there',`You put his hand where it is supposed to be. His palm is rough and very warm. He sits so still that you can hear the fire breathe.
-58: 
-59: "Hello," he whispers at last. "I am the one with the nose." He is quiet for a while. "I have made you a goat," he says. Then he has to stop, because his voice does not hold any longer.`,{people:[{id:'toste',bond:15}],xp:15},'do'),
 
 === END OF FILE code-10.txt

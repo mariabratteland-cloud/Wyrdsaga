@@ -10,7 +10,7 @@ const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('ch
 /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-const inTown=id=>CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id];
+const inTown=id=>meant(id)&&(CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id]);
 const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
 /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
 const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));

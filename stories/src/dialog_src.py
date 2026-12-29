@@ -13,6 +13,7 @@ R_,HALL,SEA=['forest','pasture','well','grove','mound','harbour'],'hall',['harbo
 GODPLACE={'odin':(R_,HALL,R_),'thor':(R_,R_,HALL),'loki':('forest',HALL,None),'freyr':(R_,R_,R_),'njord':(R_,HALL,'harbour'),'heimdall':(R_,HALL,None),'bragi':(HALL,R_,HALL),'freyja':(R_,HALL,None),'skadi':(R_,HALL,R_),'gefjon':(R_,HALL,R_),'frigg':(HALL,R_,HALL),'eir':(HALL,R_,HALL)}
 NEEDS={'dg_skadi_1':{'season':'winter'},'dg_skadi_2':{'season':'winter'},'dg_thor_1':{'at':R_},'dg_freyr_1':{'at':R_},'dg_freyr_2':{'at':R_},'dg_freyr_3':{'at':HALL},'dg_gefjon_1':{'at':R_},'dg_gefjon_2':{'at':HALL},'dg_loki_1':{'at':HALL},'dg_loki_3':{'at':HALL},'dg_odin_1':{'at':HALL},'dg_odin_3':{'at':HALL},'dg_thor_3':{'at':HALL},'dg_heimdall_1':{'at':R_},'dg_heimdall_3':{'at':R_},'dg_njord_3':{'at':R_},'dg_bragi_1':{'at':HALL},'dg_bragi_2':{'at':HALL},'dg_bragi_3':{'at':HALL},'dg_freyja_1':{'at':HALL},'dg_frigg_1':{'at':HALL},'dg_frigg_2':{'at':R_},'dg_frigg_3':{'at':HALL},'dg_eir_1':{'at':HALL},'dg_eir_2':{'at':HALL}}
 dreams={}
+from crowd_g import MATCH,both
 # the beings (part 14)
 from beings_src import PLACE_,NODREAM,NEEDS as BN,HELPS as BH
 BEING=set(PLACE_);NEEDS.update(BN);HELPS.update(BH)
@@ -25,7 +26,18 @@ for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',
     for who,a,b in FIX:
         a,b=json.dumps(a,ensure_ascii=False)[1:-1],json.dumps(b,ensure_ascii=False)[1:-1]
         if who==n: assert raw.count(a)==1,(n,a,raw.count(a));raw=raw.replace(a,b)
+    PP={}
     for who,v in json.loads(raw)['people'].items():
+        if who in MATCH:   # a woman and a man with the same words; the baby texts differ
+            t=both(who,{a:b for a,b in v.items() if a!='baby'})
+            for k,x in t.items():
+                w=k.endswith('_w');b=v.get('baby',{}).get('woman' if w else 'man')
+                for tp in x['topics']:tp['id']+=k[-2:]
+                if b:x['baby']=both(who,b)[k]
+                elif 'life' in x:x['life'].pop('newborn',None)   # too old to have a child
+                PP[k]=x
+        else:PP[who]=v
+    for who,v in PP.items():
         assert who in TOWN,(f,who)
         w=TOWN[who]['gender']=='woman';bond=lambda x:{'needs':{'bond':{who:x['bond']}} if x.get('bond') else {}}
         greet[who]=greet.get(who,[])+[{'text':g['text'],**bond(g)} for g in v.get('greet',[])]

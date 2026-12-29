@@ -1,4 +1,6 @@
 WYRDSAGA: STORIES. The game code, file 6 of 11
+13: const fameBox=()=>{const r=repute(),t=tones(),mx=Math.max(1,...Object.values(t));return`<h3>What people think of you</h3><p>${r?`<b>${W.byname?esc(W.byname)+'. ':''}</b>${TONE[r][1]}. <b>+1 to ${STAT[TONE[r][2]]}.</b>`:'They are still making up their minds. It depends on what you choose to say and do.'}</p>${toneSum()?`<div class="tn">${Object.keys(TONE).map(k=>`<span>${cap(TONE[k][0])}</span><div class="bar"><i style="width:${Math.round(100*(t[k]||0)/mx)}%"></i></div>`).join('')}</div>`:''}`};
+14: /* a choice comes back some days later. After two years it is old news */
 15: const later=n=>Object.keys(n.after||{}).every(k=>{const d=W.did[k];return d!=null&&W.day-d>=n.after[k]&&(W.day-d<=720||(n.flags||[]).includes('ta_spring'))/* a promise to meet in spring never grows old */})&&Object.keys(n.pick||{}).every(k=>W.picks&&n.pick[k].includes(W.picks[k]));
 16: /* after something new has been said: how do you answer? First their own reply, then replies that fit how they are */
 17: const answers=(id,c)=>!!RE.who[id]&&!c.rep&&!!c.tid&&!(c.win.effects&&(c.win.effects.flags||[]).length);
@@ -137,7 +139,5 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 120: 
 121: "Has Yusuf changed the ale?" she asks. "It smells like a wet dog. Everything smells like a wet dog. You smell like a wet dog. I am sorry." She takes a bite of a raw onion, chews it, and looks surprised at how good it is.
 122: 
-123: "I am probably only tired," says Alva. But she is thinking about something. You can see it.`),[...askDenies(id),ch('Think about what you are seeing',`Sick in the morning. Tired. Strange food. You have seen this before, on the farm next door, and that time there were twins. You say nothing. It is hers to say. But you start to look at cradles, in secret, and you think that nobody notices. Your aunt notices.`,{knows:id,xp:10},'exp',{stat:'WIS',dc:11},`You think hard. Sick in the morning. Tired. Strange food. "I know what it is," you say. "You have worms." You get an onion in the head.`),ch('Bring her some water, and carry what she was carrying',`She drinks it all, and then she leans her head against your shoulder for a moment. "Do not tell anybody that I was tired," says ${n}.`,{people:[{id,bond:8}]},'do'),ch('Ask old Oddveig what is wrong with her',`Oddveig does not even look up from her fish. "Sick in the morning, and wants strange food?" she says. "And you have been warming her bed?" She cuts the head off a herring. "Then I know what is wrong with her. It is you." You need to sit down. "Say nothing," says Oddveig. "Let her tell you herself."`,{knows:id,people:[{id:'oddveig',bond:4}],xp:10})],{pic:id==='ylva'?'p4_3':id==='vigdis'?'p1_2':'p2_1'});
-124:   if(!x.told&&m>=(id==='ylva'?4:3))return sheTells(x)}
 
 === END OF FILE code-6.txt

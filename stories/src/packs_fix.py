@@ -74,4 +74,5 @@ alt(y,'girl',0,'win','six_bought','You ask what she ate before the cake you boug
 alt(y,'girl',2,'win','six_bought','You tip the beads you paid for onto a flat stone and crush them. Yrla watches every one of them go. Then she gathers the red chips in the grey cloth. "He weighs the bits," she tells you. She can give back all the broken glass, and nobody will cut themselves on it. But she had hoped you would wear them.')
 alt(y,'girl',3,'win','six_bought','You hold up the cloth you bought, high enough to hide the holes in the beads. A trader buys the lot for a necklace. You give Yrla a part of the silver, because she asks for it, and she runs. A customer leaves the market with glass that may cut the wearer.')
 for p,d in D.items():
+    d=json.loads(json.dumps(d).replace('"woman": "Eldrid"','"woman": "Eldbjorg"'))   # another Eldrid lives in Alder Bay
     json.dump(d,open(R+p+'.json','w'),ensure_ascii=False,indent=1);print(p+':',len(d['scenes']),'scenes')

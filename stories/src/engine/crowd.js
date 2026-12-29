@@ -1,5 +1,7 @@
 /* the crowd: 40+ people who live in Alder Bay. Everybody is an adult. Flirting and nights work when both fall for each other. Texts: crowd_a/b/c.py -> hearth6.json */
 const CR=HP&&HP.town.crowd||{};if(HP&&HP.town.kind)Object.assign(PT.kind,HP.town.kind);
+/* six people can be a woman or a man (crowd_g.py: <id>_w and <id>_m). One of the two lives in Alder Bay in each journey: the one the hero can fall for, or either of them if that can be anybody. It never changes later */
+const meant=id=>{const x=/^(netmaker|birk|eld|vig|mild|ravn)_([wm])$/.exec(id);if(!x||!W)return true;const G=W.mg||(W.mg={});if(!G[x[1]])G[x[1]]=heart==='Women'?'w':heart==='Men'?'m':Math.random()<.5?'w':'m';return G[x[1]]===x[2]};
 const grown=p=>!!p&&(p.age==='ancient'||p.age>=18),likesMe=id=>CR[id].likes==='all'||(CR[id].likes==='women')===heroW(),iLike=id=>!heart||(heart==='Women')===(person(id).gender==='woman');
 const words=(t,id)=>{const w=person(id).gender==='woman',c=x=>x[0].toUpperCase()+x.slice(1);return t.replace(/\{n\}/g,first(id)).replace(/\{p\.(\w+)\}/g,(a,k)=>{const l=k.toLowerCase(),r={he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'}[l];return k===l?r:c(r)})};
 /* a quiet place stays quiet: people you know, people who need you, and a few strangers. The rest are one tap away */

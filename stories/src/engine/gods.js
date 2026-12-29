@@ -1,7 +1,7 @@
 /* gods who walk among people (Mawk 29.12, part 13). Now and then one of them comes to Alder Bay for two days: on a road in the daytime, in the hall in the evening.
    A sign in the morning tells it. In the grove the hero can lay down an offering and call on one. Good friends visit each other's dreams.
    Frigg and Eir come when a hero is giving birth. Data: gods_src.py -> gods.json, people: crowd_d.py, words: dialog13 */
-const GD=@@GODSDATA@@,GODS=Object.keys(GD.sign),isGod=id=>GODS.includes(id),godOut=id=>isBeing(id)?beingOut(id):!isGod(id)||!!W.god&&W.god.id===id&&W.day>=W.god.a&&W.day<=W.god.b,
+const GD=@@GODSDATA@@,GODS=Object.keys(GD.sign),isGod=id=>GODS.includes(id),godOut=id=>isBeing(id)?beingOut(id):!meant(id)?false:!isGod(id)||!!W.god&&W.god.id===id&&W.day>=W.god.a&&W.day<=W.god.b,
  nameOf=id=>(isGod(id)||isBeing(id))&&!W.bond[id]?'a stranger':first(id),godComes=(id,day)=>{W.god={id,a:day,b:day+1}};
 /* every morning: is a god on the road? */
 function godDay(){if(!flags.has('ho_start_done'))return'';if(W.god&&W.day>W.god.b){W.godLast=W.god.b;W.god=null}

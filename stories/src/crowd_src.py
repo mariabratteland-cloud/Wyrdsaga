@@ -2,12 +2,12 @@
 import json
 import crowd_a,crowd_b
 VILLAGE=len(crowd_a.N)
-import crowd_d,crowd_e,crowd_f
+import crowd_d,crowd_e,crowd_f,crowd_g
 from gods_src import LOVE,HELP
 import beings_src
 from crowd_c import H,Q,EXTRA,AGAIN
 import crowd_love
-crowd_love.L.update(LOVE);crowd_love.L.update(beings_src.LOVE);crowd_love.L.update(crowd_f.LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
+crowd_love.L.update(LOVE);crowd_love.L.update(beings_src.LOVE);crowd_love.L.update(crowd_f.LOVE);crowd_love.L.update(crowd_g.LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
 R='/mnt/project-files/dnd-spill/design/scenes/'
 N=crowd_a.N
 AVA={'human':'human','dwarf':'dwarf','light elf':'light elf'}

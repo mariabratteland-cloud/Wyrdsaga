@@ -123,6 +123,8 @@ from beings_src import WHO as BW,OWN as BO
 W.update(BW);O.update(BO)
 from crowd_f import WHO as FW,OWN as FO
 W.update(FW);O.update(FO)
+from crowd_g import WHO as VW,OWN as VO
+W.update(VW);O.update(VO)
 TONES=['kind','funny','honest','bold','own']
 people=set()
 for f in['hearth.json','hearth2.json','hearth6.json']:

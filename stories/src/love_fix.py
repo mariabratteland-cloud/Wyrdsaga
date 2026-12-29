@@ -130,4 +130,5 @@ for i in range(3):
         if S[o]['free']['choices'][i].get(w): drop(o,'free',i,w,'birk_lovers')
 for q,d in D.items():
     t=json.dumps(d,ensure_ascii=False);assert '{ask.' not in t and '"ask"' not in t
+    d=json.loads(json.dumps(d).replace('"woman": "Eldrid"','"woman": "Eldbjorg"'))   # another Eldrid lives in Alder Bay
     json.dump(d,open(R+q+'.json','w'),ensure_ascii=False,indent=1);print(q+':',len(d['scenes']),'scenes')
