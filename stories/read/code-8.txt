@@ -1,4 +1,13 @@
 WYRDSAGA: STORIES. The game code, file 8 of 11
+79: ['Ask {k.him} to find a better answer than a fist','"You will meet more people like that," you say. "You cannot hit them all. Find something to say that is better." {k.name} goes away and thinks for three days. Then {k.he} walks up to the boy at the well, in front of everybody. "Leftovers are the best food," {k.he} says. "They have had time to taste of something." The whole well goes quiet, and then Grelod begins to clap.','clever',8,'answered an insult at the well so well that people still repeat it.']]],
+80: [12,'Somebody Has Come with an Offer','p1_1',`There is a guest at your table, a cousin of the smith, from a big farm two days to the south. She has come on an errand. She has watched {k.name} for some days, she says, and she likes what she has seen.
+81: 
+82: It is an old custom that a child of twelve can be fostered: live a year or two on another farm, learn another trade and get another family in addition to the one it has got. "We build, we trade, and we have a teacher of the law in the house," she says. "The child would come home with twice as many friends as before."
+83: 
+84: {k.name} is sitting quite still at the end of the table. You cannot see on {k.his} face what {k.he} wants. When you ask, {k.he} shrugs {k.his} shoulders. "What do you want?" asks {k.name}.`,[
+85: ['Say that you want {k.him} to go, and come home again','It is the hardest thing you have ever said, and you say it with a smile. {k.name} leaves on a grey morning with a bundle and a new knife. It is quiet in the house. There is one bowl too many on the table every evening, and nobody puts it away. In a year {k.he} is coming home. Your aunt cuts a mark in the doorpost for every full moon.','clever',5,'went to live for a year on a big farm in the south, to learn the law.',360],
+86: ['Say that you would miss {k.him} too much','"I want you here," you say. "I know that it is selfish." {k.name} lets out {k.his} breath, and all at once you see how frightened {k.he} has been. "Good," {k.he} says, "because I have already hidden my shoes." The guest laughs and is given more ale. She becomes a friend of the house, and she comes back every summer with cheese.','kind',10,'was asked to go and live on a big farm, and hid both shoes to be allowed to stay.'],
+87: ['Say that it is {k.his} life, and that {k.he} must choose','"It is not my choice," you say. "It is yours." {k.name} walks around the village for a whole day. {k.He} asks Njal, and Hroar, and the goat. In the evening {k.he} comes in and sits down. "I will learn a trade," {k.he} says, "but here. I have made an agreement with the smith, the shipbuilder and Yusuf. One winter each." {k.He} holds out {k.his} hand to you, like a grown trader. You shake it.','stubborn',8,'made an agreement with three masters at the age of twelve, all alone.']]],
 88: [16,'The Light in the Boat Shed','p4_3',`It is the middle of the night, and {k.name}'s bed is empty. {k.He} is sixteen, and you tell yourself that it is nothing to worry about. Then you put on your cloak and go out to worry properly.
 89: 
 90: There is a light in the boat shed. {k.name} is sitting on the floor with a map, a bundle of dried fish and your old travelling cloak. {k.He} starts when {k.he} sees you, but {k.he} does not try to hide any of it.
@@ -85,23 +94,5 @@ WYRDSAGA: STORIES. The game code, file 8 of 11
 171: /* ---- letting time pass ---- */
 172: const other=()=>W.spouse||taken()||lovers()[0]||'';
 173: const canHave=id=>{if(!id)return false;const p=person(id);return !!p&&(p.age==='ancient'||p.age>=18)&&(p.gender==='woman')!==heroW()&&(p.gender==='woman'?p.age<46:canBear())};
-174: function conceive(id){pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
-175: const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We try to be careful',.006],wait:['We wait with nights together',0]},
-176:  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
-177:  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
-178: /* one day goes by. Returns something when the clock has to stop */
-179: function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
-180:  if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
-181:  PASSING=true;const nw=news();PASSING=false;if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
-182:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
-183:  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
-184:  const late=tooLate();if(late)return{tip:late};
-185:  if(moonIn()===0&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end)))return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
-186:  return null}
-187: function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.part=W.late=0;const c={d0:W.day,s0:W.season};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}if(st&&n-i>=7)W.left=n-i;if(st&&st.nx&&st.nx.ev)W.ev=1;
-188:  W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';if(!(st&&st.nx&&st.nx.id==='ho_winter'))W.part=0;
-189:  const F=W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
-190:  if(F==='family'){for(const k of W.kids||[])k.h=Math.min(100,k.h+Math.min(15,Math.round(i/40)));if(W.spouse)W.bond[W.spouse]=Math.min(100,(W.bond[W.spouse]||0)+Math.min(10,Math.round(i/30)))}else if(i>=150)for(const k of W.kids||[])k.h=Math.max(0,k.h-Math.min(12,Math.round(i/60)));
-191:  if(F==='friends')for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+Math.min(10,Math.ceil(i/45)));
 
 === END OF FILE code-8.txt

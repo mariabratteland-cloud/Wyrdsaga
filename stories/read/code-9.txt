@@ -1,4 +1,22 @@
 WYRDSAGA: STORIES. The game code, file 9 of 11
+174: function conceive(id){pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
+175: const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We try to be careful',.006],wait:['We wait with nights together',0]},
+176:  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
+177:  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
+178: /* one day goes by. Returns something when the clock has to stop */
+179: function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
+180:  if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
+181:  PASSING=true;const nw=news();PASSING=false;if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
+182:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
+183:  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
+184:  const late=tooLate();if(late)return{tip:late};
+185:  if(moonIn()===0&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end)))return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
+186:  return null}
+187: function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.part=W.late=0;const c={d0:W.day,s0:W.season};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}if(st&&n-i>=7)W.left=n-i;if(st&&st.nx&&st.nx.ev)W.ev=1;
+188:  W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';if(!(st&&st.nx&&st.nx.id==='ho_winter'))W.part=0;
+189:  const F=W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
+190:  if(F==='family'){for(const k of W.kids||[])k.h=Math.min(100,k.h+Math.min(15,Math.round(i/40)));if(W.spouse)W.bond[W.spouse]=Math.min(100,(W.bond[W.spouse]||0)+Math.min(10,Math.round(i/30)))}else if(i>=150)for(const k of W.kids||[])k.h=Math.max(0,k.h-Math.min(12,Math.round(i/60)));
+191:  if(F==='friends')for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+Math.min(10,Math.ceil(i/45)));
 192:  let found='';if(F==='wander'&&i>=25){const L_=FIND.filter(x=>!W.gear.includes(x));if(L_.length){found=L_[Math.floor(Math.random()*L_.length)];W.gear.push(found)}}
 193:  const s=summary(c,i,st,sv,found);saveW();return s}
 194: const FIND=['A silver coin with a horse on it, from very far away','An arrowhead of black stone, older than the oldest song','A raven feather that is always warm','A bear tooth on a leather string','A small bronze bell without a sound','A piece of amber with a fly in it','A whistle made of bird bone','A blue glass bead from a grave that the rain had opened'];
@@ -167,21 +185,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 11
 118: "Lovely weather," they say to each other.`}],choices:[
 119:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
 120: /* the last page. The player may go on living there if they want to */
-121: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It is year ${y} in Alder Bay now, and neither of you has grown one day older since the golden wind came to stay.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
-122: /* what people say about two who do not change */
-123: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
-124: 
-
-##### lives.js
-1: /* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
-2:    The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
-3:    Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
-4: const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
-5:  SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
-6: const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
-7:  same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
-8: /* steady = sweethearts or married. Then they say no to the hero, unless the cheat for allure is on */
-9: const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('charm')&&!!steady(id);
-10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 
 === END OF FILE code-9.txt

@@ -1,4 +1,17 @@
 WYRDSAGA: STORIES. The game code, file 5 of 11
+63: const okItem=x=>!!x&&/^[\w.-]{2,60}$/.test(x.id)&&SLOTS.includes(x.slot)&&!!parse_(JSON.stringify(x.o||null))&&typeof x.o.W.day==='number'&&(!x.o.hero||FOLK.some(f=>f[0]===x.o.hero.folk)&&/^[wm][ab]$/.test(x.o.hero.f));
+64: /* the list from the front page, before a story is open */
+65: function loadPage(msg,from){S=null;if(!msg)openDir='';m.innerHTML=`<div class="home">${topp}<div class="in"><h1 class="sec" style="font-size:32px">Load a saved game</h1><p id="sm" role="status">${esc(msg||'')}</p>${items().length?'':'<p>There are no saved journeys on this device yet. If you have a backup code, open “Backup code” below and paste it there.</p>'}<div id="sl">${saveList(0)}</div><div class="row"><button class="wood" id="b">‹ Back</button></div></div></div>`;scrollTo(0,0);saveUI(m,0,t=>loadPage(t,from));$('#b').onclick=from||home}
+66: const loadBtn=()=>`<button class="wood" id="ld" style="margin-bottom:14px"><img src="img/rot/i_saga.webp" alt=""><span>Load a saved game<small>${items().length?(n=>n===1?'One hero':n+' heroes')(dirs().length)+', '+count_(items().length):'Or get your journeys back with a backup code'}</small></span></button>`;
+67: /* ---- start-up: gather the newest of everything from the three places ---- */
+68: const take=x=>{if(!x||!x.id)return false;if(x.id.startsWith('auto.')||!x.gone&&!okItem(x))return false;const i=SV[x.id];if(i&&i.at>=x.at)return false;SV[x.id]=x;return true};
+69: try{for(const x of Object.values(JSON.parse(localStorage.getItem('wt.saves')||'{}')))take(x)}catch(e){}
+70: for(const k of SLOTS){const o=autoGet(k);bootAt[k]=o?o.at||0:-1}
+71: /* an automatic save from another place. Newer than what was here from the start: use it, but never pull the floor away under a story that is being played */
+72: function takeAuto(x,far){const k=x.id.slice(5),o=x.o&&parse_(JSON.stringify(x.o));if(!SLOTS.includes(k)||!o||(o.at||0)<=bootAt[k])return;const now=autoGet(k),moved=now&&(now.at||0)>bootAt[k];if(moved){if(now.at!==o.at)point('From another device',0,o,k,'far'+(o.at||0));return}if(now&&!now.at&&far)point('From before',0,now,k);bootAt[k]=o.at||0;const j=JSON.stringify(o);AUTO[k]=j;try{localStorage.setItem(k,j)}catch(e){lsBad=1}}
+73: const repaint=()=>{if(S)return;if($('#nw'))openTown(HP);else if($('#hero')&&m.querySelector('[data-p]')){const y=scrollY;home();scrollTo(0,y)}else if(tabNow==='Save'&&!document.activeElement.matches('#panel input,#panel textarea'))panel('Save')};
+74: async function gather(){const mine_=await KV.all();for(const[,x]of mine_)x&&String(x.id).startsWith('auto.')?takeAuto(x):take(x);prune();lsAll_();repaint();
+75:  try{if(window.claude&&claude.use){const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(d&&u){me_=await u.id();if(me_){db_=d;const q=await d.collection('data/users/'+me_).get(),have={};for(const s of q.docs){let x=null;try{x=JSON.parse(s.data().json)}catch(e){}if(!x)continue;have[x.id]=x.at||0;if(String(x.id).startsWith('auto.'))takeAuto(x,1);else take(x)}
 76:   cloudUp=1;prune();lsAll_();for(const x of Object.values(SV))if(!(have[x.id]>=x.at))later_(x.id,x,true);else KV.set(x.id,x);for(const k of SLOTS){const o=autoGet(k);if(o&&!(have['auto.'+k]>=(o.at||0)))later_('auto.'+k,{id:'auto.'+k,at:o.at||0,o},true)}}}}}catch(e){}
 77:  cloudAsked=1;repaint()}
 78: gather();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
@@ -137,25 +150,5 @@ WYRDSAGA: STORIES. The game code, file 5 of 11
 22: /* Admired from Afar: people look at you, and now and then something comes of it. At most twice a day, only the first time you come to a place that day.
 23:    Before Toste dares to speak to you (ta_cap), it can also be a small sign that he has been there */
 24: function glance(at){const G_=HP.town.glance;if(!W.adm||!G_)return'';if(W.glDay!==W.day){W.glDay=W.day;W.gl={}}const g=W.gl;if(!(at in g)){g[at]='';const n=Object.values(g).filter(Boolean).length,shy=flags.has('ta_ash_tree_done')&&!flags.has('ta_cap_done')&&!Object.values(g).some(x=>x&&x.tr);
-25:   if(n<2&&W.day>1&&Math.random()<.6){const tr=shy&&at!=='hall'&&Math.random()<.6,L=tr?G_.trace:G_.at[at]||[],sn=W.glSeen||(W.glSeen=[]),key=i=>(tr?'t':at)+i;let I=L.map((_,i)=>i).filter(i=>!sn.includes(key(i)));if(!I.length&&!tr){W.glSeen=sn.filter(k=>!k.startsWith(at));I=L.map((_,i)=>i)}
-26:    if(I.length){const i=I[Math.floor(Math.random()*I.length)],e=L[i][1];W.glSeen.push(key(i));g[at]={t:L[i][0],tr,e};if(e.food)W.food+=e.food;if(e.silver)H.silver+=e.silver;if(e.hp)H.hp=Math.min(maxhp(),H.hp+e.hp);saveW()}}}
-27:  const x=g[at];return x?`<p class="gl">${esc(x.t)}${Object.keys(x.e).map(k=>` <b>+${x.e[k]} ${{food:'food',silver:'silver',hp:'health'}[k]}</b>`).join('')}</p>`:''}
-28: 
-
-##### preg.js
-1: /* ---- pregnancy: the same rules as the real game (Mawk). Only a woman can carry a child, and only a man can father it.
-2:    Signs come month by month, some see it at once and some refuse to, and the father must be told.
-3:    A month is 30 days, and a long rest is one night. ---- */
-4: const mon=x=>Math.max(0,Math.min(9,Math.floor((W.day-x.day)/30))),carrier=x=>x.w==='hero';
-5: /* a hero who has been changed from woman to man (or back) can never go on carrying, or having fathered, that child */
-6: /* a scene that was finished has a day, also in saves where the game was closed on its last page */
-7: function datesOf(){const g=P.find(p=>p.pack===HP.town.guest_pack.pack);for(const s of [...HP.scenes,...(g?g.scenes:[])])if(W.did[s.id]==null&&(flags.has(s.id+'_done')||s.id==='ta_good_door'&&flags.has('ta_end')&&!W.spouse))W.did[s.id]=W.day;meetKids()}
-8: /* children of the village grow from the day you met them */
-9: function meetKids(){W.met=W.met||{};for(const[id,f]of Object.entries(MET))if(W.met[id]==null&&flags.has(f)){const d=W.did[id==='tora'?'ho_rurik1':'ho_boy'];W.met[id]=d==null?W.day:d}}
-10: /* saved games from before 28.12: no wedding is planned when the story has ended without one, and the goodbye needs a day */
-11: function tidyToste(){if(flags.has('ta_end')&&flags.has('ta_engaged')&&!flags.has('ta_wedding')&&!flags.has('ta_wed')&&!W.spouse)flags.delete('ta_engaged');if(flags.has('ta_goodbye')&&W.did.ta_goodbye==null)W.did.ta_goodbye=W.day;if(apart('toste'))flags.delete('ho_lover_toste');if(W.heard.includes('ts41'))flags.delete('ta_kiss_waits')}
-12: function cleanPreg(){tidyToste();const n=pregs().length;W.preg=pregs().filter(x=>{if(!x.w)x.w=heroW()?'hero':x.by;const f=person(x.by).gender==='woman';return carrier(x)?heroW()&&!f:!heroW()&&f});if(W.preg.length<n&&!W.preg.some(x=>x.by===W.spouse))flags.delete('ho_expecting')}
-13: const heavyNow=()=>!!W&&heroW()&&pregs().some(x=>carrier(x)&&mon(x)>=7);
-14: /* what the hero's own blood notices, from the real game: [month, words when she carries, words when somebody else does] */
 
 === END OF FILE code-5.txt

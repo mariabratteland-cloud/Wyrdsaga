@@ -1,4 +1,20 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+121: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It is year ${y} in Alder Bay now, and neither of you has grown one day older since the golden wind came to stay.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
+122: /* what people say about two who do not change */
+123: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
+124: 
+
+##### lives.js
+1: /* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
+2:    The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
+3:    Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
+4: const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
+5:  SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
+6: const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
+7:  same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
+8: /* steady = sweethearts or married. Then they say no to the hero, unless the cheat for allure is on */
+9: const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('charm')&&!!steady(id);
+10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
 13: const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
@@ -150,25 +166,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 69: /* ---- the other parent's own words, for those who have them (life/*.json from ChatGPT) ---- */
 70: const ownT=(id,key,i,k)=>{const L=(LF.own[id]||{})[key];return L&&L.length?lwords(L[i%L.length],id,null,k):''},ownL=(id,key)=>((LF.own[id]||{})[key]||[]).map(t=>lwords(t,id,null));
 71: /* he hears that he is going to be a father. Toste's answer about a child of their own blood always comes when the two have wished for one */
-72: const hisAnswer=id=>{const N=HP.town.news[id],L=[N,...ownL(id,'told_glad'),...ownL(id,'told_afraid')].filter(Boolean);return id==='toste'&&flags.has('ho_want_child')&&!(W.kids||[]).length?N:pick('ans'+id,L)};
-73: /* '' = the older words, which only Ylva and Alva have */
-74: const herNews=id=>{const L=ownL(id,'tells_you');return L.length?pick('new'+id,id==='ylva'||id==='alva'?['',...L]:L):''};
-75: const herSign=id=>{const L=ownL(id,'sign');return L.length?pick('sgn'+id,CR[id]?L:['',...L]):''};
-76: const askDenies=id=>{const L=ownL(id,'denies');return L.length?[ch('Ask her quietly if she is going to have a child',pick('den'+id,L),{people:[{id,bond:1}],xp:5})]:[]};
-77: function heGuesses(x,p){const id=x.by,G=ownL(id,'guesses');if(!G.length)return null;const t=pick('gs'+id,CR[id]?G:['',...G]);if(!t)return null;
-78:  return mk('dad_sees','He Has Noticed Something',[p],t,[{t:'Tell him that you are going to have a child, and that it is his',k:'talk',go:()=>tellHim(x)},ch('Say that you will tell him something soon',`"Soon?" says ${first(id)}. "Good soon, or bad soon?" "Good soon," you say. He nods, and tries not to ask any more. He almost manages it for a whole evening.`,{people:[{id,bond:4}]})])}
-79: /* a child is a few weeks old, and the other parent is busy with it */
-80: const laterKid=k=>ownBlood(k)&&!k.fa&&k.day!=null&&W.day-k.day>=35&&W.day-k.day<330&&!gone(k)&&!!ownT(k.by,'after',0,k);
-81: function weeksLater(){const i=(W.kids||[]).findIndex(laterKid);if(i<0)return null;const k=W.kids[i],n=first(k.by),p={...person(k.by),id:'partner',real:k.by,name:n,img:pimg(k.by),fixed:1};
-82:  return{...mk('fafter_'+i,`${n} and ${k.name}`,[p,person('bergny')],ownT(k.by,'after',i,k),[
-83:   ch(`Sit down with them for a while`,`You sit down close to them. Nobody says anything clever. ${k.name} yawns, and then ${n} yawns, and then you do. It is the best hour of the whole week.`,{people:[{id:k.by,bond:6}],xp:15},'do'),
-84:   ch(`Take ${k.name}, and let ${n} rest`,`${n} says that it is not needed. Then {partner.he} sits down, only for a moment, and is asleep at once. You walk up and down with ${k.name}, and tell the child very quietly who is snoring.`,{people:[{id:k.by,bond:8}],xp:10},'do')],{pic:'p1_1'}),now:()=>{k.fa=W.day}}}
-85: /* the last weeks */
-86: const HEAVY=(x,p,au)=>{const n=first(x.by),me=carrier(x);return mk('fheavy_'+x.by,'Not Long Now',[p,au],ownT(x.by,'heavy',pfNo(x)),me?[
-87:   ch(`Lean on ${n}`,`You lean on him with your whole weight, and he stands quite still, as if somebody had given him something very fine to hold. "Better?" he asks. "Better," you say.`,{people:[{id:x.by,bond:6}],xp:10},'do'),
-88:   ch('Tell him that you are tired of being pregnant',`"I know," says ${n}. He does not say that it will soon be over, and he does not say that it is worth it. He goes and finds you something to eat. It is exactly the right answer.`,{people:[{id:x.by,bond:7}],xp:10})]:[
-89:   ch('Help her, and do not talk about it',`You do what has to be done, and talk about something else. After a while ${n} puts her hand on your arm. "Thank you," she says. "For not saying anything about my feet."`,{people:[{id:x.by,bond:6}],xp:10},'do'),
-90:   ch('Ask what she would like most of all',`"To sleep on my stomach," says ${n} at once. You cannot help her with that. But you find two more pillows, and in the evening you build something out of them that almost feels the same.`,{people:[{id:x.by,bond:7}],xp:10})])};
-91: /* a child of the hero's own blood shows what it has from the family */
 
 === END OF FILE code-10.txt

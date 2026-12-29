@@ -36,12 +36,28 @@ WYRDSAGA: STORIES. The game code, file 4 of 11
 14: Bag(){return`<div class="nums"><span><img src="img/stat/silver.webp" alt="">Silver ${H.silver}</span><span><img src="img/rot/i_gear.webp" alt="">Food ${W.food}</span></div><h3>What you carry</h3>${W.gear.length?`<ul>${W.gear.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'<p>Only your purse and your good name.</p>'}`},
 15: Lore(){return`<h3>What you know</h3>${W.facts.length?`<ul>${W.facts.map(f=>`<li>${esc(HP.town.facts[f]||f)}</li>`).join('')}</ul>`:'<p>Nothing special yet. Talk to people and look closely at things.</p>'}<h3>Your saga so far</h3>${(W.log||[]).length?`<ul>${W.log.slice(-40).reverse().map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:'<p>It has only just begun.</p>'}`}};
 16: const railOK=()=>!!W&&flags.has('ho_start_done')&&!$('#nw');
-17: function rail(){const on=railOK();document.body.classList.toggle('rl',on);if(!on){tabNow='';side.innerHTML='';return}if(!$('#rail'))side.innerHTML=`<nav id="rail" aria-label="Your hero and your things">${TABS.map(([t,i])=>`<button data-tab="${t}" aria-pressed="false"><img src="img/rot/i_${i}.webp" alt=""><span>${t}</span></button>`).join('')}</nav><div id="shade" hidden></div><aside id="panel" hidden></aside>`,side.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{openDir='';panel(b.dataset.tab===tabNow?'':b.dataset.tab)}),$('#shade').onclick=()=>panel('')}
+17: function rail(){const on=railOK();document.body.classList.toggle('rl',on);if(!on){tabNow='';side.innerHTML='';return}if(!$('#rail'))side.innerHTML=`<nav id="rail" aria-label="Your hero and your things"><button id="bk" aria-label="Go back"><img src="img/rot/i_forward.webp" alt=""><span>Back</span></button>${TABS.map(([t,i])=>`<button data-tab="${t}" aria-pressed="false"><img src="img/rot/i_${i}.webp" alt=""><span>${t}</span></button>`).join('')}</nav><div id="shade" hidden></div><aside id="panel" hidden></aside>`,side.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{openDir='';panel(b.dataset.tab===tabNow?'':b.dataset.tab)}),$('#shade').onclick=()=>panel(''),$('#bk').onclick=goBack;backLook()}
 18: function panel(t){if(!railOK())return;rail();backTo=!tabNow&&t?document.activeElement:backTo;tabNow=t;const p=$('#panel');p.hidden=$('#shade').hidden=!t;side.querySelectorAll('[data-tab]').forEach(b=>{const o=b.dataset.tab===t;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});if(!t){if(backTo&&backTo.isConnected)backTo.focus({preventScroll:true});fresh();return}p.innerHTML=`<button class="wood" id="px">‹ Close</button><h2>${{Lore:'What you know',Save:'Save and load'}[t]||t}</h2>${PAGE[t]()}`;p.scrollTop=0;$('#px').onclick=()=>panel('');if(t==='Save')saveUI(p,1,x=>{panel('Save');$('#sm').textContent=x});if(t==='Cheats')cheatUI(p)}
 19: const journal=()=>panel('Quests');
 20: addEventListener('keydown',e=>{if(e.key==='Escape'&&tabNow)panel('')});
 21: new MutationObserver(()=>{if(tabNow)panel('');rail()}).observe(m,{childList:true});
-22: 
+22: /* one Back button for everything, always in the lower left corner (Mawk 29.12: the arrow of the Claude app at the top was pressed by mistake).
+23:    It closes what is open, or goes one step back in the text, out of the scene, or back to the menu. It never leaves the journey: in the village it rests */
+24: function backTo_(){const vis=e=>e&&e.style.display!=='none'&&!e.disabled;if(!railOK())return null;if(tabNow)return()=>panel('');if(S){const c=[...m.querySelectorAll('#p,#b')].find(vis);return c?()=>c.click():S.talk&&!m.querySelector('#x')?()=>back():null}
+25:  const v=[...m.querySelectorAll('[data-v]')].find(s=>!s.hidden);if(!v)return null;const g=v.querySelector('[data-go=menu]')&&v.dataset.v!=='menu'?v.querySelector('[data-go=menu]'):v.querySelector('[data-to]')||v.querySelector('#b');return g?()=>g.click():null}
+26: function goBack(){const f=backTo_();if(f)f();backLook();return!!f}
+27: let lookAt=0;function backLook(){const b=$('#bk');if(b)b.disabled=!backTo_()}
+28: new MutationObserver(()=>{if(!lookAt)lookAt=requestAnimationFrame(()=>{lookAt=0;backLook()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});
+29: /* the back key or back swipe of the phone does the same, where the app lets the game hear it. When there is nothing to go back to, the next press leaves as usual */
+30: let trap=0;const setTrap=()=>{if(!trap&&railOK())try{history.pushState({wyrd:1},'');trap=1}catch(e){}};
+31: addEventListener('click',()=>setTimeout(setTrap,0));addEventListener('popstate',()=>{if(!trap)return;trap=0;if(goBack())setTrap()});
+32: /* out by mistake: whoever comes back within twelve hours goes straight on, and an open scene opens again from its beginning */
+33: const OPEN_='wt.open',mark=o=>{try{o?localStorage.setItem(OPEN_,JSON.stringify(o)):localStorage.removeItem(OPEN_)}catch(e){}},marked=()=>{try{return JSON.parse(localStorage.getItem(OPEN_))}catch(e){return null}};
+34: const markNow=()=>{if(railOK())mark({k:slot(),at:Date.now(),s:S&&!S.ev?S.id:'',t:S&&S.talk||''})};
+35: function resume(){const o=marked();mark(null);if(!o||Date.now()-o.at>432e5||!SLOTS.includes(o.k))return false;ADM=o.k==='wt.admired'?1:0;const a=autoGet(o.k);if(!a||!a.W||!a.at||!a.flags.includes('ho_start_done')){ADM=0;return false}
+36:  try{tip='Welcome back. You are where you left off.';play(a);const g=P.find(p=>p.pack===HP.town.guest_pack.pack),s=o.s&&!S&&[...HP.scenes,...(g?g.scenes:[])].find(s=>s.id===o.s);
+37:   if(o.t&&!S&&W.here&&talkers(W.here).includes(o.t))talk(o.t,W.here);else if(s&&W.here&&doors(W.here).some(x=>x.s.id===s.id&&!x.why))scene(s);return true}catch(e){S=W=null;ADM=0;return false}}
+38: 
 
 ##### save.js
 1: /* Save and load (Mawk 28.12: a journey must never have to start again).
@@ -106,18 +122,5 @@ WYRDSAGA: STORIES. The game code, file 4 of 11
 60:  const t=p.querySelector('#bc'),s=x=>{const e=p.querySelector('#bs');if(e)e.textContent=x};
 61:  on('#bm',()=>{const a=SLOTS.map(k=>[k,autoGet(k)]).filter(x=>x[1]).map(([k,o])=>({id:'code'+k.slice(3)+(o.at||0),slot:k,label:'Where you were',auto:0,at:o.at||Date.now(),o}));t.value='WYRD1'+btoa(unescape(encodeURIComponent(JSON.stringify([...items(),...a]))));t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>s('Copied. Paste it somewhere safe.'),()=>s('Now copy the marked text.'))}catch(e){s('Now copy the marked text.')}});
 62:  on('#bl',()=>{let n=0;try{const L=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^WYRD1/,'')))));for(const x of L)if(okItem(x)){const i=SV[x.id];if(i&&!i.gone&&i.at>=x.at)continue;putItem({id:x.id,slot:x.slot,label:String(x.label||'A save').slice(0,60),auto:x.auto?1:0,at:i&&i.gone?Date.now():+x.at||Date.now(),o:x.o});n++}}catch(e){return s('This code cannot be read. Check that all of it is there.')}again(n?`${n} ${n===1?'save':'saves'} came back.`:'You already have all of these saves.')})}
-63: const okItem=x=>!!x&&/^[\w.-]{2,60}$/.test(x.id)&&SLOTS.includes(x.slot)&&!!parse_(JSON.stringify(x.o||null))&&typeof x.o.W.day==='number'&&(!x.o.hero||FOLK.some(f=>f[0]===x.o.hero.folk)&&/^[wm][ab]$/.test(x.o.hero.f));
-64: /* the list from the front page, before a story is open */
-65: function loadPage(msg,from){S=null;if(!msg)openDir='';m.innerHTML=`<div class="home">${topp}<div class="in"><h1 class="sec" style="font-size:32px">Load a saved game</h1><p id="sm" role="status">${esc(msg||'')}</p>${items().length?'':'<p>There are no saved journeys on this device yet. If you have a backup code, open “Backup code” below and paste it there.</p>'}<div id="sl">${saveList(0)}</div><div class="row"><button class="wood" id="b">‹ Back</button></div></div></div>`;scrollTo(0,0);saveUI(m,0,t=>loadPage(t,from));$('#b').onclick=from||home}
-66: const loadBtn=()=>`<button class="wood" id="ld" style="margin-bottom:14px"><img src="img/rot/i_saga.webp" alt=""><span>Load a saved game<small>${items().length?(n=>n===1?'One hero':n+' heroes')(dirs().length)+', '+count_(items().length):'Or get your journeys back with a backup code'}</small></span></button>`;
-67: /* ---- start-up: gather the newest of everything from the three places ---- */
-68: const take=x=>{if(!x||!x.id)return false;if(x.id.startsWith('auto.')||!x.gone&&!okItem(x))return false;const i=SV[x.id];if(i&&i.at>=x.at)return false;SV[x.id]=x;return true};
-69: try{for(const x of Object.values(JSON.parse(localStorage.getItem('wt.saves')||'{}')))take(x)}catch(e){}
-70: for(const k of SLOTS){const o=autoGet(k);bootAt[k]=o?o.at||0:-1}
-71: /* an automatic save from another place. Newer than what was here from the start: use it, but never pull the floor away under a story that is being played */
-72: function takeAuto(x,far){const k=x.id.slice(5),o=x.o&&parse_(JSON.stringify(x.o));if(!SLOTS.includes(k)||!o||(o.at||0)<=bootAt[k])return;const now=autoGet(k),moved=now&&(now.at||0)>bootAt[k];if(moved){if(now.at!==o.at)point('From another device',0,o,k,'far'+(o.at||0));return}if(now&&!now.at&&far)point('From before',0,now,k);bootAt[k]=o.at||0;const j=JSON.stringify(o);AUTO[k]=j;try{localStorage.setItem(k,j)}catch(e){lsBad=1}}
-73: const repaint=()=>{if(S)return;if($('#nw'))openTown(HP);else if($('#hero')&&m.querySelector('[data-p]')){const y=scrollY;home();scrollTo(0,y)}else if(tabNow==='Save'&&!document.activeElement.matches('#panel input,#panel textarea'))panel('Save')};
-74: async function gather(){const mine_=await KV.all();for(const[,x]of mine_)x&&String(x.id).startsWith('auto.')?takeAuto(x):take(x);prune();lsAll_();repaint();
-75:  try{if(window.claude&&claude.use){const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(d&&u){me_=await u.id();if(me_){db_=d;const q=await d.collection('data/users/'+me_).get(),have={};for(const s of q.docs){let x=null;try{x=JSON.parse(s.data().json)}catch(e){}if(!x)continue;have[x.id]=x.at||0;if(String(x.id).startsWith('auto.'))takeAuto(x,1);else take(x)}
 
 === END OF FILE code-4.txt

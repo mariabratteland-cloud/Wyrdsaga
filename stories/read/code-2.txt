@@ -20,7 +20,7 @@ WYRDSAGA: STORIES. The game code, file 2 of 11
 120: /* a scene counts when it is finished. Until then Z holds the world as it was just before it, and Leave goes back to that. Things that happen to you (ev) have no Leave: they wait in the save until they are answered */
 121: let Z=null;const snap=()=>({W:W&&JSON.parse(JSON.stringify(W)),flags:[...flags],hp:H.hp,silver:H.silver});
 122: function leave(){const s=S;if(s.nx)return scene(s.nx);if(Z&&!s.talk&&!s.time_&&!(s.steps[s.k]||{}).auto){W=Z.W;flags.clear();Z.flags.forEach(f=>flags.add(f));H.hp=Z.hp;H.silver=Z.silver}Z=null;W?back():list(packOf(s))}
-123: function scene(s,z){armed=false;Z=z||snap();if(W&&s.ev)delete W.ev;if(s.now)s.now();S=s=W?together(addMore(fill(s))):addMore(s);if(W&&s.needs&&s.needs.feast){H.silver-=s.needs.silver;W.did[s.id]=W.day;for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+4)}if(s.id==='tb_empty_grave')wipe('tb_');if(s.id==='ta_first_bench')wipe('ta_');if(s.id==='th_ladle'||s.id==='th_sun')wipe('th_');if(!W&&START.includes(s.id)){H.hp=maxhp();H.silver=20}pics();pic=PLACE[s.where[0]]||'p1_2';night=s.time&&s.time.length===1&&s.time[0]==='night';hist=[];at=0;
+123: function scene(s,z){armed=false;Z=z||snap();if(W&&s.ev)delete W.ev;if(s.now)s.now();S=s=W?together(addMore(fill(s))):addMore(s);if(W&&s.needs&&s.needs.feast){H.silver-=s.needs.silver;W.did[s.id]=W.day;for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+4)}if(s.id==='tb_empty_grave')wipe('tb_');if(s.id==='ta_first_bench')wipe('ta_');if(s.id==='th_ladle'||s.id==='th_sun')wipe('th_');if(!W&&START.includes(s.id)){H.hp=maxhp();H.silver=20}if(W)markNow();pics();pic=PLACE[s.where[0]]||'p1_2';night=s.time&&s.time.length===1&&s.time[0]==='night';hist=[];at=0;
 124:  m.innerHTML='<div class="play"><section class="stage" id="st"><div class="bgp"></div><div class="fxl"></div><div class="hud" id="hu"></div><div class="who" id="wh"></div></section><section class="card"><div class="parch" id="pa"></div><div class="act" id="ac"></div></section></div>';const al=W?'':ageLine(s);step(s.start_by==='stat'?RU.kl[H.cls][1][0]:s.start_by==='hero'?kind():Array.isArray(s.start)?s.start[W.n++%s.start.length]:s.start,al?say(al,{}):undefined)}
 125: function step(k,lead){S.k=k;if(W&&W.spouse&&kind()==='foster')flags.add('ho_two_alike');else if(W&&W.spouse)flags.delete('ho_two_alike');const s0=S.steps[k],s={...s0,...((s0.alt||[]).find(holds)||{})};if(s.parts){const a=[];for(const p of s.parts){pic=p.pic;night=p.day===false;const l=(a.length?a:lead||hist).slice(-1)[0];a.push(...say(p.text,{fx:p.fx,pv:l&&l.w}))}return push([...(lead||[]),...a],()=>choices(s))}if(W&&S.id==='ho_child'&&W.spouse==='toste'&&(k==='mother'||k==='father'))flags.add('ho_toste_child');if(s.pic)pic=s.pic;if(s.day!=null)night=!s.day;const last=(lead||hist).slice(-1)[0];push([...(lead||[]),...say(withExtra(s),{fx:s.fx,mood:s.mood,pv:last&&last.w,gain:s.auto?gains(s.auto):null})],s.auto?()=>fin({}):()=>choices(s))}
 126: function push(a,fn){const from=hist.length;hist.push(...a.map(x=>({...x,hp:x.hp==null?H.hp:x.hp,sv:x.sv==null?H.silver:x.sv})));at=from;after=fn;show()}
@@ -42,7 +42,7 @@ WYRDSAGA: STORIES. The game code, file 2 of 11
 142: const HP=P.find(p=>p.town),PARTS=['Morning','Afternoon','Evening'],partName=(w=W)=>w.part===2&&w.late?'Night':PARTS[w.part||0],isNight=()=>!!W&&W.part===2&&!!W.late;
 143: /* Admired from Afar is played in the same village with the same menu, but it has a save of its own */
 144: let ADM=0,heroFor='';const slot=()=>ADM?'wt.admired':'wt.world';
-145: const saveW=()=>{plenty();meetKids();autoPut(slot(),{W:{...W,heart},flags:[...flags].filter(f=>/^(ho|ta|q)_/.test(f)),hp:H.hp,silver:H.silver,path,hero:heroNow(),sx:{...sx},at:Date.now()})};
+145: const saveW=()=>{plenty();meetKids();autoPut(slot(),{W:{...W,heart},flags:[...flags].filter(f=>/^(ho|ta|q)_/.test(f)),hp:H.hp,silver:H.silver,path,hero:heroNow(),sx:{...sx},at:Date.now()});markNow()};
 146: const person=id=>aged(person0(id)),person0=id=>{if(HP.town.talks[id])return HP.town.talks[id].p;for(const p of [HP,P.find(p=>p.pack===HP.town.guest_pack.pack)])if(p)for(const s of p.scenes)for(const c of s.cast)if(c.id===id&&c.name)return c};
 147: const spouse=()=>{const id=W.spouse||([...flags].filter(f=>f.startsWith('ho_with_')).map(f=>f.slice(8))[0]||null);return id?person(id):null};
 148: const pimg=id=>(person(id)||{}).pv?pvOf(person(id)):MOODS[id]&&MOODS[id].includes('calm')?mimg(id,'calm'):id==='toste'?'img/face/toste-fjallsmed.webp':(c=>c&&c.pic?`img/npc/${c.pic}.webp`:c&&c.face?`img/face/${c.face}.webp`:null)(person(id));
@@ -86,6 +86,5 @@ WYRDSAGA: STORIES. The game code, file 2 of 11
 186: @@PREG@@
 187: @@PREGFOLK@@
 188: @@TIME@@
-189: @@LOVE@@
 
 === END OF FILE code-2.txt
