@@ -1,4 +1,49 @@
 WYRDSAGA: STORIES. The game code, file 6 of 11
+23: const FL=['You say something to {n} that makes {p.him} forget what {p.he} was doing. {p.He} finds it again after a while. {p.He} was holding it in {p.his} hand.','"You are standing in the light," says {n}. You ask if you should move. "No," says {n}. "Just stay there." {p.He} looks at you for a good while, and does not even try to hide it.','You let your hand lie beside {p.his} until your little fingers touch. Neither of you says a word about it. {n} talks about the weather, and calls the rain "you".','"What are you smiling at?" asks {n}. "At you," you say. {n} tries to look strict. It lasts for three breaths, and then {p.he} has to turn round and laugh at the wall.'];
+24: function sweet(id){const N=HP.town.nights[id],p=person(id),T=id==='toste',wed=W.spouse===id,ch_=!!trick('charm'),n=first(id),b=W.bond[id]||0,L=[],turn=(k,A)=>A[(W.did[k]||0)%A.length];
+25:  if(!grown(p)||!iLike(id)||held(id)||apart(id)||T&&(tosteAway()||path!=='Love'&&!wed))return L;
+26:  const court=T&&(flags.has('ta_courting')||flags.has('ta_lovers')||flags.has('ta_engaged')),kissed=!T||wed?!flags.has('ta_kiss_waits')||!T:flags.has('ta_first_kiss'),begun=wed||(T?court:ok(N.needs)),bar=T?30:Math.min(N.bond,28),near=begun||ch_&&!(N.needs.not_flags||[]).some(f=>flags.has(f));
+27:  if(!begun&&!ch_&&!(T&&b>=10))return L;
+28:  const say=(k,A,W_)=>words(turn(k,A),id);
+29:  if(W.did['fl_'+id]!==W.day){const A=T?TF[wed?'wed':court?'court':'before']:FL,k='nfl_'+id;L.push({t:`Flirt with ${n}`,k:'talk',win:{text:say(k,A),effects:{did:'fl_'+id,tick:k,people:[{id,bond:ch_?8:4}]},next:'more'}})}
+30:  if(T&&court&&!kissed&&!wed){L.push({t:'Give Toste the kiss that you saved',k:'talk',win:{text:TF.kiss,effects:{flags:['ta_first_kiss'],drop:['ta_slow'],romance:'toste',people:[{id,bond:12}]},next:'more'}})}
+31:  if(!near||T&&wed&&flags.has('ta_kiss_waits'))return L;
+32:  const tk=taken(),oth=tk&&tk!==id?tk:'',open=flags.has('ho_open_'+oth),day=W.part!==2,k='nn_'+id;
+33:  const text=(!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`)+(T?turn(k,wed?TF.bed:TF.night):words(flags.has('ho_night_'+id)?turn(k,COME):turn(k,[COME[0],COME[1],COME[3],COME[4]]),id))+(day?'\n\nYou wait until it gets dark, and the day has never been so long.':'')+(young()||T&&!wed?'\n\n'+homeAlone(id).trim():'')+(T?`\n\n${turn(k,TF.morn)}`:'');
+34:  L.push({t:wed?`Ask ${n} to come to bed early`:`Ask ${n} to spend the night with you`,k:'talk',off:!wed&&b<bar&&!ch_?`Get to know ${n} a little better first`:'',note:oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day',win:{text,effects:{intimacy:id,sleep:1,tick:k,...(T&&!flags.has('ta_first_kiss')?{flags:['ta_first_kiss']}:{}),people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})}}});return L}
+35: /* what the hero can do with somebody: spend time, flirt, ask for a night */
+36: function woo(id){const c=CR[id];if(!c&&HP.town.nights[id])return sweet(id);if(!c||!grown(person(id))||id==='bergny')return[];const n=first(id),b=W.bond[id]||0,L=[],tk=taken(),oth=tk&&tk!==id?tk:'';
+37:  if(b>=10&&W.did['sit_'+id]!==W.day)L.push({t:`Spend a little time with ${n}`,k:'talk',win:{text:words(oneOf(SIT),id),effects:{did:'sit_'+id,people:[{id,bond:4}]},next:'more'}});
+38:  if(b<5&&!trick('charm')||!iLike(id)||W.spouse===id||!(c.needs.flags||[]).every(f=>flags.has(f))||(c.needs.not_flags||[]).some(f=>flags.has(f)))return L;
+39:  const hc=held(id)&&steady(id);if(hc){const o=mateOf(hc,id);if((hc.k||0)<2)L.push({t:`Flirt with ${n}`,k:'talk',win:{text:lwords(LF.held,id,o),effects:{pairs:id},next:'more'}});return L}
+40:  if(!likesMe(id)){if(!flags.has('ho_noflirt_'+id))L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.no,effects:{flags:['ho_noflirt_'+id]},next:'more'}});return L}
+41:  if(!flags.has('ho_flirt_'+id)){L.push({t:`Flirt with ${n}`,k:'talk',win:{text:c.flirt,effects:{flags:['ho_flirt_'+id],people:[{id,bond:8}]},next:'more'}});return L}
+42:  if(isGod(id))return[...L,...godWoo(id)];
+43:  const cp_=steady(id),open=flags.has('ho_open_'+oth),pre=(cp_?`"${first(mateOf(cp_,id))} knows that I am with you tonight, and wishes us a good evening," says ${n}.\n\n`:'')+(!oth?'':open?`"And ${first(oth)} knows?" asks ${n}. "${first(oth)} knows," you say.\n\n`:`"What about ${first(oth)}?" asks ${n}. "That is mine to carry," you say. ${n} looks at you for a moment, and nods.\n\n`);
+44:  const kidsOut=young()?`\n\nYour aunt has taken the whole household to ${id==='oddveig'?'Grelod':'Oddveig'}'s for the night, and the young ones have already decided which stories they want to hear.`:'';
+45:  L.push({t:`Ask ${n} to spend the night with you`,k:'talk',off:b<15&&!trick('charm')?`Get to know ${n} a little better first`:c.wait&&!flags.has(c.wait.flag)&&!trick('charm')?c.wait.why:W.part!==2?'Only in the evening. Wait for it at your camp':'',note:oth&&!open?`You belong with ${first(oth)}, who will hear about this`:'This ends the day',win:{text:pre+(flags.has('ho_night_'+id)?words(oneOf(COME),id):c.come2&&flags.has(c.come2.flag)?c.come2.text:c.come)+kidsOut,effects:{intimacy:id,sleep:1,people:[{id,bond:6}],...(oth&&!open?{hurt:{id:oth,by:id}}:{})}}});return L}
+46: /* the one you belong with hears about it the next morning */
+47: function heardOf(){const h=W.hurt;if(!h)return null;if(taken()!==h.id||flags.has('ho_open_'+h.id)){W.hurt=null;return null}const n=first(h.id),o=first(h.by),w=s=>words(s,h.id),id=h.id;
+48:  const p={...person(id),id:'partner',real:id,img:pimg(id),fixed:1};
+49:  return{ev:1,now:()=>{W.hurt=null;bondUp(id,-15)},...mk('heard_'+id,'Somebody Has Talked',[p],w(`{n} is sitting at the table when you come home. There are two bowls of porridge. Both of them have gone cold.\n\n"Oddveig saw you," says {n}. "With ${o}. She told Grelod, and Grelod told the leeks." {p.He} is not shouting. It would have been easier if {p.he} had shouted.\n\n"I would like to hear it from you," {p.he} says.`),[
+50:  ch('Tell the whole truth, and say that you are sorry',w(`You tell it as it was. You do not make it smaller, and you do not blame the ale. {n} listens with {p.his} eyes on the porridge.\n\n"It hurts," {p.he} says in the end. "It is going to hurt for a while. But you did not lie to me." {p.He} pushes one of the bowls over to you. "Eat. It is horrible. You deserve it."`),{people:[{id,bond:9}],xp:10}),
+51:  ch('Say that your heart has room for more than one, and ask if you two can live like that',w(`It becomes a long talk. The fire burns down, and you light it again. "Do you love me less, then?" asks {n}. "No," you say, and it is the truth, and {p.he} can hear that it is.\n\n"Then I want to be told first," says {n}. "Not by Oddveig. And you come home for breakfast." {p.He} thinks about it. "And I do not want to hear a word about anybody's cooking." You shake hands on it, and then {p.he} does not let go.`),{flags:['ho_open_'+id],people:[{id,bond:12}],xp:20},'talk',{stat:'CHA',dc:13},w(`You try to explain it. It sounded better in your head. "Room?" says {n}. "Like in a barn?"\n\n{p.He} gets up and goes out to the goat. After a long time {p.he} comes back with hay in {p.his} hair. "I do not say never," says {n}. "I say not today."`)),
+52:  ch('Say that it was only a night, and that nobody owns anybody',w(`"No," says {n}. "Nobody owns anybody. I am not a cow." {p.He} takes the two bowls and gives both of them to the goat.\n\nThe goat eats, and looks at you the whole time. It is quiet in the house for three days.`),{people:[{id,bond:-8}]})])}}
+53: 
+
+##### more.js
+1: /* More ways to answer, what people think of you, and choices that come back later (Mawk 28.12).
+2:    more.json: extra choices in every scene (more_src.py). react.json: how people react when you answer them in a talk (react_src.py). hearth8.json: what came of it (echo_src.py) */
+3: const MORE=@@MOREDATA@@,RE=@@REACTDATA@@;
+4: /* every scene gets its extra choices. An extra one copies the consequences of an old one, with its own words. _i = which old one it follows */
+5: function addMore(s){const X=MORE[s.id]||[];if(s.talk)return s;const steps={};for(const k in s.steps){const st=s.steps[k];steps[k]={...st,choices:st.choices.map((c,i)=>({...c,_i:i}))};
+6:   for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...(x.o||w.effects),...x.e,flags:[...((x.o||w.effects).flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
+7:  return{...s,steps}}
+8: /* what kind of person you are: counted from the choices you make */
+9: const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};
+10: const toneOf=c=>c.tone||(c.roll&&/STR|CON/.test(c.roll.stat)?'bold':/\b(joke|laugh|sing|dance|pretend|funny)\b/i.test(c.t)?'funny':/\b(trick|lie|sneak|bargain|distract|secretly|bet|hide)\b/i.test(c.t)?'sly':/\b(truth|honest|exactly|admit|straight out|say that you)\b/i.test(c.t)?'honest':/\b(help|comfort|hold|thank|give|share|offer|sit down|sit with|stay|invite|take care)\b/i.test(c.t)?'kind':/\b(run|jump|climb|challenge|shout|fight|grab|throw)\b/i.test(c.t)?'bold':'');
+11: const tones=()=>W.tone||(W.tone={}),toneSum=()=>Object.values(tones()).reduce((a,b)=>a+b,0),repute=()=>{if(!W||toneSum()<12)return'';const t=tones();return Object.keys(TONE).reduce((a,b)=>(t[b]||0)>(t[a]||0)?b:a)},repBon=k=>{const r=typeof W!=='undefined'&&repute();return r&&TONE[r][2]===k?1:0};
+12: function remember(c){if(!W)return;const t=toneOf(c);if(t){tones()[t]=(tones()[t]||0)+1;if(tones()[t]===5)flags.add('ho_tone_'+t);if(toneSum()>=20)flags.add('ho_known')}if(!S.talk&&c._i!=null)(W.picks||(W.picks={}))[S.id+'.'+S.k]=c._i}
 13: const fameBox=()=>{const r=repute(),t=tones(),mx=Math.max(1,...Object.values(t));return`<h3>What people think of you</h3><p>${r?`<b>${W.byname?esc(W.byname)+'. ':''}</b>${TONE[r][1]}. <b>+1 to ${STAT[TONE[r][2]]}.</b>`:'They are still making up their minds. It depends on what you choose to say and do.'}</p>${toneSum()?`<div class="tn">${Object.keys(TONE).map(k=>`<span>${cap(TONE[k][0])}</span><div class="bar"><i style="width:${Math.round(100*(t[k]||0)/mx)}%"></i></div>`).join('')}</div>`:''}`};
 14: /* a choice comes back some days later. After two years it is old news */
 15: const later=n=>Object.keys(n.after||{}).every(k=>{const d=W.did[k];return d!=null&&W.day-d>=n.after[k]&&(W.day-d<=720||(n.flags||[]).includes('ta_spring'))/* a promise to meet in spring never grows old */})&&Object.keys(n.pick||{}).every(k=>W.picks&&n.pick[k].includes(W.picks[k]));
@@ -82,62 +127,5 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 63: function news0(){const tl=trueLove();if(tl)return tl;for(const x of pregs()){const me=carrier(x),id=x.by,m=mon(x),sp=id===W.spouse,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},au=person('bergny'),od=person('oddveig'),s=x.s||(x.s={}),B=BLOOD[H.folk],once=k=>!s[k]&&(s[k]=W.day),know=()=>{x.know=W.day},kn={flags:['ho_exp']};
 64:  if(sp&&x.told&&!flags.has('ho_child_done')){flags.add('ho_expecting');flags.add('ho_want_child')}
 65:  /* the hero's own blood needs no dice */
-66:  if(!x.know&&B&&W.day-x.day>=(B[0]===1?12:40)&&once('blood')){know();const T=B[me?1:2].replace(/\{n\}/g,n);return mk('sense_'+id,'Something Only You Notice',[p,au],(me?pfText('carry_sign',pfNo(x),{})+'\n\nA little later you are quite sure. ':'')+T+(me?`\n\nYou know what it means. Nobody else in the house has noticed anything. Your aunt is stirring the porridge. The goat is looking at you, and you have a feeling that the goat knows, too.`:`\n\nYou know what it means. ${n} does not seem to know it yet. {partner.He} yawns, and complains about the fish.`),me?[ch('Keep it to yourself for a little while',`You carry it around with you the whole day, like a warm stone in your pocket. You smile at the well. You smile at a hen. "What is wrong with you?" asks your aunt.`,{...kn,xp:10}),ch('Tell your aunt at once',`She puts down the spoon. She does not ask how you know. "Your grandmother was like that as well," is all she says. Then she hugs you so hard that you lose your breath, and lets go at once, because you have to be careful now. "Now go and tell ${n}," she says.`,{...kn,people:[{id:'bergny',bond:8}],xp:10})]:[ch('Say nothing, and let {partner.him} find out in {partner.his} own time',`It is not your news to tell. But you carry the heavy bucket, and you give {partner.him} the best piece of the bread. "Why are you so nice today?" asks ${n}. "Am I?" you say.`,{people:[{id,bond:5}],xp:10}),ch('Ask {partner.him} gently how {partner.he} is feeling',`"Sick," says ${n}. "And tired. And I cried because of a duck." {partner.He} looks at you. "Why do you ask?" "I only wondered," you say. {partner.He} walks away, slowly, and you can see that {partner.he} has begun to count on {partner.his} fingers.`,{people:[{id,bond:6}],xp:10})])}
-67:  if(me){
-68:   if(!x.know&&W.day-x.day>=40&&m<3&&once('m2'))return pregSelf(x,[p,au,od],0);
-69:   if(!x.know&&m===3&&once('m3'))return pregSelf(x,[p,au,od],1);
-70:   if(!x.know&&m>=4){know();s.kick_=W.day;return mk('kick_self','Not the Fish',[p,au],`You are lying in bed, thinking about nothing in particular. Then somebody kicks you.
-71: 
-72: You sit up. There is nobody there. You lie down again, and wait. It comes once more, small and firm, like a finger that knocks on a door. And it comes from the inside.
-73: 
-74: You remember all the things you have said. That it was the fish. That it was the cold. That the belt had shrunk. "Oh," you say out loud in the dark.
-75: 
-76: "FINALLY," says your aunt from the other side of the wall.`,[ch('Laugh until you cry',`You laugh, and then you cry, and then you laugh again, and your aunt comes in with a lamp and a dish of pickled turnips. "How long have you known?" you ask. "Since before you did," says Bergny. "I have made four hats."`,{...kn,people:[{id:'bergny',bond:10}],xp:15}),ch('Put your hand there and say hello',`"Hello," you whisper. "I am sorry that I called you a fish." It is quiet for a moment. Then you get a kick right in the palm of your hand.`,{...kn,xp:15})],{fx:'fire',day:false})}
-77:   /* the father: some see it, some do not */
-78:   if(x.know&&!x.told&&m>=2&&m<5&&W.day>x.know&&once('dad')){const gs=heGuesses(x,p);if(gs)return gs;
-79:    if(id==='toste')return mk('dad_sees','He Has Seen It',[p],`Toste has moved the bench closer to the fire. He has put a cushion on it. He has taken away the bucket that you always carry, and hidden it badly.
-80: 
-81: "Is something the matter?" you ask.
-82: 
-83: "Nothing at all," says Toste. He looks at you, and his eyes are so full of light that you have to look away. "It is only that you walk in a different way. As if you were carrying something that must not be spilled." He gets very busy with a string. "I am not asking. I would never ask. A thing like that belongs to the one who carries it, until she wants to share it."`,[{t:'Tell him that he is right',k:'talk',go:()=>tellHim(x)},ch('Ask him to wait a little longer',`"I will tell you something soon," you say. "But not today." "Then I shall be extremely surprised when you do," says Toste, with his hand on his heart. He practises his surprised face for the rest of the evening. It gets worse and worse.`,{people:[{id,bond:4}]})],{fx:'fire'});
-84:    if(id==='rurik')return mk('dad_sees','He Has Seen It',[p],`Rurik has walked beside you for a while without saying anything. That is quite normal. But today he has taken your basket, and he holds out his arm every time there is a stone in the path.
-85: 
-86: "The ewes do that," he says at last.
-87: 
-88: "Do what?"
-89: 
-90: "Stop. In the middle of a step. And look as if they were listening to something." His ears have gone red. "I have never been wrong about a ewe," says Rurik. Then he hears what he has said, and he looks as if he would like to sink into the ground. "I did not mean that you are a sheep.\"`,[{t:'Tell him that he is right',k:'talk',go:()=>tellHim(x)},ch('Say that you only had a stone in your shoe',`He nods slowly. He does not believe you, but he would never say so. "Then I will carry the basket until it is gone," says Rurik. "The stone." He carries it all the way home, and he comes back the next day to carry it again.`,{people:[{id,bond:4}]})]);
-91:    if(id==='aslak')return mk('dad_sees','He Has Begun a Song',[p],`Aslak is sitting on a barrel, and he stops humming the moment he sees you. It has been like this for days. He hums, and you come, and he looks at the sky.
-92: 
-93: "What are you singing?" you ask.
-94: 
-95: "Nothing," says Aslak. "It is only a small thing. It does not have any words yet." He looks at you, and then quickly at your belly, and then at the sky again. "I notice things," he says. "It is my trade. You have stopped eating fish. You put your hand there when you think that nobody is looking. I have not told anybody, and that is the longest I have ever kept quiet in my life. It hurts a little."`,[{t:'Tell him that he can give the song some words',k:'talk',go:()=>tellHim(x)},ch('Ask him to keep humming for a while',`"I can do that," says Aslak. He holds on to his own mouth with one hand, to show you. All day long you hear a small tune from one end of the village or the other. By the evening half of Alder Bay is humming it, and nobody knows why.`,{people:[{id,bond:4}]})]);
-96:    if(CR[id])return mk('dad_blind','He Does Not See It',[p],`You run behind the nearest bush for the third time this morning. When you come back, wiping your mouth, ${n} is standing there with a cup of water and a worried face.
-97: 
-98: "You should see somebody about that," he says. "It has been like this for days. Is it the fish? I had the fish as well, and I feel fine." He puts a hand on your forehead.
-99: 
-100: Behind him old Oddveig is walking past. She looks at you. She looks at him. She shakes her head all the way down to the well.`,[{t:'Tell him that it is not the fish',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It must have been the fish," you say. ${n} nods, and decides never to give you fish again. He tells everybody he meets. By the evening nobody in Alder Bay dares to eat herring, and Njal is furious.`,{people:[{id,bond:3}]})]);return mk('dad_blind','He Does Not See It',[p],`You run out behind the hall for the third time this morning. When you come back, wiping your mouth, Yusuf is standing there, quite white in the face.
-101: 
-102: "It is the fish," he whispers. "I have poisoned you. Nineteen years as a cook and an innkeeper, and I have poisoned you." He has already thrown out the whole barrel. "Or was it the cream? Tell me that it was not my cream!"
-103: 
-104: Behind his back the cook is looking at you. She has seven children. She looks at your belly, and she looks at Yusuf, and then she lifts her eyes to the ceiling.`,[{t:'Tell him that it is not the cream',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It was perhaps the fish," you say. Yusuf nods sadly and goes in to make you chicken soup. The cook leans towards you. "You will have to tell him," she says in a low voice. "He will not work it out before it asks him for silver."`,{people:[{id,bond:3}]})])}
-105:   if(x.know&&!x.told&&m>=5&&once('late'))return tellHim(x,1)
-106:  }else{
-107:   if(!x.know&&!x.told&&m===2&&once('m2'))return mk('sign_'+id,'It Is Only the Fish',[p,au,od],herSign(id)||(CR[id]?`${n} sits down on a stone in the middle of a sentence. She has turned quite green.
-108: 
-109: "It is nothing," she says. "It is the fish." She has not had any fish. She has had four pickled turnips, a raw onion and half of your bread.
-110: 
-111: She yawns so that her jaw cracks. "And I am so tired," says ${n}. "I fell asleep standing up yesterday. Somebody hung a coat on me."`:id==='vigdis'?`Vigdis is standing in the yard with a piece of cloth tied over her nose. The pots of dye are steaming in front of her, and she is leaning away from them as far as she can without falling over.
-112: 
-113: "Woad has always smelled like this," she says through the cloth. "I know that. I have worked with it for twenty years. Why does it suddenly smell like something that has died inside something else?"
-114: 
-115: She goes behind the shed. She comes back, pale, and wipes her mouth. "And I dyed a whole load of wool the wrong colour yesterday, because I fell asleep standing up," says Vigdis. "It must be something I ate."`:id==='ylva'?`Ylva is hanging over the side of the pier. When she straightens up again, she is green in the face.
-116: 
-117: "The fish," she says. "It was off." She has said the same thing three days in a row. Old Njal, who sold her the fish, looks deeply hurt.
-118: 
-119: She picks up her hammer and puts it down again. "And I am tired. I fell asleep inside a barrel yesterday. It is the weather." She sees the way you look at her. "What?" says Ylva sharply. "People are tired sometimes!"`:`Alva has put down her cups. All nine of them. She is leaning against the wall and breathing through her mouth.
-120: 
-121: "Has Yusuf changed the ale?" she asks. "It smells like a wet dog. Everything smells like a wet dog. You smell like a wet dog. I am sorry." She takes a bite of a raw onion, chews it, and looks surprised at how good it is.
-122: 
 
 === END OF FILE code-6.txt

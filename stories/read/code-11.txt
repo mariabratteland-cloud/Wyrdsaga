@@ -1,4 +1,54 @@
 WYRDSAGA: STORIES. The game code, file 11 of 11
+1: /* ---- the hero's own pregnancy told for each folk (Mawk 28.12). Texts: pregfolk_src.py -> pregfolk.json.
+2:    Dreams in month 3 and 8, a kick in month 5, less room in month 7, a birth, and the first days with the child. ---- */
+3: const PF=@@PREGFOLKDATA@@;let PASSING=false;
+4: /* one of the two texts, never the same for two children in a row. Some need summer, the first kick, or a certain aunt */
+5: const pfText=(key,i,o)=>{const d=PF[(FOLK.find(f=>f[0]===H.folk)||[])[1]];if(!d)return'';const L=d[key].filter(e=>!(e.flag&&!flags.has(e.flag))&&!(e.nowinter&&seasonOf()==='winter')&&!(e.first&&o.kicked)),e=L.includes(d[key][i%2])?d[key][i%2]:L[0];return e.t.replace(/\{o\}/g,o.n||'').replace(/\{child\}/g,o.child||'')};
+6: const pfNo=x=>(W.kids||[]).length+Math.max(0,pregs().findIndex(y=>y.by===x.by)),
+7:  pfDream=(x,n2)=>pfText(carrier(x)?'carry_dream':'father_dream',pfNo(x)+n2,{n:first(x.by)}),
+8:  pfKick=x=>pfText('carry_kick',pfNo(x),{kicked:x.s&&x.s.kick_});
+9: /* a small scene in the morning. When time passes quickly it is told in the summary instead */
+10: function folkPreg(x,p,au,m){if(PASSING||!x.told||m<2||m>8)return null;const s=x.s,n=first(x.by),me=carrier(x),once=k=>!s[k]&&(s[k]=W.day);
+11:  if(m<5&&once('fd')||m===8&&once('fd2')){const two=m===8;return mk('fdream_'+x.by,two?'One More Dream':'Somebody in Your Dream',[p,au],pfDream(x,two?1:0),[
+12:   ch(`Tell ${n} about it`,two?`${n} has had a dream as well, but in that one the child was a very polite goat. You agree that your dream is the better one. {partner.He} asks you to tell it once more, more slowly this time.`:`${n} wants to hear all of it, and then all of it again. "What did the voice sound like?" {partner.he} asks. "Was it happy?" You say that it was. {partner.He} goes around smiling to {partner.himself} for the rest of the day.`,{people:[{id:x.by,bond:5}],xp:10}),
+13:   ch('Ask your aunt what it means',two?`"It means that it will not be long," says Bergny. "People always dream more towards the end. I would not call it magic. It is hard to sleep well when somebody is waiting." She goes to count the clean cloths once more.`:`Bergny listens with her head on one side. "Some say that dreams like that come from the dísir," she says. "The mothers of the family, who look after us." She stirs the porridge for a while. "I think that my sister would have wanted to say hello."`,{people:[{id:'bergny',bond:5}],xp:10}),
+14:   ch('Keep it to yourself, and close your eyes again',`You try to get back into the dream. It does not work, but you remember it, every little thing. You decide that you will tell it to the child one day.`,{xp:15},'exp')],{pic:'p1_1',fx:'fire',day:false})}
+15:  if(m===8&&s.fd2&&W.day>s.fd2+4&&ownT(x.by,'heavy',0)&&once('fh'))return HEAVY(x,p,au);
+16:  if(!me)return null;
+17:  if(m===5&&s.belly&&W.day>s.belly+4&&once('fk'))return mk('fkick_'+x.by,'A Small Foot',[p,au],pfKick(x),[
+18:   ch('Tap back, twice, with one finger',`You tap twice, and wait. For a while nothing happens. Then you feel two small taps from the inside, right under your finger. It could be chance. You decide that it is not.`,{xp:15},'do'),
+19:   ch(`Find ${n}, and tell {partner.him} at once`,`${n} wants to know exactly where it was, and how hard, and if it was a hand or a foot. "A foot," you say. {partner.He} looks as proud as if {partner.he} had kicked somebody {partner.himself}.`,{people:[{id:x.by,bond:6}],xp:10}),
+20:   ch('Tell your aunt that the child is strong',`"Of course it is strong," says Bergny. "It is one of ours." But a little later you see that she has put the good bowls on a higher shelf.`,{people:[{id:'bergny',bond:5}],xp:10})]);
+21:  if(m===7&&once('fb'))return mk('fbelly_'+x.by,'A Little Less Room',[p,au],pfText('carry_belly',pfNo(x),{})+`\n\nYou are heavy now, and slow. Everything that takes strength or speed is harder until the child is born.`,[
+22:   ch(`Let ${n} carry things for you today`,`${n} carries the water, the wood and the basket. When {partner.he} tries to carry your spoon as well, you take it back. "I can still do THIS," you say.`,{people:[{id:x.by,bond:6}],xp:10}),
+23:   ch('Sit down, and put your feet up',`You put your feet on a stool, and look at them. You have not seen them for a while. The child moves around a little, and then lies still as well. It is a good hour.`,{xp:15},'do'),
+24:   ch('Ask your aunt if it is supposed to be like this',`"Exactly like this," says Bergny. She puts a rolled blanket behind your back, a little lower than you would have done, and at once it stops hurting. "I have learned that from Oddveig," she says. "Do not tell her that it works."`,{people:[{id:'bergny',bond:6}],xp:10})]);
+25:  return null}
+26: /* Toste brings the cradle when the child came before the cradle scene (ho_toste_wish), also when the two are not married or have not spoken of it (Mawk 29.12) */
+27: function tosteCradle(x,p,au){if(x.by!=='toste'||!carrier(x)||!x.told||W.day<x.told+3||mon(x)>8||flags.has('ho_cradle')||W.did.ho_toste_wish!=null||tosteAway()||apart('toste')||(taken()&&taken()!=='toste')||(W.kids||[]).some(k=>k.by==='toste'))return null;
+28:  const wed=W.spouse==='toste',soon=!wed&&(flags.has('ta_engaged')||flags.has('ho_engaged'));
+29:  const order=wed?'':soon?`\n\nHe pushes a wood chip away with his foot. "I had thought that I would be married before I had a child," he says. "That is the order in all the songs. First the wedding, and then the cradle." He scratches his beard. "I have not even got a clean shirt for the wedding yet, and here I stand with a cradle."\n\n"Are you sorry about it?" you ask.\n\n"Sorry?" says Toste. "I am so glad that I have not slept since you told me. Somebody will just have to change the songs."`
+30:   :`\n\nHe pushes a wood chip away with his foot. "I had thought that I would be married before I had a child," he says. "That is the order in all the songs. First the wedding, and then the cradle." He looks at you quickly. "I am not saying it to make you hurry. I only noticed it, in the middle of the goat."\n\n"Are you sorry about it?" you ask.\n\n"Sorry?" says Toste. "I am so glad that I have not slept since you told me. Somebody will just have to change the songs."`;
+31:  const to=(c,n)=>{c.win.next=n;return c},F={flags:['ho_cradle']};
+32:  const s=mk('toste_cradle','What Toste Has Been Carving',[p,au],`When you come in this morning, Toste is standing in the middle of the floor with both hands behind his back. There are wood chips in his beard.
+33: 
+34: "It is a bread trough," he says, before you have asked about anything.
+35: 
+36: It is not a bread trough. It is too long for that, and it rocks. He sees that you see it. Slowly he puts it down on the floor between you. It is a cradle of light birch wood. Along the edge he has carved a row of small animals, and all of them are holding hands. One of them is a goat.
+37: 
+38: "I started on it the same night that you told me," he says. "I have never wanted this before. I did not think that it was for me. I have walked past so many houses with a light in the window and children who laugh, and I have always walked on." He looks down at his hands. "And then you came. It is not that I wanted just any child. It is you. I love you so much that there is not room for all of it in the two of us. And now there is going to be somebody who is a little bit of you and a little bit of me. With your eyes and, if we are lucky, somebody else's nose."`+order+`
+39: 
+40: He gives the cradle a small push with his foot. It rocks without a sound. "It can also hold bread," he says. "Until it is needed."`,[
+41:   to(ch('Step over the cradle, and put your arms around him',`You step over the cradle and hold him as tightly as you can. He makes a sound that is not a word. Then he lifts you up to spin you around, remembers in the middle of it, and puts you down again as if you were made of eggs.
+42: 
+43: "Was that all right?" he asks, quite pale. "Are you both all right?" You say that you both are. He takes a step back to look at you, and hits his head on the beam so hard that all the pots jump. "That did not hurt," he says, with tears in his eyes. He is laughing.`,{...F,people:[{id:'toste',bond:20}],xp:20},'do'),'night'),
+44:   to(ch('Ask him what he is afraid of',`He sits down on the edge of the table. "That I shall be bad at it," he says. "That it will have my nose." He tries to smile, but it does not work. "And that I shall love it so much that I will not know where to put it. I have lost people. You do not get better at that by practising."
+45: 
+46: You sit down beside him, close, and put your hand in his. After a while he squeezes it. "But I would rather be afraid together with you two than be brave alone," he says quietly. "I noticed that while I was carving the goat."`,{...F,people:[{id:'toste',bond:22}],xp:25},'exp'),'night'),
+47:   ...(wed?[]:[to(ch(soon?'Say that the child can dance at the wedding':'Say that the three of you can take things in your own order',soon?`"Then there will be three of us at the wedding," you say. "One way or another."
+48: 
+49: Toste thinks about it. A smile spreads slowly over his whole face. "I shall have to make a very small bench," he says. He has already got his knife out. You take it from him, and give him a piece of bread instead.`:`"We can take it in our own order," you say. "The child first. Then breakfast. Then we will see."
+50: 
 51: He laughs, and you can see his shoulders come down. "Breakfast is a good thing to have in the middle," says Toste. He takes your hand and holds it against his cheek. "I am not going anywhere, whatever order it comes in. I wanted you to know that. That is really what the cradle says. The goat is only there to be nice to look at."`,{...F,people:[{id:'toste',bond:20}],xp:20}),'night')])],{fx:'fire'});
 52:  s.steps.night={pic:'p1_1',day:false,fx:'fire',text:`That evening your aunt suddenly remembers that she has to sleep over at Oddveig's. She says so very loudly, and she takes both the goat and the frying pan with her. The door shuts. It becomes quiet.
 53: 
