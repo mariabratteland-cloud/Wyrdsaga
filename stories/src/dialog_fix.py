@@ -4,4 +4,5 @@ FIX=[
 ('5',"Kolbein is tracing the coast on his old chart when you feel a kick. You are six months along. He puts the chart aside and listens","Kolbein is drawing the coast in the ashes with a stick when you feel a kick. You are six months along. He puts the stick aside and listens"),
 ('6',"Of course. Shall I come over this evening? What time do you put the little one to bed?","Of course. Shall I come over this evening? Does the little one go to bed before the hens?"),
 ('6',"Thyra asks you what time the hall empties.","Thyra asks you when the hall usually empties."),
+('8',"Halla has put a skin on the kitchen table.","Halla has put a sheepskin on the table."),
 ]
