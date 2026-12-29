@@ -1,8 +1,4 @@
 WYRDSAGA: STORIES. The game code, file 6 of 11
-9: const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};
-10: const toneOf=c=>c.tone||(c.roll&&/STR|CON/.test(c.roll.stat)?'bold':/\b(joke|laugh|sing|dance|pretend|funny)\b/i.test(c.t)?'funny':/\b(trick|lie|sneak|bargain|distract|secretly|bet|hide)\b/i.test(c.t)?'sly':/\b(truth|honest|exactly|admit|straight out|say that you)\b/i.test(c.t)?'honest':/\b(help|comfort|hold|thank|give|share|offer|sit down|sit with|stay|invite|take care)\b/i.test(c.t)?'kind':/\b(run|jump|climb|challenge|shout|fight|grab|throw)\b/i.test(c.t)?'bold':'');
-11: const tones=()=>W.tone||(W.tone={}),toneSum=()=>Object.values(tones()).reduce((a,b)=>a+b,0),repute=()=>{if(!W||toneSum()<12)return'';const t=tones();return Object.keys(TONE).reduce((a,b)=>(t[b]||0)>(t[a]||0)?b:a)},repBon=k=>{const r=typeof W!=='undefined'&&repute();return r&&TONE[r][2]===k?1:0};
-12: function remember(c){if(!W)return;const t=toneOf(c);if(t){tones()[t]=(tones()[t]||0)+1;if(tones()[t]===5)flags.add('ho_tone_'+t);if(toneSum()>=20)flags.add('ho_known')}if(!S.talk&&c._i!=null)(W.picks||(W.picks={}))[S.id+'.'+S.k]=c._i}
 13: const fameBox=()=>{const r=repute(),t=tones(),mx=Math.max(1,...Object.values(t));return`<h3>What people think of you</h3><p>${r?`<b>${W.byname?esc(W.byname)+'. ':''}</b>${TONE[r][1]}. <b>+1 to ${STAT[TONE[r][2]]}.</b>`:'They are still making up their minds. It depends on what you choose to say and do.'}</p>${toneSum()?`<div class="tn">${Object.keys(TONE).map(k=>`<span>${cap(TONE[k][0])}</span><div class="bar"><i style="width:${Math.round(100*(t[k]||0)/mx)}%"></i></div>`).join('')}</div>`:''}`};
 14: /* a choice comes back some days later. After two years it is old news */
 15: const later=n=>Object.keys(n.after||{}).every(k=>{const d=W.did[k];return d!=null&&W.day-d>=n.after[k]&&(W.day-d<=720||(n.flags||[]).includes('ta_spring'))/* a promise to meet in spring never grows old */})&&Object.keys(n.pick||{}).every(k=>W.picks&&n.pick[k].includes(W.picks[k]));
@@ -139,5 +135,9 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 116: 
 117: "The fish," she says. "It was off." She has said the same thing three days in a row. Old Njal, who sold her the fish, looks deeply hurt.
 118: 
+119: She picks up her hammer and puts it down again. "And I am tired. I fell asleep inside a barrel yesterday. It is the weather." She sees the way you look at her. "What?" says Ylva sharply. "People are tired sometimes!"`:`Alva has put down her cups. All nine of them. She is leaning against the wall and breathing through her mouth.
+120: 
+121: "Has Yusuf changed the ale?" she asks. "It smells like a wet dog. Everything smells like a wet dog. You smell like a wet dog. I am sorry." She takes a bite of a raw onion, chews it, and looks surprised at how good it is.
+122: 
 
 === END OF FILE code-6.txt
