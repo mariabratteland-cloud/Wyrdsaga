@@ -5,4 +5,5 @@ FIX=[
 ('6',"Of course. Shall I come over this evening? What time do you put the little one to bed?","Of course. Shall I come over this evening? Does the little one go to bed before the hens?"),
 ('6',"Thyra asks you what time the hall empties.","Thyra asks you when the hall usually empties."),
 ('8',"Halla has put a skin on the kitchen table.","Halla has put a sheepskin on the table."),
+('9',"I can get all the way to the kitchen.","I can get all the way to the supper table."),
 ]
