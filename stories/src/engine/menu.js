@@ -1,7 +1,7 @@
 /* What do you want to do now? After every talk and every scene the player comes back to this menu (Mawk 28.12):
    Talk with, Explore, What is happening, Go to camp (rest, companions, party) and Travel. Texts: explore_src.py -> hearth7.json */
 const XP_=HP&&HP.town.explore||{},ICO=u=>`img/rot/i_${u}.webp`,XI={look:'look',track:'compass',read:'lore',story:'saga'};
-const btn=(a,u,t,sm,c)=>`<button class="wood${c?' off':''}" ${c?'disabled':a}><img ${/npc|face|mood|av\/|foe/.test(u)?'class="fc" ':''}src="${u}" alt=""><span>${esc(t)}${sm||c?`<small>${esc(c||sm)}</small>`:''}</span></button>`;
+const btn=(a,u,t,sm,c)=>`<button class="wood${c?' off':''}" ${c?'disabled':a}><img ${/npc|face|mood|av\/|foe/.test(u)?'class="fc" ':''}src="${tiny(u)}" alt=""><span>${esc(t)}${sm||c?`<small>${esc(c||sm)}</small>`:''}</span></button>`;
 const placeOf=at=>HP.town.places.find(x=>x[0]===at),some=(n,one,many)=>n===1?one:n+' '+many;
 /* people who know you well enough come to your fire, wherever they were */
 const friends=()=>Object.keys(PT.who).filter(id=>(id!=='toste'||flags.has('ta_cap_done')&&!tosteAway())&&(W.bond[id]||0)>=15&&grown(person(id))),campers=F=>friends().filter(id=>!F.includes(id)&&id!==comp());

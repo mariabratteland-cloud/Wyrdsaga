@@ -999,7 +999,7 @@ TK["ylva"]={"p":ylva,"where":[W_("harbour","day",flags=["ho_ylva1_done"]),W_("ho
  T("yl2","Ask about her brother","\"Eirik laughed with his mouth full,\" says Ylva. \"He could not swim. He said that a good shipbuilder does not need to.\" She hammers in a nail, very exactly. \"I am angry with him. Is that terrible? I love him, and I am so angry with him that I could scream.\"\n\n\"It is not terrible,\" you say. She nods many times without looking up.",n={"facts":["torgrim_son"],"bond":{"ylva":20}},fx={"people":b("ylva",9),"xp":5}),
  T("yl3","Tell her that she is beautiful","\"I have tar in my ears,\" says Ylva. \"I know,\" you say. She looks at you with narrow eyes to see if you are making fun of her. Then she forgets what she was going to do, picks up the saw, puts it down, and picks up the bread. \"Go away,\" she says. \"No. Stay.\"",n={"flags":["ho_ylva2_done"],"not_flags":["ho_ylva_friend"]},fx={"people":b("ylva",7)}),
  T("yl4","Ask what kind of wedding she wants","\"A short one,\" says Ylva. \"With good food. And I am not going to wear shoes that hurt.\" She is quiet for a moment. \"And I want one empty chair by the wall, with a cup on it. For Eirik. Do you think that people will find it strange?\" \"I will pour the ale in it myself,\" you say. She has to look at the sea for a while.",n={"flags":["ho_with_ylva"],"not_flags":["ho_married"]},fx={"people":b("ylva",12)}),
- T("yl5","Ask if she misses the open sea","\"Every day,\" says your wife. \"And every evening I am glad that I am here. It is very annoying.\" She takes your hand and puts it on the map she has drawn. \"In the summer,\" she says. \"Four weeks. You, me and the ship. And then home again, before your aunt has had time to rearrange everything.\"",n={"married":"ylva"},fx={"people":b("ylva",8)})]}
+ T("yl5","Ask if she misses the open sea","\"Every day,\" says your wife. \"And every evening I am glad that I am here. It is very annoying.\" She takes your hand and puts it on the bay that she has scratched into the table top. \"In the summer,\" she says. \"Four weeks. You, me and the ship. And then home again, before your aunt has had time to rearrange everything.\"",n={"married":"ylva"},fx={"people":b("ylva",8)})]}
 TK["rurik"]={"p":rurik,"where":[W_("pasture",None,flags=["ho_rurik1_done"]),W_("home","evening",bond={"rurik":25},not_flags=["ho_married"]),W_("home","evening",married="rurik")],"greet":[
  G("Rurik is sitting on a stone with his bone needle and his wool. When he hears steps, he hides it under his cloak. Then he sees that it is you, and takes it out again."),
  G("Rurik stands up so fast when you come that he drops a sheep.",flags=["ho_rurik_love"]),
@@ -1315,7 +1315,7 @@ A_("love","""It is late. Toste ought to have gone long ago. He has said good nig
 He wakes you at sunrise with a kiss on the shoulder. Your aunt has put out one bowl too many on the table. She says that she counted wrong. """,
 """You take his hand and say that you would rather sleep tonight. "Then I shall go," says Toste, "and this time I mean it." He kisses you on the palm of your hand, and closes your fingers around it. "Keep that one until tomorrow," he says.
 
-Five minutes later you hear him come back. He has forgotten his shoes. """),
+A little later you hear him come back. He has forgotten his shoes. """),
 A_("spouse","""Your husband is lying on his back on the bed with a cloth over his face. "I am dead," he says from under it. "I have carried benches the whole day. There is only one thing that can bring me back to life."
 
 "Soup?" you ask.

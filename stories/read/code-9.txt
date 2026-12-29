@@ -1,4 +1,6 @@
 WYRDSAGA: STORIES. The game code, file 9 of 10
+231:  <h2 class="sec">Spend most of the time on</h2><div class="duo">${[['family','My family and home','You grow closer'],['work','Work','More silver'],['friends','Friends','Everybody likes you more'],['wander','Wandering','You find strange things']].map(x=>b(`data-f="${x[0]}"`,x[1],x[2],'',x[0]===F)).join('')}</div>
+232:  ${canHave(id)&&!pregs().length?`<h2 class="sec">You and ${esc(first(id))}</h2><div class="duo">${Object.keys(HOPE).map(k=>b(`data-c="${k}"`,HOPE[k][0],'','',k===h)).join('')}</div><p class="hint">${h==='wait'?'No child will come while you wait.':'There is always a chance for a child.'}</p>`:''}
 233:  <h2 class="sec">How long?</h2><div class="list">${Q.some(q=>q.moon)&&moonIn()>0?b(`data-d="${moonIn()}"`,'Until the full moon','In '+moonIn()+' nights',whyNot(moonIn())):''}${SPAN.map(([n,t])=>b(`data-d="${n}"`,t,till(n),why(n))).join('')}</div><div class="row"><button class="wood" id="b">‹ Back to the fire</button></div></div></div>`;scrollTo(0,0);tip='';
 234:  $('#b').onclick=()=>place('home','camp');const y=f=>{const s=scrollY;f();timePage();scrollTo(0,s)};
 235:  m.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>y(()=>W.focus=x.dataset.f));m.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>y(()=>{W.hope=x.dataset.c;W.hopeFor=other()}));m.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>y(()=>{dropQ(hold[+x.dataset.h])}));
@@ -197,6 +199,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 10
 63:     if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
 64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
 65:     /* the blood of the hero's folk needs no dice */
-66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
 
 === END OF FILE code-9.txt

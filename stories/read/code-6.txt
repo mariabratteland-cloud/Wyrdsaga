@@ -1,4 +1,8 @@
 WYRDSAGA: STORIES. The game code, file 6 of 10
+38: function tellHim(x,late){const id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},offer=freeTo(id)?{rurik:'\n\nThen he goes down on one knee in the mud. "I am not asking because I must," he says. "I am asking because I have wanted to for a long time, and now I have finally got a reason to dare. Will you marry me?"',yusuf:'\n\nHe takes the ring off his little finger. It is thin and old, and it has come a long way. "It was my mother\'s," he says. "A child ought to have a home with two names on the door. Will you marry me?"',aslak:'\n\nHe has got hold of both your hands. "I have made four songs about how I was going to ask you this," he says, "and I cannot remember one single line. Will you marry me? That is the whole song."'}[id]||'':id==='toste'&&!W.spouse?'\n\n"I want to do this properly," he says and wipes his face with his sleeve. "With a wedding, and benches, and far too much ale. Give me a little time. I want to ask you in a way that you will remember."':'',e=late?{fx:'fire'}:{};
+39:  const L=freeTo(id)?wedWords(id):[],T=hisAnswer(id);x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
+40:  return mk('tell_'+id,'Something to Tell',[p,person('bergny')],(late?`You cannot hide the belly any more, and people have begun to talk. ${n} is standing in the doorway. He has run the whole way. "They are saying something down there," he says, "and I did not want to hear it from them. I would like to hear it from you."
+41: 
 42: "It is true," you say. "I did not know how to tell you."
 43: 
 44: He is quiet for a moment, and it hurts him a little, you can see that. Then it is as if the rest of it reaches him. `:`You have practised on the way. All of it goes out of your head when he looks at you. "I am going to have a child," you say. "Yours."
@@ -147,10 +151,5 @@ WYRDSAGA: STORIES. The game code, file 6 of 10
 18: const kage=k=>Math.floor((W.day-k.day)/YEAR),kmon=k=>Math.floor((W.day-k.day)/30),top2=k=>Object.keys(k.t).sort((a,b)=>k.t[b]-k.t[a]).slice(0,2),kidPic=k=>{const g=k.gender==='girl',i=W.kids.filter(x=>x.gender===k.gender).indexOf(k)%2,a=kage(k);return a<2?null:a<15?(g?['a8_2','a8_4']:['a8_3','a8_1'])[i]:(g?['a1_4','a4_3']:['a9_2','a5_3'])[i]};
 19: const kidCast=(k,i)=>{const a=kage(k);return{id:'kid'+i,name:k.name,gender:k.gender==='girl'?'woman':'man',being:a<2?'baby':'human',age:a,pic:kidPic(k),kid:k,fixed:1}};
 20: const kidAge=k=>{const m=kmon(k);return m<1?'newborn':m<24?`${m} month${m>1?'s':''} old`:`${kage(k)} years old`};
-21: const close=v=>v>=80?2:v>=45?1:0,kidSays=k=>kage(k)<1?'Too small to be anything but hungry':`${top2(k).join(' and ').replace(/^./,x=>x.toUpperCase())}. ${['Keeps a little distance from you','Fond of you','Would follow you anywhere'][close(k.h)]}`;
-22: const small=()=>(W.kids||[]).find(k=>kage(k)<2);
-23: /* how a child is, by age (3-5, 6-10, 11-14, 15 and up) and by nature */
-24: const KID={
-25: bold:['{k.name} has climbed up on the roof to sit beside the goat. {k.He} was not stuck, {k.he} says. {k.He} was only having a look at the world, and could everybody please stop shouting.','{k.name} has jumped from the pier, from the hay loft and from a moving cart. Oddveig has sewn {k.him} up twice. "That one will either become a hero," she says, "or a very good warning."','{k.name} rowed out alone last month to see what was behind the point. It was more water. {k.He} was a little disappointed, and has begun to talk about what may be behind the next one.','{k.name} is the first one into the boat and the last one out of a quarrel. When there is ice on the bay, it is {k.name} they send out to see if it holds. You have stopped watching. You watch every single time.'],
 
 === END OF FILE code-6.txt
