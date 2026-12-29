@@ -1,4 +1,13 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+107:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
+108: 
+109: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
+110: 
+111: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
+112: 
+113: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
+114:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
+115: 
 116: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
 117: 
 118: "Lovely weather," they say to each other.`}],choices:[
@@ -13,7 +22,7 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 1: /* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
 2:    The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
 3:    Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
-4: const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
+4: const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir','nisse','volva','guardian'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
 5:  SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
 6: const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
 7:  same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
@@ -22,7 +31,7 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-13: const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
+13: const inTown=id=>CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id];
 14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
 15: /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
 16: const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
@@ -159,12 +168,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 57:   ch('Take his hand, and put it there',`You put his hand where it is supposed to be. His palm is rough and very warm. He sits so still that you can hear the fire breathe.
 58: 
 59: "Hello," he whispers at last. "I am the one with the nose." He is quiet for a while. "I have made you a goat," he says. Then he has to stop, because his voice does not hold any longer.`,{people:[{id:'toste',bond:15}],xp:15},'do'),
-60:   ch('Ask him to sing for the two of you',`He sings so softly that you feel it more than you hear it, through his chest and into your back. He has made the song himself. It is about a light in a window, and somebody who does not walk on this time.
-61: 
-62: "There is a verse missing," you say when it is over. "Yes," says Toste. "I am waiting to find out what the name is."`,{people:[{id:'toste',bond:15}],xp:15}),
-63:   ch('Lean against him, and close your eyes',`You lean against him with your nose against his neck. He smells of wood and smoke. "This is a very good evening," he says. He pulls the blanket up around you, and tucks it in at the back, where you always get cold.
-64: 
-65: You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "There is no hurry," he tells it. "But somebody is on the way."`,{people:[{id:'toste',bond:15}],xp:15},'do')]};
-66:  return s}
 
 === END OF FILE code-10.txt

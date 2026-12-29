@@ -8,5 +8,9 @@ FIX=[
 ('8',"Halla has put a skin on the kitchen table.","Halla has put a sheepskin on the table."),
 ('9',"I can get all the way to the kitchen.","I can get all the way to the supper table."),
 ('12',"I have never run to the door with a mirror in my hand before.","I have never run to the door with half my hair in a braid before."),
+('14',"The miller lent me his empty house.","The ferryman lent me his empty house."),
+('14',"The miller likes his floor dry.","The ferryman likes his floor dry."),
+('14',"I've been playing loud enough to shake the mill.","I've been playing loud enough to shake the bridge."),
+('14',"from the bed to the pantry and back","from the bed to the food chest and back"),
 ('13',"Freyr pulls you aside at the mill.","Freyr pulls you aside beside the grinding stones."),
 ]

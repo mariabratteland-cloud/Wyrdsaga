@@ -13,6 +13,9 @@ R_,HALL,SEA=['forest','pasture','well','grove','mound','harbour'],'hall',['harbo
 GODPLACE={'odin':(R_,HALL,R_),'thor':(R_,R_,HALL),'loki':('forest',HALL,None),'freyr':(R_,R_,R_),'njord':(R_,HALL,'harbour'),'heimdall':(R_,HALL,None),'bragi':(HALL,R_,HALL),'freyja':(R_,HALL,None),'skadi':(R_,HALL,R_),'gefjon':(R_,HALL,R_),'frigg':(HALL,R_,HALL),'eir':(HALL,R_,HALL)}
 NEEDS={'dg_skadi_1':{'season':'winter'},'dg_skadi_2':{'season':'winter'},'dg_thor_1':{'at':R_},'dg_freyr_1':{'at':R_},'dg_freyr_2':{'at':R_},'dg_freyr_3':{'at':HALL},'dg_gefjon_1':{'at':R_},'dg_gefjon_2':{'at':HALL},'dg_loki_1':{'at':HALL},'dg_loki_3':{'at':HALL},'dg_odin_1':{'at':HALL},'dg_odin_3':{'at':HALL},'dg_thor_3':{'at':HALL},'dg_heimdall_1':{'at':R_},'dg_heimdall_3':{'at':R_},'dg_njord_3':{'at':R_},'dg_bragi_1':{'at':HALL},'dg_bragi_2':{'at':HALL},'dg_bragi_3':{'at':HALL},'dg_freyja_1':{'at':HALL},'dg_frigg_1':{'at':HALL},'dg_frigg_2':{'at':R_},'dg_frigg_3':{'at':HALL},'dg_eir_1':{'at':HALL},'dg_eir_2':{'at':HALL}}
 dreams={}
+# the beings (part 14)
+from beings_src import PLACE_,NODREAM,NEEDS as BN,HELPS as BH
+BEING=set(PLACE_);NEEDS.update(BN);HELPS.update(BH)
 greet,topics,ids={},{},set()
 for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',x)[0])):
     d=json.load(open(f))
@@ -30,9 +33,15 @@ for f in sorted(glob.glob('dialog*_raw.json'),key=lambda x:int(re.search(r'\d+',
             G=greet[who];dreams[who]=G.pop()['text'];assert len(G)==3 and 'dream' in dreams[who],who
             for x,at in zip(G,GODPLACE[who]):
                 if at:x['needs']={**x['needs'],'at':at}
+        if who in BEING:
+            G=greet[who]
+            if who not in NODREAM:dreams[who]=G.pop()['text'];assert 'dream' in dreams[who],who
+            assert len(G)==len(PLACE_[who]),who
+            for x,at in zip(G,PLACE_[who]):
+                if at:x['needs']={**x['needs'],'at':at}
         for t in v.get('topics',[]):
             assert t['id'] not in ids,t['id'];ids.add(t['id'])
-            topics.setdefault(who,[]).append({'id':t['id'],'t':t['t'],'text':t['text'],'needs':{**bond(t)['needs'],**NEEDS.get(t['id'],{})},'effects':{'people':[{'id':who,'bond':7 if who in GODPLACE else 3}]}})
+            topics.setdefault(who,[]).append({'id':t['id'],'t':t['t'],'text':t['text'],'needs':{**bond(t)['needs'],**NEEDS.get(t['id'],{})},'effects':{'people':[{'id':who,'bond':7 if who in GODPLACE or who in BEING else 3}]}})
         L={**v.get('life',{}),**v.get('baby',{})}
         assert set(v.get('baby',{}))<=BOTH|(WOMAN if w else MAN),(who,set(v['baby']))
         assert set(v.get('life',{}))<=LIFE,who

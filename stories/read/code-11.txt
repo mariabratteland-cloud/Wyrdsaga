@@ -1,4 +1,11 @@
 WYRDSAGA: STORIES. The game code, file 11 of 11
+60:   ch('Ask him to sing for the two of you',`He sings so softly that you feel it more than you hear it, through his chest and into your back. He has made the song himself. It is about a light in a window, and somebody who does not walk on this time.
+61: 
+62: "There is a verse missing," you say when it is over. "Yes," says Toste. "I am waiting to find out what the name is."`,{people:[{id:'toste',bond:15}],xp:15}),
+63:   ch('Lean against him, and close your eyes',`You lean against him with your nose against his neck. He smells of wood and smoke. "This is a very good evening," he says. He pulls the blanket up around you, and tucks it in at the back, where you always get cold.
+64: 
+65: You are nearly asleep when you hear him whisper something. He is not talking to you. He is talking to the cradle. "There is no hurry," he tells it. "But somebody is on the way."`,{people:[{id:'toste',bond:15}],xp:15},'do')]};
+66:  return s}
 67: /* the birth of a child outside the big scene with the husband or wife */
 68: const folkBirth=x=>{const i=pfNo(x),o=ownT(x.by,'birth',i>>1);return o&&i%2===0?o:pfText(carrier(x)?'carry_birth':'father_birth',o?i>>1:i,{n:first(x.by)})};
 69: /* ---- the other parent's own words, for those who have them (life/*.json from ChatGPT) ---- */
@@ -35,7 +42,7 @@ WYRDSAGA: STORIES. The game code, file 11 of 11
 100: /* for the summary after "Let time pass": the first of these that the player has not seen */
 101: function pregNote(x){if(!x.told)return'';const s=x.s||(x.s={}),m=mon(x),me=carrier(x),t=m<2||m>8?'':me&&m>=7?(s.fb?'':(s.fb=W.day,pfText('carry_belly',pfNo(x),{}))):me&&m>=5?(s.fk?'':(s.fk=W.day,pfKick(x))):s.fd?'':(s.fd=W.day,pfDream(x,0));return t?'\n\n'+t:''}
 102: /* wise women help a hero who is carrying a child: one piece of advice at a time, each once in every pregnancy (texts: "helps" in dialogN) */
-103: function helpAsk(id){const x=pregs().find(x=>carrier(x)&&x.know),h=(LF.own[id]||{}).helps;if(!x||!h)return[];const i=h.map((t,i)=>i).filter(i=>h[i].m<=mon(x)&&!W.heard.includes('help_'+id+i+'_'+x.day)).sort((a,b)=>h[b].m-h[a].m)[0];return i==null?[]:[{t:'Ask her for advice about the baby',k:'talk',tid:'help_'+id+i+'_'+x.day,win:{text:h[i].text,effects:{people:[{id,bond:3}]},next:'more'}}]}
+103: function helpAsk(id){const x=pregs().find(x=>carrier(x)&&x.know),h=(LF.own[id]||{}).helps;if(!x||!h)return[];const i=h.map((t,i)=>i).filter(i=>h[i].m<=mon(x)&&!W.heard.includes('help_'+id+i+'_'+x.day)).sort((a,b)=>h[b].m-h[a].m)[0];return i==null?[]:[{t:words('Ask {p.him} for advice about the baby',id),k:'talk',tid:'help_'+id+i+'_'+x.day,win:{text:h[i].text,effects:{people:[{id,bond:3}]},next:'more'}}]}
 104: 
 
 === END OF FILE code-11.txt

@@ -1,7 +1,7 @@
 /* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
    The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
    Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
-const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
+const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir','nisse','volva','guardian'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
  SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
 const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
  same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
@@ -10,7 +10,7 @@ const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('ch
 /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
 const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
+const inTown=id=>CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id];
 const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
 /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
 const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));

@@ -1,393 +1,308 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 18 of 23
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 18 of 25
 
---- explore / hall
-1:
-  id: hall1
-  kind: read
-  label: Ask Yusuf to open his chest from the south
-  title: The Chest from the South
-  text: Behind the ale barrels stands a chest that smells of cinnamon. Yusuf opens it with both hands, as if there were eggs in it. Inside lie a dark cloth full of small silver stars, a bag of dried leaves, a wooden bird and an empty purse.
-    "The cloth taught me the way home," he says. "The leaves taught me how to bring down a fever. My mother carved the bird, and she sang while she did it." He holds the purse behind his back. "And that one taught me how to become rich. It cost me everything I had." 
-  choices:
-    1:
-      t: Ask him about the stars
-      k: exp
-      win:
-        text: Yusuf spreads the cloth out on the table. Somebody has sewn on every star by hand. He puts his finger on seven of them. "We call that one the Bear," he says. "We call it the Wagon," you say.
-          You look at each other. It is the same seven stars. "Wait here," says Yusuf, and he goes to find a needle and thread. When you leave, the Bear has got two wheels.
-        effects: xp: 20, people: [id: yusuf, bond: 8]
-    2:
-      t: Ask him to sing something that his mother taught him
-      k: talk
-      win:
-        text: It has begun to rain. Yusuf turns the little bird over in his hand. He sings first in his mother's language, and it sounds like water over stones. Then he looks for the words in yours. "It means: I have travelled so far that my shadow has gone home without me," says Yusuf.
-          Neither of you says anything for a little while. "It is better in my mother's language," he says, and wipes the table, although it is quite clean.
-        effects: xp: 15, people: [id: yusuf, bond: 10]
-2:
-  id: hall2
-  kind: look
-  label: Look at the carvings on the high pillars
-  title: A Face in the Wood
-  text: The two big pillars beside the high seat are carved from top to bottom with beasts that bite each other's tails. You have seen them all your life. But the light falls in a different way today, and suddenly you can see that one of the beasts has a face.
-    It is a man with a big nose, and he is sticking out his tongue at the high seat.
-  choices:
-    1:
-      t: Search for more of them
-      k: exp
-      win:
-        text: There are nine. One is asleep. One is picking his nose. One looks so much like the old jarl that you have to put your hand over your mouth. The woodcarver cannot have been well paid.
-          The last one is right at the bottom, where only a person who has fallen over can see it. He is raising his cup to you. You raise yours.
-        effects: xp: 15
-      roll: stat: WIS, dc: 11
-      lose:
-        text: You look so closely that you walk into the pillar. Something falls down from the roof beam and hits you on the head. It is a very old cheese.
-          "SO THAT IS WHERE IT WAS," says somebody from the kitchen.
-        effects: xp: 10, food: 1
-    2:
-      t: Show it to Alva
-      k: talk
-      win:
-        text: "Where?" says Alva. "There? No! He has been standing there the whole time?" She laughs so much that she has to put down all nine cups. After that she nods to him every evening when she walks past.
-          When the guests are awful, she sticks out her tongue as well, in the same direction. They never understand why.
-        effects: xp: 10, people: [id: alva, bond: 8]
-3:
-  id: hall3
-  kind: track
-  label: Follow the trail of crumbs under the tables
-  title: The Crumb Thief
-  text: Every night the honey cakes disappear. Yusuf has set out traps, and he has caught two toes, both of them his own. Today you can see it: a thin trail of crumbs. It goes under the tables, along the wall, and in behind the big drum.
-  choices:
-    1:
-      t: Crawl after it
-      k: do
-      win:
-        text: You crawl. Behind the drum there is a hole, and in the hole there is a bed of wool. In it lie six baby mice and one very old, very fat cat. The cat has got her paw around them. She looks at you as if to say: not a word.
-          You put down half a honey cake. You tell Yusuf that it is probably a ghost. "A GHOST likes my cakes?" says Yusuf, touched. He starts to bake one extra.
-        effects: xp: 15, people: [id: yusuf, bond: 4]
-      roll: stat: DEX, dc: 10
-      lose:
-        text: You crawl. You hit your head on table number one, number two and number four. At table five sits a man with his shoes off, and that is when you give up.
-          When you stand up again, there is a honey cake stuck to your back. That one, at least, has been saved.
-        effects: xp: 10, food: 1
-    2:
-      t: Put your ear to the drum
-      k: exp
-      win:
-        text: You hear small hearts. Lots of them, and very fast, and one that is big and slow. It sounds almost like music.
-          Drifa has come up behind you. She has known about it the whole time. "I do not play loud in the mornings," she says. "They need to sleep."
-        effects: xp: 15, people: [id: drifa, bond: 7]
-4:
-  id: hall4
-  kind: story
-  label: Remember how Odin stole the mead of poetry
-  title: The Mead That Makes Poets
-  text: A skald is hoarse, somebody gives him mead, and suddenly the words come. Everybody knows why.
-    The mead of poetry was made from honey and the blood of Kvasir, the wisest of all. The giant Suttung hid it inside a mountain, and his daughter Gunnlod watched over it. Odin crawled in as a snake, spent three nights with her, and got three sips. He emptied all three vats. Then he flew home as an eagle, and spat it all out in Asgard. But he was in such a hurry that he spilled a little on the way. Anybody can have that part. It is where the bad poets come from.
-  choices:
-    1:
-      t: Try to make a verse yourself
-      k: talk
-      win:
-        text: You climb up on the bench. "There was once a goat on the roof," you begin, "who had never been given much proof." It becomes quiet in the hall. "That she could not fly," you say. "So she gave it a try." Somebody shouts the last line before you do.
-          They sing it for the rest of the week. You must have got a drop from one of the good vats.
-        effects: xp: 15, renown: 1
-      roll: stat: CHA, dc: 12
-      lose:
-        text: You climb up on the bench. "There was once a goat," you say. Then nothing comes. It is quiet. "She died," you say.
-          "That one is from the part he spilled," says a voice from the back. Everybody laughs, and somebody puts a cup in your hand. It was a very bad poem and a very nice evening.
-        effects: xp: 5
-    2:
-      t: Think about Gunnlod, who was left in the mountain
-      k: exp
-      win:
-        text: She sat there with three empty vats and three nights to think about. Odin himself said that it was badly done, in the old verses. He said that he had left her in tears.
-          "I have always thought that she made a new batch," says Alva, who is drying cups beside you. "And that it was better, and that she did not tell anybody." You drink to that one, both of you.
-        effects: xp: 15, people: [id: alva, bond: 6]
-5:
-  id: hall5
-  kind: look
-  label: Look for what people have lost between the benches
-  title: Under the Benches
-  text: When the hall is empty, one can see the floor. It is covered with straw, and under the straw there is everything that people have lost in the last few years. You have promised Yusuf to look.
-    So far you have found a comb, three dice, a tooth and a love letter carved on a bone. It says: YOU, IN THE BLUE.
-  choices:
-    1:
-      t: Dig deeper
-      k: do
-      win:
-        text: You roll up your sleeves. Four silver, a spoon, one more tooth. Then your fingers close around something heavy. It is an arm ring.
-          "That one is mine!" says Yusuf. "I took it off in order to knead a dough. That was four years ago!" He counts out a reward on the table, and he adds a cake. "Do not ask what happened to the dough," he says.
-        effects: xp: 15, silver: 4, food: 1, people: [id: yusuf, bond: 4]
-      roll: stat: WIS, dc: 10
-      lose:
-        text: You roll up your sleeves, and something bites you. It is another set of teeth. Somebody has carved them out of wood, and they fit very well.
-          "MY TEETH!" shouts a man from the door. "I have been eating SOUP since the summer!" He kisses you on both cheeks. It is a bit damp.
-        effects: xp: 10, silver: 2
-    2:
-      t: Find out who was wearing blue
-      k: talk
-      win:
-        text: You put the bone on the bar, and in the course of the evening nineteen people come over and say that they were probably wearing blue that day. Even Hroar.
-          In the end a grey-haired woman comes. She has a blue shawl. She reads it, and she turns around and looks at an old man in the corner. He raises his hand a tiny bit. "It took you long enough to find it," he says.
-        effects: xp: 15
+--- crowd / sindri
+new: True
+likes: all
+flirt: Sindri opens his mouth and closes it again. "Did you say that because of my voice?" he asks. "You have a crooked tooth and you spill when you eat," you say. "I like it." He becomes so happy that he forgets to whisper, and every candle in the hall flares up.
+come: "I must ask you to do one thing," whispers Sindri. "Say no if you want to say no. It is so easy for people to say yes to me, and then I never know." "Yes," you say. "And I am saying it with wool in my ears." You show him the wool. He has never laughed like that before. He has a room behind the brewhouse, where the walls are thick.
 
---- explore / pasture
-1:
-  id: pasture1
-  kind: track
-  label: Follow the tracks of a big animal
-  title: Not a Dog
-  text: The grass has been pressed down in a long line. You crouch and find a print in the mud. It is a paw. You put your hand in it. There is room for one more hand.
-    It has walked around the whole flock during the night. But no sheep are missing, and the sheep are chewing and look quite calm.
-  choices:
-    1:
-      t: Follow it up the hill
-      k: adv
-      win:
-        text: You follow it for an hour. At the top the grass is flat, as if something heavy had lain there for a long time. From there one can see every single sheep, the gate, and the house of Rurik and Tora.
-          A big, grey tail disappears between two stones. It was not hunting. It was keeping watch. When you tell Rurik, he is quiet for a while. "I had a dog once," he says. "He was called Grim. He did not usually give up on anything either."
-        effects: xp: 20, people: [id: rurik, bond: 8]
-      roll: stat: WIS, dc: 12
-      lose:
-        text: You follow it for an hour. Then you find out that you have been following your own tracks for the last half. They look very determined.
-          When you come back down, one of the ewes has a grey hair in her wool, as long as your arm. She will not say anything about it.
-        effects: xp: 5
-    2:
-      t: Ask the sheep
-      k: talk
-      win:
-        text: "Who was here?" you ask. The oldest ewe looks at you for a long time. She chews. She looks up at the hill. She chews.
-          "Baa," she says. It is probably the most honest answer you will get. You notice that all of them sleep facing the same way: away from the hill, as one does when somebody is watching one's back.
-        effects: xp: 10
-2:
-  id: pasture2
-  kind: look
-  label: Turn over the flat stone
-  title: Under the Stone
-  text: In the middle of the field lies a flat stone. The sheep walk around it, all of them, and they have done it for so long that there is a path.
-    There is a gap along one edge. A little warm air comes out of it. It smells of baking.
-  choices:
-    1:
-      t: Lift it
-      k: do
-      win:
-        text: You get your fingers under it and heave. Under the stone there is a staircase, no wider than your hand, and at the bottom there is a tiny kitchen. A woman the size of a carrot is standing there with a tray of cakes. "KNOCK!" she shouts.
-          You put the stone back. You knock. "Who is it?" says a sweet voice. You get a cake. It is as big as a nail, and you are full until the next day.
-        effects: xp: 20, food: 1
-      roll: stat: STR, dc: 12
-      lose:
-        text: You heave and pull until you see stars. The stone does not move. But somebody underneath has begun to bang on it with a broom.
-          "We are EATING!" says a very small voice. You apologise and tiptoe away. In the evening you find a tiny cake on your windowsill. It has probably been thrown.
-        effects: xp: 5
-    2:
-      t: Walk around it, as the sheep do
-      k: exp
-      win:
-        text: You follow the path. It is a good path. Halfway round you feel that somebody approves of you. It is hard to explain.
-          When you get home, you find that the hole in your sock has been mended, while you had it on.
-        effects: xp: 15
-3:
-  id: pasture3
-  kind: read
-  label: Read the shepherd's stick on the wall
-  title: Counting Sheep
-  text: A long stick hangs on the wall of the sheepfold. Rurik cuts a notch for every sheep, and makes a cross when one is gone. You run your finger along it, year after year.
-    One winter there are no notches at all. Only one long, straight line, as if somebody had held the knife against the wood and walked away. The spring after that there is one tiny notch, low down, made by a much smaller hand.
-  choices:
-    1:
-      t: Think about what it means, and say nothing
-      k: exp
-      win:
-        text: It was the winter when his wife died. You understand that without having asked. And in the spring there was somebody who wanted to help him count.
-          You hang the stick back exactly as it was. When Rurik comes with the hay, you take the other end of it. "You have seen the stick," he says after a while. "Yes," you say. "She counted a cat," says Rurik. "We have counted one cat too many every year since then." And then he smiles.
-        effects: xp: 20, people: [id: rurik, bond: 10]
-    2:
-      t: Count the sheep and check that it is right
-      k: do
-      win:
-        text: One, two, three. You are lying on the wall. Seventeen, eighteen. The sun is warm. Twenty-one...
-          You wake up in the evening with a lamb on your stomach. Somebody has put a blanket over both of you.
-        effects: xp: 10, hp: 3, people: [id: rurik, bond: 5]
-4:
-  id: pasture4
-  kind: story
-  label: Remember the story of the builder and his horse
-  title: The Wall of Asgard
-  text: The stone wall runs along the entire hill, and you remember who is said to have built the first one.
-    A stranger promised the gods a wall in a single winter. He wanted Freyja, the sun and the moon for it. And he had only his horse, Svadilfari, to help him. But the horse carried whole mountains. Three days before summer only the gate was missing, and the gods began to sweat. So Loki turned himself into a mare. The horse ran off after her, the wall was not finished, and some months later Loki came home with a foal that had eight legs. He did not want to talk about it.
-  choices:
-    1:
-      t: Feel a little sorry for the builder
-      k: talk
-      win:
-        text: He had built nearly all of it, after all. Then it came out that he was a giant, and Thor paid him with the hammer. "They should have read the agreement," says a farmer who is mending the wall. "One should ALWAYS read the agreement."
-          He has got a stone left over. You help him to find the place where it belongs.
-        effects: xp: 15
-    2:
-      t: Laugh until you cry about Loki
-      k: talk
-      win:
-        text: Loki is the mother of the best horse in the world. It is true, and it is told at every feast, and you know that he hates it. You laugh so much that you have to sit down on the wall.
-          A horse on the other side lifts its head and looks at you, deeply hurt. You say sorry. It has only four legs, but one never knows whose family one is talking about.
-        effects: xp: 10
-5:
-  id: pasture5
-  kind: look
-  label: Look at the view from the highest rock
-  title: The Whole World
-  text: You climb up on the highest rock. From here you can see everything: the smoke from the houses, the boats like seeds on the water, and the forest that never ends. Your aunt is a dot. The dot is chasing a smaller dot. That must be the goat.
-    Far out at sea there is something you have not seen before.
-  choices:
-    1:
-      t: Keep looking until you know what it is
-      k: exp
-      win:
-        text: A sail. Red, with a white stripe. It turns towards the bay. You run all the way down and shout it before you are even through the gate.
-          When the ship comes in, the entire village is standing there with bread and ale, and the traders are so surprised that they lower their prices. "Good eyes," says Njal. "I used to have some of those."
-        effects: xp: 15, silver: 3, renown: 1
-      roll: stat: WIS, dc: 11
-      lose:
-        text: A ship! No. A whale! No. You rub your eyes. It is a fly, and it is sitting on your eyelashes.
-          You stay sitting there anyway. The sun goes down behind the islands, and the whole bay turns to gold. One does not always have to discover something.
-        effects: xp: 10
-    2:
-      t: Shout your own name as loudly as you can
-      k: do
-      win:
-        text: You fill your lungs and shout. The mountains take hold of your name and pass it on from one to the next, until it gets as far as the sea.
-          A little later you hear a tiny voice from down below. It is your aunt. "WHAT?" she shouts. "NOTHING!" you shout. "THEN COME AND EAT!"
-        effects: xp: 10, people: [id: bergny, bond: 3]
+--- crowd / thyra
+new: True
+likes: all
+flirt: Thyra laughs so that the dust falls from the beams. Then she stops, and looks at you with her head on one side. "I bet that you are blushing in three, two..." she says. She wins that one, too.
+come: "One silver says that you will not regret it," says Thyra. She has a feather bed. It is the only one in Alder Bay. She won it from a jarl, along with his trousers, and she still has those as well.
+quest: ho_q_dice
 
---- explore / grove
-1:
-  id: grove1
-  kind: look
-  label: Look at the things that hang in the trees
-  title: Gifts
-  text: Small things are hanging from the branches: ribbons, bones, a child's shoe, a rusty key. Each of them is somebody's wish. When the wind blows, they knock against each other, and it sounds as if they were talking.
-    One of the ribbons has come loose. It is lying in the grass, and it is quite new. Somebody has embroidered a tiny ship on it.
-  choices:
-    1:
-      t: Tie it back up, higher than before
-      k: do
-      win:
-        text: You climb until the branch begins to sway, and you tie it with your best knot. From up there you can see that the tree is full of ribbons, all the way to the top. Some are so old that the bark has grown around them.
-          A week later a ship comes in that everybody thought was lost. You never find out whose ribbon it was. But somebody has hung a second one right beside it. It says THANK YOU.
-        effects: xp: 20
-      roll: stat: DEX, dc: 11
-      lose:
-        text: You climb until the branch begins to sway, and then a bit further than you should have done. You land in a bush, with the ribbon in your mouth.
-          "The gods noticed that one," says Thorolf, who has woken up. He ties it for you, with his staff, from the ground. "One learns some tricks after fifty years," he says.
-        effects: xp: 10, hp: -1, people: [id: thorolf, bond: 5]
-    2:
-      t: Hang up a wish of your own
-      k: talk
-      win:
-        text: You think for a long time. Then you tear a strip off your sleeve, and whisper something into it, and tie it to a low branch where the wind can get at it.
-          You will not say what it was. That is how it is with wishes. But you walk home with lighter steps.
-        effects: xp: 10, flags: [ho_wish]
-2:
-  id: grove2
-  kind: read
-  label: Read the wooden staff in the grass
-  title: A Prayer Somebody Lost
-  text: There is a staff lying in the grass by the offering stone. It is grey with age, and there are runes along all four sides. The rain has eaten some of them.
-    FREYR, it says, GIVE ME A GOOD HARVEST. The next side: AND NOT TOO MUCH RAIN. The third one: AND A WIFE, IF THERE IS TIME. The last side is hard to read.
-  choices:
-    1:
-      t: Work out the last side
-      k: exp
-      win:
-        text: You rub it with some earth, and the lines appear. AND IF YOU CAN ONLY MANAGE ONE THING, it says, TAKE THE WIFE. SHE IS CALLED RAGNA AND LIVES BY THE BIRCHES.
-          You know that farm. There is a gravestone there that says Ragna, and beside it another one, and between them grows the oldest apple tree in Alder Bay. So he managed all three.
-        effects: xp: 20
-      roll: stat: INT, dc: 12
-      lose:
-        text: You rub it with some earth, and then with your sleeve, and then the staff breaks in two. You hold one piece in each hand and look up at the sky.
-          "It was mostly about rain," says Thorolf kindly, without opening his eyes.
-        effects: xp: 10, people: [id: thorolf, bond: 4]
-    2:
-      t: Lay it on the stone, so that it gets there
-      k: do
-      win:
-        text: You brush off the snails, and lay it down where it was meant to be. Perhaps nobody has read it until now.
-          It starts to rain that evening. It is just the right amount.
-        effects: xp: 10, people: [id: thorolf, bond: 4]
-3:
-  id: grove3
-  kind: track
-  label: See what has scratched the bark
-  title: Claws
-  text: The bark on the big ash has been scratched, high above your head. There are four long lines and a shorter one. Resin is running out of them, and it is still soft.
-    There is hair on the ground, long and reddish. It smells of honey.
-  choices:
-    1:
-      t: Wait quietly and see who comes
-      k: exp
-      win:
-        text: You sit still until your legs have gone to sleep. Then a bear comes. She rises up on her hind legs, puts her back against the ash, and scratches herself with her eyes closed. She groans exactly as your aunt does when she takes off her shoes.
-          Thorolf is asleep a few steps away. She sniffs at his beard, and goes. "I dreamed that Freyja kissed me," says Thorolf when he wakes up. You do not say anything.
-        effects: xp: 20
-      roll: stat: CON, dc: 11
-      lose:
-        text: You sit still until you sneeze. Something very big says "HUFF" right behind you. You do not turn around. You walk, very slowly, and then you do not walk slowly any more.
-          When you dare to look back, the bear is standing there holding your hat. She looks as if she would like to try it on.
-        effects: xp: 5
-    2:
-      t: Put your palm on the claw marks
-      k: do
-      win:
-        text: They are deeper than your fingers. You think about how old this tree is, and about how many people and animals have leaned against it.
-          You turn around and put your back against the bark. Then you scratch, a little. It is really very good.
-        effects: xp: 10, hp: 2
-4:
-  id: grove4
-  kind: story
-  label: Remember the story of the mistletoe
-  title: Baldr
-  text: There is a green ball of mistletoe in the top of the oak. Nobody in the village will touch it.
-    Baldr was the one everybody loved. When he began to dream that he would die, his mother Frigg went to everything in the world and made it promise not to hurt him: fire, iron, stones, illness. Then the gods had fun throwing things at him. But Frigg had thought that the mistletoe was too young to promise anything. Loki found that out. He put a twig of it in the hand of Hod, who was blind, and showed him where to throw. Hod threw it, and he laughed, because he thought that it was a game. Baldr fell down dead. For a long time none of the gods could say a word.
-  choices:
-    1:
-      t: Think about Hod, who did not know
-      k: talk
-      win:
-        text: He only wanted to join in. That is the part you have never been able to forget. They stood there laughing, and he asked if he could try as well.
-          "They say that the two of them will come back together, after Ragnarok," says Thorolf. He has been awake for longer than you thought. "Baldr and Hod. Side by side. I like to think that Baldr is the one who holds his hand."
-        effects: xp: 15, people: [id: thorolf, bond: 8]
-    2:
-      t: Think about Frigg, who did everything right except for one thing
-      k: exp
-      win:
-        text: She walked around the entire world. She asked every stone. And then there was one little plant that she thought was too small to matter.
-          When you get home, you ask your aunt how she really is. She is so surprised that she answers. It turns out that her back has hurt since the autumn. You take over the water buckets.
-        effects: xp: 15, people: [id: bergny, bond: 7]
-5:
-  id: grove5
-  kind: look
-  label: Look into the spring
-  title: The Eye in the Water
-  text: Between the roots there is a little spring. The water is so clear that you do not see it before your nose gets wet. The bottom is covered with white sand, and it moves the whole time, as if it was breathing.
-    They say that one can see the truth in it. They also say that Ragnvald comes here to do his hair.
-  choices:
-    1:
-      t: Look for a long time
-      k: exp
-      win:
-        text: First you see yourself. Then you see how you look when you think that nobody is watching you. It is a kinder face than you had thought.
-          Behind you in the water stands somebody with one eye and a wide hat. You turn around. There is nobody there, only a raven that walks around in the grass and pretends to be a hen.
-        effects: xp: 20
-      roll: stat: WIS, dc: 13
-      lose:
-        text: You look for a long time. You see a frog. The frog looks at you. It becomes a sort of contest.
-          The frog wins. "That one wins every time," says Ragnvald behind you, with a comb in his hand.
-        effects: xp: 10
-    2:
-      t: Drink
-      k: do
-      win:
-        text: It is so cold that it hurts in your teeth, and it tastes of stone, roots and last winter. For a moment everything is very quiet and very clear.
-          Then you remember where you put your good knife in the spring. It is under the hen house.
-        effects: xp: 10, hp: 4
+--- crowd / bodvar
+new: True
+likes: men
+flirt: Bodvar becomes completely still. You see a vein in his forehead. Then a big tear runs down into his beard. "I thought that you were afraid of me," he says. "Everybody is afraid of me. I have made you a hat. I did not dare to give it to you." It has ear flaps.
+no: "You are a fine person," says Bodvar, "but I only fall for men." He blinks. "Did that hurt you? Do you want a mitten?" He gives you two.
+come: "I must warn you," says Bodvar, very seriously. "I am a hugger." He has a loft over the wool store. He has covered the walls with wool. It is like walking into a sheep. He folds his bearskin nicely over a chair and asks if you want a cup of warm milk first.
+quest: ho_q_poem
+
+--- crowd / eldrid
+new: True
+likes: women
+flirt: Eldrid does not answer. She has disappeared. A little later you feel something in your hand. It is a small note of birch bark. *I saw you long before you saw me,* it says. *That one you may keep.*
+no: "That one I did not see coming," says Eldrid, "and I see most things." She smiles crookedly. "It is women for me. But a person who can surprise me gets one free question a week."
+come: "I already knew that you were going to ask," says Eldrid. "I have known it since Thursday." But her ears have become red. She leads you through a door you have never noticed, up a stair that is not there, to a room under the roof with a window full of stars. "Nobody knows about this place," she says. "Now you do."
+
+--- crowd / hrolf
+new: True
+likes: women
+flirt: Hrolf drops both of the men he is holding. "To me?" he says. He tries to hide behind a pillar. It is not a big pillar. "I need to sit down," he says, and he does, and now you are about the same height, and he is smiling with every tooth he has.
+no: Hrolf turns red all the way out to the tip of his nose, and that is a long way. "You are very nice," he says, "but with me it is only women." He gives you a carved cow as small as a fingernail. "So that you will not be sad."
+come: Hrolf shuts the hall. He just does it. "Everybody go home!" he says, and everybody goes home. He lives behind the hill, in a house that looks small from the outside, and it is full of tiny carved things: ships, cows, a whole wedding. "You may touch," he says. He has never said that to anybody.
+
+--- crowd / svala
+new: True
+likes: all
+flirt: Svala plays two quick notes on her fiddle. They sound exactly like "you too". Then she hides behind it, and only her eyes can be seen above the strings.
+come: "Now?" says Svala. "At once?" She has already packed her fiddle. She lives in an old mill by the stream, and one can feel the water in the floor. On the way there she slows down, for the first time since you met her. She walks quite slowly, and she holds your hand.
+quest: ho_q_string
+
+--- crowd / arnkel
+new: True
+likes: women
+flirt: Arnkel looks up at the sky to see what is going to fall on him. Nothing comes. "Are you sure?" he asks. "Something usually hits me when it is going well." He laughs, steps back, and falls over the gate.
+no: "I am sorry," says Arnkel. "It is women I fall for. And over. And once from." He gives you half a turnip. "It would only have brought you bad luck."
+come: Arnkel lights up. Then he begins to count on his fingers what can go wrong. He gets to nineteen. You take hold of his hand and fold the fingers together. "Come on," you say. The roof leaks, the bed has three legs, and it is one of the nicest evenings either of you has had.
+quest: ho_q_scare
+
+--- crowd / dis
+new: True
+likes: all
+flirt: Dis laughs, jumps up on the rock, down from it, and up again. "My legs do that by themselves," she says. All the goats are staring at you. "They want to know what your plans are," says Dis.
+come: "I shall just put the goats to bed," says Dis. It takes an hour, and all of them want to say good night to you. Her hut hangs on the side of the hill like a nest. The door is in the roof. "It is so that they will not come in," she says. In the morning there are two there anyway.
+
+--- crowd / halla
+new: True
+likes: men
+flirt: "HA!" says Halla. The echo comes back twice. She slaps you on the shoulder, and you take three steps you had not planned. "I thought that I would have to say it first," she says. "I have been carrying it around all day. It was heavier than the stones."
+no: "You are good people," says Halla, "but it is men I carry home." She winks. "But if you are ever tired on the road, say so. I will carry anybody."
+come: Halla throws you over her shoulder. "Is this all right?" she asks after ten steps. "Yes," you say to her back. "Good," says Halla. "One should always ask." There is stew on the fire at her place, a bed made of whole logs, and a view over the entire bay.
+
+--- crowd / vestein
+new: True
+likes: all
+flirt: All the flowers around you open. Vestein closes his eyes. "I am so sorry," he says. "It happens when I get..." A rainbow comes. "Oh, no," says Vestein.
+come: "I must warn you about the weather," says Vestein. His farm is small and tidy, and he has scrubbed the table. During the night there is a storm like nobody in Alder Bay has ever seen, with green lightning, and not one drop of rain. People stand at their windows. The next day you both look down at your porridge.
+
+--- crowd / alfdis
+new: True
+likes: all
+flirt: "Oh," says Alfdis. She lays her hand on her own cheek, as if to feel what is happening there. "It is warm," she says. "It has not been warm since the ice went."
+come: "Tonight?" says Alfdis. "That is so soon. I like that. It is what I like best about you: with you everything happens at once." She takes your hand, and the trees move a little to the side. There is a bed of moss in there, and it is as warm as in June. "I have moved the whole night a little," she says. "So that it will be longer."
+
+--- crowd / yngvi
+new: True
+likes: men
+flirt: Yngvi drops the bowl. The frog is saved, but the ale is lost. "The gods will understand," he says, and he smiles so that you can hardly look at him. "At least Freyja will."
+no: "Thank you," says Yngvi warmly. "You are a gift to somebody. But I have always looked at men, and Freyja has made no secret of it." He pours you a little of the ale of the gods. "They will not finish it anyway."
+come: "I have to put Thorolf to bed first," says Yngvi. He covers him with a cloak, puts his staff where he will find it, and leaves a lamp burning. Then he takes your hand. He lives in the loft of the hov, where the carved gods look down on you. Yngvi turns them to the wall, one by one. "Sorry," he says to each of them.
+quest: ho_q_silver
+
+--- crowd / groa
+new: True
+likes: men
+flirt: "I saw that one coming nine years ago," says Groa. "I even bought a new comb." She puts it in her hair now. It is a beautiful comb. "I have been waiting to be allowed to wear it."
+no: "I know that you are going to be loved," says Groa. "I have seen it. But not by me. I have only had eyes for men." She closes one of them. "And for the future."
+come: "Yes," says Groa a little before you ask. She has already put out two cups. She lives at the edge of the grove, in a house full of drying herbs and silence. "I have not looked at how it goes," she says. "I kept my eyes shut for that part. I wanted to have one surprise."
+quest: ho_q_dream
+
+--- crowd / ragnvald
+new: True
+likes: women
+flirt: "Naturally," says Ragnvald. Then he looks at you once more. "Wait. You looked at the bird behind me," he says slowly. "You did not even look at the hair." He forgets how one leans against a tree, and he falls.
+no: "I understand you very well," says Ragnvald. "But I am one of those who only fall for women." He puts a hand on your shoulder. "Look at me as much as you want. It costs nothing."
+come: "I am usually the one who..." begins Ragnvald, and stops. "Nobody has ever asked me properly," he says. "They just stand there and sigh." He has a house with six mirrors in it. Before he lets you in, you hear him turn them all around. "Tonight I only want to be seen by one person," says Ragnvald.
+
+--- crowd / tuva
+new: True
+likes: men
+flirt: "Is that what it is called?" asks Tuva. "When it feels like having swallowed a bird?" You say that it is probably that. She nods several times. "I would like to have more of that one," she says.
+no: "No," says Tuva, after having felt inside herself. "I do not have the bird. I get that with men. But I have something else." She thinks. "A squirrel. A happy one. Is that friendship?" You think that it is.
+come: "Up here?" says Tuva with shining eyes. "Under the sky? With WEATHER?" You put a blanket on the top of the mound. She wants to know the name of every star, and she thinks that you made up half of them. It was one third.
+
+--- crowd / eilif
+new: True
+likes: women
+flirt: Eilif's face cracks. It is only the moss. Underneath it there is a smile that has been waiting there for a very long time. "I am on duty," he says. Then he looks left, and right. "But who is going to tell on me?"
+no: Eilif bows, and an acorn falls off him. "You honour me," he says. "But it is women who make my moss grow." He points with his spear. "Come and sit here anyway. There is room for two."
+come: Eilif takes the spear, looks at it, and sticks it in the ground. He hangs his helmet on it. "There," he says. "Now it looks as if I am standing there." He leads you to a small room just inside the door, with a bed that he has never slept in. "It came with the job," says Eilif.
+wait: flag: ho_q_dream_done, why: Eilif cannot leave his post. Nobody has come to relieve him for six hundred years
+
+--- crowd / geir
+new: True
+likes: all
+flirt: Geir takes off his hat. There is earth in his hair. "People do not usually say such things to me," he says. "They mostly say: a little deeper." He smiles. He has a very warm smile, and you wonder how you could have missed it.
+come: "With me?" says Geir. "You know what I do." "Yes," you say. He washes his hands three times. His cottage is the most cheerful one in the whole village, with yellow curtains, and there are flowers in every cup. "One needs it," says Geir. "Afterwards."
+
+--- crowd / liv
+new: True
+likes: men
+flirt: Liv laughs. Then she stops, and laughs in another way. "I did not sing," she says. "I had my mouth full of sausage. You said it all by yourself." Her tail ties itself in a knot.
+no: "Oh, how sweet you are," says Liv. She ties a flower to your wrist with a hair from her tail. "I only lure men. It is a family thing. But you may come and braid cows whenever you like."
+come: "First you must hear the truth," says Liv. "If you go with me, you will be back by breakfast. I do not take anybody away for a hundred years. That was my aunt." She whistles, and all the birches lean together into a roof. There are eleven cows, one bed, and a stream that hums.
+
+--- crowd / torkel
+new: True
+likes: women
+flirt: "What do you want for it?" says Torkel out of old habit. "Nothing," you say. He turns your words over like a coin. He bites them, almost. "It is real," says Torkel, shaken.
+no: "I must turn down the offer," says Torkel, "with my deepest respect. I trade in all things, but my heart only goes to women." He gives you a silver button. "For the inconvenience."
+come: "What does it cost?" asks Torkel suspiciously. "Not a thing," you say. "And what do you get out of it?" "You." He has to sit down. The hall in his hill has silver doors and a hundred lamps. He is so nervous that he forgets to charge you for the wine.
+
+--- crowd / rannulf
+new: True
+likes: all
+flirt: Rannulf's ears turn red. He puts an arrow on the string, turns around, and hits a pine cone eighty steps away. Then he turns back. "I had to do something that I know I can do," he says.
+come: "I have a cave," says Rannulf. "It is a nice cave." He hesitates. "Or I could be somewhere with a door, for one night." You find an empty hay barn, with a real door. He closes it himself. He opens it and closes it again. "Listen to that," says Rannulf.
+come2:
+  flag: ho_q_mother_done
+  text: "I still like to hear a door close behind me," says Rannulf. He looks towards his mother's house. "But she can hear through three walls. Do you know somewhere quiet?" You find an empty hay barn, with a real door. He closes it himself. He opens it and closes it again. "Listen to that," says Rannulf.
+quest: ho_q_mother
+
+--- crowd / brenna
+new: True
+likes: women
+flirt: You see nothing on her, since she is black all over. But the smoke pile behind her suddenly bursts into flames. "Nine days!" shouts Brenna, and throws earth on it. "NINE DAYS, and you come here and say such things!" She is laughing.
+no: "You are all right," says Brenna, "but I only catch fire for women. It is a question of the right wood." She claps you on the back. You will find the hand mark when you take your shirt off.
+come: "Then I have to wash," says Brenna. It takes three buckets and a lot of swearing. She comes back with red cheeks and copper-coloured hair, and she does not know what to do with her arms. "I feel naked," she says. She is wearing two wool shirts. You tell her what she looks like. It takes the whole evening.
+quest: ho_q_fire
+
+--- crowd / isolf
+new: True
+likes: women
+flirt: Isolf looks at you for a long time. The wind blows. A leaf falls. "Same," says Isolf.
+no: Isolf thinks about it. "Women," he says. He puts his hand on your shoulder. "Friend," he says. From him that is a poem.
+come: "Yes," says Isolf. After a hundred steps he says: "Glad." After two hundred: "Very." His lodge is warm and has only one chair. He looks at it, goes out, and comes back in a little while with one more. He made it in the time it takes to boil water.
+
+--- crowd / myrk
+new: True
+likes: all
+flirt: Click. It is a sound from somewhere inside Myrk, you could swear to it. He puts his hand on his chest. "That one has been stuck for three hundred years," he says.
+come: "I have never had a key to anything," says Myrk. "I have never needed one." He opens a door in a rock where there is no door. Inside there is a room with hundreds of locks on the walls, all of them open. In the morning he gives you a small key. "That is for the front door," he says. "So that I shall know who it is."
+
+--- crowd / frida
+new: True
+likes: all
+flirt: Frida's tail points straight at you. She tries to turn it away. It points at you again. "Well," says Frida. "That was the end of that secret."
+come: "Come!" says Frida, and pulls you along by your sleeve. She lives in the crown of an enormous oak, and the floor is covered with moss. The two of you eat fried mushrooms under the stars. "Those were from the safe basket," says Frida. "I am ALMOST sure." Everything is a little bit purple. It is probably only the evening sky.
+
+--- crowd / ask
+new: True
+likes: women
+flirt: The flute says a very wrong note. Forty trout turn and look at you. "They wonder who you are," whispers Ask. "I have played about you, you see. They had thought that you were taller."
+no: "The trout said that you were nice," says Ask, "and they were right. But the songs I write in the night are always about a woman." He moves over on the stone. "There is room for one more pair of feet here."
+come: "Then I will just say good night to them," says Ask, and he plays four notes. The rows of trout break up. He takes your hand. His is cool and a little wet. There is a room behind the waterfall, with candles in it, and outside the whole river goes by like a curtain.
+
+--- crowd / omund
+new: True
+likes: all
+flirt: Omund gets up, brushes the breadcrumbs from his rags, and kisses your hand. "It is a long time since I was at court," he says. His eyes are shining. "I had almost forgotten how it is done."
+come: "I have no house to invite you to," says Omund. "But I have the barn of a friend, the best straw, and a hole in the wall towards the east, so that the sun comes in first at our place." He offers you his arm. You walk through the village as if it was a feast. The duck walks behind, and carries nothing, but it does it with great dignity.
+
+--- crowd / leidolf
+new: True
+likes: men
+flirt: "That is not in the rules," says Leidolf. He takes out the tablet and looks. He looks on the back as well. "It does not say that it is forbidden, either," he says slowly, and there it is, the smile. It is crooked. He has not used it much.
+no: "I must report that I only fall for men," says Leidolf. "It is not in the rules. It is only so." He clears his throat. "But I would be glad to have a friend. I have only the hen."
+come: Leidolf salutes. Then he sees what he has done, and turns red. "I mean yes," he says. He has a small guest room, where everything lies in straight lines. By the next morning nothing does. He looks at the mess for a long time. DAY 51, he writes. NOTHING TO REPORT. TO ANYBODY.
+
+--- crowd / gudny
+new: True
+likes: men
+flirt: Gudny lifts all her seven hats to you, one by one. It takes some time, and you both begin to laugh around number four. "Under there it is only me," says Gudny. She smooths down her hair.
+no: "Dear friend," says Gudny, "you have good taste, but I only deal in men in that way." She puts a hat on your head. "That one suits you. Three silver. Two. Oh, take it."
+come: "I do not give discounts," says Gudny. "But I do close early for the right customer." The wagon is bigger inside than one would think, and in the middle of all the things there is a bed with nineteen pillows. "All of them are for sale," she says. "Except for that one. That one is mine. You may borrow it."
+
+--- crowd / solva
+new: True
+likes: women
+flirt: Solva reaches for her sword. It is not there. "Reflex," she says. "I do that when my heart starts to pound." She lowers her hand, turns it over and holds it out to you, open. "I have to learn a new one."
+no: "I am honoured," says Solva, "but it is women who get past my shield." She nods towards the training field. "Do you want a carrot? I need somebody my own size."
+come: "I have made plans for a hundred attacks," says Solva, "and I have none for this." "We can improvise," you say. She lives in the old watchtower, at the top. From there one can see everybody who is coming. That night, for the first time, she does not look.
+
+--- crowd / odin
+new: True
+likes: women
+flirt: Odin looks at you with his one eye for so long that both ravens lean forward. "I gave an eye to know everything worth knowing," he says. "And I never saw that coming." He takes off his hat. He holds it as if he had forgotten what hats are for.
+no: "You have a good eye," says Odin kindly, "and I can afford only one. It is women I lose my wits over. Sit down. I will tell you about a time when it cost me a very good horse."
+come: "I have a high seat with a view of all the nine worlds," says Odin. "Tonight I would rather have your company, and a small view." He sends the ravens out. "Far," he tells them. "Count something." He borrows a hunter's hut at the edge of the forest, and he hangs his cloak over the only hatch.
+
+--- crowd / thor
+new: True
+likes: women
+flirt: Thor goes as red as his beard. "Me?" he says. Somewhere far off there is a small, happy rumble. "That was not me," says Thor. It rumbles again. "That was me," he says.
+no: "That was a brave thing to say," says Thor, and pats your shoulder with great care. "It is women I trip over my own goats for. But I could use a friend who is not afraid of thunder. Are you hungry?"
+come: "Yes!" says Thor, so loudly that a shutter falls off. He hangs it up again. He carries your lamp, and your basket, and after a while he asks if he may carry you too, since there is a river. In the little house on the headland he takes off his belt of strength before he touches the door, so that there will be a door in the morning.
+
+--- crowd / loki
+new: True
+likes: all
+flirt: Loki has an answer ready for everything. You can see him look for this one. He pats himself down, as if he might have it in a pocket. "How annoying," he says at last. "I think I meant to blush on purpose, and then it started without me."
+come: "I ought to warn you about me," says Loki. "Other people have. You have? Good. And you are still asking?" He looks at you, for once without any trick in his face. He finds a hut nobody is using, and tries all the doors, and then he sits down and lets you have the seat closest to the way out.
+
+--- crowd / freyr
+new: True
+likes: all
+flirt: It has been a grey day. While you are speaking the sun comes out, but only just here, in a ring around the two of you. "I am sorry," says Freyr. "It does that when I am pleased." The ring gets a little wider.
+come: "I sat in Odin's high seat once, and fell in love at first sight, and was ill for days," says Freyr. "It is so much better to be asked." You walk along the edge of the field in the last light. The door of the hay barn is open, and it smells of summer in there, whatever time of year it is.
+
+--- crowd / njord
+new: True
+likes: women
+flirt: Every sail in the harbour fills at the same time. Then all of them drop. "Give me a moment," says Njord. He clears his throat. "I have calmed greater storms than this," he says. He does not say where.
+no: "You are a fair wind," says Njord, "and I am glad you blow in my direction. But it is women I put in to harbour for." He gives you a shell. "Friends get the best ones."
+come: "I once shared a home with somebody who hated the gulls," says Njord. "Do you mind gulls?" You say that you do not mind gulls. He looks as if you had given him a ship. He rows you to a boat shed on the other side of the bay, with long, quiet strokes, and the sea lies perfectly flat the whole way.
+
+--- crowd / heimdall
+new: True
+likes: all
+flirt: "I heard your heart begin to run before you had opened your mouth," says Heimdall. He smiles, and it glints. "I thought that it would be polite to wait for the words." He is quiet for a moment. "Now there are two of them running. That one is mine."
+come: "I need less sleep than a bird," says Heimdall. "I have never found a better use for all those hours than this." There is an empty hall behind a waterfall. He chooses it because the water is loud enough to let him stop listening to the rest of the world. "There," he says. "Now I can only hear you."
+
+--- crowd / bragi
+new: True
+likes: women
+flirt: Bragi has words for everything. He has forty for the sea. He opens his mouth, and what comes out is "Oh." He listens to it. "That is the best line I have made this year," he says.
+no: "Now that will go into a song," says Bragi warmly. "In the song I fall into your arms. Outside of it, it is women who take my rhymes away." He moves over on the bench. "Sit. I need somebody with good ears."
+come: "I ought to have a verse for this," says Bragi. He looks through his whole beard for one. "No," he says then, "it can be quiet, just this once." He offers you his arm. On the way to the shepherd's hut he does not say one single word, and he walks in perfect rhythm.
+
+--- crowd / freyja
+new: True
+likes: all
+flirt: Freyja laughs, and it is not at you. "Do you know how many people ask me for help with this?" she says. "They stand in the grove and mumble. And you simply walk up and say it, to me." Both cats sit down on your feet. "They have never done that before," says Freyja.
+come: "I taught the world this," says Freyja, "and I still get butterflies." She holds up a hand. There really is a butterfly on it. She takes the reins in one hand and your hand in the other, and the cats find the way to an empty house on the hill all by themselves. They have been told to sleep in the cart.
+
+--- crowd / skadi
+new: True
+likes: all
+flirt: Skadi looks at you the way she looks at weather. "The last time I chose with my eyes on somebody's feet," she says. "It went as one might expect." She lifts your chin with one cold finger. "This time I am looking at the rest."
+come: "It is a steep climb," says Skadi, "and I do not wait." She waits four times. Her hunting hut lies so high up that the stars seem to be standing on the roof. There is one bed, with eleven furs on it. "Are you cold?" she asks. "No," you say, and it is true.
+
+--- crowd / gefjon
+new: True
+likes: men
+flirt: Gefjon puts the plough down. That is a thing she does not do for kings. "I have moved a whole island," she says, "and I stood steady as a rock the entire time." She looks down at her knees with interest. "Would you look at those?"
+no: "You would do well behind a plough, and I do not say that to everybody," says Gefjon. "But it is men who make me plough crooked." She holds out the handles to you. "Do you want to try?"
+come: "A king once said that I could have as much as I could plough in one night," says Gefjon. "I took Zealand." She looks at you from top to toe, and her eyes are laughing. "I shall try to be more modest." There is a warm barn between two farms, and nobody has ever found out who owns it. Tonight it is hers.
+
+--- crowd / hulder
+new: True
+likes: all
+flirt: Lindvara opens her mouth to answer, and a cow answers for her. "Thank you, Rosebud, I can manage," she says. Her tail has gone round your wrist, quite by itself. She looks at it. "It has never done that before," says Lindvara. She does not ask for it back.
+come: "I shall tell you the way before we go," says Lindvara, "so that you can leave whenever you like." It is left at the split birch, and right at the stone that looks like a cheese. Behind the third fir there is a small summer hut that nobody else can find. She sends the herd out of earshot. It takes her three tries.
+
+--- crowd / huldrekall
+new: True
+likes: all
+flirt: There is a deep bong under your feet, like a bell. "That was the hill," says Rotfinn quickly. It bongs again. "All right, it was me," he says. "I am standing on the same rock as my heart." He moves his feet. Now it rings somewhere else.
+come: Rotfinn knocks on the grass. A small door opens, and warm light falls out on both of you. "It opens from the inside as well," he says. "I want you to try it first." You try it. It opens. Then you go down together, to the room with the thick rugs, and the hill promises to look the other way.
+
+--- crowd / fossegrim
+new: True
+likes: all
+flirt: The waterfall stops. It just stops, in the middle of the air. "Oh," says Strykvid. He plucks a string, and it begins to fall again. "I lost my place," he says. "Say it once more, but wait until I am holding on to something."
+come: "I have a room behind the water," says Strykvid. "It is dry. Fairly dry." He plays, and the waterfall opens like a curtain. Inside there are skins and a small lamp. You cannot hear anything of the world out there, and it cannot hear you. He hangs the fiddle on its nail. "It can have the night off," he says.
+
+--- crowd / nokk
+new: True
+likes: all
+flirt: Tjernulv sinks. He sinks straight down until only his eyes are above the water. A row of bubbles comes up. When he comes back, he has a frog on his head and has not noticed it. "I would like to hear that again," he says. "It sounds different down there."
+come: "I will not lead you out into the water," says Tjernulv. "I promised that, long ago, and I am proud of it." He holds out his hand from the grass. He has cut reeds and made a bed of them in an old hut on the bank, on firm ground, and he keeps to his two legs the whole evening. The tarn is lying quite still outside, with its back turned.
+
+--- crowd / valkyrie
+new: True
+likes: all
+flirt: Geirro has ridden through storms of arrows without blinking. She blinks. "I heard that perfectly well," she says. "I only want to be sure that you meant me, and not the horse." The horse lifts its head, full of hope.
+come: "I choose people for a living," says Geirro. "It is quite another thing to be chosen." She lifts you up in front of her in the saddle, and the horse takes the steep road, over the treetops. High on a ledge there is a watch hut with a good fire. She hangs her helmet on the outside of the door. "That means that I am not at work," she says.
+
+--- crowd / light_elf
+new: True
+likes: all
+flirt: It gets lighter. It gets so light that two owls complain. "I am sorry," says Rimsun, and holds her hands in front of her cheeks. The light comes out between her fingers. "I cannot blush in secret. It is very unfair."
+come: "I will put the day away first," says Rimsun. She folds it together from the edges, and lays it on a branch. One small piece she keeps in her hand. It lights the way to a bower of living leaves, where the moss is as deep as a bed. When you are inside she closes her fingers around it. "Now nobody can see us but the stars," she says, "and I have asked them to blink."
 
 === END OF FILE hearth-people-18.txt

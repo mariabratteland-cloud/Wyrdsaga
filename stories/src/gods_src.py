@@ -111,4 +111,4 @@ OWN={'odin':dict(own='Odin leans forward, and so do both the ravens. "Nobody has
 'eir':dict(honest='"Thank you," says Eir. "People tell me that it does not hurt, and then I have to guess." She writes it down nowhere. She only remembers it.',kind='Eir dries her hands, and for once she sits down. "I needed that more than I thought," she says. She gives herself as long as it takes to drink a cup of water.')}
 if __name__=='__main__':
     raw=json.load(open('hearth10.json'))
-    json.dump({'woo':WOO,'else':ELSE,'sign':SIGN,'call':CALL,'dream':raw['dreams']},open('tester/gods.json','w'),ensure_ascii=False,indent=0);print('gods ok',len(SIGN))
+    json.dump({'woo':WOO,'else':ELSE,'sign':SIGN,'call':CALL,'dream':{k:v for k,v in raw['dreams'].items() if k in SIGN}},open('tester/gods.json','w'),ensure_ascii=False,indent=0);print('gods ok',len(SIGN))

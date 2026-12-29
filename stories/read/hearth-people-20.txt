@@ -1,376 +1,388 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 20 of 23
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 20 of 25
 
---- extra_greet / torgrim
+--- explore / harbour
 1:
-  text: Torgrim looks at you for a long time. "You were the one who stood on the boat," he says. "And shouted that my daughter was right." He goes on planing. You think that this was all. "I have started to ask her," says Torgrim. "About the logs. Before." That is the longest speech anybody has heard from him this year.
-  once: 1
-  needs: after: ho_ylva1: 3, flags: [ho_m_shouted]
-
---- extra_greet / njal
-1:
-  text: "I saw a strange thing last night," says Njal. "A ship without a name, out in the fog. Somebody shouted: all aboard the You!" He looks at you with great interest. "Now everybody in the harbour says it. Grim calls his rowing boat the Him. There is going to be so much confusion."
-  once: 1
-  needs: after: ho_ylva2: 4, flags: [ho_m_ship_you]
+  id: harbour1
+  kind: look
+  label: Search the beach after the tide
+  title: What the Sea Leaves
+  text: The tide has gone out and has left a long dark line of seaweed. You walk along it with your eyes on the ground. There is driftwood, a boot, and a crab that is not at all happy to see you.
+    Under the seaweed there is something smooth and yellow. You wipe it off with your thumb. The sun shines straight through it.
+  choices:
+    1:
+      t: Hold it up against the light
+      k: exp
+      win:
+        text: It is amber, as big as a plum. There is a small fly inside, and it looks surprised. People say that these are Freyja's tears, the ones that fell in the sea when she was looking for Od.
+          A trader gives you six silver for it before you have even left the beach. The fly looks as if it had expected more.
+        effects: xp: 15, silver: 6
+      roll: stat: WIS, dc: 12
+      lose:
+        text: You hold it up against the light, and a gull takes it out of your hand. It flies a little way, bites on it, and drops it in the middle of the bay.
+          "It was amber!" you shout after it. "It was MINE," shouts the gull, or something very similar.
+        effects: xp: 10
+    2:
+      t: Take the driftwood home for the fire
+      k: do
+      win:
+        text: You carry home as much as you can manage. It burns with blue and green flames because of the salt.
+          Your aunt puts out the light so that you can see it better. You sit there the entire evening, and nobody says anything clever.
+        effects: xp: 10, people: [id: bergny, bond: 4]
 2:
-  text: "Grani has been here," says Njal. "He bought a fish. He paid what it cost." He lets that sink in. "He asked how your hand was, too. The one that held his foot. I do not know what you did in there, but he said good morning to the harbour. All of it. One at a time."
-  once: 1
-  needs: after: ho_low_water: 3, flags: [ho_m_grani]
+  id: harbour2
+  kind: read
+  label: Read the names carved in the pier
+  title: The Pier Remembers
+  text: There are names cut into the planks of the pier. You must have walked on them a thousand times. SIGURD WENT WEST. THORA WAITS HERE. Beside that one the wood is worn down, as if somebody had been standing on the same spot for years.
+    Further out there is another line, in newer runes: SIGURD CAME HOME. And below that, in the same hand as the first: IT TOOK HIM LONG ENOUGH.
+  choices:
+    1:
+      t: Ask Njal if he knew them
+      k: talk
+      win:
+        text: "My grandmother," says Njal. He is quiet for a moment. "She stood there for six years. When he finally stepped ashore, she hit him with a cod. After that they had nine children."
+          He looks down at the worn plank. "I have never dared to change that one," he says. "Even though it leaks."
+        effects: xp: 15, people: [id: njal, bond: 8]
+    2:
+      t: Carve your own name at the end of the row
+      k: do
+      win:
+        text: You carve your name, and then you stop and think. What are you going to write after it? In the end you write: IS STILL HERE.
+          A week later somebody has scratched a small smiling fish beside it.
+        effects: xp: 10
 3:
-  text: "Old Vemund walked past here on his way to your place," says Njal. "It was a Tuesday." "He comes on Thursdays," you say. "And on the other days," says Njal. "He asked if I thought that he was a bother. I said yes. He was so relieved. He was afraid that he had become easy to forget."
-  once: 1
-  needs: after: ho_vemund: 4, flags: [ho_m_vemund_soup]
+  id: harbour3
+  kind: track
+  label: Follow the wet tracks from the water
+  title: Somebody Came Ashore
+  text: There is a row of wet footprints on the stones. They come straight up from the sea. No boat has been here since last night.
+    They are bare feet, and a little too long. They go up to the boathouse, stop outside the wall, and then they turn and go back the same way. There is a puddle where the person stood. It must have been standing there for a good while.
+  choices:
+    1:
+      t: Stand where the stranger stood, and listen
+      k: exp
+      win:
+        text: You put your feet in the puddle and your ear against the wall. Then you hear it: Ylva is singing in there while she works. She sings rather badly, and with her whole heart.
+          Somebody came all the way up from the bottom of the sea to hear that. You put a dry stool there before you go. The next morning there is a pearl on the seat. You give it to Ylva, and she does not believe a word.
+        effects: xp: 15, silver: 3, people: [id: ylva, bond: 4]
+      roll: stat: WIS, dc: 11
+      lose:
+        text: You stand in the puddle and listen as hard as you can. The only thing you hear is your own shoes filling up with water.
+          "What are you doing?" asks Ylva from the door, with a hammer in her hand. "Listening," you say. "To what?" "I do not know," you say. "Good," says Ylva. "Tell me when you find out."
+        effects: xp: 10, people: [id: ylva, bond: 3]
+    2:
+      t: Follow them back to the edge of the water
+      k: exp
+      win:
+        text: The last print is half under water. You crouch down. A little further out two dark eyes come up, and they look at you. It could be a seal.
+          "Good evening," you say, to be on the safe side. The eyes blink. Then they sink again, quite slowly. A seal would not have waved.
+        effects: xp: 15
 4:
-  text: "Seventeen," says Njal. "We have been to seventeen doors. Two left." He has got only one pair of shoes on the bench now. "At the last one an old man opened, and he took the boot, and put it on. It fitted. He had kept the other one for thirty years." Njal has to look at the sea for a while. "He walked all the way down here with us. In both of them."
-  once: 1
-  needs: after: ho_moon_oar: 5, flags: [ho_m_shoes]
-
---- extra_greet / rurik
-1:
-  text: "You TOLD somebody," says Rurik darkly. "About the mittens." You have not told a soul. He holds up a list. It has eleven notches in it. "Eleven people want a pair with sheep on. Hroar wants his with an anvil." He is trying to look like a dangerous man. He has got wool in his beard.
-  once: 1
-  needs: after: ho_rurik1: 3, flags: [ho_rurik_socks]
-2:
-  text: "We are one sheep short," says Rurik. "Since the day the fence went." You feel your ears getting hot. "It has moved in with Grelod," he says. "She has given it a name, and its own blanket. She says that it came to buy cabbage." He bites his lip. "I do not have the heart to fetch it. I have never seen her so happy."
-  once: 1
-  needs: after: ho_rurik1: 3, flags: [ho_sheep_loose]
-3:
-  text: Rurik takes your arm before he says anything else, pushes up the sleeve and looks at the marks from the teeth. He does it every time. "It is healing," he says. He pulls the sleeve down again, very carefully. "Tora tells everybody that you bit the wolf. I have not corrected her."
-  once: 1
-  needs: after: ho_rurik2: 4, flags: [ho_bitten]
-
---- extra_greet / oddveig
-1:
-  text: Oddveig is wearing a thin, grey shawl, although it is warm. "It smells of her still," she says. "If one gets right in here, by the fold." She lets you smell it. It smells of sheep and smoke. "There," says Oddveig. "Did you notice?" "Yes," you say.
-  once: 1
-  needs: after: ho_oddveig: 3, flags: [ho_shawl_given]
-2:
-  text: "Here," says Oddveig, and gives you a knife. It is not to threaten you with. The handle is new. It is carved to fit your hand, and not hers. "I was tired of seeing you use that blunt one," she says. "Chop. That one still has scales on it."
-  once: 1
-  needs: after: ho_oddveig: 4, flags: [ho_m_fish]
-
---- extra_greet / grelod
-1:
-  text: "He came back," says Grelod. "Hroar. Of his own accord. He had thought of three leeks he was not sure that he had apologised to properly." She rubs her nose. "Then we sat there. He told me a bit about iron. It is not as boring as one would think."
-  once: 1
-  needs: after: ho_leeks: 4, flags: [ho_m_leek_sorry]
-2:
-  text: Grelod has your tally stick on a string around her neck, inside her dress, where no goat can get at it. "That last row," she says in a low voice. "Two of them have paid. They did not even know that I had written it down. They just came." She has bought herself a red ribbon. It is the first thing she has bought for herself in nine years.
-  once: 1
-  needs: after: ho_two_secrets: 3, flags: [ho_m_tally]
-3:
-  text: "One new leek," says Grelod and holds it up. "ONE. But look at it." It is quite small and quite green. "Hroar has been here every day to look at the pin in the gate. He pretends that it is the pin he is looking at."
-  once: 1
-  needs: after: ho_leeks: 4, flags: [ho_leeks_paid]
-4:
-  text: "That cloak," says Grelod. "The one you walked up and down in. My cousin saw it, and HER cousin. Vigdis has got wool hanging right down to the road now." She sniffs. "I may have ordered one myself. It has to be the colour of an onion. She says that she knows exactly which."
-  once: 1
-  needs: after: ho_vigdis2: 3, flags: [ho_loan]
+  id: harbour4
+  kind: story
+  label: Remember the story of Thor and the great serpent
+  title: Thor Goes Fishing
+  text: A boat is rocking in the swell, and you remember the story that every fisherman tells when somebody brags about his catch.
+    Thor went out fishing with the giant Hymir. He needed some bait, so he tore the head off Hymir's biggest ox. Then he rowed so far out that the giant grew pale. And the one that took the hook was the Midgard Serpent itself, who lies around the whole world. Thor pulled so hard that his feet went through the bottom of the boat. Then Hymir got so scared that he cut the line.
+  choices:
+    1:
+      t: Take Thor's side: he almost had it
+      k: talk
+      win:
+        text: "He would have managed it!" says a man on the pier. "NEVER," says another one. It turns out that this quarrel has been going on for forty years. You have just made it four against three.
+          There is a lot of shouting, and somebody is hit with a cod. It is a lovely morning.
+        effects: xp: 10, people: [id: njal, bond: 4]
+    2:
+      t: Take Hymir's side: he only wanted to go home
+      k: talk
+      win:
+        text: "THANK you," says Njal. "Nobody ever thinks about the one who owned the boat." He shakes his head. "And the ox."
+          He gives you a herring. He says that there are far too few people who think about the ox.
+        effects: xp: 10, food: 1, people: [id: njal, bond: 6]
 5:
-  text: "It was a very good ham," says Grelod. "I have been thinking about it." She looks to both sides. "I had two cheeses under the floor. I only said one." She puts something round and heavy, wrapped in a cloth, in your bag. "Take it to somebody. And do not say who it is from."
-  once: 1
-  needs: after: ho_last_meal: 5, flags: [ho_m_ham]
+  id: harbour5
+  kind: look
+  label: Look at the half-finished ship
+  title: A Row of Ribs
+  text: The new ship stands on the beach, with only its ribs in place. It looks like a whale that has been thinking about it. You walk in between them, and lay your hand on the keel. It is one single oak, from one end to the other.
+    In the middle of the keel there is a small hole in the wood. Something has been put in it and hammered tight.
+  choices:
+    1:
+      t: Try to work out what is in the hole
+      k: exp
+      win:
+        text: You look at it from the side. There is a thin edge of silver. A coin, just under the place where the mast is going to stand. It is for the sea, so that the ship can pay its way if it gets into trouble.
+          When you turn around, Torgrim is standing there. "You did not take it out," he says. "No," you say. He nods, slowly, two whole times. People will talk about that.
+        effects: xp: 15, people: [id: torgrim, bond: 8]
+      roll: stat: INT, dc: 11
+      lose:
+        text: You poke at it with your finger. The finger gets stuck. It stays stuck until Torgrim comes, looks at you, and goes to get the grease.
+          He does not say a word the entire time. But you can see his shoulders shaking. Torgrim Oakhand is laughing. You would enjoy it more if it was not your finger.
+        effects: xp: 10, people: [id: torgrim, bond: 6]
+    2:
+      t: Sit down in the ship and imagine where it is going
+      k: talk
+      win:
+        text: You close your eyes. You hear the waves and the ropes, and somebody shouting that they can see land. You can smell strange trees.
+          "Where are you?" asks Ylva. She has climbed in on the other side. "A long way west," you say. She closes her eyes too. "Mind the ice," says Ylva.
+        effects: xp: 10, people: [id: ylva, bond: 5]
 
---- extra_greet / yusuf
+--- explore / hall
 1:
-  text: "Look," says Yusuf, and points at the shelf. The cups shine so that one has to squint. "That was not Drifa. That was GRANI. He came back the next evening. He says that he slept so well afterwards." Yusuf shakes his head. "I am paying him in soup. A rich man! He says that it is the first thing he has earned."
-  once: 1
-  needs: after: ho_drum_silver: 3, flags: [ho_m_cups]
+  id: hall1
+  kind: read
+  label: Ask Yusuf to open his chest from the south
+  title: The Chest from the South
+  text: Behind the ale barrels stands a chest that smells of cinnamon. Yusuf opens it with both hands, as if there were eggs in it. Inside lie a dark cloth full of small silver stars, a bag of dried leaves, a wooden bird and an empty purse.
+    "The cloth taught me the way home," he says. "The leaves taught me how to bring down a fever. My mother carved the bird, and she sang while she did it." He holds the purse behind his back. "And that one taught me how to become rich. It cost me everything I had." 
+  choices:
+    1:
+      t: Ask him about the stars
+      k: exp
+      win:
+        text: Yusuf spreads the cloth out on the table. Somebody has sewn on every star by hand. He puts his finger on seven of them. "We call that one the Bear," he says. "We call it the Wagon," you say.
+          You look at each other. It is the same seven stars. "Wait here," says Yusuf, and he goes to find a needle and thread. When you leave, the Bear has got two wheels.
+        effects: xp: 20, people: [id: yusuf, bond: 8]
+    2:
+      t: Ask him to sing something that his mother taught him
+      k: talk
+      win:
+        text: It has begun to rain. Yusuf turns the little bird over in his hand. He sings first in his mother's language, and it sounds like water over stones. Then he looks for the words in yours. "It means: I have travelled so far that my shadow has gone home without me," says Yusuf.
+          Neither of you says anything for a little while. "It is better in my mother's language," he says, and wipes the table, although it is quite clean.
+        effects: xp: 15, people: [id: yusuf, bond: 10]
 2:
-  text: Yusuf puts a cup in front of you. It steams, and it smells of apples, honey and the other side of the world. "They ask for it every evening now," he says. "They call it Yusuf's mother." He laughs, and wipes his eyes with his sleeve. "'Two Yusuf's mothers, please!' If she had only known. She would have hit them with a spoon."
-  once: 1
-  needs: after: ho_barrel: 5, flags: [ho_m_cinnamon]
-
---- extra_greet / drifa
-1:
-  text: Drifa has a small bend in the edge of her drum where the crooked silver piece is fastened. "It rattles a little," she says. "When I play for somebody who is sad, I turn it upwards." She lets you hear it. It sounds like rain that is just about to stop.
-  once: 1
-  needs: after: ho_drum_silver: 3, flags: [ho_drum_public]
-2:
-  text: "I have got something to show you," whispers Drifa and draws you behind the barrels. There are new notches on the inside of her belt. "You asked how much I needed. Nobody had asked me that before. So I began to count it properly." She taps the last notch with her nail. "It is less than I thought. It is much less than I was afraid of."
-  once: 1
-  needs: after: ho_drifa: 4, flags: [ho_m_drifa_silver], not_flags: [ho_drifa_free]
-
---- extra_greet / leif
-1:
-  text: Leif has got the string in his pocket. He shows it to you. "I do not NEED it," he says. "I have not needed it for three nights." He puts it back again, all the way down. "But it is good to have one," says Leif. "In case YOU get scared."
-  once: 1
-  needs: after: ho_n_leif: 2, flags: [ho_m_string]
-2:
-  text: "I sat in your corner," says Leif. "Behind the chopping block. The whole morning. It was not a sad corner any more." He thinks. "I left some cheese there. In case somebody else comes."
-  once: 1
-  needs: after: ho_boy: 6, flags: [ho_m_leif_told]
-
---- extra_greet / hroar
-1:
-  text: "That boy you brought me," says Hroar. "He does not drop things." He has to sit down when he says it. "I have made four horseshoes in ONE day. There is nothing to pick up off the floor. Ubbe has begun to teach him everything he knows. It took them until lunch."
-  once: 1
-  needs: after: ho_boy: 6, flags: [ho_leif_smith]
-2:
-  text: "I have washed the holy hammer four times," says Hroar. "It still smells of ale." He holds it out to you. It does. "Three couples have asked to have that very one. They say that it was so CHEERFUL at yours."
-  once: 1
-  needs: after: ho_wedding: 4, flags: [ho_wet_sign]
-
---- extra_greet / thorolf
-1:
-  text: "I have dreamed of the frying pan," says Thorolf solemnly. "Thor was holding it. He had two eggs in it." He leans on his staff. "I asked him if it was allowed, using it for weddings. He said that he did not understand why nobody had thought of it before."
-  once: 1
-  needs: after: ho_wedding: 4, flags: [ho_m_pan]
-2:
-  text: Thorolf looks at your belt, and then at the hill behind you. "I got married myself forty-six years ago," he says. "We walked to the hall. Side by side. Nobody rolled." He sighs. "I have been thinking about it since your wedding. We ought to have rolled."
-  once: 1
-  needs: after: ho_wedding: 4, flags: [ho_rolled]
+  id: hall2
+  kind: look
+  label: Look at the carvings on the high pillars
+  title: A Face in the Wood
+  text: The two big pillars beside the high seat are carved from top to bottom with beasts that bite each other's tails. You have seen them all your life. But the light falls in a different way today, and suddenly you can see that one of the beasts has a face.
+    It is a man with a big nose, and he is sticking out his tongue at the high seat.
+  choices:
+    1:
+      t: Search for more of them
+      k: exp
+      win:
+        text: There are nine. One is asleep. One is picking his nose. One looks so much like the old jarl that you have to put your hand over your mouth. The woodcarver cannot have been well paid.
+          The last one is right at the bottom, where only a person who has fallen over can see it. He is raising his cup to you. You raise yours.
+        effects: xp: 15
+      roll: stat: WIS, dc: 11
+      lose:
+        text: You look so closely that you walk into the pillar. Something falls down from the roof beam and hits you on the head. It is a very old cheese.
+          "SO THAT IS WHERE IT WAS," says somebody from the kitchen.
+        effects: xp: 10, food: 1
+    2:
+      t: Show it to Alva
+      k: talk
+      win:
+        text: "Where?" says Alva. "There? No! He has been standing there the whole time?" She laughs so much that she has to put down all nine cups. After that she nods to him every evening when she walks past.
+          When the guests are awful, she sticks out her tongue as well, in the same direction. They never understand why.
+        effects: xp: 10, people: [id: alva, bond: 8]
 3:
-  text: "Somebody has been washing the offering bowls at night," says Thorolf. "With real buttermilk. I found a hair, as long as a rope." He leans closer. "They say that you have made friends with the ones who live in the old dairy. Would you tell them that it is very much appreciated?"
-  once: 1
-  needs: after: ho_birches: 5, flags: [ho_dairy_friend]
-
---- extra_greet / bergny
-1:
-  text: Your aunt is standing with one foot up on a stool, rubbing her knee. "I am FINE," she says before you have asked. "I won. Winners do not have bad knees." She limps over to the hearth, and throws a glance at you over her shoulder. "Did you see his face?" says Bergny happily. "The smith's? When I passed him?"
-  once: 1
-  needs: after: ho_wedding: 4, flags: [ho_won_race]
-2:
-  text: There are three cups by the door this morning, washed and turned upside down. Your aunt sees that you are counting. "One for your mother," says Bergny. "She never says anything either, these days." She puts a hand on your shoulder in passing. "It was nice company yesterday."
-  once: 1
-  needs: after: ho_steps: 4, flags: [ho_m_two_cups_spring]
-3:
-  text: "Styr has been here again," says Bergny. "He is walking the boundary. On his OWN. He does it every evening, right up to the last stone, and then he says good night to the cow." She looks out of the hatch. "I put a bowl on the stone yesterday. Only because I had some left over."
-  once: 1
-  needs: after: ho_old_guest: 5, flags: [ho_m_boundary]
+  id: hall3
+  kind: track
+  label: Follow the trail of crumbs under the tables
+  title: The Crumb Thief
+  text: Every night the honey cakes disappear. Yusuf has set out traps, and he has caught two toes, both of them his own. Today you can see it: a thin trail of crumbs. It goes under the tables, along the wall, and in behind the big drum.
+  choices:
+    1:
+      t: Crawl after it
+      k: do
+      win:
+        text: You crawl. Behind the drum there is a hole, and in the hole there is a bed of wool. In it lie six baby mice and one very old, very fat cat. The cat has got her paw around them. She looks at you as if to say: not a word.
+          You put down half a honey cake. You tell Yusuf that it is probably a ghost. "A GHOST likes my cakes?" says Yusuf, touched. He starts to bake one extra.
+        effects: xp: 15, people: [id: yusuf, bond: 4]
+      roll: stat: DEX, dc: 10
+      lose:
+        text: You crawl. You hit your head on table number one, number two and number four. At table five sits a man with his shoes off, and that is when you give up.
+          When you stand up again, there is a honey cake stuck to your back. That one, at least, has been saved.
+        effects: xp: 10, food: 1
+    2:
+      t: Put your ear to the drum
+      k: exp
+      win:
+        text: You hear small hearts. Lots of them, and very fast, and one that is big and slow. It sounds almost like music.
+          Drifa has come up behind you. She has known about it the whole time. "I do not play loud in the mornings," she says. "They need to sleep."
+        effects: xp: 15, people: [id: drifa, bond: 7]
 4:
-  text: There is a light in the window, although it is the middle of the day. "It does not have to be on the right DAY," says Bergny when she sees that you are looking at it. "She walked for two days. One can surely keep a light burning for two days." She trims the wick, and blinks. "It is the smoke," says your aunt.
-  once: 1
-  needs: after: ho_child: 6, flags: [ho_m_alvild]
+  id: hall4
+  kind: story
+  label: Remember how Odin stole the mead of poetry
+  title: The Mead That Makes Poets
+  text: A skald is hoarse, somebody gives him mead, and suddenly the words come. Everybody knows why.
+    The mead of poetry was made from honey and the blood of Kvasir, the wisest of all. The giant Suttung hid it inside a mountain, and his daughter Gunnlod watched over it. Odin crawled in as a snake, spent three nights with her, and got three sips. He emptied all three vats. Then he flew home as an eagle, and spat it all out in Asgard. But he was in such a hurry that he spilled a little on the way. Anybody can have that part. It is where the bad poets come from.
+  choices:
+    1:
+      t: Try to make a verse yourself
+      k: talk
+      win:
+        text: You climb up on the bench. "There was once a goat on the roof," you begin, "who had never been given much proof." It becomes quiet in the hall. "That she could not fly," you say. "So she gave it a try." Somebody shouts the last line before you do.
+          They sing it for the rest of the week. You must have got a drop from one of the good vats.
+        effects: xp: 15, renown: 1
+      roll: stat: CHA, dc: 12
+      lose:
+        text: You climb up on the bench. "There was once a goat," you say. Then nothing comes. It is quiet. "She died," you say.
+          "That one is from the part he spilled," says a voice from the back. Everybody laughs, and somebody puts a cup in your hand. It was a very bad poem and a very nice evening.
+        effects: xp: 5
+    2:
+      t: Think about Gunnlod, who was left in the mountain
+      k: exp
+      win:
+        text: She sat there with three empty vats and three nights to think about. Odin himself said that it was badly done, in the old verses. He said that he had left her in tears.
+          "I have always thought that she made a new batch," says Alva, who is drying cups beside you. "And that it was better, and that she did not tell anybody." You drink to that one, both of you.
+        effects: xp: 15, people: [id: alva, bond: 6]
+5:
+  id: hall5
+  kind: look
+  label: Look for what people have lost between the benches
+  title: Under the Benches
+  text: When the hall is empty, one can see the floor. It is covered with straw, and under the straw there is everything that people have lost in the last few years. You have promised Yusuf to look.
+    So far you have found a comb, three dice, a tooth and a love letter carved on a bone. It says: YOU, IN THE BLUE.
+  choices:
+    1:
+      t: Dig deeper
+      k: do
+      win:
+        text: You roll up your sleeves. Four silver, a spoon, one more tooth. Then your fingers close around something heavy. It is an arm ring.
+          "That one is mine!" says Yusuf. "I took it off in order to knead a dough. That was four years ago!" He counts out a reward on the table, and he adds a cake. "Do not ask what happened to the dough," he says.
+        effects: xp: 15, silver: 4, food: 1, people: [id: yusuf, bond: 4]
+      roll: stat: WIS, dc: 10
+      lose:
+        text: You roll up your sleeves, and something bites you. It is another set of teeth. Somebody has carved them out of wood, and they fit very well.
+          "MY TEETH!" shouts a man from the door. "I have been eating SOUP since the summer!" He kisses you on both cheeks. It is a bit damp.
+        effects: xp: 10, silver: 2
+    2:
+      t: Find out who was wearing blue
+      k: talk
+      win:
+        text: You put the bone on the bar, and in the course of the evening nineteen people come over and say that they were probably wearing blue that day. Even Hroar.
+          In the end a grey-haired woman comes. She has a blue shawl. She reads it, and she turns around and looks at an old man in the corner. He raises his hand a tiny bit. "It took you long enough to find it," he says.
+        effects: xp: 15
 
---- extra_greet / vigdis
+--- explore / pasture
 1:
-  text: "She sleeps with it," says Vigdis. You do not understand. "Mother. With the stick with her name on. She says that it is only because the handle of the door is loose, and that she uses it to keep it shut." Vigdis looks down at her blue hands. "The door does not have a handle," she says.
-  once: 1
-  needs: after: ho_vigdis2: 4, flags: [ho_m_stick]
+  id: pasture1
+  kind: track
+  label: Follow the tracks of a big animal
+  title: Not a Dog
+  text: The grass has been pressed down in a long line. You crouch and find a print in the mud. It is a paw. You put your hand in it. There is room for one more hand.
+    It has walked around the whole flock during the night. But no sheep are missing, and the sheep are chewing and look quite calm.
+  choices:
+    1:
+      t: Follow it up the hill
+      k: adv
+      win:
+        text: You follow it for an hour. At the top the grass is flat, as if something heavy had lain there for a long time. From there one can see every single sheep, the gate, and the house of Rurik and Tora.
+          A big, grey tail disappears between two stones. It was not hunting. It was keeping watch. When you tell Rurik, he is quiet for a while. "I had a dog once," he says. "He was called Grim. He did not usually give up on anything either."
+        effects: xp: 20, people: [id: rurik, bond: 8]
+      roll: stat: WIS, dc: 12
+      lose:
+        text: You follow it for an hour. Then you find out that you have been following your own tracks for the last half. They look very determined.
+          When you come back down, one of the ewes has a grey hair in her wool, as long as your arm. She will not say anything about it.
+        effects: xp: 5
+    2:
+      t: Ask the sheep
+      k: talk
+      win:
+        text: "Who was here?" you ask. The oldest ewe looks at you for a long time. She chews. She looks up at the hill. She chews.
+          "Baa," she says. It is probably the most honest answer you will get. You notice that all of them sleep facing the same way: away from the hill, as one does when somebody is watching one's back.
+        effects: xp: 10
 2:
-  text: "The hen has started to think that it is somebody," says Vigdis. "It will only sit on the cutting table. People come in and ask it for a blessing." "And does it bless them?" you ask. "It looks at them," says Vigdis. "Some of them have cried."
-  once: 1
-  needs: after: ho_rannveig: 4, flags: [ho_m_hen]
-
---- extra_greet / aslak
-1:
-  text: "I have been to Dagrun's sister," says Aslak. For once there is nothing funny in his face. "I said that I was sorry. I had practised. She let me get right to the end. Then she said: 'You have got the second verse wrong.' And then she sang it to me." He swallows. "It is a much better song now. It is hers."
-  once: 1
-  needs: after: ho_aslak2: 4, flags: [ho_sister]
-2:
-  text: "There was a gull on your post this morning," says Aslak. "I explained to it that it is private property." He holds out his hand, and shows you a peck mark. "It did not agree. We are taking it up at the thing."
-  once: 1
-  needs: after: ho_visit_aslak: 4, flags: [ho_m_post]
+  id: pasture2
+  kind: look
+  label: Turn over the flat stone
+  title: Under the Stone
+  text: In the middle of the field lies a flat stone. The sheep walk around it, all of them, and they have done it for so long that there is a path.
+    There is a gap along one edge. A little warm air comes out of it. It smells of baking.
+  choices:
+    1:
+      t: Lift it
+      k: do
+      win:
+        text: You get your fingers under it and heave. Under the stone there is a staircase, no wider than your hand, and at the bottom there is a tiny kitchen. A woman the size of a carrot is standing there with a tray of cakes. "KNOCK!" she shouts.
+          You put the stone back. You knock. "Who is it?" says a sweet voice. You get a cake. It is as big as a nail, and you are full until the next day.
+        effects: xp: 20, food: 1
+      roll: stat: STR, dc: 12
+      lose:
+        text: You heave and pull until you see stars. The stone does not move. But somebody underneath has begun to bang on it with a broom.
+          "We are EATING!" says a very small voice. You apologise and tiptoe away. In the evening you find a tiny cake on your windowsill. It has probably been thrown.
+        effects: xp: 5
+    2:
+      t: Walk around it, as the sheep do
+      k: exp
+      win:
+        text: You follow the path. It is a good path. Halfway round you feel that somebody approves of you. It is hard to explain.
+          When you get home, you find that the hole in your sock has been mended, while you had it on.
+        effects: xp: 15
 3:
-  text: "He walks me home EVERY evening now," says Aslak. "He takes my arm. He says, 'mind the root, boy.' There has not been a root there for years." He looks out over the quay. "Last night he said that I might as well come in and have something warm, since I was so frightened. I have not been in there since I was nineteen."
-  once: 1
-  needs: after: ho_n_aslak: 3, flags: [ho_m_walk_home]
-
---- extra_greet / toste
-1:
-  text: "There is a letter for the troll's wife," says Toste. It is a piece of bark, and it has come all the way from Reed Bay. Somebody has drawn a cabbage on it, with a face, and a heart around it. "It is from a man called Odd," says Toste. "He wants to know if you are free." He is trying very hard to be calm about it.
-  once: 1
-  needs: after: ho_tl_road: 4, flags: [ho_m_troll_wife]
-
---- extra_greet / geir
-1:
-  text: "Oddveig has been by the stone in the grove again," says Geir. "With a cushion. She sits there and tells it who has got married." He scratches his beard. "I asked if she wanted any help to hear the answers. She said that Asa had never been able to get a word in when she was alive either."
-  once: 1
-  needs: after: ho_stone: 5, flags: [ho_m_asa_friend]
-
---- extra_greet / frida
-1:
-  text: "The Jarl asks after you," says Frida. "The crow. He calls when he sees somebody with your walk, and then he is disappointed." She holds out a silver button. "This is for you. I am supposed to say that it is not a gift. It is WAGES."
-  once: 1
-  needs: after: ho_q_shuttle: 4, flags: [ho_q_shuttle_done]
-
---- extra_greet / jorunn
-1:
-  text: Jorunn has woven a border along the bottom of the cloth. It is a whole row of tiny crows. One of them has a crown on. "He came and sat in the window while I was working," she says. "I put that in, so that he should see that he was on it. He looked at it for an hour. Then he left a spoon."
-  once: 1
-  needs: after: ho_q_shuttle: 4, flags: [ho_q_shuttle_done]
-
---- extra_greet / eyvind
-1:
-  text: Eyvind puts a pot of honey in your hands. It is almost white. "It has turned out quite different this year," he says. "I tell them everything now. Yesterday I told them about a pair of trousers." He goes red. "They thought that I ought to come to the hall some evening. I am thinking about it. They are thinking about it too."
-  once: 1
-  needs: after: ho_q_swarm: 4, flags: [ho_q_swarm_done]
-
---- extra_greet / sigrun
-1:
-  text: Sigrun is wearing the red cloak. "Eleven years I have sailed with bad luck on board," she says, "and it was only somebody who wanted me to put on something warm." She pulls it closer. "We made it home from the islands in three days. It has never been done in less than five. The wind smelled of soup."
-  once: 1
-  needs: after: ho_q_cargo: 4, flags: [ho_q_cargo_done]
-
---- extra_greet / thyra
-1:
-  text: "The boy lost nine times in a row last night," says Thyra proudly. "NINE! And he did not cry until the eighth." She is turning the ring on her finger. "He asked if he could call me something other than Thyra. I said that he could try. He is still trying. It gets stuck."
-  once: 1
-  needs: after: ho_q_dice: 4, flags: [ho_q_dice_done]
-
---- extra_greet / arnkel
-1:
-  text: "It moved the gate again," says Arnkel. "Father did. The scarecrow. I came out this morning, and it was standing two steps further to the left." He sighs. "And it is much BETTER there. That is the worst thing about it." A pine cone falls out of the sky and lands in his hand. He looks at it. "Huh," says Arnkel. "I caught one."
-  once: 1
-  needs: after: ho_q_scare: 4, flags: [ho_q_scare_done]
-
---- extra_greet / eilif
-1:
-  text: "I have slept," says Eilif. He says it as other people say that they have been to Miklagard. "Four nights. There were things in it. Pictures! I was a fish." He leans on his spear. "I am on guard again, but only until supper. Somebody comes and relieves me. Every single day. The first time I hugged him. He was not prepared for it."
-  once: 1
-  needs: after: ho_q_dream: 4, flags: [ho_q_dream_done]
-
---- extra_greet / omund
-1:
-  text: "The gods have given me an office," says Omund. He has got a silver brooch on the outermost of his coats. "I am to tell Thorolf who needs what. In the daytime. On my feet." He leans closer. "I find it a little dull, between you and me. So I still go through the window. But now I leave the door open afterwards."
-  once: 1
-  needs: after: ho_q_silver: 4, flags: [ho_q_silver_done]
-
---- extra_greet / rannulf
-1:
-  text: Rannulf has put on weight. He is wearing a new shirt, and his hair has been cut round a bowl. "She has got three years of suppers to catch up on," he says. "She says that we take them one at a time. Yesterday we had four." He looks up at the edge of the forest, and then down at the village. "I sleep indoors now," says Rannulf. "On the side nearest to the door. But indoors."
-  once: 1
-  needs: after: ho_q_mother: 4, flags: [ho_q_mother_done]
-
---- extra_greet / brenna
-1:
-  text: "Spark is as big as a calf now," says Brenna, "and it thinks that it is a cat. It wants to lie on my LAP." She shows you a hole in her jacket. "I have not had to light a fire since the last time you were here. And I talk out loud in the evenings. I had forgotten what my voice sounds like."
-  once: 1
-  needs: after: ho_q_fire: 4, flags: [ho_q_fire_done], pick: ho_q_fire.a: [0; 2]
-2:
-  text: "It comes back," says Brenna. "The little one. Every fourth night or so it sticks its nose out of that crack in the mountain, and sneezes, until I come." She rubs her hands, which are quite warm. "The mother is lying down there and listening. One can hear it. I say good evening to her as well. One should be polite to somebody who has got teeth like that."
-  once: 1
-  needs: after: ho_q_fire: 4, flags: [ho_q_fire_done], pick: ho_q_fire.a: [1]
-
---- extra_greet / groa
-1:
-  text: Groa the völva looks at you, and then right through you. "I see your aunt," she says slowly. "She is up on something. She is ... no. That cannot be right." She rubs her eyes. "She is DANCING," says Groa, badly shaken. "On a TABLE. I am going to lie down for a while."
-  once: 1
-  needs: after: ho_start: 9, flags: [ho_m_bet]
-
---- who / ylva
-stats: [STR; DEX]
-good: strong and quick
-yes: Ylva puts down the hammer before you have finished speaking. "Yes," she says. "Father!" she shouts over her shoulder. "I am ill!" "You are not," says Torgrim. "I will be back this evening," she shouts, and she has already gone past you.
-bye: "Already?" says Ylva. She looks at the sun, and swears. "Then I may just manage to get that plank in before it is dark." She hits you on the shoulder, hard. It means that she has had a nice day.
-road:
-  1: "If this takes a long time, I want something to hit," says Ylva.
-  2: Ylva has found a stick, and she is making it into a small boat while she walks. She does not notice it herself.
-  3: "You walk as if you had a load on board," says Ylva. "Straighten your back. There. Now you will get there faster."
-kinds:
-  old: Ylva stands with her weight on her heels, ready to run. "I am not afraid of what I can hit," she whispers. "But this you cannot hit."
-  danger: Ylva already has the axe in her hand. Her eyes are shining. "You take the left side," she says. "I take the rest."
-  people: Ylva leans against the wall with her arms crossed. "People," she says quietly. "Ships only creak when something is wrong."
-  water: Ylva looks at the wind, the ropes and the water, one after another. "It will hold," she says. "For a while. So let us be quick."
-  work: Ylva has rolled up her sleeves before anybody has asked her. "Who has tied THIS knot?" she says, deeply shaken.
-  kin: Ylva stops a little way off. "This is yours," she says. "I will stand here and look at something." She looks very hard at a stone.
-win:
-  1: "HA!" shouts Ylva, and hits you on the back so that you lose your breath.
-  2: Ylva nods slowly, the way she does when a plank fits. From her that is a long speech.
-  3: "I would have done it in the same way," says Ylva. She thinks about it. "Almost as well."
-lose:
-  1: "I have sunk better boats than that," says Ylva, and pulls you to your feet. "You build a new one. Come on."
-  2: Ylva presses her lips together. It takes a while before you understand that she is trying not to laugh.
-  3: "That was a bad plan," says Ylva. "I liked it."
-
---- who / rurik
-stats: [CON; WIS]
-good: calm and tough
-yes: Rurik looks at you, at the sheep, and at you again. "Tora can be with Oddveig," he says. He fetches his staff. A little further down the path he adds: "Nobody usually asks me."
-bye: "The sheep," says Rurik. He stays standing there for a moment, as if there was more. "It was a good day," he says at last, and he goes red under his beard. Then he walks up the hill with long steps.
-road:
-  1: Rurik walks half a step behind you. It is an old habit. That is where one stands if one wants to look after somebody.
-  2: "It is going to rain," says Rurik. There is not a cloud in the sky. Ten minutes later you are both wet.
-  3: Rurik hands you half a cheese without a word. He has carried it inside his shirt, so it is warm.
-kinds:
-  old: Rurik takes off his cap and lowers his head a little. "The sheep never graze here," he says. "They know why."
-  danger: Rurik places himself in front of you. He does not seem to think about it. "Breathe slowly," he says. "They notice it if you do not."
-  people: Rurik stops by the door. People look at his scars and then at the floor. He stays there anyway, because you are here.
-  water: Rurik puts his staff down in the mud to feel how deep it is. "Slowly," he says. "One foot at a time."
-  work: Rurik takes the heaviest end without saying anything, and looks surprised when somebody thanks him.
-  kin: Rurik puts a big hand on your shoulder, only for a moment. "I will wait by the path," he says. "Take the time you need."
-win:
-  1: Rurik says nothing, but he smiles, slowly, and it makes him look ten years younger.
-  2: "Well done," says Rurik. He uses words as if he had to pay for them, so you keep these two.
-  3: Rurik breathes out. You had not seen that he was holding his breath.
-lose:
-  1: Rurik lifts you up, brushes the dirt off you, and turns you in the right direction, as he does with the lambs.
-  2: "It happens," says Rurik. He shows you a long scar on his arm. "That was a goose," he says.
-  3: Rurik does not say that it was stupid. He only gives you his cloak.
-
---- who / vigdis
-stats: [CHA; INT]
-good: good with words and prices
-yes: "Will I get my shoes dirty?" asks Vigdis. You think about it, and say yes. "Good. I am tired of blue." She hangs a cloth over the dye pot and writes "back soon" on it in runes. She has promised three people that she would be there today.
-bye: Vigdis looks down at her shoes. "Those are ruined," she says, very pleased. "Now I must go home and be shouted at by three customers." She waves with a blue hand until you cannot see her any more.
-road:
-  1: "Your cloak would look better in green," says Vigdis. "I am not saying anything. I am only saying green."
-  2: Vigdis picks a yellow flower, chews it and spits it out. "No," she says. "That one goes brown in the wash."
-  3: Vigdis greets everybody you meet by name. She owes something to half of them.
-kinds:
-  old: "What sort of colour is THAT?" whispers Vigdis. She is not afraid at all. She is wondering how one could get it to stay on wool.
-  danger: "I would like to say that I am a dyer," says Vigdis in a rather high voice. She has picked up a stone all the same.
-  people: Vigdis has already seen who is wearing whose shawl. "He is lying," she says out of the corner of her mouth. "I do not know about what yet. But he is lying."
-  water: Vigdis takes one step back from the edge. "I have been in enough water this year," she says.
-  work: "How much are they paying us?" asks Vigdis, loudly enough for them to hear it. It turns out that they can pay a little more.
-  kin: Vigdis straightens your collar and wipes something off your cheek. Now you have a blue mark there instead. "You look lovely," she says, and pushes you forward.
-win:
-  1: "Did you see THAT?" says Vigdis to everybody who is standing there. If nobody is standing there, she says it to a tree.
-  2: Vigdis claps her blue hands together. "I shall tell this wrong for years," she says.
-  3: "Remind me never to bargain with you," says Vigdis. She means it as the finest thing she can say.
-lose:
-  1: "Nobody saw it," says Vigdis at once. "I did not see it either. What are we talking about?"
-  2: Vigdis takes you by the arm and begins to talk loudly about the weather until people look away.
-  3: "Once I dyed a bride green," says Vigdis. "All of her. So do not come and tell me about bad days."
-
---- who / aslak
-stats: [CHA; HIS]
-good: a silver tongue who knows the old songs
-yes: "Will it be dangerous?" asks Aslak. "Perhaps," you say. "Will it be a song?" "Perhaps." He throws the thing he was selling to a surprised man, straightens his green coat and offers you his arm. "Tell me on the way. Leave out the boring parts. No, take them with you. I can make them better."
-bye: "I have nine verses," says Aslak happily. "In the fourth one you are taller." He bows deeply, steps into a puddle, and leaves as if it had been a part of the bow.
-road:
-  1: Aslak is humming. Every now and then he looks at you and changes a word.
-  2: "What rhymes with your name?" asks Aslak. You tell him. "That is what I was afraid of," he says.
-  3: "I walk in front, so that they will think that I am the brave one," says Aslak. A hen comes out of the grass. Now he is walking behind you.
-kinds:
-  old: Aslak has become silent. It is a rare thing. "There is a song about this place," he whispers. "I have always sung the ending wrong. On purpose. The right one is not nice."
-  danger: "In the song I am standing further in front," says Aslak from behind your back. But he does not run. You notice that.
-  people: Aslak smiles at everybody in the room. In the time it takes, he has found out who is angry, who is in love and who is going to pay.
-  water: "Skalds float," says Aslak. "It is all the hot air." He takes a very good hold of something that is fastened to land.
-  work: Aslak works for a quarter of an hour. Then he sits down and sings, so that the others can keep the beat. The strange thing is that they work faster.
-  kin: Aslak opens his mouth, looks at your face, and closes it again. "This one I will not sing about," he says quietly. "Not if you do not ask me." He goes a little way off.
-win:
-  1: "Hold that!" shouts Aslak. "Do not move! How did you hold your arm?" He is trying to learn it by heart.
-  2: Aslak takes off his cap to you, and for once there is no joke in it.
-  3: "I do not even have to lie about that one," says Aslak. He sounds almost disappointed.
-lose:
-  1: "In the song you will do it on purpose," says Aslak, and gives you his hand.
-  2: Aslak laughs, sees that it hurt, and stops in the middle. "Sorry," he says, and he looks as if he means it. "Lean on me."
-  3: "The best songs have a part where everything goes wrong," says Aslak. "Now we have that part."
-
---- who / drifa
-stats: [WIS; PER]
-good: hears everything
-yes: Drifa puts down her drumsticks. "I have never been asked where I WANT to go," she says. She thinks about it for so long that you begin to worry. "With you," she says then. "Yusuf! I am going out!" "Of course," says Yusuf from the back room. "Take a cloak."
-bye: "I am going back now," says Drifa. "Because I want to. It is a completely different way of walking back." She taps a short rhythm on your arm. It is the beat of your steps, you realise. She has listened to them the whole evening.
-road:
-  1: Drifa taps on everything she passes: fences, trees, a cow. "That one is hollow," she says. She means the tree. You think.
-  2: "Three people behind us," says Drifa without turning round. "Two are in love. One has bad shoes."
-  3: Drifa stops and looks up at the sky for a long while. "There is a roof on the hall," she says. "One forgets."
-kinds:
-  old: Drifa puts her hand flat on the ground. "It has a beat," she says under her breath. "Very slow. Do not walk against it."
-  danger: Drifa holds up one finger. "Wait," she whispers. She has her eyes closed. "Now they are standing still. They are more afraid than we are."
-  people: Drifa has heard all these people when they thought that nobody was listening. They remember it when they see her. It makes them more honest.
-  water: "The water is telling lies today," says Drifa, with her head on one side. "It sounds shallow. It is not."
-  work: Drifa drums on a bucket, and everybody lifts at the same time. Nobody has given an order.
-  kin: "I did not know my family," says Drifa. She does not say it to make you sad. "So look closely. You can tell me afterwards what it is like." She stays by the path.
-win:
-  1: Drifa taps a quick little rhythm. It sounds exactly like applause.
-  2: "I heard that it would go well," says Drifa. "Your heart was beating in time."
-  3: Drifa smiles with her whole face. She does not do that in the hall.
-lose:
-  1: "Out of time," says Drifa kindly. "Once more, from the beginning."
-  2: Drifa takes your hand and holds it until it stops shaking. She counts the beats, you can see it on her lips.
-  3: "I have fallen off a table in front of a jarl," says Drifa. "One gets up. Then one pretends that it was a dance."
+  id: pasture3
+  kind: read
+  label: Read the shepherd's stick on the wall
+  title: Counting Sheep
+  text: A long stick hangs on the wall of the sheepfold. Rurik cuts a notch for every sheep, and makes a cross when one is gone. You run your finger along it, year after year.
+    One winter there are no notches at all. Only one long, straight line, as if somebody had held the knife against the wood and walked away. The spring after that there is one tiny notch, low down, made by a much smaller hand.
+  choices:
+    1:
+      t: Think about what it means, and say nothing
+      k: exp
+      win:
+        text: It was the winter when his wife died. You understand that without having asked. And in the spring there was somebody who wanted to help him count.
+          You hang the stick back exactly as it was. When Rurik comes with the hay, you take the other end of it. "You have seen the stick," he says after a while. "Yes," you say. "She counted a cat," says Rurik. "We have counted one cat too many every year since then." And then he smiles.
+        effects: xp: 20, people: [id: rurik, bond: 10]
+    2:
+      t: Count the sheep and check that it is right
+      k: do
+      win:
+        text: One, two, three. You are lying on the wall. Seventeen, eighteen. The sun is warm. Twenty-one...
+          You wake up in the evening with a lamb on your stomach. Somebody has put a blanket over both of you.
+        effects: xp: 10, hp: 3, people: [id: rurik, bond: 5]
+4:
+  id: pasture4
+  kind: story
+  label: Remember the story of the builder and his horse
+  title: The Wall of Asgard
+  text: The stone wall runs along the entire hill, and you remember who is said to have built the first one.
+    A stranger promised the gods a wall in a single winter. He wanted Freyja, the sun and the moon for it. And he had only his horse, Svadilfari, to help him. But the horse carried whole mountains. Three days before summer only the gate was missing, and the gods began to sweat. So Loki turned himself into a mare. The horse ran off after her, the wall was not finished, and some months later Loki came home with a foal that had eight legs. He did not want to talk about it.
+  choices:
+    1:
+      t: Feel a little sorry for the builder
+      k: talk
+      win:
+        text: He had built nearly all of it, after all. Then it came out that he was a giant, and Thor paid him with the hammer. "They should have read the agreement," says a farmer who is mending the wall. "One should ALWAYS read the agreement."
+          He has got a stone left over. You help him to find the place where it belongs.
+        effects: xp: 15
+    2:
+      t: Laugh until you cry about Loki
+      k: talk
+      win:
+        text: Loki is the mother of the best horse in the world. It is true, and it is told at every feast, and you know that he hates it. You laugh so much that you have to sit down on the wall.
+          A horse on the other side lifts its head and looks at you, deeply hurt. You say sorry. It has only four legs, but one never knows whose family one is talking about.
+        effects: xp: 10
+5:
+  id: pasture5
+  kind: look
+  label: Look at the view from the highest rock
+  title: The Whole World
+  text: You climb up on the highest rock. From here you can see everything: the smoke from the houses, the boats like seeds on the water, and the forest that never ends. Your aunt is a dot. The dot is chasing a smaller dot. That must be the goat.
+    Far out at sea there is something you have not seen before.
+  choices:
+    1:
+      t: Keep looking until you know what it is
+      k: exp
+      win:
+        text: A sail. Red, with a white stripe. It turns towards the bay. You run all the way down and shout it before you are even through the gate.
+          When the ship comes in, the entire village is standing there with bread and ale, and the traders are so surprised that they lower their prices. "Good eyes," says Njal. "I used to have some of those."
+        effects: xp: 15, silver: 3, renown: 1
+      roll: stat: WIS, dc: 11
+      lose:
+        text: A ship! No. A whale! No. You rub your eyes. It is a fly, and it is sitting on your eyelashes.
+          You stay sitting there anyway. The sun goes down behind the islands, and the whole bay turns to gold. One does not always have to discover something.
+        effects: xp: 10
+    2:
+      t: Shout your own name as loudly as you can
+      k: do
+      win:
+        text: You fill your lungs and shout. The mountains take hold of your name and pass it on from one to the next, until it gets as far as the sea.
+          A little later you hear a tiny voice from down below. It is your aunt. "WHAT?" she shouts. "NOTHING!" you shout. "THEN COME AND EAT!"
+        effects: xp: 10, people: [id: bergny, bond: 3]
 
 === END OF FILE hearth-people-20.txt

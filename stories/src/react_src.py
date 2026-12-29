@@ -119,6 +119,8 @@ O={
 'solva':dict(own='Solva\'s hand goes to her hip, where nothing hangs any more. "The hardest thing I ever put down," she says, "was not the sword. It was the feeling that I had to be ready." She lets the hand fall. "It takes practice."',honest='"I never wanted anybody to clap," says Solva. "I wanted somebody to say that. What you said just now." She looks out over the bay for a while.')}
 from gods_src import WHO as GW,OWN as GO
 W.update(GW);O.update(GO)
+from beings_src import WHO as BW,OWN as BO
+W.update(BW);O.update(BO)
 TONES=['kind','funny','honest','bold','own']
 people=set()
 for f in['hearth.json','hearth2.json','hearth6.json']:

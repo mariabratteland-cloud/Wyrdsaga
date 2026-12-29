@@ -2,11 +2,12 @@
 import json
 import crowd_a,crowd_b
 VILLAGE=len(crowd_a.N)
-import crowd_d
+import crowd_d,crowd_e
 from gods_src import LOVE,HELP
+import beings_src
 from crowd_c import H,Q,EXTRA,AGAIN
 import crowd_love
-crowd_love.L.update(LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
+crowd_love.L.update(LOVE);crowd_love.L.update(beings_src.LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
 R='/mnt/project-files/dnd-spill/design/scenes/'
 N=crowd_a.N
 AVA={'human':'human','dwarf':'dwarf','light elf':'light elf'}
@@ -42,6 +43,8 @@ for i,n in N.items():
       'more':'"Was there anything else?"' if i!='isolf' else 'Isolf waits. He is good at that.'}
 for i,h in HELP.items():
     out['talks'][i]={'p':dict(id=i,name=h['name'],gender='woman',age='ancient',being='god',role=h['role'],pv=['face',h['pic']]),'where':[dict(at=a,needs={},part=p) for a,p in h['where']],'greet':[],'topics':[],'more':'"Was there anything else?"'}
+for i,h in beings_src.HELP.items():
+    out['talks'][i]={'p':dict(id=i,age='ancient',**{k:h[k] for k in('name','gender','being','role','pv')}),'where':[dict(at=a,needs={},**({'part':p} if p else {})) for a,p in h['where']],'greet':[],'topics':[],'more':'"Was there anything else?"'}
 for i,x in list(N.items())+list(H.items()):
     p=person(i);assert p['age']=='ancient' or p['age']>=18
     needs=x.get('needs') or {}

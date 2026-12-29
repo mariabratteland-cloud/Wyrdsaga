@@ -100,7 +100,7 @@ WYRDSAGA: STORIES. The game code, file 1 of 11
 97: /* one small piece of text at a time */
 98: function cut(t){const out=[];for(const p of tk(t).split(/\n+/)){let b='';for(const s of p.match(/[^.!?]+[.!?]*["”’]?\s*|.+/g)||[p]){const open=(b.match(/"/g)||[]).length%2;if(b&&!open&&b.length+s.length>250){out.push(b.trim());b=''}b+=s}if(b.trim()){if(out.length&&out[out.length-1].length+b.length<150)out[out.length-1]+='\n'+b.trim();else out.push(b.trim())}}return out}
 99: function seen(t,prev){const L=[];let main=null;for(const c of S.cast){if(!cur[c.id])continue;const n=who(c.id),w=[n.split(' ')[0],...(c.aka||[])];let i=-1,lab=n;for(const y of w){const [x,z]=y.split('=');const j=t.search(new RegExp('\\b'+x.replace(/[^\w\s'æøåäöÆØÅ-]/g,'.')+'\\b'));if(j>=0&&(i<0||x===w[0])){i=j;lab=x===w[0]?n:z||x[0].toUpperCase()+x.slice(1)}}if(i>=0){L.push({id:c.id,n:lab,i});const nm=lab.split(' ')[0];if(new RegExp('"[^"]*"[^".]{0,40}\\b'+nm+'|\\b'+nm+'\\b[^".]{0,60}[.,:]? ?"','i').test(t))main=main||c.id}}
-100:  if(!L.length)return prev;return{L:L.slice(0,3),main:main||L.reduce((a,b)=>b.i<a.i?b:a).id}}
-101: /* which face fits the words: "mood" in the scene wins, otherwise a careful guess */
+100:  /* a talk where nobody is named yet: the one you are talking to */
+101:  if(!L.length&&!prev&&S.talk&&cur[S.talk])return{L:[{id:S.talk,n:S.title==='A Stranger'?'A stranger':who(S.talk),i:0}],main:S.talk};if(!L.length)return prev;return{L:L.slice(0,3),main:main||L.reduce((a,b)=>b.i<a.i?b:a).id}}
 
 === END OF FILE code-1.txt
