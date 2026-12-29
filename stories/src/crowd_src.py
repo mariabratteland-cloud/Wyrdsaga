@@ -2,12 +2,12 @@
 import json
 import crowd_a,crowd_b
 VILLAGE=len(crowd_a.N)
-import crowd_d,crowd_e
+import crowd_d,crowd_e,crowd_f
 from gods_src import LOVE,HELP
 import beings_src
 from crowd_c import H,Q,EXTRA,AGAIN
 import crowd_love
-crowd_love.L.update(LOVE);crowd_love.L.update(beings_src.LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
+crowd_love.L.update(LOVE);crowd_love.L.update(beings_src.LOVE);crowd_love.L.update(crowd_f.LOVE);crowd_love.SKIP.update({k:[0,1,2] for k in LOVE})
 R='/mnt/project-files/dnd-spill/design/scenes/'
 N=crowd_a.N
 AVA={'human':'human','dwarf':'dwarf','light elf':'light elf'}
@@ -56,7 +56,7 @@ for i,x in list(N.items())+list(H.items()):
     asks=[dict(lvl='casual',ask=a,yes=b,no=c) for a,b,c in [own]+r[::2]]+[dict(lvl='love',ask=a,yes=b,no=c) for a,b,c in [crowd_love.L[i]]+r[1::2]]
     out['nights'][i]={'bond':18,'needs':{'flags':['ho_flirt_'+i]+needs.get('flags',[])+([wait['flag']] if wait else []),'not_flags':needs.get('not_flags',[])},'asks':asks}
     out['news'][i]=x['news']
-PLACE=dict(home='At home',well='In the village',harbour='At the harbour',hall='In the hall',pasture='On the hill with the sheep',grove='In the grove',mound='At the mound',forest='In the forest')
+PLACE=dict(home='At home',well='In the village',harbour='At the harbour',hall='In the hall',pasture='On the hill with the sheep',grove='In the grove',mound='At the mound',forest='In the forest',lake='At Reed Lake')
 for q in Q:
     s='ho_q_'+q['i'];f=s+'_on';e=s+'_done';g=q['giver'];ev=q['time']=='evening'
     out['talks'][g]['topics'].insert(0,{'id':'q_'+q['i'],'t':q['ask'],'text':q['start'],'needs':{'heard':['kolbein1']} if q['i']=='eye' else {},'effects':{'flags':[f],'people':[{'id':g,'bond':4}]}})
