@@ -1,4 +1,58 @@
-WYRDSAGA: STORIES. The game code, file 10 of 10
+WYRDSAGA: STORIES. The game code, file 10 of 11
+12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
+13: const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
+14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
+15: /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
+16: const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
+17: const likes_=(a,b)=>{const l=CR[a]?CR[a].likes:'all';return l==='all'||(l==='women')===isW(b)};
+18: const suits=(a,b)=>{if(a===b||KIN.some(k=>k.includes(a)&&k.includes(b))||!likes_(a,b)||!likes_(b,a))return false;const x=person(a).age,y=person(b).age;return x==='ancient'||y==='ancient'||Math.abs(x-y)<=20};
+19: /* only a woman can carry a child, and only a man can be the father */
+20: const canCarry=id=>isW(id)&&(person(id).age==='ancient'||person(id).age<46)&&!carries(id)&&!pregs().some(x=>x.by===id)&&!lives().k.some(k=>k.f===id&&W.day-k.day<330),
+21:  begin=(a,b,near)=>{if(isW(a)===isW(b))return;const[f,mm]=isW(a)?[a,b]:[b,a];if(canCarry(f))lives().p.push({f,m:mm,day:W.day,near:near?1:0,r:40+Math.floor(Math.random()*36),w:near?5+Math.floor(Math.random()*16):25+Math.floor(Math.random()*66),kf:0,km:0,hk:0,s:{}})};
+22: /* something to tell. A newer thing about the same two replaces the older one, but a wedding and a child are always told */
+23: function tellLater(id,t,o,x){const n=lives().n,L=(n[id]||[]).filter(y=>y.t==='newborn'||y.o!==o||y.t==='wed'&&t!=='over');L.push({t,o,d:W.day,...x});n[id]=L.filter(y=>y.t!=='newborn').slice(-2).concat(L.filter(y=>y.t==='newborn').slice(-2)).sort((a,b)=>a.d-b.d||(b.t==='newborn')-(a.t==='newborn'))}
+24: const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
+25: function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
+26: const anyOf=L=>L[Math.floor(Math.random()*L.length)];
+27: /* one day in the lives of the others */
+28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
+29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
+30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
+31:  for(const c of [...L.c]){const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
+32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
+33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
+34:   if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
+35:   else if(c.s===2&&!c.arc&&!kids&&!carries(c.a)&&!carries(c.b)&&R()<1/420){part(c);continue}
+36:   if(kids<3&&R()<(c.s===3?.07:.035)/30)begin(c.a,c.b,1)}
+37:  for(const x of [...L.p]){const n=d-x.day,sees=id=>{const B=BLOOD[SENSE_[person(id).being]];return B&&n>=(B[0]===1?12:40)};
+38:   if(!x.kf&&(sees(x.f)||n>=x.r))x.kf=d;
+39:   /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
+40:   if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
+41:   if(n>=270)birth_(x)}}
+42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};hairInit(k,x.f,x.m);L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
+43:  if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
+44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
+45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
+46: const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
+47: function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
+48: /* ---- words ---- */
+49: const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
+50:  return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
+51: const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
+52: function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
+53: /* ---- what the hero gets to know ---- */
+54: const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
+55: const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
+56: /* the hero has understood it, or somebody hears it from the hero */
+57: function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
+58: const lmon=x=>(W.day-x.day)/30;
+59: function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
+60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
+61:   if(x.f===id){const o=x.m;
+62:    if(!x.hk){
+63:     if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
+64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
+65:     /* the blood of the hero's folk needs no dice */
 66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
 67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
 68:    }else{
@@ -117,14 +171,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 10
 91: /* a child of the hero's own blood shows what it has from the family */
 92: const ownBlood=k=>!!k.by&&(person(k.by).gender==='woman')!==heroW(),
 93:  newKid=k=>ownBlood(k)&&!k.fs&&k.day!=null&&W.day-k.day>=8&&W.day-k.day<200&&!gone(k),
-94:  kidFirst=(k,i)=>[pfText('child_first',i,{child:k.name}),hairLine(k)].filter(Boolean).join('\n\n');
-95: function firstDays(){if(PASSING)return null;const i=(W.kids||[]).findIndex(newKid);if(i<0)return weeksLater();const k=W.kids[i],n=first(k.by),p={...person(k.by),id:'partner',real:k.by,name:n,img:pimg(k.by),fixed:1};
-96:  return{...mk('ffirst_'+i,`The First Days with ${k.name}`,[p,person('bergny')],kidFirst(k,i),[
-97:   ch(`Tell ${n} what you have seen`,`${n} does not believe you at first. Then you both sit beside ${k.name} for half the evening, and wait for it to happen again. It does not. "Tomorrow," says ${n}. {partner.He} does not look sorry at all to have to come back and try once more.`,{people:[{id:k.by,bond:6}],xp:15}),
-98:   ch('Ask your aunt if you were like that',`"You were much worse," says Bergny at once. Then she tells you about it, and she has forgotten nothing. It takes a long time, and ${k.name} falls asleep in her lap in the middle of it.`,{people:[{id:'bergny',bond:6}],xp:15}),
-99:   ch(`Stay a little longer with ${k.name}`,`There is water to carry, and wood to chop. It can wait. ${k.name} takes hold of your finger and falls asleep, and you do not dare to move until it is almost dark.`,{xp:20},'do')],{pic:'p1_1',fx:'fire'}),now:()=>{k.fs=W.day}}}
-100: /* for the summary after "Let time pass": the first of these that the player has not seen */
-101: function pregNote(x){if(!x.told)return'';const s=x.s||(x.s={}),m=mon(x),me=carrier(x),t=m<2||m>8?'':me&&m>=7?(s.fb?'':(s.fb=W.day,pfText('carry_belly',pfNo(x),{}))):me&&m>=5?(s.fk?'':(s.fk=W.day,pfKick(x))):s.fd?'':(s.fd=W.day,pfDream(x,0));return t?'\n\n'+t:''}
-102: 
 
 === END OF FILE code-10.txt

@@ -1,4 +1,43 @@
-WYRDSAGA: STORIES. The game code, file 9 of 10
+WYRDSAGA: STORIES. The game code, file 9 of 11
+192:  let found='';if(F==='wander'&&i>=25){const L_=FIND.filter(x=>!W.gear.includes(x));if(L_.length){found=L_[Math.floor(Math.random()*L_.length)];W.gear.push(found)}}
+193:  const s=summary(c,i,st,sv,found);saveW();return s}
+194: const FIND=['A silver coin with a horse on it, from very far away','An arrowhead of black stone, older than the oldest song','A raven feather that is always warm','A bear tooth on a leather string','A small bronze bell without a sound','A piece of amber with a fly in it','A whistle made of bird bone','A blue glass bead from a grave that the rain had opened'];
+195: function summary(c,n,st,sv,found){const F=W.focus||'family',P_=[],big=n>=120,A=[],id=other(),kids=(W.kids||[]).map((k,i)=>[k,i]).filter(([k])=>W.day-k.day>5&&!gone(k)),cast=[],told=new Set();
+196:  const once=(key,L)=>{const T=pick(key,L);if(told.has(T))return'';told.add(T);return T};
+197:  const add=(text,pic,o)=>P_.push({text,pic,day:true,...o});
+198:  /* the year outside */
+199:  const S_=[];for(let d=c.d0+45;d<=W.day;d+=90){const s=seasonOf(d);if(!S_.includes(s))S_.push(s)}if(!S_.length&&n>=25)S_.push(W.season);
+200:  const head_=n<14?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by.`:n<330?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by in Alder Bay.`:`${dur(n).replace(/^./,x=>x.toUpperCase())} went by. That is how it is with years. They look very long from the front, and very short from behind.`;
+201:  add(head_+' '+(n<25?pick('hap',HAP):S_.slice(-(big?2:1)).map(s=>pick('o'+s,OPEN[s])).join(' ')),{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[S_[S_.length-1]||W.season]||'p1_2');
+202:  add(pick('f'+F,FOCUS[F])+(sv>1?` You have put aside ${sv} pieces of silver.`:'')+(found?` You brought one thing home: ${found[0].toLowerCase()+found.slice(1)}.`:''),F==='work'?'p4_3':F==='friends'?'p2_1':F==='wander'?'p1_4':F==='trip'?'p4_1':'p1_1');
+203:  /* love */
+204:  if(W.spouse||id&&loved(id)){const p=person(W.spouse||id);cast.push({...p,id:p.id});if(n>=25||Math.random()<.5){const T=loveOn()&&n>=330?pick('plove',PART_LOVE):PART_[W.spouse]?pick('p'+W.spouse,loveOn()?PART_.toste.slice(0,3):PART_[W.spouse]):pick('lover',LOVER).replace(/\{n\}/g,first(p.id)).replace(/\{pp\./g,`{${p.id}.`);add(T,'p1_1',{fx:'fire',day:false})}}else if(n>=25)add(pick('alone',ALONE),'p1_1',{fx:'fire',day:false});
+205:  for(const x of pregs()){const m=mon(x);if((x.told||x.know)&&m>=1&&!(st&&st.nx&&/birth|ho_child|tell/.test(st.nx.id)))add((carrier(x)?`You are in month ${m} of 9 now. ${m>=5?'The belly goes through the door first, and the rest of you comes after.':'It does not show much yet, but you know it, and it makes you smile at strange moments.'}`:`${first(x.by)} is in month ${m} of 9 now. ${m>=5?'Everybody in Alder Bay has an opinion about whether it is a boy or a girl.':'It does not show much yet, but the two of you know it.'}`)+pregNote(x),'p1_1')}
+206:  /* the children, the smallest last */
+207:  for(const [k,i] of kids.slice(0,5)){cast.push(kidCast(k,i));const a=kage(k),N=top2(k),sg=a<3?0:a<6?0:a<11?1:a<15?2:3;let t=a<1?newKid(k)?(k.fs=W.day,kidFirst(k,i)):laterKid(k)?(k.fa=W.day,ownT(k.by,'after',i,k)):pick('baby',BABY):a<3?once('todd',TODD)||'{k.name} is into everything.':KID[N[big&&N[1]&&Math.random()<.35?1:0]][sg];
+208:   if(big&&a>=3){const o=close(k.h);const by=k.by||W.spouse,y=[once('near'+o,NEARK[o]),OTHER[by]?once('ot'+by,OTHER[by]):''].filter(Boolean).join(' ');if(y)t+='\n\n'+y}
+209:   if(big)t=`{k.name} is ${kidAge(k)} now. `+t;add(at_(k,i,t),['p1_2','p1_1','p1_4','p4_3'][i%4])}
+210:  if(kids.length>1&&big){const [a,b]=[kids[0],kids[kids.length-1]];if(kage(b[0])>=2)add(`${a[0].name} and ${b[0].name} quarrel from the time they wake up. But last week somebody else was unkind to ${b[0].name}, and ${a[0].name} got up from the table without a word and went out. You did not ask. Since then it has been very peaceful by the well.`,'p1_2')}
+211:  /* the others */
+212:  let left=n<14?0:n<120?1:n<330?2:n<700?3:6;const Y=(W.day-1)/YEAR;for(const [j,a] of ARC.entries()){if(left<=0)break;const mt=MET[a[0]]?(flags.has(MET[a[0]])?(yrs(a[0]),(W.day-W.met[a[0]])/YEAR):-1):Y;if(W.arc[j]||mt<a[1]||!ok(a[2])||a[0]===W.spouse)continue;if(A.filter(x=>x===a[0]).length)continue;const au=(a[4]||[]).find(f=>/^ho_au\d$/.test(f));if(au){if(!arcFree())continue;W.arc[j]=W.day;flags.add(au);arcLife(au);A.push(a[0]);continue}W.arc[j]=W.day;A.push(a[0]);left--;a[4].forEach(f=>flags.add(f));if(a[5])logIt(a[5]);const p=person(a[0])||aged(HP.scenes.flatMap(s=>s.cast).find(x=>x.id===a[0]));if(p)cast.push(p);add(a[3],{grelod:'p1_2',njal:'p4_3',ylva:'p4_3',torgrim:'p4_3',rurik:'p1_4',tora:'p1_4',thorolf:'p1_3',hroar:'p1_2',oddveig:'p1_2',bergny:'p1_1',leif:'p1_1'}[a[0]]||'p2_1')}
+213:  if(n>=25&&!A.length||n>=700)add(pick('hap',HAP),'p1_2');
+214:  for(const x of['bergny','grelod','njal','torgrim','hroar','thorolf','oddveig','yusuf','ubbe'])if(!cast.some(y=>y.id===x))cast.push(person(x));
+215:  if(W.log)W.sum=W.day;
+216:  const nx=st&&st.nx;return{id:'time',title:n===1?'The Next Day':nx||n<14?dur(n).replace(/(^|\s)./g,x=>x.toUpperCase())+' Later':n>=1500?'Five Years in Alder Bay':n>=330?'A Year in Alder Bay':n>=150?'Half a Year Goes By':'A Month Goes By',where:['farm'],needs:{},cast,time_:1,nx,start:'a',steps:{a:{parts:P_,text:'',choices:nx?[{t:st.l,k:'adv',go:()=>nx}]:[{t:st&&st.tip?st.tip:'Go on with your life',k:'adv',bye:1}]}}}}
+217: /* the page where you choose */
+218: const SPAN=[[7,'One week'],[30,'One month'],[180,'Half a year'],[360,'One year'],[1800,'Five years']];
+219: const waiting=()=>{const L=[];for(const q of HP.town.quests){if(!flags.has(q.start)||flags.has(q.end)||q.start==='ho_start_done')continue;L.push(q)}return L};
+220: /* some quests are over if you come too late */
+221: const holdLeft=q=>Math.max(0,q.hold.days-(W.day-((W.qday||{})[q.start]||W.day))),dropQ=q=>{flags.delete(q.start);flags.add(q.start+'_lost');logIt(q.hold.lost)};
+222: function tooLate(){const q=waiting().find(q=>q.hold&&q.hold.strict&&W.day-((W.qday||{})[q.start]||W.day)>q.hold.days);if(!q)return'';dropQ(q);return q.hold.lost}
+223: /* why the days cannot go by just now */
+224: function whyNot(n){if(flags.has('ho_engaged')&&!W.spouse&&n>30)return'You are getting married! The guests cannot wait that long';const q=waiting().find(q=>q.hold&&n>(q.hold.strict?holdLeft(q):q.hold.days));if(q)return q.hold.why;return W.day+n>lastDay()+1?'This story is written for '+(loveOn()?'fifty':'twenty')+' years, so far':''}
+225: function timePage(){const Q=waiting(),id=other(),h=hope(),F=W.focus||'family',b=(d,t,sm,off,on)=>`<button class="wood${off?' off':''}${on?' go':''}" ${off?'disabled':d}><span>${esc(t)}${off||sm?`<small>${esc(off||sm)}</small>`:''}</span></button>`;
+226:  const why=whyNot,hold=Q.filter(q=>q.hold);
+227:  const till=n=>{const d=W.day+n;return`Until ${seasonOf(d)}, year ${yearNo(d)}`};
+228:  m.innerHTML=`<div class="home">${head('p1_1','Let time pass')}<p>You live your life, and the days go by. Children grow, people change, and you are told what happened. If something important comes up, time stops, so that you can be there.</p>
+229:  ${Q.length?`<h2 class="sec">This is waiting for you</h2><ul class="wt">${Q.map(q=>`<li><b>${esc(q.title)}</b>${q.hold?' (cannot wait long)':q.moon?` (at the full moon, ${moonIn()?'in '+moonIn()+' nights':'tonight'})`:''}</li>`).join('')}</ul>`:''}
+230:  ${hold.map((q,i)=>`<div class="list">${b(`data-h="${i}"`,q.hold.drop,q.hold.lost)}</div>`).join('')}
 231:  <h2 class="sec">Spend most of the time on</h2><div class="duo">${[['family','My family and home','You grow closer'],['work','Work','More silver'],['friends','Friends','Everybody likes you more'],['wander','Wandering','You find strange things']].map(x=>b(`data-f="${x[0]}"`,x[1],x[2],'',x[0]===F)).join('')}</div>
 232:  ${canHave(id)&&!pregs().length?`<h2 class="sec">You and ${esc(first(id))}</h2><div class="duo">${Object.keys(HOPE).map(k=>b(`data-c="${k}"`,HOPE[k][0],'','',k===h)).join('')}</div><p class="hint">${h==='wait'?'No child will come while you wait.':'There is always a chance for a child.'}</p>`:''}
 233:  <h2 class="sec">How long?</h2><div class="list">${Q.some(q=>q.moon)&&moonIn()>0?b(`data-d="${moonIn()}"`,'Until the full moon','In '+moonIn()+' nights',whyNot(moonIn())):''}${SPAN.map(([n,t])=>b(`data-d="${n}"`,t,till(n),why(n))).join('')}</div><div class="row"><button class="wood" id="b">‹ Back to the fire</button></div></div></div>`;scrollTo(0,0);tip='';
@@ -145,59 +184,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 10
 9: const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('charm')&&!!steady(id);
 10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
 11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
-12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-13: const inTown=id=>CR[id]&&CR[id].new||!!W.bond[id];
-14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
-15: /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
-16: const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
-17: const likes_=(a,b)=>{const l=CR[a]?CR[a].likes:'all';return l==='all'||(l==='women')===isW(b)};
-18: const suits=(a,b)=>{if(a===b||KIN.some(k=>k.includes(a)&&k.includes(b))||!likes_(a,b)||!likes_(b,a))return false;const x=person(a).age,y=person(b).age;return x==='ancient'||y==='ancient'||Math.abs(x-y)<=20};
-19: /* only a woman can carry a child, and only a man can be the father */
-20: const canCarry=id=>isW(id)&&(person(id).age==='ancient'||person(id).age<46)&&!carries(id)&&!pregs().some(x=>x.by===id)&&!lives().k.some(k=>k.f===id&&W.day-k.day<330),
-21:  begin=(a,b,near)=>{if(isW(a)===isW(b))return;const[f,mm]=isW(a)?[a,b]:[b,a];if(canCarry(f))lives().p.push({f,m:mm,day:W.day,near:near?1:0,r:40+Math.floor(Math.random()*36),w:near?5+Math.floor(Math.random()*16):25+Math.floor(Math.random()*66),kf:0,km:0,hk:0,s:{}})};
-22: /* something to tell. A newer thing about the same two replaces the older one, but a wedding and a child are always told */
-23: function tellLater(id,t,o,x){const n=lives().n,L=(n[id]||[]).filter(y=>y.t==='newborn'||y.o!==o||y.t==='wed'&&t!=='over');L.push({t,o,d:W.day,...x});n[id]=L.filter(y=>y.t!=='newborn').slice(-2).concat(L.filter(y=>y.t==='newborn').slice(-2)).sort((a,b)=>a.d-b.d||(b.t==='newborn')-(a.t==='newborn'))}
-24: const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
-25: function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
-26: const anyOf=L=>L[Math.floor(Math.random()*L.length)];
-27: /* one day in the lives of the others */
-28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
-29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
-30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
-31:  for(const c of [...L.c]){const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
-32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
-33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
-34:   if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
-35:   else if(c.s===2&&!c.arc&&!kids&&!carries(c.a)&&!carries(c.b)&&R()<1/420){part(c);continue}
-36:   if(kids<3&&R()<(c.s===3?.07:.035)/30)begin(c.a,c.b,1)}
-37:  for(const x of [...L.p]){const n=d-x.day,sees=id=>{const B=BLOOD[SENSE_[person(id).being]];return B&&n>=(B[0]===1?12:40)};
-38:   if(!x.kf&&(sees(x.f)||n>=x.r))x.kf=d;
-39:   /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
-40:   if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
-41:   if(n>=270)birth_(x)}}
-42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};hairInit(k,x.f,x.m);L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
-43:  if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
-44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
-45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
-46: const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
-47: function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
-48: /* ---- words ---- */
-49: const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
-50:  return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
-51: const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
-52: function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
-53: /* ---- what the hero gets to know ---- */
-54: const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
-55: const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
-56: /* the hero has understood it, or somebody hears it from the hero */
-57: function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
-58: const lmon=x=>(W.day-x.day)/30;
-59: function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
-60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
-61:   if(x.f===id){const o=x.m;
-62:    if(!x.hk){
-63:     if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
-64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
-65:     /* the blood of the hero's folk needs no dice */
 
 === END OF FILE code-9.txt
