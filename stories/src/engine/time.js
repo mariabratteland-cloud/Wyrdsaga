@@ -188,6 +188,7 @@ function dayOn(c){W.day++;W.season=seasonOf();liveDay();
  const hd=heardOf();if(hd)return{nx:hd,l:'Somebody wants to talk'};
  PASSING=c.q;const nw=news();PASSING=false;if(nw&&c.q&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
+ if(yday()===270){const fe=feastNow();if(fe){W.part=2;W.late=0;return{nx:fe,l:'It is Winter Nights'}}}
  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
  const late=tooLate();if(late)return{tip:late};
  if(moonIn()===0&&!(W.did.moonstop>W.day-85)&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end))&&(W.did.moonstop=W.day))/* once in a season is enough */return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
@@ -205,7 +206,7 @@ function goOn(){const g=W.go;S=null;if(goId){g.seen.push(goId);if(goTitle)g.ev.p
 /* the player walked away from it: the rest of the days wait by the fire */
 function goOff(){const g=W.go;W.go=null;goId=goTitle='';W.left=!g.f&&g.n-g.i>=7?g.n-g.i:0}
 /* things that happen in the village meanwhile: scenes that are ready, dreams about the gods, and small everyday things (meanwhile.js) */
-const GOEV=/^ho_(e_|d_|tl_(?!grand)|f1_|hands$|confidence$|last_meal$|guest_board$|steps$|old_guest$|two_cups$|toste_wish$)/;
+const GOEV=/^en_(?!hearth_)|^ho_(e_|d_|tl_(?!grand)|f1_|hands$|confidence$|last_meal$|guest_board$|steps$|old_guest$|two_cups$|toste_wish$)/;
 function villageDay(g){const n=g.n;if(g.f||n<7||W.day-g.last<(n<15?5:n<46?9:n<100?16:n<200?26:n<400?50:280)||Math.random()>.35)return null;
  const L=[];for(const s of HP.scenes)if(GOEV.test(s.id)&&!s.repeat&&!g.seen.includes(s.id))for(const p of[0,2]){W.part=p;if(block(s)===''){L.push({nx:s,part:p});break}}W.part=0;
  if(L.length&&Math.random()<.6)return L[Math.floor(Math.random()*L.length)];const dr=godDream();if(dr)return{nx:dr};const m=meanwhile();return m?{nx:m}:L[0]||null}

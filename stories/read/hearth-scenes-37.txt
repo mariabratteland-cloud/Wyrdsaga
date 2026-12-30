@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 37 of 37
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 37 of 40
 
 ======================================================================
 SCENE ho_d_good_q_scare: Two Sets of Footprints
@@ -163,5 +163,80 @@ From deep in the mountain comes a long, tired sigh. Brenna picks up the scale. "
     then: You bend down and say it politely. It's quiet for a moment. Then there comes a breath out of the dark, as warm as new bread. It dries your cloak and curls your hair. "She likes you," says Brenna. "I only got a sneeze."
       The little one lies down on the scale and puts its feet over its nose. Somebody big has decided that it's bedtime.
       -> effects: people: [id: brenna, bond: 6], flags: [ho_d_fire_home_done]
+
+======================================================================
+SCENE en_hearth_good: How Many More Can You Fit?
+state: good, label: Join Bergny for the feast of Winter Nights, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], min_age: 18, start: door, if: [thread: people, state: good, text: A woman who has hardly spoken all evening comes up behind you. "When I first came here, you used to wait while I found the words," she says. "I've been practising something for you." She stands on a stool and tells a story in which you play a very large part. She does all the voices, including yours.; thread: people, state: okay, text: A neighbour stops you on the way to the pot. "We've had good days together," he says. "And one or two when I was glad to see the back of you. I nearly stayed home tonight." He looks down at the dog asleep across his boots. "Now I'd like to know how I'm going to leave."; thread: word, state: good, text: Two neighbours are arguing over who was promised the use of a boat first. They both turn to you. You tell them what you heard, although the man who has to wait is sitting on your cloak. He gets up. You reach for the cloak. He folds it first and puts it round your shoulders.; thread: word, state: okay, text: You offer to take a borrowed pot back tomorrow. Its owner puts a little strip of wool round your wrist. "You remembered last time," she says. "The time before that I had to cook in a pan for a week." She ties a second strip round the handle. "Now you'll know what the first one's for."; thread: home, state: good, text: Somebody has put a pair of muddy boots on the clean shelf. As you reach to take them down, their owner turns them over. There isn't a drop of water inside. "First time I've walked up here since we finished that ditch," he says. He takes off a dry sock and passes it round for everybody to feel.; thread: home, state: okay, text: The wind finds a gap by the window and blows a fine line of ash across your bread. You packed the lower half of the frame with wool some time ago. You meant to do the rest. Grelod rolls up her sleeves. "Where do you keep the wool? I prefer salt on my bread."]
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.
+
+[step door] pic: p1_1, day: False, fx: fire
+On the first evening of Winter Nights, you open the door to let Hroar in. He comes through backwards, holding one end of a long bench. Ubbe has the other end. The people sitting on it wave to you.
+"They sat down while we waited for you to open," says Ubbe. "I didn't like to ask them to get up."
+Every chair in the house is taken. There are people eating on the wood chest. Behind Ubbe, all the way down to the gate, you can see little clouds of breath in the cold air.
+Bergny puts her mouth to your ear. "Where shall we put the rest of them?"
+  * Give up your place and take supper out to the yard   (mark: 1, th: people)
+    then: You give your chair to a woman who has walked all the way from the far side of the bay. Outside you set a lamp on the chopping block and start handing out bowls.
+      Before long somebody comes out to see why you are laughing. Two more follow. By the time Bergny reaches you with fresh bread, Hroar is doing a very fine imitation of his own hammer falling on his foot.
+      "There's room indoors now," she tells you. "We can eat in turns. I'll take the next lot inside."
+      -> effects: people: [id: hroar, bond: 4], next: bowl
+  * Take the door off its hinges to make another table   (mark: 1, th: home)
+    then: You and Hroar lay the door across two low chests. Cold air pours into the house. For a moment you wonder whether you have made a terrible mistake.
+      Then every spare cloak in the room goes up across the opening. A man finds the latch under his bread and lifts it. A woman crawling under the new table to find a dropped spoon knocks politely from below.
+      "Come in," you tell her. She peers out between the chests. "Could you pass me the butter while I'm down here?"
+      -> effects: people: [id: hroar, bond: 6], next: bowl
+  * Ask everyone to move up until the last person fits   (mark: 0)
+    then: You start at the wall. Each person moves along the width of a hand. By the time you reach the other end, there is a whole empty bench.
+      Ubbe looks at it with his mouth open. "Where did we all go?"
+      You bring the last guests in. Someone by the wall asks for a little room to lift a spoon. The request travels the length of the table and comes back again. "Which hand?"
+      -> next: bowl
+
+[step bowl] pic: p1_1, day: False, fx: fire
+Halfway through supper you find a bowl of soup on the shelf where Bergny keeps the salt. A thick skin has formed on top. You know the bowl by the little cut in the rim. It is hers.
+You find your aunt by the hearth, cutting meat for a neighbour who has hurt a hand. She says she ate earlier. You hold up the bowl.
+"Well, I meant to," she says. "I got as far as putting the spoon in."
+Across the room Grelod catches your eye. She lifts the lid of the pot. There is one good helping left.
+(extra)
+  1:
+    flag: ho_child_done
+    first: True
+    text: You catch a man trying to sit on the little oak chair with the goat on the back. Bergny gets there first. "That one's taken," she tells him. "Who's sitting there?" he asks. Your aunt looks him up and down. "Somebody who can get out of it again without the help of a smith."
+  * Take over the serving and give Bergny the hot soup   (mark: 2, th: people)
+    then: It takes you the rest of supper to do what your aunt has been doing between two mouthfuls all her life. There is a bone to take out, a spill to wipe up and a man who wants to know if the meat had a name.
+      When you finally look round, Bergny is sitting with her feet up, eating the last hot helping. She is telling a story about you.
+      "I was hoping you'd be busy a little longer," she says. "I've just got to the bit about the nettles."
+      -> effects: people: [id: bergny, bond: 10], flags: [ho_good_hearth_supper], next: year
+  * Ask Grelod to share the last helping with your aunt   (mark: 1, th: people)
+    then: Grelod brings two spoons and sits down beside Bergny. They eat from opposite sides of the bowl. Halfway across, their spoons meet under a particularly fine piece of meat.
+      "I grew the leeks," says Grelod.
+      "I raised the pig," says your aunt.
+      You wait for the quarrel. Instead Bergny cuts the meat in two and Grelod fishes something out of her pocket. "I grew this as well," she says, and gives your aunt a pear.
+      -> effects: people: [id: grelod, bond: 5; id: bergny, bond: 4], next: year
+  * Eat the last hot helping while Bergny finishes her work   (mark: -1, th: people)
+    then: You have been on your feet too. The fat is still hot enough to soak into your bread, and for a little while you can sit and listen to the talk.
+      When Bergny comes over, she tips the pot towards her and scrapes the bottom. You offer her the end of your bread.
+      "I know where mine is," she says. She takes the bowl down from the shelf and lifts the cold skin off the soup in one piece.
+      -> effects: hp: 3, people: [id: bergny, bond: -3], flags: [ho_bad_hearth_supper], next: year
+
+[step year] pic: p1_1, day: False, fx: fire
+Late in the evening a chair tips back. Its two hind legs drop neatly into the dents in the floor that Bergny has scrubbed round for years.
+"Will you stop rocking on that chair!" she shouts. Then she starts to laugh. "I used to say that to your mother. I could almost hear her telling me to mind my own feet."
+You sit beside her. People are making plans across the table for the coming year. Three different voices call your name at once.
+Bergny leans back against the wall. "Go on, then. Which of them shall I tell to come back in the morning?"
+  * Offer a regular supper to people who eat alone   (mark: 2, th: people)
+    then: You offer to cook every seventh evening for anyone who usually eats alone. A neighbour shyly asks if that includes someone who has a great many people to cook for and always eats after they have finished.
+      "It does," you say.
+      Bergny reaches across you and takes the woman's hand. "You and I shall come early," she says. "I want to see what happens when nobody tells this one how much barley to put in."
+      -> effects: flags: [ho_good_hearth_open_supper; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: bergny, bond: 8], log: At Winter Nights you ran out of chairs. You offered to cook a weekly supper for people who eat alone., xp: 30
+  * Give the first working day of each month to the village   (mark: 1, th: home)
+    then: Hroar wants a hand with the roof of the smithy. Grelod needs a ditch cleared. You offer them the first working day of every month if they will decide between them where you go first.
+      They get their heads together. You can hear a great deal about water and very little about iron.
+      "Bring a spade," says Hroar at last. He puts his head in his hands. "I've agreed to bring one too."
+      -> effects: flags: [ho_en_hearth_workdays; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: hroar, bond: 5; id: grelod, bond: 5], log: Your house ran out of seats at Winter Nights. You set aside a day each month for work around Alder Bay., xp: 30
+  * Keep tomorrow morning for breakfast with Bergny   (mark: 0)
+    then: You tell them all to come after midday. In the morning you want to sit down with your aunt and have a long breakfast while the food is still hot.
+      "Just you and me?" she asks. You nod.
+      She goes to the doorway and calls down the road after the last of the guests. "If any of you have left anything behind, you'll get it tomorrow afternoon!"
+      A voice calls back, "Even my husband?"
+      -> effects: flags: [ho_en_hearth_breakfast; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: bergny, bond: 6], log: There were more guests than seats at Winter Nights. You kept the next morning free for breakfast with Bergny., xp: 30
 
 === END OF FILE hearth-scenes-37.txt

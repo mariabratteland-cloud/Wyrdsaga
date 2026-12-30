@@ -1,4 +1,68 @@
 WYRDSAGA: STORIES. The game code, file 11 of 12
+5:  c=document.createElement('canvas');c.setAttribute('aria-hidden','true');st.querySelector('.fxl').append(c);const w=st.clientWidth,h=st.clientHeight,d=Math.min(2,devicePixelRatio||1),g=c.getContext('2d'),R=Math.random,sw=mode==='swirl';c.width=w*d;c.height=h*d;g.scale(d,d);
+6:  const s=document.createElement('canvas');s.width=s.height=32;const q=s.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.18,'#ffe08a');gr.addColorStop(.5,'#f0a83055');gr.addColorStop(1,'#f0a83000');q.fillStyle=gr;q.fillRect(0,0,32,32);
+7:  const P_=Array.from({length:sw?280:130},()=>({a:R()*6.28,r:.55+R()*.6,y:R(),x:R(),v:.5+R(),p:R()*6.28,z:3+R()*R()*13})),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0;
+8:  const draw=now=>{if(!c.isConnected)return;t0=t0==null?now:t0;const t=(now-t0)/1000,on=still?1:Math.min(1,t/1.2);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+9:   for(const o of P_){let x,y,z=o.z,a=.45+.55*Math.sin(t*4*o.v+o.p);if(sw){const k=o.a+t*1.9*o.v;y=((o.y-t*.09*o.v)%1+1)%1;const r=o.r*(.24+.2*(1-Math.abs(y-.5)));x=w/2+Math.cos(k)*r*Math.min(w*1.15,h*1.3);y=h*(1.05-y*1.1)+Math.sin(k)*h*.07;const f=(Math.sin(k)+1)/2;z*=.55+f*.75;a*=.45+f*.55}else{x=((o.x+t*.06*o.v)%1.1-.05)*w;y=((o.y+Math.sin(t*.7*o.v+o.p)*.05-t*.012*o.v)%1+1)%1*h}g.globalAlpha=Math.max(0,a)*on;g.drawImage(s,x-z,y-z,z*2,z*2)}
+10:   if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
+12: /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
+13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
+14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
+15: const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
+16: /* Ubbe may have married Alva already. Then it is their son Thorir who grows up, and who asks */
+17: const thorir=()=>{const d=W.arc&&W.arc[ARC.findIndex(a=>a[4].includes('ho_au3'))];return d==null?0:Math.floor((W.day-d)/YEAR)};
+18: function grower(){const o=oldest();if(o)return kage(o[0])>=21?{own:1,i:o[1],c:{...kidCast(o[0],o[1]),id:'gk'},girl:o[0].gender==='girl'}:null;if(pregs().length||W.day-W.wed<20*YEAR)return null;const id=flags.has('ho_leif_home')&&yrs('leif')>=12?'leif':flags.has('ho_rurik1_done')&&yrs('tora')>=14?'tora':'ubbe';if(id==='ubbe'&&flags.has('ho_au1'))return thorir()<21?null:{own:0,id:'thorir',c:{id:'gk',name:'Thorir',gender:'man',being:'human',role:'son of Alva and Ubbe',age:thorir(),pic:'a9_2',fixed:1},girl:false};const p=person(id);return{own:0,id,c:{...p,id:'gk',name:first(id),fixed:1,...(p.pic?{pic:p.pic}:{})},girl:p.gender==='woman'}}
+19: const mate=g=>{const k=W.kin;return{id:'gs',name:k.name,gender:g.girl?'man':'woman',age:g.c.age>30?30:Math.max(20,g.c.age),being:'human',role:g.girl?'boat builder':'weaver',pic:g.girl?'a9_4':'a4_2',fixed:1}};
+20: const tsteps=(id,title,cast,steps)=>({id,title,adult:true,where:['farm'],needs:{},cast:[...cast,person('bergny')],start:Object.keys(steps)[0],steps});
+21: const to=(o,next)=>{o.win.next=next;return o};
+22: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return flags.has('ho_wind_declined')?null:HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
+23:  if(!W.kin)W.kin={name:freeName(g.girl?['Sigurd','Ottar','Hallvard','Kjartan']:['Solveig','Asta','Ingrid','Thyra']),day:W.day,i:g.i};
+24:  if(g.own&&!flags.has('ho_tl_match'))return matchScene(g);if(W.kin.wed&&W.day<W.kin.wed+480)return null;return grandScene(g)}
+25: /* the child brings somebody home. Both of them are grown up */
+26: function matchScene(g){const t=person('toste'),kd=h=>({kid:{i:g.i,h}}),sc_=mate(g),wk=sc_.gender==='man'?'builds boats':'weaves sails';
+27:  return tsteps('ho_tl_match','Somebody Behind the Storehouse',[g.c,sc_,t],{
+28:  a:{pic:'p1_1',day:false,fx:'fire',text:`{gk.name} is ${g.c.age} years old now, and has a boat of {gk.his} own. This evening {gk.he} has come home for supper with clean nails. Your aunt notices it before anybody else. "Who is it?" asks Bergny, before {gk.name} has even sat down.
+29: 
+30: It turns out that somebody is standing outside, behind the storehouse, and has been standing there for quite some time. {gs.His} name is {gs.name}. {gs.He} is from the next bay, and {gs.he} ${wk}. {gs.He} has not dared to knock.
+31: 
+32: Toste has become quite silent. He knows all about standing outside a door like that. He gets up, takes the best cup down from the shelf and fills it right to the edge. "Come in," he calls out into the dark. "Mind the goat."
+33: 
+34: {gk.name} looks at you, and {gk.his} ears are bright red. "We want to get married," {gk.he} says.`,choices:[
+35:   to(ch('Get up, and give both of them a hug',`{gs.name} is as stiff as a plank at first. Then {gs.he} lets out {gs.his} breath, and hugs you back so hard that you lose yours. "I thought that you would ask me about silver," {gs.he} says into your shoulder.
+36: 
+37: "We are not that sort of family," says your aunt. "Do you eat fish?" There is a new chair at the table that evening. Nobody has to fetch it. Toste made it last winter, just in case.`,{...kd(8),xp:15}),'wed'),
+38:   to(ch('Ask {gs.name} what {gs.he} likes best about {gk.name}',`{gs.name} thinks about it for so long that {gk.name} begins to look worried. "{gk.He} never pretends," {gs.he} says at last. "When {gk.he} is happy, one can hear it from the harbour. And when {gk.he} is angry, one can hear it from my bay."
+39: 
+40: "Yes," you say, "that is {gk.him}." You move over on the bench, so that there is room for one more.`,{...kd(8),xp:15}),'wed'),
+41:   to(ch('Let Toste ask the questions',`Toste puts down his spoon. He looks at {gs.name} with a very serious face. He has only got one question, he says, but it is an important one. "Do you steal the blanket?"
+42: 
+43: {gs.name} looks at {gk.name}, and then down at the table. "Yes," {gs.he} says honestly. "Good," says Toste, and fills up {gs.his} cup. "Then neither of you will ever sleep too long." He looks at you across the table, and winks.`,{...kd(6),people:[{id:'toste',bond:6}],xp:15}),'wed')]},
+44:  wed:{pic:'p5_2',day:true,text:`They are married in the meadow below the hall, while the grass is still green. The two families race up the hill, and your aunt, who is far too old for it, uses her elbows and wins.
+45: 
+46: In the evening you dance with Toste. One of the guests from the next bay is watching you. "How nice that {gk.name} has a brother and a sister who can dance," he says to Bergny.
+47: 
+48: "That is not {gk.his} brother," says your aunt. The guest looks at Toste's fair braids, and at your smooth face, and counts on his fingers. He gets it wrong, and starts again. "It must be the sea air," he says at last.
+49: 
+50: "It is the soup," says Bergny.`.replace('a brother and a sister',heroW()?'a brother and a sister':'two brothers').replace('That is not {gk.his} brother','Those are not {gk.his} '+(heroW()?'brother and sister':'brothers')),choices:[
+51:   ch('Dance until the lamps burn down',`You dance until the drum breaks, and then you go on without it. Toste sings the tune into your ear, warm and a little crooked. Over by the well stand {gk.name} and {gs.name}, holding hands, and believe that nobody can see them.
+52: 
+53: "Did we look like that?" asks Toste. "You did," you say. "You still do." The two young ones move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{flags:['ho_tl_match'],people:[{id:'toste',bond:8}],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'do'),
+54:   ch('Take {gk.name} aside, and say what you have wanted to say',`You had thought of something long and wise. When you stand there, it is gone. "You were so small," you say. "You could sleep in the bread basket."
+55: 
+56: "I know," says {gk.name}. "You say it every year." Then {gk.he} puts {gk.his} arms around you, and you stand like that until somebody shouts for the bride and the groom. They move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{...kd(12),flags:['ho_tl_match'],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'talk')]}})}
+57: /* the first grandchild, and the evening by the fire. This is where the story ends */
+58: function grandScene(g){const t=person('toste'),s_=mate(g),k=W.kin;k.baby=k.baby||(Math.random()<.5?'girl':'boy');const bn=k.bn=k.bn||freeName(k.baby==='girl'?['Signy','Embla','Runa','Hild']:['Audun','Orm','Torstein','Vidar']),gb={id:'gb',name:bn,gender:k.baby==='girl'?'woman':'man',age:0,being:'baby',fixed:1,kid:k.gkid||(k.gkid=g.own&&W.kids[g.i]?{name:bn,gender:k.baby,day:W.day,hair:seenHair(W.kids[g.i]),skin:skinKid(W.kids[g.i]),kin:kinKid(W.kids[g.i])}:{name:bn,gender:k.baby,day:W.day,hair:'gald'[Math.floor(Math.random()*4)]})},m=g.girl?'gk':'gs',f=g.girl?'gs':'gk',gr=heroW()?'grandmother':'grandfather',own=g.own;
+59:  const hold=(o)=>to(o,'fire');
+60:  return tsteps('ho_tl_grand','A Fire by the Water',[g.c,s_,gb,t],{
+61:  a:{pic:'p1_1',day:false,fx:'fire',text:`${own?'':`{gk.name}${g.id==='thorir'?', the son of Alva and Ubbe,':''} has grown up, and has a house by the harbour, and is married to {gs.name}. Last winter {gk.he} came to see you, and turned {gk.his} hat around and around in {gk.his} hands. "The child is going to need somebody to spoil it," {gk.he} said. "And you two were always the ones who had a chair free for me. Will you be the grandparents?" Toste had to go out and talk to the goat for a while. But he nodded all the way to the door.
+62: 
+63: `}Tonight there is a light in the house by the harbour, and nobody in the family is asleep. {${m}.name} is having her first child.
+64: 
+65: You and Toste are sitting on the bench outside the door. He has tuned the fiddle four times. He has asked you eleven times if it usually takes this long. He has walked down to the water and back again so often that there is a path in the grass.
+66: 
+67: "It takes the time it takes," you say, for the eleventh time.
+68: 
 69: And then you hear it. It is a small sound, thin and absolutely furious.
 70: 
 71: The door flies open. {${f}.name} is standing there with {${f}.his} hair straight up. "It is a ${k.baby}!" {${f}.he} shouts. "{gb.He} is angry with everybody!"
@@ -125,56 +189,5 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
 67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
 68:    }else{
-69:     if(x.kf&&!x.km&&!s.nt&&W.day>x.hk)return peek?'tell':(s.nt=1,{o,text:lifeText(id,'not_told',o),L:[lsay('Say that {o} would want to hear it from {p.him}','"I know," says {n}. {p.He} gets up, brushes {p.his} clothes, and takes a deep breath. "Now," {p.he} says. "Before I get hungry again." You see {p.him} walk away with long steps, straight to {o}.',{people:[{id,bond:5}],xp:10,life:{f:id,k:'km'}},id,o),lsay('Say that {p.he} must take the time {p.he} needs','{n} lets {p.his} shoulders sink. "Thank you," {p.he} says. "Everything goes so fast now, apart from me."',{people:[{id,bond:6}]},id,o)]});
-70:     if(x.kf)for(const[k,m0]of[['heavy',8],['kick',6],['belly',5]])if(mo>=m0){if(s[k])break;return peek?'tell':(s[k]=1,{o,text:lifeText(id,k,o),L:reactTo('good',id,o).slice(0,1)})}}
-71:   }else if(x.m===id){const o=x.f;
-72:    if(x.km&&!s.fk&&(b>=5||along_)&&W.day>=x.km){return peek?'tell':(s.fk=1,(k0=>{x.hk=x.hk||W.day;return{o,text:lifeText(id,'father_by_other',o)+(k0?'\n\nYou do your very best to look surprised.':''),L:reactTo('good',id,o)}})(x.hk))}
-73:    if(!x.km&&x.hk&&!s.dn&&W.day>x.hk&&lmon(x)>=2)return peek?'':(s.dn=1,{o,text:lifeText(id,'does_not_know',o),L:[lsay('Say nothing. It is not your news','You talk about the weather. You talk about it for much longer than the weather deserves. "You are strange today," says {n}.',{xp:10},id,o),lsay('Ask when he last took a proper look at {o}','"What do you mean?" says {n}. You only look at {p.him}. It takes a while. You can see it travel through {p.his} whole head, from one side to the other. Then {p.he} drops what {p.he} is holding, and runs.',{xp:10,people:[{id,bond:5},{id:o,bond:-3}],life:{f:o,k:'km'}},id,o)]})}}
-74:  const N=L.n[id]||[];if(!N.length)return peek?'':null;if(peek)return'tell';const x=N.shift(),o=x.o;if(!N.length)delete L.n[id];if(!/wed|newborn/.test(x.t)&&L.n[o])L.n[o]=L.n[o].filter(y=>!(y.t===x.t&&y.o===id));
-75:  const c=L.c.find(c=>same(id,o,c)),k=x.k?L.k.find(k=>k.name===x.k):null;if(c&&/in_love|courting|wed|newborn/.test(x.t))c.k=Math.max(c.k||0,{in_love:1,courting:2,wed:3,newborn:c.s}[x.t]);if(x.t==='wed'&&!x.log&&!(c&&c.log)){if(c)c.log=1;logIt(`${first(id)} and ${first(o)} are married.`)}if(k&&!k.hk){k.hk=1;logIt(`${first(k.f)} and ${first(k.m)} have a ${k.gender==='girl'?'daughter':'son'}, ${k.name}, with ${hairWord(seenHair(k))} hair.`)}
-76:  const old=k&&W.day-k.day>=YEAR+90;return{o,text:lifeText(id,old?'grown':x.t,o,k),L:reactTo(/quarrel|over/.test(x.t)?'bad':k?'kid':'good',id,o,k).slice(0,old?1:2)}}
-77: /* once a day you can ask about the one they love, and about their child */
-78: function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk),o=c?mateOf(c,id):'',O=[];if(W.did['lf_'+id]===W.day)return O;
-79:  if(c)O.push(lsay('Ask about {o}',pick('lf_ask',LF.ask),{did:'lf_'+id,people:[{id,bond:2}]},id,o));
-80:  if(K.length){const k=K[W.day%K.length],a=(W.day-k.day)/YEAR,p=k.f===id?k.m:k.f;if(a<18)O.push(lsay('Ask about little {child}'.replace(a<6?'':'little ',''),pick('lf_kid'+(a<2?0:a<10?1:2),LF.kid[a<2?0:a<10?1:2]),{did:'lf_'+id,people:[{id,bond:2}]},id,p,k))}return O}
-81: /* a companion tells it by the fire in the evening */
-82: function compTells(){const id=comp();if(!id)return null;const z=snap(),t=lifeTalk(id);if(!t)return null;return[{id:'life_'+id,title:'By the Fire with '+first(id),at:'home',where:['farm'],needs:{},cast:[person(id),...(t.o?[person(t.o)]:[])],start:'a',steps:{a:{text:t.text,pic:'p1_1',day:W.part!==2,fx:'fire',choices:t.L.map(c=>({...c,win:{...c.win,next:undefined},...(c.lose?{lose:{...c.lose,next:undefined}}:{})}))}}},z]}
-83: /* only what the hero has been told, or has understood */
-84: function lifeTie(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k),x=L.p.find(x=>x.f===id&&x.hk),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk);return[c&&(c.k===1?c.a===id?'in love with '+first(c.b):'':(c.k===3?'married to ':'together with ')+first(mateOf(c,id))),x&&'expecting a child',K.length&&(K[0].f===id?'mother of ':'father of ')+K.map(k=>k.name).join(', ').replace(/, ([^,]*)$/,' and $1')].filter(Boolean).join(', ')}
-85: const lifeHint=id=>lifeTalk(id,1)?'Has something to tell you':'';
-86: /* scenes and talks that lead to a love story with somebody who belongs with another */
-87: const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[s],r=new Set();for(const o of O)if(o&&o.effects){for(const f of o.effects.flags||[]){const y=/^ho_with_(\w+)$/.exec(f)||/^ho_(\w+)_love$/.exec(f);if(y)r.add(y[1])}if(o.effects.intimacy)r.add(o.effects.intimacy)}COURT.set(s,[...r])}return COURT.get(s)},heldIn=s=>courtsOf(s).find(id=>HP.town.talks[id]&&held(id));
-88: 
-
-##### pregfolk.js
-1: /* ---- the hero's own pregnancy told for each folk (Mawk 28.12). Texts: pregfolk_src.py -> pregfolk.json.
-2:    Dreams in month 3 and 8, a kick in month 5, less room in month 7, a birth, and the first days with the child. ---- */
-3: const PF=@@PREGFOLKDATA@@;let PASSING=false;
-4: /* one of the two texts, never the same for two children in a row. Some need summer, the first kick, or a certain aunt */
-5: const pfText=(key,i,o)=>{const d=PF[(FOLK.find(f=>f[0]===H.folk)||[])[1]];if(!d)return'';const L=d[key].filter(e=>!(e.flag&&!flags.has(e.flag))&&!(e.nowinter&&seasonOf()==='winter')&&!(e.first&&o.kicked)),e=L.includes(d[key][i%2])?d[key][i%2]:L[0];return e.t.replace(/\{o\}/g,o.n||'').replace(/\{child\}/g,o.child||'')};
-6: const pfNo=x=>(W.kids||[]).length+Math.max(0,pregs().findIndex(y=>y.by===x.by)),
-7:  pfDream=(x,n2)=>pfText(carrier(x)?'carry_dream':'father_dream',pfNo(x)+n2,{n:first(x.by)}),
-8:  pfKick=x=>pfText('carry_kick',pfNo(x),{kicked:x.s&&x.s.kick_});
-9: /* a small scene in the morning. When more than a year passes it is told in the summary instead */
-10: function folkPreg(x,p,au,m){if(PASSING||!x.told||m<2||m>8)return null;const s=x.s,n=first(x.by),me=carrier(x),once=k=>!s[k]&&(s[k]=W.day);
-11:  if(m<5&&once('fd')||m===8&&once('fd2')){const two=m===8;return mk('fdream_'+x.by,two?'One More Dream':'Somebody in Your Dream',[p,au],pfDream(x,two?1:0),[
-12:   ch(`Tell ${n} about it`,two?`${n} has had a dream as well, but in that one the child was a very polite goat. You agree that your dream is the better one. {partner.He} asks you to tell it once more, more slowly this time.`:`${n} wants to hear all of it, and then all of it again. "What did the voice sound like?" {partner.he} asks. "Was it happy?" You say that it was. {partner.He} goes around smiling to {partner.himself} for the rest of the day.`,{people:[{id:x.by,bond:5}],xp:10}),
-13:   ch('Ask your aunt what it means',two?`"It means that it will not be long," says Bergny. "People always dream more towards the end. I would not call it magic. It is hard to sleep well when somebody is waiting." She goes to count the clean cloths once more.`:`Bergny listens with her head on one side. "Some say that dreams like that come from the dísir," she says. "The mothers of the family, who look after us." She stirs the porridge for a while. "I think that my sister would have wanted to say hello."`,{people:[{id:'bergny',bond:5}],xp:10}),
-14:   ch('Keep it to yourself, and close your eyes again',`You try to get back into the dream. It does not work, but you remember it, every little thing. You decide that you will tell it to the child one day.`,{xp:15},'exp')],{pic:'p1_1',fx:'fire',day:false})}
-15:  if(m===8&&s.fd2&&W.day>s.fd2+4&&ownT(x.by,'heavy',0)&&once('fh'))return HEAVY(x,p,au);
-16:  if(!me)return null;
-17:  if(m===5&&s.belly&&W.day>s.belly+4&&once('fk'))return mk('fkick_'+x.by,'A Small Foot',[p,au],pfKick(x),[
-18:   ch('Tap back, twice, with one finger',`You tap twice, and wait. For a while nothing happens. Then you feel two small taps from the inside, right under your finger. It could be chance. You decide that it is not.`,{xp:15},'do'),
-19:   ch(`Find ${n}, and tell {partner.him} at once`,`${n} wants to know exactly where it was, and how hard, and if it was a hand or a foot. "A foot," you say. {partner.He} looks as proud as if {partner.he} had kicked somebody {partner.himself}.`,{people:[{id:x.by,bond:6}],xp:10}),
-20:   ch('Tell your aunt that the child is strong',`"Of course it is strong," says Bergny. "It is one of ours." But a little later you see that she has put the good bowls on a higher shelf.`,{people:[{id:'bergny',bond:5}],xp:10})]);
-21:  if(m===7&&once('fb'))return mk('fbelly_'+x.by,'A Little Less Room',[p,au],pfText('carry_belly',pfNo(x),{})+`\n\nYou are heavy now, and slow. Everything that takes strength or speed is harder until the child is born.`,[
-22:   ch(`Let ${n} carry things for you today`,`${n} carries the water, the wood and the basket. When {partner.he} tries to carry your spoon as well, you take it back. "I can still do THIS," you say.`,{people:[{id:x.by,bond:6}],xp:10}),
-23:   ch('Sit down, and put your feet up',`You put your feet on a stool, and look at them. You have not seen them for a while. The child moves around a little, and then lies still as well. It is a good hour.`,{xp:15},'do'),
-24:   ch('Ask your aunt if it is supposed to be like this',`"Exactly like this," says Bergny. She puts a rolled blanket behind your back, a little lower than you would have done, and at once it stops hurting. "I have learned that from Oddveig," she says. "Do not tell her that it works."`,{people:[{id:'bergny',bond:6}],xp:10})]);
-25:  return null}
-26: /* Toste brings the cradle when the child came before the cradle scene (ho_toste_wish), also when the two are not married or have not spoken of it (Mawk 29.12) */
-27: function tosteCradle(x,p,au){if(x.by!=='toste'||!carrier(x)||!x.told||W.day<x.told+3||mon(x)>8||flags.has('ho_cradle')||W.did.ho_toste_wish!=null||tosteAway()||apart('toste')||(taken()&&taken()!=='toste')||(W.kids||[]).some(k=>k.by==='toste'))return null;
-28:  const wed=W.spouse==='toste',soon=!wed&&(flags.has('ta_engaged')||flags.has('ho_engaged'));
-29:  const order=wed?'':soon?`\n\nHe pushes a wood chip away with his foot. "I had thought that I would be married before I had a child," he says. "That is the order in all the songs. First the wedding, and then the cradle." He scratches his beard. "I have not even got a clean shirt for the wedding yet, and here I stand with a cradle."\n\n"Are you sorry about it?" you ask.\n\n"Sorry?" says Toste. "I am so glad that I have not slept since you told me. Somebody will just have to change the songs."`
 
 === END OF FILE code-11.txt

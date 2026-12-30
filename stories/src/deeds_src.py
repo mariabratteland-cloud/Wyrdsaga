@@ -6,7 +6,7 @@ R='/mnt/project-files/dnd-spill/design/scenes/'
 FIX=[]
 RAW=[json.load(open(f)) for f in sorted(glob.glob(R+'slutt*_raw.json'))]
 FL=lambda f:'ho_'+f if f.startswith(('bad_','good_')) else f
-files={f:json.load(open(f)) for f in sorted(glob.glob(R+'*.json')) if not f.endswith(('_raw.json','_old.json','hearth11.json')) and 'pieces' not in f}
+files={f:json.load(open(f)) for f in sorted(glob.glob(R+'*.json')) if not f.endswith(('_raw.json','_old.json','hearth11.json','hearth12.json')) and 'pieces' not in f}
 SC={s['id']:(f,s) for f,d in files.items() if isinstance(d,dict) for s in d.get('scenes',[])}
 MORE=json.load(open(R+'tester/more.json'));dirty=set()
 for D in RAW:
