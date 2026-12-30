@@ -1,4 +1,4 @@
-/* Hair colour (Mawk 28.12). The drawings are recoloured with masks: img/mood/hair_<folk>.webp holds the hair of the four heroes of a folk, hair_kids.webp that of the children. Made by design/mood_src/hair/ */
+/* Hair colour (Mawk 28.12). The drawings are recoloured with masks: img/mood/hair_<folk>.webp holds the hair of the four heroes of a folk. Children: ages.js. Made by design/mood_src/hair/ */
 const HLOOK=@@HAIRDATA@@;
 const HAIRS={g:['Golden blond','golden',[[70,52,30],[190,150,90],[245,220,160]]],a:['Ash blond','ash blond',[[60,55,45],[160,150,125],[225,218,195]]],s:['Strawberry blond','strawberry blond',[[75,40,22],[200,130,85],[245,200,150]]],r:['Red','red',[[60,18,8],[170,60,25],[235,130,70]]],u:['Auburn','auburn',[[45,15,10],[125,45,25],[195,100,60]]],l:['Light brown','light brown',[[45,30,18],[130,90,55],[200,160,115]]],d:['Dark brown','dark brown',[[28,18,12],[95,60,38],[170,125,85]]],k:['Black','black',[[8,8,10],[35,32,34],[95,90,92]]],S:['Silver-grey','silver-grey',[[60,60,64],[165,165,170],[235,235,238]]],W:['White','white',[[110,108,105],[215,213,208],[250,250,248]]]};
 /* the hair that each hero was drawn with: wa wb ma mb */
@@ -8,16 +8,15 @@ const drawnHair=(f,p)=>(DRAWNHAIR[pre0(f)]||'llll')[PQ.indexOf(p)]||'l';
 const dyed={},dyeing={},dyeQ=[];let dyeOn=0;
 const pic_=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=src});
 function dress(base,code,end){const key=base+'#'+code;if(dyed[key])return dyed[key]+(end||'');if(!dyeing[key]){dyeing[key]=1;dyeQ.push([base,code,key]);dyeNext()}return key+(end||'#calm')}
-async function dyeNext(){if(dyeOn)return;dyeOn=1;while(dyeQ.length){const[base,code,key]=dyeQ.shift();try{dyed[key]=await dye(base,code);document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';if(s.startsWith(key+'#')||s===key)i.src=dyed[key]+(/t$|k$/.test(code.slice(1))?'':s.slice(key.length))})}catch(e){/* opened as a file, or no picture: the painted hair stays */}await new Promise(r=>setTimeout(r,0))}dyeOn=0}
-/* code = colour + how: '' the whole sheet, t = only the calm face (for the small cards), k = a child */
-async function dye(base,code){const kid=code[1]==='k',one=code[1]==='t',[,id,p]=kid?[0,base.match(/(a\d_\d)\.webp/)[1]]:base.match(/hero_([a-z]+)_([a-z]+)\.webp/),D=HLOOK[kid?'kid_'+id:id+'_'+p],q=PQ.indexOf(p);
- const[im,mk]=await Promise.all([pic_(base),pic_(kid?'img/mood/hair_kids.webp':`img/mood/hair_${id}.webp`)]);const w=kid?im.naturalWidth:one?360:1440,h=kid?im.naturalHeight:one?480:960,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
- if(kid)x.drawImage(mk,KIDPICS.indexOf(id)*180,0,180,240,0,0,w,h);else x.drawImage(mk,q%2*720,(q>>1)*480,one?180:720,one?240:480,0,0,w,h);
+async function dyeNext(){if(dyeOn)return;dyeOn=1;while(dyeQ.length){const[base,code,key]=dyeQ.shift();try{dyed[key]=await dye(base,code);document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';if(s.startsWith(key+'#')||s===key)i.src=dyed[key]+(/t$/.test(code.slice(1))?'':s.slice(key.length))})}catch(e){/* opened as a file, or no picture: the painted hair stays */}await new Promise(r=>setTimeout(r,0))}dyeOn=0}
+/* code = colour + how: '' the whole sheet, t = only the calm face (for the small cards) */
+async function dye(base,code){if(base.includes('/age_'))return dyeAge(base,code);const one=code[1]==='t',[,id,p]=base.match(/hero_([a-z]+)_([a-z]+)\.webp/),D=HLOOK[id+'_'+p],q=PQ.indexOf(p);
+ const[im,mk]=await Promise.all([pic_(base),pic_(`img/mood/hair_${id}.webp`)]);const w=one?360:1440,h=one?480:960,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+ x.drawImage(mk,q%2*720,(q>>1)*480,one?180:720,one?240:480,0,0,w,h);
  const M=x.getImageData(0,0,w,h).data;x.clearRect(0,0,w,h);x.drawImage(im,0,0);const O=x.getImageData(0,0,w,h),P=O.data,C=HAIRS[code[0]][2],[lo,mid,hi]=D,at_=[0,lo*.55,lo,mid,hi,256],to=[[8,7,11],[14,12,18],...C,C[2]],T=new Uint8ClampedArray(768);
  for(let v=0,s=0;v<256;v++){while(v>=at_[s+1])s++;const u=(v-at_[s])/(at_[s+1]-at_[s]);for(let k=0;k<3;k++)T[v*3+k]=to[s][k]+(to[s+1][k]-to[s][k])*u}
  for(let i=0;i<P.length;i+=4){const m=M[i];if(m<4||!P[i+3])continue;const v=(P[i]*77+P[i+1]*150+P[i+2]*29>>8)*3,a=m/255;P[i]+=(T[v]-P[i])*a;P[i+1]+=(T[v+1]-P[i+1])*a;P[i+2]+=(T[v+2]-P[i+2])*a}
  x.putImageData(O,0,0);const u=c.toDataURL('image/webp',.86);return u.startsWith('data:image/webp')?u:c.toDataURL()}
-const KIDPICS=['a8_1','a8_2','a8_3','a8_4','a1_4','a4_3','a9_2','a5_3'],kidImg=k=>{const p=kidPic(k);return p?dress(`img/npc/${p}.webp`,seenHair(k)+'k'):''};
 
 /* ---- inheritance, as in real life (Mawk 28.12) ----
    Everybody has two of each gene, and gives one of them, by chance, to each child.
@@ -35,7 +34,7 @@ const lookOf=g=>{const n=g.d.reduce((a,b)=>a+b,0);return g.r[0]&&g.r[1]?n<2?'s':
 const childOf=(a,b)=>({r:[anyOne(a.r),anyOne(b.r)],d:[0,2,4].flatMap(i=>[a.d[i+Math.floor(Math.random()*2)],b.d[i+Math.floor(Math.random()*2)]])});
 /* a, b: the parents. A foster child has the hair of somebody else's family */
 function hairInit(k,a,b){if(k.hair)return;if(a&&b){k.g=childOf(genesOf(a),genesOf(b));k.hair=lookOf(k.g)}else k.hair=anyOne('gaallldrs');if('ld'.includes(k.hair)&&Math.random()<.5)k.fair=1}
-const hasHair=k=>{if(!k.hair)hairInit(k,k.f||k.by&&'hero',k.m||k.by);return k},seenHair=k=>hasHair(k).fair&&kage(k)<8?k.hair==='d'?'l':'a':k.hair,hairWord=c=>HAIRS[c][1];
+const hasHair=k=>{if(!k.hair)k.by?hairInit(k,'hero',k.by):hairInit(k,k.f,typeof k.m==='string'&&k.m);return k},seenHair=k=>hasHair(k).fair&&kage(k)<8?k.hair==='d'?'l':'a':k.hair,hairWord=c=>HAIRS[c][1];
 const oldHair=id=>id==='hero'?'SW'.includes(H.hair||'-'):GREY.includes(id);
 /* who the hair comes from, in a few words for the list and as a small piece of story */
 function hairFrom(k){if(!k.by)return'';const v=kindOf(seenHair(k)),me=v===kindOf(heroHair()),it=v===kindOf(BORN[k.by]||'l');return me&&it?'both':me?'you':it?'them':''}

@@ -1,6 +1,4 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
-30: It turns out that somebody is standing outside, behind the storehouse, and has been standing there for quite some time. {gs.His} name is {gs.name}. {gs.He} is from the next bay, and {gs.he} ${wk}. {gs.He} has not dared to knock.
-31: 
 32: Toste has become quite silent. He knows all about standing outside a door like that. He gets up, takes the best cup down from the shelf and fills it right to the edge. "Come in," he calls out into the dark. "Mind the goat."
 33: 
 34: {gk.name} looks at you, and {gk.his} ears are bright red. "We want to get married," {gk.he} says.`,choices:[
@@ -27,7 +25,7 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 55: 
 56: "I know," says {gk.name}. "You say it every year." Then {gk.he} puts {gk.his} arms around you, and you stand like that until somebody shouts for the bride and the groom. They move into a house by the harbour. It is so close that you can shout to each other, and you do.`,{...kd(12),flags:['ho_tl_match'],xp:20,kin:1,log:`${g.c.name} was married to ${sc_.name}, and moved into a house so close that you can shout to each other.`},'talk')]}})}
 57: /* the first grandchild, and the evening by the fire. This is where the story ends */
-58: function grandScene(g){const t=person('toste'),s_=mate(g),k=W.kin;k.baby=k.baby||(Math.random()<.5?'girl':'boy');const bn=k.bn=k.bn||freeName(k.baby==='girl'?['Signy','Embla','Runa','Hild']:['Audun','Orm','Torstein','Vidar']),gb={id:'gb',name:bn,gender:k.baby==='girl'?'woman':'man',age:0,being:'baby',fixed:1},m=g.girl?'gk':'gs',f=g.girl?'gs':'gk',gr=heroW()?'grandmother':'grandfather',own=g.own;
+58: function grandScene(g){const t=person('toste'),s_=mate(g),k=W.kin;k.baby=k.baby||(Math.random()<.5?'girl':'boy');const bn=k.bn=k.bn||freeName(k.baby==='girl'?['Signy','Embla','Runa','Hild']:['Audun','Orm','Torstein','Vidar']),gb={id:'gb',name:bn,gender:k.baby==='girl'?'woman':'man',age:0,being:'baby',fixed:1,kid:k.gkid||(k.gkid=g.own&&W.kids[g.i]?{name:bn,gender:k.baby,day:W.day,hair:seenHair(W.kids[g.i]),skin:skinKid(W.kids[g.i])}:{name:bn,gender:k.baby,day:W.day,hair:'gald'[Math.floor(Math.random()*4)]})},m=g.girl?'gk':'gs',f=g.girl?'gs':'gk',gr=heroW()?'grandmother':'grandfather',own=g.own;
 59:  const hold=(o)=>to(o,'fire');
 60:  return tsteps('ho_tl_grand','A Fire by the Water',[g.c,s_,gb,t],{
 61:  a:{pic:'p1_1',day:false,fx:'fire',text:`${own?'':`{gk.name}${g.id==='thorir'?', the son of Alva and Ubbe,':''} has grown up, and has a house by the harbour, and is married to {gs.name}. Last winter {gk.he} came to see you, and turned {gk.his} hat around and around in {gk.his} hands. "The child is going to need somebody to spoil it," {gk.he} said. "And you two were always the ones who had a chair free for me. Will you be the grandparents?" Toste had to go out and talk to the goat for a while. But he nodded all the way to the door.
