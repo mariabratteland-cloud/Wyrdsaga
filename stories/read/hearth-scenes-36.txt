@@ -1,259 +1,169 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 36 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 36 of 43
 
 ======================================================================
-SCENE ho_d_good_q_shuttle: What Things Are For
-label: Frida is standing in front of a row of shining things, k: talk, at: forest, who: frida, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_shuttle], not_flags: [ho_d_good_q_shuttle_done], min_age: 18, after: ho_q_shuttle: 7, start: a
-People: id: frida, name: Frida Foxglove, gender: woman, age: 22, role: Sells mushrooms, and most of them are safe; id: jorunn, name: Jorunn Quickloom, gender: woman, age: 31, role: Weaver
-
-[step a] pic: p5_2, day: True
-Frida catches your sleeve just before you step on a row of bright things in the moss. Each one lies on a scrap of bark. The Jarl is sitting at the far end beside a very small heap of mushrooms.
-"Ever since you explained about Jorunn, you can get your things back if you tell him what they're for," says Frida. "I've been here all morning."
-She takes a breath. "I need the buckle because if I let go of my skirt, you'll see why."
-  * Tell the Jarl what you need most yourself
-    then: You kneel down in the moss and think about it. "Somebody to say good day to," you say. The Jarl walks along his row. He walks past the buckle and the spoon, and stops in front of you. Then he hops up on your shoulder, and there he stays.
-      "That isn't FAIR," says Frida. "I've been here since BREAKFAST."
-      -> effects: people: [id: frida, bond: 4], flags: [ho_d_good_q_shuttle_done]
-  * Speak for Frida, very formally
-    then: "My lord," you say, "without that buckle there will be a tail in the village, and people will ask where it came from." The Jarl looks at Frida's skirt. Something red is swinging behind it.
-      He lays the buckle in her hand. Then he turns round, and puts one wing over his eyes. He is a jarl, after all.
-      -> effects: people: [id: frida, bond: 6], flags: [ho_d_good_q_shuttle_done]
-
-======================================================================
-SCENE ho_d_bad_q_swarm: Far Too Much Company
-label: Somebody is hiding behind a beehive, k: talk, at: pasture, who: eyvind, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_swarm], not_flags: [ho_d_bad_q_swarm_done], min_age: 18, after: ho_q_swarm: 5, warm: 1, start: a
-People: id: eyvind, name: Eyvind Honeyhand, gender: man, age: 38, role: Beekeeper
+SCENE ho_e_uncle: It Is Tora’s Birthday
+label: Remember to tell the hill what day it is, k: talk, at: pasture, who: rurik, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_m_uncle], not_flags: [ho_e_uncle_done], min_age: 18, after: ho_f2_jot: 5, start: a
+People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.
 
 [step a] pic: p1_4, day: True
-You find Eyvind eating cold porridge behind a hive. A bee is dragging a lump of it off his spoon.
-"They come in pairs now," he says. "One to keep me company and one to tell the first one what a sad winter I've had. Yesterday I stood outside my own house until they went home."
-A voice calls his name from the path. Eyvind ducks. "Will you go and tell them I can ask for a visit myself?"
-  * Go and tell them, and say that you should have kept quiet   (mark: 1, th: word)
-    then: Two neighbours are standing on the path with a cake and very sad faces. You tell them that it was never yours to tell, and that Eyvind will ask when he wants company. They look at the cake. "We only meant it kindly," says one of them. "I know," you say. "That's why he can't get away from it."
-      When you come back, there are two bowls on top of the hive. "Now I'M asking," says Eyvind. "Porridge?" The bee gets there first.
-      -> effects: log: You sent the kind neighbours home, and Eyvind asked you in himself., people: [id: eyvind, bond: 11], flags: [ho_d_bad_q_swarm_done], drop: [ho_bad_q_swarm], qend: ho_q_swarm_done, xp: 15
-  * Say that a little company never hurt anybody   (mark: -1, th: people)
-    then: "It's a LOT of company," says Eyvind. He crawls on behind the next hive with the bowl in one hand. Three neighbours come round the corner with a honey cake and a song about loneliness. It has nine verses. You slip away during the second one.
-      You can hear them far down the path. They've found him. He is saying thank you, very politely, after every verse.
-      -> effects: people: [id: eyvind, bond: -4], flags: [ho_d_bad_q_swarm_done]
+Tora is standing right in the middle of the hill with her arms out. She has got a wreath in her hair. "I am a whole YEAR bigger now!" she shouts at the grass. "He has to know it! You said that somebody has to tell him!"
+"She has been up since before the sun," says Rurik. He has dark rings under his eyes and a daisy behind each ear. "She has made him a cake. It is mostly earth."
+You kneel and put your mouth to the ground, by the place where the ear is. "Uncle," you say. "It is today." At first nothing happens. Then all the sheep stop chewing. Deep down below you something begins to hum.
+  * Ask him to lift her up, only a tiny bit   (tone: kind)
+    then: "HOLD ON," says the hill. It is only a whisper, and the cups in the village rattle. Then the grass under Tora rises, slowly, as when somebody breathes in, and up she goes, with the lamb and the cake, higher than the house, higher than the birches.
+      "I CAN SEE THE SEA!" screams Tora. "I CAN SEE EVERYTHING! I CAN SEE THAT GRELOD HAS GOT A HOLE IN HER ROOF!" Then he breathes out, and she comes sailing down again, soft as a feather. "AGAIN," says Tora. Your uncle does it until she is so hoarse that she can only wave.
+      -> effects: people: [id: rurik, bond: 12; id: bergny, bond: 3], xp: 15, flags: [ho_e_uncle_done], log: Tora had a birthday, and a hill celebrated it with her.
+  * Ask everybody to stamp the beat, so that he can dance lying down   (tone: funny)
+    then: You get hold of all the people you can find. They stamp, one, two, one, two, and the hill takes it up: a shoulder here, a hip there. All forty sheep bounce at the same time. Oddveig has to hold on to a birch. She is shrieking with joy.
+      Down in the village all the spoons fall on the floor, and nobody minds. "IS THIS HOW ONE DOES IT?" asks your uncle, a little out of breath. "It is exactly how one does it," you say. In the spring it turns out that the stream has got a new bend, right by Tora's house. It is the best place for paddling in the whole bay.
+      -> effects: renown: 2, people: [id: rurik, bond: 9; id: oddveig, bond: 4], xp: 15, flags: [ho_e_uncle_done], log: Tora had a birthday, and a hill celebrated it with her.
+  * Let Tora tell him herself what she wishes for   (tone: honest)
+    then: She lies down on her stomach with her cheek in the grass. She whispers for a very long time. Rurik tries to hear it. "It is SECRET," says Tora sternly. The hill hums a few times, as one does when one is listening properly.
+      The next morning there is a flower in front of her door. There has never been one like that in Alder Bay, big as a plate, and as blue as the sky. It only grows on mountains, Hallgerd says, on the graves of giants. "It was for Mother," says Tora. "He said that he was going to pass it on." Rurik has to go and see to a sheep that is not there.
+      -> effects: people: [id: rurik, bond: 14], xp: 15, flags: [ho_e_uncle_done], log: Tora had a birthday, and a hill celebrated it with her.
+  * Taste the cake first, so that he does not get a stomach ache   (tone: bold)
+    then: You take a big bite. It crunches. "Well?" says Tora. "It has got a lot of EARTH in it," you say with your mouth full. "And one worm." "That was the filling," says Tora. You swallow. You will never tell anybody how it felt.
+      Then you crumble the rest of it down into a crack, and all three of you hold your breath. The hill chews. It takes quite a while. "TASTES LIKE HOME," says your uncle, deeply moved. She has promised to make him one every single year. You have promised yourself to come a bit later next time.
+      -> effects: hp: -1, people: [id: rurik, bond: 8], xp: 15, flags: [ho_e_uncle_done], log: Tora had a birthday, and a hill celebrated it with her.
 
 ======================================================================
-SCENE ho_d_good_q_swarm: The Bit about the Seal
-label: Eyvind has a full bucket and a plan, k: talk, at: well, who: eyvind, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_swarm], not_flags: [ho_d_good_q_swarm_done], min_age: 18, after: ho_q_swarm: 7, warm: 1, start: a
-People: id: eyvind, name: Eyvind Honeyhand, gender: man, age: 38, role: Beekeeper
+SCENE ho_e_poem: Everybody Has Got One
+label: There is a crowd of nervous men outside the hall, k: talk, at: hall, who: bodvar, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_poem_done], not_flags: [ho_e_poem_done; ho_bad_q_poem], min_age: 18, after: ho_q_poem: 6, start: a
+People: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, role: A berserker who makes woollen socks; id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.; id: hrolf, name: Hrolf the Small, gender: man, age: 39, role: Keeps order in the hall
+
+[step a] pic: p2_1, day: False
+It has got out of hand. Since Bodvar read about the lamb, there is somebody with a piece of birch bark in every corner of Alder Bay. Tonight there are fourteen of them standing in a line outside the hall, and they are all pale.
+"I have made a list out of wool," says Bodvar. He holds it up. It is three ells long, and it has got tassels. Hrolf the Small is first, with a poem about his mother. Torfi has written about a herring. Aslak is walking up and down and biting his nails. "They are BETTER than me," he says. "The herring made me CRY."
+Then Bodvar turns to you. The whole line turns to you. "There is one name missing on the list," growls the berserker. He has already started on the first letter.
+  * Read something about the people who took you in   (tone: kind)
+    then: You had not planned it. But when you stand there, you know what it is about. It is about a hand that holds a much smaller hand, on a cold quay, and about somebody who says that there is soup. You do not say who it is.
+      You do not have to. Far back by the door stands Bergny. She has only come to borrow a pot. She does not make a sound. She has got the pot over her head. "That one goes on the wall," says Bodvar afterwards. He can hardly speak. "I shall make it in wool. The whole thing."
+      -> effects: renown: 2, people: [id: bodvar, bond: 8; id: bergny, bond: 10], xp: 15, flags: [ho_e_poem_done], log: Fourteen hard men read poems in the hall, and so did you.
+  * Read a poem about soup, and mean every word of it   (tone: funny)
+    then: "Oh soup," you begin. Somebody laughs. You look straight at him. "Oh SOUP," you say again. "Thou art so hot. Thou livest in my aunt's big pot." By the third verse they have joined in. By the ninth they are standing on the benches with their arms around each other.
+      "It had everything," says Hrolf, and dries his eyes. "Longing. Turnips." Yusuf sells out of soup for the first time since the hall was built. For weeks afterwards one can hear men singing it out at sea, quite seriously, in the fog.
+      -> effects: renown: 2, people: [id: bodvar, bond: 7; id: hrolf, bond: 5; id: aslak, bond: 3], xp: 15, flags: [ho_e_poem_done], log: Fourteen hard men read poems in the hall, and so did you.
+  * Say in front of everybody what you are afraid of   (tone: honest)
+    then: You say it in four lines. It is not even a rhyme. It becomes so quiet that one can hear the lamps. Then Hrolf the Small, who has carried forty men out through that door, says: "Me too." "Me too," says somebody at the back.
+      It goes right round the hall, bench after bench. Nobody looks at anybody. When it is over, everybody breathes out at the same time. "That," says Aslak in a low voice, "is what I have been trying to do for ten years. Without a joke." He puts his own poem back in his pocket, and takes out another one, an old one, quite worn at the edges.
+      -> effects: people: [id: bodvar, bond: 9; id: aslak, bond: 8], xp: 15, flags: [ho_e_poem_done], log: Fourteen hard men read poems in the hall, and so did you.
+  * Challenge Bodvar to a duel, verse against verse   (tone: bold, roll: stat: CHA, dc: 12)
+    goes well: "A DUEL?" says Bodvar. His eyes go red. Then he sees that you are smiling, and they go soft again. You take your places at each end of the hall. You strike first, with something about his beard. He parries with your ears. The crowd gasps.
+      It lasts until midnight. Nobody has ever been hit so hard and so tenderly. At last he goes down on one knee with a hand on his heart. "You win," he groans. "The hedgehog finished me." They carry you around the hall. "Can we do that instead of the other kind?" asks somebody. "From now on?"
+      -> effects: renown: 2, people: [id: bodvar, bond: 12], xp: 15, flags: [ho_e_poem_done], log: Fourteen hard men read poems in the hall, and so did you.
+    goes wrong: You open with something about his beard. He answers with a whole verse about you, and it is so good, and so TRUE, that you forget what you were going to say. You just stand there with your mouth open.
+      "Do you give in?" asks Bodvar kindly. "Yes," you say. He lifts you up on his shoulders all the same. "The loser gets a pair of socks," he declares. That is a new rule. He has got them in his pocket. They have your name on them.
+      -> effects: people: [id: bodvar, bond: 12], xp: 15, flags: [ho_e_poem_done], log: Fourteen hard men read poems in the hall, and so did you.
+  * Say that Aslak ought to be last on the list, as the best one   (tone: kind)
+    then: Aslak stops biting his nails. "Do you mean that?" he asks. He really wants to know. "They read because of you," you say. "You have been standing out there on the quay making rhymes for years. They thought that it was ALLOWED."
+      He goes on last. He does not sell anything, and he does not walk backwards. He only reads. It is short. When it is over, Bodvar takes off his own bearskin and hangs it around his shoulders. It reaches right down to the floor. "It itches," says Aslak, with tears running down his face. "It is wonderful."
+      -> effects: log: Fourteen hard men read poems in the hall. You got Aslak to go last, as the best one., people: [id: aslak, bond: 14; id: bodvar, bond: 4], xp: 15, flags: [ho_e_poem_done]
+
+======================================================================
+SCENE ho_e_hen: Fluffy Goes to Sea
+label: The whole harbour is hiding from a hen, k: talk, at: harbour, who: kolbein, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_eye_done], not_flags: [ho_e_hen_done], min_age: 18, after: ho_q_eye: 5, start: a
+People: id: kolbein, name: Kolbein One-Eye, gender: man, age: 63, role: Old steersman; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
+
+[step a] pic: p4_3, day: True
+Three grown fishermen have climbed up the mast. A fourth one is standing in the water up to his chin. On the quay, black and broad as a barrel, sits Fluffy the hen, and looks at the boats.
+"She has been here since dawn," says Kolbein. He is whispering. "She walks up to a boat. She looks at it. She shakes her head. Then she goes on to the next one." Since the two of them made peace, she has been following him everywhere. "I may have told her a bit about the sea," he says. "In the evenings. She asked." He pulls at his eye patch.
+The hen stops in front of his own old boat, which has not been in the water for six years. She puts one foot on it.
+  * Help him push the boat out   (tone: kind)
+    then: It takes both of you, and Njal, and a rope. The old boat groans, and takes in some water, and thinks better of it. Kolbein puts his hand on the oar. He has not touched it since he got old. His fingers find the hollow in the wood all on their own.
+      The hen gets in. She goes right up to the bow, spreads out her wings, and screams at the whole ocean. They are gone all day. When they come home, the boat is so full of fish that it can hardly float. "She POINTS," says Kolbein. He has caught the sun, and he looks thirty years old. "She just points, and there they are!"
+      -> effects: food: 2, people: [id: kolbein, bond: 14; id: njal, bond: 5], xp: 15, flags: [ho_e_hen_done], log: Kolbein One-Eye went to sea again, with a hen as captain.
+  * Ask the hen formally which boat she would like   (tone: funny)
+    then: "Good morning, captain," you say. The one in the water moans. The hen looks at you, first with one eye and then with the other. She clucks. It is quite clear what she means. "She will have that one," you translate, "and she wants a cushion. And the bow painted black."
+      "Can one say no?" asks a voice from the mast. The hen looks up. "No," says the voice. By evening Fluffy has got a cushion, and Kolbein has got a ship again. The others have voted to call it the Black Hen. Nobody voted against. She was counting.
+      -> effects: renown: 1, people: [id: kolbein, bond: 12], xp: 15, flags: [ho_e_hen_done], log: Kolbein One-Eye went to sea again, with a hen as captain.
+  * Say to Kolbein that it is not only the hen who wants to go out there   (tone: honest)
+    then: He opens his mouth to say something brave and long about storms. Then he lets it be. "No," says Kolbein. He looks at the water. "I said that I stopped because of my eye. It was not because of my eye. I was the only one left of the ones I used to sail with."
+      The hen has turned round. She waits. "You have got a crew," you say. He looks at her. She has sharp eyes, bad manners and is not afraid of anything. "I have had worse," says Kolbein. His voice cracks. He climbs aboard, and holds out his hand to her, as one does to a lady. She bites him in the thumb. Then they row.
+      -> effects: people: [id: kolbein, bond: 17], xp: 15, flags: [ho_e_hen_done], log: Kolbein One-Eye went to sea again, with a hen as captain.
+  * Bet the men in the mast that she will bring home more fish than they do   (tone: sly)
+    then: "A HEN?" says the mast. It is offended enough to come down. You shake hands on it, two silver a head. Then you all stand on the quay and watch an old man and a black hen row out into the sunrise, while she shouts at him about the course.
+      They come home first, and they come home lowest in the water. The men pay without a word. One of them tries to pat her. He will get his finger back, Hallgerd says, almost as good as new. "Half of it is hers," says Kolbein and holds out his hand to you. You do not dare to do otherwise.
+      -> effects: silver: 5, people: [id: kolbein, bond: 10], xp: 15, flags: [ho_e_hen_done], log: Kolbein One-Eye went to sea again, with a hen as captain.
+
+======================================================================
+SCENE ho_e_dagrun: She Is in It Now
+label: Somebody is singing an old song in a new way, k: talk, at: harbour, who: aslak, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_m_dagrun], not_flags: [ho_e_dagrun_done], min_age: 18, after: ho_aslak2: 5, start: a
+People: id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.; id: una, name: Una Netmender, gender: woman, age: 41, role: Mends nets by the harbour
+
+[step a] pic: p4_3, day: False
+You hear it from the boats first. Then from the drying racks, and then from somewhere up by the well. It is Aslak's song, the one he sold. But there is a name in it that was not there before. Everybody is singing it.
+Aslak is standing on the quay with his cap in his hand. He is not walking backwards, and he is not selling anything. "It was that boy with the sack," he says. "He has been walking from farm to farm. He tells everybody. 'It is about Dagrun, she gave me an apple.' They have all got something to add. There are eleven verses now."
+An old woman has stopped a little way off. She has got a basket on her arm. She is standing with her eyes shut. "That is her sister," whispers Una.
+  * Go over to her, and stand beside her until it is finished   (tone: kind)
+    then: You do not say anything. You only stand there, so that she has somebody to stand beside. In verse five Dagrun carries water through a snowstorm. "It was BOTH buckets," says the old woman, with her eyes shut. "She never took only one." In verse eight she is laughing at a merchant from the south who has fallen into a pigsty. The old woman is laughing too, and tears are running down her cheeks.
+      When it is over, she takes your hand. "I have been so afraid of being the last one who knew that she had existed," she says. She gives you an apple out of the basket. It is from Dagrun's tree.
+      -> effects: hp: 2, people: [id: aslak, bond: 8; id: una, bond: 5], xp: 15, flags: [ho_e_dagrun_done], log: Dagrun got her name back in her own song.
+  * Push Aslak forward and tell him to sing it to her   (tone: honest)
+    then: "I cannot," says Aslak. "I SOLD her." "And now you are giving her back," you say. You give him a push. He stumbles, and for once he does not make anything out of it. He walks across the quay with his cap in his hands and stops in front of her.
+      He sings it quietly, without any tricks. His voice breaks twice. She corrects him once. When he has finished, she lifts up her hand, and you think that she is going to hit him. She puts his collar straight. "She would have called you a fool," she says. "She only called people that if she liked them."
+      -> effects: people: [id: aslak, bond: 15], xp: 15, flags: [ho_e_dagrun_done], log: Dagrun got her name back in her own song.
+  * Make up a verse yourself, about the apple   (tone: bold, roll: stat: CHA, dc: 11)
+    goes well: It comes by itself. A cold day, a boy with a sack that is much too heavy, and somebody who does not say anything about it, but only holds out an apple. It is four lines. The boats take it up before you have finished, and send it on across the water.
+      "That one goes last," says Aslak. He is not even jealous. "One has to end on something one can hold in one's hand." The boy with the sack hears it from the other side of the harbour. He stops dead. Then he starts to run, to get to somebody he can tell.
+      -> effects: people: [id: aslak, bond: 10], xp: 15, flags: [ho_e_dagrun_done], log: Dagrun got her name back in her own song.
+    goes wrong: You get as far as the apple. Then you cannot find a rhyme. "Grapple," suggests Una. "Dapple," says a sailor who has been far south. It gets worse and worse. Somebody sings that Dagrun hit a boy with an apple.
+      The old woman opens her eyes. "She DID!" she says. "She did do that, too! Right on the ear!" She laughs so that she has to put down the basket. So it stays like that. It is not the most beautiful verse, but it is the truest one.
+      -> effects: people: [id: aslak, bond: 8; id: una, bond: 4], xp: 15, flags: [ho_e_dagrun_done], log: Dagrun got her name back in her own song.
+  * Ask everybody to say one thing that they remember about her   (tone: kind)
+    then: It is quiet at first. "She whistled," says Una then. "One is not supposed to, by the sea. She did it anyway." "She lent me her boat," says a man. "I sank it. She lent me the next one." It goes on until the lamps are lit. The old woman sits on a barrel in the middle, and turns her face from one to the other.
+      Aslak does not write it down. He only listens. "I have been looking for the best line in that song for a year," he says to you when you walk home. "And then it was just people."
+      -> effects: people: [id: aslak, bond: 10; id: una, bond: 6], xp: 15, flags: [ho_e_dagrun_done], log: Dagrun got her name back in her own song.
+
+======================================================================
+SCENE ho_e_name: What People Call You
+label: Oddveig and Grelod are quarrelling, and it is about you, k: talk, at: well, who: oddveig, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_known], not_flags: [ho_e_name_done], min_age: 18, start: a
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.; id: finn, name: Finn Threebuttons, gender: man, age: 23, role: Runs with messages
 
 [step a] pic: p1_2, day: True
-"Don't say a word," says Eyvind. "I'm going to try what you did in the hall. You went first."
-He walks up to a neighbour at the well. "I like it when you sing while you draw water. I've been coming down here with a full bucket just to hear you."
-The neighbour peers into his bucket. "So you have. Do you know the bit about the seal?"
-Eyvind takes the low part. A dozen bees come out of his collar to help.
-  * Sing the high part
-    then: It's a song about a seal who wants to be a fisherman. You don't know it, and that turns out not to matter. By the third verse there are six people round the well, and nobody is drawing any water.
-      "Same time tomorrow?" asks the neighbour. Eyvind looks down into his full bucket. "I'll have to pour this out first," he says.
-      -> effects: people: [id: eyvind, bond: 5], flags: [ho_d_good_q_swarm_done]
-  * Leave them to it, and carry his bucket home
-    then: You take the bucket. He doesn't notice. When you put it down by his door, you see that the table is laid for two, as it always is. But he has moved one of the cups. It stands where one can see the path from it.
-      You can hear them singing all the way up here. It's the bit about the seal again.
-      -> effects: people: [id: eyvind, bond: 5], flags: [ho_d_good_q_swarm_done]
+"That is not a name," says Grelod. "It is an insult." "It is a FACT," says Oddveig. They are standing by the well with their noses together, and neither of them has noticed you. Finn is sitting on the edge with his legs dangling, and is enjoying himself.
+"They are trying to agree on what you are to be called," he tells you happily. "Everybody here has got a name after their name. Blacktongue. Herringbeard. You have been here since you were little, and you are still only 'that one at Bergny's'."
+Now they have seen you. Oddveig puts her hands behind her back. "It has to be something that people have seen you DO," says the old woman. "Over and over again. We have been keeping an eye on you." "ALL of us," says Grelod.
+  * "The one who always has room for one more"   (tone: kind, req: flags: [ho_tone_kind])
+    then: "WARMHEART," says Oddveig at once. Grelod nods. She has to blow her nose. "I have got it on my stick," she says. "How many times. I ran out of stick." Finn is already on his way. You can hear him all through the village: "WARMHEART! IT IS GOING TO BE WARMHEART!"
+      That evening there is a blanket on your bed. It is made of pieces from forty different houses. You recognise nearly every one of them. When you lie under it, it is as if somebody had their arms around you.
+      -> effects: renown: 3, byname: Warmheart, people: [id: oddveig, bond: 5; id: grelod, bond: 5], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
+  * "The one who makes us laugh until it hurts"   (tone: funny, req: flags: [ho_tone_funny])
+    then: "Laugh..." begins Grelod. She gets no further. She has just remembered something you once said, about a turnip, and she has to hold on to the well. "MERRYMOUTH," says Oddveig, wiping her eyes. "There. That is what that one is called. My ribs can bear witness."
+      Finn runs off with it. He comes back after a while. "They all say that they knew it already," he says. In the hall that evening somebody lifts a cup to you. "Merrymouth!" they call. "Say something!" You say something. A bench goes over.
+      -> effects: renown: 3, byname: Merrymouth, people: [id: oddveig, bond: 5; id: grelod, bond: 4; id: finn, bond: 4], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
+  * "The one who says it straight out"   (tone: honest, req: flags: [ho_tone_honest])
+    then: "TRUETONGUE," says Grelod. "I said it first." "You did," says Oddveig. It is probably the first time in thirty years that the two of them have agreed about something, and they both look a bit shaken. "I asked that one if my new hat was nice," says Grelod. "It was NOT nice. Nobody else said it."
+      The next day two farmers come to you with a quarrel about a cow. "They say that you do not lie," says one of them. "We will do as you say." You had not thought about it before. It is quite heavy to be trusted. It is quite nice, too.
+      -> effects: renown: 3, byname: Truetongue, people: [id: oddveig, bond: 4; id: grelod, bond: 7], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
+  * "The one who never knows when to be afraid"   (tone: bold, req: flags: [ho_tone_bold])
+    then: "WOLFHEART!" yells Finn. He has jumped down. "It has to be Wolfheart!" "I was going to say Thickhead," says Oddveig. She gives you a quick look, and there is a lot of love in it. "It is almost the same thing. All right. Wolfheart."
+      The children by the wall have already begun to play you. One of them is the wolf. There is a fight about who gets to be you. "You must be careful with that name," says Grelod gruffly, and pushes an onion into your hand. "The ones who have names like that often forget to eat."
+      -> effects: renown: 3, byname: Wolfheart, people: [id: oddveig, bond: 5; id: finn, bond: 5], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
+  * "The one who always finds another way in"   (tone: sly, req: flags: [ho_tone_sly])
+    then: "FOXFOOT," says Oddveig. "I have lost to that one at dice. I have been cheating for sixty years, and I LOST." She is deeply impressed. Grelod folds her arms. "I have counted my cabbages every day since you learned to walk," she says. "There has never been one missing. That is what worries me."
+      Finn salutes you. That evening a small packet has been put on your pillow, although the door was locked. In it lies a bent key, and a piece of bark with nine finger marks on it. It seems that others have noticed you as well.
+      -> effects: renown: 3, byname: Foxfoot, people: [id: oddveig, bond: 7; id: finn, bond: 3], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
+  * Say that you are quite happy with "that one at Bergny’s"
+    then: They both look at you. Then they look at each other. "Oh," says Oddveig. "That is good. Why did we not think of that?" Grelod has got something in her eye. "It is much too long to shout," she says. "BERGNYSBAIRN," says Finn. "One can shout that." He proves it.
+      When you come home, your aunt is standing with her back to you, chopping something that has long since been chopped. "I heard," says Bergny. The knife goes on. "You could have been called anything you liked." "I know," you say. She puts down the knife.
+      -> effects: renown: 2, byname: Bergnysbairn, people: [id: bergny, bond: 18], xp: 15, flags: [ho_e_name_done], log: The village gave you a name.
 
 ======================================================================
-SCENE ho_d_bad_q_cargo: The Third Harbour
-label: Sigrun has a story that she wants you to tell, k: talk, at: harbour, who: sigrun, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_cargo], not_flags: [ho_d_bad_q_cargo_done], min_age: 18, after: ho_q_cargo: 5, start: a
-People: id: sigrun, name: Sigrun Redsail, gender: woman, age: 36, role: Captain of the Red Hen
+SCENE ho_d_bad_q_shuttle: A Bare Finger
+label: Jorunn and a woman at the well are looking at you, k: talk, at: well, who: jorunn, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_shuttle], not_flags: [ho_d_bad_q_shuttle_done], min_age: 18, after: ho_q_shuttle: 5, start: a
+People: id: jorunn, name: Jorunn Quickloom, gender: woman, age: 31, role: Weaver; id: frida, name: Frida Foxglove, gender: woman, age: 22, role: Sells mushrooms, and most of them are safe
 
-[step a] pic: p4_3, day: True
-A stranger on the quay calls out to Sigrun. He wants to know whether the little shoes still walk up and down the deck looking for their mother.
-"That's the third harbour I've heard that in," she tells you. "I asked one person to come aboard with me. I remember which one."
-She leads you to a ship about to sail. The men are begging for the story. Sigrun puts you in front of them. "Start with how many people I invited."
-  * Say it: she invited one, and that was you   (mark: 1, th: word)
-    then: "One," you say. "She asked one person to come with her. It was me, and I brought the others." It isn't the story they were waiting for. You tell them the rest as well: that there was no ghost in the barrel, only a mother who wanted her daughter to be warm. One of the men takes off his hat.
-      "That's how it goes," says Sigrun. "Tell it like that in the next harbour." She stands there for a while. Then she kicks an empty barrel over to you, so that you have something to sit on.
-      -> effects: log: You told the true story of Sigrun's barrel, and your own part in it., people: [id: sigrun, bond: 12], flags: [ho_d_bad_q_cargo_done], drop: [ho_bad_q_cargo], qend: ho_q_cargo_done, xp: 15
-  * Tell them about the shoes that walk. They are waiting for it   (mark: -1, th: people)
-    then: You tell it well. The shoes walk, the barrel howls, and at the end you grab the nearest man by the leg. They roar with laughter. Somebody throws you two pieces of silver.
-      When you look round, there is nobody beside you. Far away on the quay a red cloak is walking off. It doesn't turn round. "AGAIN!" shout the men.
-      -> effects: silver: 2, people: [id: sigrun, bond: -6], flags: [ho_d_bad_q_cargo_done]
-
-======================================================================
-SCENE ho_d_good_q_cargo: The Left Shoe
-label: Sigrun is waving you aboard with a needle in her hand, k: talk, at: harbour, who: sigrun, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_cargo], not_flags: [ho_d_good_q_cargo_done], min_age: 18, after: ho_q_cargo: 7, start: a
-People: id: sigrun, name: Sigrun Redsail, gender: woman, age: 36, role: Captain of the Red Hen
-
-[step a] pic: p4_3, day: True
-Sigrun waves you aboard. She's sitting on the very spot where you offered to open the barrel for her, mending the hole in the left shoe. The stitches go every which way.
-"I can mend a sail in a gale," she says. "Try getting a hand inside that."
-You hold the shoe open with two fingers. Under the worn leather you find a tiny red hen, scratched there long ago. Sigrun counts the toes twice. Then she takes down the other shoe.
-  * Ask her to tell you about the first red hen
-    then: "It was on her sail," says Sigrun. "She painted it herself. Everybody said that it looked like a boot." She tells you about the ship, and about a song against bad weather, and about a soup that one could stand a spoon in.
-      The lamp burns down. When you go ashore, both shoes are hanging from the mast again, mended. One can see the stitches from the quay.
-      -> effects: people: [id: sigrun, bond: 6], flags: [ho_d_good_q_cargo_done]
-  * Show her how you would have sewn it
-    then: You show her. It doesn't go any better. Now there are two kinds of terrible stitches in the left shoe, and a sailmaker who is walking past has to hold on to the rail.
-      "Let me," he says, and puts out his hand. "Don't you DARE," says Sigrun. She hangs the shoe back on the mast. "It's exactly as it should be."
-      -> effects: people: [id: sigrun, bond: 6], flags: [ho_d_good_q_cargo_done]
-
-======================================================================
-SCENE ho_d_bad_q_eye: Half a Field
-label: Arnkel is counting little heaps of grain, k: talk, at: pasture, who: arnkel, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_eye], not_flags: [ho_d_bad_q_eye_done], min_age: 18, after: ho_q_eye: 5, warm: 1, start: a
-People: id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay; id: kolbein, name: Kolbein One-Eye, gender: man, age: 63, role: Old steersman
-
-[step a] pic: p1_4, day: True
-Arnkel has laid out the grain he has left in little heaps along the wall. You walk beside him as he points to the strip of ground each heap will sow. The heaps run out well before the wall does.
-"Kolbein brought me the corn he could spare," he says. "Fluffy brought me a worm. It was a good one."
-He draws a line across the bare earth with his heel. "How much of this side can you find seed for?"
-  * Buy him seed for the whole strip   (mark: 1, th: home)
-    then: "All of it," you say. You carry sacks up from the harbour until your back feels like a plank. Arnkel lets the first handful run through his fingers. "That's better than what I HAD," he says. He sounds almost offended.
-      You sow until it gets dark. Behind you comes Fluffy, very slowly. Not one hen in the whole of Alder Bay dares to go past her. She looks down at the grain. She looks at you. She steps over it.
-      -> effects: silver: -6, log: You bought new seed for Arnkel, and Fluffy kept the other hens away from it., people: [id: arnkel, bond: 11], flags: [ho_d_bad_q_eye_done], drop: [ho_bad_q_eye], qend: ho_q_eye_done, xp: 15
-  * Say that a smaller field is less work, too   (mark: -1, th: home)
-    then: "That's true," says Arnkel. He really thinks about it. That's the worst thing about Arnkel. "I can sit on the wall, then. And look at it."
-      He sits down and looks at the bare earth. A pine cone falls out of the sky and hits him on the head. "I think I'll keep fewer sheep this winter," he says after a while. "They eat as well."
-      -> effects: people: [id: arnkel, bond: -4], flags: [ho_d_bad_q_eye_done]
-
-======================================================================
-SCENE ho_d_good_q_eye: The Part He Used to Leave Out
-label: Kolbein is telling the story of his eye again, k: talk, at: hall, who: kolbein, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_eye], not_flags: [ho_d_good_q_eye_done], min_age: 18, after: ho_q_eye: 7, start: a
-People: id: kolbein, name: Kolbein One-Eye, gender: man, age: 63, role: Old steersman
-
-[step a] pic: p2_1, day: False
-You hear Kolbein telling the story of his eye. When he gets to the eggs he starts to say something about a monster. A black head rises slowly above the table.
-"I took every last egg," he says. "Then I laughed at her. That's the part I used to leave out."
-Someone asks how big the hen was. Kolbein looks down at Fluffy. She stretches up on her toes. He holds his hand a little higher still.
-  * Swear that she was exactly that big
-    then: "I was there," you say. "Bigger, if anything." Fluffy walks down the whole length of the table, slowly, so that everybody has time to see it. She stops in front of you and sits down in your bowl. When she gets up, there is a black egg in it.
-      "That's an HONOUR," whispers Kolbein. "Don't eat it while she's looking."
-      -> effects: food: 1, people: [id: kolbein, bond: 4], flags: [ho_d_good_q_eye_done]
-  * Ask Fluffy to tell her side of it
-    then: It becomes quiet in the hall. Fluffy takes a deep breath. It's a long story, with a sad part in the middle, and nobody understands a word of it.
-      When she has finished, Kolbein is the first to get up and clap. "That's just how it was," he says, and wipes his eye. "She tells it better."
-      -> effects: people: [id: kolbein, bond: 6], flags: [ho_d_good_q_eye_done]
-
-======================================================================
-SCENE ho_d_bad_q_dice: The Little Boat
-label: Thyra needs somebody with butter, k: talk, at: hall, who: thyra, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_dice], not_flags: [ho_d_bad_q_dice_done], min_age: 18, after: ho_q_dice: 5, start: a
-People: id: thyra, name: Thyra Loudlaugh, gender: woman, age: 47, role: Plays dice, and wins; id: stig, name: Stig, gender: man, age: 22, role: A stranger who always wins
-
-[step a] pic: p2_1, day: False
-Thyra is trying to get her husband's ring off. Her knuckle has swollen, and you have to fetch her a little butter.
-"Stig sailed without coming back," she says. "I wanted to show him this."
-Inside the ring somebody has scratched a crooked little boat. "His father let him do it. I thought if he saw I'd worn it all these years, he might stay long enough to hear the rest."
-She works the ring back over the sore knuckle.
-  * Row after Stig, and tell him that there was more   (mark: 1, th: people)
-    then: Stig has got no further than the next bay. He is sitting on the pier with his new boots in his hands, waiting for wind. "There was more," you say. "She was going to tell you, and I cut her off." He looks at the blisters on your hands. Then he gets into the boat.
-      Thyra puts the ring in his palm before anybody has said good evening. His thumb finds the crooked little boat. "It was meant to be a whale," says Stig. She laughs so loudly that the lamps swing. It's the first time in days.
-      -> effects: hp: -1, log: You rowed after Stig and brought him back to Thyra, so that he could hear the rest., people: [id: thyra, bond: 14], flags: [ho_d_bad_q_dice_done], drop: [ho_bad_q_dice], qend: ho_q_dice_done, xp: 15
-  * Say that he would have left anyway   (mark: -1, th: people)
-    then: "Maybe," says Thyra. She sits down at her table and throws the dice. Two sixes. She throws again. Two sixes. People get up from their benches and come closer. They're waiting for the laugh that can be heard all the way to the harbour.
-      It doesn't come. "Somebody else can have a go," says Thyra.
-      -> effects: people: [id: thyra, bond: -5], flags: [ho_d_bad_q_dice_done]
-
-======================================================================
-SCENE ho_d_good_q_dice: A Short Leg
-label: Thyra and Stig have lost something under a bench, k: talk, at: hall, who: thyra, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_dice], not_flags: [ho_d_good_q_dice_done], min_age: 18, after: ho_q_dice: 7, start: a
-People: id: thyra, name: Thyra Loudlaugh, gender: woman, age: 47, role: Plays dice, and wins; id: stig, name: Stig, gender: man, age: 22, role: A stranger who always wins
-
-[step a] pic: p2_1, day: False
-Thyra and Stig are on their hands and knees under the bench. You bend down to ask what they've lost.
-"His father had a way of fixing a short leg," says Thyra. "Stig says he used a bit of leather. I say he used whatever was nearest."
-Stig pulls out a folded strip of leather and grins. Then he unfolds it. It has five little fingers.
-"I wondered where my other glove went," he says. Thyra's laugh brings the cook running.
-  * Sit down, and see which of them is right
-    then: You sit down. The bench tips. You, and it, and two cups of ale go over backwards. "It was the leather," says Thyra from the floor. "It WAS the leather," says Stig.
-      They have exactly the same laugh, although they aren't related at all. The cook says that when everybody has finished, there is a broom.
-      -> effects: people: [id: thyra, bond: 5], flags: [ho_d_good_q_dice_done]
-  * Fold up the little glove, and give it to Thyra
-    then: She smooths it out on her knee. It's no bigger than a birch leaf. "You had lost it," she says to Stig. "You cried for two days. He told you that a fox had borrowed it." "I left porridge out for that fox," says Stig. "All winter."
-      "I know," says Thyra. "Your father ate it." It takes a long time before either of them can say anything sensible again.
-      -> effects: people: [id: thyra, bond: 6], flags: [ho_d_good_q_dice_done]
-
-======================================================================
-SCENE ho_d_bad_q_poem: The Ewe in the Front Row
-label: Bodvar is going to read a new poem, k: talk, at: hall, who: bodvar, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_poem], not_flags: [ho_d_bad_q_poem_done], min_age: 18, after: ho_q_poem: 5, start: a
-People: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, role: A berserker who makes woollen socks; id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.
-
-[step a] pic: p2_1, day: False
-Aslak asks you to move along the bench. Bodvar has brought another poem, and he wants a face he knows in front of him.
-You get up. From the door you see him settle a very old ewe in your place. He has made little woollen bags for her feet so she won't slip on the boards.
-"She was there when I found the lamb," he tells Aslak. "I know what she'll do if she's frightened."
-  * Stay by the door, and listen to every word   (mark: 1, th: people)
-    then: It's about somebody who comes home. Halfway through, he loses his place. The bark shakes. It becomes quiet in that dangerous way, and somebody draws breath to laugh. "Take your time," you say from the door. You say it as if there was all the time in the world.
-      He takes it. He reads it to the end. Afterwards the old ewe is led out past you in her woollen bags. She stops and eats a bit of your sleeve. "She doesn't do that with just anybody," says Bodvar. He clears his throat. "There's room on that bench for two."
-      -> effects: log: You stood by the door while Bodvar read, and he made room for you on the bench again., people: [id: bodvar, bond: 13], flags: [ho_d_bad_q_poem_done], drop: [ho_bad_q_poem], qend: ho_q_poem_done, xp: 15
-  * Go home. You have been replaced by a sheep   (mark: -1, th: people)
-    then: You shut the door a bit harder than you had to. Through the wall you hear the deep voice begin, and stop, and begin again. Then somebody laughs, warmly, and then the whole hall does. It must have been a good line.
-      You stand out in the yard and wait for one more. When you come home, the soup has gone cold.
-      -> effects: people: [id: bodvar, bond: -4], flags: [ho_d_bad_q_poem_done]
-
-======================================================================
-SCENE ho_d_good_q_poem: Thirty Voices
-label: Bodvar wants you to stand up in the hall, k: talk, at: hall, who: bodvar, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_poem], not_flags: [ho_d_good_q_poem_done], min_age: 18, after: ho_q_poem: 7, start: a
-People: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, role: A berserker who makes woollen socks
-
-[step a] pic: p2_1, day: False
-Bodvar pulls you up in front of the whole hall. "You helped me get through the first line," he says. "Now say the last one. I want you to hear something."
-You say the words about the lamb going to sleep. From the benches, a little behind you, come thirty voices saying them too. Bodvar has to sit down.
-"How many pieces of bark did you give out?" you ask him.
-He shakes his head. "They learned it by ear."
-  * Ask him for a new one
-    then: "There is one about YOU," says Bodvar. He goes red right up to the ears of the bear. "It isn't finished. I can't find anything that rhymes." Thirty people begin to help him. It takes the whole evening.
-      The best they can come up with is "stew". He writes it down with great care.
-      -> effects: people: [id: bodvar, bond: 5], flags: [ho_d_good_q_poem_done]
-  * Sit down beside him, and say nothing
-    then: The bench bends under the two of you. He gets out his wool, and you hold the yarn. Behind you they have started again from the beginning, softly, because there is somebody by the door who hasn't heard it.
-      "It was so small," says Bodvar to himself. He nods at every line.
-      -> effects: people: [id: bodvar, bond: 6], flags: [ho_d_good_q_poem_done]
-
-======================================================================
-SCENE ho_d_bad_q_string: Ten Small Fingers
-label: Somebody has been digging in the mound, k: talk, at: mound, who: geir, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_string], not_flags: [ho_d_bad_q_string_done], min_age: 18, after: ho_q_string: 5, start: a
-People: id: geir, name: Geir Gravespade, gender: man, age: 42, role: Digs graves and talks to the ones in them; id: svala, name: Svala Stringfinger, gender: woman, age: 25, role: Plays the fiddle too fast
-
-[step a] pic: p7_2, day: True
-Geir is on his knees, fitting pieces of turf back over a hole in the mound. Someone has dug down as far as the stones. A thin sound comes up between them every time he presses down.
-"They knew just where to dig," he says. "She still gives Svala her lesson. I can hear her counting. Then she sits up all night listening for spades."
-He lifts a piece of turf. Under it you find the prints of ten small fingers pushing up.
-  * Help him close the hole, and keep watch tonight   (mark: 1, th: home)
-    then: Geir looks at you for a while. Then he hands you the other spade. You carry stones, and you lay the turf so that nobody can see where it has been. You take away everything that shows the way up here. When it gets dark, two men come along the path with a lantern.
-      You get up, quite slowly, with earth in your hair and the spade over your shoulder, and wish them good evening. They run so fast that they forget the lantern. Under the turf somebody plucks a string, twice. "She says that you have a good voice for it," says Geir.
-      -> effects: log: You closed the harp player's grave again, and frightened away the ones who came to dig., people: [id: geir, bond: 11; id: svala, bond: 4], flags: [ho_d_bad_q_string_done], drop: [ho_bad_q_string], qend: ho_q_string_done, xp: 15
-  * Say that it is only a grave   (mark: -1, th: people)
-    then: "Yes," says Geir. "Most of my friends live in one." He presses the turf down with both hands and leaves them lying there, as one does with somebody who can't sleep.
-      "You can go," he says. "One, two, three, four," counts a thin voice under the ground. The whole way home you notice that you're walking in time with it.
-      -> effects: people: [id: geir, bond: -5], flags: [ho_d_bad_q_string_done]
-
-======================================================================
-SCENE ho_d_good_q_string: He Says That He Can Keep Up
-label: Svala is running down the mound towards you, k: talk, at: mound, who: svala, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_string], not_flags: [ho_d_good_q_string_done], min_age: 18, after: ho_q_string: 7, start: a
-People: id: svala, name: Svala Stringfinger, gender: woman, age: 25, role: Plays the fiddle too fast
-
-[step a] pic: p7_2, day: True
-Svala comes racing down the mound to fetch you. "You asked who she was waiting for. Come and see what he can do!"
-Up on the grass two pale feet are going so fast you can hardly see them. The man from the other grave has tucked his long coat into his belt. His partner plays faster and faster on the harp.
-Svala puts the fiddle under her chin. "He says he can keep up with me." She grins. "Hold my cloak."
-  * Hold her cloak, and count for them
-    then: "One, two, three, four!" you call. Soon one can't see the feet at all. Then the harp gives up. She sits there with both hands on her knees and laughs without a sound. Svala goes on for four notes more.
-      "I WON!" she pants. The man of mist bows to her, so deeply that his head falls off. He picks it up. He seems to be used to it.
-      -> effects: people: [id: svala, bond: 5], flags: [ho_d_good_q_string_done]
-  * Throw off your own cloak, too, and dance
-    then: You last longer than you had thought. It still isn't very long. A cold hand catches you before you roll down the whole mound, and puts you back on your feet, and off you go again.
-      In the morning there is a ring in the grass, worn right down to the earth. Three pairs of feet have made it. Only one of them had shoes on.
-      -> effects: people: [id: svala, bond: 6], flags: [ho_d_good_q_string_done]
-
-======================================================================
-SCENE ho_d_bad_q_scare: A Really Dreadful Stitch
-label: Arnkel is pulling at the scarecrow's sleeve, k: talk, at: pasture, who: arnkel, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_scare], not_flags: [ho_d_bad_q_scare_done], min_age: 18, after: ho_q_scare: 5, start: a
-People: id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay
-
-[step a] pic: p1_4, day: True
-There is a neatly mended sleeve on the scarecrow. Arnkel keeps pulling it down over the straw wrist. Every time he turns away, it rolls itself up.
-"That's a piece of my shirt," he tells you. "The bit that's gone had a crooked blue seam. It was the first thing Father ever showed me how to sew. He wore it like that for years."
-He hands you a needle threaded with blue wool. "Can you make a really dreadful stitch?"
-  * Make the most dreadful stitch that you have in you   (mark: 1, th: home)
-    then: You do your best. That is to say, your worst. The needle goes in where it should have come out, and you sew your own sleeve on to the scarecrow's. It takes a while before you notice. Arnkel has got the giggles. "EXACTLY like that," he says. "He sewed himself to a cow once."
-      When you have been cut loose, the scarecrow lifts its arm. It turns its wrist, and looks at the crooked blue line for a long time. The sleeve stays down.
-      -> effects: log: You mended the scarecrow's sleeve as badly as you could, and that was the right way., people: [id: arnkel, bond: 12], flags: [ho_d_bad_q_scare_done], drop: [ho_bad_q_scare], qend: ho_q_scare_done, xp: 15
-  * Say that a shirt is only a shirt   (mark: -1, th: people)
-    then: "I suppose so," says Arnkel. He takes the needle back and puts it in his hat. He holds the sleeve down with one hand until you have gone past.
-      When you look back from the gate, it has started to rain, on that one field and nowhere else. The scarecrow is standing with its back to you. You are quite sure that it was looking the other way before.
-      -> effects: people: [id: arnkel, bond: -4], flags: [ho_d_bad_q_scare_done]
+[step a] pic: p1_2, day: True
+Jorunn is winding blue wool round a woman's hands. Every few turns the woman stops to feel the bare place on her finger.
+"She lent me her wedding ring to measure the width of a band," Jorunn tells you. "The crow took it off my knee. Now she won't let me pay for it."
+She bites through the wool and looks up at you. "Frida says you saw the ring in the tree. Can you tell us where it went?"
+  * Tell them the truth, and pay for it   (mark: 1, th: word)
+    then: You tell them. You tell all of it, and it isn't pleasant to hear yourself say it. The woman listens, with her bare finger in her other hand.
+      "Then you know where it is," she says. You do. It costs you five pieces of silver and most of the day to get hold of it, but before supper the ring is back on her finger. She doesn't thank you. Jorunn does. She gives you a bit of blue wool. "For the next time you feel like leaving something out," she says. "Tie it round your tongue."
+      -> effects: silver: -5, log: You told the truth about the ring in the crow's nest, and got it back for the woman who had lost it., people: [id: jorunn, bond: 8], flags: [ho_d_bad_q_shuttle_done], drop: [ho_bad_q_shuttle], qend: ho_q_shuttle_done, xp: 15
+  * Say that you only saw the shuttle   (mark: -1, th: word)
+    then: "I only saw the shuttle," you say. The woman nods, and looks down into the well. On its roof sits the Jarl of the Birches with his head on one side. "Only the shuttle," he says, in your voice. He is enjoying it. "Only the shuttle. Only the shuttle."
+      Jorunn has stopped winding. She looks at the crow, and then at you. "That's odd," she says. "He never says anything that he hasn't heard."
+      -> effects: people: [id: jorunn, bond: -4; id: frida, bond: -3], flags: [ho_d_bad_q_shuttle_done]
 
 === END OF FILE hearth-scenes-36.txt

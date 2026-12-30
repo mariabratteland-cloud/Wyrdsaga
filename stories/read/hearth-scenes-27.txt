@@ -1,206 +1,195 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 27 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 27 of 43
 
 ======================================================================
-SCENE ho_f1_dwarf: The Unfinished Ring
-repeat: False, adult: False, where: [village], label: Ask Bergny about the lump of silver in the chest, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_dwarf_done], min_age: 18, folk: [Dwarf], day: 2, start: a
+SCENE ho_tl_white: One White Hair
+label: Toste has been far too quiet all morning, k: talk, at: home, who: toste, repeat: False, adult: True, where: [village], time: [midday], needs: flags: [ho_married; ho_spouse_toste; ho_true_love], not_flags: [ho_tl_white_done], min_age: 18, wed: 3, start: hair
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.
+
+[step hair] pic: p1_1, day: True
+It is Toste who finds it. You have been married for years now. You are sitting on the step in the sun, and he is combing your hair, very badly, while he tells you a story about an eel. Suddenly he stops in the middle of the eel.
+"What is it?" you ask.
+"Nothing," says Toste. But he does not go on. When you turn around, he is holding one single hair up to the light. It is long and thin, and completely white. It was in your comb.
+"But that cannot be," you say. The wind with the gold in it came for both of you. You do not grow older, any more than he does. "No," says Toste. "It cannot." He smiles at you, but his face has lost all its colour. Then he remembers that he has to look at something in the storehouse, and he is gone for the whole morning.
+When he comes in for food, you drop the spoon. His hair is white. His beard is white. He is walking bent over, with a stick, and there is a small cloud of dust around him. "Good day, my dear," he says in a shaky voice. "Oh, my back." Your aunt looks at him. Then she looks at the flour barrel. "That was for the bread," she says.
+  * Laugh until you have to hold on to the table
+    then: You laugh until you cannot breathe, and Toste looks very pleased. He limps around the table, sits down with a groan, and asks if anybody has seen his teeth. For each step that he takes, he leaves a white cloud behind him. The goat sneezes.
+      "If you are going to be old, then I want to be old, too," he says. "It is only fair." He is laughing. But when he puts down his stick, you see that his hand is not quite steady.
+      -> effects: xp: 10, people: [id: toste, bond: 12], next: flour
+  * Take the wet cloth and gently wash his face
+    then: You do not say anything. You dip the cloth in warm water and wash away the flour, first from his forehead, then from his cheeks. Under it he is just as he always is. Just as he was on your wedding day. Exactly.
+      He takes hold of your wrist and presses the wet cloth against his cheek. "I wanted to see how it felt," he says. "To look as if I was coming with you." Your aunt takes the bread and goes out, and shuts the door behind her.
+      -> effects: xp: 10, people: [id: toste, bond: 16], next: flour
+  * Ask him what he was really doing in the storehouse all morning
+    then: He draws lines in the flour on the table. "First I was looking for something to do," he says. "Then I sat on a barrel. I sat there for quite a long time." He makes a small face in the flour, with a crooked nose. "I thought that it had stopped working. That I had done it wrong, somehow. And then I thought that if I went in as I was, you would see that I had been crying. So I put some flour on."
+      He looks up. There are two clean stripes down his white cheeks. He has not noticed them himself.
+      -> effects: xp: 15, people: [id: toste, bond: 16], next: flour
+  + extra choice: Bow to him, and ask if his grandson is at home   (same result as choice 1)
+    then: "My grandson?" says the old man with the flour in his beard. "Tall," you say. "Fair. Crooked nose. I'm married to him." "Ah, HIM," croaks Toste. "A handsome fellow. He's in the storehouse, thinking." "What is he thinking about?" you ask.
+      The old man leans on his stick. A little flour trickles down. "That he's an idiot," he says, and it is almost his own voice. You go over to him and blow, very gently, on one eyebrow. A cloud rises. Behind it there is an eye, and it is much too bright. "Tell him that supper is ready," you say. "And that I like him with or without flour."
+  + extra choice: Say that you got a fright, too, when you saw that hair   (same result as choice 2)
+    then: "Did you?" says Toste. The shaky voice has gone. He is just standing there, white from top to toe. "I have been sitting on the step since this morning, feeling my own knees," you say. "I thought that it had stopped." You laugh a little, but it does not come out right.
+      He puts down the stick. He comes over to you and wraps his arms around you, and then there are two of you who are white. "I thought that I had to be the one who was brave," he says into your hair. "We can take turns," you say. Your aunt has saved what she could of the flour. "There will be small loaves," says Bergny and shuts the door behind her.
+
+[step flour] pic: p1_1, day: False, fx: fire
+In the evening the two of you are sitting by the fire. Toste has washed, but he still has flour in his ears. The white hair is lying on the table between you, and neither of you likes it.
+"I was so sure," he says. "I felt it, when the wind came. I thought: now I will never have to stand there again and look just the same, while somebody that I love does not." He swallows. "If I was wrong, I will stay all the same. I have thought it through. I want to see every one of them. I will hold the stick for you."
+Then your aunt comes in with the milk. She sees the hair and picks it up. She holds it close to her eyes, and then she smells it.
+"Who has been combing the goat with the good comb?" asks Bergny.
+It becomes very quiet. Slowly, from the bottom of his neck and all the way up to his hair, Toste turns red. "She was invited, too," he says in a small voice. "I thought that she ought to look nice for the feast."
+  * Pull him close, and tell him that the wind has kept its word
+    then: "It is a goat hair," you say. "You have been crying over the goat since breakfast." You pull him close, and you can feel his whole body let go. He is laughing and crying at the same time, and it sounds like a ship that is leaving the harbour.
+      "True love," says Toste, when he has got his voice back. "And one goat." He takes your face in his hands and kisses you, slowly and carefully, as if he had all the time in the world. He has. So have you. The next day he makes a small wooden box with a lid in the shape of a goat, and he puts the hair inside. "To remind me," he says.
+      -> effects: people: [id: toste, bond: 24], flags: [ho_tl_white_done; ho_tl_box], romance: toste
+  * Give him the knife, and cut a mark in the doorpost for each of you
+    then: You stand with your backs against the doorpost, first you and then him, as one does with children. You cut a line for each of you. "What is it for?" asks Toste. "Every year on this day, we do it again," you say. "Then we can see it with our own eyes. If both of the lines stay where they are, you are not allowed to be afraid any more."
+      He strokes the two lines with his thumb. "Mine has always been in the same place," he says. "It was a lonely sort of line." He has to go out and look at the stars for a while. When he comes in again, he has a new song in his head. It begins with two marks on a doorpost, and nobody in it goes anywhere.
+      -> effects: xp: 15, people: [id: toste, bond: 24], flags: [ho_tl_white_done; ho_tl_marks]
+  * Say that you want a new comb
+    then: He stares at you. You think about the eel, and the step in the sun, and all the times he has combed your hair this summer. "Every day?" you ask. "First her, and then me?" Toste does not answer. He does not have to.
+      Then he begins to laugh, with tears still on his cheeks, the big, thick, crooked laugh that you fell in love with, and you cannot help it, you laugh too, until your aunt goes to bed in protest. You get a new comb the next morning. He has made it himself. The goat gets to keep the old one, and the white hair gets a small wooden box of its own.
+      -> effects: people: [id: toste, bond: 20], flags: [ho_tl_white_done; ho_tl_box]
+  + extra choice: Go out and apologise to the goat   (same result as choice 3)
+    then: "To HER?" says Toste. "We have been sitting here all day being sad about her hair," you say. "She must have wondered." So you go, both of you, with a lamp. She is lying in the straw, combed and shining, with a flower behind one horn. She looks like somebody who has been invited to something.
+      "You look very nice," says Toste to her, with a thick voice. Then he starts to laugh, and there is no end to it, he has to sit down in the straw and hold on to a horn. You laugh too, until the whole long day runs out of you both. She gets the comb. You get a new one. And the white hair gets a box with a goat on it.
+  + extra choice: Take his hand, and say that he would never have had to stand there alone   (same result as choice 2)
+    then: "If it had been true," you say, "then you'd have held my stick. And I would have held your hand. I would have been old and cross, and you would have been the handsomest man at the table, and I would have been so proud." He looks at you as if you were saying it in a language that he has been trying to learn for several hundred years.
+      "You are not even ANGRY," says Toste. "About the comb?" you ask. "I'm FURIOUS about the comb," you say. Then he laughs at last, big and crooked. Later you stand with your backs against the doorpost, and cut two lines with the knife. "Next year we will check," you say. He strokes them with his thumb. "Two," says Toste. "It has always been one."
+
+======================================================================
+SCENE ho_true_love: It Was Not the Weather
+label: Toste is not in bed, k: talk, who: toste, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_true_love; ho_wind_declined], min_age: 18, start: wake
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.
+
+[step wake] pic: p1_2, day: False, fx: swirl
+You wake up in the middle of the night, and the bed beside you is empty. The door is standing open. Toste is sitting on the step in his shirt, with a blanket around his shoulders. He is turning his ring around and around on his finger.
+"I have wanted to give you something ever since we were married," he says, without turning his head. "I have never dared."
+You sit down beside him, and he lifts the blanket so that you can get under it. Then he takes your hand, the one with the ring on, and shuts his eyes.
+A wind comes over the hill. It is warm, although it is the middle of the night, and it smells of grass and honey. There is something in it that glitters: thousands of small golden grains, like sun on frost. It goes around the two of you, around and around, and nobody else, until your hair is flying. It goes right through you, from the ring and down to the soles of your feet, like the first mouthful of hot soup after a whole day in the snow. And something in you that has been running since the day you were born, quietly, like water under ice, becomes still.
+Then the night is dark again. "That," says Toste, "was not the weather."
+(alt)
+  1:
+    flag: ho_glitter
+    text: You wake up in the middle of the night, and the bed beside you is empty. The door is standing open. Toste is sitting on the step in his shirt, with a blanket around his shoulders. He is turning his ring around and around on his finger.
+      "It was not the weather," he says, without turning his head.
+      You sit down beside him, and he lifts the blanket so that you can get under it. It is quite still outside. There is no wind at all now, and no gold.
+      "I have walked through all the weather there is," says Toste. "I have been rained on by fish, once. But that wind on our wedding day, when I gave you the ring, and when you stood so close to me, that was not weather. There is nobody who sells it, and nobody who can call on it." He looks at you quickly, and then he looks at his feet. "They all thought that it was so pretty," he says. "Frost in the sun. And you looked so happy that I did not know how to say it."
+    choices:
+      1:
+        t: Say that you felt it too, all the way down to your feet
+        k: talk
+        win:
+          text: "Something became still," you say. "In here." You put his hand where you mean. "As if something had been running all my life, and now it has sat down."
+            Toste nods. He nods several times, and he has to dry his nose on the blanket. "Yes," he says. "That is just how it was for me. But I was alone in a field, and it was a very long time ago, and there was nobody there to hold on to."
+          effects: xp: 10, people: [id: toste, bond: 8]
+          next: told
+      2:
+        t: Ask him straight out what it was
+        k: talk
+        win:
+          text: "I do not know how it works," he says slowly. "I only know what I was told. And I know that I ought to have said it before, and not after. I am good at songs. I am not so good at saying things in the right order." He moves closer under the blanket.
+          effects: xp: 10, people: [id: toste, bond: 6]
+          next: told
+  * Ask him what it was
+    then: He does not answer at once. A dog is barking down by the harbour. "I do not know how it works," he says slowly. "I only know what I was told."
+      -> next: told
+  + extra choice: Lean against him, and say that he can take as long as he needs   (same result as choice 1)
+    then: "As long as I need," says Toste. He laughs, a little crookedly. "You don't know what you are saying. That is just it." He pulls the blanket around you both. Somewhere down by the harbour a dog barks, and then stops. He breathes in, and out, and in. You can feel his heart against your arm.
+      "I have sung about it," he says at last, "in front of kings and in front of cows. It is quite easy as long as it is about somebody else." He turns the ring around once more. Then he turns to you, and lets go of it. "I will tell you what I was told," he says.
+
+[step told] pic: p1_2, day: False
+"You know how it is with me," says Toste. "I do not grow older. I do not know why, and I have stopped asking. But once, in the east, I met a very old woman who was minding geese. She looked at me for a long time, and then she said: 'What you have got cannot be stolen, and it cannot be bought. But it can be shared. One time, with one person. And only if you love that person more than you love the road.'
+"I asked her what it was called. 'It has an old name,' she said. 'People use it for everything now, for honey cakes and for handsome horses. It is called true love.'" He laughs a little. "I thought that she was drunk."
+He takes both your hands. His own are shaking. "I have loved the road more than anybody I ever met," he says. "Until you. I wished that you should not have to leave before me. I wished it so hard that I got a headache. And then the wind came.
+"You will not grow older now. Not one day, for as long as I do not. But it is not a chain. If you do not want it, you only have to say so, and it will be gone before the sun comes up, and I will love you just as much and count every one of your grey hairs. I am asking you now. Do you want to have all of it, together with me?"
+  * Say yes, to all the days there are
+    then: "Yes," you say. "All of them. Also the ones with rain."
+      He does not say anything. He puts his forehead against yours, and he breathes out, and it sounds as if he had been holding his breath for several hundred years. High above you, where there is no wind, something glitters for a moment and is gone.
+      You sit there until the sun comes up over the bay. It is the first morning. There is no last one. "Are you hungry?" asks Toste after a while. You are. It turns out that one can live for ever, and still have to have breakfast.
+      -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], romance: toste, log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
+  * Say yes with a kiss
+    then: You take his face between your hands and kiss him, and he understands the answer, because it goes on for a long time. When you let go of him, there is a grain of gold in his beard. It goes out slowly, like a spark.
+      "Was that a yes?" he asks, to be quite sure. "It was a yes," you say. Toste looks out over the dark bay, and the hills, and the road that goes up between them. He has walked on it for longer than anybody can remember. "Then I will not have to sing the sad ones any more," he says. He thinks about it. "Perhaps one. On the longest night of the year."
+      -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], romance: toste, log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
+  * Say yes, and ask him what one does with that much time
+    then: "I have wondered about that, too," says Toste honestly. "I have had a very great deal of it, and I still burn the porridge." You begin to laugh, and he does, too, and you have to hold the blanket over your mouths so as not to wake your aunt.
+      "We can learn all the songs," you say. "We can mend the roof." "Eleven times," says Toste. "We can go and see where the geese fly to." He has stopped shaking. "Is that a yes?" he asks. "It is a yes," you say. "But I am making the porridge." He lies down with his head in your lap, right there on the step, the happiest man in the world. He will be for a very long time.
+      -> effects: xp: 30, people: [id: toste, bond: 25], flags: [ho_true_love], log: The golden wind came, and you said yes to it. Toste has shared his long life with you. It is called true love, and neither of you will ever grow old.
+  * Say that you love him, but that you do not want the gift
+    then: "I love you," you say. "But I want to grow old. I want to have a bad back, and complain about it."
+      Toste is quiet for a moment. Then he nods. "Thank you for telling me," he says. He takes your hand, and a little gold rises from the ring. It goes around the two of you once, and then it goes back and lies down in his own ring, like a cat that has found its place. And in you, something very small begins to run again, like water under ice.
+      "Are you sorry?" you ask.
+      "That I asked you? No." He pulls the blanket around you both. "I should have asked you sooner. It will lie there, if you ever want it. And if you never do, then I will count your grey hairs, and I will give every one of them a name."
+      -> effects: xp: 30, flags: [ho_wind_declined], log: Toste offered to share his long life with you, and you chose to keep your own years. He is still your husband, and he has promised to give your grey hairs names.
+  + extra choice: Say yes, and ask if the goat gets some of it, too   (same result as choice 3)
+    then: Toste opens his mouth. He looks towards the roof. There is a shadow up there, with horns, against the stars. One tiny grain of gold is sitting on the tip of her nose. She sneezes. It goes out. "I THINK not," says Toste. But he does not sound quite sure.
+      You begin to laugh, both of you, with the blanket over your mouths, the way one laughs in a place where one ought to be serious. When it has passed, you still have your hands in his. "Yes," you say. "I want to. All of it. With you, and with whatever THAT is." He leans his forehead against yours. High up there, something glitters, just once. The goat lies down.
+  + extra choice: Say that you are frightened by how big it is, and that you want it all the same   (same result as choice 1)
+    then: "Good," says Toste. "I would have been worried if you hadn't been." He tells you how it is: that one learns to say goodbye, but never to like it. That there are whole years that taste of ash. And then somebody laughs in a doorway, and one is there again. "I can't promise that it is easy," he says. "I can only promise that you won't have to be alone in it."
+      "Nor will you," you say. He has not thought of that. You see it reach him. He has thought about what he was giving you, for all these weeks, and never about what he was getting. "No," says Toste, astonished. "Nor will I." You hold each other until the sun comes up. It is the first morning.
+
+======================================================================
+SCENE ho_f1_hum: Eighty Summers, If You Are Lucky
+repeat: False, adult: False, where: [village], label: Ask Bergny how people will remember your family, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_hum_done], min_age: 18, folk: [Mortal human], day: 2, start: a
 People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
 
 [step a] pic: p1_1
-At the bottom of your aunt's chest lies a lump of silver, wrapped in wool. When you hold it up to the light, you see that it is half a ring. Somebody has twisted three threads together, thinner than hair, and then stopped in the middle.
-"Your father came down from the mountain to sell nails," says Bergny. "He was as high as my chin, and he had the most beautiful hands I have ever seen. He and my sister talked for a whole winter. That was to be her ring." She folds the wool. "Then the mountain fell on the road, and nobody came through. He never finished it."
-The silver is warm in your hand. You can feel how the threads want to go on.
-  * Say aloud that you are a dwarf's child and that you will finish it
-    then: "Say it in the village as well," says Bergny, and she looks proud. "They have wondered about the beard since you were four. Hroar has a good fire. He will complain. Let him."
-      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_dwarf_done; ho_f_open]
-  * Say that you will try, but that nobody needs to know
-    then: "They know," says Bergny. "You repaired the lock on the hall by looking at it." You did not. But it is a good story. "Hroar has a good fire," she says. "He can keep his mouth shut for almost an hour."
-      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_dwarf_done; ho_f_quiet]
-  + extra choice: Ask if that is why you have always wanted to lick stones   (same result as choice 1)
-    then: "You did more than lick them," says Bergny. "You ate the doorstep." She points. There is a bite out of the doorstep. You had always been told that it was the goat. "It was a good doorstep," you say, and you can still remember the taste. "He said the same," says your aunt. "Your father. He could tell where a stone came from by its taste."
-      The silver in your hand is warm. It wants to go on. "Hroar has the hottest fire," says Bergny. "Go there with your head up. He will complain, and then he will be so happy that he can't sleep."
-  + extra choice: Say that you are afraid of ruining the only thing he left   (same result as choice 2)
-    then: "The ONLY thing?" says Bergny. She takes hold of both your hands and turns them over, palms up. They are broad and short, with those strange, fine fingertips. "What do you think these are?" You have to look away for a bit.
-      "He was afraid as well," says your aunt. "He sat right there with that ring for a whole winter, and every evening he said: tomorrow." She folds your fingers around the silver. "Tomorrow didn't come. So do it badly, if you have to. But do it TODAY. Hroar can keep his mouth shut for almost an hour."
+You are helping your aunt to beat the dust out of the blankets when a small wooden horse falls out of one of them. It has three legs.
+"Your grandfather carved that," says Bergny. "He made one for every child in the village. He was no hero. He never killed anything bigger than a hen." She blows the dust off it. "Elves live until they are bored. We get eighty summers, if we are lucky. So we have to choose what to leave behind us."
+She puts the horse in your hand. "He left this. What are you going to leave?" 
+(alt)
+  1:
+    flag: ho_true_love
+    text: You are helping your aunt to beat the dust out of the blankets when a small wooden horse falls out of one of them. It has three legs.
+      "Your grandfather carved that," says Bergny. "He made one for every child in the village. He was no hero. He never killed anything bigger than a hen." She blows the dust off it. "Elves live until they are bored. Most of us get eighty summers, if we are lucky. You may get rather more than that. You still have to choose what to do with them."
+      She puts the horse in your hand. "He left this. What are you going to leave?" 
+  * Say that you want to make something the whole village can use
+    then: "Good," says Bergny. "Not a big stone with your name on it, then. Those only get moss." She thinks about it. "Oddveig sits on a fish barrel all day because there is no bench by the well. She is seventy-nine. I am only mentioning it."
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_hum_done; ho_f_open]
+  * Say that you want one single person to remember you well
+    then: Bergny is quiet for a moment. "That is harder," she says. "You cannot do that with a hammer." Then she smiles. "Although Oddveig sits on a fish barrel all day because there is no bench by the well. You could begin with her."
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_hum_done; ho_f_quiet]
+  + extra choice: Say that you want to leave behind a really good joke   (same result as choice 1)
+    then: "Grandfather did that," says Bergny. "He once told Thorolf that the moon was a cheese. Thorolf was thirty." She smiles down into the blanket. "People still laugh about it, and he has been dead for thirty years. That's not a bad thing to leave." She shakes out the last of the dust.
+      "But you can't SIT on a joke," she adds. "Oddveig is sitting on a fish barrel by the well, because nobody has ever made a bench. She is seventy-nine, and smells of herring all the way up her back."
+  + extra choice: Say that it frightens you that it is so short   (same result as choice 2)
+    then: Your aunt does not say that it will be all right. She sits down on the pile of blankets and pats the place beside her. "Me too," says Bergny. "I was twenty yesterday." You sit there for a while with a three-legged horse between you.
+      "I think that is why we are so good at soup," she says. "The elves say, we will do it next century. We have to do it before supper." She gets up, with a hand on your knee. "There is no bench by the well," says your aunt. "Oddveig sits on a barrel. You could begin there. You've got until supper."
 
 ======================================================================
-SCENE ho_f2_dwarf: What the Silver Wants
-repeat: False, adult: False, where: [village], label: Finish your father's ring in the smithy, k: adv, at: well, who: hroar, time: [morning; midday], needs: flags: [ho_f1_dwarf_done], not_flags: [ho_f2_dwarf_done], min_age: 18, folk: [Dwarf], start: a
-People: id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.
+SCENE ho_f2_hum: A Bench by the Well
+repeat: False, adult: False, where: [village], label: Build the bench by the well, k: adv, at: well, who: oddveig, time: [morning; midday], needs: flags: [ho_f1_hum_done], not_flags: [ho_f2_hum_done], min_age: 18, folk: [Mortal human], start: a
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.
 
 [step a] pic: p1_2, day: True
-The smithy is dark, and the fire is white in the middle. Hroar has sent his son out, closed the door and taken off his cap. "I have never seen dwarf work being made," he whispers. "I shall not breathe."
-You lay the half ring on the anvil. The three threads end in the air. You know what they are now: one for the mountain, one for the sea, and one that your father did not have time to decide about.
-You heat the silver. It begins to shine. You have as long as it takes to say one good sentence, and then it will be too cold to bend.
-  * Let the third thread be yours   (roll: stat: DEX, dc: 12)
-    goes well: You pull out a hair, lay it along the silver and twist. The three threads go round and round, over and under, and close without any mark at all. Even you cannot find the place.
-      Hroar breathes at last. He has tears running into his beard. "It is the smoke," he says. There is no smoke.
-      -> effects: xp: 30, people: [id: hroar, bond: 15; id: bergny, bond: 8], flags: [ho_f2_dwarf_done], gear_add: [Your parents' ring]
-    goes wrong: The silver cools too fast. There is a small, rough place where the threads meet. Your father would have melted it down and started again.
-      Hroar takes the ring and feels the rough spot with his thumb. "Here he stopped, and here you came," he says. "I would not touch that." You put the hammer down.
-      -> effects: xp: 25, people: [id: hroar, bond: 15; id: bergny, bond: 8], flags: [ho_f2_dwarf_done], gear_add: [Your parents' ring]
-  * Ask Hroar to hold the other end
-    then: "ME?" says Hroar, much too loudly. But he takes the tongs, and his big hands become completely still. You twist, and he holds. When it is done, neither of you can say who made it.
-      "My father was a smith, and his father," says Hroar. "None of them ever stood where I stood today." He will tell this story every winter until he dies.
-      -> effects: xp: 30, people: [id: hroar, bond: 20; id: ubbe, bond: 5], flags: [ho_f2_dwarf_done], gear_add: [Your parents' ring]
-  * Leave the ring open, and wear it as it is
-    then: You cool it in water, just as it was. An open ring. "But it is not finished," says Hroar.
-      "No," you say. "He was in the middle of something. I like to see that." At home Bergny holds it for a long time, and then puts it on your finger herself.
-      -> effects: xp: 25, people: [id: bergny, bond: 15; id: hroar, bond: 6], flags: [ho_f2_dwarf_done], gear_add: [Your parents' ring]
-  + extra choice: Ask Hroar what HE thinks that the third thread is   (same result as choice 2)
-    then: Hroar takes off his cap a second time, although he has already taken it off. "Me?" he says. He bends down over the glowing silver, and the light shines in his black beard. "One for the mountain. One for the sea," he mumbles. "The third one must be for the one who sits at home and waits." He goes red. "That's how it is for smiths," he says. "There's always somebody who has kept supper warm."
-      You look at each other. It is right. You twist, and he holds, and his hands do not shake. When it closes, you hear a tiny sound, like a door. "I've made nails all my life," whispers Hroar. "Only nails."
-
-======================================================================
-SCENE ho_f1_lelf: The Light in the Window
-repeat: False, adult: False, where: [village], label: Ask Bergny why she always closes the shutter at dusk, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_lelf_done], min_age: 18, folk: [Light elf], day: 2, start: a
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step a] pic: p1_1
-Every evening, when the sky turns blue, your aunt closes the shutter towards the grove. This evening she forgets. Out between the trees there is a light. It moves slowly from tree to tree, as if it was looking for something.
-"Leave it," says Bergny sharply. Then she sighs and sits down. "One summer night my sister followed that light. He was so beautiful that the cows stopped chewing. In the morning she came home with dew in her hair, and in the spring you came." She takes your hand. "I have closed that shutter for as long as you have lived. I was afraid that he would want you back."
-Out in the grove the light has stopped. It is standing completely still. It is waiting.
-  * Open the shutter wide and let your own light answer
-    then: You hold up your hands in the window. They shine, faintly, like snow in the moonlight. Out there the light jumps, as if somebody had laughed.
-      "Well," says Bergny. "Now the neighbours have seen it too." She does not close the shutter. "Go, then. In the evening. But eat first."
-      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_lelf_done; ho_f_open]
-  * Close the shutter, and tell her that you are not going anywhere
-    then: You close it yourself. Bergny holds on to your sleeve for a while, as if you were four years old. "I know that you are not," she says. Then she sniffs. "But you should say good evening to your father. Anything else would be rude. Go down there some evening. And eat first."
-      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_lelf_done; ho_f_quiet]
-  + extra choice: Shine back at him: two short ones and a long one   (same result as choice 1)
-    then: You have no idea what it means. But neither does he. The light out there wavers, and then it answers: two short, one long, and a wobbly one at the end. Bergny has come over to the window. "What is he saying?" she whispers. "I think that he is saying hello," you say. "Or 'cow'."
-      You stand there flashing at each other half the evening. All the neighbours can see it. Somebody at the harbour thinks that it is a ship, and flashes back too. "Well," says your aunt when it is finally dark in the grove. "Now you'd better go down there and TALK. That was painful to watch."
-  + extra choice: Ask her if she is afraid that you will follow it   (same result as choice 2)
-    then: "Yes," says Bergny. Just like that. She, who is never afraid of anything, stands there with her hand on the shutter, and her knuckles are white. "Every single evening. Ever since you were born. I count you when you come in, did you know that? One."
-      You put your hand over hers. You close the shutter together, and the light out there turns into a thin line, and then nothing. "You can go on counting," you say. "I'm going to be there." She sniffs, twice. "You still have to go and say good evening to him," says your aunt. "He has been standing there for so long. He must be frozen."
-
-======================================================================
-SCENE ho_f2_lelf: Good Evening, Father
-repeat: False, adult: False, where: [village], label: Follow the light in the grove, k: adv, at: grove, time: [evening], needs: flags: [ho_f1_lelf_done], not_flags: [ho_f2_lelf_done], min_age: 18, folk: [Light elf], start: a
-People: id: elffather, name: Lysander, gender: man, age: ancient, role: Your father, one of the light elves
-
-[step a] pic: p2_2, day: False
-The light goes out as you come closer, and a man is standing there. He looks no older than you. He is so beautiful that it almost hurts. He is holding a small, badly made woollen sock.
-"You dropped it out of the cradle," says your father. "I have been meaning to give it back." He looks at his feet. "Time runs differently with us. I thought that it was last week."
-He has never been this close before. Behind him you can see something like a door made of morning. "It does not hurt anywhere in there," he says. "Nobody is ill, and nobody gets old. You could come home." 
-  * Tell him that you already have a home, and that he may visit it
-    then: He turns the word over, like a strange coin. "Visit," he says. "What does one bring?"
-      Two evenings later there is a knock on the door. Your father is standing there with a dandelion. Bergny looks at him for a very long time. "You are late," she says. "Wipe your feet." He has never eaten soup before. He has three bowls.
-      -> effects: xp: 30, people: [id: bergny, bond: 12], flags: [ho_f2_lelf_done], gear_add: [One very small sock]
-  * Ask him why he never came to the door   (roll: stat: CHA, dc: 12)
-    goes well: "There was iron over it," he says. "And a woman with a broom." It is quiet. "And I was afraid," says the elf. "I did not know that we could be."
-      You stand together until the stars come out. He does not say sorry well, but he says it. When you come home, Bergny has taken down the old iron sickle over the door. She says that it was rusty.
-      -> effects: xp: 30, people: [id: bergny, bond: 10], flags: [ho_f2_lelf_done], gear_add: [One very small sock]
-    goes wrong: "Time runs differently," he says again, and he looks away. You ask once more. His light flickers. Then he pushes the sock into your hand and is gone.
-      But the next evening he is there again, and the evening after that. He stands a little closer to the house each time. Some people need longer to walk ten steps.
-      -> effects: xp: 20, people: [id: bergny, bond: 8], flags: [ho_f2_lelf_done], gear_add: [One very small sock]
-  * Go through the door with him, only for one look
-    then: It is as beautiful as he said. There is music, and nobody is tired. After what feels like one song, you ask to go home.
-      It has been one night. He has held the door open with his own back the whole time, so that it would not be a hundred years. He is grey with the effort. "That," says Bergny when you tell her, "is the first useful thing I have heard about him."
-      -> effects: xp: 35, hp: -2, people: [id: bergny, bond: 5], flags: [ho_f2_lelf_done], gear_add: [One very small sock]
-  + extra choice: Ask where the other sock is   (same result as choice 1)
-    then: "The other one?" says your father. He looks quite shaken. In all his thousands of years nobody has told him that there are two. "People have two feet," you explain. He looks down at his own. He counts them. "So she was standing there with ONE," he says, and it hurts him so much that his light goes blue.
-      Two evenings later there is a knock on the door. He is standing there with a new sock. He has made it himself, out of moonlight, and it is even worse than the first one. "I am late," he says to Bergny. She looks at the sock for a very long time. "Yes," says your aunt. "Come in. Wipe your feet. BOTH of them."
-
-======================================================================
-SCENE ho_f1_delf: A Key Without a Door
-repeat: False, adult: False, where: [village], label: Ask Bergny about the black key, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_delf_done], min_age: 18, folk: [Dark elf], day: 2, start: a
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step a] pic: p1_1
-You wake in the middle of the night, as you often do, because the dark is when you see best. Your aunt is sitting by the cold hearth. There is a small black key in her lap. It drinks the light around it.
-"I hoped that you would sleep," she says. "Your father came through that wall." She points at the wall, which is quite whole. "He was thin and quiet, and he never took anything from us. But every time somebody in the village missed something, they looked at our house. In the end he left, so that they would stop looking at my sister." She holds out the key. "He said that it opens a door in the forest. A door that only you will see."
-You close your hand around it. It is as cold as well water.
-  * Say that you are tired of being looked at, and that you want the truth out
-    then: "Good," says Bergny. "I have been tired of it for twenty years." She gets up and begins to make porridge, although it is the middle of the night. "If you find anything of ours in there, bring it home. I am missing a ladle."
-      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_delf_done; ho_f_open]
-  * Hide the key, and say nothing to anybody
-    then: "You are like him," says Bergny. You cannot hear whether that is good or bad. She strokes your hair once. "Go when nobody is looking. That should be easy for you. And if you see a ladle in there, it is mine."
-      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_delf_done; ho_f_quiet]
-  + extra choice: Ask if there is a chance that all the missing socks are in there   (same result as choice 1)
-    then: "ALL of them," says Bergny darkly. "I am sure of it." She has forgotten to be sad. "And my ladle. And the good scissors. And the lid of the brown pot, I've been looking for that since before you were born." She has begun to count on her fingers. She needs both hands.
-      The key is lying in your palm, and it drinks the light. "Tell them," says your aunt suddenly. "Tell everybody who your father was. Let them be ashamed of what they thought." She pours porridge into two bowls, although it is the middle of the night. "And then you come home with my LADLE."
-  + extra choice: Say that you have always felt it when people counted their spoons after you   (same result as choice 2)
-    then: Your aunt closes her eyes. "I hoped that you had not noticed," she says. You notice everything. It is what you do. You have seen hands go down to purses since you were five years old. "I smile at them," you say. "It makes it worse," says Bergny. "I know," you say. Then you both have to laugh, in spite of everything.
-      She closes your fingers around the key. "He bowed when he left," she says. "To the whole village. There was nobody up. But he bowed." It is quiet for a while. "Go when it's dark," says your aunt. "And do not be sorry for anything in there. There is nothing in you to be sorry for."
-
-======================================================================
-SCENE ho_f2_delf: Everything That Was Ever Lost
-repeat: False, adult: False, where: [village], label: Look for the door that only you can see, k: adv, at: forest, time: [evening], needs: flags: [ho_f1_delf_done], not_flags: [ho_f2_delf_done], min_age: 18, folk: [Dark elf], start: a
-People: id: delffather, name: Skugge, gender: man, age: ancient, role: Your father, keeper of lost things
-
-[step a] pic: p5_4, day: False
-There is a crack in the rock behind the birches. You must have walked past it a hundred times. The black key turns without a sound.
-Inside, the shelves go up into the dark. On them lie spoons, rings, single mittens, three hundred combs and a wooden leg. Everything has a small label. LOST BY A CHILD, HARVEST. LOST BY A WIDOW, DID NOT DARE TO ASK.
-A thin man is sitting on a stool, writing. His eyes shine like yours. "I never stole," says your father without looking up. "I pick up. People drop things all the time and then they shout thief." Now he looks at you. "I always meant to give it back. But who would open the door to me?" 
-  * Carry it all back to the village together, in the middle of the night   (roll: stat: DEX, dc: 12)
-    goes well: It takes you until dawn. There is a ring on Oddveig's windowsill, a comb on every step, and a wooden leg outside the hall. Nobody sees you.
-      In the morning the whole village is standing in the street with old things in their hands. Nobody shouts thief. Somebody is crying. On your aunt's table lies a ladle, polished until it shines.
-      -> effects: xp: 30, people: [id: oddveig, bond: 10; id: grelod, bond: 8; id: bergny, bond: 10], flags: [ho_f2_delf_done], gear_add: [The black key]
-    goes wrong: You get as far as the well. Then your father drops the wooden leg. Every dog in Alder Bay wakes up, and then every person.
-      You stand there in the torchlight with your arms full of combs. It is quiet. "That is my comb," says Oddveig. She takes it. She looks at the thin man. "Forty years," she says. "You have kept it nicely." It could have gone much worse.
-      -> effects: xp: 25, people: [id: oddveig, bond: 10; id: bergny, bond: 8], flags: [ho_f2_delf_done], gear_add: [The black key]
-  * Ask people to come and fetch their things in daylight
-    then: Grelod is the first who dares, with a spade in her hand. She comes out with her mother's brooch and without the spade. After that there is a queue.
-      Your father stands behind the door and reads from the labels in a voice that hardly carries. When the last one has gone, he looks at the empty shelves, quite lost. "What do I do now?" he asks. "Now you come home and eat," you say.
-      -> effects: xp: 30, people: [id: grelod, bond: 15; id: bergny, bond: 8], flags: [ho_f2_delf_done], gear_add: [The black key]
-  * Take only the ladle, and keep his secret
-    then: He gives you the ladle with both hands. LOST BY A SISTER, WHO KNEW WHERE IT WAS, says the label.
-      Bergny looks at it for a long time. The next night there is a bowl of soup on the step, outside the wall that is quite whole. In the morning the bowl is empty, and washed.
-      -> effects: xp: 25, silver: 6, people: [id: bergny, bond: 15], flags: [ho_f2_delf_done], gear_add: [The black key]
-  + extra choice: Read the labels out loud, one by one, and hear what he remembers   (same result as choice 2)
-    then: "Lost by a boy who was running," you read. "He had been given a kite," says your father. "Lost by an old man. Did not notice." "He was in love," says the thin man on the stool. He remembers every single one of them. He has been sitting in here in the dark, loving a whole village through its mittens.
-      "They have to hear this," you say. The next day the door is standing open. He reads the labels, with his back to the light, and people come, and listen, and cry a bit. When the shelves are empty he looks at you, quite lost. "There is one left," you say, and take his hand. "Come home and eat."
-
-======================================================================
-SCENE ho_f1_jot: The Mitten on the Mountain
-repeat: False, adult: False, where: [village], label: Ask Bergny about the grey mitten on the wall, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_jot_done], min_age: 18, folk: [Jötunn-blooded], day: 2, start: a
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step a] pic: p1_1
-There is a grey blanket nailed to the wall behind your bed. It has always been there, to keep the wind out. Today you see for the first time that it has a thumb.
-"Yes," says Bergny. "It is a mitten. Your father dropped it." She goes on kneading her dough. "My sister was looking for a goat in the mountains. She sat down to rest on a warm stone, and the stone said good day. He was very polite. He carried her down in his hand, because it was raining." She looks at you over her shoulder. "You weighed as much as a calf. I was in bed for two days, and I was not even the one who had you."
-She stops kneading. "He has a brother up here on the hill. He sleeps. People think that he is the hill." 
-  * Laugh so that the roof shakes, and ask to hear everything
-    then: A piece of turf falls into the dough. Bergny picks it out. She tells you everything, until the fire has burned down, and you laugh so loudly that people come out of their houses. It feels good to be as big as you are.
-      "But listen," she says at last. "The sheep up there have been uneasy. I think that your uncle is about to turn over."
-      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_jot_done; ho_f_open]
-  * Make yourself small, and ask her not to tell anybody
-    then: "My dear," says Bergny. "You have to bend down to come in through the door of the barn." She dries her hands, reaches up and holds your face. "You have been trying to be small since you were six. You are not good at it. Go up on the hill and look at your uncle. The sheep have been uneasy. I think that he is about to turn over."
-      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_jot_done; ho_f_quiet]
-  + extra choice: Try on the mitten   (same result as choice 1)
-    then: You can get your whole body into the thumb. "It is a little big," says your voice from inside. "That's what I said about YOU," says Bergny. She sits down on the edge of the bed and laughs until she has to hold on to the wall. You put your head out. It smells of stone and snow and, faintly, of goat.
-      "He said that he would come back for it when he had found the other one," says your aunt and dries her eyes. "He is a tidy man." A cup dances off the shelf. Neither of you has touched it. "That's not you," says Bergny and becomes serious. "That's your uncle. Up on the hill. I think that he is starting to turn over."
-  + extra choice: Say that you have broken four chairs, and that you are tired of saying sorry   (same result as choice 2)
-    then: "Five," says Bergny. "But the fifth one was ugly." She dries the dough off her hands and climbs up on the stool, so that she can look you in the eye. Even then she has to tilt her head back. "I have been building this house around you since you were small," she says. "I raised the lintel twice. At night. So that you should not see it."
-      You look at the door. There are three different colours of wood in it. You have never thought about it. "You are not too big," says your aunt. "The house was too small. That was the house's fault." Then the floor shakes. "And THAT," she says, "is your uncle."
-
-======================================================================
-SCENE ho_f2_jot: The Hill Is Turning Over
-repeat: False, adult: False, where: [village], label: Go up and see why the hill is shaking, k: adv, at: pasture, time: [morning; midday], needs: flags: [ho_f1_jot_done], not_flags: [ho_f2_jot_done], min_age: 18, folk: [Jötunn-blooded], start: a
-People: id: uncle, name: Uncle Berg, gender: man, age: ancient, role: A giant who has slept for three hundred years
-
-[step a] pic: p6_1, day: True
-The ground moves. The sheep run past you with wild eyes. A long crack opens in the grass, and inside it there is an eye as big as a cartwheel. It is brown, and it is very sleepy.
-"Something itches," says the hill.
-If he turns over, half the hill will slide down on Alder Bay. You can see the roofs down there, and the smoke from your aunt's kitchen. "Uncle," you shout, as loudly as you have ever dared to shout. "You are lying on a village!"
-The eye moves slowly, until it finds you. "Oh," says the giant. "You are the little one. You have my brother's ears. How long have I slept? Is there still ice on everything?" 
-  * Climb up and scratch him where it itches   (roll: stat: STR, dc: 12)
-    goes well: It is a birch. It has grown straight into his shoulder. You take hold of it with both arms, put your feet against your uncle, and pull until you see stars. It comes up with a sound like a cork.
-      "Ahhh," says the hill. The whole bay hears it, and thinks that it is thunder. He goes to sleep again before you have reached the ground. In his sleep he moves one hand a little, so that it shelters the sheep from the wind.
-      -> effects: xp: 30, people: [id: bergny, bond: 8], flags: [ho_f2_jot_done], gear_add: [A giant mitten with one owner too few]
-    goes wrong: You pull until you see stars. The birch breaks, and you roll halfway down to the village with half a tree in your arms.
-      "A bit further up," says the hill. You climb up again. The third time you get all of it. When you come home, you are blue all over, and your uncle is snoring in the best of moods.
-      -> effects: xp: 25, hp: -3, people: [id: bergny, bond: 8], flags: [ho_f2_jot_done], gear_add: [A giant mitten with one owner too few]
-  * Sing the lullaby your aunt used to sing for you
-    then: You have a voice that makes cups fall off shelves, so you never sing. Now you sing. The stones hum along. "My brother's child," says the giant, and his eye closes slowly. "Sing louder. I am old."
-      People down in the village have stopped to listen. Afterwards nobody laughs. Oddveig says that she has not slept so well since she was married.
-      -> effects: xp: 30, people: [id: oddveig, bond: 10; id: bergny, bond: 10], flags: [ho_f2_jot_done], gear_add: [A giant mitten with one owner too few]
-  * Ask him about your father
-    then: "He is walking," says your uncle. "North. He looks for the end of the snow. He carries one mitten and asks everybody if they have seen the other one." He yawns, and a cloud comes out. "I shall tell him in my dream where it hangs."
-      In the autumn there is a footprint in the first frost outside the farm, as long as a boat. The mitten is gone from the wall. In its place hangs a new one, in your size.
-      -> effects: xp: 30, people: [id: bergny, bond: 12], flags: [ho_f2_jot_done], gear_add: [A mitten from your father, made to fit you]
-  + extra choice: Lie down on the grass beside his ear, and tell him about the village   (same result as choice 2)
-    then: You tell him who lives down there. You tell him about the smith, who swears, and the old woman, who throws fish. You tell him about Tora, who gives names to the sheep on his back. The big brown eye gets wetter and wetter. "They have NAMES?" says the hill. "I thought that they only itched."
-      He asks what the smallest one is called. He asks what soup is. His voice gets slower and deeper, and in the end it is only a hum down in the earth. He lies quite still. "I shall not turn over," he mumbles, "as long as somebody tells me when it's Tora's birthday." All of Alder Bay sleeps like a log that night.
+You have brought oak planks and a saw, and your grandfather's little wooden horse is in your pocket. By midday half the village is standing around you, giving advice.
+"Higher," says Hroar. "Lower," says Oddveig from her fish barrel. "I am the one who is going to sit on it, and I am getting shorter."
+When only the last plank is left, you see that you could cut something into it. There is room for a few words, or for a small picture. A hundred people will sit here every summer, long after you are gone. They will rub it smooth with their backs.
+(alt)
+  1:
+    flag: ho_true_love
+    text: You have brought oak planks and a saw, and your grandfather's little wooden horse is in your pocket. By midday half the village is standing around you, giving advice.
+      "Higher," says Hroar. "Lower," says Oddveig from her fish barrel. "I am the one who is going to sit on it, and I am getting shorter."
+      When only the last plank is left, you see that you could cut something into it. There is room for a few words, or for a small picture. A hundred people will sit here every summer, long after they have forgotten who made it. They will rub it smooth with their backs.
+  * Carve the three-legged horse
+    then: You carve it slowly, with its three legs. The children ask why one is missing. "So that somebody will ask," you say.
+      Oddveig sits down first. She strokes the little horse with her thumb. "I had one of those," she says. "He gave it to me when I was six." She does not say anything more that day, and nobody else gets to sit there until the evening.
+      -> effects: xp: 25, people: [id: oddveig, bond: 15; id: bergny, bond: 8], flags: [ho_f2_hum_done], gear_add: [The three-legged horse]
+  * Let everybody in the village carve their own mark
+    then: There are boats, fish, a sheep, and something Ubbe says is a flower. It takes the rest of the day, and there is no room left for you.
+      Hroar sees it. He takes the knife out of your hand, lies down on his back in the mud, and cuts your name on the underside. "There," he says. "The one who holds it up."
+      -> effects: xp: 25, people: [id: hroar, bond: 10; id: oddveig, bond: 8; id: ubbe, bond: 6], flags: [ho_f2_hum_done], gear_add: [The three-legged horse]
+  * Carve a line of runes that will make people laugh   (roll: stat: INT, dc: 12)
+    goes well: You carve: SIT DOWN. IT CAN WAIT. Thorolf reads it aloud, and then he does it at once. He is asleep before you have packed the tools away.
+      By the end of the week people say it to each other all over the village. "It can wait," says the smith. "It can wait," says the hen thief. Only Bergny does not agree.
+      -> effects: xp: 30, people: [id: oddveig, bond: 8; id: thorolf, bond: 8], flags: [ho_f2_hum_done], gear_add: [The three-legged horse]
+    goes wrong: You carve: SIT DOWN. IT CAN WAIT. At least, that is what you meant to carve. Thorolf puts his head to one side. "Sit down. It can bite," he reads.
+      Nobody dares to sit there until Oddveig snorts, limps over and sits down with all her weight. "Then it can try," she says.
+      -> effects: xp: 20, people: [id: oddveig, bond: 12], flags: [ho_f2_hum_done], gear_add: [The three-legged horse]
+  + extra choice: Let Oddveig decide what it should say   (same result as choice 1)
+    then: "Me?" says Oddveig. Nobody has asked her about anything that will last. She sits there on her fish barrel for so long that people start to think she has fallen asleep. "A horse," she says then. "With three legs. He gave me one when I was six, and I lost it in the sea."
+      You take your grandfather's horse out of your pocket and lay it in her lap. Then you carve its picture, line by line, just like that, in the place where she is going to sit. "He told me that the fourth leg was out for a walk," says Oddveig. Nobody else gets to sit there that day.
+  + extra choice: Carve a rule: whoever sits here must say something nice about somebody   (same result as choice 2)
+    then: "That's going to be a very quiet bench," says Hroar. But Oddveig sits down first. She thinks until her forehead is all wrinkles. "Grelod has straight onions," she says. Grelod turns as red as a beetroot. Then she sits down, too. "Hroar is good to his iron," says Grelod. "Although one can't hear it."
+      By the evening there is a line. Ubbe says such beautiful things about everybody that they have to pull him off. When everybody has gone home, Hroar gets down in the mud and cuts your name on the underside. "I'm not going to SAY it," he mutters. "But I can write it."
 
 === END OF FILE hearth-scenes-27.txt

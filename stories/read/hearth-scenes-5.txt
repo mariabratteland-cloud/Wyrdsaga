@@ -1,4 +1,114 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 5 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 5 of 43
+
+======================================================================
+SCENE ho_oddveig: The Oldest Woman in Alder Bay
+label: Ask Oddveig for her blessing, so that you can marry Rurik, k: talk, at: well, who: oddveig, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_rurik_love], not_flags: [ho_engaged; ho_married; ho_oddveig_done], min_age: 18, start: door
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
+
+[step door] pic: p1_2
+Oddveig is the oldest woman in Alder Bay, and no bigger than a child. She sits on a bench outside her house with a knife and a pile of fish. She cuts off the heads without looking at them. She is looking at you.
+"You are the one who is up on the hill all the time," she says. Chop. "With him." Chop. "I had one daughter. She could have married anybody. She chose a man who came home from raids with other people's blood on his boots. He promised me that he would look after her." Chop. "She was ill for nine days. He was at sea."
+A fish head rolls down in front of your feet.
+"Now I suppose that you are here to say how sorry you are. Everybody is so sorry. And then you are going to ask me to give you my granddaughter, and to smile while I do it." She sticks the knife into the bench, so that it stands there, shaking. "Go on, then. Say it."
+  * Ask her to tell you how Signy laughed   (req: facts: [oddveig_signy], mark: 2, th: people)
+    then: Oddveig's hand stops in the air. For a long time she says nothing. "Like a goose," she says at last. "She laughed like a goose. You could hear it all the way out on the fjord." Her mouth is shaking. "She fell off the bench at her own wedding. The goði had to stop, and wait."
+      And then the oldest woman in Alder Bay laughs, and it sounds like a goose too. She laughs until she cries, and she lets you sit down next to her and hold her fishy hand. "Nobody ever asks," she says. "They are all so terribly sorry." She dries her eyes. "She would have liked you. So. Yes, then. Yes."
+      -> effects: people: [id: oddveig, bond: 30], flags: [ho_engaged; ho_with_rurik; ho_good_signy], xp: 30, next: yes
+  * Give her the shawl that Signy made   (req: facts: [oddveig_shawl], mark: 2, th: people)
+    then: You do not say anything. You only put the shawl in her lap. Oddveig wipes her hands, first on her apron and then on her sleeve, and then once more, before she dares to touch it.
+      She finds a small mistake in the corner, where the thread goes the wrong way. "She always did that," she whispers. "I told her a hundred times." She holds the shawl against her face. "He has kept it," she says through the wool. "All this time." When she looks up again, she looks older, but not so hard. "Tell him to come down and eat," she says. "And you too. It seems that we are going to be a family."
+      -> effects: people: [id: oddveig, bond: 28; id: rurik, bond: 10], flags: [ho_engaged; ho_with_rurik; ho_shawl_given; ho_good_signy], gear_drop: [Signy's grey shawl], xp: 30, next: yes
+  * Tell her that you will not take Tora away from her   (roll: stat: WIS, dc: 16, mark: 1, th: people)
+    goes well: "I have not come to take anything," you say. "Tora needs somebody who can teach her to use that knife." Oddveig looks at you with narrow eyes. "She is a child," she says. "She has already asked me," you say.
+      The old woman makes a sound in her nose. "Signy was five," she says. She pulls the knife out of the bench, dries it and looks at it. "Every other day," she says. "She sleeps here every other day. And you will bring me milk." You nod. "Then you may have him," says Oddveig. "The gods know that somebody must."
+      -> effects: people: [id: oddveig, bond: 18], flags: [ho_engaged; ho_with_rurik], xp: 35, next: yes
+    goes wrong: "I am so sorry about your daughter," you begin. You can hear how wrong it is while you are saying it. Oddveig closes her eyes. "There it was," she says.
+      She takes a fish by the tail. You see what she is about to do, but it is too late. It hits you right across the face. "Come back when you have something to say that I have not heard two hundred times!" she shouts after you. From the well you can hear Drifa laughing. Perhaps you should ask her what the old woman wants to hear.
+      -> effects: people: [id: oddveig, bond: -3], hp: -1
+  + extra choice: Ask if she could use somebody who is good at being hit with fish   (same result as choice 3, mark: 0)
+    then: The knife stops. "Are you making fun of me?" says Oddveig. "No," you say. "I can see that you have plenty of fish. I thought that we could get that part over with." You close your eyes and wait.
+      Nothing comes. When you look again, she is standing there with a herring in her hand, and her mouth is quivering. "Signy would have said that," she says. "Word for word." She lowers the fish slowly. "Every other day the girl sleeps here. You bring the milk. And you can have him. He eats a lot."
+  + extra choice: Sit down beside her, take the other knife and start to clean fish   (same result as choice 3, mark: 1)
+    then: You do not say one word. You take a fish. Chop. You are not as fast as she is, but you do not stop, and you do not look up. Chop. The pile gets smaller. The sun moves over the wall.
+      "Everybody who comes here wants something from me," says Oddveig at last. "So do I," you say. "I am only cleaning fish first." She snorts. "Every other day the girl is here with me," she says, "and you bring milk. Then you may have your blessing. That one still has scales on it."
+
+[step yes] pic: p1_1, fx: fire, day: False
+In the evening there are five of you around Oddveig's table: you, Rurik, Tora, the lamb and Oddveig herself. Nobody has said anything for a long time. Rurik is sitting on the edge of his chair as if it might bite him.
+"You were at sea," says Oddveig suddenly.
+"Yes," he says.
+"I have been angry about that ever since Signy died." She pushes the fish around on her plate. "She was the one who sent you. She told me so. She said that you had to go, because we needed the silver, and that she only had a little cold. I have never told you that. I ought to have."
+Rurik puts down his knife. He does not say a word, but his whole face falls apart. Tora looks from one to the other. Then she climbs down from her chair, goes around the table, and puts the lamb in his lap. "Hold her," she says. "It helps."
+  * Put your arm around him   (mark: 1, th: people)
+    then: You put your arm around his back and feel how he is shaking. After a while a small, hard hand lands on top of yours. It is Oddveig's. She has come all the way around the table. "Well, well," she says gruffly. "Well, well."
+      That is how you stand there, all in a heap, until the lamb begins to eat Rurik's sleeve. "We must have a wedding soon," says Oddveig, and dries her nose. "I am too old to stand here all day."
+      -> effects: people: [id: rurik, bond: 20; id: oddveig, bond: 15; id: tora, bond: 10], xp: 20, flags: [ho_oddveig_done]
+  * Take Tora out to look at the stars, so that they can talk   (mark: 2, th: people)
+    then: You take the girl by the hand and go out. She holds the lamb by a string. "Are you going to live with us now?" she asks. "Would you like that?" you ask. She thinks about it for a long time. "Can you make braids?" she asks. "Not very well," you say. "Papa can teach you," says Tora.
+      When you come in again, Rurik and Oddveig are sitting side by side on the bench. They have both been crying, and they are laughing at something. He is telling her about the well.
+      -> effects: people: [id: tora, bond: 20; id: rurik, bond: 18], xp: 20, flags: [ho_oddveig_done; ho_good_room_to_talk]
+  * Lift your cup and drink to Signy   (mark: 1, th: people)
+    then: You stand up and lift your cup. "To Signy," you say. "I would have liked to hear her laugh." There is a terrible second when nobody moves. Then Rurik snorts. "Like a goose," says Oddveig behind her hand. "She laughed like a goose." "What does a goose sound like?" asks Tora.
+      All three of you show her at the same time. The neighbours come out to see who is killing the poultry. For the first time since the funeral, the name is said out loud in that house, again and again, all evening.
+      -> effects: people: [id: oddveig, bond: 20; id: rurik, bond: 20; id: tora, bond: 10], xp: 20, flags: [ho_oddveig_done]
+  * Make Oddveig say how many years she let Rurik blame himself   (bad: 1, mark: -1, th: people)
+    then: You are angry enough to want a number. "How many years did you let him think he should have stayed?"
+      Oddveig starts counting on her fingers. For once you have got the better of her.
+      A small hand comes across the table and closes round the first finger. Then Tora takes the next one. She holds on until her grandmother has made a fist inside her two hands.
+      "That's enough counting," Rurik says. He gets up to clear the table. His plate is still full.
+      -> effects: flags: [ho_oddveig_done; ho_bad_count_years], log: You made Oddveig count the years in front of Rurik and Tora., people: [id: oddveig, bond: -7; id: rurik, bond: -3], qend: ho_oddveig_done
+  + extra choice: Say that you will never try to take Signy's place   (same result as choice 3, mark: 1)
+    then: "I am not going to be her," you say. "I could not. I only want to sit here at the table with all of you, and hear about her." It is so quiet that you can hear the lamb chewing.
+      Rurik looks at you as if you had put down something heavy that he had been carrying. Oddveig pulls out the empty stool at the end of the table, the one nobody has touched all evening. "She sat here," she says. "She always kicked the leg. Look, there is the mark." Tora has to try. It is exactly the right height for kicking.
+  + extra choice: Say to Rurik that he came home as fast as he could   (same result as choice 1, mark: 1)
+    then: "You came home," you say. "You have been home every single day since then." He shakes his head, but he does not let go of your hand. "I was a day late," he says. "One day."
+      Oddveig gets up and walks around the table. It takes her a while. She puts her hard, little hand on his grey hair. "I should have said it at the grave," she says. "It was the fever that took her. It was not the sea, and it was not you." Then she blows her nose in the tablecloth. "When is the wedding? I am not getting any younger."
+
+======================================================================
+SCENE ho_visit_rurik: A While with Rurik
+label: Help Rurik and Tora with the sheep, k: talk, at: pasture, who: rurik, repeat: True, adult: False, where: [village], time: [midday], needs: flags: [ho_rurik1_done], not_flags: [ho_married], min_age: 18, start: [v1; v2]
+People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
+
+[step v1] pic: p1_4
+Today the wool is going to be cut. Rurik sits on the grass with a sheep between his knees, and works so gently that it has fallen asleep. Tora sits beside him and gives names to everything that comes off.
+"You can take that one," says Rurik, and nods towards a big ram with curled horns. The ram looks at you. It has clearly been told about you, and it does not agree. "His name is Jarl," says Tora. "He bites."
+  * Cut the ram's wool   (roll: stat: WIS, dc: 12)
+    goes well: You walk up to the ram without looking him in the eyes. You scratch him behind the horns, where he cannot reach by himself. After a while he leans against you with a deep sigh, and you can begin to cut.
+      "He has never done that," says Rurik. He has completely forgotten his own sheep, which wakes up and walks away with half its wool on.
+      -> effects: people: [id: rurik, bond: 11; id: tora, bond: 4], silver: 1, xp: 8
+    goes wrong: You take one step towards the ram. The ram takes six towards you. You find out that you can run faster than you thought, and that the fence is higher than you thought.
+      "He likes you," calls Tora. "Otherwise he would have used the horns." Rurik helps you down. He is trying hard to look worried, but his shoulders are shaking.
+      -> effects: people: [id: rurik, bond: 9; id: tora, bond: 5], hp: -1
+  * Play with Tora, so that Rurik can work in peace
+    then: Tora decides that you are a troll. You have to roar and be afraid of light. She rides on your back three times around the hut and defeats you with a wooden spoon.
+      When you finally get up, with grass in your hair, Rurik is standing there with a pair of wool shears in his hand. He has stood there for some time. He quickly begins to cut a sheep that he has cut already.
+      -> effects: people: [id: rurik, bond: 10; id: tora, bond: 12], xp: 5
+  + extra choice: Bow deeply to the ram and ask Jarl for permission   (same result as choice 2)
+    then: "Noble Jarl," you say, and bow until your hair touches the grass. "May we have your cloak?" The ram looks at you. Nobody has ever spoken to him like that before. He puts up his head and lets Tora lead him forward by one horn, as if he was going to be crowned.
+      Rurik cuts him while you hold a speech about his great deeds. "He bit the goði," says Tora. "He bit the goði," you repeat solemnly. The ram looks proud. When he gets up, naked and pink, he walks slowly past all his ewes.
+  + extra choice: Bet with Tora about who can pick up the most wool   (same result as choice 2)
+    then: "The loser must kiss Jarl on the nose," you say. Tora is gone like an arrow. She gathers wool from the grass, from the bushes and from inside her own shirt. You have never seen a hillside get so clean.
+      "You did that on purpose," says Rurik in a low voice, when she comes staggering with a pile that is taller than she is. "Yes," you say. She has won by a whole sheep. So you kiss Jarl on the nose. He is so astonished that he forgets to bite.
+
+[step v2] pic: p1_4
+It is raining, and the three of you are sitting inside the hut. Tora is going to have her hair braided, and she will not sit still. "Tell a story," she commands, and points at you. "With a monster. But it must be kind in the end."
+Rurik looks at you over her head, with a comb in his mouth. He looks as if he would like to hear it too.
+  * Tell a story about a kind sea monster   (roll: stat: CHA, dc: 12)
+    goes well: You tell them about a monster so big that it was lonely, because everybody thought it was an island. Tora sits quite still with her mouth open. The braid gets finished. "And then?" she says. "And then somebody built a house on it," you say, "and lit a fire, and it was warm for the first time."
+      It is quiet for a moment. "That is a good story," says Rurik. His voice is a little thick. He has made two braids too many.
+      -> effects: people: [id: rurik, bond: 12; id: tora, bond: 10], xp: 8
+    goes wrong: You tell them about a sea monster, but you make it a little too good. Tora does not dare to go to bed. She does not dare to go to the pot either, because it has water in it.
+      In the end all three of you have to sing to it. "Kind monster," sings Rurik, in a voice like a millstone, and looks at you over her head. You are going to pay for this.
+      -> effects: people: [id: rurik, bond: 9; id: tora, bond: 8]
+  * Ask Rurik to teach you how to braid
+    then: He takes your hands and puts them in the right places. "Over," he says. "Under. Not so hard." His chin is almost resting on your shoulder. Tora looks up. "Why are you breathing like that, Papa?" she asks.
+      The braid is crooked, with a big lump in the middle. Tora feels it with both hands. "It is the best one I have had," she says kindly.
+      -> effects: people: [id: rurik, bond: 12; id: tora, bond: 8], xp: 5
+  + extra choice: Tell her about yourself when you were small and came to your aunt   (same result as choice 1)
+    then: You tell her about a child who came to a strange house with one shoe, and who did not say a word for three weeks. "That is a sad story," says Tora. "Wait," you say. "There was a monster in it too. She had a frying pan."
+      "Bergny!" shouts Tora. "What did she do?" "She made soup," you say. "And every night she put out one spoon more than we needed, in case I wanted to stay." Rurik has stopped combing. "And did you?" asks Tora. "I am still there," you say.
+  + extra choice: Let Tora practise on YOUR hair instead   (same result as choice 2)
+    then: Tora has never been given a whole grown-up head to work with. She climbs up behind you with two combs and a piece of string. It hurts a good deal. "One has to suffer to be beautiful," says Tora. "Papa says that. When he combs me."
+      While she works, Rurik gets her own hair braided without her noticing. When both of you are done, you have four braids, a chicken feather and a spoon in your hair. "It suits you," says Rurik, very seriously. You wear it all the way home through the village.
 
 ======================================================================
 SCENE ho_mound: A Knock from Below
@@ -10,22 +120,22 @@ Behind the last field there is a round, green mound. Nobody cuts the grass on it
 Today there is a small silver spoon lying in the grass. It is as thin as a leaf, and it is warm, although the sun has not been here yet.
 You bend down to look at it. Then you hear a sound from inside the mound. Somebody is knocking. Three slow knocks, and then a pause, as if somebody was listening. And then a woman's voice, quite close, just below your feet.
 "Excuse me," it says. "Are you standing on my roof?"
-  * Say sorry, and step down politely
+  * Say sorry, and step down politely   (mark: 1, th: people)
     then: "Thank you," says the voice. "The dust falls into the soup." When you turn around, there is a woman standing behind you. She wears a blue skirt, and she is beautiful in a way that makes you a little cold. The grass is not pressed down where she stands.
       "Most people run," she says. "One of them wet himself. You said sorry." She holds out her hand, and you give her the spoon. "I have lived next to your family for four hundred years," she says. "Your great-grandmother borrowed a pot from me. I have not forgotten it."
       -> effects: xp: 20, flags: [ho_hid_polite], next: deal
-  * Put the spoon back exactly where it was
+  * Put the spoon back exactly where it was   (mark: 1, th: people)
     then: You have heard enough stories to know what happens to people who take such things. You put the spoon back, just as it was, and take three steps away.
       "That was a test," says the voice, and it sounds a bit disappointed. "Your cousin failed it. That is why he has such ears." Now she is suddenly standing there, a woman in a blue skirt, with eyes like deep water. The grass is not pressed down where she stands. "You are the first one in sixty years," she says. "I hardly know what to do now."
       -> effects: xp: 20, flags: [ho_hid_polite], next: deal
-  * Knock back
+  * Knock back   (mark: 0)
     then: You knock three times on the grass. It becomes completely silent. Then there is laughter down there, and it is not only one voice, but many. Children too.
       "It knocked!" somebody whispers. "Mother, the one on the roof knocked!" The next moment a woman in a blue skirt is standing in front of you, trying to look strict. Behind her, five small faces look out of the hill, where there was no door a moment ago. "They have never seen one of you from the front," she says.
       -> effects: xp: 25, flags: [ho_hid_children], next: deal
-  + extra choice: Say: "Excuse me. Which way is your door, so that I can use it?"   (same result as choice 1)
+  + extra choice: Say: "Excuse me. Which way is your door, so that I can use it?"   (same result as choice 1, mark: 1)
     then: There is a silence under your feet. "She has never been asked that," says another voice, further in. "Be quiet, Father," says the first one. Then the grass opens like a curtain, just a hand's width, right beside you.
       The woman who comes out has a blue skirt and a wooden ladle, and flour on her nose. The grass is not pressed down where she stands. "People jump on it," she says. "They roll down it. They let their cows stand on my kitchen. And you ask about the door." She holds out her hand for the spoon, and you give it to her.
-  + extra choice: Lie down with your ear against the grass and ask who lives there   (same result as choice 3)
+  + extra choice: Lie down with your ear against the grass and ask who lives there   (same result as choice 3, mark: 0)
     then: You lie down flat. The grass is warm. "We do," says the voice, right into your ear, and you jump, because it came from both sides at once. "And who are you?" You say your name, and whose house you come from.
       There is whispering below. It sounds like many small voices. "The one with the goat!" squeaks somebody. The next moment a woman in a blue skirt is standing over you with her hands on her hips. Behind her five small faces are peeping out of the hill. "They have been watching your roof all spring," she says. "It is the best thing we have."
 
@@ -33,94 +143,36 @@ You bend down to look at it. Then you hear a sound from inside the mound. Somebo
 The woman walks around you once and looks at you from all sides. "You are going to fill the house over there," she says. "I heard it through the ground. The old one is very loud." She means your aunt.
 "I am tired of the quiet, too," she goes on. "It was better when there were children in the grass above us. So I will help you a little. But we never give anything away for free. It makes us ill." She holds up three fingers.
 "You can give me a promise: a bowl of porridge with butter, here, on every longest night, for as long as you live. You can give me a memory: one day of your life that you will never remember again. Or you can give me nothing, and I will give you nothing, and we part as good neighbours." She smiles. Her teeth are very white. "Think well. I hold people to their word."
-  * Promise the porridge
+  * Promise the porridge   (mark: 0)
     then: "With butter," she says. "With butter," you say. She spits in her hand, and so do you, and her hand is as cold as a stone in the shade.
       "Then listen," she says. "When there is a child in the cradle over there, I will sit beside it on the nights when you are too tired. You will hear somebody singing. Do not get up. And do not turn around." Then there is only a green mound, and a warm silver spoon that has somehow ended up in your pocket.
       -> effects: flags: [ho_hid_porridge; ho_mound_done], gear_add: [A warm silver spoon], xp: 25
-  * Try to bargain for something better   (roll: stat: CHA, dc: 12)
+  * Try to bargain for something better   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: "Porridge every other year," you say, "and you stop hiding my aunt's knives." The woman stares at you. Then she laughs, and all the birds in the field fly up. "How did you know that it was us?"
       She gives you her hand. "I like you," she says. "You are cheeky. When you need me most, knock three times on the ground, wherever you are. I will come to you once. And when there is a child in your house, you may hear me singing beside the cradle. Do not turn around." When you get home, there are eleven knives lying in a neat row on the doorstep. Bergny looks at them for a long time and decides not to ask.
       -> effects: flags: [ho_hid_favour; ho_hid_porridge; ho_mound_done], people: [id: bergny, bond: 5], xp: 35
     goes wrong: "Porridge every other year," you try. Her smile disappears. The wind stops. "Do you think that I am selling fish?" she says softly.
       You say quickly that every year is quite all right. With extra butter. "Extra butter," she repeats, and writes it down on something you cannot see. "Then I will sing beside your cradle, when there is a child in it. Do not turn around when you hear me." When you get home, you find that you are wearing both of your shoes on the wrong feet, and it takes you all evening to get them off.
       -> effects: flags: [ho_hid_porridge; ho_mound_done], xp: 15
-  * Say thank you, but that you want to be neighbours without a bargain
+  * Say thank you, but that you want to be neighbours without a bargain   (mark: 0)
     then: She puts her head to one side. "That is the most expensive answer," she says, "because now I have to be nice for no reason at all." But she does not look angry. She picks a small, blue flower and puts it behind your ear.
       "It will not fade as long as you keep good peace with those who live around you," she says. "Above and below." Then you are alone. The flower is still there. It smells of rain.
       -> effects: flags: [ho_hid_flower; ho_mound_done], gear_add: [A blue flower that does not fade], xp: 20
-  * Give her the memory: one day of your life
+  * Give her the memory: one day of your life   (mark: 0)
     then: "Which day will you take?" you ask. "You will not know that," she says. "That is what it costs." She lays a cool finger on your forehead, and it is over before you have time to be afraid. "It was a lovely day," she says. She sounds almost sorry. "When you need me most, knock three times on the ground, wherever you are. I will come to you once."
       When you get home, your aunt has taken a tiny red cloak out of the chest. "Do you remember when you wore this to the market?" she asks. "You ate nine honey cakes, and you were sick in the jarl's hat!" She laughs so much that she has to sit down. You laugh too. You do not remember any of it. But you ask her to tell it again, from the beginning, and she does.
       -> effects: flags: [ho_hid_favour; ho_hid_memory; ho_mound_done], people: [id: bergny, bond: 8], xp: 30
-  + extra choice: Say that you do not dare to promise anything for a whole life   (same result as choice 3)
+  * Promise a bowl of porridge and keep the size to yourself   (bad: 1, mark: -1, th: word)
+    then: You have a little wooden bowl at home, just big enough to hold a hazelnut. You think of all the butter you'll save.
+      "A bowl every longest night," you say. "You have my word."
+      "And you have mine." She gives you a warm silver spoon. "I'll sing beside the cradle if ever you need me."
+      As you leave, you hear her calling down into the hill. "Fetch me the little knife. I have to make something to fit a very small bowl."
+      -> effects: flags: [ho_hid_porridge; ho_mound_done; ho_bad_tiny_bowl], log: You promised porridge, meaning to use a bowl hardly bigger than a nut., gear_add: [A warm silver spoon], qend: ho_mound_done
+  + extra choice: Say that you do not dare to promise anything for a whole life   (same result as choice 3, mark: 1)
     then: "That is wise," says the woman, and it does not sound as if she says that very often. "Most people promise away their firstborn before they have heard the price." She thinks about it for a while. You can hear water running deep down in the hill.
       "Then I will give you something small," she says, "for a small thing. You did not lie to me." She breaks off a blue flower and puts it behind your ear. "It will stay fresh as long as you keep the peace with your neighbours, above and below." When you blink, she is gone. The flower smells of rain.
-  + extra choice: Promise the porridge, and ask whether they would like honey on it as well   (same result as choice 1)
+  + extra choice: Promise the porridge, and ask whether they would like honey on it as well   (same result as choice 1, mark: 1)
     then: For the first time she loses her balance a little. "Honey?" she says. Behind her, inside the hill, somebody gasps. "Mother! HONEY!" The woman holds up her hand, and it becomes quiet, but you can see that she has to swallow.
       "Every longest night," she says strictly. "With butter. And honey. For that I will sit by your cradle, when there is a child in it and you are too tired to hear it. Do not turn round when you hear somebody singing." She shakes your hand, cold as a stone. Then she whispers: "Much honey?"
-
-======================================================================
-SCENE ho_stone: The Stone Behind the Moss
-label: Scrape the moss off the old rune stone, k: exp, at: grove, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_stone_done], min_age: 18, start: moss
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step moss] pic: p2_2
-In the grove outside the village, where people bring gifts to the gods, there stands a tall stone. It leans to one side and is completely covered with moss. Everybody walks past it. Most people have forgotten why it stands there.
-You take a stick and start to scrape. Under the moss there are lines. They are runes, cut deep into the stone, and there is still a little red paint left in the bottom of them.
-An old man in a clean cloak comes over. He is the goði, the man who leads the offerings to the gods here. "My teacher told me to leave that one alone," he says. "He said that it was a sad stone. But he could not read, so I do not know how he knew it."
-You can see that somebody has written a long text. At the bottom there is a picture of a house, with a line of small people in front of it. One of them has been scratched out.
-  * Read the runes   (roll: stat: HIS, dc: 12)
-    goes well: You follow the lines with your finger, and slowly they become words. "Bergny's father," you read aloud, "raised this stone for his sister Asa. She filled the house by the bay with children that were not her own. Nine she fed. Nine called her mother. No one is alone who opens the door."
-      The goði has taken off his hat. "That is your house," he says. You look at the little scratched-out figure at the end of the row, and you see now that it has not been scratched out at all. Somebody has worn it down by touching it, again and again, for years.
-      -> effects: facts: [asa_stone], xp: 30, flags: [ho_asa; ho_stone_done]
-    goes wrong: You follow the lines with your finger, but time and rain have eaten half of them. You can read "Bergny's father", and "sister", and "nine". And then a word that is either "mother" or "cheese".
-      "I hope it is mother," says the goði. When you tell your aunt about it at supper, she puts down her spoon. "That was Asa," she says. "My father's sister. She took in nine children whom nobody wanted. In this house. Has nobody ever told you that?" She has to go out and look at the weather for a while.
-      -> effects: facts: [asa_stone], people: [id: bergny, bond: 10], flags: [ho_asa; ho_stone_done], xp: 15
-  * Clean the whole stone, and paint the runes red again
-    then: It takes the whole day. The goði fetches red paint, and after a while people begin to stop. An old man takes a brush. A child holds the bucket. When the sun goes down, the stone stands there and shines as if it had been raised this morning.
-      Then your aunt comes. She reads slowly, with her lips. "Aunt Asa," she says. "She took in nine children whom nobody wanted. I sat in her lap." She puts her hand flat on the stone, on a small figure that is quite worn down, just there, where her hand fits.
-      -> effects: facts: [asa_stone], people: [id: bergny, bond: 20], renown: 1, flags: [ho_asa; ho_stone_done], xp: 25
-  * Leave a gift at the stone, and let it be
-    then: You put down the best thing you have in your pocket, which is a piece of cheese. The goði nods, as if that was quite right.
-      When you look back from the edge of the grove, there is a small boy standing by the stone. He is thin, and his clothes are too big. He looks around, takes the cheese and eats it in two bites. Then he sees you, and is gone like a hare. You have never seen him in the village before.
-      -> effects: flags: [ho_boy_seen; ho_stone_done], silver: -1, xp: 20, alt: flag: ho_boy_done, text: When you look back from the edge of the grove, Leif is standing beside the stone with the cheese in his hand. "I thought that somebody ought to eat it," he says. You break it in two, and you eat it there together, with your backs against the stone.
-  + extra choice: Ask the old people of the village what they remember about the stone   (same result as choice 1)
-    then: You go from bench to bench. Nobody remembers anything, until you come to Oddveig. She puts down her knife. "Asa," she says. "That is Asa's stone. She was Bergny's aunt. She took in nine children whom nobody wanted, in that big house of yours. I used to play with them."
-      She comes with you, although it is a long walk for her. She puts her finger in the lowest rune, and does not need to be able to read. "The little one at the end," she says. "That was my best friend." You both stand there for a while. Then you scrape off the last of the moss.
-  + extra choice: Say good day to the stone, and tell it the news from the village   (same result as choice 3)
-    then: "Good day," you say. "The price of onions has gone up. Hroar has a new apron. There is a goat on my roof." The goði looks a little worried. But it feels right, somehow. A stone that nobody can read must be terribly bored.
-      You leave it a piece of cheese as well. When you turn around at the edge of the grove, a thin boy is standing there with the cheese in his hand. He is telling the stone something, very low. When he sees you, he is gone like a hare. You have never seen him before.
-
-======================================================================
-SCENE ho_boy: The Boy Who Takes Cheese
-label: Somebody is stealing food from the woodshed, k: exp, at: home, who: leif, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], not_flags: [ho_boy_done], min_age: 18, day: 3, start: shed
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: leif, name: Leif, gender: man, age: 8, role: A boy who was left behind when his father's ship never came back.
-
-[step shed] pic: p1_3, day: False
-For three nights somebody has been stealing food from your woodshed. Tonight your aunt wakes you up with a frying pan in her hand. "He is in there now," she whispers. "I will hit him, and you can ask the questions."
-You open the door. Behind the firewood sits a boy, perhaps eight years old, with a whole cheese in his arms. He is so thin that his eyes look too big. When he sees the frying pan, he does not run. He only puts his arms over his head and waits.
-Bergny lowers the pan.
-"I was going to pay," says the boy very quickly. "I have worked for it. I have stacked the wood." It is true. The whole pile has been stacked again, neatly, with the bark up. "My name is Leif. We came with a ship, me and my father. He became ill. They said that they would come back for me." He looks down at the cheese. "That was before the snow."
-  * Ask him if he would like to sleep in a real bed
-    then: He looks at you as if the question was a trap. "What does it cost?" he asks. "You must stack the wood," you say. "I have already done that," says Leif. "Then you have paid," says your aunt. Her voice is quite strange.
-      He falls asleep at the table, with the spoon in his mouth. Bergny carries him in and tucks the blanket around him. Then she sits down and counts the chairs, silently, with one finger. "One," she says.
-      -> effects: people: [id: bergny, bond: 20], flags: [ho_leif_home; ho_boy_done], xp: 30
-  * Let him keep the cheese, and find him a place in the village
-    then: You give him bread to go with the cheese. The next day you walk from door to door with him. The smith looks at the boy's hands, and then at his own son, who has just knocked over the water barrel. "Can you carry things without dropping them?" he asks. "Yes," says Leif. "By Thor," says the smith, "come in!"
-      After that you see him every day, black in the face and well fed. Every time you go past, he straightens his back a little.
-      -> effects: people: [id: bergny, bond: 8], flags: [ho_leif_smith; ho_boy_done], renown: 1, xp: 25
-  * Try to find out what happened to his father's ship   (roll: stat: INT, dc: 12)
-    goes well: You go down to the harbour with the boy and ask everybody who has been at sea. In the end an old fisherman nods slowly. "The ship with the green sail," he says. "It went down in the first storm. Nobody came ashore."
-      Leif stands quite still. "So they did not leave me," he says. "They were coming back." You have never thought that such a thing could be a comfort. He puts his cold little hand into yours, and does not let go all the way home. Your aunt has already made up the bed.
-      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_leif_knows; ho_boy_done], xp: 35
-    goes wrong: You ask everybody in the harbour, but nobody knows anything for certain. One says that the ship went east. Another one says that it was never here. Leif gets smaller and smaller beside you. "It does not matter," he says.
-      "It does," you say. "I will go on asking, every time a new ship comes in." He looks up at you, to see whether you mean it. You do. When you get home, Bergny has set out a bowl for him. Nobody says anything about how long he is going to stay.
-      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_boy_done], xp: 20
-  + extra choice: Ask what kind of cheese it is, and whether he can recommend it   (same result as choice 1)
-    then: Leif opens one eye. "It is ... good," he says carefully. "A bit salty." "That is what I have been saying for years," you say, and sit down on the chopping block. "TOO salty?" says Bergny. She looks at the cheese, and then at the boy, and then she lowers the frying pan.
-      "One cannot judge a cheese in a woodshed," she says. "One must have it with bread. At a table." So that is what he does. He falls asleep over the third slice. Your aunt carries him in, and counts the chairs with one finger. "One," she says.
-  + extra choice: Tell him that you came to this house as a child, with nobody   (same result as choice 1)
-    then: "I sat there," you say, and point at the corner behind the chopping block. "Just where you are sitting. For a whole day. I was not going to come in." Leif looks at the corner, and at you. You are very big, and you do not look hungry. "What happened?" he asks.
-      "She sat down outside the door and ate pancakes," you say. Bergny looks away. "Slowly," she says. "With honey." Something that is nearly a smile runs over the thin face. "Do you have any left?" asks Leif. That night there is one more spoon in the row by the fire.
 
 === END OF FILE hearth-scenes-5.txt

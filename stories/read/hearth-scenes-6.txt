@@ -1,4 +1,85 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 6 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 6 of 43
+
+======================================================================
+SCENE ho_stone: The Stone Behind the Moss
+label: Scrape the moss off the old rune stone, k: exp, at: grove, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_stone_done], min_age: 18, start: moss
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step moss] pic: p2_2
+In the grove outside the village, where people bring gifts to the gods, there stands a tall stone. It leans to one side and is completely covered with moss. Everybody walks past it. Most people have forgotten why it stands there.
+You take a stick and start to scrape. Under the moss there are lines. They are runes, cut deep into the stone, and there is still a little red paint left in the bottom of them.
+An old man in a clean cloak comes over. He is the goði, the man who leads the offerings to the gods here. "My teacher told me to leave that one alone," he says. "He said that it was a sad stone. But he could not read, so I do not know how he knew it."
+You can see that somebody has written a long text. At the bottom there is a picture of a house, with a line of small people in front of it. One of them has been scratched out.
+  * Read the runes   (roll: stat: HIS, dc: 12, mark: 1, th: home)
+    goes well: You follow the lines with your finger, and slowly they become words. "Bergny's father," you read aloud, "raised this stone for his sister Asa. She filled the house by the bay with children that were not her own. Nine she fed. Nine called her mother. No one is alone who opens the door."
+      The goði has taken off his hat. "That is your house," he says. You look at the little scratched-out figure at the end of the row, and you see now that it has not been scratched out at all. Somebody has worn it down by touching it, again and again, for years.
+      -> effects: facts: [asa_stone], xp: 30, flags: [ho_asa; ho_stone_done]
+    goes wrong: You follow the lines with your finger, but time and rain have eaten half of them. You can read "Bergny's father", and "sister", and "nine". And then a word that is either "mother" or "cheese".
+      "I hope it is mother," says the goði. When you tell your aunt about it at supper, she puts down her spoon. "That was Asa," she says. "My father's sister. She took in nine children whom nobody wanted. In this house. Has nobody ever told you that?" She has to go out and look at the weather for a while.
+      -> effects: facts: [asa_stone], people: [id: bergny, bond: 10], flags: [ho_asa; ho_stone_done], xp: 15
+  * Clean the whole stone, and paint the runes red again   (mark: 2, th: home)
+    then: It takes the whole day. The goði fetches red paint, and after a while people begin to stop. An old man takes a brush. A child holds the bucket. When the sun goes down, the stone stands there and shines as if it had been raised this morning.
+      Then your aunt comes. She reads slowly, with her lips. "Aunt Asa," she says. "She took in nine children whom nobody wanted. I sat in her lap." She puts her hand flat on the stone, on a small figure that is quite worn down, just there, where her hand fits.
+      -> effects: facts: [asa_stone], people: [id: bergny, bond: 20], renown: 1, flags: [ho_asa; ho_stone_done; ho_good_asa], xp: 25
+  * Leave a gift at the stone, and let it be   (mark: 1, th: people)
+    then: You put down the best thing you have in your pocket, which is a piece of cheese. The goði nods, as if that was quite right.
+      When you look back from the edge of the grove, there is a small boy standing by the stone. He is thin, and his clothes are too big. He looks around, takes the cheese and eats it in two bites. Then he sees you, and is gone like a hare. You have never seen him in the village before.
+      -> effects: flags: [ho_boy_seen; ho_stone_done], silver: -1, xp: 20, alt: flag: ho_boy_done, text: When you look back from the edge of the grove, Leif is standing beside the stone with the cheese in his hand. "I thought that somebody ought to eat it," he says. You break it in two, and you eat it there together, with your backs against the stone.
+  * Scrape out the red paint to use on your own carvings   (bad: 1, mark: -1, th: home)
+    then: You work the point of your knife into the deep cuts. The paint comes away in little flakes. You have enough to colour a whole row of carved animals before the goði sees your hand.
+      "Can you still read it?" he asks.
+      There is a short word near the bottom that you could see quite clearly a moment ago. Now you cannot tell where the first rune ends and a crack in the stone begins. You fold the flakes into a scrap of leather.
+      -> effects: flags: [ho_stone_done; ho_bad_red_dust], log: You scraped the last red paint out of the old runes for your own use., gear_add: [Red paint flakes wrapped in leather], qend: ho_stone_done
+  + extra choice: Ask the old people of the village what they remember about the stone   (same result as choice 1, mark: 1)
+    then: You go from bench to bench. Nobody remembers anything, until you come to Oddveig. She puts down her knife. "Asa," she says. "That is Asa's stone. She was Bergny's aunt. She took in nine children whom nobody wanted, in that big house of yours. I used to play with them."
+      She comes with you, although it is a long walk for her. She puts her finger in the lowest rune, and does not need to be able to read. "The little one at the end," she says. "That was my best friend." You both stand there for a while. Then you scrape off the last of the moss.
+  + extra choice: Say good day to the stone, and tell it the news from the village   (same result as choice 3, mark: 1)
+    then: "Good day," you say. "The price of onions has gone up. Hroar has a new apron. There is a goat on my roof." The goði looks a little worried. But it feels right, somehow. A stone that nobody can read must be terribly bored.
+      You leave it a piece of cheese as well. When you turn around at the edge of the grove, a thin boy is standing there with the cheese in his hand. He is telling the stone something, very low. When he sees you, he is gone like a hare. You have never seen him before.
+
+======================================================================
+SCENE ho_boy: The Boy Who Takes Cheese
+label: Somebody is stealing food from the woodshed, k: exp, at: home, who: leif, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], not_flags: [ho_boy_done], min_age: 18, day: 3, start: shed
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: leif, name: Leif, gender: man, age: 8, role: A boy who was left behind when his father's ship never came back.
+
+[step shed] pic: p1_3, day: False
+For three nights somebody has been stealing food from your woodshed. Tonight your aunt wakes you up with a frying pan in her hand. "He is in there now," she whispers. "I will hit him, and you can ask the questions."
+You open the door. Behind the firewood sits a boy, perhaps eight years old, with a whole cheese in his arms. He is so thin that his eyes look too big. When he sees the frying pan, he does not run. He only puts his arms over his head and waits.
+Bergny lowers the pan.
+"I was going to pay," says the boy very quickly. "I have worked for it. I have stacked the wood." It is true. The whole pile has been stacked again, neatly, with the bark up. "My name is Leif. We came with a ship, me and my father. He became ill. They said that they would come back for me." He looks down at the cheese. "That was before the snow."
+  * Ask him if he would like to sleep in a real bed   (mark: 2, th: people)
+    then: He looks at you as if the question was a trap. "What does it cost?" he asks. "You must stack the wood," you say. "I have already done that," says Leif. "Then you have paid," says your aunt. Her voice is quite strange.
+      He falls asleep at the table, with the spoon in his mouth. Bergny carries him in and tucks the blanket around him. Then she sits down and counts the chairs, silently, with one finger. "One," she says.
+      -> effects: people: [id: bergny, bond: 20], flags: [ho_leif_home; ho_boy_done; ho_good_leif], xp: 30
+  * Let him keep the cheese, and find him a place in the village   (mark: 2, th: people)
+    then: You give him bread to go with the cheese. The next day you walk from door to door with him. The smith looks at the boy's hands, and then at his own son, who has just knocked over the water barrel. "Can you carry things without dropping them?" he asks. "Yes," says Leif. "By Thor," says the smith, "come in!"
+      After that you see him every day, black in the face and well fed. Every time you go past, he straightens his back a little.
+      -> effects: people: [id: bergny, bond: 8], flags: [ho_leif_smith; ho_boy_done; ho_good_leif], renown: 1, xp: 25
+  * Try to find out what happened to his father's ship   (roll: stat: INT, dc: 12, mark: 2, th: people)
+    goes well: You go down to the harbour with the boy and ask everybody who has been at sea. In the end an old fisherman nods slowly. "The ship with the green sail," he says. "It went down in the first storm. Nobody came ashore."
+      Leif stands quite still. "So they did not leave me," he says. "They were coming back." You have never thought that such a thing could be a comfort. He puts his cold little hand into yours, and does not let go all the way home. Your aunt has already made up the bed.
+      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_leif_knows; ho_boy_done; ho_good_leif], xp: 35
+    goes wrong: You ask everybody in the harbour, but nobody knows anything for certain. One says that the ship went east. Another one says that it was never here. Leif gets smaller and smaller beside you. "It does not matter," he says.
+      "It does," you say. "I will go on asking, every time a new ship comes in." He looks up at you, to see whether you mean it. You do. When you get home, Bergny has set out a bowl for him. Nobody says anything about how long he is going to stay.
+      -> effects: people: [id: bergny, bond: 15], flags: [ho_leif_home; ho_boy_done; ho_good_leif], xp: 20
+  * Make Leif work off the cheese before you give him a bed   (bad: 1, mark: -2, th: people)
+    then: "The wood was for the first piece," you say. "There's a good bit more cheese gone than that."
+      Leif goes out and starts carrying logs up to the house. It saves you a cold trip in the morning. When the pile comes up to the latch, Bergny opens the door.
+      "Where do you expect him to put the next one?"
+      You take the log from him. Your aunt gives him a bed in the house. By the time you have cleared a way to the door, he is asleep with his hands still curled round an armful of air.
+      -> effects: flags: [ho_leif_home; ho_boy_done; ho_bad_wood_due], log: Leif came to live with you after you made him carry more wood to pay for his food., people: [id: bergny, bond: -6], qend: ho_boy_done
+  * Ask him to help choose a place for his things   (mark: 2, th: people)
+    then: Leif puts one hand in his pocket. He brings out a fish bone with a hole through it and a very short piece of string.
+      "How much room does that take?" you ask.
+      "That's all I've got."
+      You take your own cloak off the peg by the fire and hang the bone there by its string. Bergny shows him his bed. After supper he gets up twice to see if the bone is still there. The third time he comes back with your cloak and spreads it over you.
+      -> effects: flags: [ho_leif_home; ho_boy_done; ho_good_own_peg], log: Leif moved in and got a peg of his own by the fire., people: [id: bergny, bond: 16], xp: 25
+  + extra choice: Ask what kind of cheese it is, and whether he can recommend it   (same result as choice 1, mark: 2, but with: flags: [ho_good_leif])
+    then: Leif opens one eye. "It is ... good," he says carefully. "A bit salty." "That is what I have been saying for years," you say, and sit down on the chopping block. "TOO salty?" says Bergny. She looks at the cheese, and then at the boy, and then she lowers the frying pan.
+      "One cannot judge a cheese in a woodshed," she says. "One must have it with bread. At a table." So that is what he does. He falls asleep over the third slice. Your aunt carries him in, and counts the chairs with one finger. "One," she says.
+  + extra choice: Tell him that you came to this house as a child, with nobody   (same result as choice 1, mark: 2, but with: flags: [ho_good_leif])
+    then: "I sat there," you say, and point at the corner behind the chopping block. "Just where you are sitting. For a whole day. I was not going to come in." Leif looks at the corner, and at you. You are very big, and you do not look hungry. "What happened?" he asks.
+      "She sat down outside the door and ate pancakes," you say. Bergny looks away. "Slowly," she says. "With honey." Something that is nearly a smile runs over the thin face. "Do you have any left?" asks Leif. That night there is one more spoon in the row by the fire.
 
 ======================================================================
 SCENE ho_work: A Day's Work
@@ -112,95 +193,5 @@ There is a feast in the hall, and the man who was going to entertain the guests 
   + extra choice: Get the whole hall to sing with you   (same result as choice 2)
     then: You sing the worst song you know, and you sing it so badly that they HAVE to help you. By the third verse all sixty are singing, in at least four different keys. Somebody is crying with laughter into his soup.
       The man who had lost his voice gets it back, from pure anger, and takes over. He is very good. You both get paid.
-
-======================================================================
-SCENE ho_wedding: Six Barrels and a Hammer
-label: Today you are getting married! Go to the hall, k: adv, at: hall, repeat: False, adult: True, where: [village], time: [morning; midday], needs: flags: [ho_engaged], not_flags: [ho_married; ho_wedding_done], min_age: 18, start: run
-People: id: partner; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step run] pic: p5_2
-The whole of Alder Bay is standing in the meadow below the hall. Your aunt has brewed six barrels of ale. By old custom, a wedding begins with a race: the two families run from the meadow up to the hall, and the side that comes last must serve the other side with ale all night long.
-{partner.name} is standing at the other end of the line, in fine clothes, with flowers in {partner.his} hair, and is making a face at you. "I hope that you like carrying beer!" {partner.he} calls.
-"Do not embarrass me," says Bergny. She has tied up her skirt, and she is swinging her arms like a wrestler. She is not young any more, and she means to win.
-Somebody blows a horn. Everybody starts to run at the same time. Your aunt uses her elbows. Halfway up the hill you see {partner.name} right beside you, laughing and out of breath. {partner.He} is one step ahead.
-  * Run as you have never run before   (roll: stat: DEX, dc: 12)
-    goes well: You put your head down and run. You pass {partner.name}. You pass the smith. You hit the door of the hall with both hands, and turn around just in time to catch your aunt, who does not know how to stop.
-      "WE WON!" roars Bergny, with her hair standing straight up. {partner.name} bends over with {partner.his} hands on {partner.his} knees. "All right," {partner.he} gasps. "What would you like to drink, my darling?"
-      -> effects: flags: [ho_won_race], people: [id: bergny, bond: 10; id: partner, bond: 8], xp: 20, next: hall
-    goes wrong: You put your head down and run, and therefore you do not see the goat. It is the same goat. You fly over it in a big arc and land in the arms of {partner.name}, who has turned around to see where you were.
-      {partner.He} does not run on. {partner.He} carries you the last part of the way, while everybody cheers, and puts you down exactly on the doorstep, so that nobody can say who won. "We shall both have to carry beer," {partner.he} says.
-      -> effects: people: [id: partner, bond: 14], xp: 15, next: hall
-  * Take {partner.name}'s hand, and cross the line together
-    then: You reach out your hand. {partner.name} looks at it, and then at you, and takes it. You slow down until you are walking, side by side, while the whole village thunders past you up the hill.
-      It becomes quite quiet around you. You can hear the grass, and your own breath. "This is the only quiet moment we shall have today," says {partner.name}. "Let us walk slowly." When you finally come up to the hall, both families are quarrelling about who won, and nobody has noticed that you were missing.
-      -> effects: people: [id: partner, bond: 18], xp: 15, next: hall
-  * Pull at {partner.name}'s belt, so that {partner.he} loses the lead
-    then: You get hold of the belt and pull. {partner.name} screams, turns around and grabs your belt too. Then you both roll down the hill, over and over, through the flowers and straight into the legs of the goði.
-      He looks down at you over his long, white beard. You have grass in your mouth, and {partner.name} has lost a shoe. "I see that you have already started," he says. "Shall we say that you both lost?"
-      -> effects: people: [id: partner, bond: 12], flags: [ho_rolled], xp: 15, next: hall
-  + extra choice: Shout that the other family has already drunk one of the barrels   (same result as choice 2)
-    then: "THE BARRELS!" you scream, and point. Both families stop, as if they had run into a wall. Forty people stare in the direction of the ale. Bergny does not even turn her head. She has brewed it herself, and she knows where it is. She thunders past everybody with her skirt around her knees.
-      {partner.name} looks at you, and you look at {partner.name}. The meadow is empty in front of you. You take each other's hands and walk the rest of the way, slowly, laughing, while your aunt stands alone in the doorway of the hall and roars that she has WON.
-  + extra choice: Pick up {partner.name}, and run with {partner.him} over your shoulder   (same result as choice 3)
-    then: "What are you DOING?" screams {partner.name}, upside down. "Marrying you!" you shout. People jump aside. You manage two thirds of the hill. Then your legs find out how steep it is.
-      You both roll down again, over and over, through the flowers, and stop against the goði's feet. {partner.name} is lying on top of you, laughing so much that no sound comes out. "I have not got to that part yet," says the goði, and looks politely at the sky.
-
-[step hall] pic: p2_1
-It becomes quiet in the hall when the goði lifts his hand. The two of you exchange swords, as the custom is: you give {partner.name} an old one, to keep for your children, and you get a new one, to protect the house with. Then you exchange rings, on the points of the swords, without dropping them. Almost.
-Now a hammer is to be laid in {partner.name}'s lap. It is the sign of Thor, who protects the home. The goði reaches out his hand for it. He looks under the table. He looks behind the barrel. He becomes quite pale.
-"It is gone," he whispers.
-People start to mumble. A wedding without the hammer is a very bad sign. Some of the old ones are already getting up from the benches. You see your aunt grip the edge of the table. And {partner.name}, who has not been afraid all day, takes your hand hard under the cloth. "Do something," {partner.he} whispers. "Please."
-  * Look at the children under the table   (roll: stat: PER, dc: 12)
-    goes well: You bend down and lift the tablecloth. Four children look back at you. In the middle of them stands the smith's youngest, who is hitting a nut with the holy hammer of Thor. The nut has not given up yet.
-      "Good people!" you shout, and lift up the boy, the hammer and the nut. "The hammer has already found the children!" There is a moment's silence. Then the whole hall roars with laughter, and the old ones sit down again and nod. There could not be a better sign.
-      -> effects: people: [id: partner, bond: 12], renown: 1, flags: [ho_good_sign], xp: 25, next: night
-    goes wrong: You look under the table, but all you find is your aunt's shoe. Then there is a loud crash behind you. A small boy has dropped the holy hammer of Thor into the biggest barrel of ale, from quite high up. The barrel bursts.
-      The ale runs out over the floor like a brown river. The hammer comes floating, no, sliding, and stops against {partner.name}'s foot. It is so quiet that you can hear it drip. "Well," says the goði. "It came by itself."
-      -> effects: people: [id: partner, bond: 10], flags: [ho_wet_sign], xp: 15, next: night
-  * Ask the smith for his own hammer   (roll: stat: CHA, dc: 12)
-    goes well: You climb up on the bench. "What is Thor's hammer?" you say. "It is a tool! It was made by smiths, and it is used for work." You point at the smith. "Is there anybody here who has protected more homes in this village than the hammer he has got in his belt?"
-      The smith turns as red as his own fire. He dries the hammer on his shirt, seven times, before he lays it in {partner.name}'s lap. It is heavy and black, and it has made every nail in this hall. Nobody is mumbling any more. A few of them are blowing their noses.
-      -> effects: people: [id: partner, bond: 14], renown: 1, flags: [ho_smith_hammer], xp: 30, next: night
-    goes wrong: You climb up on the bench to make a speech, but you step on your own cloak and fall forward, straight into the smith. His hammer falls out of his belt, flies through the air and lands softly in {partner.name}'s lap.
-      Nobody says anything. {partner.name} looks at the hammer. The goði looks at the roof, as if he was waiting for a message. "Thor has spoken," he says at last, and you can see that he is deciding to believe it.
-      -> effects: hp: -1, people: [id: partner, bond: 10], flags: [ho_smith_hammer], xp: 15, next: night
-  * Knock three times on the floor, and ask your neighbour below for help   (req: flags: [ho_hid_favour])
-    then: You kneel down and knock on the earth floor. Everybody stares at you. For a moment nothing happens. Then something knocks back.
-      All the lamps in the hall go blue, and then yellow again. In {partner.name}'s lap lies a hammer of silver, no longer than a finger, and as warm as a hand. In the doorway stands a woman in a blue skirt. She lifts her cup to you, drinks, and is gone. It is so quiet that nobody dares to swallow. "That," says old Oddveig from the corner, "is how weddings were in my day."
-      -> effects: people: [id: partner, bond: 16], flags: [ho_silver_hammer], renown: 2, xp: 35, next: night
-  + extra choice: Hold up your aunt's frying pan instead   (same result as choice 2)
-    then: "This," you say, and lift it up so that the whole hall can see it, "has defended our house against rats, thieves, and one goat. It has never lost." There is a murmur. Many of them have met that pan.
-      The goði weighs it in his hands. "It is iron," he says slowly. "It is heavy. And it has a handle." He looks up at the roof and waits a little, in case somebody up there wants to object. Then he lays the frying pan in {partner.name}'s lap. Your aunt cries so loudly that nobody hears the blessing. The smith polishes the handle with his sleeve.
-  + extra choice: Take {partner.name}'s hand and say that you need no sign to know this   (same result as choice 2)
-    then: You stand up without letting go. "I do not need a hammer to know," you say. It is not a loud voice, but it reaches all the way back to the wall. "I knew it before today. I will know it tomorrow, when you all have headaches."
-      Nobody mumbles any more. Then the smith gets up. He pulls his own hammer out of his belt, black with work, and dries it on his shirt. "Take mine, then," he says, thick in the voice. "Not because you need it." {partner.name} holds on to it with one hand, and to you with the other.
-
-[step night] pic: p1_1, fx: fire, day: False
-The feast goes on until the lamps burn down. Your aunt dances with the smith. Drifa plays the drum until the skin breaks, and the goði falls asleep under the table with a flower in his ear.
-Then six witnesses follow you home with torches, as the law says that they must, so that everybody can swear that the two of you went in through the same door. They sing songs that make even your aunt blush. "Out!" she shouts at last, and closes the door behind them. She has decided to sleep in the hall tonight, she says. She has heard that the benches are very good.
-And then it is quiet. You are standing in your own house. The fire is burning low. {partner.name} is standing in front of you with grass in {partner.his} hair, and looks at the table, where somebody has put flowers on every single chair.
-"So," says {partner.he}, and suddenly sounds a little shy. "Now we live here."
-(extra)
-  1:
-    flag: ho_leif_home
-    kids: 0
-    text: Leif is sleeping at the smith's house. He has been looking forward to it all week.
-    after: She has heard that the benches are very good.
-  2: flag: ho_with_rurik, kids: 0, text: Tora has gone home with Oddveig and the lamb., after: She has heard that the benches are very good.
-  3: kids: 1, text: The rest of the household is asleep there already., after: She has heard that the benches are very good.
-  * Carry {partner.him} over to the bed, and blow out the light
-    then: {partner.name} is heavier than you had thought, and you hit your knee on a chair. "Leave it," says {partner.name} into your neck, and laughs. "Leave the chair."
-      Late in the night you lie awake and listen to somebody else's breath in the house that was so quiet. Outside, the whole of Alder Bay is still singing, completely out of tune.
-      -> effects: marry: partner, intimacy: partner, flags: [ho_married; ho_wedding_done], people: [id: partner, bond: 20], xp: 30
-  * Sit down by the fire and talk until it gets light
-    then: You are both much too tired, and much too awake. So you sit down on the floor in front of the fire, with the blanket around you, and eat the rest of the honey cake with your fingers.
-      You talk about everything. You talk about what you are afraid of, and what the first child ought to be called, and who has to go out to the goat in the morning. When the sun comes up, you are lying there, in the middle of the floor, with your shoes on and {partner.name}'s head on your chest. That is how your aunt finds you. She closes the door again, very quietly.
-      -> effects: marry: partner, flags: [ho_married; ho_wedding_done], people: [id: partner, bond: 22], xp: 30
-  + extra choice: Say that it is too quiet, and that you can hear somebody breathing under the bed   (same result as choice 1)
-    then: {partner.name} bends down and looks. "Hello," says {partner.he}. Out comes the smith's youngest, with honey cake all over his face, and after him a girl, a dog, and Ubbe, who cannot explain anything. You put them out, one after another, each with a piece of cake.
-      Then you check behind the barrels too. And in the chest. When you turn around, {partner.name} has bolted the door and is leaning against it, laughing. "Now," {partner.he} says, and the shyness is gone. There is nobody else in the house at all that night, except for the goat, and she keeps her eyes shut.
-  + extra choice: Say that you are so happy that you do not know what to do with your hands   (same result as choice 2)
-    then: "Give them to me," says {partner.name}. {partner.He} takes them both and holds them, and there you stand, in the middle of the floor, like two people who are going to dance and have forgotten how one begins.
-      "I practised something nice to say," {partner.he} admits. "It is gone." "Mine too," you say. So you eat honey cake instead, and tell each other everything you had been going to say, backwards. When your aunt comes home, you are asleep on the floor, still holding hands. She closes the door again without a sound.
 
 === END OF FILE hearth-scenes-6.txt

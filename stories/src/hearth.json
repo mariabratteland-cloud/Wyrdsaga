@@ -47,6 +47,10 @@
       "needs": {
        "flags": [
         "ho_barrel_done"
+       ],
+       "not_flags": [
+        "ho_bad_cover_ubbe",
+        "ho_bad_staves"
        ]
       }
      },
@@ -56,6 +60,10 @@
        "part": "evening",
        "flags": [
         "ho_barrel_done"
+       ],
+       "not_flags": [
+        "ho_bad_cover_ubbe",
+        "ho_bad_staves"
        ]
       }
      }
@@ -124,6 +132,10 @@
       "needs": {
        "flags": [
         "ho_barrel_done"
+       ],
+       "not_flags": [
+        "ho_bad_cover_ubbe",
+        "ho_bad_staves"
        ]
       },
       "effects": {
@@ -3517,7 +3529,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask why Torgrim never lets Ylva sail",
@@ -3543,7 +3556,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask her nothing, and wash the cups with her",
@@ -3568,7 +3582,8 @@
          ],
          "xp": 20,
          "flags": [
-          "ho_drifa_done"
+          "ho_drifa_done",
+          "ho_good_cups"
          ]
         },
         "next": null
@@ -3587,10 +3602,60 @@
          ],
          "silver": -1,
          "flags": [
-          "ho_drifa_done"
+          "ho_drifa_done",
+          "ho_good_cups"
          ]
         },
         "next": null
+       },
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Find out who would pay for your silence and collect the silver",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "\"The man with the red purse,\" says Drifa. \"He cried behind the woodshed. Leave him be. I was only telling you how much I hear.\"\n\nWhen he comes in, you draw him aside. You have hardly said the word woodshed before he presses two pieces of silver into your hand.\n\n\"Who else knows?\"\n\nYou glance at the tub. By the time you look back, he is on his way over to Drifa. She looks up at you through the handle of a cup.",
+        "effects": {
+         "flags": [
+          "ho_drifa_done",
+          "ho_bad_whisper"
+         ],
+         "log": "You took silver to keep quiet and gave away who had told you.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": -8
+          }
+         ],
+         "silver": 2,
+         "qend": "ho_drifa_done"
+        }
+       }
+      },
+      {
+       "t": "Help Drifa work out which tunes bring in the most silver",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "You lay out a cup for each tune Drifa played last night. She turns one upside down each time she remembers somebody handing her silver. You point to the little group of upturned cups.\n\n\"Those are the ones where I stop just before the last beat,\" she says. \"They pay me to finish.\"\n\nYou tap one of the tunes on the tub. When you stop, a hand comes through the serving hatch with a little piece of silver in it. Drifa bites the cloth to keep from laughing.",
+        "effects": {
+         "flags": [
+          "ho_drifa_done"
+         ],
+         "log": "You helped Drifa find out which tunes bring in the most silver.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 9
+          }
+         ],
+         "xp": 8
+        }
        }
       }
      ],
@@ -3671,7 +3736,10 @@
            "bond": 18
           }
          ],
-         "xp": 25
+         "xp": 25,
+         "flags": [
+          "ho_good_launch"
+         ]
         },
         "next": "after"
        },
@@ -3684,10 +3752,14 @@
            "id": "ylva",
            "bond": 15
           }
+         ],
+         "flags": [
+          "ho_good_launch"
          ]
         },
         "next": "after"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Push a log across the path of the ship",
@@ -3711,7 +3783,8 @@
           }
          ],
          "flags": [
-          "ho_scratch"
+          "ho_scratch",
+          "ho_good_launch"
          ],
          "xp": 25
         },
@@ -3726,10 +3799,14 @@
            "id": "ylva",
            "bond": 12
           }
+         ],
+         "flags": [
+          "ho_good_launch"
          ]
         },
         "next": "after"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Shout to the men to pull on one side only",
@@ -3749,7 +3826,10 @@
           }
          ],
          "xp": 25,
-         "renown": 1
+         "renown": 1,
+         "flags": [
+          "ho_good_launch"
+         ]
         },
         "next": "after"
        },
@@ -3761,10 +3841,14 @@
            "id": "ylva",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_launch"
          ]
         },
         "next": "after"
-       }
+       },
+       "mark": 0
       }
      ],
      "pic": "p4_3"
@@ -3794,7 +3878,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Say: \"I saw a father who was very frightened\"",
@@ -3821,7 +3907,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Make her laugh by copying her father's walk",
@@ -3869,6 +3957,32 @@
          ]
         },
         "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Claim the reward for being first to spot the crack",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "Before you can answer, the owner comes down the beach looking for the person who cried out about the log. He has three pieces of silver in his hand. You put out yours.\n\n\"I spotted it from right here,\" you say. \"That log was ready to go.\"\n\nHe puts the silver in your hand. Ylva waits until he has gone.\n\nShe takes the wet cloth off your knee, wrings it out and folds it into a very small square. \"I asked you what you saw,\" she says. \"I should have asked what you heard.\"",
+        "effects": {
+         "flags": [
+          "ho_ylva1_done",
+          "ho_bad_first_cry"
+         ],
+         "log": "You took the reward for Ylva's warning.",
+         "people": [
+          {
+           "id": "ylva",
+           "bond": -5
+          }
+         ],
+         "silver": 3,
+         "qend": "ho_ylva1_done"
+        }
        }
       }
      ],
@@ -3969,7 +4083,9 @@
          ]
         },
         "next": "fog"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take an oar and jump on board at once",
@@ -3989,7 +4105,8 @@
         },
         "next": "fog"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask her why her father would burn it",
@@ -4013,7 +4130,9 @@
         },
         "next": "fog"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p4_3"
@@ -4047,7 +4166,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Sing, so that you can hear the echo from the cliffs",
@@ -4094,7 +4215,9 @@
          "xp": 20
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Take the oar out of her hands and hold them until they are warm",
@@ -4116,7 +4239,8 @@
          "flags": [
           "ho_ylva_sailed",
           "ho_ylva_eirik",
-          "ho_ylva2_done"
+          "ho_ylva2_done",
+          "ho_good_cold_hands"
          ],
          "xp": 25
         },
@@ -4134,11 +4258,40 @@
          "hp": -1,
          "flags": [
           "ho_ylva_sailed",
-          "ho_ylva2_done"
+          "ho_ylva2_done",
+          "ho_good_cold_hands"
          ],
          "xp": 15
         },
         "next": null
+       },
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Cut the fishing net loose and leave it for the tide",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "home",
+       "win": {
+        "text": "A line of little wooden floats comes out of the fog. It runs across the narrow way between two rocks. You could push the floats under the keel and free them one at a time. Instead you let the ship drift along the floats until you reach a post.\n\nYou cut the rope at the post and the whole net swings away. You row through the gap. A little further on you hear the loose end tearing on the rocks.\n\nYlva takes the steering oar again. Back in the cave she pulls a float off the blade. \"I know the cut on this. Two houses fish with that net.\"",
+        "effects": {
+         "flags": [
+          "ho_ylva_sailed",
+          "ho_ylva2_done",
+          "ho_bad_drift_net"
+         ],
+         "log": "You cut a shared fishing net to get Ylva's ship home through the fog.",
+         "people": [
+          {
+           "id": "ylva",
+           "bond": 6
+          }
+         ],
+         "xp": 10,
+         "qend": "ho_ylva2_done"
+        }
        }
       }
      ],
@@ -4229,7 +4382,8 @@
         },
         "next": "kiss"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Kiss her instead of answering",
@@ -4253,7 +4407,8 @@
         },
         "next": "kiss"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say that you are her friend, and that she should follow her own heart",
@@ -4271,7 +4426,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p3_2"
@@ -4305,7 +4461,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Kiss her good night, and say that you will speak to Torgrim",
@@ -4331,7 +4488,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Tell her that you want this, but slowly",
@@ -4354,7 +4512,26 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Tell the hall how thinking about you cost Ylva a plank",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You hold your hands a little way apart. \"How much does a ship shrink when the builder starts thinking about somebody? I've got a whole bench of men who'll want to hear this.\"\n\n\"I told you that because we were alone,\" says Ylva.\n\nThe words are still funny to you the next morning. When somebody in the hall asks how things are going at the boatyard, you give them the whole story. You have to stand on a bench to show the back row how short the plank was.",
+        "effects": {
+         "flags": [
+          "ho_ylva3_done",
+          "ho_bad_short_plank"
+         ],
+         "log": "You made a joke in the hall out of something Ylva told you in private.",
+         "qend": "ho_ylva3_done"
+        }
+       }
       }
      ],
      "pic": "p4_3",
@@ -4440,13 +4617,16 @@
          ],
          "flags": [
           "ho_engaged",
-          "ho_with_ylva"
+          "ho_with_ylva",
+          "ho_good_eirik"
          ],
          "xp": 30
         },
         "next": "yes"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Do not praise anything. Ask why the plank is cut against the grain",
@@ -4474,7 +4654,9 @@
         },
         "next": "yes"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Speak straight from the heart",
@@ -4513,7 +4695,9 @@
          "hp": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       }
      ],
      "pic": "p3_3"
@@ -4541,13 +4725,16 @@
          ],
          "flags": [
           "ho_ship_blessed",
-          "ho_torgrim_done"
+          "ho_torgrim_done",
+          "ho_good_two_builders"
          ],
          "xp": 20
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Laugh. You cannot stop yourself",
@@ -4574,7 +4761,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Set the day for the wedding at once, before anybody changes their mind",
@@ -4601,7 +4789,39 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Press Torgrim for the boatyard's best oak as a wedding gift",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You point to the stack of seasoned oak beside the wall. A load of that would pay for a good deal of work on the farm. \"If I'd had eleven ships, I suppose you'd have offered me the whole stack.\"\n\nTorgrim studies you. Then he begins to carry the oak outside.\n\n\"I thought we'd settled this,\" says Ylva.\n\n\"We had,\" says her father. He lays the last plank on the cart. \"You have my word. You can have the wood as well.\" He pulls the cart out himself.",
+        "effects": {
+         "flags": [
+          "ho_torgrim_done",
+          "ho_bad_oak_gift"
+         ],
+         "log": "After Torgrim agreed to the marriage, you pressed him for a cartload of seasoned oak.",
+         "people": [
+          {
+           "id": "torgrim",
+           "bond": -6
+          },
+          {
+           "id": "ylva",
+           "bond": -2
+          }
+         ],
+         "gear_add": [
+          "A cartload of seasoned oak"
+         ],
+         "qend": "ho_torgrim_done"
+        }
+       }
       }
      ],
      "pic": "p3_3"
@@ -4837,7 +5057,10 @@
            "bond": 20
           }
          ],
-         "xp": 25
+         "xp": 25,
+         "flags": [
+          "ho_good_bog"
+         ]
         },
         "next": "dry"
        },
@@ -4854,10 +5077,14 @@
            "id": "tora",
            "bond": 18
           }
+         ],
+         "flags": [
+          "ho_good_bog"
          ]
         },
         "next": "dry"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Pull up the sheep fence and make a bridge of it",
@@ -4880,7 +5107,10 @@
            "bond": 14
           }
          ],
-         "xp": 25
+         "xp": 25,
+         "flags": [
+          "ho_good_bog"
+         ]
         },
         "next": "dry"
        },
@@ -4898,11 +5128,13 @@
           }
          ],
          "flags": [
-          "ho_sheep_loose"
+          "ho_sheep_loose",
+          "ho_good_bog"
          ]
         },
         "next": "dry"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Throw one end of your cloak to Rurik, and form a chain with him",
@@ -4925,7 +5157,10 @@
            "bond": 14
           }
          ],
-         "xp": 25
+         "xp": 25,
+         "flags": [
+          "ho_good_bog"
+         ]
         },
         "next": "dry"
        },
@@ -4942,10 +5177,14 @@
            "id": "tora",
            "bond": 16
           }
+         ],
+         "flags": [
+          "ho_good_bog"
          ]
         },
         "next": "dry"
-       }
+       },
+       "mark": 0
       }
      ],
      "pic": "p5_3"
@@ -4978,7 +5217,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask him to tell you about Tora's mother",
@@ -5004,7 +5245,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say nothing, and hold the ball of wool for him",
@@ -5027,7 +5270,59 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Name a price for getting Tora out of the bog",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "\"I was thinking what you'd have paid to have somebody there,\" you say. \"A good fleece, at least.\"\n\nRurik draws the bone needle through the last loop and cuts the yarn with his teeth. He brings you a fleece so fine that you can pull a thread from it almost as long as your arm.\n\n\"Would you have gone out there if I hadn't had it?\" he asks.\n\nYou start to answer. He holds up one finger. Tora has stirred in her sleep. He waits until she settles before he opens the door for you.",
+        "effects": {
+         "flags": [
+          "ho_rurik1_done",
+          "ho_bad_bog_price"
+         ],
+         "log": "You asked Rurik to pay for Tora's rescue and took a fine fleece.",
+         "people": [
+          {
+           "id": "rurik",
+           "bond": -4
+          }
+         ],
+         "gear_add": [
+          "A fine fleece from Rurik"
+         ],
+         "qend": "ho_rurik1_done"
+        }
+       }
+      },
+      {
+       "t": "Ask Rurik for a spade and go back to the bog",
+       "k": "adv",
+       "mark": 2,
+       "th": "home",
+       "win": {
+        "text": "\"You're going back?\" Rurik puts his needle down.\n\nYou explain that the next person coming over the hill will see what looks like a patch of good grass. He finds you a spade and a little bundle of stakes.\n\nBy the time the last stake is in, your clothes are wet all over again. On the way back you meet a woman leading two cows. She stops at the first stake and turns up the hill. You hear her calling to somebody behind her to do the same.",
+        "effects": {
+         "flags": [
+          "ho_rurik1_done",
+          "ho_good_bog_posts"
+         ],
+         "log": "You marked the edge of the bog so people could see where the ground gave way.",
+         "people": [
+          {
+           "id": "rurik",
+           "bond": 12
+          }
+         ],
+         "xp": 15
+        }
+       }
       }
      ],
      "pic": "p1_4",
@@ -5116,7 +5411,8 @@
          ],
          "xp": 30,
          "flags": [
-          "ho_cloud_saved"
+          "ho_cloud_saved",
+          "ho_good_wolf_watch"
          ]
         },
         "next": "dawn"
@@ -5133,12 +5429,15 @@
          ],
          "flags": [
           "ho_cloud_saved",
-          "ho_bitten"
+          "ho_bitten",
+          "ho_good_wolf_watch"
          ],
          "xp": 20
         },
         "next": "dawn"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Stay with the flock and send Rurik after the lamb",
@@ -5163,7 +5462,8 @@
          ],
          "xp": 30,
          "flags": [
-          "ho_cloud_saved"
+          "ho_cloud_saved",
+          "ho_good_wolf_watch"
          ]
         },
         "next": "dawn"
@@ -5183,11 +5483,14 @@
           }
          ],
          "flags": [
-          "ho_cloud_saved"
+          "ho_cloud_saved",
+          "ho_good_wolf_watch"
          ]
         },
         "next": "dawn"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Frighten the wolves away with a trick",
@@ -5212,7 +5515,8 @@
          ],
          "xp": 30,
          "flags": [
-          "ho_cloud_saved"
+          "ho_cloud_saved",
+          "ho_good_wolf_watch"
          ]
         },
         "next": "dawn"
@@ -5232,11 +5536,14 @@
           }
          ],
          "flags": [
-          "ho_cloud_saved"
+          "ho_cloud_saved",
+          "ho_good_wolf_watch"
          ]
         },
         "next": "dawn"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       }
      ],
      "pic": "p1_4",
@@ -5262,13 +5569,16 @@
          ],
          "flags": [
           "ho_hrafnar_no",
-          "ho_rurik2_done"
+          "ho_rurik2_done",
+          "ho_good_own_answer"
          ],
          "xp": 25
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask Hrafnar how many of his men from last time are alive",
@@ -5315,7 +5625,9 @@
          "hp": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Say that three winters of food is a good offer, and that he should think about it",
@@ -5340,7 +5652,34 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Sell Hrafnar the names of three men looking for work at sea",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "Hrafnar pays you a piece of silver for each of three men who have asked about work at sea. You tell him to try the boatyard before the morning meal.\n\n\"Tell them what the work is,\" says Rurik.\n\n\"They'll hear about the silver,\" says Hrafnar. \"Are you coming?\"\n\nRurik throws the purse back. \"I've heard about the rest.\"\n\nYou have three warm pieces of silver in your palm. The captain goes down the hill whistling. Rurik picks up the cup he dropped and scrubs the dirt out with his thumb.",
+        "effects": {
+         "flags": [
+          "ho_hrafnar_no",
+          "ho_rurik2_done",
+          "ho_bad_crew"
+         ],
+         "log": "You sold Hrafnar three names for his raid. Rurik refused to sail.",
+         "people": [
+          {
+           "id": "rurik",
+           "bond": -5
+          }
+         ],
+         "silver": 3,
+         "qend": "ho_rurik2_done"
+        }
+       }
       }
      ],
      "pic": "p1_4",
@@ -5442,7 +5781,9 @@
          "xp": 20
         },
         "next": "asks"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take his hand and say: \"Yes, whatever the question is\"",
@@ -5470,7 +5811,8 @@
         },
         "next": "fire"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Tell him gently that you want to be his friend, and Tora's",
@@ -5494,7 +5836,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_4",
@@ -5596,7 +5939,8 @@
         },
         "next": "fire"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Tell him that you want to be his friend",
@@ -5620,7 +5964,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say that you need some time to think",
@@ -5636,7 +5981,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_4"
@@ -5670,7 +6016,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask him what he had planned to say before the trouble with the well",
@@ -5694,7 +6041,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say that you will go to Oddveig yourself",
@@ -5724,7 +6072,27 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Tell a man who owes you silver that Rurik will collect it",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "\"I know one man who'd be afraid of you,\" you say. \"He owes me two silver. I could tell him you'll come for it. That would save me another walk.\"\n\n\"I'd like to go down there for water sometimes,\" says Rurik. \"Just for water.\"\n\nThe next morning you find the man by the well and say Rurik Ashmane will be calling if he can't pay. He empties his purse into your hand so quickly that you have to catch the second piece against your knee.",
+        "effects": {
+         "flags": [
+          "ho_rurik3_done",
+          "ho_bad_ashmane"
+         ],
+         "log": "You collected two silver by threatening a debtor with a visit from Rurik.",
+         "silver": 2,
+         "qend": "ho_rurik3_done"
+        }
+       }
       }
      ],
      "pic": "p1_1",
@@ -5822,13 +6190,16 @@
          ],
          "flags": [
           "ho_engaged",
-          "ho_with_rurik"
+          "ho_with_rurik",
+          "ho_good_signy"
          ],
          "xp": 30
         },
         "next": "yes"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give her the shawl that Signy made",
@@ -5855,7 +6226,8 @@
          "flags": [
           "ho_engaged",
           "ho_with_rurik",
-          "ho_shawl_given"
+          "ho_shawl_given",
+          "ho_good_signy"
          ],
          "gear_drop": [
           "Signy's grey shawl"
@@ -5864,7 +6236,9 @@
         },
         "next": "yes"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell her that you will not take Tora away from her",
@@ -5903,7 +6277,9 @@
          "hp": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p1_2"
@@ -5940,7 +6316,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take Tora out to look at the stars, so that they can talk",
@@ -5962,12 +6340,15 @@
          ],
          "xp": 20,
          "flags": [
-          "ho_oddveig_done"
+          "ho_oddveig_done",
+          "ho_good_room_to_talk"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Lift your cup and drink to Signy",
@@ -5998,7 +6379,37 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Make Oddveig say how many years she let Rurik blame himself",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You are angry enough to want a number. \"How many years did you let him think he should have stayed?\"\n\nOddveig starts counting on her fingers. For once you have got the better of her.\n\nA small hand comes across the table and closes round the first finger. Then Tora takes the next one. She holds on until her grandmother has made a fist inside her two hands.\n\n\"That's enough counting,\" Rurik says. He gets up to clear the table. His plate is still full.",
+        "effects": {
+         "flags": [
+          "ho_oddveig_done",
+          "ho_bad_count_years"
+         ],
+         "log": "You made Oddveig count the years in front of Rurik and Tora.",
+         "people": [
+          {
+           "id": "oddveig",
+           "bond": -7
+          },
+          {
+           "id": "rurik",
+           "bond": -3
+          }
+         ],
+         "qend": "ho_oddveig_done"
+        }
+       }
       }
      ],
      "pic": "p1_1",
@@ -6255,7 +6666,9 @@
         },
         "next": "deal"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Put the spoon back exactly where it was",
@@ -6272,7 +6685,9 @@
         },
         "next": "deal"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Knock back",
@@ -6289,7 +6704,8 @@
         },
         "next": "deal"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p7_2"
@@ -6316,7 +6732,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Try to bargain for something better",
@@ -6354,7 +6771,8 @@
          "xp": 15
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say thank you, but that you want to be neighbours without a bargain",
@@ -6375,7 +6793,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Give her the memory: one day of your life",
@@ -6400,7 +6819,30 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Promise a bowl of porridge and keep the size to yourself",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "You have a little wooden bowl at home, just big enough to hold a hazelnut. You think of all the butter you'll save.\n\n\"A bowl every longest night,\" you say. \"You have my word.\"\n\n\"And you have mine.\" She gives you a warm silver spoon. \"I'll sing beside the cradle if ever you need me.\"\n\nAs you leave, you hear her calling down into the hill. \"Fetch me the little knife. I have to make something to fit a very small bowl.\"",
+        "effects": {
+         "flags": [
+          "ho_hid_porridge",
+          "ho_mound_done",
+          "ho_bad_tiny_bowl"
+         ],
+         "log": "You promised porridge, meaning to use a bowl hardly bigger than a nut.",
+         "gear_add": [
+          "A warm silver spoon"
+         ],
+         "qend": "ho_mound_done"
+        }
+       }
       }
      ],
      "pic": "p7_2"
@@ -6494,7 +6936,9 @@
          "xp": 15
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Clean the whole stone, and paint the runes red again",
@@ -6516,13 +6960,16 @@
          "renown": 1,
          "flags": [
           "ho_asa",
-          "ho_stone_done"
+          "ho_stone_done",
+          "ho_good_asa"
          ],
          "xp": 25
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Leave a gift at the stone, and let it be",
@@ -6545,7 +6992,30 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Scrape out the red paint to use on your own carvings",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "home",
+       "win": {
+        "text": "You work the point of your knife into the deep cuts. The paint comes away in little flakes. You have enough to colour a whole row of carved animals before the goði sees your hand.\n\n\"Can you still read it?\" he asks.\n\nThere is a short word near the bottom that you could see quite clearly a moment ago. Now you cannot tell where the first rune ends and a crack in the stone begins. You fold the flakes into a scrap of leather.",
+        "effects": {
+         "flags": [
+          "ho_stone_done",
+          "ho_bad_red_dust"
+         ],
+         "log": "You scraped the last red paint out of the old runes for your own use.",
+         "gear_add": [
+          "Red paint flakes wrapped in leather"
+         ],
+         "qend": "ho_stone_done"
+        }
+       }
       }
      ],
      "pic": "p2_2"
@@ -6632,13 +7102,16 @@
          ],
          "flags": [
           "ho_leif_home",
-          "ho_boy_done"
+          "ho_boy_done",
+          "ho_good_leif"
          ],
          "xp": 30
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Let him keep the cheese, and find him a place in the village",
@@ -6656,14 +7129,17 @@
          ],
          "flags": [
           "ho_leif_smith",
-          "ho_boy_done"
+          "ho_boy_done",
+          "ho_good_leif"
          ],
          "renown": 1,
          "xp": 25
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Try to find out what happened to his father's ship",
@@ -6685,7 +7161,8 @@
          "flags": [
           "ho_leif_home",
           "ho_leif_knows",
-          "ho_boy_done"
+          "ho_boy_done",
+          "ho_good_leif"
          ],
          "xp": 35
         },
@@ -6702,11 +7179,63 @@
          ],
          "flags": [
           "ho_leif_home",
-          "ho_boy_done"
+          "ho_boy_done",
+          "ho_good_leif"
          ],
          "xp": 20
         },
         "next": null
+       },
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Make Leif work off the cheese before you give him a bed",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "\"The wood was for the first piece,\" you say. \"There's a good bit more cheese gone than that.\"\n\nLeif goes out and starts carrying logs up to the house. It saves you a cold trip in the morning. When the pile comes up to the latch, Bergny opens the door.\n\n\"Where do you expect him to put the next one?\"\n\nYou take the log from him. Your aunt gives him a bed in the house. By the time you have cleared a way to the door, he is asleep with his hands still curled round an armful of air.",
+        "effects": {
+         "flags": [
+          "ho_leif_home",
+          "ho_boy_done",
+          "ho_bad_wood_due"
+         ],
+         "log": "Leif came to live with you after you made him carry more wood to pay for his food.",
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -6
+          }
+         ],
+         "qend": "ho_boy_done"
+        }
+       }
+      },
+      {
+       "t": "Ask him to help choose a place for his things",
+       "k": "do",
+       "mark": 2,
+       "th": "people",
+       "win": {
+        "text": "Leif puts one hand in his pocket. He brings out a fish bone with a hole through it and a very short piece of string.\n\n\"How much room does that take?\" you ask.\n\n\"That's all I've got.\"\n\nYou take your own cloak off the peg by the fire and hang the bone there by its string. Bergny shows him his bed. After supper he gets up twice to see if the bone is still there. The third time he comes back with your cloak and spreads it over you.",
+        "effects": {
+         "flags": [
+          "ho_leif_home",
+          "ho_boy_done",
+          "ho_good_own_peg"
+         ],
+         "log": "Leif moved in and got a peg of his own by the fire.",
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 16
+          }
+         ],
+         "xp": 25
+        }
        }
       }
      ],
@@ -7141,7 +7670,8 @@
          "xp": 15
         },
         "next": "hall"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Take {partner.name}'s hand, and cross the line together",
@@ -7161,7 +7691,8 @@
         },
         "next": "hall"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Pull at {partner.name}'s belt, so that {partner.he} loses the lead",
@@ -7184,7 +7715,29 @@
         },
         "next": "hall"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Turn back for the guests who cannot keep up",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "Two women have stopped halfway up the hill. One has lost the sole of her shoe and the other is trying to tie it on with a length of grass.\n\nYou sit down beside them and unlace one of your own shoes. By the time you have tied the sole back on, the cheering has stopped.\n\nYou arrive at the hall walking three abreast. {partner.name} comes out to meet you. \"There you are! I saved you a place beside me at the table. I see I'll have to move two more people.\"",
+        "effects": {
+         "log": "You stopped to mend a guest's shoe and came in at the back of the wedding race.",
+         "people": [
+          {
+           "id": "partner",
+           "bond": 6
+          }
+         ],
+         "xp": 8,
+         "flags": []
+        },
+        "next": "hall"
+       }
       }
      ],
      "pic": "p5_2"
@@ -7232,7 +7785,9 @@
          "xp": 15
         },
         "next": "night"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask the smith for his own hammer",
@@ -7275,7 +7830,9 @@
          "xp": 15
         },
         "next": "night"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Knock three times on the floor, and ask your neighbour below for help",
@@ -7303,7 +7860,31 @@
         },
         "next": "night"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Bar the doors until somebody hands over the hammer",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "You drop the bar across the doors. \"Somebody in here knows where it is. We can all sit here until it comes back.\"\n\nYou have never made so many people sit down at once. An old man at the end of the bench keeps asking to go outside. You tell him it will only take a moment.\n\nThe goði finds the hammer in the folds of his own cloak. He lays it in {partner.name}'s lap. When you lift the bar, the old man goes out with his cloak tied round his waist.",
+        "effects": {
+         "flags": [
+          "ho_bad_barred_hall"
+         ],
+         "log": "You barred the hall until the goði found the missing hammer in his cloak.",
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -6
+          }
+         ]
+        },
+        "next": "night"
+       }
       }
      ],
      "pic": "p2_1"
@@ -7335,7 +7916,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Sit down by the fire and talk until it gets light",
@@ -7360,7 +7942,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_1",
@@ -8937,7 +9520,8 @@
         "effects": {
          "flags": [
           "ho_ubbe_told",
-          "ho_barrel_done"
+          "ho_barrel_done",
+          "ho_good_ubbe_truth"
          ],
          "people": [
           {
@@ -8958,7 +9542,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Say that you did it, so that Ubbe is safe",
@@ -8970,7 +9556,8 @@
         "effects": {
          "flags": [
           "ho_ubbe_told",
-          "ho_barrel_done"
+          "ho_barrel_done",
+          "ho_bad_cover_ubbe"
          ],
          "silver": -3,
          "people": [
@@ -8991,7 +9578,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "word"
       },
       {
        "t": "Get everybody to brew a new barrel before the feast",
@@ -9006,7 +9595,8 @@
         "effects": {
          "flags": [
           "ho_ubbe_told",
-          "ho_barrel_done"
+          "ho_barrel_done",
+          "ho_good_feast_help"
          ],
          "renown": 2,
          "people": [
@@ -9036,7 +9626,8 @@
         "effects": {
          "flags": [
           "ho_ubbe_told",
-          "ho_barrel_done"
+          "ho_barrel_done",
+          "ho_good_feast_help"
          ],
          "people": [
           {
@@ -9055,6 +9646,37 @@
          "xp": 25
         },
         "next": null
+       },
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Break up the barrel for firewood before Yusuf can see the damage",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "You pull the string loose, put a foot through the bottom and split the staves against the anvil. When Yusuf comes round the corner you are tying up a bundle of kindling.\n\n\"Where's my barrel?\"\n\n\"It leaked,\" you say. \"We saved you a little firewood.\"\n\nAlva comes up behind him with two crushed flowers she found among the sticks. Ubbe goes red. \"I brought you those,\" he tells her.\n\n\"Then you can walk me home and tell me the rest,\" she says. \"I'd like to hear it before somebody puts it on the fire.\"",
+        "effects": {
+         "flags": [
+          "ho_ubbe_told",
+          "ho_barrel_done",
+          "ho_bad_staves"
+         ],
+         "log": "You broke up the barrel to hide the damage. Ubbe told Alva who brought the flowers.",
+         "people": [
+          {
+           "id": "yusuf",
+           "bond": -4
+          },
+          {
+           "id": "alva",
+           "bond": 3
+          }
+         ],
+         "qend": "ho_barrel_done"
+        }
        }
       }
      ],

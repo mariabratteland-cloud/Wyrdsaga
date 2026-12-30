@@ -1,173 +1,172 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 32 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 32 of 43
 
 ======================================================================
-SCENE ho_q_dice: The Boy with the New Boots
-label: Watch the stranger who always wins, k: adv, at: hall, who: thyra, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_dice_on], not_flags: [ho_q_dice_done], min_age: 18, start: a
-People: id: thyra, name: Thyra Loudlaugh, gender: woman, age: 47, role: Plays dice, and wins; id: stig, name: Stig, gender: man, age: 22, role: A stranger who always wins; id: eldrid, name: Eldrid Nightbraid, gender: woman, age: 30, role: Buys and sells secrets
+SCENE ho_q_shuttle: The Jarl of the Birches
+label: Find the crow that steals shining things, k: adv, at: forest, who: frida, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_shuttle_on], not_flags: [ho_q_shuttle_done], min_age: 18, start: a
+People: id: frida, name: Frida Foxglove, gender: woman, age: 22, role: Sells mushrooms, and most of them are safe
 
-[step a] pic: p2_1, day: False
-He is called Stig, he is twenty-two years old, and he smiles as if everybody was his friend. A pile of silver lies in front of him. On top of it there is a plain, thin ring. He rolls. Two sixes. "Lucky again," he says and spreads out his arms.
-Thyra is sitting across from him with her hands flat on the table. There is no laughter in her. Behind her, in the shadows, sits Eldrid. She lifts one finger, and moves it, very slightly, downwards. She knows something. She also wants to be paid for it.
-You look at the dice. They are ordinary. You look at his hands. They are clean. And yet you have the feeling that somebody is laughing at you, very quietly, from under the table.
-  * Look under the table   (roll: stat: WIS, dc: 12, mark: 1, th: word)
-    goes well: You drop your spoon and bend down to get it. Under the table sits a nisse, no bigger than a cat. He is lying on his back and pushing the plank up from below, exactly when the dice stop. He sees you. He puts a finger on his lips.
-      You put your porridge down on the floor, with butter in it. He looks at it. He looks at the boy. "He only gives me water gruel," says the nisse aloud. And then he moves to the other side of the table. Thyra rolls eleven double sixes in a row. The whole hall hears her laugh again.
-      -> effects: xp: 35, silver: 4, people: [id: thyra, bond: 18], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
-    goes wrong: You bend down, and get a boot in the face. "Oh, sorry," says Stig sweetly.
-      But the boot is new, and it is stiff, and it hurt him more than it hurt you. "Ow!" says Stig, and jumps up. The table goes over, and out from under it rolls a very small, very angry nisse in a red cap. It becomes quiet. "That," says Thyra slowly, "is actually a really good trick." She starts to laugh. She wins the ring back in the next round.
-      -> effects: xp: 25, hp: -1, people: [id: thyra, bond: 18], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
-  * Tell Eldrid a secret, and hear what she knows   (mark: 1, th: people)
-    then: You bend down to her ear. You tell her something that you have never told anybody. Eldrid listens, and for a moment she looks quite moved. "He is Thyra's stepson," she whispers back. "The old man's boy from before. He thinks that she only took the silver. He has come to take it back."
-      You say it aloud. Thyra lifts her head. "Little Stig?" she says. "You were seven. You hid under the table." His smile disappears, and there is only a boy left. "I loved him, you fool," says Thyra. She pushes the entire pile over to him. "That was always yours. But the ring is mine." He gives it to her. They sit there until dawn and talk about the same man.
-      -> effects: xp: 40, people: [id: thyra, bond: 20; id: eldrid, bond: 10], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
-  * Challenge him yourself, with Thyra's two-tailed coin   (mark: 0)
-    then: "One throw," you say. "Everything against the ring. Heads you win, tails I win." Stig looks at the coin. He looks at you. Under the table something begins to giggle.
-      Tails. "One cannot push on a coin in the air," you say kindly to the table. The nisse comes out. He takes off his cap to you, with great respect. Stig turns around and is going to run, but he stops when Thyra calls. "Sit down, boy," she says. "You need somebody to teach you to lose first." He is there every evening now. He is getting quite good at it.
-      -> effects: xp: 35, people: [id: thyra, bond: 16], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
-  * Ask why Thyra married and take her first answer as the whole truth   (bad: 1, mark: -2, th: word)
-    then: "That ring was my father's!" Stig shouts. "Did you ever love him?"
-      People start shouting back. You ask Thyra why she married the man.
-      "For his money," she says. "And then I..."
-      You turn to Stig. "There you are. You've had your answer. Give her the ring and you can go."
-      It ends the shouting. He puts the ring in her hand and walks out. Thyra tries to follow, but a whole bench has to move first.
-      "I had eleven years with that man," she says. "You might have given me another breath."
-      -> effects: people: [id: thyra, bond: -8], flags: [ho_q_dice_done; ho_bad_q_dice], log: You cut Thyra short. Stig left believing she had wanted only his father's money., qend: ho_q_dice_done
-  * Send Stig away before Thyra can make a scene   (bad: 1, mark: -1, th: people)
-    then: You point to the ring. "What do you want with that?"
-      "It was my father's," Stig says. Thyra gets up so fast that the bench goes over. You know how far her voice carries. You would like to get out of this with some dignity.
-      "Give it back and go," you whisper. "I'll calm her down."
-      Stig slips the ring off the pile and puts it beside her hand. By the time she gets round the table, he's gone.
-      "Little Stig," she says. You have to lean close to hear her. "Where's he staying?"
-      -> effects: people: [id: thyra, bond: -4], flags: [ho_q_dice_done; ho_bad_q_dice], log: You got the ring back for Thyra and sent her stepson away before she could speak to him., qend: ho_q_dice_done
-  + extra choice: Play against him with your eyes shut, and lose on purpose until he gets dizzy   (same result as choice 3, mark: 0)
-    then: You lose your belt. You lose your hat. You lose a cow that you don't have. "Again!" you say, beaming. Stig is starting to sweat. Nobody has ever been this happy about losing. Under the table somebody is panting; it's hard work to push up a plank forty times in a row. "Again!" you say.
-      At forty-one the plank stays down. There's a small, exhausted sound, and a red cap rolls out on the floor with a nisse in it. "I want my SUPPER," he says. The whole hall roars. Thyra laughs so that the lamps swing. She takes her ring back, and she picks up the boy by his collar. "Sit," says Thyra Loudlaugh. "And you too, little one. There's porridge."
-  + extra choice: Ask Stig, quietly, what he really came here for   (same result as choice 2, mark: 2, but with: flags: [ho_good_q_dice])
-    then: "To win," says Stig. The smile is in place. But you just wait, and it isn't easy to keep a smile up on your own. It slides a bit at one side. He looks at the ring. "It was my father's," he says. "She took everything. I was seven." His voice has become much younger than his boots.
-      Thyra has heard it. She has gone quite white. "Stig?" she says. "LITTLE Stig? I looked for you for two years, boy. Your uncle said that you were dead." Nobody at the table is breathing. Eldrid pushes the whole pile of silver over to him with one finger, and for once she doesn't ask for anything for it. Those two sit there until morning. They have the same laugh. You hadn't noticed that before.
+[step a] pic: p5_1, day: True
+The nest is at the very top of the tallest birch, and it glitters. You can see a ring, a spoon, half a comb and something long and white. It must be the shuttle. Frida is standing at the bottom with her basket and her head bent back.
+"He was here before me," she says. "He is called the Jarl. He takes one tenth of everything." The crow puts his head on one side and looks down at you. He has a silver button in his beak. He clearly wants to know what you have brought him.
+"One must not just take it," whispers Frida. "He remembers faces. He dropped a snail on Hroar every day for a year."
+  * Climb up and look him straight in the eye   (roll: stat: DEX, dc: 12, mark: 1, th: people)
+    goes well: You climb. The birch sways like a mast. At the top you and the crow look at each other for a long time, one ruler to another. You put your own spoon in the nest, and you take the shuttle. He thinks about it. Then he bows, very slightly.
+      When you are back on the ground, he drops the silver button on your head. "Change," says Frida, deeply impressed.
+      -> effects: xp: 30, silver: 3, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
+    goes wrong: You are almost there when a branch breaks. You go down through the whole tree, and you say hello to each branch on the way. You land in Frida's basket.
+      The crow leans out over the edge, looks at you, and laughs. He laughs so much that he kicks the shuttle out of the nest. It lands in your lap. "He liked you," says Frida. "Those were good mushrooms, too."
+      -> effects: xp: 20, hp: -2, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
+  * Bargain with him, one shining thing for another   (mark: 1, th: word)
+    then: You hold up a spoon, polished on your sleeve. The crow puts down the button. You hold up two. The crow puts down the ring. You shake your head and point at the shuttle.
+      He walks up and down on the edge of the nest with his wings on his back, exactly like Thorolf. In the end he gets the spoons, a bit of cheese and your promise to say "good day, my lord" every time you walk past. You keep that promise. It is wise.
+      -> effects: xp: 30, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
+  * Ask Frida if her tail can help   (mark: 1, th: people)
+    then: "It only points at what I want most," says Frida. She closes her eyes, and wants the shuttle as hard as she can. The tail swings around like a weathervane, up along the tree, and then it goes on, over to a hollow stump. There is the shuttle. The long white thing in the nest is a chicken bone.
+      "He has fooled everybody," says Frida. The crow looks extremely offended.
+      -> effects: xp: 25, people: [id: frida, bond: 8], flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
+  * Keep the silver in the nest as your climbing fee   (bad: 1, mark: -2, th: word)
+    then: You come down with the shuttle between your teeth and a silver ring in your fist. Frida knows the ring. A woman at the well has been asking about it for days.
+      "I found only the shuttle," you tell the woman when you meet her on the path. You sell the ring on the way home.
+      At the well Jorunn runs her thumb over the little ship her grandmother cut into the bone. Above her, the Jarl opens his beak and says in your voice, "I found only the shuttle."
+      -> effects: silver: 5, flags: [ho_q_shuttle_done; ho_bad_q_shuttle], log: You brought Jorunn her shuttle and sold a ring you knew somebody was looking for., qend: ho_q_shuttle_done
+  * Shake the branch for the shuttle and a spoon for yourself   (bad: 1, mark: -1, th: home)
+    then: The first shake brings down the shuttle. Frida catches it neatly in her skirt. You give the branch another good shake for the spoon. You have been eating with a split one for weeks.
+      The whole nest tips sideways. The spoon drops into your hand and a ring goes straight into a deep crack in the rock.
+      "That woman at the well will be along again tomorrow," says Frida. She kneels down and tries to get two fingers into the crack.
+      -> effects: people: [id: frida, bond: -3], flags: [ho_q_shuttle_done; ho_bad_q_shuttle], log: You recovered the shuttle and took a spoon. A missing ring fell between the rocks., qend: ho_q_shuttle_done
+  + extra choice: Bow deeply and say that you are here on behalf of the Jarl of the Rooks   (same result as choice 2, mark: 0)
+    then: The crow stops short. He puts down the button. It's clear that there's history here. He paces to and fro on the edge of the nest, and he says something long and bitter that makes Frida go red. "I'm not translating that," she whispers.
+      "The Jarl of the Rooks says that you've got the poorest nest in the forest," you say sadly. He's never heard anything like it. He starts to throw things down at you to prove it: a spoon, a buckle, half a comb. The shuttle comes last. You pick it up and put your own shining spoon on a stump. "I'll tell him he was wrong," you say. The crow straightens his feathers. That's all he wanted.
+  + extra choice: Tell him whose it is, and why she needs it   (same result as choice 3, mark: 2, but with: flags: [ho_good_q_shuttle])
+    then: You sit down in the moss and tell it as it is. There's a woman who weaves. Without that white thing she sits at her loom with her hands in her lap. The crow listens with his head on one side. He walks once round the nest. He looks at the shuttle for a good, long time.
+      Then he takes it in his beak, flies down, and puts it in your lap. He stays sitting there on your knee and waits. "He wants to be scratched," whispers Frida. "Under the chin. Nobody ever does it, because he's a jarl." He shuts his eyes. He makes a sound like a very small cat. "We never speak of this," says his look afterwards.
 
 ======================================================================
-SCENE ho_q_poem: The Lamb
-label: Sit in the front row for Bodvar, k: adv, at: hall, who: bodvar, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_poem_on], not_flags: [ho_q_poem_done], min_age: 18, start: a
-People: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, role: A berserker who makes woollen socks; id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.
+SCENE ho_q_swarm: Thirty Thousand Guests
+label: Find out where all the bees have gone, k: adv, at: hall, who: eyvind, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_swarm_on], not_flags: [ho_q_swarm_done], min_age: 18, start: a
+People: id: eyvind, name: Eyvind Honeyhand, gender: man, age: 38, role: Beekeeper; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
 
-[step a] pic: p2_1, day: False
-The hall is full. Bodvar comes up on the floor, and the planks bend under him. He is wearing his bearskin, but somebody has combed it. The birch bark looks tiny in his hand. It shakes.
-"The Lamb," he growls. Somebody at the back giggles, out of nerves. Bodvar's eyes begin to turn red. A vein comes up in his forehead. The bench beside him creaks, because he has got hold of it. Aslak, who is keeping the evening going, takes a quick step back.
-Bodvar looks for you. He finds you. You can see it in his face: the old rage is right behind it, and it would be so easy. It has always been easier than this.
-  * Say the first line together with him   (roll: stat: CHA, dc: 12, mark: 2, th: people)
-    goes well: You have heard him mumble it over his wool for a week. "It was so small," you say aloud. The red goes out of his eyes. "It was so small," says Bodvar, "and it was wet. I held it, and I did not know yet, that hands like mine can also be a place to sleep."
-      It is completely quiet in the hall. Then somebody sniffs. It is Hrolf. Then it is everybody. Afterwards Aslak comes over. "I have made poems for silver for ten years," he says. "I have never got them to stop drinking." Bodvar gives him a mitten.
-      -> effects: xp: 40, renown: 1, people: [id: bodvar, bond: 20; id: aslak, bond: 5], flags: [ho_q_poem_done; ho_good_q_poem], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
-    goes wrong: "It was so SHEEP," you say, much too loudly. It is not the right line. It is quiet for one terrible moment. Then Bodvar begins to laugh. It starts as thunder far away, and then it is right above you. The whole hall laughs, and nobody is laughing AT anybody.
-      "It was so small," he says afterwards, easily, with tears in his eyes, and he reads all of it. Nobody makes a sound. They ask to hear it again. He reads it three times.
-      -> effects: xp: 30, people: [id: bodvar, bond: 20; id: aslak, bond: 5], flags: [ho_q_poem_done; ho_good_q_poem], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
-  * Hold up the hat he made for you, and put it on   (mark: 1, th: people)
-    then: You put it on, with ear flaps and everything. It is a very ugly hat. Everybody can see it. Bodvar sees it, and his chin begins to tremble.
-      He lets go of the bench. He reads. It is about a lamb who came too early, and about a man who sat up with it for three nights because he did not have anybody else who needed him. When he has finished, he does not hear the applause. He has gone straight down from the floor and lifted you up. "You put it ON," says Bodvar.
-      -> effects: xp: 35, people: [id: bodvar, bond: 22], flags: [ho_q_poem_done], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
-  * Turn around and stare at the one who giggled   (mark: 0)
-    then: You do not say anything. You only look. One by one the others turn as well, until the whole hall is looking at Torfi Saltlip. "It was a sneeze," says Torfi in a small voice.
-      Bodvar clears his throat. "It is all right," he says. "I was also afraid of lambs in the beginning." This time everybody laughs, and so does he. Then he reads. Torfi is the one who cries most. He asks if he may have it on birch bark.
-      -> effects: xp: 30, people: [id: bodvar, bond: 16], flags: [ho_q_poem_done], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
-  * Get the first laugh by bleating from the front row   (bad: 1, mark: -2, th: word)
-    then: You would rather have the hall laughing with you than sit there waiting for that bench to break. You give a small, frightened bleat. It is a very good likeness. Even Aslak has to turn away.
-      Bodvar lets go of the bench. He reads the whole poem, looking at the roof. When he comes to the line about the lamb falling asleep in his hands, somebody bleats again.
-      Afterwards he bends down to you. "I picked that seat for you myself."
-      -> effects: people: [id: bodvar, bond: -10], flags: [ho_q_poem_done; ho_bad_q_poem], log: You started the bleating that followed Bodvar through his first reading of The Lamb., qend: ho_q_poem_done
-  * Slip out of the front row before the bench breaks   (bad: 1, mark: -1, th: people)
-    then: You move to the door. From here you can reach the yard in two steps if the rage takes him. It feels good to have the latch in your hand.
-      Bodvar looks down at your empty place. He pushes the bench away very carefully, sits on the floor and reads the poem to his knees. By the last line you can hear people crying.
-      You start back towards him. Bodvar puts his bearskin on your seat and sits beside it.
-      -> effects: people: [id: bodvar, bond: -4], flags: [ho_q_poem_done; ho_bad_q_poem], log: You left the seat Bodvar had asked you to take. He finished his poem looking down., qend: ho_q_poem_done
-  + extra choice: Take his mitten out of your pocket and start to work on it, badly   (same result as choice 1, mark: 1)
-    then: You haven't the faintest idea how one does it. The bone needle flies across the floor. Bodvar stares at you. The red in his eyes flickers. "You're holding it upside down," he growls across the hall. "Like this?" you say. "NO," says Bodvar. "Round the THUMB." He's let go of the bench. He's quite forgotten to be a berserker.
-      "What was it that you were going to read?" you ask. He looks down at the birch bark. "Oh. That," he says. "It was so small, and it was wet." He says it as if there was nobody there but you. When he's finished, you could hear a feather fall. Then Hrolf blows his nose, and everybody wants to hear it again.
-  + extra choice: Shout that anybody who laughs has to read one of their own   (same result as choice 3, mark: 1)
-    then: You could cut the silence with a knife. Twenty hardened men look down into their cups. "I haven't got one," somebody mumbles. "I've got one," says a small voice from the corner. It's the one who giggled. "But it's about my cow."
-      Bodvar looks at him. The red goes out like embers in the rain. "I'd like to hear that one," he says. "Afterwards." And then he reads. It's about a lamb and a pair of big hands. That evening it turns out that eleven men in Alder Bay have a piece of birch bark in their pocket. They go on until it gets light. The one about the cow makes Aslak cry.
-
-======================================================================
-SCENE ho_q_string: The One Who Owned the String
-label: Take the fiddle to the mound at night, k: adv, at: mound, who: svala, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_string_on], not_flags: [ho_q_string_done], min_age: 18, start: a
-People: id: svala, name: Svala Stringfinger, gender: woman, age: 25, role: Plays the fiddle too fast; id: geir, name: Geir Gravespade, gender: man, age: 42, role: Digs graves and talks to the ones in them
-
-[step a] pic: p7_2, day: False
-Geir has lit a lantern and put out a honey cake. "For whoever it is," he says. "One should have something to offer." Svala unties the blanket. Her hands are shaking.
-The fiddle begins at once. One string, thin and clear, and it is a tune that goes up like a question and never gets an answer. The grass on the mound moves, although there is no wind. A woman of mist is sitting there. She has a harp in her lap. It lacks one string.
-"I sold it to you," says Geir to Svala. He is quite white. "It was lying on top of the ground after the rain. I thought that it was only a bit of gut. I did not know that it was HERS." The woman turns her face towards you. She does not look angry. She is only listening, the way one listens for steps on the stairs.
-  * Ask Svala to answer the tune   (mark: 1, th: people)
-    then: "I do not know it," says Svala. "It is a question," you say. "What would you answer?" She lifts the bow. For once she does not play fast. She plays four slow notes.
-      The woman of mist closes her eyes. Then she answers, and Svala answers her again, and they go on like that until the moon is high, one living and one dead, and you and Geir sit in the grass and hold hands out of pure emotion. When it is quiet, the string is back in the harp. In its place on the fiddle there is a new one. It shines like silver.
-      -> effects: xp: 40, people: [id: svala, bond: 18; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  * Put the string back in the harp yourself   (roll: stat: DEX, dc: 12, mark: 1, th: people)
-    goes well: You loosen it, and hold it out. Your hand goes right into the cold, and it hurts all the way up to your shoulder. But you find the peg. You twist, once, twice. The woman lays her hand on yours to show you how tight.
-      She plays the tune, the whole of it, and it has an ending. It is so beautiful that Geir takes off his hat. "That was all she wanted," says Svala. "To be allowed to finish." Your fingers are cold for a week, but they can suddenly play a little.
-      -> effects: xp: 40, hp: -1, people: [id: svala, bond: 16; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-    goes wrong: The peg is made of mist, and it is not easy to get hold of. The string snaps back and hits you on the nose. The woman of mist puts her hand over her mouth. Is she laughing? She IS laughing. It sounds like small bells.
-      Then she takes the string out of your hand, puts it in place with one single movement, as only a person can who has done it ten thousand times, and pats you on the cheek. It is like being patted by a snowdrift.
-      -> effects: xp: 30, hp: -2, people: [id: svala, bond: 16; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  * Ask her who she is waiting for   (mark: 2, th: people)
-    then: She lifts her hand and points at Geir. "Me?" says Geir. No, she points at the thing he is wearing around his neck, an old bronze key. "I found that one too," he says. "On the other side. In the other grave." It becomes quiet.
-      You walk around the mound together with the lantern. Geir puts the key back, and says sorry. A man of mist sits up, rubs his eyes, and hears the tune. You have never seen anybody run like that. Svala takes the string off her fiddle and gives it back, and the woman winds it onto her harp. On that night there is dancing in the mound, and Svala is the one who plays.
-      -> effects: xp: 45, people: [id: svala, bond: 16; id: geir, bond: 12], flags: [ho_q_string_done; ho_good_q_string], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  * Take silver to show a treasure hunter the grave   (bad: 1, mark: -2, th: home)
-    then: A man with a spade stops on the path. "I'll pay well if Geir can show me where he finds such things."
-      You point out the grave yourself and hold out your hand. He pays you four pieces of silver.
-      Svala gives the string back. As the woman tightens it, the man asks Geir whether he found anything else worth digging for.
-      Geir stands up. "You can put that spade down," he says very politely. Behind him the woman folds both arms over her harp.
-      -> effects: silver: 4, people: [id: geir, bond: -7], flags: [ho_q_string_done; ho_bad_q_string], log: You sold the location of the harp player's grave while Svala returned her string., qend: ho_q_string_done
-  * Mark the grave so others can hear the tune without you   (bad: 1, mark: -1, th: home)
-    then: People will want you to bring them here night after night once they hear about this. You cut a harp into the turf above the grave and make a trail of white stones from the path.
-      "She might like to choose her company," says Geir.
-      Svala fits the string to the harp. The woman plays one clear note. Two men on the path stop, see your trail and come up to ask what else is buried here. One starts feeling about in the grass.
-      -> effects: people: [id: geir, bond: -3], flags: [ho_q_string_done; ho_bad_q_string], log: You marked the harp player's grave for visitors, and strangers began searching it., qend: ho_q_string_done
-  + extra choice: Clear your throat and ask if she takes requests   (same result as choice 3, mark: 1)
-    then: The woman of mist looks up. Nobody has asked her that for three hundred years. She has almost forgotten that people ask. She thinks about it, and then she holds up the harp, and points at the gap where the string should've been, with a small shrug. It's so ordinary that all three of you start to breathe again.
-      "We'll fix that," says Svala. She loosens the string herself and hands it over. The woman tightens it. Then she nods to you, and raises one eyebrow. "Something you can dance to," you say. There's movement in the other mound. A man of mist sits up, sleepy, and he hears it. You've never seen anybody run like that.
-  + extra choice: Sit down beside her in the grass, without saying anything   (same result as choice 1, mark: 1)
-    then: It's cold there, as it is by an open well. She looks at you out of the corner of her eye. The fiddle plays its question, over and over. After a while Svala comes and sits on the other side of her, and Geir puts the honey cake in the middle. So you sit there, all four of you, and look out over the bay.
-      "I also wait for people," says Svala into the air. The mist turns its face to her. Then Svala lifts her bow and plays, not an answer, only something that keeps the question company. When the moon goes down, the string is back in the harp. In the fiddle there's a new one, thin as moonlight. The honey cake is gone, too.
+[step a] pic: p2_1, day: True
+The door of the hall is standing wide open, and nobody is inside. Yusuf is lying behind a barrel in the yard. "They are in the high seat," he whispers. "They have taken the high seat!"
+He is right. On the best chair in the hall, where the jarl sits when he comes, hangs a brown, living lump as big as a calf. It hums, deep and angry. Eyvind has come after you. He is standing in the doorway with an empty basket, and he does not dare to go any further.
+"They are not angry with you, Yusuf," he says in a thin voice. "They are angry with me. I did not tell them. It is my own fault. I have been unhappy all winter, and I said that everything was fine. One cannot lie to bees."
+  * Ask him to tell them the truth now   (mark: 1, th: word)
+    then: "Here?" says Eyvind. "Now?" "They are listening," you say. He sits down on the floor in front of the high seat. He tells them that the house has been too big since he was left alone. That he sets the table for two. That he was ashamed of it.
+      The humming changes. It becomes warmer. One bee comes flying, and lands on his eyebrow. Then they come, all thirty thousand, and settle on him like a coat. "They say that I am stupid," sobs Eyvind. He has never sounded happier.
+      -> effects: xp: 35, people: [id: eyvind, bond: 18; id: yusuf, bond: 5], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
+  * Hum with them until they are calm   (roll: stat: CHA, dc: 12, mark: 1, th: people)
+    goes well: You find the note. It is lower than you had thought, and you feel it in your teeth. You hum, and take one step, and hum. The lump opens up like a flower. You hold out your arm, and Gudrun walks onto it with her whole people behind her.
+      You walk home through the village with bees up to your shoulder, and everybody finds that they have something to do indoors. "How did you do that?" asks Eyvind. "I listened first," you say. He looks at you for a long time. "I shall do that as well," he says.
+      -> effects: xp: 35, people: [id: eyvind, bond: 14], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
+    goes wrong: You find ALMOST the right note. The one you find means something quite different, to judge by the reaction. You run three times round the hall, through the kitchen and into the water barrel.
+      But from in there you hear Eyvind. He has forgotten to be afraid. "GUDRUN!" he shouts. "THAT WAS NOT NICE! COME HERE!" And they come. Somebody had to be stung before he dared to raise his voice.
+      -> effects: xp: 25, hp: -3, people: [id: eyvind, bond: 14], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
+  * Put honey, two cups and a lamp in the basket, so that it looks like a home   (mark: 1, th: people)
+    then: You lay the table in the basket, as small as you can. When Eyvind sees the two cups, he has to look away. Then he takes something out of his pocket and puts it in: an old ring, worn thin.
+      The bees go in one after another, and make room for themselves around it. "They did not want to leave me," says Eyvind. "They only wanted me to move on." He carries the basket home in his arms. He whistles.
+      -> effects: xp: 30, people: [id: eyvind, bond: 16], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
+  * Tell the yard about Eyvind's winter to get yourself out of going in   (bad: 1, mark: -2, th: word)
+    then: Yusuf begs you to go in and fetch the bees. You would rather stay behind the barrel. Perhaps if everyone knows what is wrong, somebody else will go. You stand up and call out what Eyvind told you in the doorway.
+      By the time the last person in the yard has heard it, Eyvind is sitting under the high seat.
+      "I was lonely," he tells the bees. "I thought I could tell one person and leave it at that."
+      Gudrun flies into his basket. Eyvind waits for every last bee before he will face the yard.
+      -> effects: people: [id: eyvind, bond: -8], flags: [ho_q_swarm_done; ho_bad_q_swarm], log: You repeated Eyvind's private words to the whole yard. He brought his bees home alone., qend: ho_q_swarm_done
+  * Call the neighbours over to find Eyvind some company   (bad: 1, mark: -1, th: people)
+    then: "We can settle this before dinner," you tell Yusuf. You call over the fence for anyone who can spare an evening for a lonely man. Half the yard turns round.
+      Eyvind goes red. "Yes, I'm lonely," he says into the basket. "I would like to choose who comes in, though."
+      Gudrun leads the swarm straight into the basket. The hall is yours again. Outside, two neighbours are already following Eyvind home with stools under their arms.
+      -> effects: people: [id: eyvind, bond: -3], flags: [ho_q_swarm_done; ho_bad_q_swarm], log: You found Eyvind company without asking him. He took his bees home with two neighbours close behind., qend: ho_q_swarm_done
+  + extra choice: Sit down beside Eyvind and tell the bees something true yourself   (same result as choice 1, mark: 2, but with: flags: [ho_good_q_swarm])
+    then: Somebody has to begin. You sit down in front of the high seat and tell thirty thousand bees something that you've never said aloud before. It's quiet. The humming comes a bit lower, as if they were leaning in. Eyvind is looking at you. "Is one allowed to say things like THAT?" he whispers.
+      Then it's his turn. It comes out all tangled up at first. The empty chair. The two cups. That he pretends to have bread in the oven, so that people won't come in. "I miss somebody to say good night to," says Eyvind. And they come, all of them, and lie down over him like a brown cloak. Behind the barrel in the yard somebody is sniffing. It's Yusuf.
+  + extra choice: Announce that the jarl is coming back, and that he is very fat   (same result as choice 3, mark: 0)
+    then: The humming stops. You can almost hear them think. "He sits down very HARD," you add. A few of them move a little. Eyvind has got the giggles. It's a rusty, surprised sound, and he claps his hand over his mouth, but it's no use. He laughs until he has to hold on to the basket.
+      And THAT they've been waiting for. The whole lump comes loose from the chair, turns in the air like a golden scarf, and pours itself down into the basket, bee after bee. "I haven't laughed since the autumn," says Eyvind, amazed. "They noticed," you say. He carries them home in his arms. You can hear the basket hum along.
 
 ======================================================================
-SCENE ho_q_scare: With Its Hat Off
-label: Keep watch over Arnkel's scarecrow, k: adv, at: pasture, who: arnkel, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_scare_on], not_flags: [ho_q_scare_done], min_age: 18, start: a
-People: id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay
+SCENE ho_q_cargo: Number Twenty
+label: Go aboard the Red Hen and look at the barrel, k: adv, at: harbour, who: sigrun, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_cargo_on], not_flags: [ho_q_cargo_done], min_age: 18, start: a
+People: id: sigrun, name: Sigrun Redsail, gender: woman, age: 36, role: Captain of the Red Hen
 
-[step a] pic: p1_4, day: False
-You lie on your stomachs behind a wall. The moon is up. The scarecrow stands in the middle of the field with its arms out and a turnip for a head. Nothing happens for a very long time. Arnkel has got an ant in his ear.
-Then the scarecrow climbs down from its pole. It stretches its back. It bends down and starts to pick stones. One by one it carries them over to the edge of the field and puts them in a neat pile. It pulls up a weed. It shakes its turnip head at the crooked furrows.
-"It is WORKING," whispers Arnkel. "That is my father's old shirt," he says then, in quite another voice. "I put it in my father's shirt."
-  * Go out to it together, without the pitchfork   (mark: 2, th: home)
-    then: You walk slowly over the field. The scarecrow stops, with a stone in its arms. Arnkel stands in front of it. He tries to say something, and cannot do it. Then he bends down, takes hold of the next stone, and carries it over to the pile.
-      They work side by side all night, and you carry as well. Nobody says a word. When the sun comes up, the field is clean, and the scarecrow is back on its pole with its hat on. There is a hand made of straw on Arnkel's shoulder. It is only the wind that has put it there, of course.
-      -> effects: xp: 40, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done; ho_good_q_scare], log: You watched over a scarecrow that was somebody's father.
-  * Sneak up close to hear if it says something   (roll: stat: DEX, dc: 12, mark: 1, th: people)
-    goes well: You crawl along a furrow, and you hear it. The turnip is mumbling. "Too deep," it says. "Too deep, my boy. And why have you put the gate THERE?" You crawl back and repeat it word for word.
-      Arnkel puts both hands over his face. "He said that every single day," he says. "I thought that I would never have to hear it again." He laughs, and dries his eyes. The next morning he moves the gate. The sun comes out. A scarecrow cannot smile, but somebody has carved the mouth a little higher.
-      -> effects: xp: 40, people: [id: arnkel, bond: 18], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-    goes wrong: You step on a rake. It hits you right between the eyes. The scarecrow turns around. It looks at you, lying there, and it looks at Arnkel, who has got himself caught in the wall. It puts its straw hands on its hips.
-      "That is how he always stood," says Arnkel, and then he begins to laugh. "EXACTLY like that!" The scarecrow comes over, helps you up, and gives the rake to Arnkel. It points at the field. "Yes, Father," says Arnkel.
-      -> effects: xp: 30, hp: -1, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-  * Whisper to Arnkel that he should tell it that he is managing   (mark: 1, th: people)
-    then: "But I am not," whispers Arnkel. "The roof leaks. The gate has no fence. It only rains on me." "And you are still here," you say.
-      He gets up. "Father!" he shouts across the field. His voice breaks. "It is going terribly! But I am not giving up!" The scarecrow stands quite still. Then it takes off its hat, and bows its turnip head, for a long, long time. In the morning the shirt is hanging folded over the gate. The first straight turnip Arnkel has ever grown is lying on top of it.
-      -> effects: xp: 40, food: 2, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-  * Lend the scarecrow to a neighbour in return for a cartload of hay   (bad: 1, mark: -2, th: home)
-    then: You call across the wall to a neighbour who is still out picking stones. He offers a whole cartload of hay for a night's help. You shake hands over the wall before Arnkel can speak.
-      The neighbour leads the scarecrow away by the sleeve. At the gap in the wall a strip of cloth tears loose and blows out over the fields.
-      All night you hear stones falling on the other side of the wall. On this side Arnkel works alone. When the sun comes up, you find the hay at your gate.
-      -> effects: people: [id: arnkel, bond: -8], flags: [ho_q_scare_done; ho_bad_q_scare], log: You traded a night's work for hay. Arnkel worked alone while the scarecrow cleared another field., qend: ho_q_scare_done
-  * Use the loose sleeve to haul the stones away faster   (bad: 1, mark: -1, th: home)
-    then: You have no wish to spend the whole night going back and forth with one stone at a time. You roll three into the long fold of cloth hanging from the scarecrow's wrist.
-      "That shirt was old when I was little," Arnkel says.
-      You lift. The seam holds. The cloth beside it doesn't. The stones tumble out and the scarecrow starts picking them up again with its bare straw arm. Arnkel crawls along the furrow gathering every scrap of cloth he can find.
-      -> effects: people: [id: arnkel, bond: -4], flags: [ho_q_scare_done; ho_bad_q_scare], log: You tore the sleeve of Arnkel's father's shirt trying to carry three stones at once., qend: ho_q_scare_done
-  + extra choice: Cough, and offer it a cup of something warm   (same result as choice 1, mark: 1)
-    then: The scarecrow freezes with a weed in its hand, like somebody who's been caught in the middle of the night with their fingers in the honey. You hold out the cup. It looks at the cup. It looks down at its straw stomach. Then it takes it, very politely, and pours it out over the driest turnip in the row.
-      "He never took anything for himself either," says Arnkel. His voice isn't quite behaving. "Father. You can rest now." The scarecrow shakes its head. It points at the row, all the way down. So you take a row each. When the sun comes up, everything has been weeded. It's back on its pole, and the empty cup is hanging on its thumb.
-  + extra choice: Tell Arnkel that he should ask what he has been wondering about   (same result as choice 3, mark: 2, but with: flags: [ho_good_q_scare])
-    then: He lies there with his nose in the grass for a good while. Then he gets up, with an ant in his ear, and goes out on the field. "Were you disappointed?" he asks. That's all. He's been carrying it for nine years. "That it was me who got the farm? And not somebody who could do it?"
-      The scarecrow puts down its stone. It walks over to him, with that stiff gait, and it takes off its hat and puts it on Arnkel's head. It pulls it well down over the ears. Then it pats the hat, twice, so that the straw flies. You've got something in your eye. In the morning the shirt lies folded on the gate, and there's a turnip on top of it, as straight as a candle.
+[step a] pic: p4_3, day: False
+The hold smells of tar and dried fish. Sigrun holds the lamp. You count together. Seventeen, eighteen, nineteen. Then you come to the last one. It stands a little apart, black with age, and there is a pool of seawater around it.
+Knock, says the barrel.
+Sigrun swears in four languages. "It has never done THAT before," she whispers. There are marks on the lid. You wipe off the seaweed, and there is a sign carved there, a small red hen. "That is my mark," says Sigrun slowly. "But it is my mother's hand. She made them like that, with too many toes. She went down with her ship when I was nineteen."
+Knock, knock.
+  * Open the lid together   (mark: 1, th: people)
+    then: You count to three. The lid comes off, and there is no monster in there. There is a red cloak, quite dry, folded by somebody who was good at folding. On top of it lies a pair of baby shoes and a bone comb. The knocking was the comb.
+      Sigrun sits down on the deck. She puts her face in the cloak. "It smells of her," she says. After a while she looks up. "Eleven years," she says. "She has been trying to deliver it for eleven years, and I threw it overboard FOUR times." She laughs and cries at the same time. "She must have been FURIOUS."
+      -> effects: xp: 40, people: [id: sigrun, bond: 18], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
+  * Knock back, and ask who is there   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: You knock twice. It becomes quiet. Then the answer comes, a whole little rhythm, and Sigrun grabs hold of your arm. "That is how she knocked when I was supposed to come in for supper," she says.
+      She goes over to the barrel, and she puts her palm on it. "I ate, Mother," she says in a low voice. "I am eating well. I have a ship of my own." The water on the floor runs quietly back out through the planks. In the morning there are nineteen barrels, and a red cloak hanging over the rail.
+      -> effects: xp: 40, people: [id: sigrun, bond: 16], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
+    goes wrong: You knock twice. The barrel answers by falling over. It rolls through the entire hold with you in front of it, up on one side and down on the other, until it hits the mast and bursts.
+      There is a red cloak in there, quite dry, and a pair of baby shoes. Sigrun picks up one of them. It is so small. "She always was in a hurry," she says at last. Then she helps you out of the fish.
+      -> effects: xp: 30, hp: -2, people: [id: sigrun, bond: 16], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
+  * Tell her that she can wait on the pier while you do it   (mark: 2, th: people)
+    then: "Not a chance," says Sigrun. But her hand is shaking so much that the lamp flickers, and you take it from her. She turns her back while you lift the lid. You tell her what you see: a red cloak. A comb. Two small shoes.
+      She does not say anything for a very long time. "There was a hole in the left one," she says then. You look. There is. She turns around. "Nobody has done anything like that for me before," says Sigrun. "I am always the one who goes first."
+      -> effects: xp: 35, people: [id: sigrun, bond: 20], flags: [ho_q_cargo_done; ho_good_q_cargo], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
+  * Sell the crew a look inside the haunted barrel   (bad: 1, mark: -2, th: people)
+    then: For two pieces of silver each, four sailors find the courage to come aboard. You promise them a sight worth telling about at every harbour on the coast.
+      Sigrun lifts the lid. She presses the red cloak to her face. A little shoe falls out, then another, and a bone comb slides across the deck.
+      Somebody whispers, "Is the captain crying?"
+      Sigrun hangs the shoes from the mast and fastens the cloak. "You paid to see inside a barrel," she says. "Get in."
+      -> effects: silver: 8, people: [id: sigrun, bond: -9], flags: [ho_q_cargo_done; ho_bad_q_cargo], log: You took silver to let four sailors watch Sigrun open her mother's barrel., qend: ho_q_cargo_done
+  * Call the crew below so you needn't face it alone   (bad: 1, mark: -1, th: people)
+    then: "Wait," says Sigrun. "I'd like a moment with that mark."
+      The knocking comes again. You shout for every hand on the quay. It feels much better to have six broad backs between you and the lid.
+      A sailor lifts out the red cloak, two little shoes and a comb. Sigrun takes the comb and holds it against her cheek. One of the men begins to tell the others about the day her mother's ship went down.
+      "I was there when the news came," says Sigrun. "I can tell it myself."
+      -> effects: people: [id: sigrun, bond: -4], flags: [ho_q_cargo_done; ho_bad_q_cargo], log: You called the crew in before Sigrun was ready to open the barrel., qend: ho_q_cargo_done
+  + extra choice: Say that you are afraid as well, and that you can hold hands   (same result as choice 1, mark: 1)
+    then: "I'm not afraid," says Sigrun. The lamp says something else. You hold out your hand. She looks at it as if it was a foreign coin, and takes it, hard. "If you tell anybody about this," she says, "I'll sell you." Then you lift the lid with one hand each.
+      There's a red cloak. A bone comb. A pair of tiny shoes. Sigrun picks up one of them, and doesn't say anything for a very long time. She doesn't let go of your hand either. "I had cold feet," she says in the end, quite small. "I complained about it on the day she sailed." The comb lies still now. It's finished knocking.
+  + extra choice: Say through the lid that you do not want any, whatever it is they are selling   (same result as choice 2, mark: 0)
+    then: It goes quiet in there. You could swear that it's insulted. Then it comes again, much harder, KNOCK KNOCK KNOCK, exactly like somebody who's standing outside a door with cold fingers and a wooden spoon. Sigrun's mouth has fallen open. "That's when I'd locked her out," she whispers. "She always knocked like THAT."
+      She bends down to the lid. She's laughing, and her eyes are running over. "I'm OPENING, Mother!" shouts Sigrun. "Don't NAG!" The cloak is quite dry. She puts it on. It fits her now. In the morning there's no water on the floor, and she stands at the helm, red from top to toe, and she shouts just like somebody you've never met.
+
+======================================================================
+SCENE ho_q_eye: An Old Enemy
+label: Go with Kolbein to meet the hen, k: adv, at: pasture, who: kolbein, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_eye_on], not_flags: [ho_q_eye_done], min_age: 18, start: a
+People: id: kolbein, name: Kolbein One-Eye, gender: man, age: 63, role: Old steersman; id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay
+
+[step a] pic: p1_4, day: True
+She is sitting on the roof of the barn, completely black, as big as a goose. When she sees Kolbein, she gets up slowly. It becomes quiet. Even the sheep move back.
+"That is Fluffy," says Arnkel. "She just came, one day. The fox does not dare to come here any more. Nor do I, to be honest."
+The hen comes down, one step at a time. There is something shining around her neck, on a string: a small, blue stone. "She kept it," whispers Kolbein. "It is not an eye. It is the glass bead I had in my hand when I was a boy, and I was teasing her with it. I have told everybody that she did it because she was evil." He goes pale. "I had taken her eggs, all of them. I was hungry, and I laughed."
+  * Tell him to say sorry to the hen   (mark: 2, th: word)
+    then: Kolbein One-Eye, who has never bent his neck to any king, goes down on both knees in the hen dirt. "I was a horrible boy," he says. "They were your children. I am sorry."
+      The hen looks at him, first with one eye, and then with the other. She does it for so long that you stop breathing. Then she steps up on his knee, turns around twice, and sits down. When she gets up again, there is a black egg there. Kolbein carries it home inside his shirt. He cries the entire way, out of one eye.
+      -> effects: xp: 35, people: [id: kolbein, bond: 18; id: arnkel, bond: 6], flags: [ho_q_eye_done; ho_good_q_eye], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
+  * Step between them with a bucket as a shield   (roll: stat: STR, dc: 12, mark: 1, th: people)
+    goes well: She attacks. She is much faster than one would think. You turn her away with the bucket, once, twice, three times, and it rings like a bell. In the end you are both standing there, out of breath, with respect in your eyes.
+      "ENOUGH!" shouts Kolbein. He has taken off his patch and thrown it on the ground between you. "Here," he says to the hen. "Now you have everything." She picks it up, looks it over, and walks away with it. It is probably peace.
+      -> effects: xp: 35, people: [id: kolbein, bond: 14; id: arnkel, bond: 6], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
+    goes wrong: She goes OVER the bucket. You did not know that they could do that. What happens after that will be told in Alder Bay for many years, and it gets worse each time.
+      When you can see again, Kolbein is laughing so much that he has to lean on Arnkel. "It was not just me, then!" he shouts, happier than he has been for thirty years. The hen is sitting on your chest. She looks satisfied. The case is closed.
+      -> effects: xp: 30, hp: -3, people: [id: kolbein, bond: 18; id: arnkel, bond: 6], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
+  * Offer her a trade: the bead for a basket of corn every week, for life   (mark: 1, th: word)
+    then: She listens. You could swear that she is counting. You offer one basket. She puts her foot down. Two. She lifts the string over her own head with her claw, and puts the bead in front of Kolbein.
+      He holds it up against the sky, and everything becomes blue. "My mother gave me that," he says. "I had forgotten it. I only remembered the hen." He comes every Friday with corn. After a while he starts to stay for a bit and tell her about the sea.
+      -> effects: xp: 35, people: [id: kolbein, bond: 16; id: arnkel, bond: 8], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
+  * Promise Fluffy the grain in Arnkel's barn on his behalf   (bad: 1, mark: -2, th: word)
+    then: "You can feed here all winter," you tell Fluffy. "Arnkel says so."
+      It saves you a long argument and Kolbein a very frightening walk across the yard. Fluffy goes straight to him, tucks her head under his arm and lets him carry her into the barn.
+      "I said she could have what fell on the floor," says Arnkel.
+      There is a short tearing sound from inside. Grain spills out of the bottom of the first sack. Fluffy has understood every word.
+      -> effects: people: [id: arnkel, bond: -8], flags: [ho_q_eye_done; ho_bad_q_eye], log: You claimed Arnkel had offered his grain to Fluffy. She tore open a sack., qend: ho_q_eye_done
+  * Scatter a handful of Arnkel's seed grain to clear a path   (bad: 1, mark: -1, th: home)
+    then: The sack by the door is full. A handful will hardly show, and you can get Kolbein past that beak before he loses his nerve.
+      You scatter the grain. Fluffy calls once. Hens come running from every yard within hearing. By the time Kolbein has said sorry and made a friend of her, half the flock is inside the sack.
+      Arnkel picks a hen out of it. "I was going to sow that," he says. He reaches in again. "How many more of you are there?"
+      -> effects: people: [id: arnkel, bond: -3], flags: [ho_q_eye_done; ho_bad_q_eye], log: You drew a flock of hens to Arnkel's seed grain while Kolbein made peace with Fluffy., qend: ho_q_eye_done
+  + extra choice: Tell the hen what Kolbein says about her in the hall   (same result as choice 3, mark: 0)
+    then: "He says that you were as big as a bear," you say. The hen stretches her neck. "He says that you came down out of the sky with lightning in your claws. That there were seven men there, and that six of them ran." "There weren't seven," mumbles Kolbein. "There was only me. And I ran as well."
+      The hen has clearly not known that she's famous. She walks once round herself. Then she comes right up to him, lifts the string over her head, and drops the blue bead in his hand. "Is she GIVING it to me?" he says, quite soft in the voice. "I think she wants you to go on telling it," you say. He does. In the latest version she's got a crown.
+  + extra choice: Sit down in the grass between them, and declare that this is a peace meeting   (same result as choice 1, mark: 2, but with: flags: [ho_good_q_eye])
+    then: "The first to speak is Fluffy," you say. She speaks for a long time. Arnkel takes his cap off. "And now Kolbein." The old seafarer turns his hat round and round in his hands. "I took them all," he says. "I was hungry. But I didn't need to take ALL of them. And I didn't need to laugh."
+      Nobody has ever said that to her before. She looks at him with one eye, and then he looks at her with one eye, and they understand each other. She steps up on his knee and sits down. "She's warm," whispers Kolbein. He doesn't dare to move until the sun goes down. "The meeting's closed," you say.
 
 === END OF FILE hearth-scenes-32.txt

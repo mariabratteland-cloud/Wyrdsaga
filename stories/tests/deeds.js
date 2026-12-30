@@ -14,12 +14,19 @@ const r=await p.evaluate(()=>{const o=[],bad=[],base=JSON.stringify(W),F0=[...fl
    W.season='summer';if(block(d)!=='no')bad.push('too early '+d.id);W.day+=8;W.part=0;let y=block(d);if(y&&/evening/.test(y)){W.part=2;y=block(d)}if(y){bad.push('does not come '+d.id+y);continue}
    const z=JSON.stringify(W),zf=[...flags];place(d.at,'do');if(!q('[data-v=do]').innerText.includes(d.label))bad.push('not in the list '+d.id);
    for(let j=0;j<2;j++){W=JSON.parse(z);flags.clear();zf.forEach(x=>flags.add(x));H.silver=50;scene(d);wait_(d.id);if(!cur[d.who])bad.push('no picture '+d.who);opt()[j].click();wait_(d.id+j);m++;q('#x').click();if(block(d)!=='no')bad.push('comes again '+d.id);const b_=/bad/.test(f[0]);if(b_&&flags.has(f[0])!==!!j)bad.push('put right '+d.id+j);if(b_&&!j)right++;if(b_&&deeds().n!==2)bad.push('not counted '+d.id)}}}
+ // the big scenes: every marked way out counts once, and what comes of the bad ones can be put right
+ let big=0;const seen=new Set();for(const s of HP.scenes.filter(s=>/^ho_/.test(s.id)&&!/^ho_[qd]_/.test(s.id)))for(const k in s.steps){const go=()=>{reset();(s.needs?.flags||[]).forEach(f=>flags.add(f));flags.add('ho_with_ylva');flags.add('ho_engaged');W.partner=W.partner||'ylva';scene(s);S.steps[k]&&step(k);wait_(s.id+k)};
+   if(s.id+k!=='ho_weddingrun'&&!s.steps[k].choices.some(c=>/^(ho_bad_|ho_good_own|ho_good_bog_p)/.test((c.win?.effects.flags||[]).join())||(c.win?.effects.flags||[]).some(f=>/^ho_bad_/.test(f))))continue;go();
+   const C=S.steps[k].choices;for(let i=0;i<C.length;i++){const f=(C[i].win?.effects.flags||[]).find(f=>/^ho_bad_/.test(f));if(!f||C[i].roll)continue;go();const o_=q(`[data-i="${i}"]`);if(!o_){bad.push('no button '+s.id+k+i);continue}const n0=deeds().n;o_.click();wait_(s.id+k+i);big++;if(!flags.has(f)||deeds().n!==n0+1)bad.push('big '+f+JSON.stringify(deeds()));
+    const d=D.find(d=>d.needs.flags.includes(f));if(!d){bad.push('nothing comes of '+f);continue}if(seen.has(f))continue;seen.add(f);
+    flags.add(s.id+'_done');W.seen=W.seen||{};const pre=JSON.stringify(W),pf=[...flags];
+    for(let j=0;j<2;j++){W=JSON.parse(pre);flags.clear();pf.forEach(x=>flags.add(x));H.silver=50;H.gear=[...(H.gear||[])];scene(d);wait_(d.id);if(d.who&&!cur[d.who])bad.push('no picture '+d.who);const g0=(H.gear||[]).length;opt()[j].click();wait_(d.id+j);m++;if(flags.has(f)!==!!j)bad.push('put right '+d.id+j);q('#x')?.click()}}}
  // Mimir's well and the quest list
  reset();W.cheats={sight:1};scene(Q[0]);wait_('sight');hint=[...document.querySelectorAll('#ch small')].filter(x=>/cost you later|remember it well/.test(x.innerText)).length;
  // leaving in the middle does not count
  reset();scene(Q[0]);wait_('l');opt()[0].click();wait_('l');const mid=deeds().n;
- return{n,m,right,D:D.length,hint,mid,pos,bad:[...new Set(bad)].slice(0,12)}});
-ok(!r.bad.length&&r.D===24&&r.hint>3,w+' '+JSON.stringify(r));
-if(O){for(const[id,f]of[['ho_q_dice',''],['ho_d_bad_q_dice',1],['ho_d_good_q_scare',1]]){await p.evaluate(([id])=>{W.part=0;W.cheats={};scene(HP.scenes.find(s=>s.id===id));for(let i=0;i<30&&document.querySelector('#n');i++)document.querySelector('#n').click()},[id]);await p.waitForTimeout(500);await p.screenshot({path:`${O}${id}_${w}.png`,fullPage:true})}
+ return{n,m,right,big,back:seen.size,D:D.length,hint,mid,pos,bad:[...new Set(bad)].slice(0,12)}});
+ok(!r.bad.length&&r.D===40&&r.big===16&&r.back===16&&r.hint>3,w+' '+JSON.stringify(r));
+if(O){for(const[id,f]of[['ho_q_dice',''],['ho_d_bad_q_dice',1],['ho_d_good_q_scare',1],['ho_d_bad_tiny_bowl',1],['ho_d_bad_ashmane',1]]){await p.evaluate(([id])=>{W.part=0;W.cheats={};scene(HP.scenes.find(s=>s.id===id));for(let i=0;i<30&&document.querySelector('#n');i++)document.querySelector('#n').click()},[id]);await p.waitForTimeout(500);await p.screenshot({path:`${O}${id}_${w}.png`,fullPage:true})}
  await p.evaluate(()=>{const i=S.steps.a.choices.length;document.querySelectorAll('[data-i]')[0].click()});await p.waitForTimeout(400);await p.screenshot({path:`${O}ans_${w}.png`})}
 ok(!E.length,w+' no errors '+E.slice(0,3))}));await b.close();console.log(bad?bad+' BAD':'all ok');process.exit(bad?1:0)})();

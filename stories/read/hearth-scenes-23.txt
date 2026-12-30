@@ -1,91 +1,90 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 23 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 23 of 43
 
 ======================================================================
-SCENE ho_tl_graves: A Nice Night for Graves
-label: Toste has packed a basket and will not say why, k: talk, at: mound, who: toste, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_tl_graves_done], min_age: 18, start: basket
-People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.; id: hallbjorn, name: Hallbjorn, gender: man, age: 58, role: A farmer from the other side of the hill. Has not slept well for a long time.
+SCENE ho_tl_song: You Have Not Changed
+label: An old woman at the gate is asking for Toste, k: talk, at: home, who: toste, repeat: False, adult: True, where: [village], time: [midday], needs: flags: [ho_married; ho_spouse_toste], not_flags: [ho_tl_song_done], min_age: 18, start: gate
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east. Your husband.; id: ragnfrid, name: Ragnfrid, gender: woman, age: 71, role: A farmer's widow from six days away. She walks with a stick and misses nothing.
 
-[step basket] pic: p7_2, day: False
-Toste has asked you to put on warm clothes. He carries a basket, a blanket and a small lamp, and he is so pleased with himself that he hums. "Other people go and look at the sunset," he says. "Anybody can do that. I am going to show you my favourite place."
-His favourite place is the graves behind the old green mound. There are nine of them, low and round, with grass on top. He spreads the blanket between the two biggest ones, close to the end of the row, and takes out bread, smoked fish and a honey cake that is only a little bit flat. "It is so nice here," he says. "Good neighbours. Very quiet." He lifts his cup to the nearest grave. "Good evening," he says politely. You eat, and the stars come out, and you have to admit that it is a rather nice place.
-Then you hear it. Scrape. Scrape. It is coming from the last grave in the row. It is the sound of a spade.
-Toste stops chewing. His eyes become big and happy. "Either somebody is trying to get in," he whispers, "or somebody is trying to get out."
-  * Creep closer through the long grass together   (roll: stat: DEX, dc: 12)
-    goes well: You blow out the lamp and creep on your knees through the wet grass. Toste is right behind you. You can hear that he is trying not to laugh out loud from pure joy.
-      Behind the last grave you see a grey-haired man with a spade. He has dug a hole in the side of the mound, as big as a bucket. But he is not taking anything out. He is on his knees with something shiny in his hand, and he is crying. A twig breaks under Toste's foot. The man turns around, but by then you are so close that he has nowhere to run.
-      -> effects: xp: 20, people: [id: toste, bond: 8], next: ring
-    goes wrong: You creep forward very quietly. Toste does not. He puts his knee in the honey cake, slides, and rolls straight into the back of your legs. You land hard on a stone. Toste goes on down the side of the grave with a long "Oooh".
-      The man with the spade gives a scream that they must have heard in the harbour. He thinks that the dead have come for him. When he sees that it is only two people, one of them with cake on his trousers, his legs give way under him, and he sits down in the grass. There is something shiny in his hand.
-      -> effects: hp: -1, people: [id: toste, bond: 6], next: ring
-  * Ask Toste to use his very worst voice   (roll: stat: CHA, dc: 12)
-    goes well: "May I?" says Toste. He has been waiting his whole life for somebody to ask him that. He stands up behind the biggest grave, fills his chest with air, and speaks in a voice that seems to come up through the ground: "WHO IS DIGGING ON MY ROOF?"
-      Even you get cold all the way down your back, and you know that he has fish in his beard. There is a crash. When you come running, a grey-haired man is lying flat on his stomach with his arms over his head. "Take it!" he cries. "Take it back! I never wanted it!" In his hand he is holding something shiny.
-      -> effects: xp: 20, people: [id: toste, bond: 14], flags: [ho_tl_voice], next: ring
-    goes wrong: "May I?" says Toste happily. He stands up, fills his chest with air and opens his mouth. But he still has bread in it. What comes out is mostly coughing. You have to hit him on the back three times.
-      "Is somebody ill?" asks a voice in the dark. A grey-haired man comes around the grave with a spade in his hand. He looks more worried than dangerous. Then he remembers where he is and what he is doing, and he hides his other hand behind his back.
-      -> effects: people: [id: toste, bond: 8], next: ring
-  * Say good evening, and ask if they need help
-    then: "Good evening," you say loudly into the dark. "Do you need any help?"
-      The digging stops. "That depends," says a thin voice after a while. "Are you alive?" Toste leans over to you. "That is a very good question to ask," he whispers with respect. You say that you are, both of you, and that you have cake. A grey-haired man comes slowly out from behind the last grave. He has a spade in one hand and something shiny in the other, and he looks like somebody who has not slept for years.
-      -> effects: xp: 10, people: [id: toste, bond: 8], next: ring
-  + extra choice: Bang on the grave beside you, and shout: "COME IN!"   (same result as choice 3)
-    then: The scraping stops dead. So does Toste. Then he claps both hands over his mouth, and you can see on his shoulders how happy he is. "Come in WHERE?" says a thin voice in the dark. "That is the big question," Toste calls back, half choked.
-      A grey-haired man sticks his head up behind the last mound. He has earth in his beard and a spade in his hand, and he looks as if it would have been a relief if you had been ghosts. "Have some cake," you say. He stares at it. He has not been offered cake by anybody at a grave before. He takes a step towards the light, and there is something shiny in his other hand.
-  + extra choice: Whisper to Toste that it sounds as if somebody is crying   (same result as choice 3)
-    then: He listens. At once the boy in him is gone, and the other one is there, the one who has carried so many. "Yes," says Toste softly. "That is what it is." He takes the lamp. He does not creep. He walks quite openly through the grass, humming a little, so that nobody will be frightened.
-      The man on his knees by the last grave does not run. He just looks up, grey and thin, with a spade beside him. "I thought that nobody came here," he says. "We do," says Toste. "We like it here." He puts down the lamp. In its light you see that the man is holding something shiny, and that he does not want to have it.
+[step gate] pic: p1_2, day: True
+Toste is chopping wood in the yard when an old woman stops at your gate. She leans on her stick and gets her breath back. Toste looks up. The next moment he is on his knees behind the goat, with the axe still in his hand.
+"Good day," the old woman says to you. "My name is Ragnfrid. I have walked for six days. I am looking for a singer with a crooked nose. He sang at my wedding, fifty years ago. He is either dead or very, very old, but people told me to ask here."
+Then the goat walks away.
+Ragnfrid looks at the man on his knees. She looks at his nose, and at his fair braids, and at the hands that do not have one old spot on them. All the colour leaves her face. "You look just like him," she says slowly. "How can you look just like him?"
+Toste opens his mouth and shuts it again. Then he looks at you, the way a man looks at the shore when his boat is full of water.
+  * Tell her that Toste is the singer's grandson   (roll: stat: CHA, dc: 12)
+    goes well: "His grandson," you say, as if you had said it a hundred times. "Everybody says so. It is the nose."
+      "The poor family," says Ragnfrid, and the colour comes back to her cheeks. Toste gets up and brushes the straw off his knees. "Grandfather talked about your wedding," he says carefully. "He said that the pork was very good." You take her bundle and lead her in to the fire. Behind her back, Toste takes your hand and squeezes it so hard that it hurts.
+      -> effects: xp: 15, people: [id: toste, bond: 8], flags: [ho_tl_grandson], next: soup
+    goes wrong: "His grandson," you say. But you look at Toste while you say it, and Toste looks at the sky.
+      Ragnfrid has raised five children, and she knows what a lie looks like. She does not say so. "Is that so?" she says, and puts her stick over the gate so that you can help her across. "Then he can carry my bundle, the grandson. My husband always said that the singer was too lazy to carry anything." Toste carries it. His ears are bright red.
+      -> effects: people: [id: toste, bond: 4], flags: [ho_tl_grandson], next: soup
+  * Invite her in to eat, and let Toste choose what he wants to say
+    then: "You have walked for six days," you say. "Come in and sit down. The answer will still be here when you have eaten."
+      She lets you take her arm. Her hand is shaking, and you can feel that she is more tired than she wants to show. Toste comes after you with the bundle. He has got straw in his hair. In the doorway he bends down to your ear. "Thank you," he whispers. "I have never been given time to think before. Usually I just run."
+      -> effects: xp: 10, people: [id: toste, bond: 12], next: soup
+  * Look closely at her, to see if she is angry or afraid   (roll: stat: PER, dc: 12)
+    goes well: She is holding her stick hard, but her feet are pointing at the gate, not away from it. This is not somebody who wants to run and tell the neighbours. Her eyes are wet. She has come here hoping for something, and she is afraid that she has come too late.
+      "He is not in trouble with you, is he?" you ask. "In trouble?" says Ragnfrid. "He made my husband laugh so hard that he fell off the bench at his own wedding. I have come to say thank you." Toste slowly puts down the axe. You take her in to the fire.
+      -> effects: xp: 20, people: [id: toste, bond: 8], flags: [ho_tl_thanks], next: soup
+    goes wrong: You look so hard at her that she notices. "Is there something wrong with my face?" she asks. "It is seventy-one years old. It has done its best."
+      You say sorry, and Toste laughs before he can stop himself. Ragnfrid turns her head at once. "That laugh," she says. For a while nobody says anything. Then you do the only thing that you can think of, and ask if she would like some soup.
+      -> effects: people: [id: toste, bond: 3], next: soup
+  + extra choice: Ask Toste if he has found what he was looking for behind the goat   (same result as choice 2)
+    then: "No," says Toste from his knees. "It must be somewhere else." He gets up and brushes himself down, and there he stands, with straw in his beard and an axe in his hand. He has never looked less like a man of eighty. Ragnfrid does not take her eyes off him.
+      "What was it that you had lost?" she asks. "My good sense," says Toste. "It happens every spring." A smile starts in all the wrinkles around her mouth. "HE used to say that," she says softly. You take her by the arm before anybody has time to say more. "Come in," you say. "There is soup."
+  + extra choice: Take her bundle, and say that Toste is a man who is easily frightened by kindness   (same result as choice 3)
+    then: "I am NOT," says Toste, and backs into the woodpile. Three logs fall on his foot. Ragnfrid laughs, a small, hoarse, surprised laugh. She has walked for six days, and you do not think that she has laughed on any of them.
+      "Mine was like that too," she says. "If I said something nice, he had to go out and look at the cows." You feel how light the bundle is. There cannot be more than bread and a cup in it. "I have come to say thank you," she says, straight past you, to the man by the woodpile. Toste puts down the axe very carefully, so that nothing else will fall.
 
-[step ring] pic: p7_2, day: False
-The man is called Hallbjorn, and he has a farm on the other side of the hill. The shiny thing is an arm ring of silver, as thick as a finger. He holds it out from his body, as if it was a snake.
-"I took it out of there when I was twenty-eight," he says. "My cows were dying, and I needed the silver. But I never dared to sell it. And ever since then, there has been knocking on my floor. From below. Every night, three knocks. For thirty years." He swallows. "I only want to give it back."
-He puts his arm into the hole, all the way up to the shoulder, to lay the ring down where he found it. Then he stops. His face becomes completely white.
-"Somebody has taken hold of it," he says. "Somebody has taken hold of my hand."
-From inside the grave you hear three slow knocks. Toste is not laughing any more. He puts his hand flat on the grass and listens. "She is not angry," he says quietly. "But she has waited for a long time."
-  * Take hold of Hallbjorn and pull with all your strength   (roll: stat: STR, dc: 12)
-    goes well: You put both arms around Hallbjorn's waist, set your feet against the grave and pull. At first nothing happens. Then there is a sigh from inside, like wind in an empty jug, and all three of you fall backwards into the honey cake.
-      Hallbjorn holds up his hand. It is whole. It is only ice cold, and around his wrist there are four thin marks, like those of small fingers. The ring is gone. You fill the hole with earth and stones, and nobody has to be asked to hurry. When you have finished, it is so quiet that you can hear the sea.
-      -> effects: xp: 25, people: [id: toste, bond: 10], flags: [ho_tl_ring], next: home
-    goes wrong: You pull until you see stars. The one on the other side pulls too. For a moment it goes back and forth, as when children fight over a rope. Then something gives way, and you hit your shoulder on a stone.
-      It was Hallbjorn's sleeve. It is gone, together with the ring and one of his good gloves. "She can have them," says Hallbjorn. "She can have the other one too." He pulls it off and drops it into the hole, and then you fill it with earth as fast as you can.
-      -> effects: hp: -3, people: [id: toste, bond: 8], flags: [ho_tl_ring], next: home
-  * Tell Hallbjorn that he has to say it out loud
-    then: "You have given it back," you say. "But you have not said it."
-      Hallbjorn shuts his eyes. "I am sorry," he says into the dark hole. "You were dead and could not stop me. That is why I dared to do it. It was a bad thing to do." He is crying so much that it is hard to hear the words. "I have put out food for you every Yule since then. I never dared to tell my wife who it was for."
-      It is quiet for a long time. Then he pulls out his arm, quite easily. The hand is empty and cold. On the back of it lies one small white flower, of the kind that only grows in spring.
-      -> effects: xp: 20, people: [id: toste, bond: 12], flags: [ho_tl_ring; ho_tl_sorry], next: home
-  * Ask Toste to sing for the one who is lying there
-    then: Toste lies down on his stomach in the grass, with his mouth close to the hole. He sings a very old song, in words so old that you only understand a few of them. It is about a girl who is walking home through the snow, and there is a light in every window.
-      After the second verse, Hallbjorn draws in his breath. "She let go," he whispers. He takes out his arm. Toste sings to the end anyway. "One does not stop in the middle," he says afterwards. "That would be rude." When you lay the last stone in place, you hear something from below. It is not knocking. It sounds like somebody who is humming.
-      -> effects: xp: 20, people: [id: toste, bond: 16], flags: [ho_tl_ring; ho_tl_hum], next: home
-  + extra choice: Introduce yourselves to her, politely, all three of you   (same result as choice 2)
-    then: "Good evening," you say down into the hole. You tell her your name, and that you live in the house with the goat. "Toste," says Toste. "I sing." You both look at Hallbjorn. He is as white as a sheet, with his arm in a grave up to the shoulder. "H-Hallbjorn," he says. "I am the one who took your ring."
-      It is quiet for a while. "I am very sorry," says Hallbjorn. "It was a beautiful ring. I polished it every Yule." You can see him getting his arm back, bit by bit, like somebody pulling his hand out of a sleeping child's. On the back of it there is a small white flower. "She has manners," says Toste, deeply impressed.
-  + extra choice: Put your own hand in as well, next to his   (same result as choice 3)
-    then: It is ice cold in there. Then you feel it: small fingers, thin as twigs. They let go of Hallbjorn, one after another, and close around yours. They do not pull. They only hold on, as one holds on in the dark when one has been alone for too long.
-      Toste has stopped smiling. He lies down on the grass and sings into the hole, softly, while you hold her hand. It is about a girl on her way home through the snow. By the third verse there is nothing between your fingers but earth, and it is no longer cold. "She only wanted to know if there was anybody there," you say. Hallbjorn is crying so much that he has to sit down.
+[step soup] pic: p1_1, day: True, fx: fire
+Ragnfrid eats two bowls of soup by your fire. Then she tells you why she has come.
+Her husband was called Audun, and he died this spring. At their wedding, a stranger with a crooked nose sang a song about a troll who wants to get married, but cannot find anybody with enough teeth. Audun laughed until he fell off the bench. After that he sang the song every single day for fifty years, in the cowshed, in the boat and in bed. But he never learned the last verse. He always stopped at the same place and said: "It was so good, how it ended. If only I could remember it."
+"The night he died, he asked me how it ended," says Ragnfrid. "And I did not know." She wipes her nose with the back of her hand. "I thought that if I found out, I could go to the grave and tell him."
+It is quiet. Toste is sitting with his hands between his knees. He knows the last verse. You can see it on him. But if he sings now, with that voice, she will know who he is. There is only one voice like that.
+  * Take his hand and tell him that she should hear the end
+    then: Toste looks at your hand. Then he starts to sing. He sings the whole song, from the first tooth. At the place where Audun fell off the bench, Ragnfrid laughs out loud, and then she puts both hands over her mouth and cries, and she laughs through that too.
+      Then comes the last verse. The troll finds a wife who has no teeth at all, and they share his. Ragnfrid closes her eyes and says the words after him, to be sure that she has got them. She does not ask Toste anything. But when he has finished, she strokes his cheek, as one does with a boy. "He has kept well, that singer," she says, and she does not even blink.
+      -> effects: xp: 20, people: [id: toste, bond: 16], flags: [ho_tl_song_sung], alt: flag: ho_tl_grandson, from: He has kept well, text: Then comes the last verse. The troll finds a wife who has no teeth at all, and they share his. Ragnfrid closes her eyes and says the words after him, to be sure that she has got them. She does not ask Toste anything. But when he has finished, she strokes his cheek, as one does with a boy. "He has kept well, your grandfather," she says., next: night
+  * Take Toste outside and ask him what he is afraid of
+    then: He stands with his back against the wall of the cowshed. "First they are surprised," he says. "That is the nice part. Then they start to count years. Then they become quiet when I come in. And then, one night, there is somebody at the door with a torch." He tries to smile. "I have left eleven villages in that way. I liked all of them. But I have never had a house before. I have never had you."
+      "If somebody comes with a torch, they have to get past me first," you say. "And Bergny." He thinks about Bergny, and he has to laugh. Then he dries his face, goes in, and sings the song for Ragnfrid from beginning to end. She learns the last verse by heart, and she does not ask him one single question.
+      -> effects: xp: 20, people: [id: toste, bond: 20], flags: [ho_tl_song_sung; ho_tl_eleven], next: night
+  * Ask her to promise that she will keep what she hears to herself   (roll: stat: WIS, dc: 12)
+    goes well: You tell her that some songs come with a price. "Whoever hears the end must not say who sang it."
+      Ragnfrid looks from you to Toste, and you see that she understands much more than you have said. She takes Audun's old wooden cup out of her bundle and puts her hand on it. "I swear it on this," she says. "He drank from it every day, so it is the most holy thing I own." Then Toste sings. When he comes to the last verse, she drums the beat on the cup with her fingers.
+      -> effects: xp: 20, people: [id: toste, bond: 14], flags: [ho_tl_song_sung], next: night
+    goes wrong: "I cannot promise that," says Ragnfrid honestly. "I talk in my sleep. I have told the whole village about my brother's debts." She thinks about it. "But I am seventy-one, and last winter I said that I had seen a cow fly. Nobody believes me any more. It is very restful."
+      Toste begins to laugh. He laughs until he has to hold on to the table, and then he sings the song for her, every verse of it. If there is one person in the world who can be trusted with a secret, it must be somebody whom nobody believes.
+      -> effects: xp: 10, people: [id: toste, bond: 12], flags: [ho_tl_song_sung], next: night
+  + extra choice: Say, in front of both of them, that nobody has ever died of being recognised in this house   (same result as choice 2)
+    then: It is silent around the fire. Ragnfrid scrapes out her bowl, slowly. "I am so old," she says to the bowl, "that I recognise everybody. Yesterday I recognised a tree." Toste looks at her. Something that has been stretched tight in him for years becomes a little looser.
+      "I have run away from eleven villages," he says. He has never told anybody that. "I know," says Ragnfrid. "You ran from ours as well. You forgot your hat." She lays her wrinkled hand on his. "We kept it," she says. "Audun wore it at every Yule. Sing now." And he sings, all of it, down to the last tooth.
+  + extra choice: Start the song yourself, and get it wrong on purpose   (same result as choice 1)
+    then: "There was a troll who wanted a HORSE," you sing. Toste twitches. "With eleven legs and a wooden nose." He grips the edge of the bench. You can see how it hurts him. By the third line he cannot stand it. "BRIDE!" he bursts out. "He wanted a BRIDE! And it was teeth! It is a song about TEETH!"
+      And then he has to sing it, so that it will be right. He sings it with his own strange voice, from the first tooth to the last, and does not notice what he has done until it is quiet. Ragnfrid is sitting there with tears running down into her smile. "It was so good, how it ended," she says. She does not ask him about anything.
 
-[step home] pic: p7_2, day: False
-Together you put back the last of the earth and the stones, and Hallbjorn smooths the grass with both hands. Then he thanks you and goes home over the hill. After a while you hear him whistle. He has probably not done that for thirty years.
-You and Toste sit down on the blanket again. There is not much left of the cake. He puts half the blanket around you, and you feel that he is shaking a little. "Were you afraid?" you ask. "Terribly," says Toste. "Was it not wonderful?"
-He looks out over the nine small graves. "People think that I like this because I like death," he says. "It is not that. It is that somebody lies here who laughed, and burned the porridge, and lost a shoe. And nobody says good evening to them any more." He blows a leaf off the nearest one. "It costs so little to say good evening."
-Then he looks at you from the side, and suddenly he looks shy. "Was it a stupid idea, to take you here? You may say so. I also know a place with a sunset."
-  * Tell him that this was the best evening you have had for a long time
-    then: He becomes so happy that he does not know where to look, so he looks at the grave. "Did you hear that?" he says to it. Then he pulls you down on the blanket beside him. He shows you a star that he has given your name. He has forgotten which one it was, so he gives you three.
-      You walk home hand in hand in the dark. At the edge of the field Toste turns around and lifts his cap. You do it too. You are almost sure that it is only the wind that answers.
-      -> effects: people: [id: toste, bond: 18], flags: [ho_tl_graves_done; ho_tl_date], romance: toste
-  * Go around to all nine graves with him, and say good evening
-    then: You take the lamp and go from one to the next. Toste gives each of them a name, since nobody remembers the real ones: the one who laughed, the one who sang out of tune, the one who always came too late. You get to choose the last three.
-      At the ninth grave, where Hallbjorn has been digging, there is already something lying on the stones. It is a crumb of honey cake, on a leaf. Neither of you has put it there. You look at each other, and then you walk home quite fast.
-      -> effects: xp: 15, people: [id: toste, bond: 16], flags: [ho_tl_graves_done; ho_tl_nine]
-  * Say that next time you would like to see the sunset
-    then: "That is fair," says Toste. "You have been very brave. You have earned a sunset." He carries the basket all the way home and gives you the last piece of cake, the one that nobody has sat on.
-      He keeps his promise. Three days later he takes you up on the hill in the evening, and the sky turns red and gold over the bay. "It is beautiful," he says after a while. He looks at the stones around you. "Did you know that there is somebody lying under here too?" You push him off the blanket.
-      -> effects: people: [id: toste, bond: 12], flags: [ho_tl_graves_done; ho_tl_sunset]
-  + extra choice: Say that it was a terrible idea, and ask when you can do it again   (same result as choice 1)
-    then: He had begun to look unhappy. Then he hears the rest of it. His whole face opens. "On FRIDAY," says Toste. "There is a burial ship on the other side of the bay. It is said to moan." He is up on his knees with excitement. "One can bring soup."
-      You pull him down on the blanket again and kiss him, among nine graves, under all the stars. He tastes of honey cake and fright. "You are the only person in the world who has ever asked me that," he says afterwards, looking up at the sky. "When we can do it AGAIN." On the way out, you both say good night, to the right and to the left.
-  + extra choice: Ask him if there is anybody he would have liked to say good evening to   (same result as choice 2)
-    then: He does not answer at once. The wind goes through the long grass. "My brother," says Toste. "He is lying in the east. By the lake. There is a big stone, and we used to fish from it." He picks at the blanket. "I have not been there for a long time. I am afraid that nobody says anything to him."
-      You take the lamp, and hold it up toward the east. "Good evening," you say, loudly and clearly. Toste stares at you. Then he stands up, too. "Good evening, you old pike thief," he says, and his voice breaks in the middle. You go round to all nine of the others as well, hand in hand, so that nobody will feel left out.
+[step night] pic: p1_2, day: True
+Ragnfrid sleeps in your best bed that night. In the morning she sets out for home, with bread in her bundle and the last verse in her head. You both stand at the gate until you cannot see her any more.
+Toste does not go in. He is holding a wooden cup. She has left it on the bench, with a dried flower in it.
+"She was twenty-one," he says. "She had flowers in her hair, and she danced so hard that she lost a shoe. I sang one song and ate a lot of pork, and then I walked on. For me it is almost as if it was last summer." He turns the cup around in his hands. "And they had a whole life while I was walking. Five children. Fifty years. He sang my song in the cowshed." He looks at you, and his eyes are shining. "I always thought that I was the lucky one."
+A cold wind comes up from the bay. He moves a little, so that he is standing between you and the wind. He probably does not know that he does it.
+  * Kiss him, and say that now it is his turn to have a whole life
+    then: You kiss him by the gate, in the middle of the morning, where the whole village can see it. He tastes of bread. Somebody down on the road whistles. For once, Toste does not turn red.
+      "A whole life," he says against your forehead. "Then I must learn to be cross about the weather. And have a favourite place at the table." He thinks. "I already have one, if I am honest. It is the one beside you." That evening he puts Audun's cup on the shelf next to yours, and from that day he drinks from it every morning.
+      -> effects: people: [id: toste, bond: 18], flags: [ho_tl_song_done; ho_tl_cup], romance: toste
+  * Ask him if he knows why he does not grow old
+    then: He could have made a joke. You see him look for one, and then put it away again. "No," he says. "I have asked. I have asked wise women, and a very old stone, and once a god, I think, but he was drunk. One of them told me that it can be shared. None of them could tell me why I have got it."
+      He puts his arm around you. "I used to lie awake and wonder about it," he says. "Now I lie awake because you steal the blanket. That is much better." More than that you never get to know. But he told you the truth, and he stayed where he was while he did it.
+      -> effects: xp: 15, people: [id: toste, bond: 18], flags: [ho_tl_song_done; ho_tl_cup]
+  * Ask him to teach you the troll song, so that somebody else knows the end
+    then: He teaches it to you on the way back to the house, and then over the washing-up, and then in bed, until your aunt bangs on the wall with a ladle. You sing one half of the troll each. You get to be the one with the teeth.
+      "Now there are three of us who know it," says Toste in the dark. "You and me and Ragnfrid." After a while he says: "In five days there will be four." You think about an old woman beside a grave, a long way off, singing about a troll. And you hope that it was so good, how it ended.
+      -> effects: xp: 15, people: [id: toste, bond: 16], flags: [ho_tl_song_done; ho_tl_cup; ho_tl_troll]
+  + extra choice: Say that he gave them fifty years of that song, and that it counts   (same result as choice 2)
+    then: "It took me one evening," says Toste. "And they made it last for fifty years," you say. "In the cowshed. In the boat. In bed. You were there the whole time." He looks down into the wooden cup. He has not thought about it like that before, in all those years.
+      "Then there are a good many cowsheds," he says slowly. You can see him counting. His lips move. He begins to smile, and it is a smile you have not seen before, shy, almost proud. "I thought that I had walked past everybody," says Toste. "And then I have been sitting in there." He takes your hand and holds it all the way in, and Audun's cup gets its place on the shelf.
+  + extra choice: Ask how many hats he has left behind in the world   (same result as choice 3)
+    then: He has to think. "Nine," says Toste. "No. There was one in Holmgard." He sits down on the bench, and it all comes out: one was eaten by a horse, one was used as a nest, and one became a sort of holy thing in a village where they had misunderstood a joke. You laugh until you lean against each other.
+      "I left one behind at Audun's wedding," he says after a while. "Ragnfrid whispered to me at the gate that he wore it every Yule. I should have liked to see that." So you teach each other the troll song in the evening, half the troll each, and you have to wear a hat for it. The hat hangs on a hook by the door afterwards. "That one stays here," says Toste, and pats it.
 
 === END OF FILE hearth-scenes-23.txt

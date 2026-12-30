@@ -1,4 +1,77 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 4 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 4 of 43
+
+======================================================================
+SCENE ho_rurik2: The Wolf Night
+label: Rurik has lit a warning fire on the hill. Go up to him, k: adv, at: pasture, who: rurik, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_rurik1_done], not_flags: [ho_rurik2_done], min_age: 18, bond: rurik: 15, start: wolves
+People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
+
+[step wolves] pic: p1_4, day: False, fx: fire
+There is a big fire on the hill tonight. In Alder Bay that means danger. When you come up, Rurik is standing outside the hut with a spear in his hand. All the sheep are pressed together against the wall, and they are completely silent. That is the worst part.
+"Wolves," he says. "Five, maybe six. They have been hungry all winter." He points. Out in the dark there are pairs of green eyes. "Go home. This is not your fight."
+"Papa," says a small voice from the door. Tora is standing there in her nightshirt with a wooden spoon in her hand. "Little Cloud is not here. I counted." Little Cloud is the lamb from the bog. Far down by the stream you hear it crying.
+Rurik looks at the lamb's direction, at his flock, and at his daughter. If he goes, the wolves will take the others. If he stays, they will take the lamb. Tora understands it at the same moment as he does. She does not cry. She only looks at him, and then she looks at you.
+  * Run down to the stream after the lamb   (roll: stat: DEX, dc: 12, mark: 2, th: people)
+    goes well: You run through the dark with a burning branch in your hand. The lamb is standing on a stone in the middle of the stream. Between you and it stands a wolf. It is thin and grey, and it does not move.
+      You raise the fire, walk straight at it and shout as loudly as you can. The wolf looks at you as if you were very badly behaved. Then it turns and is gone. You carry the lamb up the hill inside your shirt, and feel two hearts beating in there, both of them much too fast.
+      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 15], xp: 30, flags: [ho_cloud_saved; ho_good_wolf_watch], next: dawn
+    goes wrong: You run through the dark with a burning branch. You reach the lamb before the wolf does, but not much before. It jumps. You feel teeth in your arm, and you hit it on the nose with the branch until the sparks fly.
+      Then there is a roar behind you, and Rurik comes down the hill like a rock slide. The wolf disappears. He has left the whole flock to get to you. He looks at the blood on your sleeve, and his face goes quite white. "It was only a lamb," he whispers. "And I let you go down there alone."
+      -> effects: hp: -4, people: [id: rurik, bond: 22], flags: [ho_cloud_saved; ho_bitten; ho_good_wolf_watch], xp: 20, next: dawn
+  * Stay with the flock and send Rurik after the lamb   (roll: stat: CON, dc: 12, mark: 2, th: home)
+    goes well: "You are faster in the dark," you say, and take the spear out of his hands. "Go!" He looks at you, one single time, and then he runs.
+      You stand with your back to the wall and make yourself as big as you can. The green eyes come closer. You bang the spear against a kettle, you swear, you sing. Tora stands behind you and beats the wall with her spoon. Not one wolf dares to come into the light. When Rurik returns with the lamb over his shoulders, he finds two people who have lost their voices, and forty living sheep.
+      -> effects: people: [id: rurik, bond: 20; id: tora, bond: 20], xp: 30, flags: [ho_cloud_saved; ho_good_wolf_watch], next: dawn
+    goes wrong: "You are faster," you say, and take the spear. He runs. The green eyes come closer. You bang the spear against a kettle, and then the shaft breaks, and you are left with a stick.
+      A wolf gets hold of an old ewe and starts to pull. You take hold of the other end and pull back. You will never tell anybody how long you stood like that. When Rurik comes back with the lamb, you have won, and the ewe is extremely angry with you.
+      -> effects: hp: -2, people: [id: rurik, bond: 18; id: tora, bond: 16], flags: [ho_cloud_saved; ho_good_wolf_watch], next: dawn
+  * Frighten the wolves away with a trick   (roll: stat: INT, dc: 12, mark: 2, th: home)
+    goes well: You remember what your aunt told you about wolves: they hate the smell of burning hair and the sound of iron. You throw a whole armful of raw wool on the fire. A thick, yellow, horrible smoke rolls down the hill. Then you and Tora beat on every pot in the house.
+      The green eyes go out, one pair after another. Down by the stream the lamb is still crying, so it is still alive, and Rurik can walk down and get it. He comes back with tears running down his face. "That is the smoke," he says. "It is mostly the smoke."
+      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 18], xp: 30, flags: [ho_cloud_saved; ho_good_wolf_watch], next: dawn
+    goes wrong: You throw a whole armful of raw wool on the fire to make a smoke that wolves hate. Then the wind turns. The smoke rolls straight into the hut, and the sheep go mad. They run in all directions, right over the wolves, who have never seen anything like it.
+      When it is over, you are lying on your back with hoof marks on your stomach. The wolves have fled. The lamb has come home by itself. "I had not thought of that," says Rurik, and gives you his hand.
+      -> effects: hp: -2, people: [id: rurik, bond: 16; id: tora, bond: 14], flags: [ho_cloud_saved; ho_good_wolf_watch], next: dawn
+  + extra choice: Give Tora a job, so that she is not only frightened   (same result as choice 2, mark: 2, but with: flags: [ho_good_wolf_watch])
+    then: "Tora," you say, "I need somebody who can count. How many eyes are there?" She sticks her head out. "Ten," she says. "Twelve. That one is only a glow-worm." "Shout every time one of them moves."
+      "LEFT!" shouts Tora, and you throw a burning branch to the left. "TWO BY THE STONE!" The wolves have never met anything like it. While the two of you hold the wall, Rurik runs down and fetches the lamb. When he comes back, his daughter gives him a full report.
+  + extra choice: Walk straight out into the dark and howl back   (same result as choice 3, mark: 1)
+    then: You put your head back and howl. You do it badly, but you do it with your whole soul. It becomes dead silent. Then Rurik howls. His is not bad at all. It is so deep that your hair stands on end. And from the door comes a third one, small and shrill: "A-OOOOH!"
+      The green eyes look at each other. One can almost hear them think: that is a bigger pack than ours. One pair after another they go out. Down by the stream the lamb gives an answering howl. She will do that for the rest of her life.
+
+[step dawn] pic: p1_4, day: True
+It is getting light. The wolves are gone. Tora sleeps on a pile of wool, with her arms around the lamb and the spoon still in her hand. You and Rurik are sitting on the doorstep, black with smoke, and share the last of the ale.
+Then somebody comes up the path. It is a man with gold in his beard and a big smile that does not reach his eyes. "Ashmane!" he calls. "So this is where you hide!" Rurik gets to his feet so fast that the cup falls over.
+"My old captain," he says to you in a low voice. "Hrafnar."
+"We sail west in the summer," says Hrafnar. "Three ships. Silver, wine, traders who cannot fight. I need you in front, as in the old days." He looks around at the hut, the sheep and the sleeping child, and laughs. "Look at you! The man who took the gate at Dorestad! Do you smell of sheep because you like it?" He throws a purse of silver on the ground. "That is only for saying yes."
+Rurik looks at the purse. It is enough to feed Tora for three winters. His hand is shaking.
+  * Stand up beside him, and let him decide   (mark: 2, th: people)
+    then: You do not say anything. You only get up and stand close enough for your shoulders to touch. You feel him breathe in.
+      Then Rurik bends down, picks up the purse and puts it back in Hrafnar's hand. "I do smell of sheep," he says calmly. "I like it very much." Hrafnar stops smiling. He looks from the one of you to the other. "I see," he says. When he has gone, Rurik sits down heavily and leans his whole weight against you. "Thank you for not answering for me," he says.
+      -> effects: people: [id: rurik, bond: 24], flags: [ho_hrafnar_no; ho_rurik2_done; ho_good_own_answer], xp: 25
+  * Ask Hrafnar how many of his men from last time are alive   (roll: stat: CHA, dc: 12, mark: 1, th: word)
+    goes well: Hrafnar's smile becomes stiff. "Men die," he says. "How many?" you ask again. "Of the ones who stood in front?" He does not answer. Rurik answers. "One," he says. "I was the only one."
+      It becomes very quiet on the hill. Hrafnar picks up his purse, spits and goes back down the path. Rurik stands and looks after him until he is only a dot. "I have never counted," he says. "Not out loud." Then he takes your hand, right there, in the daylight, and holds it as if it might break.
+      -> effects: people: [id: rurik, bond: 26], flags: [ho_hrafnar_no; ho_rurik2_done], xp: 30
+    goes wrong: Hrafnar laughs at you. "Who is this? Your new shepherd dog?" He gives you a push with two fingers, and you fall over a sheep.
+      The next thing you see is Hrafnar flying. He flies quite far. He lands in the water trough, and Rurik stands over him with his fists closed. Then he sees that Tora has woken up and is looking at him. Slowly, he opens his hands again. "Go home, Hrafnar," he says. "I have breakfast to make."
+      -> effects: people: [id: rurik, bond: 22; id: tora, bond: 5], flags: [ho_hrafnar_no; ho_rurik2_done], hp: -1
+  * Say that three winters of food is a good offer, and that he should think about it   (mark: 0)
+    then: Rurik looks at you, surprised. Then he turns around and looks at Tora for a long time. "She would have food," he says slowly. "And no father." He kicks the purse, so that it rolls down the hill, and the silver jumps out among the sheep. "No."
+      Hrafnar crawls around on his hands and knees for a good while, picking up coins. "You were right to say it," says Rurik to you when he has left. "I had to hear it from somebody I trust, before I could hear how wrong it was."
+      -> effects: people: [id: rurik, bond: 16], flags: [ho_hrafnar_no; ho_rurik2_done], silver: 2, xp: 15
+  * Sell Hrafnar the names of three men looking for work at sea   (bad: 1, mark: -2, th: people)
+    then: Hrafnar pays you a piece of silver for each of three men who have asked about work at sea. You tell him to try the boatyard before the morning meal.
+      "Tell them what the work is," says Rurik.
+      "They'll hear about the silver," says Hrafnar. "Are you coming?"
+      Rurik throws the purse back. "I've heard about the rest."
+      You have three warm pieces of silver in your palm. The captain goes down the hill whistling. Rurik picks up the cup he dropped and scrubs the dirt out with his thumb.
+      -> effects: flags: [ho_hrafnar_no; ho_rurik2_done; ho_bad_crew], log: You sold Hrafnar three names for his raid. Rurik refused to sail., people: [id: rurik, bond: -5], silver: 3, qend: ho_rurik2_done
+  + extra choice: Offer Hrafnar a pair of mittens   (same result as choice 1, mark: 0)
+    then: "You must be cold, out at sea," you say in a friendly voice, and hold up a mitten with tiny sheep on it. "We have them in your size." Hrafnar looks at the mitten. He looks at Rurik, who took the gate at Dorestad. "Did YOU make that?" he says.
+      "Yes," says Rurik. He gets up. He is a head taller than his captain. "Do you want a pair or not?" Hrafnar picks up his silver and leaves. Halfway down the hill he turns around and comes back for the mittens.
+  + extra choice: Tell Rurik that you are afraid he will go   (same result as choice 2, mark: 1)
+    then: You say it to him, not to Hrafnar. It comes out smaller than you had meant it to. Rurik turns round. He looks at you, as if he had seen a light on in a house he thought was empty.
+      "Is there somebody who would notice it?" he says. "There are two," you say. "One of them has a spoon." He gives the purse back without even looking at his captain. "You heard it," says Rurik Ashmane. "I am busy."
 
 ======================================================================
 SCENE ho_rurik3: The Third Time
@@ -38,40 +111,40 @@ He takes you to a green place behind the hill, where you can see the whole fjord
           text: "Good," says Rurik. He sounds almost relieved. "I needed four years. You can have a week. You can have two." He cuts you a piece of cheese as big as a boot.
             You eat, and look at the fjord. It is not difficult to sit there. When you leave, he is putting a lid on the well.
           effects: flags: [ho_rurik_wait]
-  * Grab him before he falls into the well   (roll: stat: DEX, dc: 12)
+  * Grab him before he falls into the well   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You get hold of his belt with both hands. For a moment the two of you hang there, he over the well, and you with your heels in the grass. Then you pull, and he falls the other way, on top of you, and all the air goes out of you.
       He looks at you from very close. "It is the same well," he says in a small voice. "The same as last time." You start to laugh, and then he does too, and you can feel it through his whole chest. A sheep comes over to see if anybody is hurt.
       -> effects: people: [id: rurik, bond: 8], xp: 20, next: asks
     goes wrong: You reach for his belt, but you are too late. There is a scream, a splash, and then silence. You throw yourself down and look over the edge. Rurik is sitting down there, with water up to his neck and a flower on his head.
       "I had something about the stars," he calls up. "I know," you call down. "Can you get a rope?" he asks. It takes a while. When he finally comes up, dripping and freezing, you put the blanket around him, bread crumbs and all.
       -> effects: people: [id: rurik, bond: 10], xp: 20, next: asks
-  * Take his hand and say: "Yes, whatever the question is"
+  * Take his hand and say: "Yes, whatever the question is"   (mark: 0)
     then: He stops, with one heel over the edge of the well, and does not even notice. "I have not asked yet," he says. "I know," you say. "I have practised," he says. "I had something about the stars." "You can tell me later," you say, and pull him towards you.
       He puts his big arms around you, slowly, as if you were something that might fly away. When he kisses you, you can feel that he is smiling. A sheep sneezes. Behind the hill you can hear Tora counting, out loud and quite wrong. "She will be busy until supper," says Rurik.
       -> effects: romance: rurik, people: [id: rurik, bond: 24; id: tora, bond: 8], flags: [ho_rurik_love], xp: 20, next: fire
-  * Tell him gently that you want to be his friend, and Tora's
+  * Tell him gently that you want to be his friend, and Tora's   (mark: 0)
     then: He nods many times. His eyes are shining a little, but he does not look away. "That is also a thing I do not have many of," he says. He breaks the bread in two and gives you the bigger piece. "I am glad that you said it to me here, and not in front of the whole flock." The sheep beside you takes another flower.
       You sit there and eat cheese until the sun goes down. When Tora comes running, she climbs up into your lap as if she had always sat there. "Did he say the thing about the stars?" she asks.
       -> effects: people: [id: tora, bond: 10], flags: [ho_rurik_friend; ho_rurik3_done], xp: 20
-  + extra choice: Ask the cheese what it thinks   (same result as choice 2)
+  + extra choice: Ask the cheese what it thinks   (same result as choice 2, mark: 0)
     then: "He is talking to you," you say to the cheese. "What do you say? I would say yes." Rurik stares at you, and at the cheese. Then a laugh comes up from so far down that he has to bend over. He takes a step FORWARD, luckily.
       "Is that an answer?" he asks. "The cheese says yes," you tell him. "I only agree with it." When he kisses you, it is a bit crooked, because neither of you can stop laughing. The sheep has finished the flowers. She looks as if she had arranged everything.
-  + extra choice: Say that you care about him, but that your heart is not there   (same result as choice 3)
+  + extra choice: Say that you care about him, but that your heart is not there   (same result as choice 3, mark: 0)
     then: It takes courage to say it, and he can see that. "Then you have said it," says Rurik after a while. "That is more than I manage on most days." He looks at the well behind him, and moves a little further away from it.
       "The porridge," he says. "I will still make too much of it." "I will still come and eat it," you say. Tora comes running over the hill. "SEVENTY-TWELVE!" she shouts. Neither of you corrects her.
 
 [step asks] pic: p1_4
 You sit down in the grass, a good distance from the well. Rurik looks at his hands. He looks at the sheep. Then he looks at you.
 "I had meant to ask you something before the well came into it," he says. "I will say it quickly now, before anything else can happen. Would you like to be more than friends?" He lifts one big hand. "You must say what you mean. I can take it. I have been hit by sheep."
-  * Say yes, and kiss him
+  * Say yes, and kiss him   (mark: 0)
     then: "Yes," you say. He nods slowly, as if somebody had given him something heavy and he had to find out how to hold it. Then he kisses you, very carefully, and you can feel that he is smiling.
       "I had something about the stars, too," he says after a while. "You can tell me later," you say. Behind the hill you can hear Tora counting, out loud and quite wrong.
       -> effects: romance: rurik, people: [id: rurik, bond: 16], flags: [ho_rurik_love], xp: 10, next: fire
-  * Tell him that you want to be his friend
+  * Tell him that you want to be his friend   (mark: 0)
     then: He nods many times. "That is also a thing I do not have many of," he says. He breaks the bread in two and gives you the bigger piece. You sit there and eat cheese until the sun goes down.
       When Tora comes running, she climbs up into your lap as if she had always sat there. "Did he say the thing about the stars?" she asks.
       -> effects: people: [id: tora, bond: 10], flags: [ho_rurik_friend; ho_rurik3_done], xp: 10
-  * Say that you need some time to think
+  * Say that you need some time to think   (mark: 0)
     then: "Good," says Rurik. He sounds almost relieved. "I needed four years. You can have a week. You can have two." He cuts you a piece of cheese as big as a boot.
       You eat, and look at the fjord. It is not difficult to sit there. When you leave, he is putting a lid on the well.
       -> effects: flags: [ho_rurik_wait]
@@ -80,127 +153,28 @@ You sit down in the grass, a good distance from the well. Rurik looks at his han
 It is evening. Tora has gone to her grandmother's house in the village, with the lamb under her arm. The two of you are sitting by the fire in the hut. Without the child there it is very quiet, and Rurik does not know where to put his hands.
 "You should know what you are getting," he says. He pulls up his sleeve and shows you a long scar. "This is from Frankia. This one is from a friend." He shows you his other hand. "This one is from a sheep. That one hurt the most." He looks at the fire. "I wake up at night sometimes. I make noise. You must not be afraid."
 Then he says the thing he has really been thinking about. "If this is going to be real, we need Oddveig's blessing. She is Tora's grandmother, and I will not take the child away from her. She has not spoken one kind word to me since the funeral." He takes your hand and turns it over in his. "But that is tomorrow. Tonight there is only you and me. What would you like?"
-  * Stay with him tonight   (req: flags: [ho_rurik_love])
+  * Stay with him tonight   (req: flags: [ho_rurik_love], mark: 0)
     then: "You," you say. "And the sheep outside." He starts to laugh, and after that he is no longer shy at all.
       In the night he wakes up with a shout. You put your hand on his chest and tell him where he is. He is on the hill. The sheep are sleeping. You are here. He lies still and listens to you, and then he sleeps until long after sunrise, for the first time in years.
       -> effects: intimacy: rurik, people: [id: rurik, bond: 20], xp: 15, flags: [ho_rurik3_done]
-  * Ask him what he had planned to say before the trouble with the well
+  * Ask him what he had planned to say before the trouble with the well   (mark: 0)
     then: He hides his face in his hands. But in the end he takes you outside, and points. "I was going to say that when I was at sea, I always looked for that one," he says. "The one that does not move. Because it always showed the way home."
       He clears his throat. "And then I was going to say something about you. But I think you have understood it." You have. You stand there with your heads together until your feet are frozen, and then he carries you in, because he can.
       -> effects: people: [id: rurik, bond: 22], flags: [ho_star; ho_rurik3_done], xp: 15
-  * Say that you will go to Oddveig yourself
+  * Say that you will go to Oddveig yourself   (mark: 0)
     then: Rurik looks at you as if you had offered to go back to Dorestad with him. "She threw a fish at the last person who came to talk about me," he says. "It was frozen."
       He goes to a chest and takes out a shawl of thin, grey wool. "Signy made this," he says. "I think her mother ought to have it. I have never dared to go there with it." He puts it in your hands. "Find out what she wants to hear before you go. Everybody else has said the wrong thing."
       -> effects: people: [id: rurik, bond: 16], flags: [ho_shawl; ho_rurik3_done], facts: [oddveig_shawl], gear_add: [Signy's grey shawl], xp: 15
-  + extra choice: Say yes to the night, but with one sheep fewer in the bed   (same result as choice 1)
+  * Tell a man who owes you silver that Rurik will collect it   (bad: 1, mark: -1, th: word)
+    then: "I know one man who'd be afraid of you," you say. "He owes me two silver. I could tell him you'll come for it. That would save me another walk."
+      "I'd like to go down there for water sometimes," says Rurik. "Just for water."
+      The next morning you find the man by the well and say Rurik Ashmane will be calling if he can't pay. He empties his purse into your hand so quickly that you have to catch the second piece against your knee.
+      -> effects: flags: [ho_rurik3_done; ho_bad_ashmane], log: You collected two silver by threatening a debtor with a visit from Rurik., silver: 2, qend: ho_rurik3_done
+  + extra choice: Say yes to the night, but with one sheep fewer in the bed   (same result as choice 1, mark: 0)
     then: Rurik turns round. In the middle of the furs, with her head on the pillow, lies the sheep from the well. She has flowers in the corner of her mouth. "She was cold," says Rurik. "She has WOOL," you say.
       It takes both of you to get her out, and she does not go quietly. When the door is finally shut you are out of breath, covered in wool, and laughing too much to be shy. Outside, somebody bleats, deeply offended, until morning.
-  + extra choice: Say that nobody is going to take Tora away from Oddveig   (same result as choice 3)
+  + extra choice: Say that nobody is going to take Tora away from Oddveig   (same result as choice 3, mark: 0)
     then: "You do not choose between them," you say. "You make the table longer." Rurik looks at you for a long time. Then he gets up and opens a chest that he has not opened for years, and takes out a shawl of thin, grey wool.
       "Signy made it," he says. "I was always afraid that Oddveig would think I was trying to buy her." He puts it in your hands. "But you could go with it. You would know what to say. You always say things as if they were simple."
-
-======================================================================
-SCENE ho_oddveig: The Oldest Woman in Alder Bay
-label: Ask Oddveig for her blessing, so that you can marry Rurik, k: talk, at: well, who: oddveig, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_rurik_love], not_flags: [ho_engaged; ho_married; ho_oddveig_done], min_age: 18, start: door
-People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
-
-[step door] pic: p1_2
-Oddveig is the oldest woman in Alder Bay, and no bigger than a child. She sits on a bench outside her house with a knife and a pile of fish. She cuts off the heads without looking at them. She is looking at you.
-"You are the one who is up on the hill all the time," she says. Chop. "With him." Chop. "I had one daughter. She could have married anybody. She chose a man who came home from raids with other people's blood on his boots. He promised me that he would look after her." Chop. "She was ill for nine days. He was at sea."
-A fish head rolls down in front of your feet.
-"Now I suppose that you are here to say how sorry you are. Everybody is so sorry. And then you are going to ask me to give you my granddaughter, and to smile while I do it." She sticks the knife into the bench, so that it stands there, shaking. "Go on, then. Say it."
-  * Ask her to tell you how Signy laughed   (req: facts: [oddveig_signy])
-    then: Oddveig's hand stops in the air. For a long time she says nothing. "Like a goose," she says at last. "She laughed like a goose. You could hear it all the way out on the fjord." Her mouth is shaking. "She fell off the bench at her own wedding. The goði had to stop, and wait."
-      And then the oldest woman in Alder Bay laughs, and it sounds like a goose too. She laughs until she cries, and she lets you sit down next to her and hold her fishy hand. "Nobody ever asks," she says. "They are all so terribly sorry." She dries her eyes. "She would have liked you. So. Yes, then. Yes."
-      -> effects: people: [id: oddveig, bond: 30], flags: [ho_engaged; ho_with_rurik], xp: 30, next: yes
-  * Give her the shawl that Signy made   (req: facts: [oddveig_shawl])
-    then: You do not say anything. You only put the shawl in her lap. Oddveig wipes her hands, first on her apron and then on her sleeve, and then once more, before she dares to touch it.
-      She finds a small mistake in the corner, where the thread goes the wrong way. "She always did that," she whispers. "I told her a hundred times." She holds the shawl against her face. "He has kept it," she says through the wool. "All this time." When she looks up again, she looks older, but not so hard. "Tell him to come down and eat," she says. "And you too. It seems that we are going to be a family."
-      -> effects: people: [id: oddveig, bond: 28; id: rurik, bond: 10], flags: [ho_engaged; ho_with_rurik; ho_shawl_given], gear_drop: [Signy's grey shawl], xp: 30, next: yes
-  * Tell her that you will not take Tora away from her   (roll: stat: WIS, dc: 16)
-    goes well: "I have not come to take anything," you say. "Tora needs somebody who can teach her to use that knife." Oddveig looks at you with narrow eyes. "She is a child," she says. "She has already asked me," you say.
-      The old woman makes a sound in her nose. "Signy was five," she says. She pulls the knife out of the bench, dries it and looks at it. "Every other day," she says. "She sleeps here every other day. And you will bring me milk." You nod. "Then you may have him," says Oddveig. "The gods know that somebody must."
-      -> effects: people: [id: oddveig, bond: 18], flags: [ho_engaged; ho_with_rurik], xp: 35, next: yes
-    goes wrong: "I am so sorry about your daughter," you begin. You can hear how wrong it is while you are saying it. Oddveig closes her eyes. "There it was," she says.
-      She takes a fish by the tail. You see what she is about to do, but it is too late. It hits you right across the face. "Come back when you have something to say that I have not heard two hundred times!" she shouts after you. From the well you can hear Drifa laughing. Perhaps you should ask her what the old woman wants to hear.
-      -> effects: people: [id: oddveig, bond: -3], hp: -1
-  + extra choice: Ask if she could use somebody who is good at being hit with fish   (same result as choice 3)
-    then: The knife stops. "Are you making fun of me?" says Oddveig. "No," you say. "I can see that you have plenty of fish. I thought that we could get that part over with." You close your eyes and wait.
-      Nothing comes. When you look again, she is standing there with a herring in her hand, and her mouth is quivering. "Signy would have said that," she says. "Word for word." She lowers the fish slowly. "Every other day the girl sleeps here. You bring the milk. And you can have him. He eats a lot."
-  + extra choice: Sit down beside her, take the other knife and start to clean fish   (same result as choice 3)
-    then: You do not say one word. You take a fish. Chop. You are not as fast as she is, but you do not stop, and you do not look up. Chop. The pile gets smaller. The sun moves over the wall.
-      "Everybody who comes here wants something from me," says Oddveig at last. "So do I," you say. "I am only cleaning fish first." She snorts. "Every other day the girl is here with me," she says, "and you bring milk. Then you may have your blessing. That one still has scales on it."
-
-[step yes] pic: p1_1, fx: fire, day: False
-In the evening there are five of you around Oddveig's table: you, Rurik, Tora, the lamb and Oddveig herself. Nobody has said anything for a long time. Rurik is sitting on the edge of his chair as if it might bite him.
-"You were at sea," says Oddveig suddenly.
-"Yes," he says.
-"I have been angry about that ever since Signy died." She pushes the fish around on her plate. "She was the one who sent you. She told me so. She said that you had to go, because we needed the silver, and that she only had a little cold. I have never told you that. I ought to have."
-Rurik puts down his knife. He does not say a word, but his whole face falls apart. Tora looks from one to the other. Then she climbs down from her chair, goes around the table, and puts the lamb in his lap. "Hold her," she says. "It helps."
-  * Put your arm around him
-    then: You put your arm around his back and feel how he is shaking. After a while a small, hard hand lands on top of yours. It is Oddveig's. She has come all the way around the table. "Well, well," she says gruffly. "Well, well."
-      That is how you stand there, all in a heap, until the lamb begins to eat Rurik's sleeve. "We must have a wedding soon," says Oddveig, and dries her nose. "I am too old to stand here all day."
-      -> effects: people: [id: rurik, bond: 20; id: oddveig, bond: 15; id: tora, bond: 10], xp: 20, flags: [ho_oddveig_done]
-  * Take Tora out to look at the stars, so that they can talk
-    then: You take the girl by the hand and go out. She holds the lamb by a string. "Are you going to live with us now?" she asks. "Would you like that?" you ask. She thinks about it for a long time. "Can you make braids?" she asks. "Not very well," you say. "Papa can teach you," says Tora.
-      When you come in again, Rurik and Oddveig are sitting side by side on the bench. They have both been crying, and they are laughing at something. He is telling her about the well.
-      -> effects: people: [id: tora, bond: 20; id: rurik, bond: 18], xp: 20, flags: [ho_oddveig_done]
-  * Lift your cup and drink to Signy
-    then: You stand up and lift your cup. "To Signy," you say. "I would have liked to hear her laugh." There is a terrible second when nobody moves. Then Rurik snorts. "Like a goose," says Oddveig behind her hand. "She laughed like a goose." "What does a goose sound like?" asks Tora.
-      All three of you show her at the same time. The neighbours come out to see who is killing the poultry. For the first time since the funeral, the name is said out loud in that house, again and again, all evening.
-      -> effects: people: [id: oddveig, bond: 20; id: rurik, bond: 20; id: tora, bond: 10], xp: 20, flags: [ho_oddveig_done]
-  + extra choice: Say that you will never try to take Signy's place   (same result as choice 3)
-    then: "I am not going to be her," you say. "I could not. I only want to sit here at the table with all of you, and hear about her." It is so quiet that you can hear the lamb chewing.
-      Rurik looks at you as if you had put down something heavy that he had been carrying. Oddveig pulls out the empty stool at the end of the table, the one nobody has touched all evening. "She sat here," she says. "She always kicked the leg. Look, there is the mark." Tora has to try. It is exactly the right height for kicking.
-  + extra choice: Say to Rurik that he came home as fast as he could   (same result as choice 1)
-    then: "You came home," you say. "You have been home every single day since then." He shakes his head, but he does not let go of your hand. "I was a day late," he says. "One day."
-      Oddveig gets up and walks around the table. It takes her a while. She puts her hard, little hand on his grey hair. "I should have said it at the grave," she says. "It was the fever that took her. It was not the sea, and it was not you." Then she blows her nose in the tablecloth. "When is the wedding? I am not getting any younger."
-
-======================================================================
-SCENE ho_visit_rurik: A While with Rurik
-label: Help Rurik and Tora with the sheep, k: talk, at: pasture, who: rurik, repeat: True, adult: False, where: [village], time: [midday], needs: flags: [ho_rurik1_done], not_flags: [ho_married], min_age: 18, start: [v1; v2]
-People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
-
-[step v1] pic: p1_4
-Today the wool is going to be cut. Rurik sits on the grass with a sheep between his knees, and works so gently that it has fallen asleep. Tora sits beside him and gives names to everything that comes off.
-"You can take that one," says Rurik, and nods towards a big ram with curled horns. The ram looks at you. It has clearly been told about you, and it does not agree. "His name is Jarl," says Tora. "He bites."
-  * Cut the ram's wool   (roll: stat: WIS, dc: 12)
-    goes well: You walk up to the ram without looking him in the eyes. You scratch him behind the horns, where he cannot reach by himself. After a while he leans against you with a deep sigh, and you can begin to cut.
-      "He has never done that," says Rurik. He has completely forgotten his own sheep, which wakes up and walks away with half its wool on.
-      -> effects: people: [id: rurik, bond: 11; id: tora, bond: 4], silver: 1, xp: 8
-    goes wrong: You take one step towards the ram. The ram takes six towards you. You find out that you can run faster than you thought, and that the fence is higher than you thought.
-      "He likes you," calls Tora. "Otherwise he would have used the horns." Rurik helps you down. He is trying hard to look worried, but his shoulders are shaking.
-      -> effects: people: [id: rurik, bond: 9; id: tora, bond: 5], hp: -1
-  * Play with Tora, so that Rurik can work in peace
-    then: Tora decides that you are a troll. You have to roar and be afraid of light. She rides on your back three times around the hut and defeats you with a wooden spoon.
-      When you finally get up, with grass in your hair, Rurik is standing there with a pair of wool shears in his hand. He has stood there for some time. He quickly begins to cut a sheep that he has cut already.
-      -> effects: people: [id: rurik, bond: 10; id: tora, bond: 12], xp: 5
-  + extra choice: Bow deeply to the ram and ask Jarl for permission   (same result as choice 2)
-    then: "Noble Jarl," you say, and bow until your hair touches the grass. "May we have your cloak?" The ram looks at you. Nobody has ever spoken to him like that before. He puts up his head and lets Tora lead him forward by one horn, as if he was going to be crowned.
-      Rurik cuts him while you hold a speech about his great deeds. "He bit the goði," says Tora. "He bit the goði," you repeat solemnly. The ram looks proud. When he gets up, naked and pink, he walks slowly past all his ewes.
-  + extra choice: Bet with Tora about who can pick up the most wool   (same result as choice 2)
-    then: "The loser must kiss Jarl on the nose," you say. Tora is gone like an arrow. She gathers wool from the grass, from the bushes and from inside her own shirt. You have never seen a hillside get so clean.
-      "You did that on purpose," says Rurik in a low voice, when she comes staggering with a pile that is taller than she is. "Yes," you say. She has won by a whole sheep. So you kiss Jarl on the nose. He is so astonished that he forgets to bite.
-
-[step v2] pic: p1_4
-It is raining, and the three of you are sitting inside the hut. Tora is going to have her hair braided, and she will not sit still. "Tell a story," she commands, and points at you. "With a monster. But it must be kind in the end."
-Rurik looks at you over her head, with a comb in his mouth. He looks as if he would like to hear it too.
-  * Tell a story about a kind sea monster   (roll: stat: CHA, dc: 12)
-    goes well: You tell them about a monster so big that it was lonely, because everybody thought it was an island. Tora sits quite still with her mouth open. The braid gets finished. "And then?" she says. "And then somebody built a house on it," you say, "and lit a fire, and it was warm for the first time."
-      It is quiet for a moment. "That is a good story," says Rurik. His voice is a little thick. He has made two braids too many.
-      -> effects: people: [id: rurik, bond: 12; id: tora, bond: 10], xp: 8
-    goes wrong: You tell them about a sea monster, but you make it a little too good. Tora does not dare to go to bed. She does not dare to go to the pot either, because it has water in it.
-      In the end all three of you have to sing to it. "Kind monster," sings Rurik, in a voice like a millstone, and looks at you over her head. You are going to pay for this.
-      -> effects: people: [id: rurik, bond: 9; id: tora, bond: 8]
-  * Ask Rurik to teach you how to braid
-    then: He takes your hands and puts them in the right places. "Over," he says. "Under. Not so hard." His chin is almost resting on your shoulder. Tora looks up. "Why are you breathing like that, Papa?" she asks.
-      The braid is crooked, with a big lump in the middle. Tora feels it with both hands. "It is the best one I have had," she says kindly.
-      -> effects: people: [id: rurik, bond: 12; id: tora, bond: 8], xp: 5
-  + extra choice: Tell her about yourself when you were small and came to your aunt   (same result as choice 1)
-    then: You tell her about a child who came to a strange house with one shoe, and who did not say a word for three weeks. "That is a sad story," says Tora. "Wait," you say. "There was a monster in it too. She had a frying pan."
-      "Bergny!" shouts Tora. "What did she do?" "She made soup," you say. "And every night she put out one spoon more than we needed, in case I wanted to stay." Rurik has stopped combing. "And did you?" asks Tora. "I am still there," you say.
-  + extra choice: Let Tora practise on YOUR hair instead   (same result as choice 2)
-    then: Tora has never been given a whole grown-up head to work with. She climbs up behind you with two combs and a piece of string. It hurts a good deal. "One has to suffer to be beautiful," says Tora. "Papa says that. When he combs me."
-      While she works, Rurik gets her own hair braided without her noticing. When both of you are done, you have four braids, a chicken feather and a spoon in your hair. "It suits you," says Rurik, very seriously. You wear it all the way home through the village.
 
 === END OF FILE hearth-scenes-4.txt

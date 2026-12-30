@@ -1,172 +1,158 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 31 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 31 of 43
 
 ======================================================================
-SCENE ho_q_shuttle: The Jarl of the Birches
-label: Find the crow that steals shining things, k: adv, at: forest, who: frida, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_shuttle_on], not_flags: [ho_q_shuttle_done], min_age: 18, start: a
-People: id: frida, name: Frida Foxglove, gender: woman, age: 22, role: Sells mushrooms, and most of them are safe
+SCENE ho_f1_trl: A Tooth on a String
+repeat: False, adult: False, where: [village], label: Ask Bergny about the big tooth, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_trl_done], min_age: 18, folk: [Troll-born], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
 
-[step a] pic: p5_1, day: True
-The nest is at the very top of the tallest birch, and it glitters. You can see a ring, a spoon, half a comb and something long and white. It must be the shuttle. Frida is standing at the bottom with her basket and her head bent back.
-"He was here before me," she says. "He is called the Jarl. He takes one tenth of everything." The crow puts his head on one side and looks down at you. He has a silver button in his beak. He clearly wants to know what you have brought him.
-"One must not just take it," whispers Frida. "He remembers faces. He dropped a snail on Hroar every day for a year."
-  * Climb up and look him straight in the eye   (roll: stat: DEX, dc: 12, mark: 1, th: people)
-    goes well: You climb. The birch sways like a mast. At the top you and the crow look at each other for a long time, one ruler to another. You put your own spoon in the nest, and you take the shuttle. He thinks about it. Then he bows, very slightly.
-      When you are back on the ground, he drops the silver button on your head. "Change," says Frida, deeply impressed.
-      -> effects: xp: 30, silver: 3, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
-    goes wrong: You are almost there when a branch breaks. You go down through the whole tree, and you say hello to each branch on the way. You land in Frida's basket.
-      The crow leans out over the edge, looks at you, and laughs. He laughs so much that he kicks the shuttle out of the nest. It lands in your lap. "He liked you," says Frida. "Those were good mushrooms, too."
-      -> effects: xp: 20, hp: -2, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
-  * Bargain with him, one shining thing for another   (mark: 1, th: word)
-    then: You hold up a spoon, polished on your sleeve. The crow puts down the button. You hold up two. The crow puts down the ring. You shake your head and point at the shuttle.
-      He walks up and down on the edge of the nest with his wings on his back, exactly like Thorolf. In the end he gets the spoons, a bit of cheese and your promise to say "good day, my lord" every time you walk past. You keep that promise. It is wise.
-      -> effects: xp: 30, flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
-  * Ask Frida if her tail can help   (mark: 1, th: people)
-    then: "It only points at what I want most," says Frida. She closes her eyes, and wants the shuttle as hard as she can. The tail swings around like a weathervane, up along the tree, and then it goes on, over to a hollow stump. There is the shuttle. The long white thing in the nest is a chicken bone.
-      "He has fooled everybody," says Frida. The crow looks extremely offended.
-      -> effects: xp: 25, people: [id: frida, bond: 8], flags: [ho_q_shuttle_done], log: You found the weaver's lost shuttle, and met a crow with very high thoughts about himself.
-  * Keep the silver in the nest as your climbing fee   (bad: 1, mark: -2, th: word)
-    then: You come down with the shuttle between your teeth and a silver ring in your fist. Frida knows the ring. A woman at the well has been asking about it for days.
-      "I found only the shuttle," you tell the woman when you meet her on the path. You sell the ring on the way home.
-      At the well Jorunn runs her thumb over the little ship her grandmother cut into the bone. Above her, the Jarl opens his beak and says in your voice, "I found only the shuttle."
-      -> effects: silver: 5, flags: [ho_q_shuttle_done; ho_bad_q_shuttle], log: You brought Jorunn her shuttle and sold a ring you knew somebody was looking for., qend: ho_q_shuttle_done
-  * Shake the branch for the shuttle and a spoon for yourself   (bad: 1, mark: -1, th: home)
-    then: The first shake brings down the shuttle. Frida catches it neatly in her skirt. You give the branch another good shake for the spoon. You have been eating with a split one for weeks.
-      The whole nest tips sideways. The spoon drops into your hand and a ring goes straight into a deep crack in the rock.
-      "That woman at the well will be along again tomorrow," says Frida. She kneels down and tries to get two fingers into the crack.
-      -> effects: people: [id: frida, bond: -3], flags: [ho_q_shuttle_done; ho_bad_q_shuttle], log: You recovered the shuttle and took a spoon. A missing ring fell between the rocks., qend: ho_q_shuttle_done
-  + extra choice: Bow deeply and say that you are here on behalf of the Jarl of the Rooks   (same result as choice 2, mark: 0)
-    then: The crow stops short. He puts down the button. It's clear that there's history here. He paces to and fro on the edge of the nest, and he says something long and bitter that makes Frida go red. "I'm not translating that," she whispers.
-      "The Jarl of the Rooks says that you've got the poorest nest in the forest," you say sadly. He's never heard anything like it. He starts to throw things down at you to prove it: a spoon, a buckle, half a comb. The shuttle comes last. You pick it up and put your own shining spoon on a stump. "I'll tell him he was wrong," you say. The crow straightens his feathers. That's all he wanted.
-  + extra choice: Tell him whose it is, and why she needs it   (same result as choice 3, mark: 2, but with: flags: [ho_good_q_shuttle])
-    then: You sit down in the moss and tell it as it is. There's a woman who weaves. Without that white thing she sits at her loom with her hands in her lap. The crow listens with his head on one side. He walks once round the nest. He looks at the shuttle for a good, long time.
-      Then he takes it in his beak, flies down, and puts it in your lap. He stays sitting there on your knee and waits. "He wants to be scratched," whispers Frida. "Under the chin. Nobody ever does it, because he's a jarl." He shuts his eyes. He makes a sound like a very small cat. "We never speak of this," says his look afterwards.
+[step a] pic: p1_1
+You have worn a tooth on a string around your neck for as long as you can remember. It is as long as a finger. You always thought that it came from a bear.
+"That is your baby tooth," says Bergny. "The first one. My sister fainted." She is peeling turnips, and you are eating the peel. "Your father was a troll. He was the kindest man I have ever met, and he smelled like a wet cellar. He held up the roof of this house in a storm, one whole night, and in the morning he said sorry for the marks."
+She points up with the knife. There are two big hands in the roof beam, pressed deep into the wood. You have always thought that they were knots. "I have had a letter," she says then, and swallows. "Well. A stone. With scratches. Your other aunt is coming to dinner." 
+  * Tell everybody who is coming, and be proud of it
+    then: You tell it in the village, loudly. Some people go home and lock their doors. But Hroar asks what trolls like to eat, and Alva sends up a pot.
+      "Good," says Bergny. "Now I only need a table that can take it." She looks at you. "And a bigger spoon." Your other aunt will be here one of these evenings.
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_trl_done; ho_f_open]
+  * Ask if one could perhaps say that you are not at home
+    then: "One could not," says Bergny. "She can smell you from the other side of the mountain." She puts down the knife. "Are you ashamed of her? Or are you afraid that she will be ashamed of you?" You do not answer. "I thought so," she says softly. "She will be here one of these evenings. Wash your ears."
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_trl_done; ho_f_quiet]
+  + extra choice: Measure the hands in the beam against the frying pan   (same result as choice 1)
+    then: The frying pan is smaller. Bergny looks at it with new eyes. "He once ate an egg out of that," she says. "With the pan." She peels on, and you eat the peel, and outside somebody asks whether that rumbling is thunder. It is your stomach. "You get that from him as well," says your aunt.
+      You go down to the village and tell everybody that your other aunt is coming, and that she is a troll, and that she is bringing her own spoon. Some people go home and lock their doors. But Alva sends up her biggest pot, and Hroar comes and strengthens the table with iron. "For safety," he says. He has always wanted to meet somebody louder than himself.
+  + extra choice: Say that children used to hide when you smiled   (same result as choice 2)
+    then: Bergny puts down the knife. "I know," she says. "I went from house to house. I told them what I thought." She is quiet for a moment. "I shouted at eleven mothers. It did not help much. You stopped smiling instead." You try it now, carefully. It has a lot of teeth in it.
+      Your aunt looks at it for a long while. "There," she says. "That is HIS. That is the exact same one. He stood right there in the rain, holding up my roof, and smiled like that so that we wouldn't be afraid." She takes your face between her two hands. They smell of turnip. "When Gyda comes," says Bergny, "you are going to smile at her with ALL of them."
 
 ======================================================================
-SCENE ho_q_swarm: Thirty Thousand Guests
-label: Find out where all the bees have gone, k: adv, at: hall, who: eyvind, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_swarm_on], not_flags: [ho_q_swarm_done], min_age: 18, start: a
-People: id: eyvind, name: Eyvind Honeyhand, gender: man, age: 38, role: Beekeeper; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
+SCENE ho_f2_trl: The Other Aunt
+repeat: False, adult: False, where: [village], label: Your other aunt is standing at the gate, k: adv, at: home, time: [evening], needs: flags: [ho_f1_trl_done], not_flags: [ho_f2_trl_done], min_age: 18, folk: [Troll-born], start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: gyda, name: Aunt Gyda, gender: woman, age: ancient, role: Your aunt on the troll side
 
-[step a] pic: p2_1, day: True
-The door of the hall is standing wide open, and nobody is inside. Yusuf is lying behind a barrel in the yard. "They are in the high seat," he whispers. "They have taken the high seat!"
-He is right. On the best chair in the hall, where the jarl sits when he comes, hangs a brown, living lump as big as a calf. It hums, deep and angry. Eyvind has come after you. He is standing in the doorway with an empty basket, and he does not dare to go any further.
-"They are not angry with you, Yusuf," he says in a thin voice. "They are angry with me. I did not tell them. It is my own fault. I have been unhappy all winter, and I said that everything was fine. One cannot lie to bees."
-  * Ask him to tell them the truth now   (mark: 1, th: word)
-    then: "Here?" says Eyvind. "Now?" "They are listening," you say. He sits down on the floor in front of the high seat. He tells them that the house has been too big since he was left alone. That he sets the table for two. That he was ashamed of it.
-      The humming changes. It becomes warmer. One bee comes flying, and lands on his eyebrow. Then they come, all thirty thousand, and settle on him like a coat. "They say that I am stupid," sobs Eyvind. He has never sounded happier.
-      -> effects: xp: 35, people: [id: eyvind, bond: 18; id: yusuf, bond: 5], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
-  * Hum with them until they are calm   (roll: stat: CHA, dc: 12, mark: 1, th: people)
-    goes well: You find the note. It is lower than you had thought, and you feel it in your teeth. You hum, and take one step, and hum. The lump opens up like a flower. You hold out your arm, and Gudrun walks onto it with her whole people behind her.
-      You walk home through the village with bees up to your shoulder, and everybody finds that they have something to do indoors. "How did you do that?" asks Eyvind. "I listened first," you say. He looks at you for a long time. "I shall do that as well," he says.
-      -> effects: xp: 35, people: [id: eyvind, bond: 14], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
-    goes wrong: You find ALMOST the right note. The one you find means something quite different, to judge by the reaction. You run three times round the hall, through the kitchen and into the water barrel.
-      But from in there you hear Eyvind. He has forgotten to be afraid. "GUDRUN!" he shouts. "THAT WAS NOT NICE! COME HERE!" And they come. Somebody had to be stung before he dared to raise his voice.
-      -> effects: xp: 25, hp: -3, people: [id: eyvind, bond: 14], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
-  * Put honey, two cups and a lamp in the basket, so that it looks like a home   (mark: 1, th: people)
-    then: You lay the table in the basket, as small as you can. When Eyvind sees the two cups, he has to look away. Then he takes something out of his pocket and puts it in: an old ring, worn thin.
-      The bees go in one after another, and make room for themselves around it. "They did not want to leave me," says Eyvind. "They only wanted me to move on." He carries the basket home in his arms. He whistles.
-      -> effects: xp: 30, people: [id: eyvind, bond: 16], flags: [ho_q_swarm_done], log: You helped a whole people of bees to move home again, and a beekeeper to tell the truth.
-  * Tell the yard about Eyvind's winter to get yourself out of going in   (bad: 1, mark: -2, th: word)
-    then: Yusuf begs you to go in and fetch the bees. You would rather stay behind the barrel. Perhaps if everyone knows what is wrong, somebody else will go. You stand up and call out what Eyvind told you in the doorway.
-      By the time the last person in the yard has heard it, Eyvind is sitting under the high seat.
-      "I was lonely," he tells the bees. "I thought I could tell one person and leave it at that."
-      Gudrun flies into his basket. Eyvind waits for every last bee before he will face the yard.
-      -> effects: people: [id: eyvind, bond: -8], flags: [ho_q_swarm_done; ho_bad_q_swarm], log: You repeated Eyvind's private words to the whole yard. He brought his bees home alone., qend: ho_q_swarm_done
-  * Call the neighbours over to find Eyvind some company   (bad: 1, mark: -1, th: people)
-    then: "We can settle this before dinner," you tell Yusuf. You call over the fence for anyone who can spare an evening for a lonely man. Half the yard turns round.
-      Eyvind goes red. "Yes, I'm lonely," he says into the basket. "I would like to choose who comes in, though."
-      Gudrun leads the swarm straight into the basket. The hall is yours again. Outside, two neighbours are already following Eyvind home with stools under their arms.
-      -> effects: people: [id: eyvind, bond: -3], flags: [ho_q_swarm_done; ho_bad_q_swarm], log: You found Eyvind company without asking him. He took his bees home with two neighbours close behind., qend: ho_q_swarm_done
-  + extra choice: Sit down beside Eyvind and tell the bees something true yourself   (same result as choice 1, mark: 2, but with: flags: [ho_good_q_swarm])
-    then: Somebody has to begin. You sit down in front of the high seat and tell thirty thousand bees something that you've never said aloud before. It's quiet. The humming comes a bit lower, as if they were leaning in. Eyvind is looking at you. "Is one allowed to say things like THAT?" he whispers.
-      Then it's his turn. It comes out all tangled up at first. The empty chair. The two cups. That he pretends to have bread in the oven, so that people won't come in. "I miss somebody to say good night to," says Eyvind. And they come, all of them, and lie down over him like a brown cloak. Behind the barrel in the yard somebody is sniffing. It's Yusuf.
-  + extra choice: Announce that the jarl is coming back, and that he is very fat   (same result as choice 3, mark: 0)
-    then: The humming stops. You can almost hear them think. "He sits down very HARD," you add. A few of them move a little. Eyvind has got the giggles. It's a rusty, surprised sound, and he claps his hand over his mouth, but it's no use. He laughs until he has to hold on to the basket.
-      And THAT they've been waiting for. The whole lump comes loose from the chair, turns in the air like a golden scarf, and pours itself down into the basket, bee after bee. "I haven't laughed since the autumn," says Eyvind, amazed. "They noticed," you say. He carries them home in his arms. You can hear the basket hum along.
+[step a] pic: p1_1, day: False, fx: fire
+She has to come in sideways. Aunt Gyda has moss on her shoulders, a nose like a ladle, and her best necklace on: it is made of door handles. She has brought a present. It is a cow. It is on the roof.
+"So this is the small one," says Gyda, and looks down at you. The cups jump on the shelf when she talks. Then she looks at Bergny. Bergny looks at her. They are both women who are used to being the loudest person in the room.
+"You have let the child become THIN," says Gyda.
+It becomes very, very quiet. Your aunt puts down the ladle. "What," she says, "did you say?" 
+  * Get between them, and say that you are hungry
+    then: Both of them turn. "SIT," they say at the same time. Bergny fills your bowl. Gyda fills it once more. They look at each other over your head.
+      "More salt," says Gyda. "That is what I always say," says Bergny. And after that nobody can stop them. By midnight they have agreed about everything, above all about you. You have never eaten so much in your life. When Gyda leaves, she forgets the cow.
+      -> effects: xp: 35, food: 3, people: [id: bergny, bond: 12], flags: [ho_f2_trl_done], gear_add: [A necklace of one door handle]
+  * Suggest that they settle it by arm wrestling   (roll: stat: CHA, dc: 12)
+    goes well: They put their elbows on the table. It is oak, and it has stood there for four generations. It creaks. Bergny's neck turns red. Gyda has closed one eye.
+      "You are STRONG, little one," says the troll, full of admiration. Then the table breaks. Both of them sit on the floor among the soup, look at each other, and begin to laugh. You have two aunts who laugh exactly the same way. You had never thought about where you got it from.
+      -> effects: xp: 35, people: [id: bergny, bond: 15], flags: [ho_f2_trl_done], gear_add: [A necklace of one door handle]
+    goes wrong: "With HER?" they both say, and now they are at least angry with the same person. It is you.
+      You are sent out to get the cow down from the roof. It takes an hour. When you come in again, they are sitting close together, looking at a small shirt you wore when you were one year old. It is as big as a sail. "He was so proud," says Gyda, and she dries her eyes on the curtain.
+      -> effects: xp: 30, hp: -1, people: [id: bergny, bond: 12], flags: [ho_f2_trl_done], gear_add: [A necklace of one door handle]
+  * Show Gyda the hands in the roof beam
+    then: You only point. Aunt Gyda looks up. She lifts one enormous finger, and lays it in the print, very carefully, as if it could wake up. "Little brother," she says.
+      It rains a little in the kitchen. It is her tears. Bergny does not say anything. She gets a clean cloth, stands on a chair and dries the moss on Gyda's cheek. Afterwards you put up your own hand, beside his, and press. It fits.
+      -> effects: xp: 40, people: [id: bergny, bond: 15], flags: [ho_f2_trl_done], gear_add: [A necklace of one door handle]
+  + extra choice: Take off your shirt and show that there is quite enough of you   (same result as choice 3)
+    then: "THIN?" you say. You flex. A seam goes somewhere. Gyda bends down until her nose is almost touching you, and pokes you in the stomach with one finger. It is like being poked by a tree. You do not move one bit. "Hm," says Gyda. "It is SOLID." "That's soup," says Bergny, dangerously calm. "A whole childhood of soup."
+      The troll looks around. She sees the big bowl with your name on it. She sees the high door. And then she catches sight of the hands in the beam. All the noise goes out of her. "Little brother," says Gyda. She lays her finger in the print. Your aunt gets up on a chair and dries the moss on her cheek, without a word. You put your own hand up there, beside his. It fits.
 
 ======================================================================
-SCENE ho_q_cargo: Number Twenty
-label: Go aboard the Red Hen and look at the barrel, k: adv, at: harbour, who: sigrun, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_cargo_on], not_flags: [ho_q_cargo_done], min_age: 18, start: a
-People: id: sigrun, name: Sigrun Redsail, gender: woman, age: 36, role: Captain of the Red Hen
+SCENE ho_f1_hk: The Cow Who Was Not There Yesterday
+repeat: False, adult: False, where: [village], label: Ask Bergny about the white cow in the yard, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_hk_done], min_age: 18, folk: [Huldrekall-born], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
 
-[step a] pic: p4_3, day: False
-The hold smells of tar and dried fish. Sigrun holds the lamp. You count together. Seventeen, eighteen, nineteen. Then you come to the last one. It stands a little apart, black with age, and there is a pool of seawater around it.
-Knock, says the barrel.
-Sigrun swears in four languages. "It has never done THAT before," she whispers. There are marks on the lid. You wipe off the seaweed, and there is a sign carved there, a small red hen. "That is my mark," says Sigrun slowly. "But it is my mother's hand. She made them like that, with too many toes. She went down with her ship when I was nineteen."
-Knock, knock.
-  * Open the lid together   (mark: 1, th: people)
-    then: You count to three. The lid comes off, and there is no monster in there. There is a red cloak, quite dry, folded by somebody who was good at folding. On top of it lies a pair of baby shoes and a bone comb. The knocking was the comb.
-      Sigrun sits down on the deck. She puts her face in the cloak. "It smells of her," she says. After a while she looks up. "Eleven years," she says. "She has been trying to deliver it for eleven years, and I threw it overboard FOUR times." She laughs and cries at the same time. "She must have been FURIOUS."
-      -> effects: xp: 40, people: [id: sigrun, bond: 18], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
-  * Knock back, and ask who is there   (roll: stat: WIS, dc: 12, mark: 1, th: people)
-    goes well: You knock twice. It becomes quiet. Then the answer comes, a whole little rhythm, and Sigrun grabs hold of your arm. "That is how she knocked when I was supposed to come in for supper," she says.
-      She goes over to the barrel, and she puts her palm on it. "I ate, Mother," she says in a low voice. "I am eating well. I have a ship of my own." The water on the floor runs quietly back out through the planks. In the morning there are nineteen barrels, and a red cloak hanging over the rail.
-      -> effects: xp: 40, people: [id: sigrun, bond: 16], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
-    goes wrong: You knock twice. The barrel answers by falling over. It rolls through the entire hold with you in front of it, up on one side and down on the other, until it hits the mast and bursts.
-      There is a red cloak in there, quite dry, and a pair of baby shoes. Sigrun picks up one of them. It is so small. "She always was in a hurry," she says at last. Then she helps you out of the fish.
-      -> effects: xp: 30, hp: -2, people: [id: sigrun, bond: 16], flags: [ho_q_cargo_done], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
-  * Tell her that she can wait on the pier while you do it   (mark: 2, th: people)
-    then: "Not a chance," says Sigrun. But her hand is shaking so much that the lamp flickers, and you take it from her. She turns her back while you lift the lid. You tell her what you see: a red cloak. A comb. Two small shoes.
-      She does not say anything for a very long time. "There was a hole in the left one," she says then. You look. There is. She turns around. "Nobody has done anything like that for me before," says Sigrun. "I am always the one who goes first."
-      -> effects: xp: 35, people: [id: sigrun, bond: 20], flags: [ho_q_cargo_done; ho_good_q_cargo], log: You helped Sigrun find out what her mother had been trying to send her for eleven years.
-  * Sell the crew a look inside the haunted barrel   (bad: 1, mark: -2, th: people)
-    then: For two pieces of silver each, four sailors find the courage to come aboard. You promise them a sight worth telling about at every harbour on the coast.
-      Sigrun lifts the lid. She presses the red cloak to her face. A little shoe falls out, then another, and a bone comb slides across the deck.
-      Somebody whispers, "Is the captain crying?"
-      Sigrun hangs the shoes from the mast and fastens the cloak. "You paid to see inside a barrel," she says. "Get in."
-      -> effects: silver: 8, people: [id: sigrun, bond: -9], flags: [ho_q_cargo_done; ho_bad_q_cargo], log: You took silver to let four sailors watch Sigrun open her mother's barrel., qend: ho_q_cargo_done
-  * Call the crew below so you needn't face it alone   (bad: 1, mark: -1, th: people)
-    then: "Wait," says Sigrun. "I'd like a moment with that mark."
-      The knocking comes again. You shout for every hand on the quay. It feels much better to have six broad backs between you and the lid.
-      A sailor lifts out the red cloak, two little shoes and a comb. Sigrun takes the comb and holds it against her cheek. One of the men begins to tell the others about the day her mother's ship went down.
-      "I was there when the news came," says Sigrun. "I can tell it myself."
-      -> effects: people: [id: sigrun, bond: -4], flags: [ho_q_cargo_done; ho_bad_q_cargo], log: You called the crew in before Sigrun was ready to open the barrel., qend: ho_q_cargo_done
-  + extra choice: Say that you are afraid as well, and that you can hold hands   (same result as choice 1, mark: 1)
-    then: "I'm not afraid," says Sigrun. The lamp says something else. You hold out your hand. She looks at it as if it was a foreign coin, and takes it, hard. "If you tell anybody about this," she says, "I'll sell you." Then you lift the lid with one hand each.
-      There's a red cloak. A bone comb. A pair of tiny shoes. Sigrun picks up one of them, and doesn't say anything for a very long time. She doesn't let go of your hand either. "I had cold feet," she says in the end, quite small. "I complained about it on the day she sailed." The comb lies still now. It's finished knocking.
-  + extra choice: Say through the lid that you do not want any, whatever it is they are selling   (same result as choice 2, mark: 0)
-    then: It goes quiet in there. You could swear that it's insulted. Then it comes again, much harder, KNOCK KNOCK KNOCK, exactly like somebody who's standing outside a door with cold fingers and a wooden spoon. Sigrun's mouth has fallen open. "That's when I'd locked her out," she whispers. "She always knocked like THAT."
-      She bends down to the lid. She's laughing, and her eyes are running over. "I'm OPENING, Mother!" shouts Sigrun. "Don't NAG!" The cloak is quite dry. She puts it on. It fits her now. In the morning there's no water on the floor, and she stands at the helm, red from top to toe, and she shouts just like somebody you've never met.
+[step a] pic: p1_1
+There is a white cow in the yard. She is as clean as snow, and she has a silver bell around her neck. Your aunt is standing on the doorstep with a steel knife in her hand, and she does not know whether to throw it.
+"If I throw steel over her, she is ours," says Bergny. "Then the hill cannot take her back. That is the rule." She lowers the knife. "My sister tried it once before. Your father came to the dance with silver buttons and the longest nose I had ever seen. She threw her scissors over his head. She thought that he would become angry. He laughed so much that he had to sit down." She looks at your back, where the tail is, well hidden. "He was nineteen winters above the ground, and then he had to go home. This is his cow."
+The bell rings, although the cow is not moving.
+  * Let your tail out, and scratch the cow behind the ear
+    then: The cow sighs happily. On the other side of the fence stands half the village, who only came to look at a cow. Now they have more to look at.
+      "Yes, yes," says Bergny to them. "It is a tail. Oddveig has a wooden tooth. Go home." The cow turns her head towards the hill with the sheep. She wants you to follow her.
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_hk_done; ho_f_open]
+  * Tuck your tail in better, and take the cow by the bell strap
+    then: Nobody sees anything. Bergny gives you a short nod. "Your father always said that a good trader does not show everything he has," she says. The cow turns her head towards the hill with the sheep. She wants you to follow her.
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_hk_done; ho_f_quiet]
+  + extra choice: Ask the cow what she costs   (same result as choice 1)
+    then: The cow looks at you. She has very long eyelashes. She moos, once, and you understand it perfectly well. "That's ROBBERY," you say. She looks the other way. You walk three steps towards the house. She moos again. It is a little lower. "She has come down," you tell Bergny. Your aunt has put down the knife. "You're bargaining with a cow," she says. "She started it," you say.
+      Your tail has slipped out in the excitement, and is swinging. There are people at the fence. "Is that a TAIL?" says somebody. "SSH," says Oddveig. "I want to hear what they agree on." In the end it is one apple. The cow eats it and turns her head to the hill. You are to come along.
+  + extra choice: Ask if she wishes that your mother had missed with the scissors   (same result as choice 2)
+    then: "Missed?" says Bergny. "No." She stands there for a while weighing the knife in her hand. "She was so happy that I could hear it through the wall. Nineteen winters. There are people who don't get nineteen days." She sticks the knife into the doorpost. She is not going to throw it.
+      "But I wish that the hill had asked before it took him back," says your aunt. The bell rings, although the cow is standing quite still. It sounds like a sigh. "Perhaps it's asking now," you say. You tuck in your tail, take the cow by the strap, and she turns her head to the hill. "Tell him," says Bergny. "Tell him that the scissors are still hanging there."
 
 ======================================================================
-SCENE ho_q_eye: An Old Enemy
-label: Go with Kolbein to meet the hen, k: adv, at: pasture, who: kolbein, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_eye_on], not_flags: [ho_q_eye_done], min_age: 18, start: a
-People: id: kolbein, name: Kolbein One-Eye, gender: man, age: 63, role: Old steersman; id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay
+SCENE ho_f2_hk: A Fair Price
+repeat: False, adult: False, where: [village], label: Follow the white cow up the hill, k: adv, at: pasture, time: [evening], needs: flags: [ho_f1_hk_done], not_flags: [ho_f2_hk_done], min_age: 18, folk: [Huldrekall-born], start: a
+People: id: hkfather, name: Your father, gender: man, age: ancient, role: A rich man of the hill, with silver buttons
 
-[step a] pic: p1_4, day: True
-She is sitting on the roof of the barn, completely black, as big as a goose. When she sees Kolbein, she gets up slowly. It becomes quiet. Even the sheep move back.
-"That is Fluffy," says Arnkel. "She just came, one day. The fox does not dare to come here any more. Nor do I, to be honest."
-The hen comes down, one step at a time. There is something shining around her neck, on a string: a small, blue stone. "She kept it," whispers Kolbein. "It is not an eye. It is the glass bead I had in my hand when I was a boy, and I was teasing her with it. I have told everybody that she did it because she was evil." He goes pale. "I had taken her eggs, all of them. I was hungry, and I laughed."
-  * Tell him to say sorry to the hen   (mark: 2, th: word)
-    then: Kolbein One-Eye, who has never bent his neck to any king, goes down on both knees in the hen dirt. "I was a horrible boy," he says. "They were your children. I am sorry."
-      The hen looks at him, first with one eye, and then with the other. She does it for so long that you stop breathing. Then she steps up on his knee, turns around twice, and sits down. When she gets up again, there is a black egg there. Kolbein carries it home inside his shirt. He cries the entire way, out of one eye.
-      -> effects: xp: 35, people: [id: kolbein, bond: 18; id: arnkel, bond: 6], flags: [ho_q_eye_done; ho_good_q_eye], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
-  * Step between them with a bucket as a shield   (roll: stat: STR, dc: 12, mark: 1, th: people)
-    goes well: She attacks. She is much faster than one would think. You turn her away with the bucket, once, twice, three times, and it rings like a bell. In the end you are both standing there, out of breath, with respect in your eyes.
-      "ENOUGH!" shouts Kolbein. He has taken off his patch and thrown it on the ground between you. "Here," he says to the hen. "Now you have everything." She picks it up, looks it over, and walks away with it. It is probably peace.
-      -> effects: xp: 35, people: [id: kolbein, bond: 14; id: arnkel, bond: 6], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
-    goes wrong: She goes OVER the bucket. You did not know that they could do that. What happens after that will be told in Alder Bay for many years, and it gets worse each time.
-      When you can see again, Kolbein is laughing so much that he has to lean on Arnkel. "It was not just me, then!" he shouts, happier than he has been for thirty years. The hen is sitting on your chest. She looks satisfied. The case is closed.
-      -> effects: xp: 30, hp: -3, people: [id: kolbein, bond: 18; id: arnkel, bond: 6], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
-  * Offer her a trade: the bead for a basket of corn every week, for life   (mark: 1, th: word)
-    then: She listens. You could swear that she is counting. You offer one basket. She puts her foot down. Two. She lifts the string over her own head with her claw, and puts the bead in front of Kolbein.
-      He holds it up against the sky, and everything becomes blue. "My mother gave me that," he says. "I had forgotten it. I only remembered the hen." He comes every Friday with corn. After a while he starts to stay for a bit and tell her about the sea.
-      -> effects: xp: 35, people: [id: kolbein, bond: 16; id: arnkel, bond: 8], flags: [ho_q_eye_done], log: You were there when Kolbein One-Eye made peace with his worst enemy. She was a hen.
-  * Promise Fluffy the grain in Arnkel's barn on his behalf   (bad: 1, mark: -2, th: word)
-    then: "You can feed here all winter," you tell Fluffy. "Arnkel says so."
-      It saves you a long argument and Kolbein a very frightening walk across the yard. Fluffy goes straight to him, tucks her head under his arm and lets him carry her into the barn.
-      "I said she could have what fell on the floor," says Arnkel.
-      There is a short tearing sound from inside. Grain spills out of the bottom of the first sack. Fluffy has understood every word.
-      -> effects: people: [id: arnkel, bond: -8], flags: [ho_q_eye_done; ho_bad_q_eye], log: You claimed Arnkel had offered his grain to Fluffy. She tore open a sack., qend: ho_q_eye_done
-  * Scatter a handful of Arnkel's seed grain to clear a path   (bad: 1, mark: -1, th: home)
-    then: The sack by the door is full. A handful will hardly show, and you can get Kolbein past that beak before he loses his nerve.
-      You scatter the grain. Fluffy calls once. Hens come running from every yard within hearing. By the time Kolbein has said sorry and made a friend of her, half the flock is inside the sack.
-      Arnkel picks a hen out of it. "I was going to sow that," he says. He reaches in again. "How many more of you are there?"
-      -> effects: people: [id: arnkel, bond: -3], flags: [ho_q_eye_done; ho_bad_q_eye], log: You drew a flock of hens to Arnkel's seed grain while Kolbein made peace with Fluffy., qend: ho_q_eye_done
-  + extra choice: Tell the hen what Kolbein says about her in the hall   (same result as choice 3, mark: 0)
-    then: "He says that you were as big as a bear," you say. The hen stretches her neck. "He says that you came down out of the sky with lightning in your claws. That there were seven men there, and that six of them ran." "There weren't seven," mumbles Kolbein. "There was only me. And I ran as well."
-      The hen has clearly not known that she's famous. She walks once round herself. Then she comes right up to him, lifts the string over her head, and drops the blue bead in his hand. "Is she GIVING it to me?" he says, quite soft in the voice. "I think she wants you to go on telling it," you say. He does. In the latest version she's got a crown.
-  + extra choice: Sit down in the grass between them, and declare that this is a peace meeting   (same result as choice 1, mark: 2, but with: flags: [ho_good_q_eye])
-    then: "The first to speak is Fluffy," you say. She speaks for a long time. Arnkel takes his cap off. "And now Kolbein." The old seafarer turns his hat round and round in his hands. "I took them all," he says. "I was hungry. But I didn't need to take ALL of them. And I didn't need to laugh."
-      Nobody has ever said that to her before. She looks at him with one eye, and then he looks at her with one eye, and they understand each other. She steps up on his knee and sits down. "She's warm," whispers Kolbein. He doesn't dare to move until the sun goes down. "The meeting's closed," you say.
+[step a] pic: p6_4, day: False
+The cow walks straight up to a rock and moos, and the rock opens like a door. Inside there is light, and the smell of hay and fresh bread. A man with silver buttons and a very long nose is standing there. Behind him you can see cows. Hundreds of them, all white.
+"You have grown," says your father, and his voice is not quite steady. Then he puts on his trading face. "I am getting old. All this is to have a new master. You can have it. The cows, the silver, the hall." He holds up one finger. "But we never give anything away. You know that. The price is that you live down here."
+He looks at you out of the corner of his eye. You know that look. You have it yourself. It is an opening bid.
+  * Bargain with him as he has never been bargained with before   (roll: stat: CHA, dc: 14)
+    goes well: You laugh at his price. He is offended. You walk towards the door. He calls you back. You praise his nose. He praises your aunt's soup. It takes the whole night, and it is the best night either of you has ever had.
+      At dawn you spit in your hands. You get the cow, a purse, and a door in the rock that opens from both sides. He gets dinner at your house every Sunday. "You robbed me," says your father, shining with pride.
+      -> effects: xp: 40, silver: 15, food: 2, people: [id: bergny, bond: 8], flags: [ho_f2_hk_done], gear_add: [A silver bell]
+    goes wrong: You bargain well. He is better. When the sun comes up, you own one white cow and a half share in a hole, and you have promised to teach him to make socks with a bone needle.
+      "How did that happen?" you ask. "Next time you will see it coming," says your father kindly. He has already set the date. It is on Sunday. You walk home with the cow, and it strikes you that this was perhaps what he wanted the whole time.
+      -> effects: xp: 35, silver: 5, food: 2, people: [id: bergny, bond: 6], flags: [ho_f2_hk_done], gear_add: [A silver bell]
+  * Say no to all of it, and ask what he really wants
+    then: The trading face disappears. Behind it there is an old man with a long nose. "I want somebody to eat with," he says. "There are three hundred of us in there, and all of them want to sell me something."
+      You take him by the arm. Bergny opens the door, sees the silver buttons, and reaches for the scissors, just as her sister once did. "Go on," says your father, and bends his head. "It worked last time."
+      -> effects: xp: 40, people: [id: bergny, bond: 15], flags: [ho_f2_hk_done]
+  * Say that your cousins down there should have it, and take only the bell
+    then: "The bell?" says your father. "It is the least valuable thing I own." "It is the one she hears you by," you say. The cow presses her head against his chest.
+      He unties it with stiff fingers. "That was the right answer," he says. "I have asked forty-one relatives, and all of them began with the silver." When you ring it at home, a door opens in the rock on the hill, and somebody waves.
+      -> effects: xp: 40, people: [id: bergny, bond: 10], flags: [ho_f2_hk_done], gear_add: [A silver bell]
+  + extra choice: Say that you have a better offer: a goat, a leaking roof and an angry aunt   (same result as choice 2)
+    then: "How angry?" says your father. "Very," you say. He strokes his long nose. You can see that he is tempted. "And the roof?" "There's a hole in it. You can see the stars from bed." "I haven't seen a star in years," he says. The trading face has a crack in it. "The goat?" "She comes with the hole," you say.
+      He looks round at all of it: the hundreds of white cows, the silver, the shining hall. "There's nobody here who SHOUTS at me," says your father. You hold out your hand, and he spits in his. When Bergny opens the door, he has already bent his head. "Go on, then," he says happily. "The scissors. It worked last time."
+
+======================================================================
+SCENE ho_f1_god: Whose Child Are You?
+repeat: False, adult: False, where: [village], label: Ask Bergny which god it was, k: talk, at: home, who: bergny, needs: flags: [ho_start_done], not_flags: [ho_f1_god_done], min_age: 18, folk: [God-blooded], day: 2, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1
+Lightning has struck the same tree beside the house three times, and it is still green. Ravens sit on the fence when you are ill. When you laughed for the first time, the snow melted all the way down to the harbour.
+"Which one was it?" you ask your aunt. You have asked before. This time she puts down her wool. "She never told me," says Bergny. "I asked her on the last day. She only smiled. 'If the child knows, the child will spend a whole life trying to be somebody else,' she said." Your aunt shakes her head. "And everybody wants something from you. A blessing, a miracle, a fight. I have chased them away with the broom since you were three."
+Outside a man clears his throat. There are nine people at the gate. One of them has brought a goat, and it is not well.
+  * Go out to them and say that you will try
+    then: You do not know if it is the hand or the kind word that helps. The goat stands up. The nine people go home and tell ninety others.
+      "Now you will never get any peace," says Bergny. She has already started to bake for the queue. In the evening one of the ravens flies to the grove, turns in the air, and looks back at you.
+      -> effects: xp: 15, people: [id: bergny, bond: 5; id: hroar, bond: 3; id: grelod, bond: 3; id: thorolf, bond: 3], flags: [ho_f1_god_done; ho_f_open]
+  * Ask your aunt to say that you are only a person
+    then: "With pleasure," says Bergny, and takes the broom. You hear her voice all the way down the road. When she comes in again, she is red in the cheeks and has got a goat.
+      "That one I kept," she says. "It was ill." In the evening one of the ravens flies to the grove, turns in the air, and looks back at you.
+      -> effects: xp: 15, people: [id: bergny, bond: 12], flags: [ho_f1_god_done; ho_f_quiet]
+  + extra choice: Go out and tell the goat, in a deep voice, to pull itself together   (same result as choice 1)
+    then: "GOAT," you say. "PULL YOURSELF TOGETHER." The goat, who has been lying there with its legs in the air, opens one eye. Thunder rolls somewhere over the hills. It might be chance. The goat gets up so fast that it falls over on the other side, and gets up again. Nine people drop to their knees. "Oh, no," you say.
+      "What did I TELL you?" says your aunt from the door. By sunset they have told ninety others, and one of them is already on his way with a cow. Bergny is baking for the line. "You might have used your ordinary voice," she says. One of the ravens flies off to the grove, turns in the air and looks back at you.
+  + extra choice: Say that you would like to be allowed to be only a person today   (same result as choice 2)
+    then: "Then you will be," says Bergny, just like that. She goes out to the gate and talks to them. You do not hear any shouting, and that is strange. When you peep out, she is standing there with the ill goat in her arms. The nine people are nodding. One of them pats her on the shoulder. Then they go.
+      "What did you say to them?" you ask. "That you have washing-up to do," says your aunt. She puts a cloth in your hand. "Gods don't. That's how one knows the difference." You wash, and she dries. It is the best evening you have had for a long time. Later one of the ravens flies to the grove, and looks back at you.
+
+======================================================================
+SCENE ho_f2_god: The Man in the Wide Hat
+repeat: False, adult: False, where: [village], label: Follow the raven to the grove, k: adv, at: grove, time: [evening], needs: flags: [ho_f1_god_done], not_flags: [ho_f2_god_done], min_age: 18, folk: [God-blooded], start: a
+People: id: hatman, name: A stranger, gender: man, age: ancient, role: An old man in a wide hat, with one eye
+
+[step a] pic: p2_2, day: False
+An old man is sitting on the offering stone, eating an apple. He wears a wide hat and a grey cloak, and he has only one eye. A raven sits on each side of him. You know very well who he is. It would be stupid to say so.
+"I am not your parent," he says before you can ask. "I would have remembered. Probably. But I know who it is." He cuts a slice of the apple. "I can tell you. Then you will know what you are made for. War, or love, or thunder, or corn. It is a great relief, people say."
+He holds out the slice on the point of his knife. "Or you can go on not knowing, like everybody else down there. They have to find it out for themselves, the poor things. What do you want?" 
+  * Say that you would rather find it out for yourself
+    then: The one eye looks at you for a long time. It is like looking down into a well. Then he laughs, and the leaves fall from two of the trees.
+      "Do you know how many have asked me for that name?" he says. "Do you know how many have said no?" He holds up one finger. It is you. When you get up in the morning, there is a new tree outside the house, and the lightning has not touched it.
+      -> effects: xp: 40, people: [id: bergny, bond: 10], flags: [ho_f2_god_done], gear_add: [Half an apple that does not go brown]
+  * Ask him to tell your parent something from you instead
+    then: He becomes quite still. Nobody has asked him to carry a message for a very long time. "What?" he says.
+      You think of the broom, the nine people and the ill goat. "Say that I am well," you say. "And that my aunt did it." The old man looks away and is busy with his hat. That night you see a light in the sky, green and gold, from one end of the bay to the other. It looks very much like somebody who is trying not to cry.
+      -> effects: xp: 40, people: [id: bergny, bond: 15], flags: [ho_f2_god_done], gear_add: [Half an apple that does not go brown]
+  * Offer him a riddle: if he cannot answer it, he must do you a favour   (roll: stat: INT, dc: 14)
+    goes well: "What goes on four legs through the roof, and is forgiven?" you ask. He thinks about wolves. He thinks about time. The moon goes up and the moon goes down.
+      "I give up," says the wisest of all. "Bergny's goat," you say. The ravens laugh so much that one of them falls off the stone. He keeps his word. From that day on nobody comes to your gate to ask for miracles before you have eaten your breakfast.
+      -> effects: xp: 45, people: [id: bergny, bond: 10; id: grelod, bond: 4], flags: [ho_f2_god_done], gear_add: [Half an apple that does not go brown]
+    goes wrong: "What goes on four legs through the roof, and is forgiven?" you ask. "Bergny's goat," he says at once. "I was watching. I laughed for two days."
+      So now you owe him a favour. He thinks, and scratches a raven under the chin. "Soup," he says. "I have heard about it." Your aunt gives him a big bowl and tells him to take off his hat at the table. He takes it off.
+      -> effects: xp: 40, people: [id: bergny, bond: 10], flags: [ho_f2_god_done], gear_add: [Half an apple that does not go brown]
+  + extra choice: Ask him if HE would like some soup   (same result as choice 2)
+    then: The old man lowers the apple. Both of the ravens turn their heads. "People ask me for victory," he says slowly. "They ask for wisdom, and rain, and somebody's head." He looks at you with his one eye. It is a very old eye, and it has not slept. "Soup," he says. He tries out the word. "No. I must be going. But thank you."
+      He gets up and adjusts his hat. "I will tell the one you come from," says the man in the wide hat, "that I met you. And that you didn't ask for anything." He clears his throat. "I'm going to enjoy that." That night the sky is green and gold from one end of the bay to the other. It looks like somebody who is very proud, and is trying not to show it.
 
 === END OF FILE hearth-scenes-31.txt

@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 1 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 1 of 43
 
 ======================================================================
 SCENE ho_start: The Empty Chairs
@@ -68,25 +68,36 @@ People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer
 The hall is almost empty in the daytime. Drifa is on her knees beside a tub of water with more than forty dirty cups. She is a thrall, which means that she belongs to the hall and works without pay. But she also plays the drum on feast nights, and people give her small pieces of silver for it. When she has enough, she will buy her freedom.
 "Sit down," she says. "If you stand there, somebody will think I am talking. If you wash, we are working." She throws you a wet cloth.
 For a while you wash cups together. Then she looks at you from the side. "I pour the beer in here every night," she says. "People think that a thrall has no ears. So I know who owes silver, who loves whom, and who cried behind the woodshed on Thursday." She holds up a cup against the light. "You have a question in your face. You get one answer for free. I am in a good mood."
-  * Ask what old Oddveig wants to hear
+  * Ask what old Oddveig wants to hear   (mark: 0)
     then: Drifa stops washing. "Not what you think," she says. "Everybody comes to Oddveig and says how sorry they are about her daughter. She hates it. They all say that she is dead. Nobody says what she was like."
       She looks towards the door before she goes on. "Her name was Signy. She was terribly loud. She laughed so much at her own wedding that she fell off the bench. If you go to Oddveig, ask her about that. Ask her to tell you about the laughing."
       -> effects: facts: [oddveig_signy], people: [id: drifa, bond: 8], xp: 15, flags: [ho_drifa_done]
-  * Ask why Torgrim never lets Ylva sail
+  * Ask why Torgrim never lets Ylva sail   (mark: 0)
     then: "He had a son too," says Drifa in a low voice. "Eirik. He was nineteen. He took out a boat that was not finished, because he wanted to show his father that he could. They found the boat."
       She puts the cup down very carefully. "Torgrim built that boat. He has never said one word about it, but every autumn, on the same day, he is drunk in that corner, and I am the one who puts a blanket over him. If you want to talk to Torgrim about his daughter, you must know that you are also talking about his son."
       -> effects: facts: [torgrim_son], people: [id: drifa, bond: 8], xp: 15, flags: [ho_drifa_done]
-  * Ask her nothing, and wash the cups with her   (roll: stat: WIS, dc: 12)
+  * Ask her nothing, and wash the cups with her   (roll: stat: WIS, dc: 12, mark: 2, th: people)
     goes well: You say that you have no question, and you go on washing. Drifa looks at you for a long time. "Nobody has ever done that," she says.
       When the last cup is dry, she dries her hands and speaks quickly, as if it was a present she was not used to giving. "Oddveig is tired of people who are sorry. Ask her about her daughter's laugh. Her name was Signy. And Torgrim lost a son in one of his own boats. His name was Eirik. Be kind to them both." Then she pushes you out of the door before you can thank her.
-      -> effects: facts: [oddveig_signy; torgrim_son], people: [id: drifa, bond: 20], xp: 20, flags: [ho_drifa_done]
+      -> effects: facts: [oddveig_signy; torgrim_son], people: [id: drifa, bond: 20], xp: 20, flags: [ho_drifa_done; ho_good_cups]
     goes wrong: You say that you have no question, and you wash cups until your fingers are white. Then you drop one, and it breaks. Both of you stand still and listen. Heavy steps come closer. "That was me," says Drifa quickly to the steward who looks in. "My hands were wet."
       When he has gone, she lets out her breath. "Now you owe me," she whispers. "But since you wanted to be kind: Torgrim lost a son in one of his own boats. Eirik. Remember the name."
-      -> effects: facts: [torgrim_son], people: [id: drifa, bond: 10], silver: -1, flags: [ho_drifa_done]
-  + extra choice: Answer that your question is why the cups have ears and people do not listen   (same result as choice 1)
+      -> effects: facts: [torgrim_son], people: [id: drifa, bond: 10], silver: -1, flags: [ho_drifa_done; ho_good_cups]
+  * Find out who would pay for your silence and collect the silver   (bad: 1, mark: -2, th: word)
+    then: "The man with the red purse," says Drifa. "He cried behind the woodshed. Leave him be. I was only telling you how much I hear."
+      When he comes in, you draw him aside. You have hardly said the word woodshed before he presses two pieces of silver into your hand.
+      "Who else knows?"
+      You glance at the tub. By the time you look back, he is on his way over to Drifa. She looks up at you through the handle of a cup.
+      -> effects: flags: [ho_drifa_done; ho_bad_whisper], log: You took silver to keep quiet and gave away who had told you., people: [id: drifa, bond: -8], silver: 2, qend: ho_drifa_done
+  * Help Drifa work out which tunes bring in the most silver   (mark: 1, th: people)
+    then: You lay out a cup for each tune Drifa played last night. She turns one upside down each time she remembers somebody handing her silver. You point to the little group of upturned cups.
+      "Those are the ones where I stop just before the last beat," she says. "They pay me to finish."
+      You tap one of the tunes on the tub. When you stop, a hand comes through the serving hatch with a little piece of silver in it. Drifa bites the cloth to keep from laughing.
+      -> effects: flags: [ho_drifa_done], log: You helped Drifa find out which tunes bring in the most silver., people: [id: drifa, bond: 9], xp: 8
+  + extra choice: Answer that your question is why the cups have ears and people do not listen   (same result as choice 1, mark: 1)
     then: Drifa stares at you, and then at the ear of the cup in her hand. She laughs so suddenly that she has to hide her face in the wet cloth. "I have been washing these for nine years," she says, "and that is the first funny thing anybody has said to them."
       She leans closer. "Here is something for people with ears, then. Everybody tells Oddveig how sorry they are about her daughter, and she cannot stand it. Her name was Signy, and she laughed so much at her own wedding that she fell off the bench. Ask about THAT."
-  + extra choice: Ask how much she still needs to buy her freedom   (same result as choice 3)
+  + extra choice: Ask how much she still needs to buy her freedom   (same result as choice 3, mark: 1)
     then: Drifa's hands stop in the water. "Nobody asks about that," she says. "They think that it is bad manners." She tells you the number, almost without a sound. It is still a big number, for somebody who gets paid in small change. She has most of it, and only the wall knows where.
       "Now you know my secret," she says, "so you shall have two of mine to carry with it. Oddveig wants to hear about her daughter Signy's laugh, not about her grave. And Torgrim had a son, Eirik, who drowned in a boat they had built. Be careful with them."
 
@@ -101,31 +112,31 @@ Half the village stands on the beach below the boatyard. Today Torgrim Oakhand i
 "I looked at the logs this morning," says Torgrim.
 "Then look again!"
 There is a loud crack. The third log breaks in two. The ship jerks forward, and one after another the ropes are pulled out of the men's hands. The whole ship begins to roll towards the water, faster and faster. And Ylva is still under it. Her sleeve is caught on a nail in the hull, and it is dragging her along.
-  * Throw yourself down and cut her sleeve loose   (roll: stat: DEX, dc: 12)
+  * Throw yourself down and cut her sleeve loose   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: You run beside the ship, throw yourself flat and get your knife into the cloth. One cut, two, and she is free. You roll away together, over and over, while the hull thunders past so close that you feel the wind from it. Then the ship hits the water and throws a wave over the whole village.
       You are lying in the wet sand with Ylva half on top of you. She has one sleeve, a bloody elbow and very wide eyes. "I said that the log was cracked," she says. Then she starts to shake, and holds on to your shirt until it stops.
-      -> effects: people: [id: ylva, bond: 18], xp: 25, next: after
+      -> effects: people: [id: ylva, bond: 18], xp: 25, flags: [ho_good_launch], next: after
     goes wrong: You run beside the ship, throw yourself flat and catch her arm. The cloth does not give way, so now the ship is dragging both of you. Stones scrape your back. Then Ylva gets her axe out and cuts off her own sleeve, a finger's width from your nose, and you roll away together while the hull thunders past.
       The ship hits the water and throws a wave over the whole village. "You were in the way," says Ylva, breathing hard. Then she sees your back, and her face changes. "You came in under it," she says. "Are you mad?"
-      -> effects: hp: -3, people: [id: ylva, bond: 15], next: after
-  * Push a log across the path of the ship   (roll: stat: STR, dc: 12)
+      -> effects: hp: -3, people: [id: ylva, bond: 15], flags: [ho_good_launch], next: after
+  * Push a log across the path of the ship   (roll: stat: STR, dc: 12, mark: 0)
     goes well: You put your shoulder to the biggest log on the beach and push it in front of the ship. The hull hits it with a noise like thunder, slides sideways, and slows down for the space of one breath. That is enough. Ylva tears herself loose and rolls out between your feet.
       The ship slides past and into the water. It floats, a little crooked, with a long white scratch on its side. Torgrim looks at the scratch. Then he looks at his daughter, who is alive, and he has to sit down on a barrel.
-      -> effects: people: [id: ylva, bond: 14; id: torgrim, bond: 8], flags: [ho_scratch], xp: 25, next: after
+      -> effects: people: [id: ylva, bond: 14; id: torgrim, bond: 8], flags: [ho_scratch; ho_good_launch], xp: 25, next: after
     goes wrong: You put your shoulder to the biggest log on the beach. It is heavier than it looks. When it finally rolls, it rolls over your foot. But the men have seen what you are trying to do. Five of them throw themselves at the log together with you, and it lands in front of the ship.
       The hull hits it and slows down, just long enough. Ylva comes crawling out with sand in her mouth. She sees you hopping on one leg and points at you. "That one," she says to the others. "That one was thinking."
-      -> effects: hp: -2, people: [id: ylva, bond: 12], next: after
-  * Shout to the men to pull on one side only   (roll: stat: CHA, dc: 12)
+      -> effects: hp: -2, people: [id: ylva, bond: 12], flags: [ho_good_launch], next: after
+  * Shout to the men to pull on one side only   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: "Left side!" you roar. "Everybody on the left rope!" There is something in your voice that makes twenty frightened men obey. They throw themselves at one rope. The ship swings, digs its keel into the sand, and stops with a groan, half in the water and leaning like a drunk man.
       It is very quiet. Then a hand with tar on it comes out from under the hull. "Whoever shouted that," says Ylva's voice, "please help me out. And please do not tell my father that he was wrong. I want to do it myself."
-      -> effects: people: [id: ylva, bond: 16], xp: 25, renown: 1, next: after
+      -> effects: people: [id: ylva, bond: 16], xp: 25, renown: 1, flags: [ho_good_launch], next: after
     goes wrong: "Left side!" you roar. Half of the men pull to the left, and the other half pull to their own left, which is the other side. The ship swings back and forth like an angry cow. It does not stop, but it swings enough for the nail to let go. Ylva is thrown out on the sand and slides all the way to your feet.
       She looks up at you. "That was the worst order I have ever heard," she says. "Thank you."
-      -> effects: people: [id: ylva, bond: 10], next: after
-  + extra choice: Throw sand on the logs to slow the ship   (same result as choice 1)
+      -> effects: people: [id: ylva, bond: 10], flags: [ho_good_launch], next: after
+  + extra choice: Throw sand on the logs to slow the ship   (same result as choice 1, mark: 0, but with: flags: [ho_good_launch])
     then: You grab the nearest bucket, and then one more, and throw wet sand under the logs as you run. It crunches. It shrieks. The ship slows down from a gallop to a trot, and that gives Ylva time to bite through the last threads herself.
       She rolls out with cloth between her teeth, and spits. "SAND," she says to the twenty men with ropes. "It is a beach. There was sand EVERYWHERE, and only one of you thought of it."
-  + extra choice: Jump on board and throw out the anchor   (same result as choice 3)
+  + extra choice: Jump on board and throw out the anchor   (same result as choice 3, mark: 0, but with: flags: [ho_good_launch])
     then: You catch a rope, climb over the side and get your arms around the anchor. It weighs as much as a calf. You heave it over the edge with a roar. The rope runs out, jerks, and the whole ship stops with its nose in the first wave.
       It is very quiet. A hand with tar on it comes out from under the hull and feels its way along the anchor rope. "Who did that?" says a muffled voice. "I did," you call from above. "Then I owe you a beer," says Ylva, "and a sleeve. No, YOU owe ME a sleeve. No. Wait."
 
@@ -135,25 +146,31 @@ Her father comes over. Torgrim is a big, grey man with hands like oak roots. He 
 "I am a shipbuilder, Father. That is where the ship is."
 "You shall not," he says, much louder than he needs to, and walks away. Ylva throws the cloth into the bucket so that the water splashes. "I am a grown woman!" she shouts after him. He does not turn around.
 She sits down beside you. She is still angry, but her hands are shaking a little. "Everybody saw that," she says. "Tomorrow they will say that I am a child who plays with boats." She looks at you. "What did you see?"
-  * Say: "I saw the only one who had looked at the log"
+  * Say: "I saw the only one who had looked at the log"   (mark: 1, th: word)
     then: She says nothing for a moment. Then she smiles, slowly, and it changes her whole face. "Say that again tomorrow," she says. "Loudly. In the hall."
       When you get up to go, she puts something in your hand. It is a nail made of iron, bent and still warm from her fist. It is the one that caught her sleeve. "Keep it," she says. "So that you remember to come back and tell me what else you see."
       -> effects: people: [id: ylva, bond: 14], flags: [ho_ylva_nail; ho_ylva1_done], xp: 10
-  * Say: "I saw a father who was very frightened"
+  * Say: "I saw a father who was very frightened"   (mark: 1, th: people)
     then: Ylva looks down the beach, where her father is standing alone with his hand on the ship. "He is never frightened," she says. But she says it slowly.
       After a while she leans her shoulder against yours. "Nobody else would have said that to me today," she says. "They would have said that I was right, or that I was stupid." She stays there until the cloth has dried. "Come back," she says. "I think better when you are sitting here."
       -> effects: people: [id: ylva, bond: 12; id: torgrim, bond: 5], xp: 15, flags: [ho_ylva1_done]
-  * Make her laugh by copying her father's walk   (roll: stat: CHA, dc: 12)
+  * Make her laugh by copying her father's walk   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: You get up, pull your shoulders to your ears, and stamp along the beach with your arms out like two oars. "You shall not!" you growl at a seagull. Ylva laughs so hard that she slides off the boat.
       Then you see that Torgrim has turned around. He is looking straight at you. For a terrible moment nobody breathes. The corner of his mouth moves. "The left foot," he says. "I drag it more." And he goes in and shuts the door.
       -> effects: people: [id: ylva, bond: 14; id: torgrim, bond: 10], xp: 15, flags: [ho_ylva1_done]
     goes wrong: You get up, pull your shoulders to your ears and stamp along the beach. Ylva is not looking at you. She is looking at something behind you. You turn around. Torgrim is standing there with a hammer in his hand.
       "Go on," he says. You do not go on. He walks past you without another word. Behind you, Ylva is holding both hands over her mouth, and tears are running down her cheeks. "Oh, you poor thing," she says when she can speak. "You have to come back tomorrow. I must know if you live."
       -> effects: people: [id: ylva, bond: 12; id: torgrim, bond: -6], flags: [ho_ylva1_done]
-  + extra choice: Say that you were too scared to see anything at all   (same result as choice 2)
+  * Claim the reward for being first to spot the crack   (bad: 1, mark: -2, th: word)
+    then: Before you can answer, the owner comes down the beach looking for the person who cried out about the log. He has three pieces of silver in his hand. You put out yours.
+      "I spotted it from right here," you say. "That log was ready to go."
+      He puts the silver in your hand. Ylva waits until he has gone.
+      She takes the wet cloth off your knee, wrings it out and folds it into a very small square. "I asked you what you saw," she says. "I should have asked what you heard."
+      -> effects: flags: [ho_ylva1_done; ho_bad_first_cry], log: You took the reward for Ylva's warning., people: [id: ylva, bond: -5], silver: 3, qend: ho_ylva1_done
+  + extra choice: Say that you were too scared to see anything at all   (same result as choice 2, mark: 1)
     then: Ylva turns her head and looks at you. "You were scared?" she says. "You came running." "One can do both at once," you say.
       She looks down at her hands, which will not stop shaking, and puts them in her lap where you can see them. "I was, too," she says very quietly. "Do not tell them." She sits closer after that, and by the time the cloth has dried neither of you is shaking any more.
-  + extra choice: Climb up on the boat and shout to everybody that she was right   (same result as choice 1)
+  + extra choice: Climb up on the boat and shout to everybody that she was right   (same result as choice 1, mark: 2, but with: flags: [ho_good_log_warning])
     then: "THE LOG WAS CRACKED!" you shout over the entire beach. "SHE SAID SO, AND NOBODY LISTENED!" People stop. Somebody drops a fish. Far away you see Torgrim's back become stiff, but he does not contradict you.
       Ylva has both hands over her face. "Come down," she hisses, "you are mad." But she is smiling between her fingers. When you come down, she puts a bent iron nail in your hand, the one that caught her sleeve. "Keep it," she says. "You have earned it. Come back tomorrow, and bring that voice."
 

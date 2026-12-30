@@ -1,171 +1,157 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 11 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 11 of 43
 
 ======================================================================
-SCENE ho_moon: The Dance on the Outermost Rock
-label: Row out with Njal, as you promised, k: adv, at: harbour, who: njal, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [q_moon], not_flags: [ho_moon_done], min_age: 18, moon: 1, start: row
-People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: sealwoman, name: The woman from the sea, gender: woman, age: ancient, role: One of the seal folk.
+SCENE ho_n_band: The Loud Old Song
+k: talk, at: camp_night, repeat: False, adult: False, where: [village], needs: flags: [ho_old_band], not_flags: [ho_n_band_done], min_age: 18, bond: toste: 15, start: a
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east.; id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.
 
-[step row] pic: p4_1, day: False
-The moon comes up over the bay, round and yellow and much too big. Njal is sitting in the boat already. He has combed his beard. You have never seen him do that before.
-You row for a long time. The sea is as smooth as oil, and nobody says anything. Then Njal lifts his hand, and you let the oars rest. You can hear it now. Somebody is singing, a slow song without any words, and it sounds as if the sea itself was humming.
-You let the boat drift in behind a stone. On the flat rock, in the middle of the moonlight, there are ten or twelve people dancing in a ring. They have wet hair and bare feet. And all along the edge of the rock, right beside you, lie their skins: grey seal skins, still warm, with the night dew on them.
-Every child in Alder Bay knows this. The seal folk may take off their skins and dance when the moon is full. The one who loses the skin can never go home again. Njal is holding on to the side of the boat so hard that his knuckles are white. "She is there," he whispers. "The one who sang. She has not changed at all."
-  * Leave the skins alone, and ask politely if you may come closer   (roll: stat: CHA, dc: 12)
-    goes well: You stand up in the boat so that they can see you, and hold out your empty hands. The song stops. Twelve pairs of big, dark eyes look at you. "We have not touched anything," you say. "We only wanted to hear."
-      Nobody moves. Then a woman with grey in her black hair steps out of the ring. She does not look at you. She looks at Njal. "You are the boy who rowed away," she says. "I have wondered about you." She holds out her hand to him, and it is wet, and it does not shake at all.
-      -> effects: people: [id: njal, bond: 14], xp: 25, next: dance
-    goes wrong: You stand up in the boat. That was not a good idea. The boat goes one way and you go the other, and you hit the water with a splash that they must have heard in the hall.
-      When you come up again, the song has stopped. A strong hand takes hold of your collar and lifts you up on the rock like a kitten. It is a woman with grey in her black hair, and she is trying hard not to laugh. "Is this one yours?" she asks Njal. Then she looks at him once more. "Oh," she says. "You are the boy who rowed away."
-      -> effects: hp: -2, people: [id: njal, bond: 12], xp: 15, next: dance
-  * Tell Njal to go alone, and keep watch over their skins for them
-    then: "You go," you whisper. "I will sit here and see to it that nobody touches the skins." Njal looks at you for a long time. Then he climbs over the side of the boat, with his boots in his hand.
-      You see him walk out into the moonlight. The song stops. A woman with grey in her black hair turns around, and puts her hand over her mouth. Then she comes to meet him. After a while she looks over at you, sitting there beside twelve seal skins with your hands on your knees. She nods, slowly, as one nods to somebody one will remember. "Come here, too," she says. "Nothing gets stolen from a guard like that."
-      -> effects: people: [id: njal, bond: 18], xp: 25, next: dance
-  * Take one of the skins, so that they have to listen to you
-    then: Your hand is already on the closest skin. It is soft, and warm, and it feels as if it was breathing. The song breaks off as if somebody had cut it with a knife.
-      A young man falls down on his knees in the middle of the ring. It is his. He does not say anything. He only looks at you, and you have never seen anybody so afraid.
-      "Put it back," says Njal. You have never heard him use that voice before. "I have been ashamed for forty-eight years that I ran away. I have never had to be ashamed of anything worse than that." You put it back. Your face is burning. It takes a long time before anybody sings again. But a woman with grey in her black hair has begun to look at Njal.
-      -> effects: people: [id: njal, bond: -6], moral: honor: -2, next: dance
-  + extra choice: Ask Njal if he is going to stay there and comb his beard, or if he is going to get out   (same result as choice 2)
-    then: "I am thinking," hisses Njal. "You have thought for forty-eight years," you whisper. He stares at you. Then he takes off his boots, puts them in your lap, and climbs out of the boat with his combed beard and his bare, white feet.
-      The song stops. A woman with grey in her black hair turns round. She looks at his feet first. "You had smaller ones then," she says. "I was smaller," says Njal. She laughs, and it sounds like water between stones. After a while she waves at you too. You are sitting there beside twelve seal skins, with a pair of boots in your arms, and you have not touched anything.
-  + extra choice: Sing along, softly, so that they can hear that you mean no harm   (same result as choice 1)
-    then: You do not know the song, but it has no words, so there is nothing you can sing wrong. You begin low down, under the others. One after another they turn their heads. Nobody stops dancing. The song just moves a little, like people on a bench, and makes room for you.
-      When it is over, there is a woman with grey in her hair standing at the side of the boat, up to her waist in the water. "That was the bottom of the sea," she says to you. "How did you know that it was missing?" Then she sees who is sitting behind you. "Oh," she says. "The boy who rowed away."
-
-[step dance] pic: p4_1, day: False
-They make room in the ring for Njal. He dances like a man who has not danced since he was twenty, and that is exactly how it is. He steps on toes. He laughs out loud. The woman with the grey in her hair holds his hand the whole time.
-You sit on the edge of the rock with your feet in the water, and the song goes right through you. You understand no words, but you know what it is about all the same: about deep water, and about coming up, and about the ones who sit in houses with a light in the window.
-When the moon has begun to sink, they take their skins, one after another. The woman stays until the last. "You could come with me," she says to Njal. "It does not hurt." He looks at her. He looks at the dark land behind him, where there is a single light in Alder Bay. Then he turns to you. "What do you think?" asks the old man.
-  * Say that you would miss him every single day
-    then: Njal swallows. "Who would then sell them bad herring?" he says at last. The woman smiles. She does not seem surprised. "I will come here again," she says. "Every full moon. You know where it is now." Then she pulls the skin over her shoulders, and there is a seal on the rock, and then there is only a ring in the water.
-      You row home. The old man sits in the stern and hums. At the pier he puts something in your hand. It is a small, smooth stone with a hole in it. "She gave me two," he says.
-      -> effects: people: [id: njal, bond: 20], gear_add: [A smooth stone with a hole in it], xp: 35, flags: [ho_moon_done]
-  * Say that only he can know that, and that you will not be angry
-    then: He thinks about it for so long that the moon touches the sea. "I have been longing for this for forty-eight years," says Njal slowly. "I believe that I have become rather fond of the longing." He kisses the woman's hand, quite awkwardly. "May I come at the next full moon?" "I have waited for a boy who rowed away," she says. "I can wait for a man who comes back."
-      He rows the whole way home himself. He will not hear about any help. When you lie in your bed that night, you can hear somebody singing down by the harbour, not very well, and very happily.
-      -> effects: people: [id: njal, bond: 22], xp: 40, flags: [ho_moon_done]
-  + extra choice: Ask him where he would wake up happiest tomorrow   (same result as choice 2)
-    then: Njal does not answer at once. He looks at the water, and you see that he is really trying it. He is lying down there in the green light with her. He is waking up in his own cold bed, with the smell of tar, and somebody quarrelling about herring outside. "There," he says, astonished, and points to the little light on land. "I am sorry. It is there."
-      "I knew that," says the woman. She does not look sad. "But you came. I shall be here every time the moon is full." He kisses her wet hand. The whole way home he rows by himself, and he hums.
-  + extra choice: Say that there is nobody down there who can buy herring   (same result as choice 1)
-    then: "They GET herring," says Njal. "For nothing. Anybody can swim over and ..." He stops. He looks quite shaken. "What would I DO all day?" The woman with the grey in her hair laughs so much that the skin slips off her shoulder. "He is asking what he would do," she says to the others.
-      "I will come here again," she says. "Every full moon. Bring some of that bad herring, so that I can hear you sell it." Then there is a seal on the rock, and then only a ring in the water. At the pier he gives you a smooth stone with a hole in it. "She gave me two," he says.
+[step a] pic: p1_2, day: False
+You wake up because somebody is hitting something in the yard. It is the middle of the night. You go to the door and look out.
+Toste is standing in the moonlight. He has painted his face white, with black around the eyes, so that he looks like somebody who has been dead for a month. Beside him sits Drifa with her drum. She has painted herself too, and she is grinning like a wolf.
+"We did not mean to wake you," says Toste. "It was the song. It would not stop knocking." He looks like a boy who has been caught in the apple tree. "I swore that I was finished with it. I was sensible for years. And then I thought: Who am I being sensible for?"
+"Play it, then," you say.
+"It is very loud," says Toste.
+"It is about a worm that eats a king," says Drifa happily. "From the inside."
+  * Paint your own face, and join in
+    then: Drifa smears cold ash and fat all over your face. Then she starts to beat the drum, faster than you thought that anybody could. Toste does not sing. He growls. It is a sound like a landslide, and it comes out of that kind, quiet man, and he looks happier than you have ever seen him.
+      You scream along with the parts you understand. All the dogs in the village join in. When it is over, it is dead silent. Then your aunt's voice comes from the house. "AGAIN," says Bergny. "But with more worm."
+      -> effects: people: [id: toste, bond: 20; id: drifa, bond: 12; id: bergny, bond: 5], xp: 20, flags: [ho_n_band_done]
+  * Sit down on the step and listen
+    then: They play. It is the ugliest and most wonderful thing you have ever heard. Toste growls, the drum thunders, and the hair stands up on your arms. In the middle of the worst part he looks over at you, to see if you are frightened. You are laughing. Then he starts to laugh too, and he loses the beat completely.
+      Afterwards he sits down beside you, sweaty and with black paint running down his cheeks. "Everybody always tells you to grow up," he says. "I tried it once. It was a very long day."
+      -> effects: people: [id: toste, bond: 18; id: drifa, bond: 10], xp: 15, flags: [ho_n_band_done]
+  + extra choice: Ask if you may be the worm   (same result as choice 2)
+    then: Toste lowers his hands. "We have never had a worm," he says to Drifa. "We have only ever sung ABOUT it." They both look at you, with new eyes. A moment later you are lying in the grass, rolled up in a grey blanket, and you creep towards the king. The king is the chopping block.
+      Toste growls. The drum thunders. You eat the king from the inside, and you do it with all your heart. When it is over, there is a silence, and then one pair of hands starts to clap in the window. "That," says your aunt, "was the best worm I have seen in my life."
+  + extra choice: Tell him that you have never seen him so happy   (same result as choice 2)
+    then: He is about to say something funny. You can see it coming, and you can see that he lets it go again. "No," says Toste. "I do not think that anyone has. Not for many years." The white paint makes his eyes quite dark. "I thought that I had to choose. Either the one who plays by the graves, or the one people want to have at the table."
+      "We have a big table," you say. Drifa hits the drum, once, like an answer. Then he throws back his head and roars at the moon, and all the dogs of the village roar with him.
 
 ======================================================================
-SCENE ho_vigdis1: Head First into the Well
-label: See why people are running from the well, k: adv, at: well, who: vigdis, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_start_done], not_flags: [ho_vigdis1_done], min_age: 18, start: pole
-People: id: vigdis, name: Vigdis Bluehand, gender: woman, age: 36, role: Dyes wool by the village well. She says exactly what she wants.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.
+SCENE ho_n_toste_kiss: Two Cups by the Fire
+k: talk, at: camp_night, repeat: False, adult: True, where: [village], needs: flags: [ta_first_kiss], not_flags: [ho_married; ta_goodbye; ta_spring; ta_m_friendnow; ta_undecided; ho_n_toste_kiss_done], min_age: 18, start: a
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
 
-[step pole] pic: p1_2
-There is something wrong with the well. The long pole that usually lifts the bucket out of the water is standing straight up in the air. A pair of wet boots sticks out over the edge of the well. Grelod is holding on to the boots.
-"Get hold of her!" she shouts. "I've got the boots all right. She's coming out of them!"
-You look down. The woman has both hands round the bucket rope. The bucket has tipped over and come down over her head. From inside the bucket a very clear voice says, "If anybody is going to fetch the smith, tell him to bring a ladder. And tell him I want a word with him about that pin."
-"That's Vigdis Bluehand," says Grelod. "She dyes wool. The pin came out of the pole, and she ran out and grabbed the rope. I don't know what she was thinking."
-One of the boots comes off in Grelod's hand.
-  * Reach down and pull Vigdis up by her belt   (roll: stat: STR, dc: 12)
-    goes well: You get your hand through the back of her belt. Grelod lets go of the other boot and takes hold of your belt to keep you from falling in. Between you, you get Vigdis up over the edge and down on the grass.
-      "You can let go now," says Vigdis. You do. She takes the bucket off her head. "I meant you, Grelod. Look at the poor thing's face."
-      -> effects: people: [id: vigdis, bond: 10], xp: 15, next: yard
-    goes wrong: Her belt breaks. You hit your ribs on the edge of the well and Vigdis goes down into the water. For a terrible moment you can see only the bottom of the bucket.
-      Then she comes up without it. "Put your foot down here!" she calls. She climbs up you with great skill. When she gets out she looks at the marks on your ribs. "Oh, I did that last bit with my knee."
-      -> effects: people: [id: vigdis, bond: 8], hp: -3, next: yard
-  * Get the loose end of the rope round the post   (roll: stat: DEX, dc: 12)
-    goes well: You get a turn of rope round the post just before the other boot comes off. Vigdis hangs quite still. You tell her what you have done.
-      "Good," she says from inside the bucket. "I shall stand on the stones and walk up backwards. You take in the rope." It works beautifully. At the top she sits down beside the well and asks if the earth is going round for you too.
-      -> effects: people: [id: vigdis, bond: 10], xp: 15, next: yard
-    goes wrong: You throw the rope round the post and catch the corner of Grelod's stall. The whole thing comes forward. You have to sit on it to keep the rope tight while Vigdis climbs out.
-      Grelod looks under you. "Those were my best peas." You pay her for them. "Never mind," says Vigdis, taking the bucket off. "I've got a very good way of getting green out of wool."
-      -> effects: people: [id: vigdis, bond: 9], silver: -2, next: yard
-  * Tell Grelod to hold your legs and go down after the bucket
-    then: Grelod sits on your legs. You hang down far enough to get your fingers under the rim and lift. A red face appears, with a very wet plait stuck across the mouth.
-      "Hello," says Vigdis through it. Now she can see where to put her feet. She gets a knee into a gap between the stones and climbs out. You are still hanging there when she asks Grelod if she means to keep you. They each take a leg and haul you out.
-      -> effects: people: [id: vigdis, bond: 9], xp: 10, next: yard
-  + extra choice: Ask the bucket whether it would like some company   (same result as choice 3)
-    then: "I'd rather have a ladder," says the bucket. There is no ladder. There is you. You lie down on your stomach, get two fingers under the rim, and tip it. Out comes a red face with a wet plait across the mouth.
-      "Oh, it's a person," says Vigdis. "You sounded taller." Now that she can see, she puts one foot in a gap and one on your shoulder. She comes up over the edge like a cat out of a rain barrel, and shakes herself over all three of you.
-  + extra choice: Tell her calmly where every stone is, and let her climb out by herself   (same result as choice 3)
-    then: "There's a flat one by your left hand," you call. "No, your other left." "I've got a bucket on my head," says Vigdis. "All my lefts are the same." But she feels her way, stone by stone, and you talk, and Grelod breathes.
-      When her hand comes up over the edge, you take it. It is blue. "You've got a very good voice for wells," she says, and sits down on the grass. "Most people shout. As if I'd fallen down it because I was deaf."
-
-[step yard] pic: p3_1
-You and Vigdis sit against the back of Grelod's stall. Grelod is at the well, telling people to stand back until the smith comes. Nobody is trying to get near it.
-"Look at my hands," says Vigdis. They are dark blue up to the wrists. "I had them in the dye when I heard the pole go. I ran out and grabbed the bucket rope. Then the pole tipped and I went in head first."
-She takes a wet blue hand off your sleeve. There is a very good mark of it on the wool. She turns your arm over. There is another one on the other side.
-"You live up at Bergny's, don't you? That woman can tell who dyed a piece of wool from the other end of a field. If you go home like this she'll want to know exactly where else I've had my hands." She looks at you. "What shall we tell her?"
-  * Tell her you would like to keep the marks
-    then: Vigdis looks at the marks again. "Then let me do it properly." She puts her fingers together and makes a neat row of little blue leaves along your cuff with the edge of her thumb.
-      "Bring it to my yard by the well if it comes out in the wash," she says. "Bring it if it doesn't. I'd quite like to see how it turns out."
-      -> effects: people: [id: vigdis, bond: 10], flags: [ho_print; ho_vigdis1_done]
-  * Give her a hand with the wet boots
-    then: You hold a boot upside down. Out comes a small wooden spoon. "Oh, there's the other one," says Vigdis. She reaches into the other boot and produces its fellow.
-      "I have to taste what I'm cooking and measure what goes into the dye. I keep the spoons in different boots so I know which is which." She looks from one to the other. "I think I'll have bread."
-      -> effects: people: [id: vigdis, bond: 9], xp: 5, flags: [ho_vigdis1_done]
-  * Ask why she tried to stop the pole
-    then: She points to the other side of the well. You can see a low seat there, just where the heavy end of the pole came down. "Grelod usually sits there to shell peas. I couldn't see whether she was there."
-      Grelod is standing just behind you. She takes off her dry shawl and puts it round Vigdis. "Next time," she says into her ear, "just call my name."
-      -> effects: people: [id: vigdis, bond: 11], xp: 5, flags: [ho_vigdis1_done]
-  + extra choice: Put your own hands in the dye, and leave two marks on HER sleeves   (same result as choice 1)
-    then: Vigdis looks at the two handprints on her arms. Then she looks at you. "Those are too high up," she says. She takes your wrists, moves your hands down a little, and presses them firmly in place. "There. Now it looks as if you meant it."
-      Now you are both blue to the elbows. "We can tell your aunt that we fell into the same well," she says. She does not let go of your wrists at once. "It doesn't come off, you know. Not until the full moon. We'll have to be seen together."
-  + extra choice: Say that you will tell Bergny exactly what happened   (same result as choice 3)
-    then: "The truth?" says Vigdis. She tries it out. "I went head first into the well because I grabbed a rope to stop a pole that might have hit Grelod, who wasn't there." She shakes her head. "She'll never believe it."
-      There is a sound behind you. Grelod is standing there with a pea in her hand. "That's my seat," she says slowly. "By the pole. I'd only just got up." She takes off her dry shawl and puts it around Vigdis, quite roughly. "She'll believe it," says Grelod. "I'll tell her myself."
+[step a] pic: p1_1, fx: fire, day: False
+You cannot sleep. When you get up to put more wood on the fire, there is a knock on the hatch, very soft. Outside stands Toste with two cups in his hands. There is steam coming from them.
+"I saw that there was a light," he whispers. "And I had made one cup too many. By accident." He holds out one of them. "I make one cup too many every evening now. It is getting expensive."
+You let him in. You sit down on the floor with your backs against the warm stones, shoulder to shoulder. For a long time neither of you says anything. The fire crackles. You can feel that he is breathing a little too carefully.
+"When I was younger, I used to think that quiet was something one had to fill," he says at last. "With songs, or jokes, or noise. And then I sit here with you, and I do not want to fill it with anything."
+  * Lean your head against his shoulder
+    then: He sits quite still, as you do when a bird has landed on you. After a while his cheek comes down against your hair. "I have forgotten to drink," he says a long time later. "It has gone cold." "So has mine," you say. Neither of you gets up.
+      When you wake up, it is morning. You are lying in your own bed with his cloak over you. The two cups are standing beside each other on the table. In one of them there is a small, blue flower.
+      -> effects: people: [id: toste, bond: 18], xp: 15, flags: [ho_n_toste_kiss_done]
+  * Kiss him
+    then: You put your cup down, turn his face towards you and kiss him. He makes a surprised little sound against your mouth. Then he puts his arms around you and pulls you close, and he kisses you back as if he had been thinking about it for quite some time.
+      The cups get cold. The fire burns down. "I ought to go," he whispers at last, "before your aunt," and then a voice comes from the other room. "Your aunt has been awake the whole time," it says. "Go home, singer. Come back for breakfast."
+      -> effects: romance: toste, people: [id: toste, bond: 22], xp: 15, flags: [ho_n_toste_kiss_done]
+  + extra choice: Ask who the extra cup really was for   (same result as choice 1)
+    then: "For a guest," says Toste. "One must always be ready for guests." "And if the guest does not come?" "Then I stand outside her window," he begins, and stops. "Or his. The guest's. I stand outside the guest's window like an idiot until it gets light in there."
+      He looks down into his cup. The tips of his ears are red. You move so close that your shoulders touch, and you clink your cup against his. "Then the guest is happy that there was one cup too many," you say. You fall asleep there. In the morning his cloak is lying over you.
+  + extra choice: Say: "I lay awake because I was hoping that you would knock"   (same result as choice 2)
+    then: Everything stops in him. You can see how the words go in, and find their place, and sit down. "Were you?" says Toste. His voice is quite small. "I walked past four times. I was going to go home after the third."
+      You never find out which of you moves first. The kiss tastes of herbs and honey, and it is careful, and then it is not careful any more. "I ought to go," he whispers at last. "Yes," says your aunt from the other room, "or else you ought to come in properly, there is a draught. Breakfast is at sunrise, singer."
 
 ======================================================================
-SCENE ho_vigdis2: The Cloak with Many Owners
-label: Help Vigdis shut the dye yard, k: exp, at: well, who: vigdis, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_vigdis1_done], not_flags: [ho_vigdis2_done], min_age: 18, bond: vigdis: 15, start: pins
-People: id: vigdis, name: Vigdis Bluehand, gender: woman, age: 36, role: Dyes wool by the village well. She says exactly what she wants.
+SCENE ho_n_ylva: She Cannot Sleep on Land
+k: talk, at: camp_night, repeat: False, adult: False, where: [village], needs: flags: [ho_ylva2_done], not_flags: [ho_married; ho_n_ylva_done], min_age: 18, bond: ylva: 30, start: a
+People: id: ylva, name: Ylva Stormhand, gender: woman, age: 28, role: Builds ships with her father. Quick, proud and full of plans.
 
-[step pins] pic: p1_2, day: False
-Vigdis waves you into the little yard behind the well. She shuts the gate and takes a long blue cloak off the line. It is the finest thing you have seen in Alder Bay. You can hardly see where the cloth has been joined at the shoulder.
-"Put it on," she says. "I need somebody to stand still inside it while I move the pin. My mother can do it on a peg. I always get the shoulder wrong."
-There is a little woollen bag loosely sewn inside the neck. While Vigdis is busy with the pin, the bag turns over and a handful of small wooden sticks falls out. Each has a different name cut into it. You know some of the names. They belong to women who could never pay for a cloak like this. There are little cuts beside the names, more on some sticks than on others.
-Vigdis goes very still. "How many of those did you read?"
-  * Tell her which names you saw
-    then: You tell her. At the name of an old woman who sells eggs, Vigdis stops you. "Her sons think she sold a cow to pay for it. She hasn't got a cow. She hasn't even got all the hens they think she's got."
-      She takes the pin out and helps you off with the cloak. "I'd better tell you what we do here before you go and ask her about the cow."
-      -> effects: people: [id: vigdis, bond: 9], xp: 5, next: line
-  * Look at the pin instead of reading any more names   (roll: stat: PER, dc: 12)
-    goes well: The point of the bronze pin has split. You show Vigdis where it makes a pair of little holes every time she sticks it through the shoulder. "Oh, that's a nuisance," she says. "People will know it's the same cloak."
-      She takes it off you. "There. I've told you half of it. I might as well tell you the part that makes me look a little less like a thief."
-      -> effects: people: [id: vigdis, bond: 10], facts: [split_pin], next: line
-    goes wrong: You try to turn the pin so that she can see how it catches on the cloth. It goes into your thumb instead. Vigdis pulls the cloak away just in time to keep you from bleeding on it.
-      "Sorry," she says. "I should have warned you. Lots of people have trouble with that pin." She gets you a clean rag. "That's what the names are for. I have to remember whose turn it is."
-      -> effects: people: [id: vigdis, bond: 7], hp: -1, next: line
-  * Turn the sticks face down and help pick them up
-    then: You gather the sticks without turning any more of them over. Vigdis counts them into the bag. She counts them again and then asks you to lift your foot. "There. That's the woman who runs the smokehouse. She'll be wanting that back."
-      She takes the cloak off your shoulders and hangs it over the line. "I like what you did just now. I'd like to tell you why."
-      -> effects: people: [id: vigdis, bond: 12], flags: [ho_discreet], next: line
-  + extra choice: Say that you cannot read, and that the sticks look like very thin people   (same result as choice 3)
-    then: "You can't read," says Vigdis. You are standing there with a stick upside down. "Not a rune," you say. "I read the runes over the hall door this morning by accident." She bites her lip. You gather up the thin people, one after another, and put them to bed in their bag.
-      "That one has a very big nose," you say. "That's the rune for G," says Vigdis. And then she laughs, and breathes out properly for the first time since they fell. "You're good at not knowing things. I'd like to tell you why it matters."
-  + extra choice: Say that you read three of them, and that you will forget them again   (same result as choice 1)
-    then: "Which three?" You tell her. She looks at you carefully, as she looks at a piece of cloth before she buys it, along the threads and across them. "You could have said none," says Vigdis. "You'd have known if I was lying," you say. "I would," she says.
-      She unpins your shoulder. "One of them told her sons that she'd sold a cow. She hasn't got a cow." She hangs the cloak back over the line. "You'd better hear the rest. It's easier to forget a thing when you know what it is."
+[step a] pic: p1_2, day: False
+You wake up in the middle of the night, and hear somebody walking back and forth in the yard. It is Ylva. She has a blanket around her shoulders and bare feet.
+"I was on my way home from the cave," she says. "And then my feet went here instead." She sits down on the step and moves over to make room for you. "I dreamed about him again. Eirik. But this time he was not calling. He was only sitting in the ship, waving."
+She pulls the blanket up to her chin. "I do not know if that is better or worse. When he called, I could at least answer."
+  * Ask what she would have said to him
+    then: She thinks for a long time. "That I have finished it," she says. "The ship we drew together, when I was twelve. He wanted a dragon's head on it. I put on a duck instead. I would have told him that it is a duck." And then she laughs, with tears running down her face, and leans against you.
+      "Hello, Eirik!" she calls out into the dark, loudly, before you can stop her. "It is a duck!" Far away, a dog barks. "There," says Ylva. "He heard that."
+      -> effects: people: [id: ylva, bond: 16], xp: 15, flags: [ho_n_ylva_done]
+  * Put your arm around her and wait for the sun with her
+    then: You do not say anything. You sit there while the sky slowly turns from black to grey, and from grey to pink. She falls asleep against your shoulder, and she snores, not very loudly, like a small saw.
+      When the first sunbeam hits her face, she opens one eye. "I do not snore," she says. "No," you say. "That was the goat."
+      -> effects: people: [id: ylva, bond: 14], xp: 10, flags: [ho_n_ylva_done]
+  + extra choice: Wave back, up towards the sky   (same result as choice 1)
+    then: You just lift your hand and wave, big and clear, as one does from a pier. Ylva looks at you. Then she looks up too. Slowly she pulls one arm out of the blanket. The two of you sit there on the step in the middle of the night, waving at nobody.
+      "HELLO!" shouts Ylva suddenly. "I PUT A DUCK ON IT!" A light goes on in the neighbour's house. "He wanted a dragon," she explains to you, and laughs, and dries her nose on the blanket. "He would have loved the duck."
+  + extra choice: Say that perhaps he waved because she can stop calling now   (same result as choice 2)
+    then: Ylva does not answer. She sits there with her chin on her knees for so long that you begin to think that you have said something wrong. "You mean that he is all right," she says at last. "I think that he wanted to say so," you say.
+      She breathes out. It is as if she had been holding that breath since she was seventeen. She leans her head against your shoulder, and before the sky has turned grey, she is asleep. She sleeps on land. She snores like a small saw, and you do not move until the sun has come up.
 
-[step line] pic: p1_2, day: False
-Vigdis spreads the cloak out over the line between you. "When people go to a feast they want to look as well as their neighbours. I lend this out for a little wool or some bread. Each woman brings it back clean and says nothing about where she got it."
-"Does your mother know?" you ask. Rannveig, her mother, does the sewing here. She also keeps the silver for buying new wool.
-"She thinks I sold it. I paid her out of my own share of the last lot of cloth. I meant to tell her when I had earned it back." Vigdis opens the little bag and takes out a lump of very hard cheese. "This is how far I've got."
-She looks through the gate at the house across the lane. "She'll ask me about it. I hate lying to her. And those women trusted me."
-  * Suggest telling Rannveig about the cloak without giving names
-    then: Vigdis takes the bag off the cloak and puts the sticks away in a little chest. "I keep thinking I'll have to take the whole lot over there and let her count them. I could just take the cheese."
-      She looks at it and taps it against the chest. "Perhaps I'll leave that here as well. Mother has very good teeth for her age. I'd like her to keep them."
-      -> effects: people: [id: vigdis, bond: 10], flags: [ho_plain; ho_vigdis2_done]
-  * Help her work out what the loans really bring in
-    then: You ask what she would have paid for the bread and the wool if she had bought them at market. By the time you have finished counting, the cheese is the only thing she has taken at a loss.
-      "And even that," you say, "would hold the gate open." Vigdis tries it. The gate stands beautifully. Through it you can see Rannveig across the lane, looking straight at the cloak.
-      -> effects: people: [id: vigdis, bond: 9], xp: 15, flags: [ho_vigdis2_done]
-  * Offer to be the first customer who pays in silver
-    then: She agrees on condition that you wear it somewhere people will admire it. You try walking the length of the yard with your chin up. "Good," says Vigdis. "Now try to look as though you can see where you're going."
-      You turn at the gate and find her mother standing in the lane. Rannveig looks you up and down. "It needs letting out under the arms," she says.
-      -> effects: people: [id: vigdis, bond: 10], silver: -2, flags: [ho_loan; ho_vigdis2_done]
-  + extra choice: Suggest that Rannveig gets a stick with her own name on it   (same result as choice 1)
-    then: "For Mother?" says Vigdis. "She doesn't borrow it. She MADE it." "That's why hers should be the first one in the bag," you say. Vigdis sits down on the steps with a stick and a small knife. She does not say anything for quite a while.
-      She cuts the name very neatly. When she is done, she lays it on top. "I'll give her that before I give her the cheese," she says. "Then she'll have something in her hand while I'm talking." She looks up. "You think of odd things. I like it."
-  + extra choice: Taste the cheese   (same result as choice 2)
-    then: "You don't have to," says Vigdis. "Nobody has to." You bite. Nothing happens, except in your teeth. You try from the other side. "How is it?" she asks. "It is a good door stop," you say. You put it down in front of the gate, and the gate stays open, just where she always wanted it.
-      Vigdis laughs until she has to hold on to the line. Through the open gate you can both see Rannveig across the lane. She is looking straight at the cloak. "Ah," says Vigdis. "Well. I suppose that's one way of telling her."
+======================================================================
+SCENE ho_n_rurik: Somebody on the Doorstep
+k: talk, at: camp_night, repeat: False, adult: False, where: [village], needs: flags: [ho_rurik2_done], not_flags: [ho_married; ho_n_rurik_done], min_age: 18, bond: rurik: 30, start: a
+People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.
+
+[step a] pic: p1_2, day: False
+The goat wakes you. She is standing at the door, looking at it. When you open it, Rurik is sitting on the step with his back to you. There is frost on his cloak. He has been there for a long time.
+"I was not going to knock," he says. "I had the dream about the door again. And then I wanted to see a door that I have not kicked in." He gets up quickly. "Now I have seen it. It is a very good door. I am going."
+He has walked all the way down from the hill in the dark, and he does not even have his shoes on the right feet.
+  * Open the door wide, and ask him in for soup
+    then: He looks at the open door, and at the table inside, where there are bowls. He does not move. For a moment he seems to be looking at a different house. Then you take him by the hand and lead him in, and put him on a chair.
+      You give him soup. He holds the bowl in both hands for a long time. "Is it all right?" he asks. "It is yours," you say. "I made it for you." And Rurik Ashmane, who took the gate at Dorestad, eats soup and cries into it, and has three helpings.
+      -> effects: people: [id: rurik, bond: 20], xp: 20, flags: [ho_n_rurik_done]
+  * Fetch a blanket, and sit down on the step beside him
+    then: You sit down close to him and put the blanket around both of you. He is as cold as a stone. The goat lies down across your feet. "Tell me something ordinary," says Rurik. So you tell him about the price of onions, and about Grelod's war with the goat, and about a sock you have lost.
+      You talk until you have no voice left. When you look at him, he has fallen asleep sitting up, with his mouth open, and his face is quite calm.
+      -> effects: people: [id: rurik, bond: 18], xp: 15, flags: [ho_n_rurik_done]
+  + extra choice: Say that the door is lonely, and would like somebody to use it   (same result as choice 1)
+    then: He looks at the door, and he looks at you. You swing it open, and close it, and open it again. It creaks. "Hear that," you say. "It wants company." Something happens in the tired face. "It needs grease," says Rurik.
+      So he comes in, because of the door. He greases the hinges with butter, in the middle of the night, very carefully. Then there is a bowl of soup in front of him, and he looks at it as if he did not know how it had got there. He eats three helpings. When he leaves in the morning, he opens the door and closes it. There is not a sound.
+  + extra choice: Say that you also have nights when you walk around in the dark   (same result as choice 2)
+    then: "You?" says Rurik. He sits down again. You sit down next to him and pull your blanket around both of you. You tell him what it is that wakes you. It is not Dorestad. But he listens as if it was just as big.
+      "What do you do then?" he asks. "I count the chairs," you say. He nods slowly. "I count sheep," says Rurik. It takes a moment before the two of you hear it. You have to hold your hands over your mouths so as not to wake the house. The goat gives you a look and lies down on your feet.
+
+======================================================================
+SCENE ho_n_leif: The Boy Who Counts Doors
+k: talk, at: camp_night, repeat: False, adult: False, where: [village], needs: flags: [ho_leif_home], not_flags: [ho_n_leif_done], min_age: 18, start: a
+People: id: leif, name: Leif, gender: man, age: 8, role: The boy who lives with you now.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, fx: fire, day: False
+You wake up because somebody is walking around in the dark. It is Leif. He goes to the door and feels it. He goes to the hatch and feels that. Then he walks over to your bed, and stands there quite still and listens.
+"What are you doing?" you whisper.
+He gives a jump. "I am only checking," he says. "That you are breathing. I check your aunt too. She breathes the loudest." He stands there in a nightshirt that is much too big. "On the ship I was asleep," he says. "When I woke up, he was gone. So it is better if I am awake."
+  * Lift the blanket, and let him sleep at your feet, next to the goat
+    then: He is under the blanket before you have finished the sentence. His feet are like two pieces of ice. "I am only going to rest my eyes," he says. "I will hear it if somebody leaves." "Nobody is going to leave," you say. "People say that," says Leif.
+      He is asleep before he has said the last word. In the morning he is still lying there, right across the whole bed, with one arm around the goat. You have slept on the floor. It was worth it.
+      -> effects: people: [id: leif, bond: 20], xp: 15, flags: [ho_n_leif_done]
+  * Say that you can take turns to keep watch
+    then: "I will take the first watch," you say. "Then I will wake you." He thinks about it. It is a proper plan, and he likes proper plans. "Do you promise to wake me?" "If anything happens," you say.
+      You sit on the edge of his bed until he sleeps. Nothing happens. The next night he asks if you can take the first watch again. After a week he forgets to ask.
+      -> effects: people: [id: leif, bond: 18], xp: 15, flags: [ho_n_leif_done]
+  + extra choice: Say that you did the same when you first came here   (same result as choice 1)
+    then: "You checked if SHE was breathing?" whispers Leif. You both listen. The entire wall is shaking. "It was not difficult," you say. "But I went and stood there anyway. Every night, for a whole winter."
+      "And then?" says Leif. "One night she lifted the blanket without opening her eyes," you say, "and said: get in, your feet are cold." You lift the blanket. He looks at it for a moment. Then he is under it. His feet are like ice. "Get in, your feet are cold," he tells the goat, and yawns. He sleeps until the sun is high.
+  + extra choice: Tie a string from your toe to his, so that he can feel that you are there   (same result as choice 2)
+    then: He looks at the string as a shipbuilder looks at a rope. He tests the knot. "If you leave, it pulls," he says. "If I leave, it pulls," you say. "And if I pull?" "Then I pull back." He lies down. It is quiet. Then comes a tiny tug. You tug back.
+      It happens eleven times. The twelfth time comes after a long while, and it is so weak that he must have done it in his sleep. In the morning your aunt walks straight into the string with a bowl of porridge. Nobody gets angry. She only asks if she can have a string as well.
+
+======================================================================
+SCENE ho_feast: A Feast by the Fire
+label: Invite everybody you know to a feast (4 silver), k: adv, at: home, repeat: True, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], min_age: 18, silver: 4, feast: True, start: f1
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.
+
+[step f1] pic: p1_2, fx: fire, day: False
+You roll out a barrel, and your aunt puts the big pot over the fire. The rumour spreads faster than the smell. Soon the yard is full of people. Somebody has brought a bench. Somebody has brought a sheep. Nobody knows who invited Grelod's cousin.
+Sparks fly up towards the stars. Drifa starts to beat the drum, slowly at first, and then not slowly at all. Everybody looks at you. It is your feast. What are you going to do?
+  * Dance until your shoes fall apart   (roll: stat: DEX, dc: 12)
+    goes well: You dance with your aunt. You dance with Hroar, who counts out loud and swears when he gets it wrong. You are lifted up, thrown around and caught again. Then both your shoes give up at the same time, and you go on barefoot.
+      Late in the night you lie on your back in the grass with a whole ring of people around you, all of them breathing like cows. "Again tomorrow?" gasps somebody. "NO!" everybody shouts at once.
+      -> effects: xp: 15
+    goes wrong: You dance so well that everybody makes room for you. That is the problem. Nobody is standing between you and the pot. When they have fished you out, there is a piece of cabbage on your head, and the applause will not stop.
+      "That was a new one," says your aunt. "What do you call that dance?" "Soup," you say.
+      -> effects: hp: -1, xp: 10
+  * Tell the story of the goat on the roof
+    then: You stand up on the bench and tell the story, and this time there is even more goat in it. Your aunt corrects you the whole time. In the end she gets up on the bench too, and plays herself. The goat walks through the audience at exactly the right moment, and gets the biggest applause of the evening.
+      You look out over all the faces in the firelight. In the spring you hardly knew their names.
+      -> effects: xp: 15
+  * Sit down at the edge, and watch the people you have become fond of
+    then: You sit down in the shadow with a warm cup. You see who is dancing with whom. You see who is filling whose cup, and who thinks that nobody is looking. Old Oddveig is sitting there, beating time with her stick. Njal is showing somebody how big it was, and he needs two men to hold up the other end.
+      Your aunt comes and sits down beside you without a word. She has got soup on her nose. You sit there together until the fire goes out.
+      -> effects: people: [id: bergny, bond: 6], xp: 15
+  + extra choice: Go around to those who are sitting alone, and find them somebody to talk to   (same result as choice 3)
+    then: You put the widow from the point beside the old whaler, because they both like complaining about the wind. You put Grelod's cousin next to the pot. You pull a shy boy up from behind the barrel and ask him to hold the drum for Drifa. He never lets go of it again.
+      When you finally sit down yourself, there is not one empty place left between people. Bergny gives you a cup. "You do that just like my aunt Asa," she says. She has never said anything finer to anybody.
+  + extra choice: Start a competition: who can sound most like the goat?   (same result as choice 2)
+    then: Hroar sounds like a goat with a hammer. Yusuf sounds like a goat that has travelled. Bergny is so good that people look up at the roof. Grelod says that she does not want to take part in such nonsense, and then she lets out a bleat that raises the hair on everybody's arms.
+      The goat herself is standing on the woodpile. She has listened to all of them. In the end she opens her mouth and says it, once, quite short. There is no discussion. She gets the prize, which is a cabbage.
 
 === END OF FILE hearth-scenes-11.txt

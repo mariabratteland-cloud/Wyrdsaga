@@ -1,4 +1,66 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 3 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 3 of 43
+
+======================================================================
+SCENE ho_torgrim: The Man with the Axe
+label: Ask Torgrim if you may marry Ylva, k: talk, at: harbour, who: torgrim, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_ylva_love], not_flags: [ho_engaged; ho_married; ho_torgrim_done], min_age: 18, start: door
+People: id: torgrim, name: Torgrim Oakhand, gender: man, age: 61, role: Master shipbuilder and Ylva's father. Speaks little.; id: ylva, name: Ylva Stormhand, gender: woman, age: 28, role: Builds ships with her father. Quick, proud and full of plans.
+
+[step door] pic: p3_3
+Torgrim Oakhand is alone in the boathouse. He is cutting a plank with a broad axe, and he does not stop when you come in. Chips of wood fly around your ears. On the wall behind him hang all his tools in a straight line. There is one empty hook.
+"I know why you are here," he says. "The whole village knows why you are here. The gulls know it." The axe falls. "You want my daughter."
+By law, Ylva's family must agree if a marriage is to count, so that both families are bound to help each other. But everybody knows that this is not about the law. Torgrim puts down the axe, and now it is worse, because now he is looking at you.
+"A merchant with eleven ships stood where you are standing," he says. "I did not say yes to him. So tell me. What do you have to say that is worth more than eleven ships?"
+  * Say Eirik's name, and ask him to tell you about his son   (req: facts: [torgrim_son], mark: 2, th: people)
+    then: It becomes so quiet that you can hear the sea under the floor. Torgrim turns to the empty hook on the wall. He stands like that for a long time. "That was his axe," he says at last. "Nobody has said his name to me since the day we lost him. They think it is kind."
+      Then he talks. He tells you about a boy who could not sit still, who fell into the tar barrel twice. He laughs once, and it seems to surprise him. In the end he wipes his face with his big hand. "I cannot keep her on land," he says. "I know that. I have always known. But if she sails, she shall sail with somebody who asks before setting out." He holds out his hand. "Yes," he says. "You have my yes."
+      -> effects: people: [id: torgrim, bond: 30], flags: [ho_engaged; ho_with_ylva; ho_good_eirik], xp: 30, next: yes
+  * Do not praise anything. Ask why the plank is cut against the grain   (req: facts: [torgrim_praise], mark: 1, th: people)
+    then: Torgrim raises one eyebrow. "You see that?" he says. He holds the plank up to the light and shows you how the wood twists by itself, and how a crooked plank in the right place is stronger than a straight one. He forgets that he is angry. He forgets to be short, too.
+      When he has talked himself warm, he stops and looks at you. "Eleven ships," he says, "and that man never asked one question." He gives you the axe, with the handle first. "Finish the plank. If it holds, you may have my yes. If it does not hold, you may try again." You cut for two hours. It holds.
+      -> effects: people: [id: torgrim, bond: 22], flags: [ho_engaged; ho_with_ylva], xp: 30, next: yes
+  * Speak straight from the heart   (roll: stat: CHA, dc: 16, mark: 1, th: word)
+    goes well: You have no plan. You say that you own half a farm, a hole in the roof and very little silver. You say that Ylva makes you want to get up in the morning. You say that you will never ask her to be smaller than she is.
+      Torgrim stands still for a very long time. "I had a speech ready," he says. "I was going to say no." He scratches his beard. "It was a good speech, too." Then he sighs, all the way from his boots. "Yes," he says. "All right. Yes. But you mend that roof first."
+      -> effects: people: [id: torgrim, bond: 15], flags: [ho_engaged; ho_with_ylva], xp: 35, next: yes
+    goes wrong: You begin by saying how beautiful his ships are. It is the wrong beginning. "Which one?" says Torgrim. "Have you looked under it? Do you know what holds it together?" You do not. After that, every word comes out crooked.
+      "Come back when you know something about me, or about ships," he says and picks up the axe again. "Until then you are only somebody who wants something." The next chip of wood hits you on the forehead. He has not said never. But you ought to ask some people about him before you try again.
+      -> effects: people: [id: torgrim, bond: -3], hp: -1
+  + extra choice: Say that you have nothing worth eleven ships, and ask if you may help with the plank   (same result as choice 2, mark: 1)
+    then: "No," says Torgrim. "You have not." He looks at you for a while. Then he kicks a block of wood over to you. "Hold that end."
+      You hold it. He cuts. You hold the next one as well. Neither of you says anything for two hours, and your arms go numb, and you do not let go. When the last chip has fallen, he brushes off his hands. "Sigvat asked where he could sit down," says Torgrim. "You have my yes."
+  + extra choice: Say that the gulls have told you to be brave   (same result as choice 3, mark: 0)
+    then: Torgrim looks up at the gulls on the roof beam. The gulls look at him. "Which one of them?" he says. "The fat one," you say. "He is a liar," says Torgrim. "He told me that Sigvat was handsome."
+      You both hear what he has just said. He goes stiff, as if somebody had caught him dancing. Then his shoulders begin to shake, without a sound. "She will laugh every day, then," he says at last, more to the wall than to you. "Her mother did. Yes. All right. Take the bird with you when you go."
+
+[step yes] pic: p3_3
+There is a crash behind the door. Ylva falls into the room together with a bucket. She has been listening. "He said yes!" she says from the floor. "Father, you said yes!"
+"I know what I said," says Torgrim.
+She throws herself around his neck, and then around yours, and then she stops. She looks at her father, and you can see that she has decided something. "There is one more thing," she says. "I have a ship. In the cave. I have built her at night for three years."
+Torgrim says nothing. A vein is beating in his forehead. "The ship in the cave," he says slowly. "The one with the planks you thought I did not miss. The one I have looked at every single morning for three years, while you slept." Ylva opens her mouth, but no sound comes out. "The keel is good," says her father. "The mast is too short."
+  * Ask him to help her finish the ship   (mark: 2, th: people)
+    then: "Me?" says Torgrim. He looks at the empty hook on the wall. Then he takes down the axe beside it and hangs it in the empty place, where his son's axe used to be. "We will start with the mast," he says to Ylva. "At sunrise. And you shall be there too," he says to you, "because somebody must carry it."
+      Ylva takes his hand and yours and holds on to both. She is crying, and so is Torgrim, but he says it is the tar.
+      -> effects: people: [id: ylva, bond: 20; id: torgrim, bond: 20], flags: [ho_ship_blessed; ho_torgrim_done; ho_good_two_builders], xp: 20
+  * Laugh. You cannot stop yourself   (mark: 0)
+    then: It begins as a small sound in your nose. Ylva looks at you with murder in her eyes. Then her mouth begins to shake too. In the end you are both sitting on the floor, howling with laughter, while Torgrim stands above you with his arms crossed.
+      "Three years," he says. "She put branches in front of it. Branches from a tree that does not grow here." That is too much even for him. The people out on the pier will talk for years about the day Torgrim Oakhand was heard laughing.
+      -> effects: people: [id: ylva, bond: 22; id: torgrim, bond: 15], xp: 20, flags: [ho_torgrim_done]
+  * Set the day for the wedding at once, before anybody changes their mind   (mark: 0)
+    then: "At the next feast," you say quickly. "In the hall. With everybody." "With everybody," says Ylva. "With beer," says Torgrim, and that is his whole contribution to the plan.
+      By evening the news has gone around the village twice. Your aunt has started to brew. She stops you at the gate, says nothing at all, and hugs you so hard that something in your back goes click.
+      -> effects: people: [id: ylva, bond: 15; id: bergny, bond: 20], xp: 20, flags: [ho_torgrim_done]
+  * Press Torgrim for the boatyard's best oak as a wedding gift   (bad: 1, mark: -1, th: people)
+    then: You point to the stack of seasoned oak beside the wall. A load of that would pay for a good deal of work on the farm. "If I'd had eleven ships, I suppose you'd have offered me the whole stack."
+      Torgrim studies you. Then he begins to carry the oak outside.
+      "I thought we'd settled this," says Ylva.
+      "We had," says her father. He lays the last plank on the cart. "You have my word. You can have the wood as well." He pulls the cart out himself.
+      -> effects: flags: [ho_torgrim_done; ho_bad_oak_gift], log: After Torgrim agreed to the marriage, you pressed him for a cartload of seasoned oak., people: [id: torgrim, bond: -6; id: ylva, bond: -2], gear_add: [A cartload of seasoned oak], qend: ho_torgrim_done
+  + extra choice: Say that the mast is not too short, it is you who have not seen her sail   (same result as choice 1, mark: 1)
+    then: It becomes so quiet that one can hear the tar drip. Nobody has contradicted Torgrim Oakhand about a mast since the old king died. "Then show me," he says.
+      The three of you sail around the seal rock that same evening. He sits in the middle with his arms crossed and says nothing. When she turns up into the wind and flies, he takes off his cap. "Two hands too short," says Torgrim, hoarse. "I said three." It is the closest he has ever come to taking something back. At sunrise he is standing there with a new mast on his shoulder.
+  + extra choice: Ask him what he did with the planks he put back   (same result as choice 2, mark: 1)
+    then: Now it is Torgrim who gets red. "What planks?" says Ylva. You have noticed it: the pile was never empty, no matter how many she took. "I may have put some there," says her father. "The good ones. At the front. Where a thief would find them."
+      "You HELPED me?" shouts Ylva. "I did not help," says Torgrim. "I was careless. For three years." She throws herself around his neck again, and this time he picks her up from the floor.
 
 ======================================================================
 SCENE ho_visit_ylva: A While with Ylva
@@ -54,31 +116,31 @@ You are walking up to the sheep pasture when you hear a small voice, high and an
 You run up over the hill. Below you lies a green, wet bog, the kind that looks like a meadow until you step on it. In the middle of it stands a little girl, about six years old. The mud reaches up to her chest. She is holding a lamb above her head with both arms. The lamb is screaming. The girl is not.
 A big man comes running down the other side of the hill, faster than you would have thought possible. It is Rurik Ashmane, the shepherd. People in the village say that he was a raider once, and that he has killed more men than he has sheep. "Tora!" he roars. "Do not move!"
 "I CAN'T move, Papa," says the girl, very patiently. Then she sinks a little deeper, and the mud reaches her chin. Rurik throws himself straight out into the bog, and sinks to his waist at once. He is too heavy. He stretches out his hand, but it is much too far.
-  * Lie down flat and crawl out to the girl   (roll: stat: CON, dc: 12)
+  * Lie down flat and crawl out to the girl   (roll: stat: CON, dc: 12, mark: 0)
     goes well: You lie down on your stomach and slide forward like a seal, so that the bog can carry you. It is cold, and it smells of rotten eggs. "Hello," says the girl when you get there. "Take the lamb first. She is scared."
       You push the lamb back over the mud, and then you get your arms around the child and pull. The bog lets her go with a long, rude sound. Tora thinks about it. "That was the bog," she says. "Not me." When you crawl back up on dry land, she is hanging around your neck, laughing.
-      -> effects: people: [id: rurik, bond: 16; id: tora, bond: 20], xp: 25, next: dry
+      -> effects: people: [id: rurik, bond: 16; id: tora, bond: 20], xp: 25, flags: [ho_good_bog], next: dry
     goes wrong: You lie down and crawl, but halfway out one arm goes through, and then your whole face. When you come up again, you cannot see. "To the left!" calls the girl. "More left! You look like a troll!"
       Your hand finds hers. You pull, and she pulls, and the lamb kicks you in the ear. In the end you are lying on dry land, all three of you, brown from head to foot. You have lost one shoe. The bog will keep it for a thousand years.
-      -> effects: hp: -2, people: [id: rurik, bond: 15; id: tora, bond: 18], next: dry
-  * Pull up the sheep fence and make a bridge of it   (roll: stat: INT, dc: 12)
+      -> effects: hp: -2, people: [id: rurik, bond: 15; id: tora, bond: 18], flags: [ho_good_bog], next: dry
+  * Pull up the sheep fence and make a bridge of it   (roll: stat: INT, dc: 12, mark: 0)
     goes well: There is a fence made of woven branches beside you. You tear up a long piece and throw it out over the bog, and then one more. Now you can walk on it, if you are quick.
       You lift out the lamb, and then the girl. Then you put the end of the fence in front of her father, who is still stuck. He looks at it. He looks at you. "That was clever," he says in a deep, slow voice. He pulls himself up, and he is trembling so much that the whole fence shakes.
-      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 14], xp: 25, next: dry
+      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 14], xp: 25, flags: [ho_good_bog], next: dry
     goes wrong: You tear up a piece of the fence and throw it out. It lands on its edge and sinks. The next one lands on Rurik. But the third one lies flat, and you run across it before it has time to change its mind.
       You get the girl and the lamb out together, in one big, wet lump. Behind you, forty sheep walk calmly out through the hole in the fence, and off to see the world.
-      -> effects: people: [id: rurik, bond: 14; id: tora, bond: 14], flags: [ho_sheep_loose], next: dry
-  * Throw one end of your cloak to Rurik, and form a chain with him   (roll: stat: STR, dc: 12)
+      -> effects: people: [id: rurik, bond: 14; id: tora, bond: 14], flags: [ho_sheep_loose; ho_good_bog], next: dry
+  * Throw one end of your cloak to Rurik, and form a chain with him   (roll: stat: STR, dc: 12, mark: 0)
     goes well: "Hold this!" you shout, and throw him the cloak. He understands at once. He holds the cloak with one hand, and you hold the other end and lean out over the bog as far as you can, with his whole weight to keep you up. Your fingers reach the girl's wrist.
       "Got you," you say. "I know," says Tora. Then her father pulls, with a strength you have never felt before, and you all fly backwards and land in the heather. He lies there with his arms around both of you. He does not seem to notice that one of you is a stranger.
-      -> effects: people: [id: rurik, bond: 20; id: tora, bond: 14], xp: 25, next: dry
+      -> effects: people: [id: rurik, bond: 20; id: tora, bond: 14], xp: 25, flags: [ho_good_bog], next: dry
     goes wrong: "Hold this!" you shout, and throw him the cloak. You lean out over the bog and get hold of the girl's wrist. Then the cloak tears. For a moment you are hanging in the air with a child in one hand and half a cloak in the other.
       You fall, but you fall forward, and you push Tora in front of you, right into her father's arms. Then somebody has to pull you out. It takes a long time, and you have to listen to a good deal of advice from a girl of six.
-      -> effects: hp: -1, people: [id: rurik, bond: 18; id: tora, bond: 16], next: dry
-  + extra choice: Tip the water trough over and use it as a boat   (same result as choice 2)
+      -> effects: hp: -1, people: [id: rurik, bond: 18; id: tora, bond: 16], flags: [ho_good_bog], next: dry
+  + extra choice: Tip the water trough over and use it as a boat   (same result as choice 2, mark: 0, but with: flags: [ho_good_bog])
     then: It is an old wooden trough, half rotten and full of green water. You tip it over, throw yourself into it, and row out across the mud with your hands. It goes round in circles, but it floats. "You have got a boat!" says the girl. She sounds impressed for the first time.
       First the lamb gets on board, then the girl, and then you all row over to her father. He does not fit. He holds on to the back, and the three of you pull him ashore like a very big fish.
-  + extra choice: Keep talking to her calmly while you work your way out to her   (same result as choice 1)
+  + extra choice: Keep talking to her calmly while you work your way out to her   (same result as choice 1, mark: 0, but with: flags: [ho_good_bog])
     then: "What is the lamb called?" you ask, while you feel your way from one tuft of grass to the next. "Little Cloud," says the girl. "Why?" "Because she is LITTLE," says the girl, "and looks like a CLOUD." "Of course," you say. By then you have got there.
       She has not looked down one single time, because she had to explain things to you. You put her on your back, with the lamb on top, and go back the way you came. "You ask silly questions," she says into your neck, "but you have good shoulders."
 
@@ -87,89 +149,34 @@ Rurik's house is a small hut, high up on the hill, with grass on the roof and sh
 He washes his daughter's face. He combs the mud out of her hair with his big, scarred fingers, and he does it so carefully that she falls asleep standing up. He carries her to bed. When he comes back, he sits down with a bone needle and some wool, and goes on with something he is making. It is a mitten. It is very small, and it has a row of tiny sheep on it.
 He sees you looking. His neck turns red. "She loses them," he says.
 You sit and listen to the fire. "I lost her mother to a fever," he says suddenly, down into the wool. "Today I was in the mud and could not reach." The needle has stopped. "People here are afraid of me. They send the children home when I come to the well. You did not even think about it. Why not?"
-  * Say: "A dangerous man does not make mittens with sheep on them"
+  * Say: "A dangerous man does not make mittens with sheep on them"   (mark: 1, th: people)
     then: He looks down at the mitten. For a moment you are afraid that you have hurt him. Then a deep, strange sound comes out of his chest, and it takes you a little time to understand that he is laughing. He holds a hand over his mouth so that he will not wake the child.
       "Do not tell anybody," he says. "I have worked for years to look like this." When you go home that evening, you have a pair of dry socks on your feet. They have tiny sheep on them too.
       -> effects: people: [id: rurik, bond: 16], flags: [ho_rurik_socks; ho_rurik1_done], gear_add: [Warm socks with small sheep on them], xp: 15
-  * Ask him to tell you about Tora's mother
+  * Ask him to tell you about Tora's mother   (mark: 1, th: people)
     then: He is quiet for so long that the fire has to be fed. "Signy," he says. "She laughed at everything. She laughed at me the first time I asked for her hand, and the second time too." He turns the needle over and over. "The third time I fell into the well. Then she said yes, because she was laughing too much to say no."
       He looks up, surprised. "I have not told that to anybody," he says. "Oddveig, her mother, does not want to hear her name from me." When you leave, he follows you all the way down to the path with a torch.
       -> effects: people: [id: rurik, bond: 14], facts: [oddveig_signy], xp: 15, flags: [ho_rurik1_done]
-  * Say nothing, and hold the ball of wool for him
+  * Say nothing, and hold the ball of wool for him   (mark: 1, th: people)
     then: You lean over and take the ball of wool, so that it does not roll into the ashes. He looks at your hands, nods, and goes on working. That is how you sit, for a long time. It does not feel empty. It feels like resting.
       When the mitten is finished, he puts it on his thumb and makes it bow to you, with a perfectly serious face. Then he seems to remember who he is, and hides it behind his back.
       -> effects: people: [id: rurik, bond: 18], xp: 15, flags: [ho_rurik1_done]
-  + extra choice: Say that Tora was so busy with the lamb that you had no time to be afraid   (same result as choice 1)
+  * Name a price for getting Tora out of the bog   (bad: 1, mark: -2, th: people)
+    then: "I was thinking what you'd have paid to have somebody there," you say. "A good fleece, at least."
+      Rurik draws the bone needle through the last loop and cuts the yarn with his teeth. He brings you a fleece so fine that you can pull a thread from it almost as long as your arm.
+      "Would you have gone out there if I hadn't had it?" he asks.
+      You start to answer. He holds up one finger. Tora has stirred in her sleep. He waits until she settles before he opens the door for you.
+      -> effects: flags: [ho_rurik1_done; ho_bad_bog_price], log: You asked Rurik to pay for Tora's rescue and took a fine fleece., people: [id: rurik, bond: -4], gear_add: [A fine fleece from Rurik], qend: ho_rurik1_done
+  * Ask Rurik for a spade and go back to the bog   (mark: 2, th: home)
+    then: "You're going back?" Rurik puts his needle down.
+      You explain that the next person coming over the hill will see what looks like a patch of good grass. He finds you a spade and a little bundle of stakes.
+      By the time the last stake is in, your clothes are wet all over again. On the way back you meet a woman leading two cows. She stops at the first stake and turns up the hill. You hear her calling to somebody behind her to do the same.
+      -> effects: flags: [ho_rurik1_done; ho_good_bog_posts], log: You marked the edge of the bog so people could see where the ground gave way., people: [id: rurik, bond: 12], xp: 15
+  + extra choice: Say that Tora was so busy with the lamb that you had no time to be afraid   (same result as choice 1, mark: 1)
     then: "She held on to it the whole time," you say. "Even when the mud reached her chin. She was very strict about it." "Was she?" says Rurik.
       He presses his hand against his mouth. His eyes are quite wet, but his shoulders have started to shake. "She scolded me last week because I had said a bad word to a stone," he says. You sit there and laugh as quietly as you can, both of you. When you go home, you have dry socks on your feet, with tiny sheep on them.
-  + extra choice: Say that you WERE afraid of him, until just now   (same result as choice 3)
+  + extra choice: Say that you WERE afraid of him, until just now   (same result as choice 3, mark: 1)
     then: He looks up. It is not the answer people usually give him. "And now?" he asks. "Now I have seen you comb hair," you say.
       Rurik nods slowly, as if somebody had finally given him the right weight on a scale. "I would rather have it like that," he says. "Those who say that they are not afraid, they stand nearest to the door." He moves your stool a little closer to the fire. You notice that you are not looking at the door.
-
-======================================================================
-SCENE ho_rurik2: The Wolf Night
-label: Rurik has lit a warning fire on the hill. Go up to him, k: adv, at: pasture, who: rurik, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_rurik1_done], not_flags: [ho_rurik2_done], min_age: 18, bond: rurik: 15, start: wolves
-People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: tora, name: Tora, gender: woman, age: 6, role: Rurik's daughter. Never stops asking questions.
-
-[step wolves] pic: p1_4, day: False, fx: fire
-There is a big fire on the hill tonight. In Alder Bay that means danger. When you come up, Rurik is standing outside the hut with a spear in his hand. All the sheep are pressed together against the wall, and they are completely silent. That is the worst part.
-"Wolves," he says. "Five, maybe six. They have been hungry all winter." He points. Out in the dark there are pairs of green eyes. "Go home. This is not your fight."
-"Papa," says a small voice from the door. Tora is standing there in her nightshirt with a wooden spoon in her hand. "Little Cloud is not here. I counted." Little Cloud is the lamb from the bog. Far down by the stream you hear it crying.
-Rurik looks at the lamb's direction, at his flock, and at his daughter. If he goes, the wolves will take the others. If he stays, they will take the lamb. Tora understands it at the same moment as he does. She does not cry. She only looks at him, and then she looks at you.
-  * Run down to the stream after the lamb   (roll: stat: DEX, dc: 12)
-    goes well: You run through the dark with a burning branch in your hand. The lamb is standing on a stone in the middle of the stream. Between you and it stands a wolf. It is thin and grey, and it does not move.
-      You raise the fire, walk straight at it and shout as loudly as you can. The wolf looks at you as if you were very badly behaved. Then it turns and is gone. You carry the lamb up the hill inside your shirt, and feel two hearts beating in there, both of them much too fast.
-      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 15], xp: 30, flags: [ho_cloud_saved], next: dawn
-    goes wrong: You run through the dark with a burning branch. You reach the lamb before the wolf does, but not much before. It jumps. You feel teeth in your arm, and you hit it on the nose with the branch until the sparks fly.
-      Then there is a roar behind you, and Rurik comes down the hill like a rock slide. The wolf disappears. He has left the whole flock to get to you. He looks at the blood on your sleeve, and his face goes quite white. "It was only a lamb," he whispers. "And I let you go down there alone."
-      -> effects: hp: -4, people: [id: rurik, bond: 22], flags: [ho_cloud_saved; ho_bitten], xp: 20, next: dawn
-  * Stay with the flock and send Rurik after the lamb   (roll: stat: CON, dc: 12)
-    goes well: "You are faster in the dark," you say, and take the spear out of his hands. "Go!" He looks at you, one single time, and then he runs.
-      You stand with your back to the wall and make yourself as big as you can. The green eyes come closer. You bang the spear against a kettle, you swear, you sing. Tora stands behind you and beats the wall with her spoon. Not one wolf dares to come into the light. When Rurik returns with the lamb over his shoulders, he finds two people who have lost their voices, and forty living sheep.
-      -> effects: people: [id: rurik, bond: 20; id: tora, bond: 20], xp: 30, flags: [ho_cloud_saved], next: dawn
-    goes wrong: "You are faster," you say, and take the spear. He runs. The green eyes come closer. You bang the spear against a kettle, and then the shaft breaks, and you are left with a stick.
-      A wolf gets hold of an old ewe and starts to pull. You take hold of the other end and pull back. You will never tell anybody how long you stood like that. When Rurik comes back with the lamb, you have won, and the ewe is extremely angry with you.
-      -> effects: hp: -2, people: [id: rurik, bond: 18; id: tora, bond: 16], flags: [ho_cloud_saved], next: dawn
-  * Frighten the wolves away with a trick   (roll: stat: INT, dc: 12)
-    goes well: You remember what your aunt told you about wolves: they hate the smell of burning hair and the sound of iron. You throw a whole armful of raw wool on the fire. A thick, yellow, horrible smoke rolls down the hill. Then you and Tora beat on every pot in the house.
-      The green eyes go out, one pair after another. Down by the stream the lamb is still crying, so it is still alive, and Rurik can walk down and get it. He comes back with tears running down his face. "That is the smoke," he says. "It is mostly the smoke."
-      -> effects: people: [id: rurik, bond: 18; id: tora, bond: 18], xp: 30, flags: [ho_cloud_saved], next: dawn
-    goes wrong: You throw a whole armful of raw wool on the fire to make a smoke that wolves hate. Then the wind turns. The smoke rolls straight into the hut, and the sheep go mad. They run in all directions, right over the wolves, who have never seen anything like it.
-      When it is over, you are lying on your back with hoof marks on your stomach. The wolves have fled. The lamb has come home by itself. "I had not thought of that," says Rurik, and gives you his hand.
-      -> effects: hp: -2, people: [id: rurik, bond: 16; id: tora, bond: 14], flags: [ho_cloud_saved], next: dawn
-  + extra choice: Give Tora a job, so that she is not only frightened   (same result as choice 2)
-    then: "Tora," you say, "I need somebody who can count. How many eyes are there?" She sticks her head out. "Ten," she says. "Twelve. That one is only a glow-worm." "Shout every time one of them moves."
-      "LEFT!" shouts Tora, and you throw a burning branch to the left. "TWO BY THE STONE!" The wolves have never met anything like it. While the two of you hold the wall, Rurik runs down and fetches the lamb. When he comes back, his daughter gives him a full report.
-  + extra choice: Walk straight out into the dark and howl back   (same result as choice 3)
-    then: You put your head back and howl. You do it badly, but you do it with your whole soul. It becomes dead silent. Then Rurik howls. His is not bad at all. It is so deep that your hair stands on end. And from the door comes a third one, small and shrill: "A-OOOOH!"
-      The green eyes look at each other. One can almost hear them think: that is a bigger pack than ours. One pair after another they go out. Down by the stream the lamb gives an answering howl. She will do that for the rest of her life.
-
-[step dawn] pic: p1_4, day: True
-It is getting light. The wolves are gone. Tora sleeps on a pile of wool, with her arms around the lamb and the spoon still in her hand. You and Rurik are sitting on the doorstep, black with smoke, and share the last of the ale.
-Then somebody comes up the path. It is a man with gold in his beard and a big smile that does not reach his eyes. "Ashmane!" he calls. "So this is where you hide!" Rurik gets to his feet so fast that the cup falls over.
-"My old captain," he says to you in a low voice. "Hrafnar."
-"We sail west in the summer," says Hrafnar. "Three ships. Silver, wine, traders who cannot fight. I need you in front, as in the old days." He looks around at the hut, the sheep and the sleeping child, and laughs. "Look at you! The man who took the gate at Dorestad! Do you smell of sheep because you like it?" He throws a purse of silver on the ground. "That is only for saying yes."
-Rurik looks at the purse. It is enough to feed Tora for three winters. His hand is shaking.
-  * Stand up beside him, and let him decide
-    then: You do not say anything. You only get up and stand close enough for your shoulders to touch. You feel him breathe in.
-      Then Rurik bends down, picks up the purse and puts it back in Hrafnar's hand. "I do smell of sheep," he says calmly. "I like it very much." Hrafnar stops smiling. He looks from the one of you to the other. "I see," he says. When he has gone, Rurik sits down heavily and leans his whole weight against you. "Thank you for not answering for me," he says.
-      -> effects: people: [id: rurik, bond: 24], flags: [ho_hrafnar_no; ho_rurik2_done], xp: 25
-  * Ask Hrafnar how many of his men from last time are alive   (roll: stat: CHA, dc: 12)
-    goes well: Hrafnar's smile becomes stiff. "Men die," he says. "How many?" you ask again. "Of the ones who stood in front?" He does not answer. Rurik answers. "One," he says. "I was the only one."
-      It becomes very quiet on the hill. Hrafnar picks up his purse, spits and goes back down the path. Rurik stands and looks after him until he is only a dot. "I have never counted," he says. "Not out loud." Then he takes your hand, right there, in the daylight, and holds it as if it might break.
-      -> effects: people: [id: rurik, bond: 26], flags: [ho_hrafnar_no; ho_rurik2_done], xp: 30
-    goes wrong: Hrafnar laughs at you. "Who is this? Your new shepherd dog?" He gives you a push with two fingers, and you fall over a sheep.
-      The next thing you see is Hrafnar flying. He flies quite far. He lands in the water trough, and Rurik stands over him with his fists closed. Then he sees that Tora has woken up and is looking at him. Slowly, he opens his hands again. "Go home, Hrafnar," he says. "I have breakfast to make."
-      -> effects: people: [id: rurik, bond: 22; id: tora, bond: 5], flags: [ho_hrafnar_no; ho_rurik2_done], hp: -1
-  * Say that three winters of food is a good offer, and that he should think about it
-    then: Rurik looks at you, surprised. Then he turns around and looks at Tora for a long time. "She would have food," he says slowly. "And no father." He kicks the purse, so that it rolls down the hill, and the silver jumps out among the sheep. "No."
-      Hrafnar crawls around on his hands and knees for a good while, picking up coins. "You were right to say it," says Rurik to you when he has left. "I had to hear it from somebody I trust, before I could hear how wrong it was."
-      -> effects: people: [id: rurik, bond: 16], flags: [ho_hrafnar_no; ho_rurik2_done], silver: 2, xp: 15
-  + extra choice: Offer Hrafnar a pair of mittens   (same result as choice 1)
-    then: "You must be cold, out at sea," you say in a friendly voice, and hold up a mitten with tiny sheep on it. "We have them in your size." Hrafnar looks at the mitten. He looks at Rurik, who took the gate at Dorestad. "Did YOU make that?" he says.
-      "Yes," says Rurik. He gets up. He is a head taller than his captain. "Do you want a pair or not?" Hrafnar picks up his silver and leaves. Halfway down the hill he turns around and comes back for the mittens.
-  + extra choice: Tell Rurik that you are afraid he will go   (same result as choice 2)
-    then: You say it to him, not to Hrafnar. It comes out smaller than you had meant it to. Rurik turns round. He looks at you, as if he had seen a light on in a house he thought was empty.
-      "Is there somebody who would notice it?" he says. "There are two," you say. "One of them has a spoon." He gives the purse back without even looking at his captain. "You heard it," says Rurik Ashmane. "I am busy."
 
 === END OF FILE hearth-scenes-3.txt

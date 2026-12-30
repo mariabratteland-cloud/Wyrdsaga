@@ -1,144 +1,111 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 8 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 8 of 43
 
 ======================================================================
-SCENE ho_child: The Eighth Chair
-label: It is time to talk about the child, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], needs: flags: [ho_want_child], not_flags: [ho_child_done], min_age: 18, start: mother, start_by: hero
-People: id: partner; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: child
+SCENE ho_winter: The Longest Night
+label: Winter has come. A storm is building up, k: adv, at: home, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_winter_done], min_age: 18, season: winter, start: storm
+People: id: partner; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: alvild, name: Alvild, gender: woman, age: 26, role: A neighbour from Birch Farm who lost her house in a fire.
 
-[step mother] pic: p1_1, fx: fire, day: False
-It is a {season} night when the pains begin. They begin in the middle of a quarrel about where the cradle is going to stand. "By the wall," you say. Then you have to hold on to the table. "By the wall is fine," says {partner.name}, quite white in the face.
-After that everything goes quickly, and also terribly slowly. Your aunt throws all the men out of the house. Oddveig comes, with her sleeves rolled up and a face that nobody argues with. She opens every knot and every lock in the house, so that nothing will hold the child back.
-The night goes on for ever. Outside you can hear {partner.name}, who is chopping wood. {partner.He} has been chopping wood since sunset. Then Oddveig's face changes. "It is lying the wrong way," she says to your aunt, in a low voice, but you hear it. She takes your face between her hard, old hands. "Listen to me," she says. "I have done this sixty times. But now you have to help me."
-  * Breathe, and trust Oddveig's hands   (roll: stat: CON, dc: 12)
-    goes well: You breathe when she says breathe. You wait when everything in you is screaming that you cannot wait. You feel the old hands turn something, slowly, slowly, like a key in a lock.
-      "Now," says Oddveig. And then there is a sound in the room that was not there before. It is small and hoarse and extremely angry. Outside, the axe has stopped. "Come in, you fool!" shouts your aunt, crying. "Come in and see!"
-      -> effects: people: [id: partner, bond: 20; id: oddveig, bond: 20], xp: 40, next: name
-    goes wrong: You breathe, but the pain is stronger than you are. You hear yourself shout. You hear Oddveig swear at Freyja, by name. Then everything goes far away, and somebody is holding your hand. It is {partner.name}. {partner.He} has pushed the door open, although Bergny was leaning against it.
-      "I am here," says {partner.he}. "Stay with me. Please." And you stay. A moment later somebody small screams louder than all of you together.
-      -> effects: hp: -4, people: [id: partner, bond: 26; id: oddveig, bond: 15], xp: 30, next: name
-  * Think of the voice from the mound, and ask it for help   (req: flags: [ho_hid_porridge])
-    then: Somebody is singing. You do not know the song, and nobody else seems to hear it. It comes from the corner, where it is dark. You remember what she said. Do not turn around. You do not turn around. A hand as cool as a stone in the shade is laid upon your forehead, and all the pain sinks away, as when the tide goes out.
-      "It has turned," says Oddveig, surprised. "By itself." The child is born before the song is over. On the edge of the bed lies a small, blue ribbon that nobody in the house has ever seen before.
-      -> effects: people: [id: partner, bond: 20], flags: [ho_hid_song], xp: 40, next: name
-  + extra choice: Swear at everybody who has ever said that this was beautiful   (same result as choice 1)
-    then: You begin with the goði, and go on with Freyja, Njal, and a woman you met at the market once. Oddveig nods. "Good," she says. "More. Breathe in between." You did not know that you knew so many words. Outside, the axe has stopped. "What did I do?" asks {partner.name} through the wall, frightened. You tell {partner.him}.
-      In the middle of a word that has never been said in this house before, Oddveig's hands turn something, like a key in a lock. And then there is another voice in the room, small, hoarse, and every bit as angry as yours. "That one has got your temper," says your aunt, crying.
-  + extra choice: Shout for {partner.name} to come in, whatever the custom says   (same result as choice 1)
-    then: "He cannot," says your aunt, "I mean, one does not," but {partner.name} is already standing there with wood chips in {partner.his} hair. {partner.He} must have been waiting right outside the door. {partner.He} sits down behind you, and holds you up with {partner.his} entire body.
-      "What shall I do?" {partner.he} asks. "THAT," you say. You breathe together. Oddveig works with closed eyes. And then there is a sound that was not there before, small, hoarse and furious. "In sixty births," says Oddveig, and dries her hands, "I have never let one of them in. Hm. Perhaps I should have."
+[step storm] pic: p1_1, fx: fire, day: False
+Winter has been hard on Alder Bay this year. The snow lies up to the edge of the roof. Tonight is the longest night of the year, and the storm is so strong that the house is groaning like a ship.
+You are sitting close together around the fire: you, {partner.name} and your aunt. The food is running out. There is one sack of barley left, half a cheese, and a ham that Bergny has hidden and thinks that nobody knows about.
+Then somebody knocks on the door. It is hardly a knock, more of a scratching. "Do not open," says your aunt. "Nobody is out in this weather. Nobody living."
+It scratches again, lower down. Then you hear a voice, almost gone in the wind. It is asking for shelter. You cannot hear if it is a man, a woman or something else. {partner.name} has got up, and has taken the axe from the wall. {partner.He} looks at you. It is your house now. It is your door.
+(extra)
+  1: flag: ho_with_rurik, text: Little Tora is safe at her grandmother's house tonight.
+  2: flag: ho_leif_home, text: Leif is asleep under the bench, with the goat as a pillow.
+  * Open the door
+    then: You lift the bar, and the storm throws the door open. Outside lies a woman, half covered with snow. She is holding something in her arms, under her cloak. It is a small bundle, and it is alive.
+      {partner.name} drops the axe. Together you drag her in and shut the door. Your aunt has already taken out the ham. "I was keeping it for an emergency," she says without looking at anybody. The woman's name is Alvild. Her house burned down two days ago, and she has walked here with the child on her breast.
+      -> effects: people: [id: partner, bond: 12; id: bergny, bond: 10], xp: 25, next: guest
+  * Ask who it is, and listen well before you open   (roll: stat: PER, dc: 12)
+    goes well: You put your ear against the door. "Who are you?" you shout. "Alvild," says the voice. "From Birch Farm. It has burned down. I have a child with me." And behind the voice you hear something no ghost can copy: a baby with the hiccups.
+      You throw the door open. You carry the woman in, and {partner.name} takes the child, and holds it inside {partner.his} shirt until it stops being blue. "How did you know that they were alive?" asks your aunt. "The dead do not have the hiccups," you say.
+      -> effects: people: [id: partner, bond: 14], xp: 30, next: guest
+    goes wrong: You put your ear against the door and listen. You hear wind. You hear a voice that says something about fire. It does not sound right. You stand there for a long time, and cannot decide.
+      Then {partner.name} pushes you aside and pulls the door open. A woman falls in over the doorstep, stiff with cold, with a baby in her arms. "One more minute," says {partner.name} in a low voice while {partner.he} rubs the woman's hands, "and it would have been too late." {partner.He} is not angry. But you will remember that minute.
+      -> effects: people: [id: partner, bond: 6], xp: 10, next: guest
+  * Put out the bowl of porridge first, as you promised   (req: flags: [ho_hid_porridge])
+    then: You suddenly remember what night it is. You take the last butter and put it in a bowl of porridge, and open the door just enough to set it down in the snow. Your aunt looks at you as if you had lost your mind.
+      The wind stops. It stops at once, as if somebody had closed a door. In the silence you can see a woman kneeling at the gate, with a baby in her arms. And you can see footprints, small and bare, that lead from her and all the way up to your doorstep, although nobody is standing there. Somebody has shown her the way. The bowl is already empty.
+      -> effects: people: [id: partner, bond: 12; id: bergny, bond: 8], flags: [ho_porridge_paid], xp: 35, next: guest
+  + extra choice: Tie a rope around your waist and go out to look   (same result as choice 1)
+    then: {partner.name} takes hold of the other end without asking. You bend your head and go. Three steps from the door you can no longer see the house. You feel your way forward with your hands, and then there is something under the snow that is not snow. It is a shoulder.
+      The rope pulls you home, all three of you: you, a woman, and a tiny bundle under her cloak that is still warm. "I never let go of the rope," {partner.name} says again and again, although it is you {partner.he} is holding on to. The woman's name is Alvild. Your aunt has taken out the hidden ham.
+  + extra choice: Call out: "If you are dead, you must wipe your feet!"   (same result as choice 1)
+    then: It becomes quiet outside. Then comes a sound that is half a sob and half a laugh. "I am not dead yet," says a woman's voice. "But I have no feeling in my feet." "That is not a ghost," says your aunt, who has already lifted the bar. "They have no sense of humour."
+      The storm throws her in over the doorstep, with a baby under her cloak. Her name is Alvild, and her house has burned down. Bergny takes the ham out of its hiding place and does not look at anybody. Alvild wipes her feet. It takes a long time before anyone understands why that makes the two of you cry.
 
-[step father] pic: p1_1, fx: fire, day: False
-It is a {season} night when {partner.name}'s pains begin. They begin in the middle of a quarrel about where the cradle is going to stand. "By the wall," you say. "By the window," says {partner.name}, and then {partner.he} takes hold of your arm so hard that you get marks from all five fingers.
-Your aunt throws you out. That is the custom. Oddveig comes, with her sleeves rolled up and a face that nobody argues with. "Go and chop some wood," she says to you and shuts the door.
-You chop wood. You chop all the wood you have. Then you start on the fence. The night goes on for ever, and every time you hear {partner.him} scream, you hit your own thumb. And then it becomes quiet in there. Completely quiet. That is much worse. Through the wall you hear Oddveig say to your aunt, in a low voice: "It is lying the wrong way."
-  * Go in, whatever the custom says   (roll: stat: WIS, dc: 12)
-    goes well: You put down the axe and walk in. "Out!" says your aunt. "No," you say, and sit down behind {partner.name}, and hold {partner.him} up with your whole body. {partner.He} is wet and cold and leans {partner.his} head back against your neck. "Good," {partner.he} whispers. "Stay."
-      You breathe together, all three of you, all four of you. Oddveig works with closed eyes. Then she says "Now," and then there is a sound in the room that was not there before. It is small and hoarse and extremely angry.
-      -> effects: people: [id: partner, bond: 26], xp: 40, next: name
-    goes wrong: You put down the axe and walk in. You see the blood, and then you see the floor, from very close. When you wake up, you are lying beside the bed, and {partner.name} is looking down at you.
-      "Did you die?" {partner.he} asks. "No," you say. "Good," {partner.he} says, "because I am doing all the work here." And then {partner.he} takes your hand and squeezes it, and screams, and then somebody else is screaming too, somebody very small.
-      -> effects: hp: -1, people: [id: partner, bond: 22], xp: 30, next: name
-  * Shout through the wall, so that {partner.he} can hear you
-    then: You put your mouth against the wall. "I am here!" you shout. "It can stand by the window!" There is a small pause. "WHAT?" shouts {partner.name}. "THE CRADLE! IT CAN STAND BY THE WINDOW!" And then you hear something you had not expected. {partner.He} is laughing. In the middle of everything, {partner.he} is laughing.
-      "Do that again," you hear Oddveig say. "That turned it." So you stand there in the dark, shouting everything stupid you can think of through a wall, until a tiny, furious voice answers you.
-      -> effects: people: [id: partner, bond: 28], xp: 40, next: name
-  + extra choice: Sing through the wall, the song that you danced to at your wedding   (same result as choice 2)
-    then: You do not sing especially well, and your voice breaks in the first verse. But on the other side of the wall it changes. You hear {partner.name} breathe along with it. In, and out. In, and out. In the third verse {partner.he} is humming.
-      "Do not stop!" shouts Oddveig. You are not going to stop. You sing it eleven times. The neighbours come out on their doorsteps, and one of them begins to sing too, and then another. When the small, angry voice finally joins in, the whole road is singing. Your aunt opens the door with tears running down her face. "Come in," she says. "And that is enough now."
-  + extra choice: Climb up on the roof, and look down through the smoke hole   (same result as choice 2)
-    then: "What are you doing up there?" says your aunt. "I am not inside," you say. It is true. According to the custom nobody has said anything about roofs. {partner.name} is lying there and looks straight up at you. "You look like the goat," {partner.he} pants. "I know," you say. "I am here."
-      {partner.He} laughs, and then {partner.he} screams, and then {partner.he} laughs again. "That turned it," says Oddveig. You reach your arm down as far as it will go. {partner.name} stretches up and gets hold of two of your fingers. That is how you stay until a tiny, furious voice wants to know what is going on.
-
-[step foster] pic: p1_1
-There are many ways for a child to come to a house. In Alder Bay it is an old custom to foster: to take a child into your home and raise it as your own. A foster child belongs to you before the law and the gods, once it has sat upon your knee in front of witnesses.
-One morning a messenger comes from Birch Farm. It is about Alvild, the woman from the storm. She got a fever, and it took her in three days. On the last day she said only one thing, again and again. She said the names of the two of you.
-The messenger opens his cloak. There is the child, the one with the hiccups. It has grown. It looks at you with big, serious eyes, and then at {partner.name}, and then it stretches out its arms, as if it had been waiting a long time and thought that you were rather late.
-"There is an uncle too," says the messenger uneasily. "He says that he will take it, if there is silver in it."
-  * Take the child in your arms, and say that it is home
-    then: You do not think. You reach out your arms, and there it is, warm and heavy, with a fist in your hair. {partner.name} puts {partner.his} arms around you both. None of you can say anything.
-      "Tell the uncle," says your aunt to the messenger, and she has picked up the frying pan, "that he is very welcome to come here and discuss the matter with me." He never comes.
-      -> effects: people: [id: partner, bond: 26; id: bergny, bond: 15], xp: 40, next: name
-  * Ask for the law's word, so that nobody can take the child away later   (roll: stat: INT, dc: 12)
-    goes well: You send for the goði and six witnesses, before the messenger has finished his ale. The uncle comes too, with a red nose and an open purse. You ask him, in front of everybody, what the child is called. He does not know. You ask him what it likes to eat. "Ale?" he says.
-      It becomes so quiet that he starts to back towards the door. Then you sit down on the chair in the middle of the room, and {partner.name} puts the child on your knee. "Ours," you both say. Six witnesses nod.
-      -> effects: people: [id: partner, bond: 24], renown: 1, xp: 45, next: name
-    goes wrong: You send for the goði and the witnesses, and the uncle comes too. He is good with words. He talks about blood and family for a long time, and you see a few of them begin to nod.
-      Then the child gets the hiccups. {partner.name} starts to hum, without thinking, the same song as on the night of the storm. The child stops at once and puts its head on {partner.his} shoulder. The goði looks at the uncle, and then he looks at the two of you. "I think that the matter has decided itself," he says.
-      -> effects: people: [id: partner, bond: 24], xp: 30, next: name
-  + extra choice: Say to the child: "Sorry that we are late"   (same result as choice 1)
-    then: The child looks at you with its serious eyes. Then it hiccups. {partner.name} lets out a sound, and has to sit down on the doorstep. "It is the same hiccups," {partner.he} says. "It is really you." You take the little one in one arm and {partner.name} in the other. Nobody says anything sensible for a long while.
-      "And the uncle?" asks the messenger. "He can come here," says your aunt. She has got the frying pan in her hand, although nobody saw her fetch it. "I will give him his silver." The messenger looks at the pan. "I will tell him," he says, "that it is a long way."
-  + extra choice: Say that you will tell the child about Alvild, every year on this day   (same result as choice 1)
-    then: "She walked through the storm for two days," you say to the little one, who is listening. "She carried you here. She only had to carry you once more, and then she sent you with this kind man." The messenger looks away, and rubs his eyes with his cloak.
-      {partner.name} puts {partner.his} arms around you both. "We must light a candle in the window," {partner.he} says. "So that she can see that you got here." Your aunt has already lit it. As for the uncle, nobody ever hears from him again. He is said to have heard something about a frying pan.
-
-[step name] pic: p1_1
-It is morning. The house is full of light and of people who are trying to be quiet. The child is lying in your arms, looking at the ceiling as if it wanted to know who had made it.
-Now it must have a name. The custom is this: you take the child upon your knee, sprinkle a little water on its forehead, and say the name aloud, so that everybody can hear it. From that moment on it is a person with a family, and nobody can take that away.
-{partner.name} is sitting close beside you with dark rings under {partner.his} eyes, and has never looked happier. "You say it," {partner.he} says. "I shall only start to cry."
-Your aunt is standing with the bowl of water. She has talked about names for weeks. There was Asa, her father's sister, who took in nine children in this very house. There was Eirik, the shipbuilder's son, whom people still miss. And there was Signy, whose laugh could be heard all across the fjord. Now she does not say a word. Her hands are shaking so much that it is spilling. Everybody looks at you.
-  * "Your name is Asa." A girl, named after the woman who opened her door to nine children
-    then: You dip your fingers in the water. "Asa," you say. The child sneezes. Everybody laughs, and then half of them start to cry instead.
-      "Asa," says your aunt, and tries it out, like the first spoon of a new soup. "Asa. Asa! Put on your shoes! Asa, come in and eat!" She nods, with tears running down her cheeks. "Yes," she says. "That one can be shouted across a field."
-      -> effects: child: name: Asa, gender: girl, people: [id: partner, bond: 12; id: bergny, bond: 20], xp: 20, next: after
-  * "Your name is Eirik." A boy, named a strong old name, and one that was missed
-    then: You dip your fingers in the water. "Eirik," you say. The child sneezes. Everybody laughs, and then half of them start to cry instead.
-      "Eirik," says your aunt, and tries it out, like the first spoon of a new soup. "Eirik. Eirik! Put on your shoes! Eirik, come in and eat!" She nods, with tears running down her cheeks. "Yes," she says. "That one can be shouted across a field."
-      -> effects: child: name: Eirik, gender: boy, people: [id: partner, bond: 12; id: bergny, bond: 20], xp: 20, next: after
-  * "Your name is Signy." A girl, named after somebody who laughed like a goose
-    then: You dip your fingers in the water. "Signy," you say. The child sneezes. Everybody laughs, and then half of them start to cry instead.
-      "Signy," says your aunt, and tries it out, like the first spoon of a new soup. "Signy. Signy! Put on your shoes! Signy, come in and eat!" She nods, with tears running down her cheeks. "Yes," she says. "That one can be shouted across a field."
-      -> effects: child: name: Signy, gender: girl, people: [id: partner, bond: 12; id: bergny, bond: 20], xp: 20, next: after
-  + extra choice: "Your name is Ragna." A girl, with a strong name that is only her own   (same result as choice 1, but with: child: name: Ragna, gender: girl)
-    then: You dip your fingers in the water. "Ragna," you say. "There is nobody that you have to be like. You are the first one." The child sneezes. Everybody laughs, and then half of them start to cry instead.
-      "Ragna," says your aunt, and tries it out, like the first spoon of a new soup. "Ragna. Ragna! Put on your shoes! Ragna, come in and eat!" She nods, with tears running down her cheeks. "Yes," she says. "That one can be shouted across a field."
-  + extra choice: "Your name is Toke." A boy, with a merry name that is only his own   (same result as choice 2, but with: child: name: Toke, gender: boy)
-    then: You dip your fingers in the water. "Toke," you say. "There is nobody that you have to be like. You are the first one." The child sneezes. Everybody laughs, and then half of them start to cry instead.
-      "Toke," says your aunt, and tries it out, like the first spoon of a new soup. "Toke. Toke! Put on your shoes! Toke, come down from there!" She nods, with tears running down her cheeks. "Yes," she says. "That is the kind of name that gets up on roofs."
-
-[step after] pic: p1_1, fx: fire, day: False
-That evening the house is quiet again. But it is another kind of quiet. It is the sort that has somebody asleep in it.
-You are sitting at the big table. {partner.name} has fallen asleep with {partner.his} cheek on the wood. {child.name} is lying in the cradle, and making small sounds. Your aunt comes in from the woodshed. She is dragging something behind her, and will not let anybody help her.
-It is a chair. It is very small. It is made of oak, and somebody has carved a goat on the back of it. "I made it the winter you came to me," says Bergny. "You were so small. Then you grew, and I put it away. I thought that it would never be used again." She sets it down at the table, between the big ones. She takes a step back and looks at it. She moves it a finger's width to the left.
-"There," she says.
+[step guest] pic: p1_1, fx: fire, day: False
+Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. The baby gives a small hiccup, and then another. {partner.name} is singing something, very softly. You did not know that {partner.he} could sing.
+"You two ought to have one," says Alvild. She smiles, and then she looks a little frightened. "I am sorry. That was not my business."
+Nobody says anything. Your aunt becomes extremely busy with a kettle. {partner.name} looks up from the child, and meets your eyes across the fire. It is not a question that anybody has said out loud before.
+Later, when the others are asleep, {partner.name} lies awake beside you. "I have been thinking about it," {partner.he} whispers. "About a child in this house. I do not know if you have. You can say no. You can say later. I just want to know what you are thinking."
 (alt)
   1:
-    flag: ho_toste_child
-    text: That evening the house is quiet again. But it is another kind of quiet. It is the sort that has somebody asleep in it.
-      Toste has not put {child.name} down since this morning. He walks back and forth across the floor and shows {child.him} everything: the fire, the table, the beam that one must watch out for. Now he has stopped. He is standing by the window hatch with the child against his shoulder, and he is quite still.
-      "I have sung for kings," he says without turning around. "I have been given gold rings and a horse. I have never owned anything I could not leave behind in the morning." His voice breaks a little. "And now I have been given this. {child.He} has got your eyes. And look." He turns {child.name} carefully towards the light. "It is my nose. The way it was before somebody broke it. I had forgotten what it looked like."
-      Your aunt comes in from the woodshed, dragging a very small chair made of oak. There is a goat carved on the back of it. "I made it the winter you came to me," she tells you. She sets it down at the table, between the big ones. "There," she says. "Eight."
+    flag: ho_expecting
+    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. {partner.name} is holding it very carefully, and moving {partner.his} lips. {partner.He} is counting its fingers.
+      "You are practising," says Alvild. She looks at {partner.name}, and then at you, and then a smile spreads over her tired face. "Oh," she says. "You two are having one."
+      "Before you know it," says your aunt before anybody else has time to answer. "I have already told everybody."
+      Later, when the others are asleep, {partner.name} lies awake beside you. "That one was so small," {partner.he} whispers. "I was afraid of breaking it. How does one dare?"
     choices:
       1:
-        t: Put your arms around them both
-        k: do
-        win:
-          text: You put your arms around them from behind, and there you stand, all three of you, swaying a little, although there is no music. Toste leans his head back against yours. "I am not going to walk on," he says, so low that only you and {child.name} can hear it.
-            Then something walks across the roof. There is a long, slow, tearing sound. "No," says Bergny. She takes the frying pan down from the wall. "Not tonight." And from Toste's shoulder, for the very first time, you hear {child.name} laugh. Toste looks as if somebody has given him the moon.
-          effects: people: [id: partner, bond: 30; id: bergny, bond: 20], flags: [ho_family; ho_child_done], xp: 40
-      2:
-        t: Ask him to sing something for the child
+        t: Say that you are afraid too
         k: talk
         win:
-          text: He sings it, very softly, with his lips against the child's hair. It is about a light in a window, and about a traveller who always walks past it. But there is a new verse at the end. In that one somebody opens the door from the inside, and says: "There you are. The food is getting cold."
-            Bergny stands with her back to you and does something with the kettle for a very long time. When the song is over, {child.name} is asleep. So is Toste, standing up. You lead them both to bed.
-          effects: people: [id: partner, bond: 30; id: bergny, bond: 15], flags: [ho_family; ho_child_done], xp: 40
-(extra)
-  1: flag: ho_with_rurik, text: Tora has fallen asleep beside the cradle. She has promised to guard it.
-  2: flag: ho_leif_home, text: Leif is standing by the cradle. He has stacked the firewood twice today, out of pure excitement.
-  * Take your aunt's hand
-    then: You take her hand. It is rough and warm, and it smells of soup. "Eight," you say. "Eight," she says. "And I am not going to die, by the way. I have changed my mind. I have too much to do."
-      Then something walks across the roof. You all look up, even {partner.name}, who has woken up. There is a long, slow, tearing sound. "No," says Bergny. She takes the frying pan down from the wall. "Not tonight." And from the cradle, for the very first time, you hear {child.name} laugh.
-      -> effects: people: [id: bergny, bond: 25; id: partner, bond: 10], flags: [ho_family; ho_child_done], xp: 40
-  * Lift {child.name} out of the cradle, and show {child.him} the whole room
-    then: You carry {child.him} around, slowly. "This is the fire," you whisper. "You must not touch it. This is the table. We nearly lost it one morning, because of a goat. This is your chair. This is the door, and it opens for everybody." {child.name} looks at it all, very seriously.
-      At last you stop in front of {partner.name}, who is snoring with {partner.his} mouth open. "And this," you say, "is the best thing we have." {partner.name} opens one eye. "I heard that," {partner.he} says.
-      -> effects: people: [id: partner, bond: 25; id: bergny, bond: 10], flags: [ho_family; ho_child_done], xp: 40
-  + extra choice: Thank your aunt for the chair she made for you once   (same result as choice 1)
-    then: "I sat in that," you say. You remember it suddenly, the goat against your back, and how your feet did not reach the floor. "For three weeks you sat in it and did not say a word," says Bergny. "And then you said: 'More.' It was the best word I had ever heard."
-      You put your arms around her. She is smaller than she used to be, or perhaps it is only you. Then something walks across the roof, slowly, and there is a long, tearing sound. "Not tonight," says your aunt into your shoulder. And from the cradle you hear {child.name} laugh for the very first time.
-  + extra choice: Hold a serious talk with {child.name} about the rules of this house   (same result as choice 2)
-    then: "Rule one," you whisper into the cradle. "The frying pan is always right. Rule two. The goat is on the roof. Nobody knows why. Rule three. {partner.name} snores, and we love {partner.him} anyway." {child.name} looks at you with one eye and makes a bubble.
-      "I do not snore," says {partner.name} from the table without lifting {partner.his} head. "Rule four," you say. "Everybody is allowed to come in." Your aunt blows her nose. She has moved the little chair again. It has never stood so straight.
+          text: You lie there side by side, and take turns to say what you are afraid of. The list is long. It gets smaller when you say it out loud.
+            "We have your aunt, at least," says {partner.name}. "I HEARD THAT," says your aunt from the other side of the wall. Outside it has begun to drip from the roof. The winter has turned.
+          effects: people: [id: partner, bond: 18], flags: [ho_want_child; ho_winter_done], xp: 20
+      2:
+        t: Put {partner.his} hand in yours, and say that you will learn it together
+        k: do
+        win:
+          text: {partner.He} squeezes your hand hard. "Together," says {partner.name}. It is quiet for a while. "Can the goat be allowed to help?" {partner.he} asks. "No," you say.
+            You can feel in the dark that {partner.he} is smiling. The storm is moving away, and when you wake up, there is water dripping from the roof, and the first bird is singing.
+          effects: people: [id: partner, bond: 20], flags: [ho_want_child; ho_winter_done], xp: 20
+  2:
+    flag: ho_toste_yes
+    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in Toste's arms. He is singing to it. He has sung the same verse eleven times, because the child has the hiccups, and laughs at the end of it every time.
+      "He has done this before," says Alvild.
+      "Never," says Toste. He does not take his eyes off the little face. "I am only making it up as I go along."
+      Later, when the others are asleep, he lies awake beside you. You can hear it by his breathing. "She held on to my finger," he whispers at last. "With her whole hand. It only reached halfway around." He is quiet for a while. "I have thought that I ought to stop talking about it. You must be tired of hearing it. We have the cradle, and we have time." He turns towards you in the dark. "But I still want it. Do you?"
+    choices:
+      1:
+        t: Say yes, and put your arms around him
+        k: talk
+        win:
+          text: "Yes," you say. You feel his whole body let go of something, and he puts his arms around you. For a long time neither of you says anything. Then the baby makes a little noise on the other side of the wall, and you both lift your heads to listen until it is quiet again.
+            "We need more chairs," he whispers. "We still have seven," you say. "Seven BIG ones!" says your aunt from the other side of the wall. "And go to sleep!"
+          effects: people: [id: partner, bond: 22], xp: 20, flags: [ho_winter_done]
+      2:
+        t: Tell him that he will be a wonderful father
+        k: talk
+        win:
+          text: He does not answer. You think that he has fallen asleep, until you feel that your shoulder is wet. "Nobody has ever said that about me," he says at last. "They say that I sing well. They say that I ought to eat more."
+            He puts his hand on your stomach, very lightly, as if he was knocking on a door. "I will learn all of it," he says. "I will learn the thing with the braids, too." Outside it has begun to drip from the roof. The winter has turned.
+          effects: people: [id: partner, bond: 25], xp: 20, flags: [ho_winter_done]
+  3:
+    kids: 1
+    text: Alvild sleeps for a day and a night. When she wakes up, she sits by the fire and looks at her child, who is lying in {partner.name}'s arms. The baby gives a small hiccup, and then another. {partner.name} is singing something, very softly. You did not know that {partner.he} could sing.
+      "It is a good house for children, this one," says Alvild. "You two ought to have one more." She smiles, and then she looks a little frightened. "I am sorry. That was not my business."
+      Nobody says anything. Your aunt becomes extremely busy with a kettle. {partner.name} looks up from the child, and meets your eyes across the fire. It is not a question that anybody has said out loud before.
+      Later, when the others are asleep, {partner.name} lies awake beside you. "I have been thinking about it," {partner.he} whispers. "About one more child in this house. I do not know if you have. You can say no. You can say later. I just want to know what you are thinking."
+  * Say: "I want it too"
+    then: It is quiet for a moment. Then you feel that {partner.he} is shaking, and you think that something is wrong, until you understand that {partner.name} is laughing, silently, with {partner.his} whole body, so as not to wake the others.
+      "We need more chairs," {partner.he} whispers. "We still have seven," you say. "Seven BIG ones!" shouts your aunt from the other side of the wall. "And go to sleep!"
+      -> effects: flags: [ho_want_child; ho_winter_done], people: [id: partner, bond: 20], xp: 20
+  * Say that you want it, but that you are afraid
+    then: "So am I," says {partner.name} at once. "I am so afraid that I have a stomach ache." You lie there, side by side, and take turns to say what you are afraid of. The list is long. It gets smaller when you say it out loud.
+      "Shall we do it anyway?" asks {partner.name} at last. You find {partner.his} hand under the blanket. Outside it has begun to drip from the roof. The winter has turned.
+      -> effects: flags: [ho_want_child; ho_winter_done], people: [id: partner, bond: 22], xp: 20
+  * Say that you do not want children now
+    then: {partner.name} is quiet for a while. "Thank you for saying it," {partner.he} says. "I would rather have you and no child, than a child and you being unhappy." {partner.He} pulls the blanket up around your ears. "We have the goat," {partner.he} adds.
+      You lie there and listen to the storm, which is moving away. The house is not empty. It creaks and breathes and snores, and it smells of ham. If you change your mind one day, you know that you can say it.
+      -> effects: flags: [ho_later_child; ho_winter_done], xp: 20
+  + extra choice: Say: "Yes. I want one with you. Tomorrow, if it can be arranged"   (same result as choice 1)
+    then: There is a silence in the dark. "Tomorrow is a Thursday," says {partner.name}, and you can hear the smile. "One gets married on Thursdays. For children there are no rules, as far as I know."
+      "Then there is nothing to wait for," you say. "Alvild and your aunt are on the other side of that wall," whispers {partner.name}. "And the baby." "AND THE GOAT," says your aunt. "And I know where there is a very small chair, so you had better mean it." You lie there with your hands over your mouths and laugh until your stomachs hurt.
+  + extra choice: Ask {partner.him} what {partner.he} wants, before you answer   (same result as choice 3)
+    then: {partner.name} is quiet for a while. "I do not quite know," {partner.he} says. "When I held that little one, I wanted ten. Now that she has started to scream, I think that I want a goat." You both listen. She screams very well.
+      "Then we shall not decide it tonight," you say. You feel {partner.him} breathe out, long and slowly. "I was so afraid that you would be sad," says {partner.name}. "I was afraid that YOU would," you say. You fall asleep with your foreheads against each other. If one of you begins to long for it, you know now that it can be said.
 
 === END OF FILE hearth-scenes-8.txt

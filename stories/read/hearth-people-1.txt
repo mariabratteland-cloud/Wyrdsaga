@@ -21,10 +21,10 @@ greet:
     needs: flags: [q_barrel], not_flags: [ho_barrel_done]
   3:
     text: Yusuf lights up when he sees you. "The house's friend!" he calls. "Eight barrels! I have counted them three times today, purely for pleasure."
-    needs: flags: [ho_barrel_done]
+    needs: flags: [ho_barrel_done], not_flags: [ho_bad_cover_ubbe; ho_bad_staves]
   4:
     text: The hall is full tonight, and Yusuf is everywhere at once. He puts a cup in front of you before you have sat down. "Talk quickly," he says. "I have forty thirsty people and only two hands."
-    needs: part: evening, flags: [ho_barrel_done]
+    needs: part: evening, flags: [ho_barrel_done], not_flags: [ho_bad_cover_ubbe; ho_bad_staves]
 more: Yusuf fills a cup for the next guest without spilling a drop. "Was there anything else?"
 topics:
   1:
@@ -54,7 +54,7 @@ topics:
     t: Eat for free, as he promised
     text: "Sit, sit!" says Yusuf. He gives you the corner seat by the fire and the biggest bowl. When you try to pay, he looks at the silver as if you had put a frog on the table.
     repeat: True
-    needs: flags: [ho_barrel_done]
+    needs: flags: [ho_barrel_done], not_flags: [ho_bad_cover_ubbe; ho_bad_staves]
     effects: hp: 5
   5:
     id: yu5

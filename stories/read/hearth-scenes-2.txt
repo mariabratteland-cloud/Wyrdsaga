@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 2 of 40
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 2 of 43
 
 ======================================================================
 SCENE ho_ylva2: What She Builds at Night
@@ -10,25 +10,25 @@ The sun has almost gone down. Ylva pulls you in behind the boathouse and holds a
 You say yes. She leads you along the shore, under some low branches and into a small cave where the sea comes in. She lights a lamp.
 There is a ship in there. It is not big, perhaps the length of six men, but you have never seen one like it. It is slim and light, and every plank fits so well that you cannot get a fingernail between them. "I have built on her for three years," says Ylva. "Every night, when Father sleeps. She is not made for carrying dried fish along the coast. She is made to go out there." She points at the dark opening, where the open sea begins.
 Then she bites her lip. "I have never dared to try her. You need two people. And if Father finds out, he will burn her." Outside, a grey wall of fog is slowly coming in from the sea. She has not seen it yet.
-  * Say yes, and warn her about the fog   (roll: stat: PER, dc: 12)
+  * Say yes, and warn her about the fog   (roll: stat: PER, dc: 12, mark: 1, th: people)
     goes well: You point at the fog. Ylva swears, softly and for a long time. Then she thinks. "One trip around the seal rock," she says. "If we keep the sound of the waves on our left side all the time, we can find the way home without seeing anything."
       You push the ship out together. She slides into the water without a sound, like something that has been waiting for it. Ylva has both hands on the steering oar. She is crying and laughing at the same time, and does not seem to know about either.
       -> effects: people: [id: ylva, bond: 14], flags: [ho_fog_ready], xp: 20, next: fog
     goes wrong: You point at the fog, but you think that it is much further away than it is. "We have time," you say. "Now or never!" says Ylva. You push the ship out and jump on board. The ship slides into the water without a sound, like something that has been waiting for it.
       Ylva has both hands on the steering oar. She is laughing out loud. You are laughing too, right until you look back and see that the land is gone. Everything is grey.
       -> effects: people: [id: ylva, bond: 12], next: fog
-  * Take an oar and jump on board at once
+  * Take an oar and jump on board at once   (mark: 0)
     then: You do not ask anything. You take an oar, throw it on board and jump after it. Ylva stares at you. "Just like that?" she says. "Just like that," you say.
       The ship slides into the water without a sound, and with every pull of the oars it goes faster than any boat you have ever sat in. Ylva screams with joy. The scream comes back to you from all sides, soft and strange. Then you both notice that you cannot see the land any more. Everything is grey.
       -> effects: people: [id: ylva, bond: 18], xp: 10, next: fog
-  * Ask her why her father would burn it
+  * Ask her why her father would burn it   (mark: 1, th: people)
     then: Ylva puts her hand on the ship as if it was a horse. "Because of my brother," she says. "Eirik went out in a boat that was not finished. I was seventeen. I helped him push it out." She has clearly never said that last part to anybody. "Father thinks that he built it badly. He did not. We took it before he was done."
       She wipes her nose with her sleeve. "This one is done," she says. "Will you come?" You push the ship out together, and neither of you looks at the sky. When you have rounded the first rock, everything is grey.
       -> effects: people: [id: ylva, bond: 20], facts: [torgrim_son; ylva_secret], xp: 15, next: fog
-  + extra choice: Walk around the ship and tell her what you see   (same result as choice 2)
+  + extra choice: Walk around the ship and tell her what you see   (same result as choice 2, mark: 1)
     then: You take your time. You run your hand along the planks, one by one. "This one was difficult," you say, and stop where the wood turns. Ylva nods, without a word. "And here you were angry." "That was the day Father threw out my drawings," she says.
       When you have gone all the way round, she is standing there with wet eyes. "Nobody has ever seen her before," she says. "I did not know that it would feel like this." She throws you an oar. "Come. Now, before I begin to think." Neither of you looks at the sky. When you have rounded the first rock, everything is grey.
-  + extra choice: Ask what she is called, the ship   (same result as choice 2)
+  + extra choice: Ask what she is called, the ship   (same result as choice 2, mark: 0)
     then: Ylva opens her mouth and closes it. "She has no name," she says. "I have been calling her 'you'. As in: hold still, you." You think that it is a good name. "The You," you say. "All aboard the You."
       She laughs so much that she nearly drops the lamp, and then you push the You out into the water together. She goes faster than any boat you have ever sat in. You are both laughing. Then you notice that you cannot see the land any more.
 
@@ -36,28 +36,33 @@ Then she bites her lip. "I have never dared to try her. You need two people. And
 The fog is so thick that you can hardly see Ylva at the other end of the ship. There is no wind. The water drips from the sail. Somewhere close by, waves are breaking on rocks, but the sound seems to come from every side.
 "Do not row," she whispers. "Listen." You both listen. Something scrapes along the bottom of the ship, slowly, from one end to the other. It is only a rock, but Ylva has turned quite white. "This was how it was," she says. "That night. He called to me from out there, and I called back, and then he did not call any more."
 She is holding the steering oar so hard that her fingers have locked. The ship is turning around by itself. If nobody does anything, the sea will put you on the rocks. She looks at you, and for the first time since you met her, she does not have a plan.
-  * Follow the sound of the waves home, as you agreed   (req: flags: [ho_fog_ready])
+  * Follow the sound of the waves home, as you agreed   (req: flags: [ho_fog_ready], mark: 1, th: word)
     then: You remind her of the plan, quite calmly, as if you were talking about bread. Waves on the left side. You row, she steers. You count the strokes out loud, and after a while she is counting too.
       Then the bottom scrapes softly against sand, and you are standing in the cave again with water in your shoes. Ylva does not let go of the oar at once. When she does, she takes your face in both hands and puts her forehead against yours. "We came back," she says. "She came back. We came back."
       -> effects: people: [id: ylva, bond: 22], flags: [ho_ylva_sailed; ho_ylva2_done], xp: 30
-  * Sing, so that you can hear the echo from the cliffs   (roll: stat: CHA, dc: 12)
+  * Sing, so that you can hear the echo from the cliffs   (roll: stat: CHA, dc: 12, mark: 1, th: home)
     goes well: You start to sing the only song you can remember, which is about a cow. You sing it in every direction. On one side the sound just disappears. On the other side the cow comes back to you, faint and hollow. That is the cliff. That is home.
       Ylva begins to laugh, and then she sings with you, loud and terribly out of tune. When you glide into the cave, you have reached the ninth verse. "If I ever get lost out there," she says quietly, "it has to be with you." Then she turns as red as the lamp.
       -> effects: people: [id: ylva, bond: 24], flags: [ho_ylva_sailed; ho_ylva2_done], xp: 30
     goes wrong: You start to sing. The fog eats every sound. But somewhere, far to the right, a deep and very angry voice answers. "WHO IS THAT?" It is Torgrim. He is standing on the point with a torch, and you can see it as a small yellow spot.
       You row towards the light and find the cave just in time, before he comes down to the beach. You lie flat on the bottom of the ship, side by side, without breathing, while his steps go past outside. Ylva has taken your hand. When the steps are gone, she forgets to let go of it.
       -> effects: people: [id: ylva, bond: 20; id: torgrim, bond: -3], flags: [ho_ylva_sailed; ho_ylva2_done], xp: 20
-  * Take the oar out of her hands and hold them until they are warm   (roll: stat: WIS, dc: 12)
+  * Take the oar out of her hands and hold them until they are warm   (roll: stat: WIS, dc: 12, mark: 2, th: people)
     goes well: The ship can wait for ten breaths. You climb over to her, loosen her fingers from the oar, one at a time, and hold them between your own. "He called you because he was glad that you were there," you say. She puts her head against your neck and cries for her brother. She has never dared to do that where somebody could see it.
       A little wind comes up while you are sitting there. The fog opens like a curtain, and the moon shines on the water all the way home. Ylva wipes her face and takes the oar again. "Hold on," she says, in her own voice. "Now I shall show you how fast she can go."
-      -> effects: people: [id: ylva, bond: 26], flags: [ho_ylva_sailed; ho_ylva_eirik; ho_ylva2_done], xp: 25
+      -> effects: people: [id: ylva, bond: 26], flags: [ho_ylva_sailed; ho_ylva_eirik; ho_ylva2_done; ho_good_cold_hands], xp: 25
     goes wrong: You climb over to her and hold her hands. You have just begun to say something wise when the ship hits a rock. Both of you fall over. Water comes in through a small crack, and suddenly nobody has time to be sad.
       You empty the ship with your shoes while Ylva steers, swears and gives orders, and the more she swears, the more she becomes herself. You reach the cave with water up to your knees. "One crack!" she says happily. "Only one! Did you see how she took it?" Then she kisses you on the cheek, and it surprises her more than it surprises you.
-      -> effects: people: [id: ylva, bond: 22], hp: -1, flags: [ho_ylva_sailed; ho_ylva2_done], xp: 15
-  + extra choice: Bang the bailer against the hull, and listen to the answer   (same result as choice 2)
+      -> effects: people: [id: ylva, bond: 22], hp: -1, flags: [ho_ylva_sailed; ho_ylva2_done; ho_good_cold_hands], xp: 15
+  * Cut the fishing net loose and leave it for the tide   (bad: 1, mark: -1, th: home)
+    then: A line of little wooden floats comes out of the fog. It runs across the narrow way between two rocks. You could push the floats under the keel and free them one at a time. Instead you let the ship drift along the floats until you reach a post.
+      You cut the rope at the post and the whole net swings away. You row through the gap. A little further on you hear the loose end tearing on the rocks.
+      Ylva takes the steering oar again. Back in the cave she pulls a float off the blade. "I know the cut on this. Two houses fish with that net."
+      -> effects: flags: [ho_ylva_sailed; ho_ylva2_done; ho_bad_drift_net], log: You cut a shared fishing net to get Ylva's ship home through the fog., people: [id: ylva, bond: 6], xp: 10, qend: ho_ylva2_done
+  + extra choice: Bang the bailer against the hull, and listen to the answer   (same result as choice 2, mark: 1)
     then: Clang. You count. One, two, and there the sound comes back from the left. That is the cliff. Clang. To the right nothing comes back at all, and that is the open sea. Ylva lifts her head. You can see her starting to think again.
       "More," she says. "Once more. THERE!" She turns the oar by herself. You clang your way home, rock by rock, like two very lost cowbells. When the bottom scrapes against sand, she lets go, and hugs you so hard that you drop the bailer on your foot.
-  + extra choice: Say that you have no plan either, but that you are not leaving   (same result as choice 3)
+  + extra choice: Say that you have no plan either, but that you are not leaving   (same result as choice 3, mark: 1)
     then: "I do not know what to do," you say. "But I am here, and I am staying here, and I am answering." Ylva looks at you. Something that has been clenched in her since that night lets go. "Then call," she whispers. "And I will answer."
       You sit at each end of the ship and call each other's names into the grey. Every time, somebody answers. After a while the wind comes, and the fog opens like a curtain, and she takes the oar. "That was the thing I needed to hear," says Ylva. "He never got to hear it."
 
@@ -71,22 +76,22 @@ Ylva is sitting at the end of the pier with her feet in the water. She does not 
 "His name is Sigvat," she says. "He owns eleven ships. He came this morning, looked at our work, looked at my teeth, and asked Father what he wanted for me." She pushes the ring with one finger, as if it was a dead fish. "Father has not said yes. But he has not said no either. He says that Sigvat's ships stay close to the shore, and that I would be safe there."
 She picks up the ring and weighs it in her hand. "I would have a big house and a seat by the fire, and never tar on my face again. I have until sunrise to answer." Now she looks at you. Her eyes are red, but her voice is steady.
 "I am not going to ask you to save me. I can say no by myself. I only want to know one thing before I do it. Is there a reason to stay in Alder Bay that is not a ship?"
-  * Say: "Yes. Me."
+  * Say: "Yes. Me."   (mark: 0)
     then: It is only two words, but they seem to use up all the air on the pier. Ylva looks at you with her mouth a little open. Then she stands up, takes the gold ring, and throws it as far as she can.
       It flashes once in the sunlight and falls into the sea. "Oh no," she says. "That was worth forty cows." Then she begins to laugh, and she is still laughing when she takes hold of your shirt with both hands and kisses you. She tastes of salt and tar. Somewhere behind you, a merchant is shouting.
       -> effects: romance: ylva, people: [id: ylva, bond: 20], flags: [ho_ylva_love], xp: 20, next: kiss
-  * Kiss her instead of answering
+  * Kiss her instead of answering   (mark: 0)
     then: You bend down. You do it slowly, so that she has time to turn away. She does not turn away. She meets you halfway, so quickly that your noses bump together, and both of you say "sorry" at the same time.
       The second kiss goes much better. When you finally look up, the gold ring has fallen into the water between the planks. Neither of you saw it happen. "He is going to want that back," says Ylva. She does not sound as if she cares.
       -> effects: romance: ylva, people: [id: ylva, bond: 22], flags: [ho_ylva_love], xp: 20, next: kiss
-  * Say that you are her friend, and that she should follow her own heart
+  * Say that you are her friend, and that she should follow her own heart   (mark: 0)
     then: Ylva nods slowly. For a moment she looks sad. Then she takes a deep breath, like somebody who has put down something heavy. "Thank you for not lying," she says. "Then I know that I am staying for the ship. That is a good reason too."
       She walks up the beach with a straight back and gives the ring back to the merchant herself. You can hear her voice all the way out here. When she comes back, she sits down beside you again, and you share a piece of dried fish and watch his ship sail away.
       -> effects: flags: [ho_ylva_friend; ho_ylva3_done], xp: 20
-  + extra choice: Say that Sigvat only looked at her teeth, but that you would like to know how she snores   (same result as choice 1)
+  + extra choice: Say that Sigvat only looked at her teeth, but that you would like to know how she snores   (same result as choice 1, mark: 0)
     then: "I do NOT snore," says Ylva. "Then I shall have to stay beside you long enough to find out," you say. "I think that it will take me about fifty years."
       It goes completely quiet. Ylva has turned as red as a sail. She takes the gold ring, throws it straight out into the bay without looking, and grabs hold of your shirt. "That," she says, just before she kisses you, "was the worst thing anybody has ever said to me. Say it again."
-  + extra choice: Say that you love her as a friend, and that you want to be there when she says no   (same result as choice 3)
+  + extra choice: Say that you love her as a friend, and that you want to be there when she says no   (same result as choice 3, mark: 0)
     then: Ylva takes hold of your hand and presses it. "Good," she says. "Then I know what I have got." You walk up the beach together. She does all the talking. You only stand beside her with your arms crossed, and try to look like eleven ships.
       "Is that one your bodyguard?" asks Sigvat. "No," says Ylva. "That one is my friend. It is worth more." She drops the gold ring in his beer.
 
@@ -94,79 +99,28 @@ She picks up the ring and weighs it in her hand. "I would have a big house and a
 It has become dark. The merchant has sailed, after a lot of shouting. You and Ylva are sitting in her ship in the cave, under a woollen blanket, with the lamp between you. The water knocks softly on the hull.
 "I have thought about this," she says. "About you. I have thought about it while I should have been measuring planks. There is one that is a whole hand too short, and that is your fault." She shows you with her fingers how short it is.
 Then she becomes serious. "I do not play with this," she says. "If you want to go home now, we are still friends tomorrow. If you want to stay, I want that too. And if this is for real, then one of us must talk to my father. He will not make it easy." She leans closer. You can feel how warm she is. "What do you want?"
-  * Stay with her tonight   (req: flags: [ho_ylva_love])
+  * Stay with her tonight   (req: flags: [ho_ylva_love], mark: 0)
     then: "I want to stay," you say. "Good," says Ylva, and blows out the lamp. Then she hits her head on the mast, and you both laugh until the ship rocks.
       You wake up because a seal is looking at you over the edge of the ship. The morning light comes in from the sea. Ylva is asleep with her head on your arm and tar on her nose. You lie still for as long as you can, until your arm has gone completely dead.
       -> effects: intimacy: ylva, people: [id: ylva, bond: 18], xp: 15, flags: [ho_ylva3_done]
-  * Kiss her good night, and say that you will speak to Torgrim
+  * Kiss her good night, and say that you will speak to Torgrim   (mark: 0)
     then: "You?" says Ylva. "To Father? Alone?" She looks at you as if you had offered to wrestle a bear. Then she takes a leather string from her neck, with a small ship on it, carved out of whalebone. She hangs it around your neck.
       "Then you need this more than me," she says. "Find out what he cares about before you go to him. Do not go there with sweet words." She walks with you all the way to your aunt's gate, and then you have to walk her home, and then she walks you home again.
       -> effects: people: [id: ylva, bond: 16], gear_add: [A small ship of whalebone, from Ylva], xp: 15, flags: [ho_ylva3_done]
-  * Tell her that you want this, but slowly
+  * Tell her that you want this, but slowly   (mark: 0)
     then: She lets out a long breath. "Good," she says. "I am much faster with an axe than with this." She lifts the blanket, and you sit close together without doing anything except listening to the water.
       She tells you about the coast she wants to find. You tell her about the goat on the roof. When the lamp goes out by itself, she has fallen asleep on your shoulder in the middle of a word.
       -> effects: people: [id: ylva, bond: 20], xp: 15, flags: [ho_ylva3_done]
-  + extra choice: Say that you will ask Torgrim right now, in the middle of the night   (same result as choice 2)
+  * Tell the hall how thinking about you cost Ylva a plank   (bad: 1, mark: -1, th: people)
+    then: You hold your hands a little way apart. "How much does a ship shrink when the builder starts thinking about somebody? I've got a whole bench of men who'll want to hear this."
+      "I told you that because we were alone," says Ylva.
+      The words are still funny to you the next morning. When somebody in the hall asks how things are going at the boatyard, you give them the whole story. You have to stand on a bench to show the back row how short the plank was.
+      -> effects: flags: [ho_ylva3_done; ho_bad_short_plank], log: You made a joke in the hall out of something Ylva told you in private., qend: ho_ylva3_done
+  + extra choice: Say that you will ask Torgrim right now, in the middle of the night   (same result as choice 2, mark: 0)
     then: You are already on your way up when she gets hold of your belt. "He sleeps with an AXE," says Ylva. "He asks who it is AFTERWARDS." She laughs so much that the lamp goes out.
       When it has been lit again, she takes the little whalebone ship from around her neck and hangs it around yours. "Tomorrow," she says. "In daylight. And find out something about him first, you lunatic." She walks you home, and holds on to your belt the entire way, to be on the safe side.
-  + extra choice: Tell her that you are happy, and that it frightens you   (same result as choice 3)
+  + extra choice: Tell her that you are happy, and that it frightens you   (same result as choice 3, mark: 0)
     then: "What are you afraid of?" she asks. "That it will stop," you say. Ylva thinks about it as she thinks about a plank, from all sides.
       "Everything one builds can break," she says. "One builds it anyway. And then one looks after it." She pulls the blanket up over both of you, and puts her cold feet on yours. "This is me looking after it," says Ylva. She falls asleep in the middle of the next sentence. She DOES snore.
-
-======================================================================
-SCENE ho_torgrim: The Man with the Axe
-label: Ask Torgrim if you may marry Ylva, k: talk, at: harbour, who: torgrim, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_ylva_love], not_flags: [ho_engaged; ho_married; ho_torgrim_done], min_age: 18, start: door
-People: id: torgrim, name: Torgrim Oakhand, gender: man, age: 61, role: Master shipbuilder and Ylva's father. Speaks little.; id: ylva, name: Ylva Stormhand, gender: woman, age: 28, role: Builds ships with her father. Quick, proud and full of plans.
-
-[step door] pic: p3_3
-Torgrim Oakhand is alone in the boathouse. He is cutting a plank with a broad axe, and he does not stop when you come in. Chips of wood fly around your ears. On the wall behind him hang all his tools in a straight line. There is one empty hook.
-"I know why you are here," he says. "The whole village knows why you are here. The gulls know it." The axe falls. "You want my daughter."
-By law, Ylva's family must agree if a marriage is to count, so that both families are bound to help each other. But everybody knows that this is not about the law. Torgrim puts down the axe, and now it is worse, because now he is looking at you.
-"A merchant with eleven ships stood where you are standing," he says. "I did not say yes to him. So tell me. What do you have to say that is worth more than eleven ships?"
-  * Say Eirik's name, and ask him to tell you about his son   (req: facts: [torgrim_son])
-    then: It becomes so quiet that you can hear the sea under the floor. Torgrim turns to the empty hook on the wall. He stands like that for a long time. "That was his axe," he says at last. "Nobody has said his name to me since the day we lost him. They think it is kind."
-      Then he talks. He tells you about a boy who could not sit still, who fell into the tar barrel twice. He laughs once, and it seems to surprise him. In the end he wipes his face with his big hand. "I cannot keep her on land," he says. "I know that. I have always known. But if she sails, she shall sail with somebody who asks before setting out." He holds out his hand. "Yes," he says. "You have my yes."
-      -> effects: people: [id: torgrim, bond: 30], flags: [ho_engaged; ho_with_ylva], xp: 30, next: yes
-  * Do not praise anything. Ask why the plank is cut against the grain   (req: facts: [torgrim_praise])
-    then: Torgrim raises one eyebrow. "You see that?" he says. He holds the plank up to the light and shows you how the wood twists by itself, and how a crooked plank in the right place is stronger than a straight one. He forgets that he is angry. He forgets to be short, too.
-      When he has talked himself warm, he stops and looks at you. "Eleven ships," he says, "and that man never asked one question." He gives you the axe, with the handle first. "Finish the plank. If it holds, you may have my yes. If it does not hold, you may try again." You cut for two hours. It holds.
-      -> effects: people: [id: torgrim, bond: 22], flags: [ho_engaged; ho_with_ylva], xp: 30, next: yes
-  * Speak straight from the heart   (roll: stat: CHA, dc: 16)
-    goes well: You have no plan. You say that you own half a farm, a hole in the roof and very little silver. You say that Ylva makes you want to get up in the morning. You say that you will never ask her to be smaller than she is.
-      Torgrim stands still for a very long time. "I had a speech ready," he says. "I was going to say no." He scratches his beard. "It was a good speech, too." Then he sighs, all the way from his boots. "Yes," he says. "All right. Yes. But you mend that roof first."
-      -> effects: people: [id: torgrim, bond: 15], flags: [ho_engaged; ho_with_ylva], xp: 35, next: yes
-    goes wrong: You begin by saying how beautiful his ships are. It is the wrong beginning. "Which one?" says Torgrim. "Have you looked under it? Do you know what holds it together?" You do not. After that, every word comes out crooked.
-      "Come back when you know something about me, or about ships," he says and picks up the axe again. "Until then you are only somebody who wants something." The next chip of wood hits you on the forehead. He has not said never. But you ought to ask some people about him before you try again.
-      -> effects: people: [id: torgrim, bond: -3], hp: -1
-  + extra choice: Say that you have nothing worth eleven ships, and ask if you may help with the plank   (same result as choice 2)
-    then: "No," says Torgrim. "You have not." He looks at you for a while. Then he kicks a block of wood over to you. "Hold that end."
-      You hold it. He cuts. You hold the next one as well. Neither of you says anything for two hours, and your arms go numb, and you do not let go. When the last chip has fallen, he brushes off his hands. "Sigvat asked where he could sit down," says Torgrim. "You have my yes."
-  + extra choice: Say that the gulls have told you to be brave   (same result as choice 3)
-    then: Torgrim looks up at the gulls on the roof beam. The gulls look at him. "Which one of them?" he says. "The fat one," you say. "He is a liar," says Torgrim. "He told me that Sigvat was handsome."
-      You both hear what he has just said. He goes stiff, as if somebody had caught him dancing. Then his shoulders begin to shake, without a sound. "She will laugh every day, then," he says at last, more to the wall than to you. "Her mother did. Yes. All right. Take the bird with you when you go."
-
-[step yes] pic: p3_3
-There is a crash behind the door. Ylva falls into the room together with a bucket. She has been listening. "He said yes!" she says from the floor. "Father, you said yes!"
-"I know what I said," says Torgrim.
-She throws herself around his neck, and then around yours, and then she stops. She looks at her father, and you can see that she has decided something. "There is one more thing," she says. "I have a ship. In the cave. I have built her at night for three years."
-Torgrim says nothing. A vein is beating in his forehead. "The ship in the cave," he says slowly. "The one with the planks you thought I did not miss. The one I have looked at every single morning for three years, while you slept." Ylva opens her mouth, but no sound comes out. "The keel is good," says her father. "The mast is too short."
-  * Ask him to help her finish the ship
-    then: "Me?" says Torgrim. He looks at the empty hook on the wall. Then he takes down the axe beside it and hangs it in the empty place, where his son's axe used to be. "We will start with the mast," he says to Ylva. "At sunrise. And you shall be there too," he says to you, "because somebody must carry it."
-      Ylva takes his hand and yours and holds on to both. She is crying, and so is Torgrim, but he says it is the tar.
-      -> effects: people: [id: ylva, bond: 20; id: torgrim, bond: 20], flags: [ho_ship_blessed; ho_torgrim_done], xp: 20
-  * Laugh. You cannot stop yourself
-    then: It begins as a small sound in your nose. Ylva looks at you with murder in her eyes. Then her mouth begins to shake too. In the end you are both sitting on the floor, howling with laughter, while Torgrim stands above you with his arms crossed.
-      "Three years," he says. "She put branches in front of it. Branches from a tree that does not grow here." That is too much even for him. The people out on the pier will talk for years about the day Torgrim Oakhand was heard laughing.
-      -> effects: people: [id: ylva, bond: 22; id: torgrim, bond: 15], xp: 20, flags: [ho_torgrim_done]
-  * Set the day for the wedding at once, before anybody changes their mind
-    then: "At the next feast," you say quickly. "In the hall. With everybody." "With everybody," says Ylva. "With beer," says Torgrim, and that is his whole contribution to the plan.
-      By evening the news has gone around the village twice. Your aunt has started to brew. She stops you at the gate, says nothing at all, and hugs you so hard that something in your back goes click.
-      -> effects: people: [id: ylva, bond: 15; id: bergny, bond: 20], xp: 20, flags: [ho_torgrim_done]
-  + extra choice: Say that the mast is not too short, it is you who have not seen her sail   (same result as choice 1)
-    then: It becomes so quiet that one can hear the tar drip. Nobody has contradicted Torgrim Oakhand about a mast since the old king died. "Then show me," he says.
-      The three of you sail around the seal rock that same evening. He sits in the middle with his arms crossed and says nothing. When she turns up into the wind and flies, he takes off his cap. "Two hands too short," says Torgrim, hoarse. "I said three." It is the closest he has ever come to taking something back. At sunrise he is standing there with a new mast on his shoulder.
-  + extra choice: Ask him what he did with the planks he put back   (same result as choice 2)
-    then: Now it is Torgrim who gets red. "What planks?" says Ylva. You have noticed it: the pile was never empty, no matter how many she took. "I may have put some there," says her father. "The good ones. At the front. Where a thief would find them."
-      "You HELPED me?" shouts Ylva. "I did not help," says Torgrim. "I was careless. For three years." She throws herself around his neck again, and this time he picks her up from the floor.
 
 === END OF FILE hearth-scenes-2.txt
