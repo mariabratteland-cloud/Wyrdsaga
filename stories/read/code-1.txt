@@ -76,7 +76,7 @@ WYRDSAGA: STORIES. The game code, file 1 of 11
 73: let W=null;
 74: const AB=['STR','DEX','CON','INT','WIS','CHA'],COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9},WHAT={STR:'lift, break, fight',DEX:'sneak, dodge, aim',CON:'endure pain and cold',INT:'think, trick, plan',WIS:'sense lies and danger',CHA:'charm, lie, sing'},sg=n=>(n<0?'−':'+')+Math.abs(n),md=v=>Math.floor((v-10)/2);
 75: const spread=a=>{const o={};RU.kl[H.cls][1].forEach((k,i)=>o[k]=a[i]);return o},suggest=()=>{H.buy=spread([15,14,13,12,10,8]);H.own=H.rolled=0};if(!RU.kl[H.cls])H.cls='Skald';if(!H.buy)suggest();
-76: const val=k=>Math.min(20,H.buy[k]+(RU.folk[H.folk][1][k]||0)),trained=k=>RU.sk[k].folk.includes(H.folk)||RU.sk[k].kl.includes(H.cls),bon=k=>(k==='STR'||k==='DEX')&&heavyNow()?md(val(k))-2+compBon(k)+repBon(k):repBon(k)+compBon(k)+(k==='PER'?md(val('WIS'))+(trained(k)?2:0):k==='HIS'?md(val('INT'))+(trained(k)?2:0):md(val(k))),left=()=>27-AB.reduce((a,k)=>a+COST[H.buy[k]],0),maxhp=()=>Math.max(4,RU.kl[H.cls][0]+md(val('CON')))+(typeof W!=='undefined'&&W&&W.xp?2*(lvl()-1):0),chance=r=>{let n=0;for(let d=1;d<=20;d++)if(d===20||d!==1&&d+bon(r.stat)>=r.dc)n++;return sure(r)?100:n*5};H.hp=maxhp();
+76: const val=k=>Math.min(20,H.buy[k]+(RU.folk[H.folk][1][k]||0)),trained=k=>RU.sk[k].folk.includes(H.folk)||RU.sk[k].kl.includes(H.cls),bon=k=>bon0(k)+(typeof catBon==='function'?catBon(k):0),bon0=k=>(k==='STR'||k==='DEX')&&heavyNow()?md(val(k))-2+compBon(k)+repBon(k):repBon(k)+compBon(k)+(k==='PER'?md(val('WIS'))+(trained(k)?2:0):k==='HIS'?md(val('INT'))+(trained(k)?2:0):md(val(k))),left=()=>27-AB.reduce((a,k)=>a+COST[H.buy[k]],0),maxhp=()=>Math.max(4,RU.kl[H.cls][0]+md(val('CON')))+(typeof W!=='undefined'&&W&&W.xp?2*(lvl()-1):0),chance=r=>{let n=0;for(let d=1;d<=20;d++)if(d===20||d!==1&&d+bon(r.stat)>=r.dc)n++;return sure(r)?100:n*5};H.hp=maxhp();
 77: @@HAIR@@
 78: @@AGES@@
 79: @@HERO@@
@@ -96,7 +96,7 @@ WYRDSAGA: STORIES. The game code, file 1 of 11
 93: const note=s=>{const hr=(s.needs||{}).hero,n=s.needs&&s.needs.flags||[];if(START.includes(s.id))return'Start here';if(hr==='father'||hr==='mother')return'For a '+hr;if(!n.length)return'';return n.every(f=>flags.has(f))?'Opened by your choices':'Comes after '+[...new Set(n.map(setBy))].join(', ')};
 94: const fits=r=>{if(!r)return true;if((r.not_flags||[]).some(f=>flags.has(f)))return false;if(r.not_flags&&!r.hero&&!['facts','class','folk','flags'].some(k=>(r[k]||[]).length))return true;return(r.facts||[]).length>0&&W&&(!!trick('eyes')||r.facts.every(f=>W.facts.includes(f)))||(r.hero&&mine(r))||(r.class||[]).includes(H.cls)||(r.folk||[]).includes(H.folk)||(r.flags||[]).length>0&&r.flags.every(f=>flags.has(f))};
 95: /* drawn with all eight feelings, although the scene itself names no picture (mood_src/mix/people.py, DRAWN) */
-96: const OWNF=new Set('skarde elffather havmann grandma gyda nisse fosse mirka keld hrafna grim odin gest thor freyja loki freyr njord heimdall bragi skadi gefjon frigg eir brim uncle tung yrla eydun eira arn asgerda'.split(' '));
+96: const OWNF=new Set('skarde elffather havmann grandma gyda nisse fosse mirka keld hrafna grim odin gest thor freyja loki freyr njord heimdall bragi skadi gefjon frigg eir brim uncle tung yrla eydun eira arn asgerda smula bosi linulf hallveig grjot urda'.split(' '));
 97: /* a picture for every person: same person, same face, never a child's face on an adult */
 98: const pvOf=c=>{let [a,x]=c.pv;if(a==="av"){const [k,v]=x.split("_");if(H.f===v&&myFolk()&&myFolk().k===k)x=k+"_"+v[0]+(v[1]==="a"?"b":"a")}return MOODS[c.id]?mimg(c.id,'calm'):a==='av'?av(x):`img/${a}/${x}.webp`};
 99: function pics(){cur={};const used=new Set();for(const c of S.cast){if(c.kid){cur[c.id]=kidImg(c.kid,'calm');continue}if(OWNF.has(c.id)){cur[c.id]=mimg(c.id,'calm');continue}if(c.pv){cur[c.id]=pvOf(c);continue}if(c.av){const g=c.gender==='woman'?'w':'m';cur[c.id]=av(c.av+'_'+g+(H.f===g+'b'?'a':'b'));continue}if(c.face){cur[c.id]=`img/face/${c.face}.webp`;continue}const b=String(c.being||'human').toLowerCase();if(b==='god'){cur[c.id]='img/face/'+c.name.toLowerCase().replace(/[^a-z]/g,'')+'.webp';continue}const B=BEING.find(x=>x[0].test(b));if(B){cur[c.id]=`img/face/${B[1]}.webp`;continue}if(b!=='human')continue;
@@ -104,6 +104,5 @@ WYRDSAGA: STORIES. The game code, file 1 of 11
 101: /* one small piece of text at a time */
 102: function cut(t){const out=[];for(const p of tk(t).split(/\n+/)){let b='';for(const s of p.match(/[^.!?]+[.!?]*["”’]?\s*|.+/g)||[p]){const open=(b.match(/"/g)||[]).length%2;if(b&&!open&&b.length+s.length>250){out.push(b.trim());b=''}b+=s}if(b.trim()){if(out.length&&out[out.length-1].length+b.length<150)out[out.length-1]+='\n'+b.trim();else out.push(b.trim())}}return out}
 103: @@SEENJS@@
-104: /* which face fits the words: "mood" in the scene wins, otherwise a careful guess */
 
 === END OF FILE code-1.txt
