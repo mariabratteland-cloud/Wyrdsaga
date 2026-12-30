@@ -1,0 +1,70 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 44 of 44
+
+======================================================================
+SCENE ho_d_en_listen: A Nudge from Njal
+label: Meet Njal by the well, and hear what the others have to say, k: talk, at: well, who: njal, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_hearth_listen], not_flags: [ho_d_en_listen_done], min_age: 18, after: en_hearth_okay: 1, start: a
+People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
+
+[step a] pic: p1_2, day: True
+Njal is waiting by the well in his thickest socks. He has brought the woman who always sings the verse about the grain chest. She doesn't look as if she had come of her own free will. He has probably promised her a fish.
+"Go on," says Njal. "I'll do the kicking."
+She takes a deep breath. "Some days you're the best neighbour we have," she says. "You carried my wood for a whole week. Then you walk right past me, as if I was a post. I never know which one of you is coming up the road."
+You feel it all the way out in your fingers how much you want to explain.
+  * Keep your mouth shut until she has finished   (mark: 2, th: people)
+    then: There is more. There is a pail that you borrowed, and a joke that you made in the hall. You open your mouth once, and something soft hits you on the shin. "That was the wind," says Njal.
+      When she has got to the end, she looks quite surprised. "I've never been allowed to finish before," she says. "Not even at home." You ask how the verse goes, the one about the chest. She sings it for you. The seal had gone in there for a bit of peace and quiet.
+      -> effects: xp: 10, log: You listened to a neighbour until she had finished. Njal only had to nudge you once., people: [id: njal, bond: 10], flags: [ho_d_en_listen_done]
+  * Say that both of them are you, and that you are sorry   (mark: 1, th: word)
+    then: "Both of them are me," you say. "I'm sorry about the one who walks past. I'm usually only thinking about something, and it's hardly ever anything important."
+      She laughs before she can stop herself. "What were you thinking about on market day?" You try to remember. It was cheese. "CHEESE," she says to Njal. "And I've been angry since the first snow." She picks up her bucket. "Next time I'll throw something at you."
+      -> effects: log: You said that you were sorry, and had to admit that it was mostly cheese., xp: 15, people: [id: njal, bond: 7], flags: [ho_d_en_listen_done]
+  * Tell her about all the times when you were tired   (mark: -1, th: people)
+    then: Njal nudges you. You go on. He nudges you again, and that isn't a nudge any more. You have a great deal to say about how early you get up, and how far it is to the harbour.
+      When you have finished, the bucket is full and the woman is gone. "She went at the part about your back," says Njal. He rubs his toes. "I ought to have worn boots."
+      -> effects: xp: 15, people: [id: njal, bond: -3], flags: [ho_d_en_listen_done]
+
+======================================================================
+SCENE ho_d_en_small: Without a Fish
+label: You have promised supper to Njal and Oddveig tonight, k: talk, at: home, who: oddveig, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_en_hearth_small_feast], not_flags: [ho_d_en_small_done], min_age: 18, after: en_hearth_okay: 28, start: a
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: False, fx: fire
+It's the first evening of the month. You have cooked, swept and put out four bowls. Up the path come Oddveig and Njal, and Njal is holding his empty hands up in the air, so that everybody can see them.
+"I didn't recognise him," says Oddveig. "I nearly hit him."
+Behind the two of them, at the gate, stands a third one. It's a neighbour who stayed at home on Winter Nights. He is turning his hat round and round. "I told him that he could walk with me as far as the gate," says Oddveig loudly. "I never said anything about what happens AFTER the gate."
+  * Go down and ask him in yourself   (mark: 1, th: people)
+    then: You meet him halfway. He says that he has already eaten. You say that that's a pity, because there is too much. He says that he could possibly eat a little more.
+      He eats three bowls. Afterwards he sings the seal song from beginning to end, with all the verses, and barks as well. "And that," says Bergny to the pot, "makes five." She says it several times that evening. She seems to like the sound of it.
+      -> effects: log: You kept your promise about a small supper, and a neighbour who had stayed away came, too., xp: 15, people: [id: oddveig, bond: 8; id: njal, bond: 6; id: bergny, bond: 6], flags: [ho_d_en_small_done]
+  * Set a fifth bowl on the table and leave the door open   (mark: 1, th: home)
+    then: You don't say anything. You put the bowl on the end of the table that can be seen from the gate, and let the steam do the rest. It takes some time. The soup has to be warmed up twice.
+      Then there's a cold draught, and a hat on the bench. "It was open," says the neighbour. "It was," says your aunt. Njal takes a small dried herring out of his sleeve and lays it beside the fifth bowl. "I feel naked without one," he says.
+      -> effects: log: You kept your promise about a small supper, and left the door open for one more., xp: 15, people: [id: njal, bond: 9; id: bergny, bond: 5], flags: [ho_d_en_small_done]
+  * Shut the door. You only cooked for four   (mark: -1, th: people)
+    then: It's true, too. There are four portions. It's a good supper, and Oddveig wins at dice. But she has put herself where she can see out through the hatch, and from time to time she tells you what is going on.
+      "He is still there," she says. "Now he has sat down on the wall. Now he has got up again." A little later she says, "Now he's gone," and takes the last of the bread.
+      -> effects: log: You kept your promise about a small supper for Njal and Oddveig., xp: 15, people: [id: oddveig, bond: -3; id: njal, bond: 2], flags: [ho_d_en_small_done]
+
+======================================================================
+SCENE ho_d_en_open: Every Seventh Evening
+label: Cook supper for everybody who usually eats alone, k: talk, at: home, who: bergny, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_good_hearth_open_supper], not_flags: [ho_d_en_open_done], min_age: 18, after: en_hearth_good: 7, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: False, fx: fire
+It's the seventh evening. You had thought that there would be four or five of them. There are nineteen. They stand in line in the yard, each with a bowl and a spoon, and hardly any of them know what to say to each other.
+You have put in the barley. All of it. It has begun to grow. It has lifted the lid, and is on its way down the side of the pot.
+"I said early," says Bergny. She has pulled up a chair, and has both feet on a stool. "I wanted to be sure of a good seat." She points with her spoon. "It's coming out on the left."
+  * Call everybody in to help you before it reaches the floor   (mark: 1, th: people)
+    then: Nineteen people with nineteen spoons turn out to be exactly enough. They stand round the pot and eat as fast as it grows. It's a close thing. Somebody shouts "LEFT!", somebody else shouts "It's got the ladle!", and an old man who hasn't spoken to anybody since the summer laughs until he has to be held up.
+      When it is over, they know each other. "Same time next week?" asks the one with the ladle. "Bring a bigger pot," says your aunt.
+      -> effects: xp: 10, log: You cooked for everybody who usually eats alone. The barley nearly won., people: [id: bergny, bond: 10], flags: [ho_d_en_open_done]
+  * Fill a bowl for Bergny first, and let the barley do as it likes   (mark: 1, th: home)
+    then: You bring it to her while it's still hot. She takes a spoonful, and chews. She goes on chewing. "Well," says Bergny. "One can also build a wall with it."
+      She eats all of it. By then somebody has got the lid back on, and somebody else is sitting on the lid. He stays there the whole evening. He says that it's the warmest seat he has ever had.
+      -> effects: log: You cooked for everybody who usually eats alone, and Bergny ate first., xp: 15, people: [id: bergny, bond: 14], flags: [ho_d_en_open_done]
+  * Tip in all the salt, and hope for the best   (mark: 0)
+    then: It stops growing. You will never know why. It lies there in the pot, quite still, as if you had hurt its feelings.
+      "It tastes of the sea," says the first one in line, in a friendly voice. "I like the sea," says the second one. By the time the line has reached the wall, they have all told each other where they went by boat when they were young. Nobody goes home before midnight. The well has to be visited many times.
+      -> effects: log: You cooked for everybody who usually eats alone. It tasted of the sea., xp: 15, people: [id: bergny, bond: 6], flags: [ho_d_en_open_done]
+
+=== END OF FILE hearth-scenes-44.txt

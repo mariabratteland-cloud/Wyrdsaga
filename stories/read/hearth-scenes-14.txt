@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 14 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 14 of 44
 
 ======================================================================
 SCENE ho_aslak2: A Song for Dagrun
@@ -10,25 +10,25 @@ You hear Aslak singing behind the boathouse. There is no bench there for listene
 The song is about a woman who used to carry water up from the well for old people. You remember her. She died last winter. She always left the buckets just inside the door where the dogs couldn't knock them over.
 In the song she gets to the top of the hill and finds that somebody has carried water up for her. Aslak stops there. He has to swallow a few times.
 "Her sister asked me to sing about her at the funeral meal. I told her I couldn't do it for what she had. If I tell you something rather shameful, will you let me finish before you speak?"
-  * Hold the sail up and listen
+  * Hold the sail up and listen   (mark: 1, th: people)
     then: He lets you take the weight of the wet sail. "I sang for Grani instead. His father died the same week. I put his father's name in the song I made for her. I even gave him the bit about the dogs."
       You ask whether Grani's father ever carried water for anybody. "He owned the well on his farm," says Aslak. "That's the nearest I can get."
       -> effects: people: [id: aslak, bond: 12], xp: 5, next: sum
-  * Ask what he needed the silver for   (roll: stat: WIS, dc: 12)
+  * Ask what he needed the silver for   (roll: stat: WIS, dc: 12, mark: 1, th: people)
     goes well: He looks surprised. "New shoes for my uncle. Grani paid me to sing at his father's funeral that same week. Uncle was going about in mine so I had to stay indoors whenever he went out." He sticks a foot out into the rain to show you the state of his own pair.
       "What I did was sell Grani the song I'd made for that woman. Now people sing about his father taking water up the hill. His father had a bad leg. He couldn't even get up it."
       -> effects: people: [id: aslak, bond: 10], xp: 10, next: sum
     goes wrong: You ask about the fine green coat. "That's borrowed," he says. "Do you want to see the rest of my fine things?" He lifts his foot and shows you the hole in the sole.
       "I bought shoes for Vemund. I paid for them by putting Grani's father into that song instead of the woman who actually did the work. I keep wondering how her sister got through the meal."
       -> effects: people: [id: aslak, bond: 7], renown: -1, next: sum
-  * Ask him to sing it once more, to the end
+  * Ask him to sing it once more, to the end   (mark: 0)
     then: He sings the same words again with a man's name where the woman's name went. You know this song. People sing it when they carry heavy things up the hill. You have heard it in your aunt's yard.
       "I sold it to Grani for his father's funeral. Her sister heard them singing it before she'd even put the bowls away. She sent me back the bit of bread I'd left her."
       -> effects: people: [id: aslak, bond: 10], xp: 5, next: sum
-  + extra choice: Hum the tune quietly, so that he can get past the place where he stopped   (same result as choice 1)
+  + extra choice: Hum the tune quietly, so that he can get past the place where he stopped   (same result as choice 1, mark: 1)
     then: You do not know the words, but the tune is easy to find. You hum it under the sail, up the hill, step by step. He gets the last lines out over the top of it. Somebody has carried up the water for her. She can put down the buckets.
       The rain drums. "That was the song I made for her," says Aslak. "And I sold it. To Grani, for his father's funeral, with his father's name in it." He draws a breath. "There. Now I've said it. I thought it would be louder."
-  + extra choice: Promise not to speak, and put your hand over your own mouth   (same result as choice 3)
+  + extra choice: Promise not to speak, and put your hand over your own mouth   (same result as choice 3, mark: 1)
     then: He looks at you, with your hand clamped over your face and rain running down your sleeve. "That is the kindest thing anybody has done for me all day," says Aslak. "And the most stupid." So he tells it, fast. He sold Dagrun's song. He gave her good deeds to a dead man who owned a well.
       You say something behind your hand. "What?" "Mmf," you say. "I know," says Aslak. "That's exactly what I think too." He takes hold of your wrist and pulls the hand away. He does not quite let go of it afterwards.
 
@@ -37,22 +37,34 @@ The rain runs off the edge of the sail into an empty tub. Aslak shifts his end s
 He takes a short stick from his belt. There are little cuts down the side. "That's how much I owe Grani if I take his father's name out. He paid me in front of witnesses. I haven't got enough to give him back."
 He looks down at the nets. "I haven't told Vemund. He taught me how to remember what a person was like. He didn't teach me how to put it on somebody else."
 Somebody walks past on the other side of the wall, singing the bit about the dogs.
-  * Suggest adding a verse that tells who did the work
+  * Suggest adding a verse that tells who did the work   (mark: 2, th: word)
     then: You suggest that a man can own a well and still need somebody to carry the water. Aslak tries a line about the well. You give him another about the hill. "And here she comes," he says. "Here she comes with a bucket in each hand."
       He starts from the beginning. When he comes to the woman's name he sings it loud enough for the person outside to hear.
-      -> effects: people: [id: aslak, bond: 12], flags: [ho_verse; ho_aslak2_done]
-  * Help him count how much work would pay the debt
+      -> effects: people: [id: aslak, bond: 12], flags: [ho_verse; ho_aslak2_done; ho_good_dagrun_verse]
+  * Help him count how much work would pay the debt   (mark: 1, th: home)
     then: He tells you what he gets for calling out a sale. You count off a sale on each finger. "Have you got any more hands?" he asks when you run out.
       You suggest he charge Grani for each time he has to say that a skin is in good condition when it is full of holes. Aslak takes the stick and cuts a small bear into the back of it.
       -> effects: people: [id: aslak, bond: 10], flags: [ho_tally; ho_aslak2_done], xp: 10
-  * Ask him to go to Dagrun's sister before he sings it again
+  * Ask him to go to Dagrun's sister before he sings it again   (mark: 2, th: people)
     then: Aslak starts to explain what he owes Grani. You wait. He gets as far as the witnesses, stops and puts the stick away. "You're right. I've done a lot of thinking about what to say to the man I sold it to."
       He looks out from under the sail. "Do you think she'd like to hear me say I'm sorry?" You suggest he start there. He tries it without a tune.
-      -> effects: people: [id: aslak, bond: 12], flags: [ho_sister; ho_aslak2_done]
-  + extra choice: Go out into the rain and tell the one who is singing whose song it is   (same result as choice 1)
+      -> effects: people: [id: aslak, bond: 12], flags: [ho_sister; ho_aslak2_done; ho_good_dagrun_kin]
+  * Tell the singer outside that Dagrun's sister agreed to the change   (bad: 1, mark: -2, th: word)
+    then: It sounds like an easy way to spare Aslak a difficult visit. You duck under the sail and catch up with the singer, a boy with a sack on his back. By the time you get back, he is singing about Grani's father again.
+      "You told him she agreed?" Aslak asks.
+      "He thought it was very kind of her. He wants to tell his mother."
+      Aslak holds the sail up for you. The water has run down his arm and into his coat. "I was rather hoping to get up the hill to her house before the next bit of this story did."
+      -> effects: flags: [ho_aslak2_done; ho_bad_sister_agreed], log: You claimed Dagrun's sister had agreed to the change of name in the song., people: [id: aslak, bond: -3], qend: ho_aslak2_done
+  * Walk Dagrun's route with Aslak and ask what else she did   (mark: 2, th: people)
+    then: At the first door an old man asks if you've come about the race. You look at Aslak. He looks at you.
+      It takes four more visits to find out that Dagrun used to race a snail. She'd put it at the foot of a fence post on her way down. If it reached the top before she got back with the water, it won.
+      "What did it get?" Aslak asks at the last house.
+      A woman takes you round to her cabbage bed. "She used to let the little beast in here."
+      -> effects: flags: [ho_aslak2_done; ho_good_bucket_round], log: You walked the hill with Aslak and found a new story for Dagrun's song., people: [id: aslak, bond: 12], xp: 10
+  + extra choice: Go out into the rain and tell the one who is singing whose song it is   (same result as choice 1, mark: 2, but with: flags: [ho_good_dagrun_name])
     then: It is a young boy with a sack on his back. He stops dead when you come round the corner. "It's about Dagrun," you say. "She lived up by the hill. It was her who carried the water." The boy thinks. "She gave me an apple once," he says. "Was that HER?"
       He goes on up the path, and starts from the beginning. This time there is another name in it. Behind you Aslak has come out from under his sail. He is standing there in the pouring rain without noticing it. "Can it be that easy?" he says. "One at a time," you say.
-  + extra choice: Suggest that he sell Grani a much better song, and get this one back   (same result as choice 2)
+  + extra choice: Suggest that he sell Grani a much better song, and get this one back   (same result as choice 2, mark: 1)
     then: "Better than that one?" says Aslak. "There IS no better one." "He doesn't know that," you say. "What does he like?" Aslak thinks about it. "His father," he says slowly. "Horses. Being mentioned." You look at each other.
       By the time the rain is over, you have the beginning of a song about a man with a bad leg who rode better than anyone else could walk. It is even true. Aslak cuts it into the stick next to the debt, with a tiny horse. "I'd have to sell a lot of combs as well," he says. "But this is a start."
 
@@ -66,25 +78,31 @@ Aslak stands on the long bench in the hall with a cup of water. Grani has brough
 "Before I sing," says Aslak, "I want to tell you whose feet wore that path up the hill. Her name was Dagrun. I sold her good deeds to Grani and gave them to his father. I'm sorry I did it."
 Grani stands up. "I bought a song about my father. Sing me one now or give me my silver back in front of these people."
 Aslak has only a little silver. He empties his purse on the bench. Then he looks over at you. "You know what I'm like when I need a good idea quickly. Have you got one?"
-  * Ask Grani for a true story about his father
+  * Ask Grani for a true story about his father   (mark: 2, th: word)
     then: Grani starts with the size of his father's farm. You ask what they did together. "We used to go down to the well to cool our feet," he says. "He'd make the most awful sound when his went in."
       He makes the sound. The men at his table laugh with him. Aslak puts it at the end of a verse about a father and son. Grani sits down to hear the rest.
-      -> effects: people: [id: aslak, bond: 10], flags: [ho_true_father], next: stairs
-  * Count what Grani has taken for the seats   (roll: stat: INT, dc: 15)
+      -> effects: people: [id: aslak, bond: 10], flags: [ho_true_father; ho_good_father_song], next: stairs
+  * Count what Grani has taken for the seats   (roll: stat: INT, dc: 15, mark: 1, th: word)
     goes well: You ask the traders what they paid. Between them they have given Grani more than the price of the song. "And we've had a much better evening than we expected," says a man with a long red beard.
       Grani looks at the men who buy his skins. Slowly he pushes the silver back towards Aslak. "All right. Give them the woman. But I want my father's well left in."
       -> effects: people: [id: aslak, bond: 9], flags: [ho_paid_song], xp: 20, next: stairs
     goes wrong: The men at the front paid well. The men behind them got in by carrying the front bench. You put down some silver yourself before anybody asks where you learned to count.
       Alva passes a dish among the other guests. "Pay to hear Dagrun's song," she calls. "As much as you like." Grani takes his price from the dish. Aslak has to wipe his face before he can start.
       -> effects: people: [id: aslak, bond: 7], silver: -3, next: stairs
-  * Stand up and offer to work beside Aslak at the sales
+  * Stand up and offer to work beside Aslak at the sales   (mark: 2, th: people)
     then: You offer Grani a pair of voices at the next sale. You will tell people what's good about the goods and Aslak will tell them what's wrong. The traders begin asking when the sale is before Grani can refuse.
       "One sale," he says. "And keep it short." Aslak puts a hand on his heart. "For that last part I can make you no promises."
-      -> effects: people: [id: aslak, bond: 12], flags: [ho_auction], next: stairs
-  + extra choice: Ask Grani what he misses about his father   (same result as choice 1)
+      -> effects: people: [id: aslak, bond: 12], flags: [ho_auction; ho_good_sale_work], next: stairs
+  * Ask the traders how much a good father costs these days   (bad: 1, mark: -2, th: people)
+    then: A man in the front row names a price. Someone offers half as much for a father who is only good in summer. The traders begin calling out bids across the hall.
+      Grani tries to speak. You cup a hand behind your ear and the bids go higher.
+      "Keep the silver," he says at last. "Just leave my father out of it."
+      He walks to the far end of the hall and turns his bench to face the wall. Aslak gathers up the silver. Alva leans across the table. "Go on, Aslak. They can hear you now."
+      -> effects: flags: [ho_bad_father_price], log: You got Grani to drop his claim by making his father a joke among the traders., people: [id: grani, bond: -8], next: stairs
+  + extra choice: Ask Grani what he misses about his father   (same result as choice 1, mark: 2, but with: flags: [ho_good_father_memory])
     then: It is not a question people ask Grani. He opens his mouth to be angry, and nothing comes. "He whistled," he says at last. "Before he came round the corner. So that I could manage to look busy." One of the traders laughs softly into his beard.
       Aslak has already turned towards him, with his head to one side. He whistles, two notes, low and then high. Grani's chin begins to tremble. "The other way round," he says hoarsely. So Grani gets a song after all, a short one, with whistling. And then he sits down, and listens to the one about Dagrun.
-  + extra choice: Offer Grani the bear a second time   (same result as choice 3)
+  + extra choice: Offer Grani the bear a second time   (same result as choice 3, mark: 1)
     then: "What bear?" says Grani. "The one Njal bid a fish for," you say. "Aslak and I will sell it for you. We'll sell it so well that people will cry." Someone in the front row says that he cried last time. Someone else wants to know if they're going to fall off the chest again.
       "Tomorrow?" shouts a man from the back. "Is it TOMORROW?" Grani looks around at all those faces, and he is a trader through and through. "Half price for those who bring their own bench," he says. He sits down. "Go on, then. Sing about your bucket woman."
 
@@ -92,23 +110,23 @@ Aslak has only a little silver. He empties his purse on the bench. Then he looks
 Aslak sings the song with Dagrun's name in it. Alva joins in at the end and so does almost everybody else. When he gets down from the bench he takes you out to the steps at the side of the hall. The door shuts behind you. You are alone together.
 "I went to see her sister," he says. "She told me I had better make sure they knew who brought the buckets back down. She did. I've put her in too."
 He sits beside you on the step. "There's something I want to ask while I can still hear myself think. I want to court you. I'd like to get married if it goes well. I can usually find a way to put things so people will say yes." He rubs his hands on his knees. "I'm trying very hard not to do that. What would you like?"
-  * Tell him you want him and ask for a kiss
+  * Tell him you want him and ask for a kiss   (mark: 0)
     then: His mouth opens. You wait for the speech. "Yes," he says. He puts a hand at the back of your neck and kisses you. It is a very good kiss. You tell him so.
       "Thank you," he says. "Would it be terribly vain to ask which bit you liked best?" You show him. Behind the door Alva begins to sing another verse and gives you both a little more time.
       -> effects: flags: [ho_aslak_love; ho_aslak3_done], people: [id: aslak, bond: 14], romance: aslak
-  * Take his hand and agree to court him
+  * Take his hand and agree to court him   (mark: 0)
     then: He turns your hand in his and looks at the lines in the palm. "Vemund says you can tell from these how many journeys somebody will make. Do you know what I can tell?"
       "What?"
       "That you're holding my hand." He looks up at you and smiles. "I was hoping for that. When you're ready to ask my uncle for his blessing I'll be there with you."
       -> effects: flags: [ho_aslak_love; ho_aslak3_done], people: [id: aslak, bond: 12], romance: aslak
-  * Say you like him very much as a friend
+  * Say you like him very much as a friend   (mark: 0)
     then: He sits quietly beside you. "I was hoping for more," he says. "I'll take a moment to get used to it. Then I'd like to go back in there with my friend."
       You sit on the step until he stands up and offers you a hand. "I didn't tell you the best part. Her sister wants half of everything I earn with that song. She says the empty buckets were heavier going down. I asked her how that could be. She says I should try carrying them before I argue about it."
       -> effects: flags: [ho_aslak_friend; ho_aslak3_done]
-  + extra choice: Kiss him before he has finished the sentence   (same result as choice 1)
+  + extra choice: Kiss him before he has finished the sentence   (same result as choice 1, mark: 0)
     then: He was going to say something about uncles. It never gets out. When you let go of him, he sits there with his eyes shut and his mouth slightly open, like somebody who has lost his place in a song. "I had three more sentences," says Aslak faintly.
       "Were they important?" "I can't remember a single one of them," he says. He opens his eyes. "That has never happened to me before. Could you do it again? I want to see if I forget my own name too." On the other side of the door, Alva starts a new verse, very loudly.
-  + extra choice: Say that you like him best when he does not try to be clever   (same result as choice 2)
+  + extra choice: Say that you like him best when he does not try to be clever   (same result as choice 2, mark: 0)
     then: It goes quite still. You think that you have hurt him. "Nobody has ever said that," says Aslak. "They usually say it the other way round." He looks at his hands. "There isn't much underneath, you know. Bread. Being afraid of the dark. My uncle."
       "I would like to get to know that one," you say. He puts his hand in yours, and it is cold, and it is not doing anything clever at all. "Then you can court him," says Aslak. "He's a bit slow. But he says yes."
 
@@ -122,28 +140,28 @@ You and Aslak have decided to marry. He wants his uncle Vemund to give you his b
 Vemund sits at the high table where the most honoured guests sit at a feast. He has his feet up on the bench. "Come here, both of you. I've heard what happened with Grani. Good. Now I want an answer from you." He points at you.
 "One day a rich man may ask Aslak for a song about a battle he ran away from. Do you tell Aslak to take the silver? Or do you let him go hungry for the sake of a good story?"
 Aslak opens his mouth. His uncle puts a foot on the only empty seat.
-  * Ask who brought the jarl's crew home   (req: facts: [lost_verse])
+  * Ask who brought the jarl's crew home   (req: facts: [lost_verse], mark: 1, th: word)
     then: Vemund takes his foot off the bench. "The cook. The jarl's son fell overboard and the cook took the steering oar. They wanted me to sing about the boy bringing them home before he died. I wouldn't do it. Lost my seat over that."
       He makes room for you. "I was hungry. I'd do it again. But I'd want somebody to see that the cook got a supper too." Aslak sits down on his other side.
       -> effects: people: [id: vemund, bond: 12], xp: 20, next: room
-  * Ask him whether he would like a song about running away   (roll: stat: CHA, dc: 16)
+  * Ask him whether he would like a song about running away   (roll: stat: CHA, dc: 16, mark: 1, th: word)
     goes well: You give him the start of a song about a man who runs home so fast he gets there in time to pull his neighbour out of a burning house. "Did he?" asks Vemund.
       "If he did I'll sing it. Otherwise I'll ask what he really did when he got home." Vemund moves his feet. "Good. You can make a living with that answer. Sit down."
       -> effects: people: [id: vemund, bond: 9], xp: 20, next: room
     goes wrong: You start with a line about a very fast pair of legs. Vemund waits. You find a word that goes with legs. It is eggs. Aslak puts both hands over his mouth.
       "Go and talk to Grelod," says Vemund. "She knows what a song cost me when I worked for the jarl. Then come and try again. Leave the hens out of it."
       -> effects: xp: 5
-  * Find out why he thinks you would let Aslak go hungry   (roll: stat: WIS, dc: 15)
+  * Find out why he thinks you would let Aslak go hungry   (roll: stat: WIS, dc: 15, mark: 1, th: people)
     goes well: You ask whether he knows what it costs to turn down a song. "I lost my place at the high table over one," he says. You ask who fed him. He looks at Aslak. "He sold his best coat. I thought he'd lost it until I saw a man at market with my own bad stitching on the shoulder."
       "It was a terrible coat," says Aslak. Vemund takes his feet down. "I'm asking who will sell a coat for him. Come and sit here."
       -> effects: people: [id: vemund, bond: 10], xp: 15, next: room
     goes wrong: You tell Vemund you can always make room at Bergny's table. "Can you?" he asks. "Have you asked her? You two seem very ready to spend other people's supper."
       Outside the hall Aslak takes your arm. "He was hungry once. Ask Grelod at the well about the song he wouldn't sing. He'll listen if you can get him talking about it. We can come back together."
       -> effects: people: [id: aslak, bond: 3]
-  + extra choice: Ask whether you can take the foot into account in your answer   (same result as choice 3)
+  + extra choice: Ask whether you can take the foot into account in your answer   (same result as choice 3, mark: 0)
     then: Vemund looks at his foot. It is lying there on the bench like a guest of honour. "It is part of the question," he says. "Then my answer is this," you say. You lift the foot, sit down, and put it in your lap. The old skald's eyebrows disappear up into his hair.
       "We would sell the coats," you tell him. "First his, and then mine. And when there were no more coats, we'd come here and warm our feet on you." There is a sound like a rusty gate. It takes a moment to understand that he is laughing. "That will do very well," says Vemund to Aslak. Then he looks at you. "I mean the answer, of course."
-  + extra choice: Say that you do not know, because you have never gone hungry for the truth   (same result as choice 3)
+  + extra choice: Say that you do not know, because you have never gone hungry for the truth   (same result as choice 3, mark: 1)
     then: Aslak closes his mouth again. Vemund studies you for a long time. "Everyone else says something noble," he says. "They have generally just had their dinner." He takes his foot down from the bench. "I didn't know either. I found out when I was standing there. My knees were knocking."
       "What was it like afterwards?" you ask. "Cold," says Vemund. "And quiet. And then this one came with half a loaf." He nods towards Aslak, who is looking at the roof. "Sit down, both of you. One doesn't have to know. One only has to have somebody to come and cut the bread with."
 
@@ -152,22 +170,27 @@ You and Aslak sit close together at the high table. Vemund asks what you expect 
 "And when my voice goes I'll make combs," he adds. "I've already made one." He brings it out. Vemund tries it on his beard. A tooth breaks off.
 "There is other work," you say.
 Vemund puts the comb down very carefully. "I want you both to understand something. I gave up a good place once because I wouldn't sing a lie. I also had to go to my nephew for bread. There's no shame in either. Will you promise to tell each other when it's time to ask for help?" Aslak says yes and looks at you.
-  * Promise and ask for his blessing in front of Aslak
+  * Promise and ask for his blessing in front of Aslak   (mark: 1, th: word)
     then: You make the promise. Vemund takes your hands and puts them together on the table. "I give you both my blessing. And if either of you goes hungry while I've got bread I'll be very cross indeed."
       Aslak asks if he may announce the wedding at the next sale. Vemund considers it. "Yes. Make it quite clear which part of the day is still open for bids."
       -> effects: flags: [ho_engaged; ho_with_aslak; ho_vemund_done], people: [id: vemund, bond: 12; id: aslak, bond: 12]
-  * Promise and ask Vemund to sing at your wedding
+  * Promise and ask Vemund to sing at your wedding   (mark: 1, th: people)
     then: Vemund gives his blessing. He agrees to sing provided Aslak says nothing at all while he does it. "That's a very long promise," says Aslak. "How many verses?"
       You ask whether he still wants to marry you. "Yes," he says at once. He kisses you across the corner of the table. When he turns back to his uncle the old man is counting on his toes.
       -> effects: flags: [ho_engaged; ho_with_aslak; ho_wedding_song; ho_vemund_done], people: [id: aslak, bond: 14], romance: aslak
-  * Give your word and ask for help with the very first expense
+  * Give your word and ask for help with the very first expense   (mark: 2, th: word)
     then: You ask Vemund if he can lend you a good cloak for the wedding. Aslak begins to laugh. His uncle goes off behind the high seat and comes back with a green coat. You know it from the harbour.
       "He keeps borrowing it," says Vemund. "Now it's yours as well. You have my blessing. And if you find any silver in there I'd like it back."
-      -> effects: flags: [ho_engaged; ho_with_aslak; ho_vemund_done], xp: 15, people: [id: aslak, bond: 12]
-  + extra choice: Promise it, and say that there will always be a bowl for Vemund too   (same result as choice 1)
+      -> effects: flags: [ho_engaged; ho_with_aslak; ho_vemund_done; ho_good_first_expense], xp: 15, people: [id: aslak, bond: 12]
+  * Give your word, then borrow for the feast behind Aslak's back   (bad: 1, mark: -2, th: word)
+    then: "I promise," you say. Vemund takes your hands in his. "Then I'm glad you're getting married. Aslak, you'll need a steady hand to carve the two of you on the bedposts. Give me the knife when the time comes."
+      On your way out, you stop to speak to a farmer. You borrow enough silver for a fine joint of beef. You can pay it back after harvest. Why spoil Aslak's good day by telling him how little you have to spare?
+      Aslak comes back for you, looking very pleased. "Uncle says that if we're short of anything, we only have to ask."
+      -> effects: flags: [ho_engaged; ho_with_aslak; ho_vemund_done; ho_bad_hidden_loan], log: Vemund welcomed your marriage to Aslak. You kept a loan for the feast from Aslak., people: [id: aslak, bond: 8], silver: 3, qend: ho_vemund_done
+  + extra choice: Promise it, and say that there will always be a bowl for Vemund too   (same result as choice 1, mark: 1)
     then: "For ME?" says Vemund. "I'm the one who's giving the blessing here." "You can have both," you say. "Every evening, if you like. My aunt makes too much soup." The old skald looks at the broken comb in his hand. He is looking at it far too long.
       "Is it salty?" he asks. "Very," says Aslak. "Hm," says Vemund. Then he takes your hands, both of them, and lays them in Aslak's. "You have my blessing," he says, gruff in the voice. "I will come on Thursdays. And on the other days."
-  + extra choice: Promise it, and ask for a comb with all its teeth as a wedding present   (same result as choice 3)
+  + extra choice: Promise it, and ask for a comb with all its teeth as a wedding present   (same result as choice 3, mark: 1)
     then: "This is a good comb," says Aslak. "It has nearly all of them." Another tooth falls out. All three of you watch it roll across the high table and down on the floor. Vemund gets up without a word, and goes behind the high seat.
       He comes back with a green coat, the same one you know from the harbour. There is a comb in the pocket, made of whalebone, as smooth as an egg. "It belonged to the cook," he says. "The one who steered them home. I was to give it to somebody who tells the truth about small things as well." He winks. "You have my blessing. He never could make combs."
 

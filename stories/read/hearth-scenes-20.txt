@@ -1,4 +1,98 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 20 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 20 of 44
+
+======================================================================
+SCENE ho_last_meal: The Flour on Her Shoes
+label: Help count the winter food, k: exp, at: well, who: grelod, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_last_meal_done], min_age: 18, season: winter, start: scale
+People: id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.; id: hervor, name: Hervor, gender: woman, age: 62, role: Runs the mill where the village takes its grain.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step scale] pic: p3_1
+Grelod has set a pair of scales on her stall beside the well. Each household is bringing what food it can spare so she can divide it among the farms that have run out. The snow has shut the road over the hill. Even the men who always say they can get through have brought their sledges back.
+Bergny tips a bag of dried peas into the pan. Grelod waits for more. Your aunt turns the bag inside out and shakes it over her head. One pea comes out.
+"That one was for me," says Bergny.
+Hervor, who runs the mill by the stream, comes up with nothing in her hands. "There's no grain left in the mill. You can look for yourselves."
+She has fresh flour all over her shoes. The mill wheel has been frozen hard since before the last snow. Behind her, a hungry man sets down his empty sack and starts towards the mill with an axe.
+  * Ask the man to help you check before anyone breaks a door   (roll: stat: CHA, dc: 12, mark: 1, th: home)
+    goes well: You ask him to bring the axe in case the door is frozen shut. "We can pay for a new door with that pea if you like," says Bergny. He looks at the pea in her hand and tucks the axe into his belt.
+      Hervor leads you all down the bank. The mill door opens easily. Inside, the bins are empty. The man looks down at the flour on the floor. "Then where did that come from?"
+      -> effects: xp: 15, next: floor
+    goes wrong: He tells you his household has eaten nothing since yesterday morning and you can check whatever you like after he's had a look. By the time you reach the mill he has split the latch. There's nothing in the bins.
+      Hervor picks up the broken latch. "You're very welcome to have a bite out of this." He sits on the step. Bergny sits down beside him and takes a piece of dry bread from her sleeve.
+      -> effects: renown: -2, next: floor
+  * Follow the flour marks while Bergny keeps the man at the stall   (roll: stat: PER, dc: 12, mark: 1, th: home)
+    goes well: The white marks go up the bank from the mill door, but just below the door you find tracks going the other way. Somebody has dragged heavy sacks through the snow towards the stream. The tracks stop at a little hatch under the mill door.
+      You call the others down. Hervor lets you into the mill. Grelod looks round the empty room. "Are you going to tell us what went through the hatch?"
+      -> effects: xp: 15, next: floor
+    goes wrong: You follow the marks down the bank and put a foot straight through the snow into the mill ditch. Hervor hauls you out by the back of your coat. Your wet boot comes off in her hand.
+      By the time she has got you inside, the others are there too. Bergny rubs your foot with the end of her apron. Grelod turns your boot upside down. A handful of good barley falls out with the snow.
+      -> effects: hp: -2, next: floor
+  * Take Hervor up on her offer and let her open the door herself   (mark: 1, th: people)
+    then: Hervor takes her key out and walks beside you down to the mill. Grelod brings the scales. Bergny and the man with the axe follow you inside. There is barely enough grain in the bins to feed a mouse.
+      Then you hear a little rush of grain under the floor. The man gets to his knees and puts his ear to the boards. "There's your mouse," he says. "I'd like to see the size of the cat."
+      -> effects: people: [id: hervor, bond: 5], next: floor
+  + extra choice: Say that if the wheel is frozen, her shoes must have been grinding by themselves   (same result as choice 3, mark: 0)
+    then: Everybody looks at the shoes. Hervor looks at them as well. They are white up to the ankles. Somebody laughs, somewhere in the back, a dry little winter laugh, and the man with the axe loses his grip on being angry. "They're good workers," says Hervor hoarsely. She takes out her key.
+      "Come, then," she says. "All of you. I'm too tired to lie." She unlocks the mill herself. The bins are quite empty. But when the last man comes in, the floor gives a tiny sigh under him, and something trickles down there, like rain in a jug.
+  + extra choice: Give the man with the axe your own bread, and ask him to wait   (same result as choice 3, mark: 2, but with: flags: [ho_good_winter_bread])
+    then: It was going to be your supper. He looks at it for a long time before he takes it. He breaks it in two, puts the bigger half inside his shirt, and eats the smaller one standing. "I've got three at home," he says. Then he puts the axe down in the snow.
+      Hervor has seen it. Her mouth moves. "Come," she says, to you and to him. "I have something to show you. I should have done it before." She takes out her key and goes first down the bank. She walks like somebody who has been carrying something heavy for a long time.
+
+[step floor] pic: p1_2
+In the middle of the mill Grelod kicks the floor with her heel. You hear something move underneath. Hervor puts her back against the wall. "If I show you where it is, will you listen before you start carrying sacks away?"
+She lifts a board with a hook. There is a dry space between the floor and the channel that takes water to the wheel. You can see sacks stacked right up to the boards. Some have red wool sewn into the seams.
+"Seed for spring," says Hervor. "Eat it now and we'll have nothing to put in the ground. I moved it when people started coming to the mill at night."
+Grelod takes a pinch of flour off Hervor's shoe. "Then what have you been grinding by hand? You don't plant flour."
+The man with the axe is on the step. He can see the sacks. You can hear him calling his neighbours over.
+  * Check the stick where Hervor cuts a mark for each sack of seed she takes in   (roll: stat: INT, dc: 15, mark: 0)
+    goes well: You lay the stick along the opening. There is a cut for every sack a farmer left here for spring. The cuts match the sacks with red in the seams. The plain ones have no place on the stick.
+      "My own barley," says Hervor. "For eating. I've been grinding it and putting a bowl outside each house where somebody's ill." Grelod looks down at the plain sacks. "There are people walking about who could use a bowl too."
+      -> effects: facts: [mill_seed], xp: 20, next: divide
+    goes wrong: You count the same row twice and accuse Hervor of hiding half the village's crop. She pulls the stick out of your hand. "Come down here and count them to my face."
+      You climb down. The red seams mark seed. The plain sacks are her own food. She opens one to show you the little hand mill she has been using to make flour for sick neighbours. When you try to apologise she hands you the heavy end of the sack.
+      -> effects: facts: [mill_seed], people: [id: hervor, bond: -5], next: divide
+  * Ask Bergny whether she knows who has been getting fresh flour   (mark: 0)
+    then: Bergny nods. "I carried a bowl of it up to a sick woman myself. I said I wouldn't give a name and I won't. I thought that was the last of it, Hervor."
+      Hervor touches the plain sacks. "Those are mine. I wanted enough to feed the sick until the road opens. The red ones are the village seed." The man on the step holds up his sack. "And how ill do I have to be?"
+      -> effects: facts: [mill_seed], people: [id: bergny, bond: 6], next: divide
+  * Ask the man at the door to go down with you and lift a sack of each kind   (mark: 0)
+    then: He takes the other end. Together you lift a plain sack and a sack with red wool into the light. The red one has a farmer's name and the word for seed cut on a wooden tag. The plain one belongs to Hervor.
+      "I grind a little out of that one for the sick," she says. He looks at the plain sack. "I could have helped you carry it. You know where I live."
+      -> effects: facts: [mill_seed], xp: 10, next: divide
+  + extra choice: Say that she should have told you, and that you understand why she did not   (same result as choice 2, mark: 0)
+    then: "Do you?" says Hervor. "If I had said that there was seed, somebody would have come with an axe," she says. "And if I had said that there wasn't, somebody would have come with an axe." She looks at the man in the doorway. He looks at his hands.
+      "The red ones are the spring," she says. "Everybody's spring. The plain ones are mine. I have been grinding for the sick at night, by hand, while all of you were asleep." She holds out her palms. They are full of blisters. Bergny takes one look at them, and starts tearing strips off her apron.
+
+[step divide] pic: p1_2
+You stand at the open mill door. People are crowded on the bank outside. Grelod has hung her scales from a beam and Bergny has picked up an empty scoop. The man with the axe has gone back to his place in line.
+Hervor agrees to open her own sacks if the sick still get their bowls. There is enough for a thin meal for everybody. There would be enough for a much better meal if you took some of the seed as well.
+"I tried asking the big farms for a loan," Hervor says. "They wanted my mill as a pledge. That means they keep it if I can't pay back the grain. I nearly said yes."
+Bergny holds out the scoop to you. "If you know somewhere else we can look, tell us. Otherwise I'll start at this end and you can tell me how full to make it."
+  * Give everyone a small share and leave the seed where it is   (mark: 2, th: home)
+    then: You show Bergny how much to take. She runs a finger across the top of each scoop and Grelod checks the weight. Hervor carries the first bowls out herself. Nobody cheers. The first man in line looks in his sack and ties it shut very carefully.
+      On his way out he stops at a split board beside the wheel. "Have you got a spare bit of oak?" he asks Hervor. "I can mend that."
+      -> effects: flags: [ho_seed_safe; ho_last_meal_done; ho_good_seed_share], renown: 2, people: [id: grelod, bond: 6]
+  * Ask the big farms to lend to the whole village in front of witnesses   (roll: stat: CHA, dc: 15, mark: 2, th: home)
+    goes well: You ask who will grind the grain for the big farms if Hervor loses the mill. The men on the bank begin to ask the same question. One farmer offers a sack in return for the same weight after harvest. Another holds up two fingers.
+      Grelod cuts the loans into a fresh stick while Bergny fills the scoop. Hervor puts her mill key back on her belt. Her hand stays over it while the neighbours file past.
+      -> effects: flags: [ho_mill_kept; ho_last_meal_done; ho_good_winter_loan], renown: 4, people: [id: hervor, bond: 10]
+    goes wrong: Nobody will promise a whole village will pay. The man with the biggest farm holds out his hand for the mill key. Hervor gives it to him in return for grain and the right to work here until harvest.
+      Bergny fills the scoop. You offer to help Hervor grind. "Yes," she says. "And stand where I can see you. I'm going to be angry with you for a bit."
+      -> effects: flags: [ho_mill_pledged; ho_last_meal_done; ho_good_winter_loan], renown: -2, people: [id: hervor, bond: -5]
+  * Use some seed and leave a strip of your own field empty in spring to cover it   (req: facts: [mill_seed], mark: 2, th: home)
+    then: You take a sack with a red seam and promise the farmer who owns it the seed meant for the strip below your gate. Bergny asks if you know how many loads of manure she carried to that strip. You do. She tells you anyway.
+      Then she hands the man with the axe a full scoop and a little more. "For the walk up the hill," she says.
+      -> effects: flags: [ho_seed_spent; ho_last_meal_done; ho_good_field_strip], people: [id: bergny, bond: -4], renown: 2
+  * Open a sack of seed and let the owner replace it in spring   (bad: 1, mark: -2, th: home)
+    then: You cut the red wool. The man who brought the sack steps forward. "Where am I meant to get more seed?"
+      "The road will be open by then," you say. "You can buy some over the hill."
+      Bergny fills the bowls for the sick first. Then she hands you the scoop. There is enough to fill it right to the top for every household. The man with the axe takes off his cap to you.
+      When the owner of the seed reaches the front, he holds out both hands. You tip his share into them. When he asks for his sack back, you look down and lift your foot.
+      -> effects: flags: [ho_last_meal_done; ho_bad_red_seam], log: You gave out full shares and left one farmer to replace the seed at his own cost., people: [id: hervor, bond: -6], qend: ho_last_meal_done
+  + extra choice: Divide it, and let the children go first   (same result as choice 1, mark: 2, but with: flags: [ho_good_small_bowls])
+    then: There is some muttering. Then the man with the axe steps to the side, and lifts a small girl forward by her armpits. After that nobody mutters. They come with bowls that are much too big for them. Bergny levels off each scoop with a finger, and drops something extra in when Grelod is looking the other way. Grelod is looking the other way a great deal.
+      The grown-ups get less. They know it, and they nod. The seed is lying under the floor with red wool in its seams, whole. "In the spring," says Hervor to the smallest one, "you can come and see where it goes."
+  + extra choice: Say that you know of a ham   (same result as choice 1, mark: 1)
+    then: Your aunt turns to stone with the scoop in her hand. "What ham?" says Bergny. "The one behind the loose board," you say. "And the one behind the other loose board." It is so quiet that you can hear the icicles. "I was keeping those for an EMERGENCY," says Bergny. Everybody looks at her. She looks at everybody.
+      Then others begin to clear their throats as well. There turns out to be a cheese under a bed, and a barrel of herring that somebody had forgotten in quite a particular way. The seed stays where it is. There is soup for everybody that night, and it has got ham in it.
 
 ======================================================================
 SCENE ho_moon_oar: The Seat He Kept for Runa
@@ -84,91 +178,5 @@ Njal looks round at his little boat. "I've got a bad back," he whispers to you. 
   + extra choice: Say to Njal that he should tell her that he misses her   (same result as choice 3)
     then: "She KNOWS that," says Njal, much too loudly. Runa is looking at her feet. The wood of the rack shines through them. "I know it," she says. "But I have come a long way." It is quiet for so long that a wave has time to come in and go out again.
       "I keep the seat dry," says Njal at last. His voice has got stuck on something. "Every day. I say that it is for the fish." "I sit in it," says Runa. She gives him the bundle of shoes. "Take these home for me." At the pier he holds them in his lap for a long time, before he asks if you would help him carry them up to the hall.
-
-======================================================================
-SCENE ho_alva_terms: What a Cook Is Worth
-label: Stand with Alva while she names her price, k: talk, at: hall, who: alva, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married; ho_alva_offer], not_flags: [ho_alva_terms_done], min_age: 18, start: offer
-People: id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.; id: dalla, name: Dalla Redcap, gender: woman, age: 42, role: Keeps a food stall in Reed Bay and hires cooks for other markets.; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
-
-[step offer] pic: p2_1
-Dalla Redcap has brought her pack horses right up to the hall. She has to hire somebody to cook at her new stall before the market carts leave Alder Bay. Alva has asked you to sit beside her while she hears the offer. Yusuf is at the other end of the table cutting a loaf into thinner and thinner slices.
-"A place to sleep, your meals, and a good pair of shoes for the whole market season," says Dalla. "You'd be in charge of the pot. You'd get to see a different town at every stop."
-"And the pay?" asks Alva.
-"I've just told you."
-Alva has put her best dress on for this. She smooths it over her knees. "I want to go so badly I nearly said yes just then," she says to you. "Will you help me find out what she pays the cook at her other stall?"
-  * Ask Dalla to put the cook's red stones on the table   (req: facts: [alva_wages])
-    then: Dalla opens the little bag she uses to count her takings. Out come the plain stones for food and firewood. Then she tips the red ones into her hand. "Who told you how I divide the money?"
-      Alva leans right over the table. "How many of those did the cook get?" Dalla counts out five stones for herself and one for the cook. "A share of the money as well," she says.
-      -> effects: people: [id: alva, bond: 10], xp: 15, next: loaf
-  * Ask Yusuf to hire the other cook away from Dalla   (roll: stat: CHA, dc: 15)
-    goes well: Yusuf sets down the bread knife. "Meals and shoes? For that I'd take your other cook myself. I'd throw in a warm coat."
-      "You'd have to do better than that," says Dalla. "She takes a share of every pot we sell." She looks at you. Yusuf looks down at the bread. "Well," says Alva. "I'm very glad we had the chance to clear that up."
-      -> effects: people: [id: alva, bond: 9], xp: 15, next: loaf
-    goes wrong: Dalla asks Yusuf what he pays Alva. He tells her. Alva turns slowly on the bench. "That's what you said you'd pay me when I could carry a tray without spilling. I do that now. I still get the old pay."
-      Yusuf goes to fetch his purse. Dalla goes to the horses. Her other cook comes in. "Ask about the red stones," she tells you. "I get a share of the takings on top of food and a bed." Alva takes a breath. "Stay beside me. We'll try that."
-      -> effects: xp: 5, facts: [alva_wages], next: stones
-  * Work out the cost of a bowl from the beans and meat Dalla buys   (roll: stat: INT, dc: 16)
-    goes well: You ask Dalla what goes into each pot and lay out bits of crust to show what she takes in. You put all the crust left after expenses on her side of the table.
-      "I wish," she says. She moves a share across to the place beside Alva. "That's for the cook." Alva puts her hand on the crust before Dalla can take it back. "And I'd be doing which job?"
-      -> effects: people: [id: alva, bond: 10], xp: 20, next: loaf
-    goes wrong: You make a brave start with the crusts. Then Yusuf points out you've charged Dalla for a whole cow every time she makes a pot of stew. Dalla gets up. "I'll give you some room to fit all that meat in."
-      While Dalla is outside, Yusuf tells you her other cook gets a share of the money from every pot as well as food and a bed. "She counts it out with red stones." Alva sweeps the crusts away. "Let's ask again. This time leave the cows to me."
-      -> effects: people: [id: dalla, bond: -3], facts: [alva_wages], next: stones
-  + extra choice: Ask Dalla how many shoes one can eat   (same result as choice 3)
-    then: "I beg your pardon?" says Dalla. "She gets meals and shoes," you say. "In the winter there are no markets. I was only wondering how one cooks them." Yusuf makes a sound down in the bread. Alva is sitting very straight, and her lips are pressed together. She is never going to be able to hold it.
-      "With ONIONS," says Alva, and then she is lost. Dalla looks at her as she is lying there across the table, and something happens in her stern face. "All right," she says. "My other cook gets a share of every pot. I thought that you didn't know." She sighs. "One can always try."
-  + extra choice: Tell Alva that she can ask for as much as she would have asked for on behalf of a friend   (same result as choice 3)
-    then: Alva looks at you. "For YOU I would have asked for a horse," she says. "Then ask for a horse," you say. She turns to Dalla, and it is as if somebody had put another person on the bench. She lays her forearms on the table. "What does the other one get?" says Alva. "Not the shoes. The rest."
-      Dalla raises her eyebrows. She has bargained with sailors and priests of six different gods, and she knows when a price has gone up. "A share," she says. "Of each pot." "There," says Alva. Under the table she is squeezing your hand so hard that your fingers go white.
-
-[step stones] pic: p2_1
-Dalla comes back into the hall. Alva asks her to bring out the bag of stones she uses to count the money from her stall. "I know about the red ones now. Why didn't you offer me a share?"
-"Because I've never tasted anything you've cooked," says Dalla. "The woman who works for me in Reed Bay can make a good thick soup out of the water a pig has washed in."
-"So can I," says Alva. "I generally leave the pig out."
-Yusuf sets a covered pot on the table. "She made this for our dinner. You can try it if you like."
-Dalla reaches for a spoon. Alva keeps her hand on the lid. "Before you taste it I want to know what I have to do to earn those stones." She turns to you. "What would you call a fair test?"
-  * Give Dalla a bowl and see if she asks for more
-    then: Dalla tastes a spoonful. Alva watches her mouth. "Well?" she asks. Dalla keeps eating. She scrapes the bottom of the bowl, breaks off a bit of bread and wipes it clean.
-      "I could do with a little more," she says. Alva takes her bowl. "I'll take a share of the money then." Dalla looks at the empty spoon in her hand. "You could have told me that was the test. Yes, all right."
-      -> effects: people: [id: alva, bond: 10], xp: 10, next: loaf
-  * Ask Yusuf how often people come back for Alva's soup
-    then: Yusuf calls to the men at the door. "What do you come here for on a wet day?" One says the roof. The others name the soup. "And on a dry day?" The man who said the roof asks if he can change his answer.
-      Dalla laughs. "All right, Alva. The same share as my other cook. Now may I have a taste of what I'm paying for?"
-      -> effects: people: [id: yusuf, bond: 5; id: alva, bond: 8], next: loaf
-  * Ask if Alva can earn the usual share and still leave Dalla a profit   (req: facts: [alva_wages])
-    then: Dalla lays out the stones for a pot of soup. Alva tells her how much barley she used, what the bones cost and how many bowls are in the pot. Dalla checks the last part with the ladle herself.
-      "There's a bowl over," she says. "That's mine," says Alva. "You did say meals as well." Dalla pushes the red stones towards her. "I did. You've earned these too."
-      -> effects: people: [id: alva, bond: 10], xp: 15, next: loaf
-  + extra choice: Suggest that the goat should be the judge   (same result as choice 1)
-    then: "What goat?" says Dalla. The goat is standing in the doorway. She has smelled the soup from the other side of the village. Alva puts a bowl on the floor. The goat has eaten roofs, trousers and most of Grelod's fence. She sniffs. She tastes. Then she sits down, as politely as a guest at a feast, and licks the bowl until it shines.
-      "She has never finished ANYTHING before," says Yusuf, shaken. Dalla looks at the goat, and at the pot. She pulls up her sleeves and takes a spoon. After that you do not see her face for some time. "The same share," comes her voice from inside the bowl.
-  + extra choice: Say that Dalla should be tested too: can she say what is in the soup?   (same result as choice 2)
-    then: Dalla puts out her chin. She tastes. "Barley," she says. "Leek. Smoked bone." She tastes again, and frowns. "There is something else in there." "Yes," says Alva. "What is it?" Alva puts the lid back on. "That is the share," she says.
-      Yusuf has to turn round and look at a wall. It is quiet for a long time. Dalla looks at the lid. She looks at the girl who is holding her hand on it. "I have paid far too much for stupider things than that," she says and starts to count out red stones. She never finds out what it was. It was a little of the pepper that Yusuf keeps for himself. Yusuf does not know that either.
-
-[step loaf] pic: p2_1
-Alva looks Dalla straight in the eye. "The same share as your cook in Reed Bay, and meals and a bed as well," she says. "Say it once more, so that Yusuf and my friend can remember it."
-Dalla looks at Yusuf, and then at you. "The same share," she says very clearly. "That is the bargain." Then she goes to water her horses.
-"If I leave this hall," Alva says to Yusuf, "will you have me back when the market season ends?"
-"I ought to tell you I'll find somebody better," he says. "I've been standing here trying to say it while I cut the bread. Look what I've done." He holds a slice up. You can see his eye through it. "Of course I'll have you back."
-Alva looks at the door. "I thought I wanted to go everywhere. Now I think I'd like to try one place first. Is it very foolish to change the bargain when I've just got what I asked for?"
-  * Suggest she ask for the first market and decide about the rest there
-    then: Alva goes out to Dalla. You and Yusuf stand just inside the door. "You'll have to teach somebody else if I don't like it," Alva says. "But if I do you'll have a cook who wants to be there."
-      Dalla asks whether she can make flat bread on a hot stone. Alva says yes. They shake hands for the first market. Yusuf lets out a long breath. "She'll want my stone."
-      -> effects: flags: [ho_alva_trial; ho_alva_terms_done], people: [id: alva, bond: 14], renown: 2
-  * Offer to stand beside her if she wants the whole season after all
-    then: Alva thinks it over. "A whole season. I'll never get past the first bend if I keep turning round to see who wants me back." She goes out with you and gives Dalla her hand on the bargain.
-      Through the door Yusuf calls, "The cook here wants to know what you're taking for the road." Alva looks at his pile of bread. "That'll do nicely. I can carry it all in one shoe."
-      -> effects: flags: [ho_alva_season; ho_alva_terms_done], people: [id: alva, bond: 12], xp: 20
-  * Ask Yusuf what he could offer if she worked only the markets near home
-    then: Yusuf offers her first choice of the busy market days and a share of the extra bowls she sells here. Alva goes outside and asks Dalla if she can take the work in Reed Bay alone. Dalla needs somebody for the whole road.
-      "Then I'll stay," says Alva. She comes back inside and takes the knife from Yusuf. "Now give me a fresh loaf. I want to show you how much bread goes with my stew."
-      -> effects: flags: [ho_alva_near; ho_alva_terms_done], people: [id: alva, bond: 10; id: yusuf, bond: 6]
-  + extra choice: Say that it is not foolish. You have to know what you wanted before you can change it   (same result as choice 1)
-    then: "Did you do that?" asks Alva. "Wanted something, and got it, and then stood there?" "All the time," you say. She laughs, and dries her eyes with the back of her hand. Then she goes out to the horses. You can hear her voice through the wall, and it does not shake.
-      "One market first," she says when she comes back. "Then we will see." She takes a slice of Yusuf's bread and looks at you through the hole in it. "I can see you from here," says Alva. "I will look through this when I'm homesick." Yusuf has to go and count barrels.
-  + extra choice: Say that she can always send back the shoes if the road is too long   (same result as choice 2)
-    then: "And come home BAREFOOT?" says Alva. "Like a proper traveller," you say. "With a story." She straightens her back. You can see it as clearly as if it was painted on the wall: Alva, on top of a cart, with nine cups, and the whole world in front of her.
-      "The whole season," she says, and slaps her hand down on the table. "If I come home after one, I'll only wonder about the others." She shakes hands with Dalla, and then with you, and then with the goat. Yusuf has cut up four loaves by now. "For the road," he says. "It is a very long road."
 
 === END OF FILE hearth-scenes-20.txt

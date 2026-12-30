@@ -87,26 +87,33 @@ It is equal. You can see that when you look at their hands. Then they turn round
     flag: ta_high
     text: Snari has had his salt in the shed at the high landing all this time. "It has been quite dry," he admits when nobody important is listening.
   3: flag: ta_m_rock, text: Snari looks over at the wooden face on Drifa's lap every now and then. "Is the rock still free?" he asks out of the corner of his mouth.
-  * Say that the floor can be lifted out, so that both of them get what they need   (tone: honest)
+  * Say that the floor can be lifted out, so that both of them get what they need   (tone: honest, mark: 2, th: home)
     then: You explain it slowly. The boards are only pegged. Whoever mended them did it so that they can be taken up again. Snari gets the ground, and it is dry. Drifa gets the floor, and she can put it down wherever she likes, in a barn, or on a beach. It becomes so quiet that you can hear them thinking.
       "Who thought of that?" asks Oddveig. "The one who mended it," you say. Everybody looks at Toste. He is trying to hide behind a very small woman. "I only thought that it would be nice to have the choice," he mumbles. Every single hand goes up. Snari puts up both, and has to take one down again.
-      -> effects: renown: 3, people: [id: drifa, bond: 12; id: oddveig, bond: 10; id: toste, bond: 8], xp: 15, flags: [ho_e_vote_done], log: The village voted: Snari got the ground, and the players got the floor.
-  * Call for the people who gave their names for the players   (tone: bold, req: flags: [ta_stage])
+      -> effects: renown: 3, people: [id: drifa, bond: 12; id: oddveig, bond: 10; id: toste, bond: 8], xp: 15, flags: [ho_e_vote_done; ho_good_temple_floor], log: The village voted: Snari got the ground, and the players got the floor.
+  * Call for the people who gave their names for the players   (tone: bold, req: flags: [ta_stage], mark: 1, th: home)
     then: You do not have to make a speech. You read out the names from Oddveig's piece of wood, one after the other, and for every name somebody stands up. The woman from the beach. Her sister. Njal, who still wants to be paid for a cod. It takes a long time, and they go on standing there.
       Snari counts. He counts once more. You can see his lips move. "I would sell more salt to them," he says slowly, "if they stopped here to watch something." "There you are," says Oddveig. He gets the ground, and the players get the floor. They shake hands on it, and she cuts it into the stick before he has time to add anything.
       -> effects: renown: 4, people: [id: oddveig, bond: 12; id: drifa, bond: 12], xp: 15, flags: [ho_e_vote_done], log: The village voted: Snari got the ground, and the players got the floor.
-  * Ask Snari and Drifa to change places, and speak for each other   (tone: kind)
+  * Ask Snari and Drifa to change places, and speak for each other   (tone: kind, mark: 2, th: people)
     then: "That is STUPID," say both of them. But the people love it, so they have to. Drifa pulls down the corners of her mouth. "I am Snari," she says. "I get up at night and feel if the sacks are damp. If they are, there is no bread for eleven men." She has stopped joking in the middle of the sentence.
       Snari clears his throat. "I am Drifa," he says. "They never let me sit down in here. So I made something that they have to be quiet for." He looks at his hands. It is a while before anybody says anything. After that they do not need to vote. They sit down on the edge of the well and divide it up: the ground to him, and the floor to her.
-      -> effects: renown: 2, people: [id: drifa, bond: 14; id: oddveig, bond: 6], xp: 15, flags: [ho_e_vote_done], log: The village voted: Snari got the ground, and the players got the floor.
-  * Say that you will only tell them once you have seen the play   (tone: funny)
+      -> effects: renown: 2, people: [id: drifa, bond: 14; id: oddveig, bond: 6], xp: 15, flags: [ho_e_vote_done; ho_good_two_voices], log: The village voted: Snari got the ground, and the players got the floor.
+  * Say that you will only tell them once you have seen the play   (tone: funny, mark: 1, th: people)
     then: "What, NOW?" says Drifa. "How else are we to know if it is worth a floor?" you say. She has not got her costumes. She has not got a stage. She has got a bucket, a goat and Toste, and she looks at you as if you had given her a kingdom.
       They do the one about the dead man with the wrong nose. Toste dies on the edge of the well, and falls in, and it is not a part of the play, but nobody notices. Snari laughs until he gets hiccups. When the hands go up afterwards, his is the first. "But the GROUND is mine," he says and hiccups. "The ground is yours," says Drifa graciously. They pull Toste up in the bucket.
       -> effects: renown: 2, people: [id: drifa, bond: 12; id: toste, bond: 6], xp: 15, flags: [ho_e_vote_done], log: The village voted: Snari got the ground, and the players got the floor.
-  * Let Snari win, and ask very innocently what he will do with the old boards   (tone: sly)
+  * Let Snari win, and ask very innocently what he will do with the old boards   (tone: sly, mark: 1, th: home)
     then: "Boards?" says Snari. He has just won. He has not thought any further. "That floor," you say. "It must go before you can put the salt in. It will take ten men two days. It will be expensive." You can see him begin to sweat. "Unless somebody would carry it away for nothing."
       "WHO would do that?" says Snari. "I do not know," you say. Drifa is studying a cloud. "I suppose that we could HELP you," she says at last, with a deep sigh. He shakes her hand and thanks her. He has thanked her three times before you see it reach him. "Wait a bit," says Snari. But Oddveig has already cut it into the stick.
       -> effects: people: [id: drifa, bond: 14; id: oddveig, bond: 8], xp: 15, flags: [ho_e_vote_done], log: The village voted: Snari got the ground, and the players got the floor.
+  * Reserve the front row for yourself and Snari's crew if they move the boards   (bad: 1, mark: -1, th: people)
+    then: You point out that the floor comes apart. Snari can have the ground if his men carry the boards wherever Drifa wants them. In return you offer them the best seats at every play.
+      "Eleven places," says Snari. "Twelve if I come."
+      "Thirteen," you say. "I like to see what's going on."
+      The crew cheer. Hands go up all round the well. Oddveig turns the stick over to make room for the names.
+      Drifa watches her cut yours. "Do you want us to carry you there as well?"
+      -> effects: flags: [ho_e_vote_done; ho_bad_front_row], log: Snari got the ground and the players got the floor. You kept the front row for yourself, Snari and his crew., people: [id: snari, bond: 6; id: drifa, bond: -3], qend: ho_e_vote_done
 
 ======================================================================
 SCENE ho_e_goats: The Room over the Goats

@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 12 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 12 of 44
 
 ======================================================================
 SCENE ho_moon: The Dance on the Outermost Rock
@@ -63,28 +63,28 @@ There is something wrong with the well. The long pole that usually lifts the buc
 You look down. The woman has both hands round the bucket rope. The bucket has tipped over and come down over her head. From inside the bucket a very clear voice says, "If anybody is going to fetch the smith, tell him to bring a ladder. And tell him I want a word with him about that pin."
 "That's Vigdis Bluehand," says Grelod. "She dyes wool. The pin came out of the pole, and she ran out and grabbed the rope. I don't know what she was thinking."
 One of the boots comes off in Grelod's hand.
-  * Reach down and pull Vigdis up by her belt   (roll: stat: STR, dc: 12)
+  * Reach down and pull Vigdis up by her belt   (roll: stat: STR, dc: 12, mark: 0)
     goes well: You get your hand through the back of her belt. Grelod lets go of the other boot and takes hold of your belt to keep you from falling in. Between you, you get Vigdis up over the edge and down on the grass.
       "You can let go now," says Vigdis. You do. She takes the bucket off her head. "I meant you, Grelod. Look at the poor thing's face."
-      -> effects: people: [id: vigdis, bond: 10], xp: 15, next: yard
+      -> effects: people: [id: vigdis, bond: 10], xp: 15, flags: [ho_good_well_rope], next: yard
     goes wrong: Her belt breaks. You hit your ribs on the edge of the well and Vigdis goes down into the water. For a terrible moment you can see only the bottom of the bucket.
       Then she comes up without it. "Put your foot down here!" she calls. She climbs up you with great skill. When she gets out she looks at the marks on your ribs. "Oh, I did that last bit with my knee."
-      -> effects: people: [id: vigdis, bond: 8], hp: -3, next: yard
-  * Get the loose end of the rope round the post   (roll: stat: DEX, dc: 12)
+      -> effects: people: [id: vigdis, bond: 8], hp: -3, flags: [ho_good_well_rope], next: yard
+  * Get the loose end of the rope round the post   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: You get a turn of rope round the post just before the other boot comes off. Vigdis hangs quite still. You tell her what you have done.
       "Good," she says from inside the bucket. "I shall stand on the stones and walk up backwards. You take in the rope." It works beautifully. At the top she sits down beside the well and asks if the earth is going round for you too.
-      -> effects: people: [id: vigdis, bond: 10], xp: 15, next: yard
+      -> effects: people: [id: vigdis, bond: 10], xp: 15, flags: [ho_good_well_rope], next: yard
     goes wrong: You throw the rope round the post and catch the corner of Grelod's stall. The whole thing comes forward. You have to sit on it to keep the rope tight while Vigdis climbs out.
       Grelod looks under you. "Those were my best peas." You pay her for them. "Never mind," says Vigdis, taking the bucket off. "I've got a very good way of getting green out of wool."
-      -> effects: people: [id: vigdis, bond: 9], silver: -2, next: yard
-  * Tell Grelod to hold your legs and go down after the bucket
+      -> effects: people: [id: vigdis, bond: 9], silver: -2, flags: [ho_good_well_rope], next: yard
+  * Tell Grelod to hold your legs and go down after the bucket   (mark: 0)
     then: Grelod sits on your legs. You hang down far enough to get your fingers under the rim and lift. A red face appears, with a very wet plait stuck across the mouth.
       "Hello," says Vigdis through it. Now she can see where to put her feet. She gets a knee into a gap between the stones and climbs out. You are still hanging there when she asks Grelod if she means to keep you. They each take a leg and haul you out.
-      -> effects: people: [id: vigdis, bond: 9], xp: 10, next: yard
-  + extra choice: Ask the bucket whether it would like some company   (same result as choice 3)
+      -> effects: people: [id: vigdis, bond: 9], xp: 10, flags: [ho_good_well_rope], next: yard
+  + extra choice: Ask the bucket whether it would like some company   (same result as choice 3, mark: 0, but with: flags: [ho_good_well_rope])
     then: "I'd rather have a ladder," says the bucket. There is no ladder. There is you. You lie down on your stomach, get two fingers under the rim, and tip it. Out comes a red face with a wet plait across the mouth.
       "Oh, it's a person," says Vigdis. "You sounded taller." Now that she can see, she puts one foot in a gap and one on your shoulder. She comes up over the edge like a cat out of a rain barrel, and shakes herself over all three of you.
-  + extra choice: Tell her calmly where every stone is, and let her climb out by herself   (same result as choice 3)
+  + extra choice: Tell her calmly where every stone is, and let her climb out by herself   (same result as choice 3, mark: 0, but with: flags: [ho_good_well_rope])
     then: "There's a flat one by your left hand," you call. "No, your other left." "I've got a bucket on my head," says Vigdis. "All my lefts are the same." But she feels her way, stone by stone, and you talk, and Grelod breathes.
       When her hand comes up over the edge, you take it. It is blue. "You've got a very good voice for wells," she says, and sits down on the grass. "Most people shout. As if I'd fallen down it because I was deaf."
 
@@ -93,22 +93,34 @@ You and Vigdis sit against the back of Grelod's stall. Grelod is at the well, te
 "Look at my hands," says Vigdis. They are dark blue up to the wrists. "I had them in the dye when I heard the pole go. I ran out and grabbed the bucket rope. Then the pole tipped and I went in head first."
 She takes a wet blue hand off your sleeve. There is a very good mark of it on the wool. She turns your arm over. There is another one on the other side.
 "You live up at Bergny's, don't you? That woman can tell who dyed a piece of wool from the other end of a field. If you go home like this she'll want to know exactly where else I've had my hands." She looks at you. "What shall we tell her?"
-  * Tell her you would like to keep the marks
+  * Tell her you would like to keep the marks   (mark: 0)
     then: Vigdis looks at the marks again. "Then let me do it properly." She puts her fingers together and makes a neat row of little blue leaves along your cuff with the edge of her thumb.
       "Bring it to my yard by the well if it comes out in the wash," she says. "Bring it if it doesn't. I'd quite like to see how it turns out."
       -> effects: people: [id: vigdis, bond: 10], flags: [ho_print; ho_vigdis1_done]
-  * Give her a hand with the wet boots
+  * Give her a hand with the wet boots   (mark: 1, th: people)
     then: You hold a boot upside down. Out comes a small wooden spoon. "Oh, there's the other one," says Vigdis. She reaches into the other boot and produces its fellow.
       "I have to taste what I'm cooking and measure what goes into the dye. I keep the spoons in different boots so I know which is which." She looks from one to the other. "I think I'll have bread."
       -> effects: people: [id: vigdis, bond: 9], xp: 5, flags: [ho_vigdis1_done]
-  * Ask why she tried to stop the pole
+  * Ask why she tried to stop the pole   (mark: 1, th: people)
     then: She points to the other side of the well. You can see a low seat there, just where the heavy end of the pole came down. "Grelod usually sits there to shell peas. I couldn't see whether she was there."
       Grelod is standing just behind you. She takes off her dry shawl and puts it round Vigdis. "Next time," she says into her ear, "just call my name."
       -> effects: people: [id: vigdis, bond: 11], xp: 5, flags: [ho_vigdis1_done]
-  + extra choice: Put your own hands in the dye, and leave two marks on HER sleeves   (same result as choice 1)
+  * Pass your worn tunic off as new and ask for a sleeve   (bad: 1, mark: -1, th: word)
+    then: "I only just got this tunic," you say, tucking the worn cuff under your arm. "Could you pay for a sleeve?" A new sleeve would save you a good deal of mending before winter.
+      "I can get most of that out," says Vigdis. "Mind you, I did put it there."
+      She takes a piece of silver out of her belt and slips it into your hand. "Bring me the old sleeve when you cut it off. I want to try something with the blue. If it works, I'll show you how to do it."
+      -> effects: flags: [ho_vigdis1_done; ho_bad_blue_sleeve], log: Vigdis paid you for a new sleeve after you hid the worn cuff., people: [id: vigdis, bond: 7], silver: 1, qend: ho_vigdis1_done
+  * Take the waiting pails down to the stream yourself   (mark: 2, th: home)
+    then: "Tell Bergny you'll be late," says Vigdis. "There are eight of them."
+      You get the first two pails back up the bank and discover a ninth. By the time you come up with the last one, Vigdis has found dry clothes and a lump of chalk. She has drawn a little picture on each pail to show you where to take it.
+      "Take that one to the house with the goat," she says.
+      "Is that a goat?"
+      "Go and look at the man who lives there. Then come back and tell me what you'd have drawn."
+      -> effects: flags: [ho_vigdis1_done; ho_good_water_round], log: You carried water from the stream while the well was out of use., people: [id: vigdis, bond: 10], xp: 10
+  + extra choice: Put your own hands in the dye, and leave two marks on HER sleeves   (same result as choice 1, mark: 0)
     then: Vigdis looks at the two handprints on her arms. Then she looks at you. "Those are too high up," she says. She takes your wrists, moves your hands down a little, and presses them firmly in place. "There. Now it looks as if you meant it."
       Now you are both blue to the elbows. "We can tell your aunt that we fell into the same well," she says. She does not let go of your wrists at once. "It doesn't come off, you know. Not until the full moon. We'll have to be seen together."
-  + extra choice: Say that you will tell Bergny exactly what happened   (same result as choice 3)
+  + extra choice: Say that you will tell Bergny exactly what happened   (same result as choice 3, mark: 1)
     then: "The truth?" says Vigdis. She tries it out. "I went head first into the well because I grabbed a rope to stop a pole that might have hit Grelod, who wasn't there." She shakes her head. "She'll never believe it."
       There is a sound behind you. Grelod is standing there with a pea in her hand. "That's my seat," she says slowly. "By the pole. I'd only just got up." She takes off her dry shawl and puts it around Vigdis, quite roughly. "She'll believe it," says Grelod. "I'll tell her myself."
 
@@ -122,25 +134,25 @@ Vigdis waves you into the little yard behind the well. She shuts the gate and ta
 "Put it on," she says. "I need somebody to stand still inside it while I move the pin. My mother can do it on a peg. I always get the shoulder wrong."
 There is a little woollen bag loosely sewn inside the neck. While Vigdis is busy with the pin, the bag turns over and a handful of small wooden sticks falls out. Each has a different name cut into it. You know some of the names. They belong to women who could never pay for a cloak like this. There are little cuts beside the names, more on some sticks than on others.
 Vigdis goes very still. "How many of those did you read?"
-  * Tell her which names you saw
+  * Tell her which names you saw   (mark: 1, th: word)
     then: You tell her. At the name of an old woman who sells eggs, Vigdis stops you. "Her sons think she sold a cow to pay for it. She hasn't got a cow. She hasn't even got all the hens they think she's got."
       She takes the pin out and helps you off with the cloak. "I'd better tell you what we do here before you go and ask her about the cow."
       -> effects: people: [id: vigdis, bond: 9], xp: 5, next: line
-  * Look at the pin instead of reading any more names   (roll: stat: PER, dc: 12)
+  * Look at the pin instead of reading any more names   (roll: stat: PER, dc: 12, mark: 1, th: people)
     goes well: The point of the bronze pin has split. You show Vigdis where it makes a pair of little holes every time she sticks it through the shoulder. "Oh, that's a nuisance," she says. "People will know it's the same cloak."
       She takes it off you. "There. I've told you half of it. I might as well tell you the part that makes me look a little less like a thief."
       -> effects: people: [id: vigdis, bond: 10], facts: [split_pin], next: line
     goes wrong: You try to turn the pin so that she can see how it catches on the cloth. It goes into your thumb instead. Vigdis pulls the cloak away just in time to keep you from bleeding on it.
       "Sorry," she says. "I should have warned you. Lots of people have trouble with that pin." She gets you a clean rag. "That's what the names are for. I have to remember whose turn it is."
       -> effects: people: [id: vigdis, bond: 7], hp: -1, next: line
-  * Turn the sticks face down and help pick them up
+  * Turn the sticks face down and help pick them up   (mark: 2, th: people)
     then: You gather the sticks without turning any more of them over. Vigdis counts them into the bag. She counts them again and then asks you to lift your foot. "There. That's the woman who runs the smokehouse. She'll be wanting that back."
       She takes the cloak off your shoulders and hangs it over the line. "I like what you did just now. I'd like to tell you why."
-      -> effects: people: [id: vigdis, bond: 12], flags: [ho_discreet], next: line
-  + extra choice: Say that you cannot read, and that the sticks look like very thin people   (same result as choice 3)
+      -> effects: people: [id: vigdis, bond: 12], flags: [ho_discreet; ho_good_cloak_names], next: line
+  + extra choice: Say that you cannot read, and that the sticks look like very thin people   (same result as choice 3, mark: 0)
     then: "You can't read," says Vigdis. You are standing there with a stick upside down. "Not a rune," you say. "I read the runes over the hall door this morning by accident." She bites her lip. You gather up the thin people, one after another, and put them to bed in their bag.
       "That one has a very big nose," you say. "That's the rune for G," says Vigdis. And then she laughs, and breathes out properly for the first time since they fell. "You're good at not knowing things. I'd like to tell you why it matters."
-  + extra choice: Say that you read three of them, and that you will forget them again   (same result as choice 1)
+  + extra choice: Say that you read three of them, and that you will forget them again   (same result as choice 1, mark: 1)
     then: "Which three?" You tell her. She looks at you carefully, as she looks at a piece of cloth before she buys it, along the threads and across them. "You could have said none," says Vigdis. "You'd have known if I was lying," you say. "I would," she says.
       She unpins your shoulder. "One of them told her sons that she'd sold a cow. She hasn't got a cow." She hangs the cloak back over the line. "You'd better hear the rest. It's easier to forget a thing when you know what it is."
 
@@ -149,22 +161,28 @@ Vigdis spreads the cloak out over the line between you. "When people go to a fea
 "Does your mother know?" you ask. Rannveig, her mother, does the sewing here. She also keeps the silver for buying new wool.
 "She thinks I sold it. I paid her out of my own share of the last lot of cloth. I meant to tell her when I had earned it back." Vigdis opens the little bag and takes out a lump of very hard cheese. "This is how far I've got."
 She looks through the gate at the house across the lane. "She'll ask me about it. I hate lying to her. And those women trusted me."
-  * Suggest telling Rannveig about the cloak without giving names
+  * Suggest telling Rannveig about the cloak without giving names   (mark: 2, th: word)
     then: Vigdis takes the bag off the cloak and puts the sticks away in a little chest. "I keep thinking I'll have to take the whole lot over there and let her count them. I could just take the cheese."
       She looks at it and taps it against the chest. "Perhaps I'll leave that here as well. Mother has very good teeth for her age. I'd like her to keep them."
-      -> effects: people: [id: vigdis, bond: 10], flags: [ho_plain; ho_vigdis2_done]
-  * Help her work out what the loans really bring in
+      -> effects: people: [id: vigdis, bond: 10], flags: [ho_plain; ho_vigdis2_done; ho_good_cloak_truth]
+  * Help her work out what the loans really bring in   (mark: 1, th: home)
     then: You ask what she would have paid for the bread and the wool if she had bought them at market. By the time you have finished counting, the cheese is the only thing she has taken at a loss.
       "And even that," you say, "would hold the gate open." Vigdis tries it. The gate stands beautifully. Through it you can see Rannveig across the lane, looking straight at the cloak.
       -> effects: people: [id: vigdis, bond: 9], xp: 15, flags: [ho_vigdis2_done]
-  * Offer to be the first customer who pays in silver
+  * Offer to be the first customer who pays in silver   (mark: 1, th: people)
     then: She agrees on condition that you wear it somewhere people will admire it. You try walking the length of the yard with your chin up. "Good," says Vigdis. "Now try to look as though you can see where you're going."
       You turn at the gate and find her mother standing in the lane. Rannveig looks you up and down. "It needs letting out under the arms," she says.
       -> effects: people: [id: vigdis, bond: 10], silver: -2, flags: [ho_loan; ho_vigdis2_done]
-  + extra choice: Suggest that Rannveig gets a stick with her own name on it   (same result as choice 1)
+  * Tell a doubtful customer which neighbour has borrowed the cloak   (bad: 1, mark: -2, th: people)
+    then: A woman knocks and Vigdis opens the gate. The woman would like to borrow the blue cloak, but she has seen how much blue comes off on Vigdis's hands. She has a fine white dress.
+      You recognise a name on one of the sticks. You remember seeing the woman who lives next door to her in blue and white. "Ask your neighbour. She wore it over white wool. She can tell you how it came out."
+      "Then I'll take it," she says. "I'll bring a whole fleece."
+      Vigdis shuts the gate. "That would pay for quite a few loans," she says. "Did you have to tell her whose door to knock on?"
+      -> effects: flags: [ho_vigdis2_done; ho_bad_cloak_name], log: You won Vigdis a customer by giving away another borrower's name., people: [id: vigdis, bond: -3], qend: ho_vigdis2_done
+  + extra choice: Suggest that Rannveig gets a stick with her own name on it   (same result as choice 1, mark: 1)
     then: "For Mother?" says Vigdis. "She doesn't borrow it. She MADE it." "That's why hers should be the first one in the bag," you say. Vigdis sits down on the steps with a stick and a small knife. She does not say anything for quite a while.
       She cuts the name very neatly. When she is done, she lays it on top. "I'll give her that before I give her the cheese," she says. "Then she'll have something in her hand while I'm talking." She looks up. "You think of odd things. I like it."
-  + extra choice: Taste the cheese   (same result as choice 2)
+  + extra choice: Taste the cheese   (same result as choice 2, mark: 0)
     then: "You don't have to," says Vigdis. "Nobody has to." You bite. Nothing happens, except in your teeth. You try from the other side. "How is it?" she asks. "It is a good door stop," you say. You put it down in front of the gate, and the gate stays open, just where she always wanted it.
       Vigdis laughs until she has to hold on to the line. Through the open gate you can both see Rannveig across the lane. She is looking straight at the cloak. "Ah," says Vigdis. "Well. I suppose that's one way of telling her."
 

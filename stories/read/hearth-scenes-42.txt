@@ -1,244 +1,245 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 42 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 42 of 44
 
 ======================================================================
-SCENE en_dog_trial: Only When You Turn Away
-state: okay, label: Watch a dog work for Rurik, k: exp, at: pasture, who: rurik, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done; ho_rurik1_done], not_flags: [ho_en_dog_trial_done], min_age: 18, warm: 1, start: dog
-People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.
-
-[step dog] pic: p1_4
-A young dog lies flat in the grass at Rurik's feet. The moment he turns away, she slips off up the hill and brings him three sheep. He turns back. The dog drops like a stone.
-"Her owner says she's idle. He wants me to decide today if I'll take her." Rurik leans on his staff. The dog presses her nose to the ground. "She won't work with me watching."
-"Will you watch from behind the wall with me? If you tell the lads at the harbour I hid from a dog, I'll hear about it for years."
-A group of them is coming up the path. The dog has begun to crawl away backwards.
-  * Call the lads over to see Rurik hide   (mark: -1, th: people)
-    then: Rurik ducks behind the wall. "Come and see what it takes to scare Rurik Ashmane!" you call. You point at the dog. In a moment the lads are on their knees beside him, pretending to be frightened.
-      The dog bolts for the hut. Rurik waits until the lads have gone. Then he sits outside with his back to the door and a bit of meat held out behind him.
-      -> effects: log: Your joke brought a crowd and frightened the dog back inside., people: [id: rurik, bond: -5], flags: [ho_en_dog_trial_done; ho_bad_dog_trial]
-  * Lie down beside him and watch through the gaps   (mark: 1, th: people)
-    then: Through a gap the size of your fist you see the dog circle the flock. She goes wide to bring in an old ewe with a stiff leg. Then she looks towards the wall.
-      "She's counted them," whispers Rurik. "I was hoping she'd do that."
-      A wet nose fills the gap. A tongue goes right up your cheek.
-      "She's counted us too."
-      -> effects: log: You and Rurik watched the dog bring in every sheep., people: [id: rurik, bond: 5], flags: [ho_en_dog_trial_done]
-  * Ask the owner to show you how he calls her   (mark: 2, th: home)
-    then: The dog is halfway up the hill when the owner taps his staff on a stone. She drops flat. You ask him to lay the staff down. She gets up.
-      Rurik lays his own stick beside the staff. Then he walks the whole length of the pasture with his hands in his belt.
-      The dog brings him the flock. "I'll take her," he calls. "You can have both sticks."
-      -> effects: log: You found out why the dog would not work and Rurik took her in., people: [id: rurik, bond: 8], xp: 10, flags: [ho_en_dog_trial_done; ho_good_dog_trial]
-
-======================================================================
-SCENE en_seed_floor: Barley Under the Floor
-state: bad, label: Follow Bergny into the storehouse, k: adv, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_en_seed_floor_done], min_age: 18, warm: 1, start: boards
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.
-
-[step boards] pic: p1_3
-Bergny is lying flat on the storehouse floor with her arm down a hole. You take her other hand.
-"Don't pull. I've got the sack by one ear."
-You knew the boards were soft. Each time you came in here, you put a foot a little further to the left. Yesterday, without checking the floor, you let Grelod store her seed barley here while she moved her shed.
-The sack has split on a broken board. Grain is pouring into the mud below. On the sound end of the floor there is one dry sack left. That one belongs to you.
-  * Get your own sack out before the next board goes   (mark: 0)
-    then: You drag your sack to the door and roll it into the yard. The weight comes off the boards. One end springs up and catches your aunt under the chin.
-      "I have my tongue between my teeth," she says very carefully. "I think I'll leave it there until I'm fit to speak to you."
-      Together you haul up what is left of Grelod's sack.
-      -> effects: log: You got your seed barley out and helped Bergny lift the torn sack., next: measure
-  * Crawl under the shed with a hide to catch the grain   (roll: stat: DEX, dc: 12, mark: 1, th: home)
-    goes well: You squeeze in from the low side, spread the hide and take a shower of barley down the back of your neck. Your aunt sews the tear shut above you. You drag the hide out.
-      "Don't get up yet," she says. She puts a bowl under your chin and shakes your collar. A good handful rattles into the bowl.
-      -> effects: log: You caught the falling barley on a hide while Bergny closed the tear., people: [id: bergny, bond: 3], xp: 8, next: measure
-    goes wrong: You get the hide under the hole just as your elbow sinks into the mud. Half the grain slides off one side before you can straighten it.
-      "Lift your end!" calls Bergny.
-      You lift. A shower of barley comes back up through the hole. Your aunt spits out a grain and reaches for her needle. "I suppose we're even. I used to make you eat it."
-      -> effects: log: You caught part of the falling barley before the hide tipped., people: [id: bergny, bond: 3], xp: 5, next: measure
-  * Wedge a pole under the sack and lift it together   (mark: 1, th: home)
-    then: You ease a pole between two boards. Your aunt gets the sack over it. As you lift, a mouse runs the length of the pole and disappears up Bergny's sleeve.
-      You wait for the scream. It never comes. She sets the sack down, holds her arm out over the grass and gives it a shake. "You can find somewhere else to keep your grain too."
-      -> effects: log: You helped Bergny lift the torn sack out with a pole., people: [id: bergny, bond: 3], xp: 8, next: measure
-
-[step measure] pic: p1_2
-Grelod comes for her barley. You measure the clean grain back into her sack while she watches. When you run out, she puts her hand into the empty space at the top.
-"That much would sow the strip below my house."
-Bergny brings out a bowl of grain she has scraped from the mud. Some of the grains have already gone soft. She sets it down beside your full sack.
-Grelod looks up at you. "Which of us is going to have a bare patch in the field?"
-  * Top up her sack from yours and replace the rotten floor   (mark: 2, th: home)
-    then: You pour until Grelod tells you to stop. A little more goes in before you can tip the sack back.
-      You spend hours pulling up boards and fitting new ones. Grelod comes back to find you jumping up and down on the last one.
-      "Move over," she says. "I'm heavier."
-      Bergny comes out to see why the pair of you are dancing in an empty shed.
-      -> effects: log: You replaced Grelod's lost seed from your own sack and laid a new floor., people: [id: grelod, bond: 9; id: bergny, bond: 5], xp: 15, flags: [ho_en_seed_floor_done; ho_good_seed_floor]
-  * Wash the muddy grain and put it back in her sack   (mark: -2, th: home)
-    then: The water runs clear at last. The barley looks almost as good as yours. You keep every handful of your own seed.
-      Grelod bites through a grain. She tries another. Then she has to spread the whole sack out on the ground and pick the soft ones out by hand.
-      Bergny kneels down to help. Grelod keeps her eyes on the barley. "I moved my shed because I was afraid this might happen."
-      -> effects: log: You kept all your seed and mixed spoiled barley into Grelod's good grain., people: [id: grelod, bond: -10; id: bergny, bond: -5], flags: [ho_en_seed_floor_done; ho_bad_seed_floor]
-  * Split the loss and offer her a strip of your field   (mark: 1, th: people)
-    then: You divide the good grain evenly. Grelod studies the slope behind your house. "If I can have the bit that gets the early sun, I can put onions there and use my onion bed for barley."
-      You walk the strip with her and drive in two stakes. She moves the second one out the width of her foot.
-      "That bit is for me to stand on."
-      -> effects: log: You shared the loss and gave Grelod room to grow onions on your land., people: [id: grelod, bond: 4], flags: [ho_en_seed_floor_done]
-
-======================================================================
-SCENE en_last_crossing: The Red Sail Across the Bay
-state: bad, label: Find out why Yusuf is running down the pier, k: adv, at: harbour, who: yusuf, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_en_last_crossing_done], min_age: 18, warm: 1, start: ferry
-People: id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
-
-[step ferry] pic: p3_2
-Yusuf runs past you waving a woman's shawl. He is trying to call back a boat. The wind blows the shawl over his head.
-"Did you tell him?" he asks when you pull it off. "Did you tell the boatman to wait for her?"
-You promised yesterday. You put it off until supper and forgot.
-A woman from the hall comes down the pier carrying a pair of new shoes. Her son has been away for three years. His ship is taking on fresh water at the far headland and sailing on the turn of the tide.
-"That's his red sail," she says. "Where's my boat?"
-  * Tell her the boatman left early   (mark: -1, th: word)
-    then: She turns on Yusuf. "You told me I could trust him."
-      Yusuf lets you stand behind him while she tells him what she thinks of his choice of boatman. Then he puts the shawl round her shoulders and steps aside.
-      "He left when he said he would," he says. "I saw him go. If you want to know who was meant to ask him to wait, ask again."
-      -> effects: log: You blamed the boatman and Yusuf spoke up for him., people: [id: yusuf, bond: -4], flags: [ho_bad_ferry_lie], next: fare
-  * Admit you forgot and ask how much time she needs   (mark: 1, th: word)
-    then: "How much time?" She stares at the shoes. "I had a good many things to tell him. Give me long enough to see if these fit."
-      You tell her exactly where you went instead of going down to the boat. She stops you as you begin to describe yesterday's supper.
-      "That's a great deal of time you've got. Could I have some of it now?"
-      -> effects: log: You told the woman you forgot to ask the boatman to wait., next: fare
-  * Climb the lookout rock and signal to the boatman   (mark: 0)
-    then: You wave the shawl above your head. For a moment you think he is turning. Then you see the flash of both oars as he pulls away round the point.
-      Yusuf catches up with you, out of breath. "I have counted the boats along this beach twice. I get six. Five of them have holes. Come down and see the sixth."
-      -> effects: log: You tried to call the boat back, but it rounded the point., next: fare
-
-[step fare] pic: p4_3
-A crew is unloading sacks of salt from the last sound boat on the beach. The steersman will take the woman across if somebody carries his salt up to the storehouse for him. There are thirty sacks.
-"Thirty-two," says Yusuf. "There are two under the sail."
-A trader comes down the beach. "I'll see to the salt and give you two silver if I can have that place. I'll take the shoes across myself." The woman unrolls her shawl to wrap them up.
-"Before I wrap these," she says. "What shall I tell my son about missing the boat?"
-  * Admit you forgot and ask the trader to take a message as well   (mark: 1, th: word)
-    then: "Tell him I forgot." You wave away the silver. You ask the woman what she would say to her son if he were here. The trader listens while she gets it all out. He repeats every word before he boards.
-      You stay with her until the ship sets sail. Just before it rounds the point, somebody climbs high into the rigging and holds up a shoe in each hand.
-      "That's my boy," she says. "He knows I hate it when he goes up there."
-      -> effects: log: You admitted you forgot. The trader took the shoes and a message to the woman's son., flags: [ho_en_last_crossing_done], drop: [ho_bad_ferry_lie]
-  * Tell her to blame the boatman and take the trader's silver   (mark: -2, th: word)
-    then: "Tell him the boatman saw you coming and left anyway." The trader pays you and takes the bundle. When the woman goes back to the hall, Yusuf follows her.
-      You find them there later. She has the boatman by the sleeve. He is emptying his purse onto the table to pay her back for a journey she never made.
-      Yusuf pushes the silver back. "Keep it. I know who can afford to pay her."
-      -> effects: log: You took two silver and left the boatman to answer for your broken promise., people: [id: yusuf, bond: -9], silver: 2, flags: [ho_en_last_crossing_done; ho_bad_last_crossing]
-  * Own up in front of the crew and carry all the salt   (mark: 2, th: word)
-    then: "Tell him I gave you my word and forgot. Get in. I'll do the carrying."
-      You count each sack aloud. By the twentieth sack your shoulder is raw. Salt gets into it and your eyes fill with tears. You lose count.
-      "Twenty-six," says Yusuf beside you. He has been keeping count. You carry the last six.
-      Across the water a small boat reaches the ship. A man drops down into it without waiting for the ladder. You can just make out two arms in a brown shawl going round his neck.
-      -> effects: log: You admitted your mistake and carried the salt so the woman could see her son., people: [id: yusuf, bond: 8], xp: 15, flags: [ho_en_last_crossing_done; ho_good_last_crossing], drop: [ho_bad_ferry_lie]
-
-======================================================================
-SCENE en_first_word: The Rest of His Answer
-state: bad, label: See why a man is pulling up the boundary stakes, k: talk, at: grove, who: thorolf, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_en_first_word_done], min_age: 18, season: summer, start: stake
-People: id: thorolf, name: Thorolf Greycloak, gender: man, age: 70, role: The goði. Leads the offerings to the gods in the grove.
-
-[step stake] pic: p2_3
-At the edge of the grove a neighbour pulls up a stake and drives it into the ground on the other side of the path. Three men promptly move it back.
-It takes this neighbour a long time to get his words out. You've got into the habit of finishing his sentences. Today at the thing, when Thorolf asked if the village could drive cattle through his hayfield, he got as far as the words "you can."
-"You can take them straight across," you said for him. Everybody went home. The first herd has already flattened a wide strip of hay.
-Thorolf comes up with another stake. "It seems we stopped listening a little early."
-  * Ask the men to step back and give him time   (mark: 1, th: people)
-    then: One of the men draws breath to help. You touch his arm. He lets it out again.
-      "You can go round," says your neighbour at last. "You can go round by the trees."
-      He points at the stake he moved. Beyond it a strip of hard ground curves round the field. He has already cut the low branches back so the cattle can get through.
-      -> effects: log: You made room for your neighbour to finish what he tried to say at the thing., people: [id: thorolf, bond: 3], next: grass
-  * Ask Thorolf to settle it quickly so everyone can go   (mark: -1, th: people)
-    then: Thorolf looks down at the stake in his hand. "I can make a short speech," he says. One of the men coughs.
-      Your neighbour takes the stake from him and walks away. You are almost back on the road when you hear the blows. He is driving it in beside a gap in the trees, where a path runs round the field.
-      -> effects: log: You hurried the meeting along and your neighbour had to show the other path himself., people: [id: thorolf, bond: -3], flags: [ho_bad_hurry], next: grass
-  * Walk with him and put the stakes where he points   (mark: 1, th: home)
-    then: He hands you the first stake. You put it in by the path. He pulls it out again and lays it across the ground.
-      Now you see what he wants. You use the length of the stake to measure a way wide enough for two cows. By the time you reach the trees the three men are following you with the rest of the stakes.
-      -> effects: log: You helped your neighbour mark a cattle path around his field., xp: 6, next: grass
-
-[step grass] pic: p1_4
-The next herd goes round by the trees. In the field your neighbour gets down on his knees and tries to lift the broken stalks. They lie down again.
-"Who gave us leave to cross?" asks one of the men. "I thought I heard him say we could."
-Thorolf looks at you. "I heard the beginning from over there." He points to your neighbour. "And I heard the end from just about where you're standing."
-The men are waiting. This time your neighbour has nothing to say.
-  * Let them think he changed his mind   (mark: -2, th: word)
-    then: "Well, he wants you to go round now," you say.
-      "Next time I want his word on something," says one man, "I'll bring a cow to remind him." The others walk off laughing. Nobody asks you to replace the hay.
-      Your neighbour picks up a broken stalk. Very slowly he lays it across your palm and folds your fingers over it. You hear him quite clearly.
-      "You knew."
-      -> effects: log: You let the men blame your neighbour for going back on an offer he never made., people: [id: thorolf, bond: -8], flags: [ho_en_first_word_done; ho_bad_first_word]
-  * Tell the men it was your mistake and help replace the hay   (mark: 2, th: people)
-    then: "Those were my words. He never offered you his field."
-      The men offer a load of hay between them if you will cut it. You spend the afternoon going from field to field with your neighbour. You swing the scythe and he follows with a rake.
-      "I was going to ask," he begins.
-      You lean on the scythe and wait.
-      "Could I have a drink of water?"
-      You fetch the jug. He takes a drink. "There's another thing I was going to ask."
-      -> effects: log: You cleared your neighbour's name and cut a load of hay to replace what the cattle spoiled., people: [id: thorolf, bond: 7], xp: 15, flags: [ho_en_first_word_done; ho_good_first_word], drop: [ho_bad_hurry]
-  * Call everyone back to hear his whole answer   (mark: 1, th: people)
-    then: You tell the men whose words they heard and go from house to house until the people who heard them are back in the grove. Your neighbour agrees to speak again.
-      Halfway through, Thorolf starts to nod. Without missing a word, the man reaches out and tugs the end of his cloak.
-      "I'm awake," says Thorolf.
-      "I know," says your neighbour. "You're standing on my foot."
-      -> effects: log: You called the meeting back and corrected what people had heard about the field., people: [id: thorolf, bond: 4], flags: [ho_en_first_word_done], drop: [ho_bad_hurry]
-
-======================================================================
-SCENE ho_d_en_amends: A Dozen Faces
-label: Go into the hall and ask what you can put right, k: talk, at: hall, who: hroar, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_hearth_make_amends], not_flags: [ho_d_en_amends_done], min_age: 18, after: en_hearth_bad: 1, start: a
-People: id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step a] pic: p2_1, day: False
-Bergny walks with you as far as the door of the hall. "I'll be out here," she says. "If they throw you out, try to land on your feet."
-Inside a dozen people stop eating. You say that you have come to ask what you can put right. Nobody answers. You can hear somebody's spoon sliding slowly down into their soup.
-Then Hroar pushes out the bench on the other side of his table with one foot. "My back wall," says the smith. "It fell down in the autumn rain. I stood in it alone for two days, and I thought about you the whole time. It wasn't kindly."
-  * Take off your cloak and go to the wall with him now   (mark: 2, th: home)
-    then: You carry stone until you can't feel your fingers. Hroar doesn't say much. Around midday he says "Left a bit", and later he says "No, MY left".
-      When it gets dark, the wall stands. He leans on it with his whole weight. Then he makes you do the same. "I'll tell them," he says. "They'll want to come and push it." They do. There is a line, and your aunt is first in it.
-      -> effects: hp: -1, log: You went to the hall to make amends, and built up the smith's wall with your own hands., xp: 15, people: [id: hroar, bond: 14; id: ubbe, bond: 4], flags: [ho_d_en_amends_done]
-  * Ask the others what you owe them, too   (mark: 2, th: word)
-    then: It takes the whole morning. One wants an apology. One wants a spade back. A woman by the fire only wants you to know that she waited for you all one evening, with a light in the window. You don't explain anything. You say it back to each of them, so that they can hear that you have understood.
-      Hroar counts on his fingers. "That's eleven," he says. "And my wall." When you come out, Bergny is blue with cold. "Eleven?" she says. "That's not so bad. I had guessed twenty."
-      -> effects: log: You stood in the hall and let everybody say what you owed them. There were eleven of them, and a wall., xp: 15, people: [id: hroar, bond: 8; id: yusuf, bond: 5; id: bergny, bond: 6], flags: [ho_d_en_amends_done]
-  * Offer him one day of work for one fallen wall   (mark: 0)
-    then: "One day," says Hroar. He thinks about it. "That's fair. It isn't friendly, but it's fair." You shake hands on it over the soup.
-      You work side by side until evening, and at sunset he puts down his hammer in the middle of a stone. "That was the day," he says. The wall reaches up to his knees. He looks at it, and then at you. "You could ask me what I'm doing tomorrow," he says.
-      -> effects: log: You worked off one day at the smith's fallen wall., xp: 15, people: [id: hroar, bond: 6], flags: [ho_d_en_amends_done]
-
-======================================================================
-SCENE ho_d_en_road: The Road Below the Farm
-label: Go on mending the road below the farm, k: talk, at: home, who: grelod, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_en_hearth_roadwork], not_flags: [ho_d_en_road_done], min_age: 18, after: en_hearth_bad: 5, start: a
-People: id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.; id: torgrim, name: Torgrim Oakhand, gender: man, age: 61, role: Master shipbuilder and Ylva's father. Speaks little.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step a] pic: p1_1, day: True
-You have been digging for five days. People have passed you with their eyes on their own shoes. Nobody has said much, but nobody has sunk in up to the knees, either.
-This morning a cart has stopped below the gate. It's Grelod's, and it's full of cabbages. She is standing beside it with her arms folded, looking at the hole that you filled in yesterday.
-"I've driven round that hole for eleven years," she says. "I know exactly how far to lean. Today I leaned, and there was no hole." She nods at the ditch. There are cabbages in it.
-  * Climb down and pick up every one of them   (mark: 1, th: people)
-    then: There are forty-one. You wipe the mud off them with your sleeve and hand them up, and Grelod inspects each of them as if you might have done something to it. Bergny has come down with the narrow shovel. She sits down on the wall to watch.
-      "There's another hole by the bridge," says Grelod when the cart is full. She holds out her hand and pulls you up from the ditch. "I'll bring gravel. And I shall drive very slowly past there and tell people who did this one."
-      -> effects: log: You mended the road below the farm, and picked forty-one cabbages out of the ditch., xp: 15, people: [id: grelod, bond: 12], flags: [ho_d_en_road_done]
-  * Ask her to show you the other holes that she knows   (mark: 2, th: home)
-    then: Nobody knows the holes in Alder Bay as Grelod does. She takes you along the whole road, and introduces you to them. One is called the Soup Bowl. One is called Torgrim's Other Boot, and that's a sad story.
-      You mark each of them with a stick. When you turn round, two neighbours are walking behind you, each with a spade. "She said that there was a list," says one of them. "I've got one that isn't on it."
-      -> effects: log: Grelod showed you every hole in the road, and two neighbours came with spades., xp: 15, people: [id: grelod, bond: 9; id: torgrim, bond: 4], flags: [ho_d_en_road_done]
-  * Laugh. You have earned that much   (mark: 0)
-    then: You can't help it. You have to lean on the spade. Grelod watches you with a face like a shut door, and then the corner of her mouth moves. It's a very small movement. You are probably the only one in the village who has seen it.
-      "Finished?" she says. "Good. You take the ditch, and I'll hold the horse." The horse doesn't need holding. It's eating a cabbage.
-      -> effects: log: You filled a hole that Grelod had driven round for eleven years., xp: 15, people: [id: grelod, bond: 5], flags: [ho_d_en_road_done]
-
-======================================================================
-SCENE ho_d_en_closed: The Bar Across the Door
-label: Sit down by the fire. It has been a quiet week, k: talk, at: home, who: bergny, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_hearth_closed], not_flags: [ho_d_en_closed_done], min_age: 18, after: en_hearth_bad: 6, start: a
+SCENE en_hearth_bad: Soup for Eight
+state: bad, label: Join Bergny for the feast of Winter Nights, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], min_age: 18, start: pot, if: [thread: people, state: bad, text: You recognise a red strip of cloth tied round the handle of a basket left by the gate. The woman who owns it used to come straight into the kitchen. Since you got the whole hall laughing at her, she leaves things outside. The basket holds every little present you ever gave her.; thread: people, state: okay, text: A neighbour waits at the bottom of the path as you carry water back to the house. "I nearly came up," she calls. "You were kind to me when I needed it. My sister still won't be in the same room as you." She holds up a covered dish. "I said I'd eat with her."; thread: word, state: bad, text: There are half a dozen sticks beside the salt, each with a different set of cuts. Bergny used to keep just one for the things the farm owed. Now every neighbour wants a separate one with a witness to the count. You pick one up. Your aunt has run out of room on both sides.; thread: word, state: okay, text: You can see a new shawl on the peg by the door. The weaver sent it over this morning. You were late with her payment once, but you made it up to her. Bergny strokes the fine wool with one finger. "She said I could pay later. She pointed at me when she said it. Twice."; thread: home, state: bad, text: You pull the last sack of barley away from the wall. The back of it is black where the rain has been coming through. You remember every dry day you could have lifted the turf and found the leak. Bergny runs a hand through the grain. It comes out in one solid lump.; thread: home, state: okay, text: One side of the yard is dry underfoot. You spent a week laying stones there. On the other side the mud has frozen in ridges as high as your ankles. You watch your aunt follow the old narrow line of stones to the shed, one foot carefully in front of the other.]
 People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.
 
-[step a] pic: p1_1, day: False, fx: fire
-The bar has been across the door for six evenings. It's as peaceful as you said that it would be. The fire crackles. The goat chews. On the far side of the hearth Bergny is eating soup with her back half turned.
-She has started to talk to the pot. "It could do with more salt," she tells it. "I'd ask somebody, but we don't have visitors."
-Then you hear steps outside. They come right up to the door and stop there. Somebody breathes. You both sit quite still. After a while the steps go away again, slowly, down towards the gate.
-  * Lift the bar and run after them   (mark: 2, th: people)
-    then: You run out in your socks. There is snow on the path, and halfway down to the gate you catch up with Ubbe. He has a chair under each arm.
-      "I was only going to give them back," he says. "Then I saw that it was shut, and I thought..." He doesn't get any further, because you've taken one of the chairs and are carrying it up to the house. "Have you eaten?" you ask.
-      Your aunt has already moved her stool. It stands beside yours, and there is a third bowl on the hearth. She has put salt in the soup.
-      -> effects: log: You lifted the bar from the door again and ran after Ubbe in your socks., xp: 15, people: [id: ubbe, bond: 10; id: bergny, bond: 12], flags: [ho_d_en_closed_done]
-  * Take your own stool and move it over to Bergny   (mark: 1, th: home)
-    then: You put it down beside hers. She doesn't look at you. She looks at the stool, and then she moves her feet, so that there is room for yours in the warm place.
-      "It's not the soup I miss," she says after a long time. You know that. You get up and lift the bar down, and lean it in the corner behind the brooms. Nobody comes that evening. But when a log cracks, your aunt lifts her head, and she doesn't look sorry that she did.
-      -> effects: log: You moved your stool over to Bergny, and took the bar down from the door., xp: 15, people: [id: bergny, bond: 10], flags: [ho_d_en_closed_done]
-  * Say that it was probably only the wind   (mark: -1, th: word)
-    then: "The wind," says Bergny. "It has got big feet, then."
-      She gets up and rinses her bowl. In the morning there are two chairs standing outside the gate, with snow on the seats, and beside them there is a long line of footprints that turns round. Your aunt carries the chairs in one at a time. She doesn't ask you to help her.
-      -> effects: xp: 15, people: [id: bergny, bond: -4], flags: [ho_d_en_closed_done]
+[step pot] pic: p1_1, day: False, fx: fire
+Bergny has cooked enough soup for eight. There is a whole shoulder of lamb in it, and the last of the little onions she kept in a braid above the fire.
+It is the first evening of Winter Nights. Down in Alder Bay the doors stand open and you see people carrying covered dishes from house to house. Beyond the gate, the road is white with frost and quite empty.
+Your aunt has washed the same wooden spoon three times. You take it out of her hand.
+"Give it back," she says. "If I sit down now, I'll have to look at the table."
+  * Stand beside her and say who turned you down   (mark: 1, th: word)
+    then: You name the people who said they had other plans. Then you tell her about the ones who asked whether you would be here before they gave their answer.
+      "How many asked you that?" says Bergny.
+      You tell her. She takes a breath through her nose and lets it out slowly. "I wish you'd told me before I put the lamb in." She lifts the meat onto a board and begins to cut it up.
+      -> effects: people: [id: bergny, bond: 3], next: knock
+  * Tell her they asked you to start without them   (mark: -2, th: word)
+    then: The relief on her face makes it easy to go on. You tell her somebody had trouble getting a cart up the lane. You even remember to make it a cart belonging to somebody who has one.
+      "Then they'll be cold," she says. She breaks up the dry wood she was keeping for the morning and feeds it to the fire. You feel the heat through your clothes.
+      "How far down did you say they were?"
+      -> effects: flags: [ho_bad_hearth_cart], people: [id: bergny, bond: -3], next: knock
+  * Carry your bowls over to the hearth   (mark: 0)
+    then: You put two bowls on the hearthstone and sit with your back to the table. After a little while your aunt sits down beside you. You pick out an onion and bite into it too soon.
+      "Open your mouth," says Bergny. She catches the hot onion in her spoon, blows on it and gives it back to you.
+      "I haven't had to do that for years," she says. She goes on blowing on the empty spoon.
+      -> next: knock
+
+[step knock] pic: p1_1, day: False, fx: fire
+At last somebody knocks. Bergny is so quick to answer that you hear her knee hit the corner of the table.
+Ubbe stands outside with a coil of rope and a little handcart. His good shirt is fastened with a pin far too small for it. He has been running.
+"We've run out of seats down at the hall," he says. "They asked me to come up for some chairs."
+He sees the bowls. His hand goes to his shirt and the pin comes out.
+"How many did they ask you to get?" says Bergny.
+Ubbe looks at you. "They said you'd have six to spare."
+  * Help Ubbe load the six chairs yourself   (mark: 1, th: home)
+    then: You take the first chair by its back. Ubbe takes two in each hand. You have to turn the last one upside down to make it fit on the cart.
+      Through the open door you can see six sets of pale marks on the floor. Bergny stands in the middle of them, holding the pin Ubbe dropped.
+      "I could make two trips," he says to you. "Then they'd think you needed some of them for a while."
+      -> effects: flags: [ho_en_hearth_lent], people: [id: ubbe, bond: 5], next: shawl
+  * Ask who was so sure the chairs would be empty   (mark: 0)
+    then: Ubbe turns the coil of rope round and round. "I asked that too. I thought somebody must have come up here to look."
+      He takes a moment to get the next part out. "They went round the hall asking who was coming here after supper. They asked twice. Then they sent me."
+      He stoops to find his pin. You light a lamp. By the time he has fastened his shirt, you have loaded six chairs onto the cart.
+      -> effects: flags: [ho_en_hearth_counted], next: shawl
+  * Tell him they can hire the chairs for three pieces of silver   (mark: -1, th: people)
+    then: It feels good to name a price. If they want something from you, they can pay for it. Ubbe digs in his purse and lays three pieces of silver in your hand.
+      "Will they pay you back?" asks Bergny.
+      He goes red. "I'd rather they didn't know I paid. They'll ask me why, and I'll have to tell them about the bowls."
+      He lifts the chairs onto the cart and ties them down tight.
+      -> effects: silver: 3, flags: [ho_bad_hearth_chair_hire], people: [id: ubbe, bond: -5], next: shawl
+
+[step shawl] pic: p1_1, day: False, fx: fire
+Before he leaves, Ubbe remembers a message. "They saved you a place, Bergny. Beside the fire. I told them I'd give you the message."
+Your aunt reaches for her good shawl. She has it round her shoulders before she sees you watching.
+"Did they save another one?" she asks.
+Ubbe shakes his head. He tries to say something kind. In the end he just puts a hand on your arm. Then he takes the cart down the hill.
+Bergny stands just outside the door. You can hear them cheering when they see him coming back.
+  * Fetch her shoes and walk her as far as the well   (mark: 1, th: people)
+    then: You fetch her shoes and she lets you fasten them. At the well you stop to pick a little piece of straw off her shawl. She keeps looking over your shoulder towards home.
+      "I do want to go in," she says. She sounds ashamed of it.
+      "I know," you say. You wait until the door opens for her. A dozen voices call her name. You walk home with the sound of it in your ears.
+      -> effects: flags: [ho_en_hearth_walk], people: [id: bergny, bond: 5], next: year
+  * Tell her how afraid you are of going in there   (mark: 1, th: word)
+    then: "I was going to put my cloak on and go with you," you tell her. "Then I thought of how quiet it would get when they saw me."
+      Bergny looks at the lights below. "I thought of it too," she says. Her fingers tighten on the shawl.
+      She asks you to go back and see to the fire. You go in and lift the lid off the pot. When you look out again, the step is empty. She has started down the hill.
+      -> effects: flags: [ho_en_hearth_fear], people: [id: bergny, bond: 3], next: year
+  * Ask her to tell them you have guests coming later   (mark: -1, th: word)
+    then: "You could say some people are coming over the ridge," you suggest. "They wouldn't know until morning."
+      "No," says your aunt. She takes the corner of her shawl and wipes a spot of soup off your sleeve. "I'm going to eat something somebody else has cooked. If they ask about you, I'll tell them to come and ask you themselves."
+      She sets off down the path. She leaves the gate wide open behind her. You go down to shut it.
+      -> effects: flags: [ho_bad_hearth_excuse], people: [id: bergny, bond: -4], next: year
+
+[step year] pic: p1_1, day: False, fx: fire
+You hear Bergny's shoes on the step long after the singing in the hall has stopped. She has brought back a piece of honey cake wrapped in the corner of her shawl.
+You ask who sent it.
+"Nobody," she says. "It was mine. I saved you half."
+She puts it on the table. You recognise the way she cuts the last piece of bread. Your half is always bigger.
+"I told them we wouldn't be giving the feast next year," she says. "I can't spend another night getting up every time a log cracks."
+She sits down. "What shall we do when it gets light?"
+(extra)
+  1:
+    flag: ho_e_table_done
+    first: True
+    text: While you wait for Bergny to come back, you rub a spot on the table with your sleeve. You remember her feet on these very boards and all eight chairs full. She had been so pleased with herself. You rub until your sleeve is damp. The spot is a knot in the wood.
+  * Go to the hall tomorrow and ask what you can put right   (mark: 2, th: word)
+    then: You ask Bergny to come as far as the door with you in the morning. You will go in alone, listen to the first person willing to speak and agree on what you can do to put one thing right.
+      "They may want something you can't give," she says.
+      "Then I'll tell them that."
+      She pushes the cake towards you. "Eat it now. If you want to catch the smith there, you'll need to be up before the sun." She breaks off a crumb and puts it in her mouth.
+      -> effects: flags: [ho_good_hearth_make_amends; ho_en_hearth_done; ho_en_hearth_bad_done; ho_bad_hearth], people: [id: bergny, bond: 6], log: Nobody stayed for the feast. You asked Bergny to walk with you to the hall in the morning so you could begin to make amends., xp: 30
+  * Give up your mornings to mend the road below the farm   (mark: 1, th: home)
+    then: You fetch a spade and set it beside the door. The track below the farm has deep holes where the wheels sink. You will start there in the morning and work until the ground freezes too hard to dig.
+      "People will have to get past me," you say.
+      "They'll manage," says Bergny. "I'll take the narrow shovel. My back's been giving me trouble."
+      You start to tell her she can stay in bed. She is halfway to the shed before you finish. She comes back with the shovel and stands it beside yours.
+      -> effects: flags: [ho_en_hearth_roadwork; ho_en_hearth_done; ho_en_hearth_bad_done; ho_bad_hearth], people: [id: bergny, bond: 2], log: The feast went cold. You chose to begin the winter by repairing the road below the farm., xp: 30
+  * Keep the soup for yourselves and take no visitors this winter   (mark: -1, th: people)
+    then: You tell her how much easier it would be to stop waiting for people. There is food here for days. You could draw the bar across the door after supper and sit in peace.
+      "Do that when the house is yours," says Bergny.
+      She takes the little stool you use to pull on your shoes and puts it on the far side of the hearth. She fills a bowl and carries it over there too. You hear her spoon touch the rim with every mouthful.
+      -> effects: flags: [ho_bad_hearth_closed; ho_en_hearth_done; ho_en_hearth_bad_done; ho_bad_hearth], food: 3, people: [id: bergny, bond: -6], log: Nobody stayed for the feast. You wanted to shut the door for winter. Bergny moved her stool away from yours., xp: 30
+
+======================================================================
+SCENE en_pot_hook: The Mark Under the Hook
+state: good, label: See what Ubbe has made for your fire, k: talk, at: home, who: ubbe, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_en_pot_hook_done], min_age: 18, start: hook
+People: id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step hook] pic: p1_1
+Ubbe has brought you an iron hook with a row of teeth. He hangs the soup pot on it. With a little lift of the handle, Bergny can move the pot up or down over the fire with one hand.
+"You let people finish a job before you tell them how to do it," says Ubbe. "I wanted you to have the first one."
+A neighbour leans in through the door. "I'll have two of those. I'll pay three silver for each if Hroar made them."
+Hroar opens his mouth to answer. His son gets there first.
+"Father did the hard part."
+"I held the bloody door," says Hroar.
+  * Let the neighbour try it with a full pot   (mark: 1, th: people)
+    then: Bergny fills the pot to the brim. The neighbour lifts it a little too high, lets go and jumps back. The next tooth catches it before a drop spills.
+      "I did that about a hundred times," Ubbe tells her. "I used water."
+      She asks him how soon he can make two more. Your aunt is still looking at you. "You used my soup."
+      -> effects: log: You showed the neighbour how Ubbe's hook catches a falling pot., people: [id: ubbe, bond: 5], gear_add: [Ubbe's iron pot hook], flags: [ho_en_pot_hook_done]
+  * Offer to arrange the sale in Hroar's name for one silver   (mark: -1, th: word)
+    then: "It's Hroar's work," you say. She gives you a piece of silver for taking the order and goes off to tell her sister where to buy a good pot hook. Ubbe waits until she is out of earshot.
+      "I meant he helped," he says.
+      Hroar gets up to go after her. Ubbe catches his father by the apron. "Leave it. I want to hear how she asks me to fetch the man who made it."
+      -> effects: log: You earned a piece of silver by giving Hroar the credit for Ubbe's hook., people: [id: ubbe, bond: -5], silver: 1, gear_add: [Ubbe's iron pot hook], flags: [ho_en_pot_hook_done; ho_bad_pot_hook]
+  * Ask Ubbe to put his own mark on yours first   (mark: 2, th: people)
+    then: You take the pot down again. "How will I know which ones are yours if I want another?"
+      Ubbe takes a little iron punch out of his belt. He has it ready. That is the part that makes his father turn away.
+      Three blows leave a tiny open hand in the iron. The neighbour rubs a thumb over it. "I want that on both of mine."
+      Hroar is blowing his nose in your aunt's good cloth.
+      -> effects: log: Ubbe put his own mark on your hook and won two orders under his own name., people: [id: ubbe, bond: 9; id: hroar, bond: 4], gear_add: [An iron pot hook with Ubbe's mark], flags: [ho_en_pot_hook_done; ho_good_pot_hook]
+
+======================================================================
+SCENE en_sand_eyes: Two Eyes in the Sand
+state: good, label: Find out why Njal has brought you a fork, k: exp, at: harbour, who: njal, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done], not_flags: [ho_en_sand_eyes_done], min_age: 18, warm: 1, start: pool
+People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
+
+[step pool] pic: p4_1
+Njal comes down the beach with a wooden fork for you. The two teeth are as thick as your thumbs.
+"People tell me you see to it that the last house gets a share. Well, here's a place where you can get your own supper even when the boats can't go out."
+He walks you round the point at low tide. There is a pool between the rocks. You see sand. Njal points. Two little eyes stick up through it.
+"Those are flatfish. You pin them down with the fork. Take what you can eat. Keep the net boats out of here, will you?"
+  * Show a crew the pool in return for a share   (mark: -2, th: home)
+    then: The crew wades in with a net. One sweep brings up enough fish to cover the bottom of the boat. They give you a heavy basket of fish and come back with a finer net for the little ones.
+      Njal walks round the pool, bending down now and then. At last he picks up a handful of wet sand and shakes it through the teeth of his fork.
+      -> effects: log: You took a share from the crew that emptied Njal's pool., people: [id: njal, bond: -9], food: 5, flags: [ho_en_sand_eyes_done; ho_bad_sand_eyes]
+  * Try to catch just enough for supper   (roll: stat: DEX, dc: 12, mark: 0)
+    goes well: You set the fork down so slowly that the water hardly moves. The fish lies still until you have it pinned. You slide a hand under the sand and lift it out.
+      "About that big," says Njal when you ask how big these fish get. He holds his hands a little way apart. You wait. "Oh, very well," he says, and spreads them wider.
+      -> effects: log: You caught a flatfish for supper in Njal's pool., food: 2, xp: 8, flags: [ho_en_sand_eyes_done]
+    goes wrong: Your fork comes down on an empty patch of sand. A little cloud of mud travels up the pool, turns sharply and comes straight back at you.
+      "It wants to go home," says Njal.
+      You lift your foot. The fish settles into your footprint. Njal gives you one of his own fish and stands there waiting for you to put your foot down again.
+      -> effects: log: The flatfish got away and Njal gave you one of his own., food: 1, flags: [ho_en_sand_eyes_done]
+  * Ask Njal to teach the neighbours who have no boat   (mark: 2, th: home)
+    then: "How many?" he asks. You count the houses together. "I'll need more forks."
+      You spend the afternoon cutting them from a fallen branch. When the tide goes out again, the first woman to try a fork stands on two fish at once, one under each foot. She pins one with the fork and scoops the other into her basket. Then she goes back for the first.
+      "Would you mind doing that again?" asks Njal. He takes off his shoes.
+      -> effects: log: You made forks so Njal could teach neighbours without boats to fish in the shallows., people: [id: njal, bond: 7], xp: 12, flags: [ho_en_sand_eyes_done; ho_good_sand_eyes]
+
+======================================================================
+SCENE en_supper_call: The Call from the Back Step
+state: good, label: Meet Oddveig at Asa's stone, k: talk, at: grove, who: oddveig, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done; ho_asa], not_flags: [ho_en_supper_call_done], min_age: 18, start: whistle
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step whistle] pic: p2_2
+Oddveig has brought you a little bone whistle. One end has been chewed almost flat.
+"Asa used to stand on your back step and blow this when supper was ready. Nine children came running. Ten if I could get over the fence in time."
+She puts it in your hand. "I've been watching who goes up to your house lately. I think you could use it."
+You try it. The sound is thin and high. From the road comes a crash. Bergny has dropped a basket of sticks. She comes straight through the bushes, tearing her skirt on a thorn.
+"Where did you get that?"
+  * Give your aunt the whistle and ask her to call you home   (mark: 1, th: people)
+    then: "Go on down the road, then," says Bergny. "Further than that. I can still see you."
+      You walk until you can just see the roof of the hall. Two sharp notes come over the field, then a third. You run all the way back.
+      Bergny catches you by the shoulders. "I used to run like that. If I got there first, Asa let me scrape the pot."
+      -> effects: log: Bergny called you back with the whistle her aunt Asa used at supper., people: [id: bergny, bond: 6], flags: [ho_en_supper_call_done]
+  * Keep the whistle and ask to hear the proper call   (mark: 0)
+    then: Oddveig takes it back. She blows twice, waits, then blows once more and hands it back. Bergny starts off down the path.
+      "Where are you going?" you ask.
+      "To wash my hands." Your aunt stops. She looks down at her hands and begins to laugh. "I haven't heard those three notes since I was small enough to stand under the table."
+      -> effects: log: Oddveig taught you Asa's supper call., gear_add: [Asa's bone whistle], flags: [ho_en_supper_call_done]
+  * Invite Oddveig to supper and let her choose where to wait   (mark: 2, th: people)
+    then: You gather the sticks and carry them home with Bergny. Outside the gate Oddveig waves you on. "Go round to the back. I want to hear it from here."
+      You blow the whistle. For a little while nobody comes. Then her walking stick comes sailing over the fence.
+      "Get round here, the pair of you," calls Oddveig. "I can still get one leg up. You'll have to bring the other."
+      -> effects: log: You called Oddveig in to supper as Asa used to do., people: [id: oddveig, bond: 8; id: bergny, bond: 5], gear_add: [Asa's bone whistle], flags: [ho_en_supper_call_done; ho_good_supper_call]
+
+======================================================================
+SCENE en_oak_split: A Crack as Thin as a Hair
+state: okay, label: See why a buyer wants his silver back, k: talk, at: harbour, who: ylva, repeat: False, adult: False, where: [village], time: [morning; midday], needs: flags: [ho_start_done; ho_ylva1_done], not_flags: [ho_en_oak_split_done], min_age: 18, start: oak
+People: id: ylva, name: Ylva Stormhand, gender: woman, age: 28, role: Builds ships with her father. Quick, proud and full of plans.
+
+[step oak] pic: p4_3
+Ylva has just sold a steering oar. The buyer runs a nail along a dark line in the oak.
+"That was there before I tried it," he says. "Ask your friend."
+You saw him use the blade to push his boat off the stones. From halfway up the beach you heard a crack. You never saw which piece of wood made the noise.
+"He wants half his silver back," says Ylva. "I could use somebody who saw him do it. I'm trying to think if you're the sort who would swear to a bit more than you saw, just because I asked."
+The buyer holds out the oar to you.
+  * Say what you heard and let them decide   (mark: 1, th: word)
+    then: You tell them where you were standing and how loud the crack was. "I can't tell you what broke."
+      Ylva takes you to the very spot. From there she can see the far side of the boat. A long strip of wood hangs loose just above the water.
+      "Well," she calls across the water, "I can make you a very good price on a plank."
+      -> effects: log: You told Ylva and the buyer exactly what you heard by the boat., people: [id: ylva, bond: 4], flags: [ho_en_oak_split_done]
+  * Swear you saw the oak split against the stones   (mark: -2, th: word)
+    then: The buyer leaves with his oar. Ylva has all her silver and for a moment you have the pleasure of seeing her grin.
+      Then she bends over a scrap of oak and scratches a line in it. "Go back to where you stood," she says. When you get there she holds the scrap up beside the boat.
+      "How many lines?" she calls.
+      You cannot even see the piece of wood.
+      She comes back up the beach. "I nearly called you as a witness in front of the whole shipyard."
+      -> effects: log: You swore you saw the oak split from too far away to see the blade clearly., people: [id: ylva, bond: -8], flags: [ho_en_oak_split_done; ho_bad_oak_split]
+  * Offer to put your weight on the blade while they watch the line   (mark: 2, th: word)
+    then: Ylva lays the oar across two low blocks. You stand on the blade. They both bend over the line.
+      "Move your foot," says Ylva. You move it. They bump heads. Neither one looks up.
+      The line has opened, and there is old black dirt deep inside it. Ylva gives the man his silver back. "I'll make you another. And I'll show you what that long pole in your boat is for."
+      -> effects: log: You helped expose an old split and Ylva refunded the buyer., people: [id: ylva, bond: 6], xp: 10, flags: [ho_en_oak_split_done; ho_good_oak_split]
+
+======================================================================
+SCENE en_guest_words: What the Sailor Taught Her
+state: okay, label: Hear Alva try out a greeting, k: talk, at: hall, who: alva, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], not_flags: [ho_en_guest_words_done], min_age: 18, start: greeting
+People: id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.
+
+[step greeting] pic: p2_1
+Alva catches you just inside the hall. She says something in a language you don't know. A sailor at the far end of the room turns round so fast that his spoon goes up his nose.
+"He taught me how to say you're welcome here," she whispers. "His friends have just arrived. I want to try it on them."
+She glances at the sailor. He has put both hands over his mouth.
+"I was going to ask you to find out what it really means. Only I can't tell which side of the room you'll be laughing on."
+  * Get the sailor to teach the same words to you   (mark: 2, th: people)
+    then: You go over and ask for a lesson. Then you stand up and say the words in a fine loud voice. Four men get to their feet.
+      Alva comes running. "What did you say?"
+      "Apparently I want somebody to carry me home."
+      You climb into their arms and wave to Alva. She has to sit down on the floor. When she can speak again she gets one of the men to teach her a proper greeting. You are already halfway to the well.
+      -> effects: log: You tried the sailor's joke on yourself and Alva learned how to welcome the visitors., people: [id: alva, bond: 8], xp: 8, flags: [ho_en_guest_words_done; ho_good_guest_words]
+  * Tell the visitors to listen carefully to Alva's welcome   (mark: -1, th: people)
+    then: They listen. Then two of them bend down and make a seat of their hands. The sailor translates. "She says she's too tired to walk home."
+      It gets a fine laugh. Even Alva laughs, until she sees you take a bow.
+      Later you hear her trying out new words behind the kitchen door. You go closer. The door closes very gently against your nose.
+      -> effects: log: You made sure the whole table heard the sailor's joke at Alva's expense., people: [id: alva, bond: -5], flags: [ho_en_guest_words_done; ho_bad_guest_words]
+  * Bring a loaf over and ask the visitors what they call it   (mark: 1, th: people)
+    then: You break off a piece and say the word for bread. A woman answers in her own tongue. Alva tries it, gets it right and asks for another word.
+      By the time you have finished the loaf, Alva can ask for butter, a knife and the way to the harbour. "Did you really ask to be carried home?" the woman asks. Alva turns to the sailor. He leans in to offer another lesson.
+      "Thank you," she says. "I can find my own way home."
+      -> effects: log: You helped Alva learn a few useful words from the visitors., people: [id: alva, bond: 5], flags: [ho_en_guest_words_done]
 
 === END OF FILE hearth-scenes-42.txt

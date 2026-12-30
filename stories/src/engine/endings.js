@@ -2,7 +2,7 @@
    A no to love, a night or a child never counts against anybody. Data: endings_src.py */
 const OMEN=@@SIGNS@@,FEAST1=631,RANK={bad:0,okay:1,good:2};
 /* friends count as well: people who are fond of the hero come, and people who cannot stand the hero do not */
-function standing(){if(!W)return'okay';const w=trick('feast');if(RANK[w]!=null)return w;const d=deeds(),B=Object.keys(W.bond).filter(k=>person(k)&&!isGod(k)),up=Math.min(4,Math.floor(B.filter(k=>W.bond[k]>=40).length/2)),dn=Math.min(4,B.filter(k=>W.bond[k]<=-10).length),n=d.n+up+dn,s=d.s+up-dn;return n<4?'okay':s/n>=.55?'good':s/n<=-.25?'bad':'okay'}
+function standing(){if(!W)return'okay';const w=trick('feast');if(RANK[w]!=null)return w;const d=deeds(),B=Object.keys(W.bond).filter(k=>person(k)&&!isGod(k)),up=Math.min(4,Math.floor(B.filter(k=>W.bond[k]>=40).length/2)),dn=Math.min(4,B.filter(k=>W.bond[k]<=-10).length),n=d.n+up+dn,s=d.s+up-dn;return n<4?'okay':s/n>=.7?'good':s/n<=-.25?'bad':'okay'}
 /* how it is with people, word and home, each on its own */
 const thread=k=>{const v=deeds()[k]||0;return v>=2?'good':v<=-2?'bad':'okay'};
 /* the feast comes once. After a sad or a half-empty one there is another next winter, if things have become better by then */

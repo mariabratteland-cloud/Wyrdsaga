@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 13 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 13 of 44
 
 ======================================================================
 SCENE ho_vigdis3: Both Sides of the Door
@@ -10,25 +10,31 @@ A woman at the front door of the dye house is asking for the blue cloak Vigdis l
 Vigdis stands between the doors in her work apron. "I took the sticks out to mend the bag," she tells you. "The cuts on the sticks told me whose turn it was. I missed a cut and promised both women the same day. If they see each other now I'll have broken my word to both of them."
 Rannveig comes down the steps from the loft with a length of fine red cloth over her arm. "And now I know where my blue cloak went," she says. "Somebody had better explain very quickly why I should cut up the best red cloth I've put aside to sell next winter."
 Vigdis looks at you. "Can you keep them apart while I tell her?"
-  * Show the woman at the front what the split pin does to good wool   (req: facts: [split_pin])
+  * Show the woman at the front what the split pin does to good wool   (req: facts: [split_pin], mark: 1, th: people)
     then: You take the woman out to the well and show her the split pin and the little holes it made in a scrap of wool. "Have you got anything you can wear without a pin?" she asks. From inside the house you hear Vigdis say, "I paid for it myself." Then you hear the long rip of cloth being torn straight across.
       Rannveig comes out with the new red cloak and a length of red cord. "Try this. It ties at the neck," she says. The woman takes one look at herself in the water and refuses to try anything else.
       -> effects: people: [id: vigdis, bond: 8], flags: [ho_red], next: gate
-  * Call through the doors and ask what other colours they like   (roll: stat: CHA, dc: 15)
+  * Call through the doors and ask what other colours they like   (roll: stat: CHA, dc: 15, mark: 1, th: people)
     goes well: You stand in the passage and call out that a choice of colours is now part of the service. "Red!" comes from the front. "Anything but red!" comes from the back.
       Behind you Vigdis finishes her account of the loans. Rannveig takes her shears to the cloth. "You can stop selling things now," she says to you. "I haven't got anything else up there except my bed."
       -> effects: people: [id: vigdis, bond: 10], xp: 15, next: gate
     goes wrong: They both come into the passage to tell you in person. The woman from the back takes a good look at the other one. "You told me your husband brought it from Denmark."
       "And you told me you buried yours with your mother." They are both laughing when Rannveig cuts the red cloth. Vigdis tells her everything. You have to agree to wear a very ugly yellow cap to the feast to keep the peace.
       -> effects: people: [id: vigdis, bond: 6], renown: -2, next: gate
-  * Stand across the passage with a cloth and let Vigdis speak for herself
+  * Stand across the passage with a cloth and let Vigdis speak for herself   (mark: 2, th: people)
     then: You hold up a sheet between the doors. Behind the sheet Vigdis tells her mother about the loans. "I don't want anybody to know who comes here," she says. "I know," says Rannveig. "That's why I'm doing this."
       You hear the shears. A hand reaches round the sheet for a pin. Then another reaches round with a piece of bread for you. "For the very useful wall," says a woman.
-      -> effects: people: [id: vigdis, bond: 9], xp: 10, next: gate
-  + extra choice: Pretend to be a very important guest who has booked the whole house   (same result as choice 3)
+      -> effects: people: [id: vigdis, bond: 9], xp: 10, flags: [ho_good_two_doors], next: gate
+  * Ask for a loaf for yourself in return for the red cloak   (bad: 1, mark: -1, th: people)
+    then: You could do with something to eat. You put your head round the back door and offer the woman first use of a fine red cloak if she has a loaf to spare.
+      "I've got the one I was taking to the feast," she says. "Will that do?"
+      By the time Vigdis has told her mother about the loans, you have a warm loaf under your arm. Rannveig cuts the red cloth and you help hold it straight. A few crumbs fall into the fold.
+      "Shake those out," says Rannveig. "I charge extra for mice."
+      -> effects: flags: [ho_bad_red_loaf], log: You kept the loaf a borrower paid you for the red cloak., next: gate
+  + extra choice: Pretend to be a very important guest who has booked the whole house   (same result as choice 3, mark: 1)
     then: "Nobody comes in!" you call through the passage in your grandest voice. "I am having my knees measured!" It goes quiet at the front door and at the back. "Your KNEES?" says the woman at the front. "They are for a jarl," you say. It does not make sense, and that is why it works.
       Behind you Vigdis has told her mother everything by the time you have run out of knees. You hear the shears bite into the red cloth. A hand reaches out from behind the curtain and gives you a piece of bread. "For the jarl," says Rannveig drily.
-  + extra choice: Say to Vigdis that she has not broken her word, she has only counted wrong   (same result as choice 3)
+  + extra choice: Say to Vigdis that she has not broken her word, she has only counted wrong   (same result as choice 3, mark: 1)
     then: "You didn't tell anybody a secret," you say. "You lost count. That's a mistake, and mistakes can be sewn." Her shoulders come down a finger's width. You go and stand in the passage with a sheet over your arms. You are the wall now, and nobody gets past.
       Behind you she tells it all, straight on, with no jokes in it. "I knew there was something," says Rannveig when she has finished. "You've never been any good at hiding things from me." Then comes the sound of good red cloth being torn. "Hold this end. Your friend's right. Where did I put my pins?"
 
@@ -37,22 +43,22 @@ The women leave by different doors, one in red and one in blue. Rannveig puts he
 Vigdis sits on the steps. You sit beside her. "I was quite ready to quarrel with her," she says. "I had a lot of good things to say about people who only care about silver. Now she's gone and given away her best cloth."
 She starts to pick bits of red wool off your sleeve. "I've got something else to say. I want to be more than your friend. I'd like to kiss you. And if we suit each other I'd like us to ask Mother for her blessing to marry."
 She stops picking at your sleeve. "I'd like to hear your part now."
-  * Tell her you love her and would like that kiss
+  * Tell her you love her and would like that kiss   (mark: 0)
     then: She says "Good" very firmly. Then she puts her hand against your cheek and kisses you so gently that a little bit of red wool between your sleeves stays exactly where it is.
       "I thought I'd have to sit here and watch you think about it," she says. You ask how long she would have waited. "I've got a whole other sleeve to do," she says, and turns your arm over.
       -> effects: flags: [ho_vigdis_love; ho_vigdis3_done], romance: vigdis, people: [id: vigdis, bond: 14]
-  * Offer her your hand and ask to court her slowly
+  * Offer her your hand and ask to court her slowly   (mark: 0)
     then: She puts her hand in yours. "Slowly suits me. I'd like to have a few conversations with you when nobody is in danger of losing an eye or a good name."
       You ask what she would like to talk about first. She leans her shoulder against yours. "Well, for a start, how do you like your side of the bed? Oh. I've gone a bit fast again."
       -> effects: flags: [ho_vigdis_love; ho_vigdis3_done], romance: vigdis, people: [id: vigdis, bond: 12]
-  * Tell her you want to stay friends
+  * Tell her you want to stay friends   (mark: 0)
     then: She takes her hand off your sleeve. "I did hope for the other answer," she says. "But I'm glad you told me. I'd have gone on making up reasons to get you here. I'm nearly out of pins."
       You ask if you can come without a reason. "Please do." She opens the gate for you. "If you see Mother, tell her I think we ought to charge a little more for red."
       -> effects: flags: [ho_vigdis_friend; ho_vigdis3_done]
-  + extra choice: Say: "My part is that you have got wool in your eyebrows"   (same result as choice 1)
+  + extra choice: Say: "My part is that you have got wool in your eyebrows"   (same result as choice 1, mark: 0)
     then: "I know," says Vigdis. "I've been waiting for you to do something about it." You take it out, one red thread after another. There are only three of them. You make them last. When the last one is gone, your hand is still there against her cheek.
       "And?" she says. "I love you," you say. "You could have started with that," says Vigdis. "I'd have left the wool in." Then she kisses you, there on the steps, with a gate on each side and not one single person in a hurry.
-  + extra choice: Say that you want it, and that you are afraid of doing it wrong   (same result as choice 2)
+  + extra choice: Say that you want it, and that you are afraid of doing it wrong   (same result as choice 2, mark: 0)
     then: She thinks about that. "I went head first into a well the day we met," says Vigdis. "I don't think you can do it any wronger than that." She turns her hand over on her knee, so that the palm lies open. It is still a little blue in the lines.
       You put yours in it. "We'll sew it with long stitches first," she says. "Then you can see if it fits before you do the small ones." You sit like that until Rannveig comes back with the thread. She looks at your hands, says nothing, and goes out again to buy some more.
 
@@ -126,28 +132,28 @@ A young man in a green coat stands on a chest by the harbour, selling a bearskin
 "It had better be a very large fish," says the young man. "Have we got room to land it?"
 While everybody is looking at Njal a little trading boat comes in behind the chest. A sailor throws a loop of rope over the post beside it. The boat catches the wind again and starts to pull away from the pier.
 From where you stand you can see the rope lying loose round the young man's ankle. He steps down to show a woman the teeth in the skin. The rope begins to tighten.
-  * Lift his foot clear of the loop   (roll: stat: DEX, dc: 12)
+  * Lift his foot clear of the loop   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: You catch him under the knee and lift his foot high enough for the rope to slide under his heel. He lands sitting in the woman's lap with the head of the bear on his own.
       The rope goes tight with a bang. He looks at it and then at you. "I see," he says. "I was just about to ask what you wanted for my leg."
-      -> effects: people: [id: aslak, bond: 10], xp: 15, next: chest
+      -> effects: people: [id: aslak, bond: 10], xp: 15, flags: [ho_good_mooring_rope], next: chest
     goes wrong: You get your arm under his knee but the rope catches the heel of his shoe. It pulls you both along the boards until your shoulder hits the post. The shoe comes off and goes over the side.
       He feels very carefully along your arm. "Can you move that?" You show him. "Good. Can you point out which of those men is responsible for tying up that boat?"
-      -> effects: people: [id: aslak, bond: 8], hp: -3, next: chest
-  * Shout to the crew to drop their end
+      -> effects: people: [id: aslak, bond: 8], hp: -3, flags: [ho_good_mooring_rope], next: chest
+  * Shout to the crew to drop their end   (mark: 0)
     then: The sailor lets go. The wet rope drops between the boat and the pier. The young man steps out of the loop and sits down on the chest. Nobody offers anything for the bear.
       "Thank you," he calls to you. "I was going to say something very clever just then. All I can think of now is that I should like to sit here a little longer."
-      -> effects: people: [id: aslak, bond: 9], xp: 10, next: chest
-  * Pull the loop off the post before the boat takes the strain   (roll: stat: STR, dc: 12)
+      -> effects: people: [id: aslak, bond: 9], xp: 10, flags: [ho_good_mooring_rope], next: chest
+  * Pull the loop off the post before the boat takes the strain   (roll: stat: STR, dc: 12, mark: 0)
     goes well: You haul the loop over the top just as the boat pulls away. The rope slips free of his ankle and tears the hem of his green coat where it hangs over the side of the chest.
       He looks down at the tear in the cloth. "I can sew that," he says. Then he sees the deep mark on the post. He takes your hand and shakes it very hard.
-      -> effects: people: [id: aslak, bond: 11], xp: 15, next: chest
+      -> effects: people: [id: aslak, bond: 11], xp: 15, flags: [ho_good_mooring_rope], next: chest
     goes wrong: You cannot get the rope over the post. You get enough slack for the young man to kick his foot free, but the wet rope slides through your hands and takes some skin with it.
       Njal brings fresh water. While you wash your hands the young man keeps up a very lively account of your good sense and his own stupidity. Njal gives him the bowl to hold. "Breathe, Aslak."
-      -> effects: people: [id: aslak, bond: 9], hp: -2, next: chest
-  + extra choice: Bid two fish   (same result as choice 2)
+      -> effects: people: [id: aslak, bond: 9], hp: -2, flags: [ho_good_mooring_rope], next: chest
+  + extra choice: Bid two fish   (same result as choice 2, mark: 0, but with: flags: [ho_good_mooring_rope])
     then: "TWO FISH!" you roar. Everybody turns round, and so does Aslak, with his whole body, foot and all. The loop slides off his heel the moment before it goes tight. BANG says the rope. It would have been his leg.
       He looks at the post. He looks at his foot. He looks at you, and he has turned the colour of milk. "Two fish," says Aslak weakly. "Going once." Then he has to sit down. "I'll need somebody to finish this sale. I have just sold my knees."
-  + extra choice: Run, and knock him clean off the chest   (same result as choice 2)
+  + extra choice: Run, and knock him clean off the chest   (same result as choice 2, mark: 0, but with: flags: [ho_good_mooring_rope])
     then: You hit him in the stomach with your shoulder, and all three of you fly backwards: you, the skald, and the bear. Behind you the rope snaps tight with a noise like a whip. The chest is standing there alone. It has got a deep, black groove in it.
       You are lying on your back with a bear's head on your chest and Aslak underneath you. "If you wanted the skin," he groans, "you could just have made an offer." Then he sees the groove. For once in his life he has nothing to say. It lasts for four breaths.
 
@@ -156,22 +162,28 @@ The sailors get the boat alongside and make it fast. Grani takes his bearskin aw
 "Aslak Fairweather. I'm a skald, which means I make songs about people and they pay me if they like what I say. I sell other people's goods when they don't. Have you got a name? Can I put you in a song? Have you ever seen that man so cross?"
 He points to Grani. Njal puts a fish down between you. "For your trouble. I was very fond of that bear."
 Aslak looks at the fish. "I could have gone straight under that boat. That's why I keep talking. If I stop I'll probably be sick. Would you mind doing some of it for me?"
-  * Tell him exactly what he looked like from the shore
+  * Tell him exactly what he looked like from the shore   (mark: 0)
     then: You stand up on the chest and give a very grand account of a bear that took a skald to market. "A good strong voice," you call. "Still has most of his teeth. What will you give me?"
       Njal takes back his fish. Aslak folds up over his knees. When he can speak again he asks if you will do that beside him at the next sale.
       -> effects: people: [id: aslak, bond: 10], flags: [ho_bear_joke; ho_aslak1_done]
-  * Offer him half the fish and ask where he learned his trade
+  * Offer him half the fish and ask where he learned his trade   (mark: 1, th: people)
     then: He draws a line along the fish with his thumb. "You have the thick end." "My uncle Vemund taught me. He used to sing for a jarl. Now he sits outside the hall and tells me which words I've used too often."
       "Which ones?" you ask. "Silver. Sword. Sorrow. And apparently I can make a song about a ship without saying what the sea is doing. I haven't managed it yet."
       -> effects: people: [id: aslak, bond: 10], xp: 5, flags: [ho_aslak1_done]
-  * Say he can use your name if he tells the truth
+  * Say he can use your name if he tells the truth   (mark: 1, th: word)
     then: He tries a few lines aloud. By the time he gets to the rope the little boat has a great red sail and you are standing up to your neck in the sea.
       You look at him. "Very well," he says. He starts again. This time he tells exactly how it was. At the end Njal stands up and gives you the fish all over again.
       -> effects: people: [id: aslak, bond: 12], flags: [ho_truth_song; ho_aslak1_done]
-  + extra choice: Do the talking for him, until the colour comes back in his face   (same result as choice 2)
+  * Take Aslak's next sale and keep the fee for yourself   (bad: 1, mark: -1, th: people)
+    then: A woman with three rolls of sailcloth comes over to ask if Aslak is ready to start.
+      "I'll do the talking," you tell him. You step up on the chest and call out the price of the first roll.
+      It takes you a while to learn to spot a bid. Njal is only scratching his ear. Still, you sell the lot. When the woman offers you the silver she had put aside for Aslak, you close your hand round it.
+      "I could have done the last two," says Aslak.
+      -> effects: flags: [ho_aslak1_done; ho_bad_sale_fee], log: You took the whole fee for a sale the skald had arranged., people: [id: aslak, bond: 7], silver: 2, qend: ho_aslak1_done
+  + extra choice: Do the talking for him, until the colour comes back in his face   (same result as choice 2, mark: 2, but with: flags: [ho_good_borrowed_voice])
     then: You talk about herring. You talk about the price of onions, and about the goat, and about a man you once saw being chased by a goose. You just go on, in a low voice, about nothing. Aslak is sitting with his head between his knees. After a while his shoulders stop shaking.
       "What happened with the goose?" he asks down into his coat. "It won," you say. He lifts his head. "You could make your living from that," says Aslak. "Most people can only talk when they want something." He pushes the thick end of the fish across to you.
-  + extra choice: Say that he can have your name if you may choose what rhymes with it   (same result as choice 3)
+  + extra choice: Say that he can have your name if you may choose what rhymes with it   (same result as choice 3, mark: 0)
     then: "That's an unusual condition," says Aslak. He tries your name in the air, up and down. You suggest something that rhymes. Njal chokes. It is a word you do not say to a skald, and hardly to a fish.
       "I can't sing THAT in front of a jarl," says Aslak, delighted. "Then you'll have to tell it as it was, without rhyming," you say. And he does. No red sails, no storm, only a rope, a foot, and somebody who saw it in time. It gets quite quiet around the chest. Then Njal gives you the fish once more.
 

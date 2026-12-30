@@ -1,4 +1,64 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 23 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 23 of 44
+
+======================================================================
+SCENE ho_two_cups: Which Side Did You Sleep On?
+label: Sit down together after supper, k: talk, at: home, who: partner, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_two_cups_done], min_age: 18, wed: 10, start: cups
+People: id: partner
+
+[step cups] pic: p1_1, fx: fire, day: False
+You and {partner.name} are alone by the fire after supper. The rain is coming in under the door again. You put down an old cloth without getting up from your chair. {partner.name} reaches out a foot and pushes the other end into the corner where the water collects.
+"We do that very well," {partner.he} says. "Do you remember the first time we had to do it? We took the door off."
+There are two cups on the table. {partner.name} moves one to the left and the other to the right. "This is the bed on the first night we slept in it together. That's you. That's me. I slept on the side next to the wall."
+You remember it the other way round. When you tell {partner.him} so, {partner.he} moves the cups back again. "We ought to know this. We've been together all this time. How can we both remember the same room so well and have put each other on the wrong side of it?"
+  * Get up and look for the mark the bed left in the wall
+    then: You run your hand along the boards. There is a little hole where the head of the bed used to rub. You put a finger into it and pull out a very old hazelnut.
+      "I put nuts there," says {partner.name} behind you. "I could reach it without getting up. There you are. I was by the wall." You point to the other end of the bed. "Then why is the hole down by our feet?"
+      -> effects: xp: 10, next: wall
+  * Ask what {partner.he} remembers about coming in through the door
+    then: {partner.name} walks to the door and turns to face the room. "Flowers on every chair. You were standing there. I had a bit of grass in my hair and I couldn't get it out because I had both hands full."
+      "Full of what?" you ask. {partner.He} looks down at two open hands. "I don't know. I can remember wanting somewhere to put everything down so I could hold on to you."
+      -> effects: people: [id: partner, bond: 8], next: wall
+  * Move the cups round to show how the bed stood before you turned it
+    then: You turn the cups round together. {partner.name} puts the bread board on its side to stand for the wall. "There's the trouble. We turned the bed because the door caught the foot of it. Look."
+      You move the little door made out of a piece of bread. It catches your cup and tips it over. {partner.name} takes off a piece of crust with a knife. "There. That's what we should have done to the door."
+      -> effects: xp: 10, people: [id: partner, bond: 6], next: wall
+  + extra choice: Say that neither of you had a side. The goat was in the middle   (same result as choice 3)
+    then: {partner.name} looks at the cups. Slowly {partner.he} fetches the salt bowl and puts it down between them. You both look at it. "By all the gods," says {partner.name}. "You're RIGHT." She had come in when nobody was looking. She had lain there with her hooves in your stomach and her horns in {partner.his} armpit.
+      "I thought that it was you," you say. "I thought that it was YOU," says {partner.name}. "I whispered to it. I said the most beautiful things I knew." It takes a while until any of you is able to speak again. "She has never told anybody," {partner.name} says at last. "You have to give her that."
+  + extra choice: Say that you remember it as if you had been lying on both sides   (same result as choice 2)
+    then: {partner.name} lets go of the cups. "So do I," {partner.he} says, surprised. "I can see the wall. And I can see the door as well." You think about it. All those nights lie on top of each other now, like leaves on the ground, and it is not possible to pull out just the first one.
+      "Then perhaps it doesn't matter," you say. {partner.He} puts the cups so close together that they clink. "One wants to have the first one, though," says {partner.name}. "You had grass in your hair," you say. "You cannot have been sure about anything, with that much grass." {partner.He} laughs and pulls the cloth a bit closer to the door with one foot.
+
+[step wall] pic: p1_1, fx: fire, day: False
+You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, when we were old, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
+The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
+"I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
+{partner.He} lets go of the cloth. "What are you glad you remember?"
+(alt)
+  1:
+    flag: ho_true_love
+    text: You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, in a hundred years, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
+      The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
+      "I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
+      {partner.He} lets go of the cloth. "What are you glad you remember?"
+  * Tell {partner.him} about the way you crossed the room to each other after that quarrel
+    then: You remember putting a hand out. You remember {partner.name} coming towards you with the bowl still in one hand and the spoon in the other. "I was afraid if I put them down you'd think I wanted more soup," {partner.he} says.
+      You ask if {partner.he} would like a kiss. "Very much." This time the bowl is on the table. You meet halfway across the room with both hands free.
+      -> effects: flags: [ho_cups_quarrel; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
+  * Tell {partner.him} about a very ordinary morning and ask for another one just like it
+    then: You describe the morning you both woke up early and lay quite still because it was the other person's turn to get up and light the fire. "I could tell you were awake," says {partner.name}. "You kept trying to breathe slowly. You nearly choked."
+      You put your hand on the table between the cups. {partner.He} puts a warm hand over yours. "You can have that morning again. It's your turn."
+      -> effects: flags: [ho_cups_morning; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
+  * Ask if the hens have been fed   (req: flags: [ho_door_words])
+    then: {partner.name} looks up at once. "Would you like to go outside?" You say you're glad {partner.he} still remembers what to ask when a room gets too full for you. "I remember," {partner.he} says. "Even when it's just us."
+      You sit close together on the dry end of the step. After a little while {partner.name} asks if you would mind answering the question about the hens. "Because I've done it twice. If you've done it too we'll have to widen the door of the hen house."
+      -> effects: flags: [ho_cups_hens; ho_two_cups_done], people: [id: partner, bond: 15], romance: partner
+  + extra choice: Say: "I am glad I remember what your face looked like when the goat fell through the roof"   (same result as choice 2)
+    then: "WHICH time?" says {partner.name}. You have to count. There was all that trouble with the porridge, but that was before {partner.his} time. There was the one in the winter. And the one on the feast night, when she landed on Yusuf. {partner.name} plays all the parts. {partner.He} is best as Yusuf.
+      Somewhere in the middle of the story your aunt bangs on the wall. You hold on to each other and laugh without a sound until your ribs hurt. "I'll remember this," says {partner.name} when {partner.he} is able to. "This one here. That we sat and laughed about the others." You put your cup beside {partner.his}. The rain drips in the corner, exactly where it should.
+  + extra choice: Say that you are glad you remember {partner.his} hands, all the times they have changed   (same result as choice 1)
+    then: You take one of them and lay it on the table between the cups. You show {partner.him}. That scar was from the first winter. That one from the wedding wood. That finger got stuck in the gate, and {partner.he} said something that nobody has dared to repeat since. "I had forgotten that," says {partner.name}.
+      "I haven't," you say. {partner.He} sits there quite quietly while you go over the whole hand. When you come to the last finger, {partner.he} turns it around, takes yours, and begins with the thumb. "This one," says {partner.name}, "took mine when I was too afraid to ask." You do not notice when the fire goes out.
 
 ======================================================================
 SCENE ho_tl_song: You Have Not Changed

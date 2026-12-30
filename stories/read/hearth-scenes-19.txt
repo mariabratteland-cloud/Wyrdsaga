@@ -1,4 +1,61 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 19 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 19 of 44
+
+======================================================================
+SCENE ho_hands: Four Hands for the Price of Two
+label: Find out who is waiting in the yard, k: talk, at: home, who: partner, repeat: False, adult: True, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_hands_done], min_age: 18, start: yard
+People: id: partner; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.
+
+[step yard] pic: p1_2
+Ubbe is standing in your yard with a cart full of stones. He has brought bread for three people and a little pot of butter with a very good lid. He shows you how the lid fits. He has already shown {partner.name} twice.
+"Tell me again," says {partner.name}, "how many of us are going to help you build that wall?"
+"Both of you," says Ubbe. "I asked at the well. You were promised to me for the whole job. Have I come to the wrong house?"
+He has come to the right house. You promised you would both help build a wall in his father's field if he lent you the cart. You took the cart, brought home your firewood and quite forgot to ask the owner of the other two hands.
+Beside the door lies a sack of clean wool. {partner.name} has arranged to deliver it to the hall for pay. Yusuf is waiting for it.
+  * Tell Ubbe exactly what you promised without asking
+    then: You tell Ubbe that the promise was yours and that you had no right to make it for anybody else. "Then it's your hands I can have?" he asks. You say yes.
+      He looks down at your hands, then at the stones. "I think I'd better put some of these back." He takes the cart round to the woodpile. {partner.name} picks up the sack and waits for you to open the gate.
+      -> effects: people: [id: partner, bond: 6; id: ubbe, bond: 5], next: wood
+  * Try to show Ubbe you can lift the stones alone   (roll: stat: STR, dc: 12)
+    goes well: You pick up the biggest stone and walk it round to the woodpile. Ubbe follows with the cart. "That's a very good place for it," he says. "Now how do we get it over to my father's field?"
+      You put it back. By the gate {partner.name} is still holding the wool. "When you've finished showing us how strong you are, I'd like a word about who gets to give my work away."
+      -> effects: xp: 10, people: [id: partner, bond: -2], next: wood
+    goes wrong: You get the stone high enough for Ubbe to slide his fingers under it. He lifts it back onto the cart before it takes the skin off your knees. "We'll do the big ones together," he says. "I'll wait round by the woodpile."
+      You straighten up very slowly. {partner.name} sets the wool against the gate. "I was going to ask if you'd lost your senses at the well. I see they haven't come home yet."
+      -> effects: hp: -2, people: [id: partner, bond: -3], next: wood
+  * Pay for the missing hands out of your share of the firewood
+    then: You offer Ubbe enough dry wood to pay somebody to take the place you promised him. He goes round to the woodpile to pick out his share. "Only from the left!" you call. "That's mine."
+      {partner.name} walks over to the gate with the wool. "When it comes to a pile of logs," {partner.he} says, "you know which half you can give away without asking. Come here a moment."
+      -> effects: xp: 5, people: [id: ubbe, bond: 8], next: wood
+  + extra choice: Hold up your hands and count them out loud   (same result as choice 1)
+    then: "One," you say. "Two." You look behind you, as if there might be more. "That is odd. I was sure that I had four." Ubbe counts too, just in case. {partner.name} puts both hands behind {partner.his} back and says nothing at all, very clearly.
+      "I gave away something that isn't mine," you admit. "I'm sorry, Ubbe. You can have these two." He looks relieved. "They're good ones," he says kindly, and takes the cart round to the woodpile to sort out which stones two hands can manage.
+  + extra choice: Ask Ubbe what he would say if somebody lent away HIS hands   (same result as choice 3)
+    then: Ubbe thinks about it so hard that he has to put down the butter. "Father does it all the time," he says. "I'm lent out until Thursday." Then he looks at {partner.name}, and at the wool, and you can see him begin to understand it, slowly, like a sail filling with wind. "Oh," says Ubbe. "That isn't very nice, is it?"
+      "No," you say. "It wasn't." You offer him firewood, so that he can pay another man. He goes round the house to choose. {partner.name} has put down the sack. "He understood that faster than you did," says {partner.name}. "Come here a moment."
+
+[step wood] pic: p1_2
+You and {partner.name} stand by the gate. Ubbe is out of sight behind the house. You can hear him trying to get the lid off the butter.
+"I don't mind carrying stones," says {partner.name}. "I mind having to say no to a man who brought dinner for all of us. And do you know what I nearly did? I nearly went with him. I'd have stood in front of Yusuf with my sack of wool and told him I was sorry, just to save you telling Ubbe the same thing."
+You say you're sorry. "I know. Will you do something about it while he's still here? I want to hear you tell him whose time he can ask for next time."
+From behind the house comes a sharp crack. "That was the handle of my knife," calls Ubbe. "The lid is quite all right."
+  * Call Ubbe over and settle your part of the work in front of them both
+    then: You promise to work beside Ubbe yourself and tell him that if he needs {partner.name} he has to ask {partner.him}. "I'd like to ask right now," he says. You begin to explain about the wool. Then you stop.
+      "Good," says {partner.name}. "What is it, Ubbe?" He holds out the pot. {partner.name} gives the lid a little push sideways with a thumb. It slides straight off.
+      -> effects: flags: [ho_hands_asked; ho_hands_done], people: [id: partner, bond: 12; id: ubbe, bond: 6]
+  * Take the cart handles and ask for a kiss before you go
+    then: You call Ubbe over. "I can promise you my own work. If you want help from {partner.name}, ask {partner.him} first." You take the weight of the cart and turn to {partner.name}. "May I have a kiss before I go?"
+      "Yes," {partner.he} says. "Thank you for asking." The kiss lasts long enough for Ubbe to put a stone behind each wheel. "You can let go of the handles now," he says. "I don't mind waiting for that."
+      -> effects: flags: [ho_hands_cart; ho_hands_done], people: [id: partner, bond: 10], romance: partner
+  * Walk back to the well with Ubbe and put it right where you made the promise
+    then: At the well you tell Ubbe in front of the men who heard the bargain that you can promise only your own work. One of them offers Ubbe a hand in return for a turn with the cart. Ubbe opens his mouth, looks at you and goes off to ask his father first.
+      On the way past with the wool {partner.name} slips you a piece of buttered bread. "I kept you the end you like."
+      -> effects: flags: [ho_hands_well; ho_hands_done], people: [id: partner, bond: 10], renown: 2
+  + extra choice: Say that you like being somebody who can promise big things   (same result as choice 1)
+    then: It is not nice to hear yourself say it. {partner.name} waits. "They looked so impressed at the well," you say. "'Both of us,' I said. It sounded so good." "It does sound good," says {partner.name} slowly. "I like it as well. Only I would like to be there when it is said."
+      You call Ubbe over. You tell him, loudly enough for it to count, that you can promise your own two hands and nobody else's. "And mine you get by asking," says {partner.name}. "Can I ask NOW?" says Ubbe, and holds out the butter pot. {partner.name} opens it with one thumb.
+  + extra choice: Offer to carry the wool to Yusuf on your head, through the whole village   (same result as choice 3)
+    then: "On your HEAD?" says {partner.name}. "So that everybody can see that I'm sorry," you say. {partner.He} tries very hard to go on being angry. Then {partner.he} puts the sack up there and ties it under your chin.
+      You walk like that through all of Alder Bay, with {partner.name} three steps behind to enjoy the view. At the well you stop and announce to everybody that you only have two hands, and that they are both busy. Yusuf pays for the wool, and gives you a bowl of soup for the hat. Ubbe gets three men to help him with the wall, because they want to hear how it ends.
 
 ======================================================================
 SCENE ho_confidence: Only Between Us
@@ -57,93 +114,5 @@ Alva opens the door a little. "I'm going to stop saving seats now. Both of you c
   + extra choice: Suggest that {partner.he} should shout "FIRE!" and carry you out   (same result as choice 1)
     then: "That would work," says {partner.name} thoughtfully. "Once." You both picture it: sixty people, one door, Yusuf with the soup. The corner of your mouth begins to twitch. {partner.name} sees it, and you can see how {partner.he} is suddenly able to breathe again.
       "Or something smaller," you say. "Ask me if I have fed the hens." "And if you say no, we have to go home at once," says {partner.name}. "They get so angry." You shake hands on it. You do not own very many hens. But they are going to be the best fed ones in Alder Bay.
-
-======================================================================
-SCENE ho_last_meal: The Flour on Her Shoes
-label: Help count the winter food, k: exp, at: well, who: grelod, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_last_meal_done], min_age: 18, season: winter, start: scale
-People: id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.; id: hervor, name: Hervor, gender: woman, age: 62, role: Runs the mill where the village takes its grain.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
-
-[step scale] pic: p3_1
-Grelod has set a pair of scales on her stall beside the well. Each household is bringing what food it can spare so she can divide it among the farms that have run out. The snow has shut the road over the hill. Even the men who always say they can get through have brought their sledges back.
-Bergny tips a bag of dried peas into the pan. Grelod waits for more. Your aunt turns the bag inside out and shakes it over her head. One pea comes out.
-"That one was for me," says Bergny.
-Hervor, who runs the mill by the stream, comes up with nothing in her hands. "There's no grain left in the mill. You can look for yourselves."
-She has fresh flour all over her shoes. The mill wheel has been frozen hard since before the last snow. Behind her, a hungry man sets down his empty sack and starts towards the mill with an axe.
-  * Ask the man to help you check before anyone breaks a door   (roll: stat: CHA, dc: 12)
-    goes well: You ask him to bring the axe in case the door is frozen shut. "We can pay for a new door with that pea if you like," says Bergny. He looks at the pea in her hand and tucks the axe into his belt.
-      Hervor leads you all down the bank. The mill door opens easily. Inside, the bins are empty. The man looks down at the flour on the floor. "Then where did that come from?"
-      -> effects: xp: 15, next: floor
-    goes wrong: He tells you his household has eaten nothing since yesterday morning and you can check whatever you like after he's had a look. By the time you reach the mill he has split the latch. There's nothing in the bins.
-      Hervor picks up the broken latch. "You're very welcome to have a bite out of this." He sits on the step. Bergny sits down beside him and takes a piece of dry bread from her sleeve.
-      -> effects: renown: -2, next: floor
-  * Follow the flour marks while Bergny keeps the man at the stall   (roll: stat: PER, dc: 12)
-    goes well: The white marks go up the bank from the mill door, but just below the door you find tracks going the other way. Somebody has dragged heavy sacks through the snow towards the stream. The tracks stop at a little hatch under the mill door.
-      You call the others down. Hervor lets you into the mill. Grelod looks round the empty room. "Are you going to tell us what went through the hatch?"
-      -> effects: xp: 15, next: floor
-    goes wrong: You follow the marks down the bank and put a foot straight through the snow into the mill ditch. Hervor hauls you out by the back of your coat. Your wet boot comes off in her hand.
-      By the time she has got you inside, the others are there too. Bergny rubs your foot with the end of her apron. Grelod turns your boot upside down. A handful of good barley falls out with the snow.
-      -> effects: hp: -2, next: floor
-  * Take Hervor up on her offer and let her open the door herself
-    then: Hervor takes her key out and walks beside you down to the mill. Grelod brings the scales. Bergny and the man with the axe follow you inside. There is barely enough grain in the bins to feed a mouse.
-      Then you hear a little rush of grain under the floor. The man gets to his knees and puts his ear to the boards. "There's your mouse," he says. "I'd like to see the size of the cat."
-      -> effects: people: [id: hervor, bond: 5], next: floor
-  + extra choice: Say that if the wheel is frozen, her shoes must have been grinding by themselves   (same result as choice 3)
-    then: Everybody looks at the shoes. Hervor looks at them as well. They are white up to the ankles. Somebody laughs, somewhere in the back, a dry little winter laugh, and the man with the axe loses his grip on being angry. "They're good workers," says Hervor hoarsely. She takes out her key.
-      "Come, then," she says. "All of you. I'm too tired to lie." She unlocks the mill herself. The bins are quite empty. But when the last man comes in, the floor gives a tiny sigh under him, and something trickles down there, like rain in a jug.
-  + extra choice: Give the man with the axe your own bread, and ask him to wait   (same result as choice 3)
-    then: It was going to be your supper. He looks at it for a long time before he takes it. He breaks it in two, puts the bigger half inside his shirt, and eats the smaller one standing. "I've got three at home," he says. Then he puts the axe down in the snow.
-      Hervor has seen it. Her mouth moves. "Come," she says, to you and to him. "I have something to show you. I should have done it before." She takes out her key and goes first down the bank. She walks like somebody who has been carrying something heavy for a long time.
-
-[step floor] pic: p1_2
-In the middle of the mill Grelod kicks the floor with her heel. You hear something move underneath. Hervor puts her back against the wall. "If I show you where it is, will you listen before you start carrying sacks away?"
-She lifts a board with a hook. There is a dry space between the floor and the channel that takes water to the wheel. You can see sacks stacked right up to the boards. Some have red wool sewn into the seams.
-"Seed for spring," says Hervor. "Eat it now and we'll have nothing to put in the ground. I moved it when people started coming to the mill at night."
-Grelod takes a pinch of flour off Hervor's shoe. "Then what have you been grinding by hand? You don't plant flour."
-The man with the axe is on the step. He can see the sacks. You can hear him calling his neighbours over.
-  * Check the stick where Hervor cuts a mark for each sack of seed she takes in   (roll: stat: INT, dc: 15)
-    goes well: You lay the stick along the opening. There is a cut for every sack a farmer left here for spring. The cuts match the sacks with red in the seams. The plain ones have no place on the stick.
-      "My own barley," says Hervor. "For eating. I've been grinding it and putting a bowl outside each house where somebody's ill." Grelod looks down at the plain sacks. "There are people walking about who could use a bowl too."
-      -> effects: facts: [mill_seed], xp: 20, next: divide
-    goes wrong: You count the same row twice and accuse Hervor of hiding half the village's crop. She pulls the stick out of your hand. "Come down here and count them to my face."
-      You climb down. The red seams mark seed. The plain sacks are her own food. She opens one to show you the little hand mill she has been using to make flour for sick neighbours. When you try to apologise she hands you the heavy end of the sack.
-      -> effects: facts: [mill_seed], people: [id: hervor, bond: -5], next: divide
-  * Ask Bergny whether she knows who has been getting fresh flour
-    then: Bergny nods. "I carried a bowl of it up to a sick woman myself. I said I wouldn't give a name and I won't. I thought that was the last of it, Hervor."
-      Hervor touches the plain sacks. "Those are mine. I wanted enough to feed the sick until the road opens. The red ones are the village seed." The man on the step holds up his sack. "And how ill do I have to be?"
-      -> effects: facts: [mill_seed], people: [id: bergny, bond: 6], next: divide
-  * Ask the man at the door to go down with you and lift a sack of each kind
-    then: He takes the other end. Together you lift a plain sack and a sack with red wool into the light. The red one has a farmer's name and the word for seed cut on a wooden tag. The plain one belongs to Hervor.
-      "I grind a little out of that one for the sick," she says. He looks at the plain sack. "I could have helped you carry it. You know where I live."
-      -> effects: facts: [mill_seed], xp: 10, next: divide
-  + extra choice: Say that she should have told you, and that you understand why she did not   (same result as choice 2)
-    then: "Do you?" says Hervor. "If I had said that there was seed, somebody would have come with an axe," she says. "And if I had said that there wasn't, somebody would have come with an axe." She looks at the man in the doorway. He looks at his hands.
-      "The red ones are the spring," she says. "Everybody's spring. The plain ones are mine. I have been grinding for the sick at night, by hand, while all of you were asleep." She holds out her palms. They are full of blisters. Bergny takes one look at them, and starts tearing strips off her apron.
-
-[step divide] pic: p1_2
-You stand at the open mill door. People are crowded on the bank outside. Grelod has hung her scales from a beam and Bergny has picked up an empty scoop. The man with the axe has gone back to his place in line.
-Hervor agrees to open her own sacks if the sick still get their bowls. There is enough for a thin meal for everybody. There would be enough for a much better meal if you took some of the seed as well.
-"I tried asking the big farms for a loan," Hervor says. "They wanted my mill as a pledge. That means they keep it if I can't pay back the grain. I nearly said yes."
-Bergny holds out the scoop to you. "If you know somewhere else we can look, tell us. Otherwise I'll start at this end and you can tell me how full to make it."
-  * Give everyone a small share and leave the seed where it is
-    then: You show Bergny how much to take. She runs a finger across the top of each scoop and Grelod checks the weight. Hervor carries the first bowls out herself. Nobody cheers. The first man in line looks in his sack and ties it shut very carefully.
-      On his way out he stops at a split board beside the wheel. "Have you got a spare bit of oak?" he asks Hervor. "I can mend that."
-      -> effects: flags: [ho_seed_safe; ho_last_meal_done], renown: 2, people: [id: grelod, bond: 6]
-  * Ask the big farms to lend to the whole village in front of witnesses   (roll: stat: CHA, dc: 15)
-    goes well: You ask who will grind the grain for the big farms if Hervor loses the mill. The men on the bank begin to ask the same question. One farmer offers a sack in return for the same weight after harvest. Another holds up two fingers.
-      Grelod cuts the loans into a fresh stick while Bergny fills the scoop. Hervor puts her mill key back on her belt. Her hand stays over it while the neighbours file past.
-      -> effects: flags: [ho_mill_kept; ho_last_meal_done], renown: 4, people: [id: hervor, bond: 10]
-    goes wrong: Nobody will promise a whole village will pay. The man with the biggest farm holds out his hand for the mill key. Hervor gives it to him in return for grain and the right to work here until harvest.
-      Bergny fills the scoop. You offer to help Hervor grind. "Yes," she says. "And stand where I can see you. I'm going to be angry with you for a bit."
-      -> effects: flags: [ho_mill_pledged; ho_last_meal_done], renown: -2, people: [id: hervor, bond: -5]
-  * Use some seed and leave a strip of your own field empty in spring to cover it   (req: facts: [mill_seed])
-    then: You take a sack with a red seam and promise the farmer who owns it the seed meant for the strip below your gate. Bergny asks if you know how many loads of manure she carried to that strip. You do. She tells you anyway.
-      Then she hands the man with the axe a full scoop and a little more. "For the walk up the hill," she says.
-      -> effects: flags: [ho_seed_spent; ho_last_meal_done], people: [id: bergny, bond: -4], renown: 2
-  + extra choice: Divide it, and let the children go first   (same result as choice 1)
-    then: There is some muttering. Then the man with the axe steps to the side, and lifts a small girl forward by her armpits. After that nobody mutters. They come with bowls that are much too big for them. Bergny levels off each scoop with a finger, and drops something extra in when Grelod is looking the other way. Grelod is looking the other way a great deal.
-      The grown-ups get less. They know it, and they nod. The seed is lying under the floor with red wool in its seams, whole. "In the spring," says Hervor to the smallest one, "you can come and see where it goes."
-  + extra choice: Say that you know of a ham   (same result as choice 1)
-    then: Your aunt turns to stone with the scoop in her hand. "What ham?" says Bergny. "The one behind the loose board," you say. "And the one behind the other loose board." It is so quiet that you can hear the icicles. "I was keeping those for an EMERGENCY," says Bergny. Everybody looks at her. She looks at everybody.
-      Then others begin to clear their throats as well. There turns out to be a cheese under a bed, and a barrel of herring that somebody had forgotten in quite a particular way. The seed stays where it is. There is soup for everybody that night, and it has got ham in it.
 
 === END OF FILE hearth-scenes-19.txt

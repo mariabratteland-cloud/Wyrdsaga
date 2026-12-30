@@ -502,7 +502,9 @@
          "renown": -2
         },
         "next": "floor"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Follow the flour marks while Bergny keeps the man at the stall",
@@ -525,7 +527,9 @@
          "hp": -2
         },
         "next": "floor"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Take Hervor up on her offer and let her open the door herself",
@@ -544,7 +548,9 @@
         },
         "next": "floor"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p3_1"
@@ -584,7 +590,8 @@
          ]
         },
         "next": "divide"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Bergny whether she knows who has been getting fresh flour",
@@ -606,7 +613,8 @@
         },
         "next": "divide"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask the man at the door to go down with you and lift a sack of each kind",
@@ -623,7 +631,8 @@
         },
         "next": "divide"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_2"
@@ -641,7 +650,8 @@
         "effects": {
          "flags": [
           "ho_seed_safe",
-          "ho_last_meal_done"
+          "ho_last_meal_done",
+          "ho_good_seed_share"
          ],
          "renown": 2,
          "people": [
@@ -653,7 +663,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask the big farms to lend to the whole village in front of witnesses",
@@ -668,7 +680,8 @@
         "effects": {
          "flags": [
           "ho_mill_kept",
-          "ho_last_meal_done"
+          "ho_last_meal_done",
+          "ho_good_winter_loan"
          ],
          "renown": 4,
          "people": [
@@ -685,7 +698,8 @@
         "effects": {
          "flags": [
           "ho_mill_pledged",
-          "ho_last_meal_done"
+          "ho_last_meal_done",
+          "ho_good_winter_loan"
          ],
          "renown": -2,
          "people": [
@@ -696,7 +710,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Use some seed and leave a strip of your own field empty in spring to cover it",
@@ -712,7 +728,8 @@
         "effects": {
          "flags": [
           "ho_seed_spent",
-          "ho_last_meal_done"
+          "ho_last_meal_done",
+          "ho_good_field_strip"
          ],
          "people": [
           {
@@ -724,7 +741,33 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Open a sack of seed and let the owner replace it in spring",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "home",
+       "win": {
+        "text": "You cut the red wool. The man who brought the sack steps forward. \"Where am I meant to get more seed?\"\n\n\"The road will be open by then,\" you say. \"You can buy some over the hill.\"\n\nBergny fills the bowls for the sick first. Then she hands you the scoop. There is enough to fill it right to the top for every household. The man with the axe takes off his cap to you.\n\nWhen the owner of the seed reaches the front, he holds out both hands. You tip his share into them. When he asks for his sack back, you look down and lift your foot.",
+        "effects": {
+         "flags": [
+          "ho_last_meal_done",
+          "ho_bad_red_seam"
+         ],
+         "log": "You gave out full shares and left one farmer to replace the seed at his own cost.",
+         "people": [
+          {
+           "id": "hervor",
+           "bond": -6
+          }
+         ],
+         "qend": "ho_last_meal_done"
+        }
+       }
       }
      ],
      "pic": "p1_2"

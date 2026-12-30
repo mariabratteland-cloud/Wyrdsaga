@@ -1,4 +1,91 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 18 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 18 of 44
+
+======================================================================
+SCENE ho_visit_aslak: A While with Aslak
+label: Spend some time with Aslak, k: talk, at: harbour, who: aslak, repeat: True, adult: False, where: [village], time: [midday], needs: flags: [ho_aslak1_done], not_flags: [ho_married], min_age: 18, start: [v1; v2; v3]
+People: id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.
+
+[step v1] pic: p3_2
+Aslak is walking backwards along the pier, calling out the good things about a sack of combs. Every time he gets to the price he walks into the same post. Every time he walks into the post somebody buys a comb.
+"I can't stop doing it now," he tells you in a low voice as he passes. "The man who owns the combs is watching. He thinks it's part of what he's paying for."
+You look into the sack. There are enough combs left to keep half of Alder Bay busy on a windy day. Aslak looks over his shoulder at the post. There's a little patch of green wool stuck to it.
+"Would you care to enter the comb trade?" he asks. "I can teach you everything I know between here and the end of the pier."
+  * Take the sack and walk behind him
+    then: You keep the sack between Aslak and the post. The next time he reaches it the combs make a wonderful rattle. A sailor buys one to find out whether it makes the same noise on its own.
+      "You can have a share of my pay," says Aslak. He lets you look inside his purse. "Take any comb you like. Except that one. I use that one."
+      -> effects: people: [id: aslak, bond: 6], xp: 5
+  * Call out what happens to people who never comb their hair   (roll: stat: CHA, dc: 12)
+    goes well: You tell the crowd about a man who woke up with a family of wrens living in his beard. Aslak asks what became of the man. "He had to stand very still until they learned to fly."
+      A great many hands go up to beards. Aslak sells the last comb to a man who has no hair at all. "For my brother," he says very quickly.
+      -> effects: people: [id: aslak, bond: 8], xp: 10
+    goes wrong: You point to a head of wild hair rising above the crowd. "Take that poor fellow there." The head turns round. It belongs to the man who owns the combs.
+      "And see what a handsome living he's made out of it," says Aslak without drawing breath. The man buys his own comb and runs it through his hair. Aslak leans over to you. "I'm keeping that bit."
+      -> effects: people: [id: aslak, bond: 5], xp: 5
+  * Stand in front of the post and wait for him
+    then: Aslak walks backwards into you. You catch him by the elbows and turn him round to face the crowd. "Here we see the great advantage of a good friend over a post," he calls. "Can anybody name another?"
+      Somebody suggests that a friend can lend you silver. Aslak leans back against the post. "I've just remembered how much I've always liked it here."
+      -> effects: people: [id: aslak, bond: 7], xp: 5
+  + extra choice: Bet with the owner of the combs that Aslak can sell them all without the post   (same result as choice 3)
+    then: "Without it?" says the owner. "It's the best part!" But he likes a bet. You take Aslak by the shoulders and turn him to face the right way. For the first time today he is walking forwards, and he can see the people that he is talking to.
+      He sees an old man with a sad beard. He sees a girl with a doll. He stops being loud. He kneels down and sells the girl a comb for the doll, for one glass bead. After that there are none left in no time. "I hadn't seen them," says Aslak to you afterwards. "I had only seen where I came from."
+  + extra choice: Rent the post for the day   (same result as choice 3)
+    then: "It isn't for rent," says the harbour master. "Everything is for rent," says Aslak, who is walking past backwards. Bump. You pay one glass bead, and the post is yours until the sun goes down. You tie a blanket around it, so that he will land softly. "For the honourable post!" somebody cheers, and buys three combs.
+      In the evening the two of you sit there, each on your own side, leaning against it. "I have never met anybody who took such good care of a post," says Aslak. He has a dent in the back of his coat, and he has not stopped smiling since noon.
+
+[step v2] pic: p4_3
+Inside the boathouse Aslak is trying to remember which of two brothers owes him silver and which one he owes a song to. He has drawn both men in the dust on the floor. They look exactly alike except that one has a beard.
+"I made them a song each when they went away. One paid me twice and one forgot to pay at all. Now the one who paid twice wants another song for his money. That's fair enough."
+He squats down and rubs out the beard. "But the one with the beard has shaved it off. And the one without has grown one. Their mother is outside. She says this is a very good lesson for me."
+He offers you the end of the stick. "How would you tell them apart?"
+  * Ask who had enough silver to pay twice   (roll: stat: INT, dc: 12)
+    goes well: Aslak draws a little ship next to the man on the left. "He owned the ship. The other one only had a share in the sail." You ask who sold the sail.
+      "The other one," he says slowly. "And he paid me while he still had the money in his hand." He draws a great big sail on the floor. "I shall write a song about that very clever question."
+      -> effects: people: [id: aslak, bond: 8], xp: 10
+    goes wrong: You work out that the richer brother must have paid twice. Aslak calls out through the door to ask their mother which son has more silver. "Neither," she calls back. "They've just bought a farm together."
+      Aslak draws a house over both men. "I can sing outside the door," he says. "Whichever one comes out looking pleased gets the rest of the song."
+      -> effects: people: [id: aslak, bond: 5], xp: 5
+  * Ask their mother to sing the beginning of each song
+    then: She gets through the song about a fine sword without any trouble. At the first line of the other one she starts laughing. "He paid you twice to leave that bit out," she says through the door.
+      Aslak sits back on his heels. "I remember. It's about the time he sat on a snake. Then I don't owe him another song at all." He looks rather relieved, and wipes out both pictures. "I still think it's the best thing I've ever done."
+      -> effects: people: [id: aslak, bond: 7], xp: 5
+  * Draw the brothers with their own goods in their hands
+    then: You give one man a net and the other a long pole for pushing a boat off the beach. Aslak takes the stick and puts a very small purse on the end of the pole.
+      "That's how he paid me. I was on the pier and he was already on board. Now I remember." He adds a little figure hanging from the pier by its hands. "That's me getting the purse."
+      -> effects: people: [id: aslak, bond: 6], xp: 5
+  + extra choice: Suggest that both brothers get the same song   (same result as choice 2)
+    then: "The same one?" says Aslak. "They look the same," you say. He opens his mouth to protest. Then you can see it catch fire behind his eyes. "A song about two brothers whom nobody can tell apart," he says. "One pays twice, and the other gets the blame for it."
+      He sings it through the door. The mother laughs so much that she has to hold on to the wall. "That is exactly how it is," she calls. "That one has been owing me a pair of trousers since he was ten. Or it was the other one."
+  + extra choice: Say that he could just ask them, and apologise that he has forgotten   (same result as choice 3)
+    then: Aslak looks at you as if you had suggested that he should jump into the sea. "A skald does not FORGET," he says. "That is all that a skald IS." You wait. He looks at the two men in the dust. One of them has lost an arm because he has trodden on it.
+      "I've forgotten," he says to the floor. He tries it once more, louder. It gets easier. Then he goes out to the mother and says it to her as well. "So have I," says the old woman. "I've called them both 'you' since they were born." He comes back in quite light on his feet.
+
+[step v3] pic: p4_1
+Aslak has found a place between the rocks where a person can stand and hear a voice come back from the far side of the water. He wants to use it in a song where a sailor calls out to somebody on shore.
+"I have to leave just enough room for the answer," he says. "If I go on too soon I have to sing over myself. I've done that before. The other fellow always wins."
+He climbs down onto a flat stone and cups his hands round his mouth. "Are you waiting for me?" "NO," comes back from across the water.
+Aslak looks round at you with his hands still up. "I'm fairly sure I didn't put that in."
+A little way out in the bay a fishing boat slips from behind a rock. You can see somebody lying down in it.
+  * Ask the voice what it is waiting for
+    then: A head rises over the side of the boat. "For him to stop. There's a shoal of fish down here and every time he opens his mouth they go back under the rock."
+      Aslak bows to the boat. He tries the song again in a whisper meant for your ear alone. From the boat comes a much kinder voice. "That last bit's very nice."
+      -> effects: people: [id: aslak, bond: 7], xp: 5
+  * Listen for the real echo between the answers   (roll: stat: PER, dc: 12)
+    goes well: You hear the last word coming back a little to the right of the boat. You point out the place. Aslak takes a step along the stone and calls your name. Your name comes back quite clearly.
+      He says it again, much more quietly. You ask if he has the measure of it now. "Yes," he says. "I just rather liked hearing that."
+      -> effects: people: [id: aslak, bond: 8], xp: 10
+    goes wrong: You put your hand behind your ear and catch the faint sound of a person laughing. You tell Aslak where to stand. He climbs over the rock and finds a whole boatload of people on the other side, listening for the next verse.
+      "How much have you heard?" he asks. A man in the bow sings the lot back to him. He gets the hard bit right.
+      -> effects: people: [id: aslak, bond: 5], xp: 5
+  * Offer to be the voice on shore yourself
+    then: You take your place on the bank. Aslak asks whether you have kept the house in good order. You tell him the roof leaks. He asks after the cattle. You tell him they have gone to live under somebody else's roof.
+      "Shall I come home?" he sings. From the boat comes a shout. "Bring a man who knows something about roofs!"
+      -> effects: people: [id: aslak, bond: 6], xp: 5
+  + extra choice: Shout back across the water: "WHO'S ASKING?"   (same result as choice 1)
+    then: "WHO'S ASKING?" says the rock on the other side, a little late. The man in the boat sits up. "I AM," he shouts. "I AM," says the rock. "WHO'S THAT?" yells the man. Now there are four of them. Aslak has sat down. He is holding his stomach.
+      In the end nobody knows any more who began, or who is a rock. The man rows home without any fish, but he is laughing so hard that he can barely hold the oars. "I am putting that in," says Aslak and dries his eyes. "Every word. I will have to ask the rock for permission."
+  + extra choice: Answer him softly yourself: "Yes. I am waiting"   (same result as choice 3)
+    then: You had not meant to say it like that. It was only supposed to be the next line. Aslak stands there on his flat stone with his hands around his mouth, and the song has completely gone out of him. "Yes," says the rock on the other side, a little later, very low. "I am waiting."
+      He lowers his hands. He clears his throat. "It has never answered like THAT before," says Aslak. Out in the boat somebody blows his nose. "Well, KISS, then," says the fisherman, "or be quiet. Some of us are working."
 
 ======================================================================
 SCENE ho_n_vigdis: The Good Side of the Blanket
@@ -104,62 +191,5 @@ Aslak rubs the rim of the cap flat against his knee. "I can tell him I'm sorry. 
   + extra choice: Say that he should tell a story in the hall where he himself is the fool   (same result as choice 2)
     then: "I have plenty of those," says Aslak. "I know," you say. "I was there for the bear." He is quiet for a while. "He would be sitting there," he says. "And he would hear them laugh at ME." "And after that you say that you're sorry," you say. "Without a joke. While it is quiet."
       He gets up. He stands there on the hearth, in front of one person and two stools. He tells the story of the day he tried to sell a bear, and very nearly sold one of his own legs. You laugh until you cry. Then he stops, and looks at the empty stool with the cap on it. "I'm sorry, Uncle," he says. That is all. It is enough.
-
-======================================================================
-SCENE ho_hands: Four Hands for the Price of Two
-label: Find out who is waiting in the yard, k: talk, at: home, who: partner, repeat: False, adult: True, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_hands_done], min_age: 18, start: yard
-People: id: partner; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.
-
-[step yard] pic: p1_2
-Ubbe is standing in your yard with a cart full of stones. He has brought bread for three people and a little pot of butter with a very good lid. He shows you how the lid fits. He has already shown {partner.name} twice.
-"Tell me again," says {partner.name}, "how many of us are going to help you build that wall?"
-"Both of you," says Ubbe. "I asked at the well. You were promised to me for the whole job. Have I come to the wrong house?"
-He has come to the right house. You promised you would both help build a wall in his father's field if he lent you the cart. You took the cart, brought home your firewood and quite forgot to ask the owner of the other two hands.
-Beside the door lies a sack of clean wool. {partner.name} has arranged to deliver it to the hall for pay. Yusuf is waiting for it.
-  * Tell Ubbe exactly what you promised without asking
-    then: You tell Ubbe that the promise was yours and that you had no right to make it for anybody else. "Then it's your hands I can have?" he asks. You say yes.
-      He looks down at your hands, then at the stones. "I think I'd better put some of these back." He takes the cart round to the woodpile. {partner.name} picks up the sack and waits for you to open the gate.
-      -> effects: people: [id: partner, bond: 6; id: ubbe, bond: 5], next: wood
-  * Try to show Ubbe you can lift the stones alone   (roll: stat: STR, dc: 12)
-    goes well: You pick up the biggest stone and walk it round to the woodpile. Ubbe follows with the cart. "That's a very good place for it," he says. "Now how do we get it over to my father's field?"
-      You put it back. By the gate {partner.name} is still holding the wool. "When you've finished showing us how strong you are, I'd like a word about who gets to give my work away."
-      -> effects: xp: 10, people: [id: partner, bond: -2], next: wood
-    goes wrong: You get the stone high enough for Ubbe to slide his fingers under it. He lifts it back onto the cart before it takes the skin off your knees. "We'll do the big ones together," he says. "I'll wait round by the woodpile."
-      You straighten up very slowly. {partner.name} sets the wool against the gate. "I was going to ask if you'd lost your senses at the well. I see they haven't come home yet."
-      -> effects: hp: -2, people: [id: partner, bond: -3], next: wood
-  * Pay for the missing hands out of your share of the firewood
-    then: You offer Ubbe enough dry wood to pay somebody to take the place you promised him. He goes round to the woodpile to pick out his share. "Only from the left!" you call. "That's mine."
-      {partner.name} walks over to the gate with the wool. "When it comes to a pile of logs," {partner.he} says, "you know which half you can give away without asking. Come here a moment."
-      -> effects: xp: 5, people: [id: ubbe, bond: 8], next: wood
-  + extra choice: Hold up your hands and count them out loud   (same result as choice 1)
-    then: "One," you say. "Two." You look behind you, as if there might be more. "That is odd. I was sure that I had four." Ubbe counts too, just in case. {partner.name} puts both hands behind {partner.his} back and says nothing at all, very clearly.
-      "I gave away something that isn't mine," you admit. "I'm sorry, Ubbe. You can have these two." He looks relieved. "They're good ones," he says kindly, and takes the cart round to the woodpile to sort out which stones two hands can manage.
-  + extra choice: Ask Ubbe what he would say if somebody lent away HIS hands   (same result as choice 3)
-    then: Ubbe thinks about it so hard that he has to put down the butter. "Father does it all the time," he says. "I'm lent out until Thursday." Then he looks at {partner.name}, and at the wool, and you can see him begin to understand it, slowly, like a sail filling with wind. "Oh," says Ubbe. "That isn't very nice, is it?"
-      "No," you say. "It wasn't." You offer him firewood, so that he can pay another man. He goes round the house to choose. {partner.name} has put down the sack. "He understood that faster than you did," says {partner.name}. "Come here a moment."
-
-[step wood] pic: p1_2
-You and {partner.name} stand by the gate. Ubbe is out of sight behind the house. You can hear him trying to get the lid off the butter.
-"I don't mind carrying stones," says {partner.name}. "I mind having to say no to a man who brought dinner for all of us. And do you know what I nearly did? I nearly went with him. I'd have stood in front of Yusuf with my sack of wool and told him I was sorry, just to save you telling Ubbe the same thing."
-You say you're sorry. "I know. Will you do something about it while he's still here? I want to hear you tell him whose time he can ask for next time."
-From behind the house comes a sharp crack. "That was the handle of my knife," calls Ubbe. "The lid is quite all right."
-  * Call Ubbe over and settle your part of the work in front of them both
-    then: You promise to work beside Ubbe yourself and tell him that if he needs {partner.name} he has to ask {partner.him}. "I'd like to ask right now," he says. You begin to explain about the wool. Then you stop.
-      "Good," says {partner.name}. "What is it, Ubbe?" He holds out the pot. {partner.name} gives the lid a little push sideways with a thumb. It slides straight off.
-      -> effects: flags: [ho_hands_asked; ho_hands_done], people: [id: partner, bond: 12; id: ubbe, bond: 6]
-  * Take the cart handles and ask for a kiss before you go
-    then: You call Ubbe over. "I can promise you my own work. If you want help from {partner.name}, ask {partner.him} first." You take the weight of the cart and turn to {partner.name}. "May I have a kiss before I go?"
-      "Yes," {partner.he} says. "Thank you for asking." The kiss lasts long enough for Ubbe to put a stone behind each wheel. "You can let go of the handles now," he says. "I don't mind waiting for that."
-      -> effects: flags: [ho_hands_cart; ho_hands_done], people: [id: partner, bond: 10], romance: partner
-  * Walk back to the well with Ubbe and put it right where you made the promise
-    then: At the well you tell Ubbe in front of the men who heard the bargain that you can promise only your own work. One of them offers Ubbe a hand in return for a turn with the cart. Ubbe opens his mouth, looks at you and goes off to ask his father first.
-      On the way past with the wool {partner.name} slips you a piece of buttered bread. "I kept you the end you like."
-      -> effects: flags: [ho_hands_well; ho_hands_done], people: [id: partner, bond: 10], renown: 2
-  + extra choice: Say that you like being somebody who can promise big things   (same result as choice 1)
-    then: It is not nice to hear yourself say it. {partner.name} waits. "They looked so impressed at the well," you say. "'Both of us,' I said. It sounded so good." "It does sound good," says {partner.name} slowly. "I like it as well. Only I would like to be there when it is said."
-      You call Ubbe over. You tell him, loudly enough for it to count, that you can promise your own two hands and nobody else's. "And mine you get by asking," says {partner.name}. "Can I ask NOW?" says Ubbe, and holds out the butter pot. {partner.name} opens it with one thumb.
-  + extra choice: Offer to carry the wool to Yusuf on your head, through the whole village   (same result as choice 3)
-    then: "On your HEAD?" says {partner.name}. "So that everybody can see that I'm sorry," you say. {partner.He} tries very hard to go on being angry. Then {partner.he} puts the sack up there and ties it under your chin.
-      You walk like that through all of Alder Bay, with {partner.name} three steps behind to enjoy the view. At the well you stop and announce to everybody that you only have two hands, and that they are both busy. Yusuf pays for the wool, and gives you a bowl of soup for the hat. Ubbe gets three men to help him with the wall, because they want to hear how it ends.
 
 === END OF FILE hearth-scenes-18.txt

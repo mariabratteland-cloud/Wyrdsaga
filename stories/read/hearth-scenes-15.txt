@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 15 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 15 of 44
 
 ======================================================================
 SCENE ho_two_secrets: What Grelod Took in Payment
@@ -10,25 +10,25 @@ Grelod Greenhand has put a little stool beside her stall at the well. On the sto
 "Are you selling the cup?" you ask.
 "No. I'm trying to remember who owes me for the onions. Rannveig left me the cloth and Vemund left me the cup. One of them paid me and one of them told me a very good story. I'm afraid I put both down as paid."
 She looks at you. "Rannveig is Vigdis's mother. Vemund is the old skald who brought up Aslak. I know something about each of those families that might be useful to you. Help me sort this out and I'll tell you. Have a look at the stool first. There ought to be a mark on it somewhere."
-  * Look under the seat for the mark   (roll: stat: PER, dc: 12)
+  * Look under the seat for the mark   (roll: stat: PER, dc: 12, mark: 1, th: home)
     goes well: On the underside of the seat you find an onion cut into the wood. Beside it is a cup with a line through it. You show Grelod. "Oh, good," she says. "Now if I can remember whether I cross things out when I get them or when I give them back."
       She stands up and turns the stool over. A little scrap of wool falls out of a crack in the leg.
       -> effects: people: [id: grelod, bond: 6], xp: 10, next: bill
     goes wrong: You pick up the stool and tip all the onions into the well bucket. Most of them come out again. You buy the wet one that rolls under a passing cart.
       "That was my favourite," says Grelod. "He was just coming round to the idea of being soup." She takes your silver and turns the stool over to cut a mark under the seat. You see an old cup cut there already.
       -> effects: silver: -1, next: bill
-  * Ask what she would do if you left your knife for an onion
+  * Ask what she would do if you left your knife for an onion   (mark: 0)
     then: She takes the knife from your belt, hands you an onion and sits down. "Then I put this under my left leg so I can't go home without remembering you owe me." She gets up again and gives you back your knife.
       "Of course," she says. "I sat on Vemund's cup. He had to put a new handle on it. That's why he brought it back."
       -> effects: people: [id: grelod, bond: 5], xp: 5, next: bill
-  * Put the cup and cloth where she usually keeps silver
+  * Put the cup and cloth where she usually keeps silver   (mark: 1, th: home)
     then: You lift the lid of the box under the stall. Inside lies a little twist of silver wrapped in another piece of blue cloth. The torn edges fit together. "That's Rannveig's," Grelod says. "So it's Vemund who owes me."
       She picks up the cup and looks inside. "He's left me a verse in here. Cut all the way round the rim. I must have been in a very good mood."
       -> effects: xp: 5, next: bill
-  + extra choice: Ask the onions who has paid   (same result as choice 3)
+  + extra choice: Ask the onions who has paid   (same result as choice 3, mark: 0)
     then: You bend down and put your ear to the row. Grelod does not laugh. She leans forward, very interested. "What do they say?" "The second one from the left says Rannveig," you say. "He would," says Grelod. "He's soft on her."
       But then she stops. She lifts up that onion. Under it lies a twist of silver in a piece of blue cloth, just where she put it herself in the autumn, so that she would not forget. "There," says Grelod to the onion. "You could have said so BEFORE." She looks at you with new respect. "So it's Vemund who still owes me."
-  + extra choice: Say that you will help her cut a proper tally stick   (same result as choice 2)
+  + extra choice: Say that you will help her cut a proper tally stick   (same result as choice 2, mark: 1)
     then: "I had one," says Grelod. "The goat ate it." So you cut her a new one, and she tells you while you work: one notch for bread, one for wool, one for people who have not been able to pay for a long time and must not be asked. That last row is the longest. She holds her thumb over it when she sees you looking.
       "That's not a debt," says Grelod. "That's just so I can remember to put something extra in the bag." Then she looks at the cup. "Oh. NOW I remember. I sat on Vemund's handle."
 
@@ -37,19 +37,19 @@ Grelod lays Rannveig's silver beside the wooden cup. Vemund paid with a verse sc
 "Well, I'm not having that where people can see it," she says. She puts the cup under the stall. "Now, what do you want to know?"
 She tells you Rannveig once lent her something fine enough to wear in front of a king. Vemund, on the other hand, came to her door with no shoes and nothing to eat after he lost his place singing for a jarl. A jarl is a lord with land and men who fight for him.
 "There's a bit of each story I only tell people who know when to keep quiet," she says. "Which one do you need?"
-  * Ask what Rannveig lent her
+  * Ask what Rannveig lent her   (mark: 0)
     then: Grelod smooths the blue scrap over her knee. "Her wedding cloak. She lent it to any woman who couldn't buy one. When you gave it back she'd sew your name inside the lining. She was afraid she'd forget and offer it to you twice."
       "Did she ever do that?" you ask. "Yes," says Grelod. "And I took it. I was getting married again. It still fitted."
       -> effects: facts: [blue_lining], people: [id: grelod, bond: 5], next: both
-  * Ask why Vemund lost his place
+  * Ask why Vemund lost his place   (mark: 0)
     then: Grelod looks towards the hall. "The jarl's son drowned. The cook took the steering oar and brought the crew home. The jarl wanted a song about how his boy saved them all before he went over the side. Vemund wouldn't sing it."
       She picks a bit of skin off an onion. "If you want the old man to talk to you, ask him who brought that crew home. He still keeps a seat for the cook."
       -> effects: facts: [lost_verse], people: [id: grelod, bond: 5], next: both
-  * Help pack the stall and hear both stories in private
+  * Help pack the stall and hear both stories in private   (mark: 1, th: people)
     then: Behind the cloth she hangs over the stall Grelod tells you how Rannveig lent her wedding cloak to poor women and sewed their names inside the lining. "Mine's in there twice."
       "And Vemund lost his place because the jarl wanted him to sing that his son saved a whole crew. The boy drowned. The cook brought them home. Ask Vemund about the cook." She lifts the cloth. "Now which of you has been listening?" A hen walks out.
       -> effects: facts: [blue_lining; lost_verse], people: [id: grelod, bond: 8], flags: [ho_two_secrets_done]
-  + extra choice: Swear on the biggest onion that you will not tell anybody   (same result as choice 3)
+  + extra choice: Swear on the biggest onion that you will not tell anybody   (same result as choice 3, mark: 1)
     then: She picks out the onion herself. It is as big as a child's head. You put your hand on it and swear, and Grelod nods for each word. "He'll know," she says. Then she pulls you in behind the cloth.
       Rannveig lent her own wedding cloak to every poor bride in Alder Bay, and sewed their names in the lining. "I'm in it twice." And Vemund lost his seat because the jarl wanted a song about how his drowned son had saved the crew. "It was the cook who did it. Ask the old man about the COOK, and see what happens to his face." She takes the onion back and polishes it.
 
@@ -57,22 +57,27 @@ She tells you Rannveig once lent her something fine enough to wear in front of a
 Grelod takes the wooden cup out from under the stall and rubs the rim clean. "You're still here. Do you want the other story as well? I ought to make you earn it. I need this verse changed before I can sell the cup."
 She puts the cup in your hands. The word for worms is cut deep into the wood. If you take a knife to that part of the rim you'll be through to the other side before the word is gone.
 "Vemund says he'll give me another line if I can think of something that goes with onions. I've been through everything on this stall. Even the things I keep under it." She looks at your shoes. "Could we say people walk all the way here on sore feet to buy them? He ought to be able to make something of that."
-  * Offer to take the cup to Vemund and let him choose the words
+  * Offer to take the cup to Vemund and let him choose the words   (mark: 1, th: people)
     then: Grelod decides to go herself. "I'd better remind you about both of them before you go. Vemund lost his place for refusing to sing a lie. Ask who saved the jarl's crew and he'll tell you the cook did it."
       She puts the cup away. "And Rannveig still has the cloak she lent us for our weddings. Ask her to show you our names inside the lining. You needn't say how often mine turns up."
       -> effects: facts: [lost_verse; blue_lining], people: [id: grelod, bond: 7], flags: [ho_two_secrets_done]
-  * Stand an onion in the cup and use it to show off her goods
+  * Stand an onion in the cup and use it to show off her goods   (mark: 1, th: home)
     then: The onion fills the cup to the rim and covers every word of the verse. "I'll keep it," says Grelod. She sets it in the middle of the stall. "Now remember, Rannveig lent us her wedding cloak and sewed our names inside it. That's between us."
       "And Vemund?" you ask. "He lost his seat at the jarl's table because he wouldn't give a dead boy credit for saving a crew. Ask him about the cook who really brought them home." She straightens the onion.
       -> effects: facts: [lost_verse; blue_lining], people: [id: grelod, bond: 10], flags: [ho_two_secrets_done]
-  * Ask her to tell you the rest while you rub wax into the letters
+  * Ask her to tell you the rest while you rub wax into the letters   (mark: 1, th: people)
     then: While you fill the cuts with wax Grelod makes sure you know which question to ask each of them. "Ask Vemund who got the crew home. It was the cook, and refusing to sing otherwise cost Vemund his place."
       "Ask Rannveig about the names she sewed into the wedding cloak she lent to poor women. Don't ask where she wore it last." You look up. "At my wedding," says Grelod. "She had to walk home in it. I was busy dancing."
       -> effects: facts: [lost_verse; blue_lining], xp: 10, flags: [ho_two_secrets_done]
-  + extra choice: Make a new verse on the spot, where onions rhyme with bunions   (same result as choice 2)
+  * Shave off the verse and sell the cup before anyone fills it   (bad: 1, mark: -1, th: word)
+    then: You shave away the verse. A thread of daylight appears in the wood. You put your thumb over it to show a customer the lovely smooth rim. He buys the cup for his wife.
+      Grelod gives you an onion for your trouble. "Now remember both stories. Vemund lost his place because he wouldn't say the jarl's son saved the crew. The cook did it. And Rannveig sewed our names inside the wedding cloak she lent us."
+      The man turns back to ask if you have another cup like it. You shake your head and put your knife away.
+      -> effects: flags: [ho_two_secrets_done; ho_bad_thin_rim], log: You hid a hole in Grelod's cup from the buyer and heard both family stories., facts: [lost_verse; blue_lining], qend: ho_two_secrets_done
+  + extra choice: Make a new verse on the spot, where onions rhyme with bunions   (same result as choice 2, mark: 0)
     then: "Bunions," says Grelod. She says it several times. "They walk to Grelod for her onions, on aching heels and weary bunions." It is not good. She thinks that it is the best verse she has ever heard, and makes you scratch it in under the old one. The worms have to stay. There is no room to take them out.
       "Now you've earned both of them," she says, and tells you the rest quickly: Rannveig's cloak with the names in it, and Vemund, who would not give a dead boy the honour that belonged to a cook. "Bunions," she says again when you leave, and laughs to herself.
-  + extra choice: Say that you think the verse is beautiful as it is   (same result as choice 1)
+  + extra choice: Say that you think the verse is beautiful as it is   (same result as choice 1, mark: 1)
     then: "With WORMS in it?" says Grelod. "He had nothing," you say. "No shoes, no silver, no seat. And he sat down and thought about what was the best thing he could say about your onions." She turns the cup around in her hands. She has stopped being angry.
       "He was so thin," she says. "He wouldn't sing that the jarl's boy had saved the crew. It was the cook. That was all it was about." She sets the cup at the front, with the verse facing out. "And Rannveig lent him the lining. No, me. She lent ME the cloak. With my name in it. Twice." She blows her nose. "They're good people. Worms and all."
 
@@ -86,26 +91,26 @@ Somebody is milking a cow on the far side of a birch tree. You hear the milk hit
 A little farther on you find a low house where the people of Alder Bay used to make butter when they kept their cows up here in summer. One door has fallen off. Through the opening you can see a row of empty shelves and a wooden bowl going slowly along the floor by itself.
 It stops against your foot. A voice says, "Could you please put that back on the shelf? I'm up to my elbows in milk and the other end of the house has gone missing again."
 There is a fresh axe cut in the big root under the door.
-  * Put the bowl on the shelf and ask where the woman is
+  * Put the bowl on the shelf and ask where the woman is   (mark: 1, th: people)
     then: You put the bowl on the shelf. A stream of fresh milk pours into it from a place just above your head. "I'm in the dairy," says the woman. "Where are you?"
       "In the dairy."
       "Oh, dear." A pair of large bare feet comes into sight on the floor. A cow's tongue comes through the wall and gives your hair a good wash.
       -> effects: xp: 10, next: root
-  * Remember what the old people say about houses shared with the hidden folk   (roll: stat: HIS, dc: 12)
+  * Remember what the old people say about houses shared with the hidden folk   (roll: stat: HIS, dc: 12, mark: 1, th: home)
     goes well: The hidden folk sometimes build against the far side of a human house. Your aunt says to knock on the wall before you move anything heavy so the people behind it can get out of the way.
       You knock and tell the woman about the axe cut. A hand comes out of the wall and feels along the root. "That's the leg under my biggest shelf. Please don't lean on it."
       -> effects: xp: 15, next: root
     goes wrong: You remember something about leaving a bowl of butter on the roof. You get up on a stump to look at the turf. The stump rolls over. When you sit up a woman you can see only from the knees down is standing beside you.
       "That's for the nisse, the little fellow who looks after the farm," she says. "We have our own butter. Did you put your foot through the floor or was that the cow?"
       -> effects: hp: -1, next: root
-  * Step through the doorway backwards to see what she sees
+  * Step through the doorway backwards to see what she sees   (mark: 0)
     then: For a moment the little room is full of cows. A woman at the far end is trying to milk one of them into her apron. A great shelf over her head hangs by a single wooden peg.
       You turn round and the room is empty again. "Stay just there," says the woman. "I can see the back of you very well. Is the front any good at mending things?"
       -> effects: xp: 10, next: root
-  + extra choice: Answer the cow   (same result as choice 1)
+  + extra choice: Answer the cow   (same result as choice 1, mark: 0)
     then: "Moo," says something close to your ear. "Moo," you say. It becomes quiet. "That wasn't Snowdrop," says the woman's voice. "Snowdrop has a cold." A big wet nose comes out of the wall and breathes on you, thoroughly, from top to bottom.
       "She says that you're all right," the voice decides. "Who are you, and which end of the house are you standing in?" You look around. There are four walls and no floor. "The end without a floor," you say. "Oh, dear," says the woman. "Then it's true. Somebody HAS been moving things."
-  + extra choice: Pick up the bowl, wipe the floor, and set things straight before you ask anything   (same result as choice 1)
+  + extra choice: Pick up the bowl, wipe the floor, and set things straight before you ask anything   (same result as choice 1, mark: 1)
     then: There are nine bowls on the floor when you start to look. You put them up on the shelf, one after another, with the biggest one at the bottom. Each time you let go of one, somebody sighs with relief close by, as if you had taken a stone out of her shoe.
       "That's how my mother had them," says the voice when you have finished. It sounds a little thick. "Nobody from your side has ever tidied here. They take what they need, and then they go." A stream of milk runs down into the nearest bowl, all by itself. "Drink that. And then you must look at something for me."
 
@@ -113,90 +118,42 @@ There is a fresh axe cut in the big root under the door.
 You stand in the doorway with the cut root between your feet. The woman explains that her family are hidden folk, neighbours you usually cannot see. Their dairy stands against this one. The root holds up a shelf on their side with enough bowls of milk to cover the floor on yours.
 "Somebody started cutting it for firewood," she says. "I pushed my hand through to stop him. He left his axe. I'd like to give it back. I think he may have gone quite a long way."
 You can see the axe in the grass. Beside it lies a good length of oak that would make a strong support. The trouble is that you can't see where the shelf ends. Each time you put a hand through the boards something warm and wet tries to eat your sleeve.
-  * Lift the shelf from below and let her fit the oak   (roll: stat: STR, dc: 12)
+  * Lift the shelf from below and let her fit the oak   (roll: stat: STR, dc: 12, mark: 2, th: home)
     goes well: You put your hands against the flat wood above the root and push up. The woman slides the oak under the shelf. All along the wall you hear little bowls settling back into place.
       A hand comes through with a round of fresh butter wrapped in leaves. "That's for you." Another hand holds out the axe. "Please take it. My husband wants to learn to use it." On the way home you leave the axe outside the woodcutter's door. He has barred it from the inside.
-      -> effects: flags: [ho_dairy_brace; ho_birches_done], xp: 20, gear_add: [Fresh butter wrapped in leaves]
+      -> effects: flags: [ho_dairy_brace; ho_birches_done; ho_good_oak_brace], xp: 20, gear_add: [Fresh butter wrapped in leaves]
     goes wrong: You lift the wrong end. Milk pours through the wall and knocks you down on the grass. The oak falls across the gap and the shelf lands on it with a loud crack. Nothing else comes down.
       "It's holding," the woman calls. "How much did we lose?" You wring out your shirt into the bowl. "Well," she says, "I don't think we'll put that back."
-      -> effects: flags: [ho_dairy_bath; ho_birches_done], hp: -2
-  * Ask her to guide your hand from her side
+      -> effects: flags: [ho_dairy_bath; ho_birches_done; ho_good_oak_brace], hp: -2
+  * Ask her to guide your hand from her side   (mark: 1, th: home)
     then: A warm hand takes yours. You fit the oak exactly where she puts your fingers. For a moment you can see her whole face and the little white line across her nose where her cap has been sitting.
       "Come and knock if you need anything," she says. "Except milk. You can get that without asking." She points to your elbow. There is a cow trying to put its head through your sleeve.
       -> effects: flags: [ho_dairy_friend; ho_birches_done], xp: 15
-  * Work out where to wedge the oak by watching the bowls   (roll: stat: INT, dc: 15)
+  * Work out where to wedge the oak by watching the bowls   (roll: stat: INT, dc: 15, mark: 1, th: home)
     goes well: You set the empty bowl down where the root bends. It rolls towards the door. You push the oak in a little at a time until the bowl stands still. On the other side of the wall the woman claps her hands.
       A round of butter wrapped in birch bark appears on the shelf. Someone pushes it towards you. When you take it a wet nose comes out for a scratch.
       -> effects: flags: [ho_dairy_shelf; ho_birches_done], xp: 20, gear_add: [Butter in birch bark]
     goes wrong: The bowl rolls straight out of the door and breaks on the axe. The woman puts the oak in place herself while you gather the pieces. "That belonged to my mother," she says. You put silver on the shelf for a new one.
       "Will you tell your mother?" you ask. A much older voice comes from just behind your ear. "I've been here the whole time."
       -> effects: flags: [ho_dairy_spill; ho_birches_done], silver: -2
-  + extra choice: Ask the cow to stand still and be a wall for a moment   (same result as choice 2)
+  * Fit the oak and keep the woodcutter's axe for your trouble   (bad: 1, mark: -1, th: people)
+    then: You slide the oak along the root until the woman can reach it. She knocks it into place. There is a long, low creak and a row of little white faces appears between the boards. They are bowls full of milk.
+      "Would you take his axe back?" she asks.
+      You pick it up. Somebody has spent a long time getting a good edge on it. It would split a winter's worth of wood in half the time.
+      "Tell him he can come and cut the dead branches," she calls after you.
+      You take the path home with the axe on your shoulder.
+      -> effects: flags: [ho_birches_done; ho_bad_dairy_axe], log: You helped prop up the dairy and took the woodcutter's axe home., gear_add: [A woodcutter's sharp axe], qend: ho_birches_done
+  * Brace the shelf and build a low wall to protect the root   (mark: 2, th: home)
+    then: You help slide the oak into place. Then you ask the woman to tap on the root while you lay stones along it. One tap tells you to go left, two to go right. You soon have a low wall between the path and the root.
+      "Whoever cuts wood here next will have to move all that first," you say.
+      A stone rises off the wall. You put it back. It rises again.
+      "Leave a little gap there, please," the woman says. "That's where we pass the butter through."
+      -> effects: flags: [ho_birches_done; ho_good_root_guard], log: You braced the shelf and built a low wall to protect the root., xp: 15
+  + extra choice: Ask the cow to stand still and be a wall for a moment   (same result as choice 2, mark: 1)
     then: "She's never been a wall before," says the woman doubtfully. But Snowdrop likes you. She leans against your back from the other side, warm and heavy and completely invisible, and now you can feel exactly where the shelf ends. It ends at the tail.
       You push the oak into place along the cow. It fits. "You can go now," you tell her. She stays. She has never felt so important. "You're welcome here whenever you like," says the woman. She laughs. "Knock first. And bring a carrot for the wall."
-  + extra choice: Say that you are sorry that somebody from your side took an axe to it   (same result as choice 2)
+  + extra choice: Say that you are sorry that somebody from your side took an axe to it   (same result as choice 2, mark: 2, but with: flags: [ho_good_root_apology])
     then: It is quiet for so long that you think she has gone. "He didn't know," says the woman at last. "He was only cold. I scared him almost to death, poor man. I put my whole arm through." Then a hand comes out of the wall. It is red from work, and there is a wedding ring on it.
       "But nobody has ever said it before," she says. You shake it. Then you lift, and she guides, and the oak slides in under the shelf as if it had always been there. "Knock whenever you need something," she says. "We have been neighbours for three hundred years. It's about time."
-
-======================================================================
-SCENE ho_low_water: The Way Through the Sea Wall
-label: Look under the old landing, k: exp, at: harbour, who: njal, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_start_done], not_flags: [ho_low_water_done], min_age: 18, start: shore
-People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: grani, name: Grani, gender: man, age: 32, role: A trader who buys skins and sells them overseas.
-
-[step shore] pic: p4_1
-The tide is out. Down below the old landing you can walk on a part of the beach that is usually deep under water. Njal Herringbeard is on his knees there with his head in a hole in the sea wall. The wall keeps the sea out of the low fields behind the harbour.
-"If you can hear me," says Njal into the hole, "please knock."
-Something knocks. Njal backs out so quickly that he sits down in a pool. "I was speaking to a fish," he tells you. "I was not expecting it to speak back."
-A voice inside the wall asks for a rope. It belongs to Grani, a trader who buys skins. He went in to look for something that fell off his belt. He can get out again if somebody helps him turn round. The tide has already reached his toes.
-  * Slip a loop of rope over his feet and guide him out   (roll: stat: DEX, dc: 12)
-    goes well: You run the loop over his heels and pull gently to the left. Grani turns on his side and comes out backwards with his arms stretched out in front of him. In one fist he holds a little white fish tail made of bone.
-      "Couldn't you leave it there?" asks Njal. "I carved it myself," says Grani. "You have no idea what a man ought to charge for work like that."
-      -> effects: xp: 15, next: stones
-    goes wrong: You get the loop round the loose end of his belt. When you pull, Grani's belt comes out with a purse on it. You fall backwards across a stone. Grani can now turn round quite easily.
-      He crawls out after his purse. "I could have done that myself." Njal hands you a piece of bone that came out with the belt. "Keep this till he remembers to thank you."
-      -> effects: hp: -2, next: stones
-  * Look for a way in from the field   (roll: stat: PER, dc: 12)
-    goes well: Just above the water you find a flat stone with finger marks in the mud under it. You lift one end. Grani sits up in the middle of a bed of leeks. For a moment he looks quite as surprised as you are.
-      "There's a way through," you tell Njal. "I can see that," he says. "I wonder how many leeks he meant to take home in his sleeves."
-      -> effects: xp: 15, next: stones
-    goes wrong: You step into a bed of young leeks and go down to your knee in wet mud. A hand grabs your ankle. You have found Grani. Between you and Njal you get the stone above his head out of the way.
-      You leave silver for the ruined leeks. Grani brushes the mud off a small white clasp on his pouch. "You might have watched where you put your feet."
-      -> effects: silver: -1, next: stones
-  * Ask Njal to make the fish back out the way it went in
-    then: Njal puts his mouth to the opening. "You know, I once got a very large fish out of here with a hook on a stick. I put it just under the tail."
-      A pair of legs comes backwards out of the hole at a great speed. You catch Grani under the arms. Njal has to take his head out of the opening to make room for the rest of him.
-      -> effects: people: [id: njal, bond: 8], xp: 10, next: stones
-  + extra choice: Knock back, and ask the wall what it would like for dinner   (same result as choice 3)
-    then: "NOT LEEKS," says the wall. You and Njal look at each other. "There are leeks in there?" shouts Njal. There is a pause. "There are some very close to my face," the wall admits. "Then turn your face," you call, "and let the rest of you come after it!"
-      It takes a while, and there is much bad language. Then two boots come out, and two legs, and in the end a red and furious Grani, with a leek behind one ear. "I was looking for something," he says with great dignity. Njal eats the leek.
-  + extra choice: Take hold of his foot, and talk to him so that he stops kicking   (same result as choice 3)
-    then: "Grani," you say, "I have got your foot. I'm not going to let go of it. Breathe." The kicking stops. You can hear him breathing in there, fast, and then a little slower. "The water is up to my knees," says the wall in quite a small voice. "I know," you say. "Turn to the left. Toward my hand."
-      He comes out backwards, grey in the face. For a while he just sits there on the stones and says nothing about silver at all. "You didn't laugh," says Grani. Njal looks up at the sky. He had been about to.
-
-[step stones] pic: p3_2
-Grani sits on the wall with his feet above the water. He shows you the little bone fish on his new purse. The tail has broken off. "I carved a pair of these," he says. "One for each of my purses. See the black eye? I used a little bit of horn for that." Njal gets down beside the opening again.
-"Look here. The stones are cut smooth on both sides. Someone made this passage on purpose." He takes a long green leaf out of the gap. "And the water is going in towards the fields. I thought it was supposed to come out."
-Behind the wall are the lower beds where Grelod grows vegetables. A small stream of sea water is running straight towards them. Beside the opening lies a flat wooden board with a leather loop. It fits into a cut in the stone. The loop is new but there is no peg to hold the board in place.
-  * Put the board back and show Njal where the water went
-    then: The board slides into the cut and the water stops. Njal looks across the wall at the strip of brown earth between the leeks. "That's where it went. I thought those plants had gone that colour because she was always talking to them."
-      Grani puts his purse back on his belt. The white fish stares up at you with its black eye. "If anybody asks," he says, "I came out head first."
-      -> effects: flags: [ho_shore_gate; ho_low_water_done], facts: [salt_cut; bone_clasp], people: [id: njal, bond: 6]
-  * Test which way the board is meant to open   (roll: stat: INT, dc: 12)
-    goes well: You press on the board from the field side. It swings outwards. The weight of the sea ought to shut it again when the tide comes in. Someone has taken out the peg that lets it swing.
-      Njal puts in a piece of driftwood. Grani watches you both with his hand on his broken clasp. "Shall we tell Grelod?" asks Njal. "I'd like you to stand a little in front of me."
-      -> effects: flags: [ho_shore_drain; ho_low_water_done], facts: [salt_cut; bone_clasp], xp: 20
-    goes wrong: You fit the board the wrong way round. A jet of black mud hits you in the face. While you wash your eyes Njal turns the board over and holds it down with a heavy stone.
-      Njal points to the wet trail leading to the leeks. You can see Grani very clearly. He is polishing the one black eye of the fish on his pouch with the clean end of your cloak.
-      -> effects: flags: [ho_shore_mud; ho_low_water_done], facts: [bone_clasp; salt_cut], hp: -1
-  * Ask Grani who moved the board
-    then: Grani says the board was already out when he crawled inside. "I thought it was a place for keeping fish alive." He points out a line of little shells washed right up among the roots of the leeks.
-      Njal wedges the board in place. "Well, the next time somebody asks me why fish costs so much," he says, "I'll tell them what it costs to grow one."
-      -> effects: flags: [ho_shore_witness; ho_low_water_done], facts: [salt_cut; bone_clasp], xp: 10
-  + extra choice: Drop a feather in the stream, and see where it ends up   (same result as choice 2)
-    then: It sails through the hole in the wall, turns once, and heads straight in among the leeks, like a small ship with a good wind. You all walk along behind it. It stops against a brown and miserable stalk. Around it there is a white edge of salt on the ground.
-      "The sea has been in here," says Njal slowly. "Every single tide." Behind you Grani is polishing the black eye of his little bone fish. The board belongs in the gap. The peg that ought to hold it is missing. Njal knocks in a piece of driftwood. "I would not like to be the one who tells Grelod."
-  + extra choice: Say that Grelod has to hear about this today, before she blames somebody   (same result as choice 1)
-    then: "She already has," says Njal gloomily. "She was at Hroar's door this morning with a dead leek in each hand." You put the board back into the cut, and the stream of sea water stops as if you had shut a mouth. All along the wall you can see the white line that it has left.
-      "That's salt," you say. "That's what killed them. Not iron. Not Hroar." Grani gets up and hangs the purse with the black-eyed fish on his belt. "I'd like it to be known," he says, "that I had nothing to do with vegetables." Njal sighs and combs his beard. "There will be a thing about this," he says. "With witnesses."
 
 === END OF FILE hearth-scenes-15.txt

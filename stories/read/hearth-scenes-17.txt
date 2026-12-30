@@ -1,4 +1,79 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 17 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 17 of 44
+
+======================================================================
+SCENE ho_drum_silver: Six Years in a Wall
+label: Find out why Drifa has stopped playing, k: adv, at: hall, who: drifa, repeat: False, adult: False, where: [village], needs: flags: [ho_start_done], not_flags: [ho_drum_silver_done; ho_drifa_free], min_age: 18, start: hole
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.; id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.; id: grani, name: Grani, gender: man, age: 32, role: A trader who buys skins and sells them overseas.; id: yusuf, name: Yusuf Longroad, gender: man, age: 41, role: Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.
+
+[step hole] pic: p2_1
+Drifa takes you behind the hanging cloth at the back of the hall. She puts your hand into a hole in the wall. Your fingers touch bare wood. "That's six years of playing the drum," she says. "Or it was when I put my hand in there before the meal."
+Drifa is a thrall, which means the hall owns her work and she gets no wages. The silver people give her for playing is her own. She has nearly enough to buy her freedom. Now even the little leather bag is gone.
+"Somebody cut the cord I tied across the hole. Look." A scrap of fresh leather still hangs from a nail. "Alva saw Grani come out from behind here. He said he was looking for his coat. He's still at the front table. Alva says he's been down under the old landing at the harbour looking for a bit of his new purse."
+A little white piece of bone lies in the fold of the hanging. Drifa lifts it out. "Do you know what this is?"
+  * Tell Drifa about the matching fish on Grani's purse   (req: facts: [bone_clasp], mark: 1, th: word)
+    then: You turn the little piece over. It's the head of a fish with a black eye. At the shore Grani showed you its twin on his new purse. He carved the pair himself. Only his have those little eyes of black horn. Drifa takes it to the edge of the cloth and looks out.
+      "His other purse is tied shut with a bit of my cord," she says. "Get Yusuf. I want a witness when I ask him to open it."
+      -> effects: people: [id: drifa, bond: 10], xp: 20, next: table
+  * Look for the other end of the cut cord   (roll: stat: PER, dc: 15, mark: 1, th: word)
+    goes well: The scrap of leather has a line of red stitches close together at one end. Through the gap in the hanging you see the same bright stitches on a bit of cord tied round Grani's purse. You call Alva over to look.
+      "I put those stitches in," she says. "With the last of the red thread off my dress." Drifa sends her for Yusuf and walks out towards the table.
+      -> effects: people: [id: drifa, bond: 8], xp: 15, next: table
+    goes wrong: You follow a red thread along the wall and pull it. A row of wooden cups tips off the shelf onto your head. The guests cheer. Drifa catches the last cup and spends a moment with her face inside it.
+      "He's watching us now," she whispers. "I need to know whose pouch that bit of bone came off. Look under the old landing at the harbour. Alva says he often goes there looking for things he has dropped between the boards. Come straight back."
+      -> effects: hp: -1, alt: fact: bone_clasp, text: "He's watching us now," she whispers. "But you have seen his purse, down at the landing. Think about the little fish on it. Did it have an eye of black horn, like this one? Tell me when he looks away."
+  * Ask Grani to show Yusuf how much he can pay for a private song   (roll: stat: CHA, dc: 16, mark: 0)
+    goes well: You call across the tables that Drifa is taking requests. Grani asks how much a song costs. "Depends on the song," says Drifa. "Show me what you've got."
+      He unties his purse. A smaller bag falls out. Drifa steps on the end of its long cord before he can pick it up. "Yusuf," she calls. "Bring a light over here. Alva, come and look at this cord."
+      -> effects: people: [id: drifa, bond: 8], xp: 20, next: table
+    goes wrong: Grani asks you to pay for the first song to show him how it's done. You put a little silver in Drifa's hand. She gives the drum a single hard knock. "That was a short one," she says.
+      Grani keeps his purse shut. Alva comes round behind your seat. "He was down under the old landing looking for a bit of that clasp. See if you can tell what broke off it. Then try him again."
+      -> effects: silver: -1, alt: fact: bone_clasp, text: Grani keeps his purse shut. Drifa bends down to pick up a cup beside you. "You have seen the fish on his purse, down at the landing," she whispers. "Was its eye made of black horn, like this one? Think about it, and then we try again."
+  + extra choice: Ask Drifa to play the song she always plays when somebody is lying   (same result as choice 3, mark: 1)
+    then: "I haven't got a song like that," whispers Drifa. "He doesn't know that," you whisper back. A smile spreads over her face. She sits down with the drum right in front of Grani, and hits it, softly, once for every beat of a heart. Duh-dum. "She can hear it when people have something on their conscience," you explain to the table. "It makes the skin sing."
+      Duh-dum. Grani laughs. Duh-dum. He stops laughing. His hand goes down to his purse to hold it still, and there they are, the red stitches, for everybody to see. "Yusuf," says Drifa without missing a beat. "Bring a light."
+  + extra choice: Go straight up to Grani and put the bone fish in front of him   (same result as choice 3, mark: 1)
+    then: You lay the little white fish head on the table, between his cup and his hand. You do not say a word. Grani looks at it. It looks at him with its black eye. All along the bench people stop chewing.
+      "Where did you find that?" he says. It is the wrong question, and he hears it himself. "In my wall," says Drifa behind you. She has the drum under one arm. "What was it doing in my wall, Grani?" His hand closes around the purse. It is tied shut with a piece of cord that has red stitches in it. "Yusuf," says Drifa. "Come here with the lamp."
+
+[step table] pic: p2_1
+Yusuf brings a lamp to the front table. Alva shows him the red stitches she put in the cord. He turns the big purse upside down and shakes it until it is quite empty. In front of them lies a little leather bag. Drifa knows it by the patch she sewed on the bottom. She opens it and tips out the silver. She knows the weight of every piece.
+"I took it," says Grani. "I owe the crew money. I was going to put it back when I sold the skins. She can't buy herself free yet anyway."
+Drifa stops counting. "You knew what it was for?" He looks at the floor. "I heard you telling Alva."
+Yusuf stands in front of the door. "Nobody goes out until she says so." He looks at Drifa. "What do you want?"
+"I want that man to hear me say what he took. And I want somebody to stand beside me while I say it." She looks across the silver at you.
+  * Stand beside her and let her speak to the whole hall   (mark: 2, th: people)
+    then: Drifa takes the drum under her arm. "I played when your father died," she tells Grani. "You gave me this bent piece. You said my playing helped you cry. I kept it bent so I'd remember."
+      She makes him count every piece back into her hand in front of the guests. When he comes to the bent one his voice fails. "Go on," she says. "You know what it weighs."
+      -> effects: flags: [ho_drum_public; ho_drum_silver_done; ho_good_drifa_heard], people: [id: drifa, bond: 15], renown: 3
+  * Ask her if she wants the crew to hear it too   (mark: 1, th: people)
+    then: She nods. Yusuf calls the crew in from the yard. Drifa tells them where Grani got the silver he meant to pay them with. A sailor steps forward and lays the key to the storehouse on the table.
+      "Then he can sell his skins before we sail," he says. "We're quite good at waiting." Drifa closes the bag herself. "So am I. I've had a great deal of practice."
+      -> effects: flags: [ho_drum_crew; ho_drum_silver_done], people: [id: drifa, bond: 12], xp: 20
+  * Offer to witness a claim for payment as well as the return of her silver   (mark: 2, th: people)
+    then: Drifa tells Grani she wants payment for the work he took from her while she was looking for the bag. "People have been asking for music. I've been on my knees digging in a wall."
+      He pays for the songs she missed. She takes back her own silver and ties the bag inside her belt. Yusuf asks if she'd like to play now. "No," she says. She sits down. "Bring me something hot."
+      -> effects: flags: [ho_drum_witness; ho_drum_silver_done; ho_good_drifa_claim], people: [id: drifa, bond: 14], xp: 20
+  * Speak for Drifa so everyone can get back to supper   (bad: 1, mark: -2, th: people)
+    then: You stand beside Drifa and tell Grani that he took six years of work from her. Now that every piece is back, you say, there is no reason for anybody's supper to get cold.
+      Several people knock their spoons against the table in agreement. Somebody passes you a dish of hot pork.
+      Yusuf stays at the door. He waits for Drifa.
+      "Let them go," she says. She gathers up her silver and ties the cord so tight that Alva has to help her get her finger out of the knot.
+      -> effects: flags: [ho_drum_silver_done; ho_bad_drum_silence], log: You spoke over Drifa when she wanted to tell Grani herself what he had taken., people: [id: drifa, bond: -8], qend: ho_drum_silver_done
+  * Stand beside Drifa and serve the guests while she speaks   (mark: 2, th: people)
+    then: You stand shoulder to shoulder with Drifa. When a guest calls for a cup you reach across the table and fill it yourself.
+      "How long did you mean to keep my silver?" Drifa asks.
+      "Until I sold the skins."
+      "And if the buyer didn't come?"
+      Grani looks towards the door. Alva brings you another jug. You pour until your wrist aches.
+      "Until the next ship," he says at last.
+      Drifa puts her silver away. "Now tell me how many ships you'd have waited for if it was your freedom in that bag."
+      -> effects: flags: [ho_drum_silver_done; ho_good_drum_time], log: You served the guests beside Drifa so she could take her time questioning Grani., people: [id: drifa, bond: 15], xp: 10
+  + extra choice: Count the silver together with her, out loud, one piece at a time   (same result as choice 1, mark: 2, but with: flags: [ho_good_drifa_count])
+    then: "One," says Drifa. "That was from the harvest feast. Two. A woman gave me that because I made her mother dance." She knows them all. The hall gets quieter with every number. "Twenty-six," you both say. "That one is yours," she tells Grani. "You cried."
+      He has got his hands over his face. When you come to the last one, somebody at the back of the hall gets up, walks forward, and lays one more down on the table. Then somebody else does. "No," says Drifa. Her voice shakes. "Put them away. I will take them when I have PLAYED for them." She ties the bag shut. "Get up on the benches," she says.
+  + extra choice: Suggest that Grani should wash the forty cups   (same result as choice 3, mark: 1)
+    then: There is a moment of silence. Then the cook laughs, back in the kitchen, loud and long. Drifa looks at Grani's hands. They are white and soft, with a ring on each. "With sand," she says slowly. "The way I do it. And he mustn't break any."
+      He breaks one. Drifa writes it on the wall. She sits on the front bench all evening, with her silver inside her belt and her feet on a stool, and is served ale by a trader with wet sleeves. "This one has a mark on it," she says, and holds a cup up to the light. She is having the best evening of her life.
 
 ======================================================================
 SCENE ho_visit_vigdis: A While with Vigdis
@@ -85,92 +160,5 @@ You look at the red cloth. One corner has got caught under a leg of the stool. E
   + extra choice: Lift her down, and ask how long she has been standing up there   (same result as choice 1)
     then: "Not long," says Vigdis. You hold her around the waist until her feet have found the ground. She does not quite dare to let go of your shoulders. "Since breakfast," she admits. "My legs have gone to sleep. I didn't like to shout. It's hard to explain a horse like that."
       You stay there until she can feel her toes again. It takes some time. It takes, to be honest, a little longer than it needs to. "The left one is awake," says Vigdis into your collar. "I think we should wait for the other."
-
-======================================================================
-SCENE ho_visit_aslak: A While with Aslak
-label: Spend some time with Aslak, k: talk, at: harbour, who: aslak, repeat: True, adult: False, where: [village], time: [midday], needs: flags: [ho_aslak1_done], not_flags: [ho_married], min_age: 18, start: [v1; v2; v3]
-People: id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.
-
-[step v1] pic: p3_2
-Aslak is walking backwards along the pier, calling out the good things about a sack of combs. Every time he gets to the price he walks into the same post. Every time he walks into the post somebody buys a comb.
-"I can't stop doing it now," he tells you in a low voice as he passes. "The man who owns the combs is watching. He thinks it's part of what he's paying for."
-You look into the sack. There are enough combs left to keep half of Alder Bay busy on a windy day. Aslak looks over his shoulder at the post. There's a little patch of green wool stuck to it.
-"Would you care to enter the comb trade?" he asks. "I can teach you everything I know between here and the end of the pier."
-  * Take the sack and walk behind him
-    then: You keep the sack between Aslak and the post. The next time he reaches it the combs make a wonderful rattle. A sailor buys one to find out whether it makes the same noise on its own.
-      "You can have a share of my pay," says Aslak. He lets you look inside his purse. "Take any comb you like. Except that one. I use that one."
-      -> effects: people: [id: aslak, bond: 6], xp: 5
-  * Call out what happens to people who never comb their hair   (roll: stat: CHA, dc: 12)
-    goes well: You tell the crowd about a man who woke up with a family of wrens living in his beard. Aslak asks what became of the man. "He had to stand very still until they learned to fly."
-      A great many hands go up to beards. Aslak sells the last comb to a man who has no hair at all. "For my brother," he says very quickly.
-      -> effects: people: [id: aslak, bond: 8], xp: 10
-    goes wrong: You point to a head of wild hair rising above the crowd. "Take that poor fellow there." The head turns round. It belongs to the man who owns the combs.
-      "And see what a handsome living he's made out of it," says Aslak without drawing breath. The man buys his own comb and runs it through his hair. Aslak leans over to you. "I'm keeping that bit."
-      -> effects: people: [id: aslak, bond: 5], xp: 5
-  * Stand in front of the post and wait for him
-    then: Aslak walks backwards into you. You catch him by the elbows and turn him round to face the crowd. "Here we see the great advantage of a good friend over a post," he calls. "Can anybody name another?"
-      Somebody suggests that a friend can lend you silver. Aslak leans back against the post. "I've just remembered how much I've always liked it here."
-      -> effects: people: [id: aslak, bond: 7], xp: 5
-  + extra choice: Bet with the owner of the combs that Aslak can sell them all without the post   (same result as choice 3)
-    then: "Without it?" says the owner. "It's the best part!" But he likes a bet. You take Aslak by the shoulders and turn him to face the right way. For the first time today he is walking forwards, and he can see the people that he is talking to.
-      He sees an old man with a sad beard. He sees a girl with a doll. He stops being loud. He kneels down and sells the girl a comb for the doll, for one glass bead. After that there are none left in no time. "I hadn't seen them," says Aslak to you afterwards. "I had only seen where I came from."
-  + extra choice: Rent the post for the day   (same result as choice 3)
-    then: "It isn't for rent," says the harbour master. "Everything is for rent," says Aslak, who is walking past backwards. Bump. You pay one glass bead, and the post is yours until the sun goes down. You tie a blanket around it, so that he will land softly. "For the honourable post!" somebody cheers, and buys three combs.
-      In the evening the two of you sit there, each on your own side, leaning against it. "I have never met anybody who took such good care of a post," says Aslak. He has a dent in the back of his coat, and he has not stopped smiling since noon.
-
-[step v2] pic: p4_3
-Inside the boathouse Aslak is trying to remember which of two brothers owes him silver and which one he owes a song to. He has drawn both men in the dust on the floor. They look exactly alike except that one has a beard.
-"I made them a song each when they went away. One paid me twice and one forgot to pay at all. Now the one who paid twice wants another song for his money. That's fair enough."
-He squats down and rubs out the beard. "But the one with the beard has shaved it off. And the one without has grown one. Their mother is outside. She says this is a very good lesson for me."
-He offers you the end of the stick. "How would you tell them apart?"
-  * Ask who had enough silver to pay twice   (roll: stat: INT, dc: 12)
-    goes well: Aslak draws a little ship next to the man on the left. "He owned the ship. The other one only had a share in the sail." You ask who sold the sail.
-      "The other one," he says slowly. "And he paid me while he still had the money in his hand." He draws a great big sail on the floor. "I shall write a song about that very clever question."
-      -> effects: people: [id: aslak, bond: 8], xp: 10
-    goes wrong: You work out that the richer brother must have paid twice. Aslak calls out through the door to ask their mother which son has more silver. "Neither," she calls back. "They've just bought a farm together."
-      Aslak draws a house over both men. "I can sing outside the door," he says. "Whichever one comes out looking pleased gets the rest of the song."
-      -> effects: people: [id: aslak, bond: 5], xp: 5
-  * Ask their mother to sing the beginning of each song
-    then: She gets through the song about a fine sword without any trouble. At the first line of the other one she starts laughing. "He paid you twice to leave that bit out," she says through the door.
-      Aslak sits back on his heels. "I remember. It's about the time he sat on a snake. Then I don't owe him another song at all." He looks rather relieved, and wipes out both pictures. "I still think it's the best thing I've ever done."
-      -> effects: people: [id: aslak, bond: 7], xp: 5
-  * Draw the brothers with their own goods in their hands
-    then: You give one man a net and the other a long pole for pushing a boat off the beach. Aslak takes the stick and puts a very small purse on the end of the pole.
-      "That's how he paid me. I was on the pier and he was already on board. Now I remember." He adds a little figure hanging from the pier by its hands. "That's me getting the purse."
-      -> effects: people: [id: aslak, bond: 6], xp: 5
-  + extra choice: Suggest that both brothers get the same song   (same result as choice 2)
-    then: "The same one?" says Aslak. "They look the same," you say. He opens his mouth to protest. Then you can see it catch fire behind his eyes. "A song about two brothers whom nobody can tell apart," he says. "One pays twice, and the other gets the blame for it."
-      He sings it through the door. The mother laughs so much that she has to hold on to the wall. "That is exactly how it is," she calls. "That one has been owing me a pair of trousers since he was ten. Or it was the other one."
-  + extra choice: Say that he could just ask them, and apologise that he has forgotten   (same result as choice 3)
-    then: Aslak looks at you as if you had suggested that he should jump into the sea. "A skald does not FORGET," he says. "That is all that a skald IS." You wait. He looks at the two men in the dust. One of them has lost an arm because he has trodden on it.
-      "I've forgotten," he says to the floor. He tries it once more, louder. It gets easier. Then he goes out to the mother and says it to her as well. "So have I," says the old woman. "I've called them both 'you' since they were born." He comes back in quite light on his feet.
-
-[step v3] pic: p4_1
-Aslak has found a place between the rocks where a person can stand and hear a voice come back from the far side of the water. He wants to use it in a song where a sailor calls out to somebody on shore.
-"I have to leave just enough room for the answer," he says. "If I go on too soon I have to sing over myself. I've done that before. The other fellow always wins."
-He climbs down onto a flat stone and cups his hands round his mouth. "Are you waiting for me?" "NO," comes back from across the water.
-Aslak looks round at you with his hands still up. "I'm fairly sure I didn't put that in."
-A little way out in the bay a fishing boat slips from behind a rock. You can see somebody lying down in it.
-  * Ask the voice what it is waiting for
-    then: A head rises over the side of the boat. "For him to stop. There's a shoal of fish down here and every time he opens his mouth they go back under the rock."
-      Aslak bows to the boat. He tries the song again in a whisper meant for your ear alone. From the boat comes a much kinder voice. "That last bit's very nice."
-      -> effects: people: [id: aslak, bond: 7], xp: 5
-  * Listen for the real echo between the answers   (roll: stat: PER, dc: 12)
-    goes well: You hear the last word coming back a little to the right of the boat. You point out the place. Aslak takes a step along the stone and calls your name. Your name comes back quite clearly.
-      He says it again, much more quietly. You ask if he has the measure of it now. "Yes," he says. "I just rather liked hearing that."
-      -> effects: people: [id: aslak, bond: 8], xp: 10
-    goes wrong: You put your hand behind your ear and catch the faint sound of a person laughing. You tell Aslak where to stand. He climbs over the rock and finds a whole boatload of people on the other side, listening for the next verse.
-      "How much have you heard?" he asks. A man in the bow sings the lot back to him. He gets the hard bit right.
-      -> effects: people: [id: aslak, bond: 5], xp: 5
-  * Offer to be the voice on shore yourself
-    then: You take your place on the bank. Aslak asks whether you have kept the house in good order. You tell him the roof leaks. He asks after the cattle. You tell him they have gone to live under somebody else's roof.
-      "Shall I come home?" he sings. From the boat comes a shout. "Bring a man who knows something about roofs!"
-      -> effects: people: [id: aslak, bond: 6], xp: 5
-  + extra choice: Shout back across the water: "WHO'S ASKING?"   (same result as choice 1)
-    then: "WHO'S ASKING?" says the rock on the other side, a little late. The man in the boat sits up. "I AM," he shouts. "I AM," says the rock. "WHO'S THAT?" yells the man. Now there are four of them. Aslak has sat down. He is holding his stomach.
-      In the end nobody knows any more who began, or who is a rock. The man rows home without any fish, but he is laughing so hard that he can barely hold the oars. "I am putting that in," says Aslak and dries his eyes. "Every word. I will have to ask the rock for permission."
-  + extra choice: Answer him softly yourself: "Yes. I am waiting"   (same result as choice 3)
-    then: You had not meant to say it like that. It was only supposed to be the next line. Aslak stands there on his flat stone with his hands around his mouth, and the song has completely gone out of him. "Yes," says the rock on the other side, a little later, very low. "I am waiting."
-      He lowers his hands. He clears his throat. "It has never answered like THAT before," says Aslak. Out in the boat somebody blows his nose. "Well, KISS, then," says the fisherman, "or be quiet. Some of us are working."
 
 === END OF FILE hearth-scenes-17.txt

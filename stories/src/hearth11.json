@@ -4091,6 +4091,1536 @@
      ]
     }
    }
+  },
+  {
+   "id": "ho_d_bad_blue_sleeve",
+   "title": "Another Winter",
+   "label": "Vigdis is looking at your sleeve",
+   "k": "talk",
+   "at": "well",
+   "who": "vigdis",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_blue_sleeve"
+    ],
+    "not_flags": [
+     "ho_d_bad_blue_sleeve_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_vigdis1": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    },
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Vigdis catches you at the well and turns back the cuff of your stained sleeve. A bit of grey wool comes away in her fingers.\n\n\"I know that thread,\" she says. \"I dyed it for Bergny three winters ago. She wanted some the colour of a goose for mending.\"\n\nYou start to explain. Vigdis draws a long thread out of the old patch and winds it round your finger. \"There. See if you can get another winter out of it.\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Give the silver back, and say that the cuff was old",
+       "k": "talk",
+       "win": {
+        "text": "\"It was worn through before you ever got near it,\" you say, and hold out the piece of silver. \"I tucked it under my arm. You were soaked to the skin, and I stood there and hid a cuff.\"\n\nVigdis takes the silver. She bites it, for the sake of order. Then she sits down on the edge of the well with your arm in her lap and takes a needle out of her collar. It takes her no time at all. When she lets go, there is a small blue goose where the hole was. \"That one costs nothing,\" she says. \"But if anybody asks, it's a swan.\"",
+        "effects": {
+         "silver": -1,
+         "log": "You gave Vigdis her silver back, and she sewed a goose over the hole in your sleeve.",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_blue_sleeve_done"
+         ],
+         "drop": [
+          "ho_bad_blue_sleeve"
+         ],
+         "qend": "ho_vigdis1_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that the patch must have come later",
+       "k": "talk",
+       "win": {
+        "text": "\"Since then?\" says Vigdis. She looks at the patch. It has been washed so many times that one can nearly see the well through it.\n\nShe winds the rest of the thread round her own finger, nice and tight, and puts it in her purse. \"You must be hard on your clothes,\" she says. She picks up her pails. She doesn't ask you if you want to learn about the blue.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_blue_sleeve_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_cloak_name",
+   "title": "A Bit of the Hem",
+   "label": "Vigdis is trying to give back a piece of wool",
+   "k": "talk",
+   "at": "well",
+   "who": "vigdis",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_cloak_name"
+    ],
+    "not_flags": [
+     "ho_d_bad_cloak_name_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_vigdis2": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Vigdis is trying to give a woman back a small piece of white wool. The woman makes her put it in your hand instead.\n\n\"My neighbour asked if she could look at my dress where the cloak rubbed against it. Then she asked if the dress was mine.\"\n\nYou turn the wool over. There is a neat little row of stitches along one edge.\n\n\"That's from the hem,\" she says. \"Next time somebody asks you about the colour, show them that.\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Go next door and say that it was you who told",
+       "k": "do",
+       "win": {
+        "text": "The neighbour opens the door with the white dress over her arm. You say all of it standing on the step: the name, the stick, and that nobody had asked you to read it.\n\n\"I told everybody that it was mine,\" she says. \"I've never had anything that people turned round to look at.\" The woman from the well is standing behind you. She has come to see how it goes. She looks at the dress for a long time. \"You were the best-looking one there,\" she says. \"I was so angry that I went home early.\" Then they stand in the doorway and discuss blue, and you are allowed to go. Vigdis has turned all her sticks round, so that the names face the wall.",
+        "effects": {
+         "log": "You owned up to giving away a name from Vigdis's sticks, and two neighbours made peace over a dress.",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 14
+          }
+         ],
+         "flags": [
+          "ho_d_bad_cloak_name_done"
+         ],
+         "drop": [
+          "ho_bad_cloak_name"
+         ],
+         "qend": "ho_vigdis2_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that the colour did hold, after all",
+       "k": "talk",
+       "win": {
+        "text": "It's quite true. There isn't a speck of blue on the piece of wool. The woman looks at you until you give it back to her.\n\n\"She borrowed it because she didn't want anyone to know that she had nothing,\" says Vigdis when the woman has gone. She breaks a stick in two and drops it into her apron. It's the third one this week. \"They come and ask me to do that now,\" she says.",
+        "effects": {
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_cloak_name_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_red_loaf",
+   "title": "Two Loaves",
+   "label": "Rannveig is waiting with a loaf under each arm",
+   "k": "talk",
+   "at": "well",
+   "who": "rannveig",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_red_loaf"
+    ],
+    "not_flags": [
+     "ho_d_bad_red_loaf_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_vigdis3": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "rannveig",
+     "name": "Rannveig",
+     "gender": "woman",
+     "age": 69,
+     "being": "human",
+     "role": "Vigdis's mother. She cuts and sews cloaks.",
+     "wish": "See her daughter paid fairly.",
+     "flaw": "Hears an insult in every offer of help.",
+     "pic": "a3_3"
+    },
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Rannveig is waiting for you with a loaf under each arm.\n\n\"One of these goes to the woman who wore red. I heard what she paid you. The other goes to the woman who gave her half a loaf to put on the feast table.\"\n\nYou reach for the bread. Rannveig steps back.\n\n\"Oh, I'll carry it. You can tell them where the first loaf went. I should rather like to hear that myself.\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Go with her, and tell it yourself at both doors",
+       "k": "do",
+       "win": {
+        "text": "At the first door you say it too quickly, and Rannveig makes you begin again. \"Slower,\" she says. \"She's paying for it by the word.\"\n\nThe woman who wore red listens to it all. \"Was it good?\" she asks. You say that it was the best bread you had eaten all year. \"It should have been. It was my mother's dough.\" At the second door you get as far as \"I took\" before somebody puts a knife and some butter in your hand. You all eat the loaf standing up. On the way home Rannveig walks beside you with nothing under her arms. \"The red cloak is free tomorrow,\" she says. \"Bring nothing.\"",
+        "effects": {
+         "log": "You told two women where their bread had gone, and ate the next loaf together with them.",
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": 12
+          },
+          {
+           "id": "vigdis",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_red_loaf_done"
+         ],
+         "drop": [
+          "ho_bad_red_loaf"
+         ],
+         "qend": "ho_vigdis3_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that a fair trade is a fair trade",
+       "k": "talk",
+       "win": {
+        "text": "\"Oh, yes,\" says Rannveig. \"The cloak wasn't yours, and the feast wasn't yours, and the bread was warm. I've seen worse trades.\" She thinks about it. \"Not many.\"\n\nShe walks off with the loaves. You can see her stop at the first door, and somebody leans out and looks down the road in your direction. They look for quite a while.",
+        "effects": {
+         "people": [
+          {
+           "id": "rannveig",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_red_loaf_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_sale_fee",
+   "title": "Same Price Again?",
+   "label": "A woman is waving sailcloth at you",
+   "k": "talk",
+   "at": "harbour",
+   "who": "aslak",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_sale_fee"
+    ],
+    "not_flags": [
+     "ho_d_bad_sale_fee_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_aslak1": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "The woman whose cloth you sold waves a length of sailcloth at you. \"Same price again?\" she calls.\n\nAslak is standing beside her with a little piece of wood in his hand. You can see three cuts on it.\n\n\"Those are the three sales she wanted me for,\" he says. \"I turned down a trip up the coast to be here for them.\"\n\nThe woman is waiting. Aslak turns the stick over. \"Would you mind doing the talking again? I'd like you to tell her I'm quite well.\"",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Give Aslak the silver, and hold up the cloth for him",
+       "k": "do",
+       "win": {
+        "text": "You put the two pieces of silver in his hand, in front of her. \"He's quite well,\" you say. \"He was well last time, too. I only liked the sound of my own voice.\"\n\nAslak looks at the silver. Then he gets up on the chest, and you stand beside it with your arms over your head and are a sail. He makes them laugh. He makes them bid. He sells one roll to a man who had only come down to look for his dog. When it's over your arms have gone dead, and he has to lift them down for you, one at a time. \"You held that better than you sell,\" says Aslak.",
+        "effects": {
+         "silver": -2,
+         "log": "You gave Aslak the fee for his sale, and held up the cloth while he did the talking.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 14
+          }
+         ],
+         "flags": [
+          "ho_d_bad_sale_fee_done"
+         ],
+         "drop": [
+          "ho_bad_sale_fee"
+         ],
+         "qend": "ho_aslak1_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Get up on the chest and start",
+       "k": "do",
+       "win": {
+        "text": "You've become better at it. You know the difference between a bid and an itch. The cloth is sold before the tide turns, and the woman counts the silver out in your hand.\n\nAslak has cut the third mark off his stick. He stands at the back, where the people are who don't mean to buy anything, and when somebody asks him what the skald is doing nowadays, he says that he's listening.",
+        "effects": {
+         "silver": 2,
+         "people": [
+          {
+           "id": "aslak",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_sale_fee_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_sister_agreed",
+   "title": "The Rest of the Lamb",
+   "label": "Dagrun's sister is coming down the hill",
+   "k": "talk",
+   "at": "harbour",
+   "who": "aslak",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_sister_agreed"
+    ],
+    "not_flags": [
+     "ho_d_bad_sister_agreed_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_aslak2": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    },
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Aslak comes down the hill with Dagrun's sister. She has a bundle wrapped in cloth. She asks you to hold it while she takes a stone out of her shoe.\n\n\"People have been coming to tell me how generous I am,\" she says. \"One of them brought me a leg of lamb. I ate some before I found out why.\"\n\nYou offer her the bundle back. She shakes her head. \"I'm going round to put them right. You can carry what's left of the lamb and tell them who ate the rest.\"",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Carry the lamb, and say at every door that you lied",
+       "k": "do",
+       "win": {
+        "text": "There are nine doors. At each of them you say that nobody had asked Dagrun's sister, and that you had made up her answer. She stands behind you and corrects you when you make it sound too nice.\n\nAt the last house a boy with a sack is sitting on the doorstep. He goes red up to the ears. \"What would you have said,\" he asks her, \"if somebody HAD asked?\" She takes the bundle from you and looks at the bone. \"I'd have said that they could sing it if they sang her name first,\" she says. \"And loudly. She was hard of hearing.\" The boy tries it. It can be heard all the way down to the harbour, where Aslak puts down what he's holding.",
+        "effects": {
+         "log": "You went to nine doors and told people that Dagrun's sister had never been asked.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_sister_agreed_done"
+         ],
+         "drop": [
+          "ho_bad_sister_agreed"
+         ],
+         "qend": "ho_aslak2_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that it did no harm. People were so pleased",
+       "k": "talk",
+       "win": {
+        "text": "\"They were,\" says Dagrun's sister. \"They were pleased with me for giving her away.\" She takes the bundle out of your hands again. It isn't heavy. She holds it as if it were.\n\nAslak goes with her. He takes off his hat at every door. You can hear the song from two different places in the village while you stand there, and it has Grani's father in it both times.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_sister_agreed_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_father_price",
+   "title": "Eight",
+   "label": "Grani is carrying his skins back in",
+   "k": "talk",
+   "at": "harbour",
+   "who": "grani",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_father_price"
+    ],
+    "not_flags": [
+     "ho_d_bad_father_price_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_aslak3": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "grani",
+     "name": "Grani",
+     "gender": "man",
+     "age": 32,
+     "being": "human",
+     "role": "A trader who buys skins and sells them overseas.",
+     "wish": "Come home with enough to buy land.",
+     "flaw": "Calls every cruel thing he does a joke.",
+     "pic": "a9_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "A trader wants to know whether a good father comes with every ten skins. Grani rolls up the skins and carries them back into his storehouse. The trader walks away.\n\n\"You know what I was going to tell those men after the song?\" Grani asks you. \"He taught me to count on his fingers. He had two missing, so for a whole summer I thought eight was as far as anyone could go.\"\n\nHe looks along the empty quay. \"I'd have liked them to laugh at that.\"",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Say that it was a mean thing to do, and ask to hear the rest",
+       "k": "talk",
+       "win": {
+        "text": "\"It was cheap,\" you say. \"I wanted them to laugh, and I took the nearest thing.\" Grani puts down the skins. He looks at you as he looks at silver that may be tin.\n\n\"Well, how did he count to ten, then?\" you ask. Grani takes off one shoe. He shows you. It involves the big toe, and a kind of hop. One trader stops, and then one more, and before long five grown men are standing on the quay with one shoe each, counting skins. Grani laughs so much that he has to lean on the doorpost. \"He would have charged them for that,\" he says, and wipes his eyes.",
+        "effects": {
+         "log": "You asked Grani to forgive you for the joke about his father, and learned to count to ten with one shoe off.",
+         "people": [
+          {
+           "id": "grani",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_father_price_done"
+         ],
+         "drop": [
+          "ho_bad_father_price"
+         ],
+         "qend": "ho_aslak3_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that he sold his father first",
+       "k": "talk",
+       "win": {
+        "text": "\"I did,\" says Grani. \"I sold a song with him in it. I thought that people would think better of him.\" He rolls the last skin up very neatly, and ties the cord.\n\n\"You got more for him than I did,\" he says. The door to the storehouse shuts. Out on the quay one of the traders holds up a hand and bids two fish for a grandmother, and somebody laughs.",
+        "effects": {
+         "people": [
+          {
+           "id": "grani",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_father_price_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_hidden_loan",
+   "title": "The Price of the Beef",
+   "label": "A farmer wants to be paid back early",
+   "k": "talk",
+   "at": "hall",
+   "who": "aslak",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_hidden_loan"
+    ],
+    "not_flags": [
+     "ho_d_bad_hidden_loan_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_vemund": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    },
+    {
+     "id": "vemund",
+     "name": "Vemund",
+     "gender": "man",
+     "age": 66,
+     "being": "human",
+     "role": "Aslak's uncle and first teacher. He used to sing for a jarl.",
+     "wish": "Keep a place for honest songs at the high table.",
+     "flaw": "He judges people before they finish speaking.",
+     "pic": "a7_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Aslak is telling a farmer how well the last sale went when the man asks whether you can pay him back early.\n\nYou get as far as the price of the beef. Aslak takes a little bag out of his coat.\n\n\"I had enough here to pay someone to call the next two sales for me,\" he says. \"I wanted to take Uncle out in a boat. You should hear him sing out on the water.\"\n\nHe counts the silver into the farmer's hand. \"Would you come with me when I tell him?\"",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Tell Aslak everything, and tell Vemund yourself",
+       "k": "talk",
+       "win": {
+        "text": "\"I didn't want you to know how little I had,\" you say. Aslak looks at the empty bag. \"I wear a comb with four teeth,\" he says. \"Who did you think you were fooling?\"\n\nYou tell Vemund on the bench by the fire. You don't leave out the beef. The old man listens with his foot up on a stool. \"I once hid a hole in a boat from my captain,\" he says. \"It was the same with that. It was a small one until we were out at sea.\" He makes the two of you shake hands on it: no more holes. Then he wants to go out on the water anyway. You row. You haven't anything to pay with, and he sings the whole way out and back again.",
+        "effects": {
+         "log": "You told Aslak and Vemund about the loan for the feast, and rowed the old man out on the water.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 14
+          },
+          {
+           "id": "vemund",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_d_bad_hidden_loan_done"
+         ],
+         "drop": [
+          "ho_bad_hidden_loan"
+         ],
+         "qend": "ho_vemund_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that you wanted to spare him the worry",
+       "k": "talk",
+       "win": {
+        "text": "\"That was kind,\" says Aslak. He folds up the bag until it is as small as it can be. \"Are there any more things that you're sparing me?\"\n\nYou say that there aren't. He nods. He has a good voice, and he can usually hear when a line is out of tune. He goes in to Vemund alone, and you can hear him say that the boat was let to somebody else.",
+        "effects": {
+         "people": [
+          {
+           "id": "aslak",
+           "bond": -9
+          },
+          {
+           "id": "vemund",
+           "bond": -3
+          }
+         ],
+         "flags": [
+          "ho_d_bad_hidden_loan_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_thin_rim",
+   "title": "A Thumb in the Hole",
+   "label": "Grelod is drinking out of a cup you know",
+   "k": "talk",
+   "at": "well",
+   "who": "grelod",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_thin_rim"
+    ],
+    "not_flags": [
+     "ho_d_bad_thin_rim_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_two_secrets": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    },
+    {
+     "id": "vigdis",
+     "name": "Vigdis Bluehand",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Dyes wool by the village well. She says exactly what she wants.",
+     "wish": "See fine blue cloth on people who cannot buy it.",
+     "flaw": "Promises the same thing to too many people.",
+     "pic": "a6_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Grelod is drinking water out of the cup you sold. A thin stream runs down her chin.\n\n\"His wife was wearing her good dress,\" she tells you. \"He filled the cup to the brim with blackberry juice.\"\n\nShe has given the man his silver back. Now she has to find somebody who can get the stain out. You reach for the cup to see how bad the hole is.\n\n\"Keep your thumb there,\" she says, and takes another drink.",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Go and scrub the dress, and carve them a new cup",
+       "k": "do",
+       "win": {
+        "text": "Blackberry doesn't come out. You try with cold water, with sour milk, and with something that Vigdis says that you mustn't smell. In the end she dyes the whole dress the same colour. It turns out much better than white.\n\nThe cup takes longer. The first one cracks, and the second one is a spoon. The third one holds water. The man fills it right up to the brim, holds it over his wife's head, and waits. All three of you look up. Not a drop. \"What does it say on it?\" asks his wife. You had cut the old verse back in, all the way round. Grelod says it aloud for her, with her thumb on every line. She's still got the thumb wet.",
+        "effects": {
+         "silver": -1,
+         "log": "You carved a cup that didn't leak, with the old verse on it, for the couple you had cheated.",
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_thin_rim_done"
+         ],
+         "drop": [
+          "ho_bad_thin_rim"
+         ],
+         "qend": "ho_two_secrets_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that it was whole when he bought it",
+       "k": "talk",
+       "win": {
+        "text": "Grelod takes her thumb away. The water runs out in a fine arch and hits you on the shoe.\n\n\"That's what he said, too,\" she says. \"He said that you'd had your thumb just here. He thought that it was so nice, the way you were holding it.\" She hangs the cup up on the stall with the hole turned outwards. It hangs there for a long time, and she charges nothing for telling people about it.",
+        "effects": {
+         "people": [
+          {
+           "id": "grelod",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_thin_rim_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_dairy_axe",
+   "title": "Somebody Who Knows Where It Went",
+   "label": "Somebody is breaking sticks in the forest",
+   "k": "talk",
+   "at": "forest",
+   "who": null,
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_dairy_axe"
+    ],
+    "not_flags": [
+     "ho_d_bad_dairy_axe_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_birches": 5
+    },
+    "warm": 1
+   },
+   "cast": [],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Somebody has been tying bundles of fallen twigs with strips of bark. You follow the sound of sticks snapping and find the woodcutter on his knees. He has worn through both thumbs of his mittens.\n\n\"I'd go back for my axe,\" he tells you, \"if I knew what to say to her.\"\n\nA bundle slides out from under a birch. It is twice the size of his and beautifully tied.\n\n\"You could start by asking this one where it went,\" says a voice at your elbow.",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Fetch the axe, and put it in his hands",
+       "k": "do",
+       "win": {
+        "text": "He turns it over, and runs a thumb along the edge out of old habit. \"You've kept it dry,\" he says. You tell him the rest: that she had asked you to give it back, and that she had a message for him as well. \"The dead branches. She said that you could take those.\"\n\n\"She said that?\" He looks at the birches. He takes off his cap to one of them, and it's the wrong one. Something giggles. The bundle at his feet rolls round and comes to rest beside the right one. The two of them cut and tie until it gets dark, one on each side, and you carry. When you get home, there's a pat of butter in your pocket. It has teeth marks in it.",
+        "effects": {
+         "food": 1,
+         "log": "You gave the woodcutter his axe back, and the message from the woman under the birches.",
+         "gear_drop": [
+          "A woodcutter's sharp axe"
+         ],
+         "people": [],
+         "flags": [
+          "ho_d_bad_dairy_axe_done"
+         ],
+         "drop": [
+          "ho_bad_dairy_axe"
+         ],
+         "qend": "ho_birches_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that you haven't seen any axe",
+       "k": "talk",
+       "win": {
+        "text": "He nods. \"No,\" he says. \"I don't suppose anybody has.\" He breaks another stick across his knee. It takes him three tries.\n\nYou go home along the same path as last time. It has become longer. The third time you pass the same stone, somebody behind the birches is counting out loud, quite patiently, and when you get in at last, every bit of firewood by your door has been tied together with bark. You can't get a single knot undone.",
+        "effects": {
+         "people": [],
+         "flags": [
+          "ho_d_bad_dairy_axe_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_blocked_cut",
+   "title": "Here Comes Another One",
+   "label": "Njal is fishing on dry land",
+   "k": "talk",
+   "at": "harbour",
+   "who": "njal",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_blocked_cut"
+    ],
+    "not_flags": [
+     "ho_d_bad_blocked_cut_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_low_water": 5
+    },
+    "warm": 1
+   },
+   "cast": [
+    {
+     "id": "njal",
+     "name": "Njal Herringbeard",
+     "gender": "man",
+     "age": 68,
+     "being": "human",
+     "role": "Sells fish by the harbour. Sees everything that happens at night.",
+     "wish": "Catch the big one that got away.",
+     "flaw": "The big one grows every time he tells about it.",
+     "pic": "a5_1"
+    },
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Njal has a fishing net spread across the path below Grelod's field. The rain has stopped. Water is still pouring over the path.\n\n\"Hold your end up,\" he says. \"Here comes another one.\"\n\nA cabbage rolls down the bank into the net. Just up the path, three neighbours are trying to shift the big stone you wedged into the drain. One of them loses a shoe.\n\n\"Let that one through,\" says Njal. \"I know who it belongs to. He can come down and get it.\"",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Dig the stones out with your hands, and hang the board again",
+       "k": "do",
+       "win": {
+        "text": "You lie on your stomach in it. It's cold, and it's brown, and now and then something comes past that has been a turnip. The three neighbours pull, and you dig, and all at once the big stone lets go. So does the rest of the field.\n\nWhen you have got the mud out of your eyes, Njal is standing there with the board under his arm. He had been keeping it dry. You hang it up and put a proper peg in the loop, and he makes you open and close it five times. \"In,\" he says. \"Out.\" Grelod comes down with her skirt full of cabbages and looks at you. \"That one needs washing before it goes in the pot,\" she says.",
+        "effects": {
+         "hp": -1,
+         "log": "You dug out the drain below the field, and hung the board back where it belonged.",
+         "people": [
+          {
+           "id": "njal",
+           "bond": 12
+          },
+          {
+           "id": "grelod",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_blocked_cut_done"
+         ],
+         "drop": [
+          "ho_bad_blocked_cut"
+         ],
+         "qend": "ho_low_water_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Hold up your end of the net",
+       "k": "do",
+       "win": {
+        "text": "You catch eleven. Njal is very pleased with the last one. He weighs it in his hand, and says that he's had worse years at sea.\n\nIt doesn't get any drier. In the evening the three neighbours give up and go home, one of them with only one shoe. The field stands there and shines in the moonlight, quite still, with the tops of the leeks sticking up. It's really very beautiful. Grelod is standing at the edge of it, and she isn't saying anything.",
+        "effects": {
+         "food": 1,
+         "people": [
+          {
+           "id": "njal",
+           "bond": -4
+          },
+          {
+           "id": "grelod",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_blocked_cut_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "home"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_ubbe_debt",
+   "title": "A Load in Each Arm",
+   "label": "Ubbe has lost hold of the rope",
+   "k": "talk",
+   "at": "well",
+   "who": "ubbe",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_ubbe_debt"
+    ],
+    "not_flags": [
+     "ho_d_bad_ubbe_debt_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_leeks": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "ubbe",
+     "name": "Ubbe",
+     "gender": "man",
+     "age": 20,
+     "being": "human",
+     "role": "The smith's son. Strong, kind and terribly clumsy.",
+     "wish": "Do one thing right while somebody is looking.",
+     "flaw": "Runs away when he blushes.",
+     "pic": "a4_4"
+    },
+    {
+     "id": "hroar",
+     "name": "Hroar Blacktongue",
+     "gender": "man",
+     "age": 46,
+     "being": "human",
+     "role": "The smith. Swears at iron and is kind to people.",
+     "wish": "Teach his son the trade.",
+     "flaw": "Shouts first and thinks afterwards.",
+     "pic": "a1_1"
+    },
+    {
+     "id": "grelod",
+     "name": "Grelod Greenhand",
+     "gender": "woman",
+     "age": 48,
+     "being": "human",
+     "role": "Sells cabbage, onions and peas from her own farm.",
+     "wish": "Win one argument against the goat.",
+     "flaw": "Talks to her vegetables.",
+     "pic": "a4_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Ubbe has come for water. The rope slips through his hands and the bucket goes down with a splash. Both his palms are wrapped in linen.\n\n\"I thought I could carry a load in each arm,\" he tells you. \"I can. It's putting them down that gets hard.\"\n\nYou pull up the bucket. He asks if your plough works well now.\n\n\"Father did a lovely job on it. I had to hold it still for him. Would you tip that water over my hands?\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Take his spade, and fetch his father",
+       "k": "do",
+       "win": {
+        "text": "You find Hroar in the smithy. \"He carried it for you,\" you say. \"The bucket was his. The lie was yours. I'm the one who let you go home.\" Hroar is holding a pair of tongs. He looks at his own hands. There's nothing wrong with them.\n\nThat evening there are three of you in Grelod's bed with spades. Hroar digs as if it was a fire that had to be put out. Ubbe sits on the wall with his hands in a bowl of butter, and tells you both where to put it down. \"Gently,\" he calls. \"Bend your KNEES, Father.\" Hroar bends his knees. You can hear them.",
+        "effects": {
+         "log": "You fetched Hroar, and the two of you did the digging that you had left to Ubbe.",
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": 14
+          },
+          {
+           "id": "hroar",
+           "bond": 3
+          }
+         ],
+         "flags": [
+          "ho_d_bad_ubbe_debt_done"
+         ],
+         "drop": [
+          "ho_bad_ubbe_debt"
+         ],
+         "qend": "ho_leeks_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Pour the water, and say that the plough goes well",
+       "k": "talk",
+       "win": {
+        "text": "\"That's good,\" says Ubbe. He means it. He holds his hands out, and you pour, and he stands quite still and breathes through his nose.\n\n\"It's only until spring,\" he says. He winds the linen round again himself, with his teeth. Then he takes the bucket on his arm, right up by the elbow, so that he doesn't have to use his fingers, and spills only half.",
+        "effects": {
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_ubbe_debt_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_drum_silence",
+   "title": "What I Had Ready to Say",
+   "label": "A man is telling the story of Drifa's silver",
+   "k": "talk",
+   "at": "hall",
+   "who": "drifa",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_drum_silence"
+    ],
+    "not_flags": [
+     "ho_d_bad_drum_silence_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_drum_silver": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "drifa",
+     "name": "Drifa",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Thrall and drummer in the hall. Hears everything.",
+     "wish": "Earn enough silver to buy her freedom.",
+     "flaw": "Lies too fast.",
+     "pic": "a6_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "You hear your own words from the far end of the hall. A man is telling a friend how Drifa got her silver back.\n\n\"And then she said there was no reason for our supper to get cold.\"\n\nDrifa lays a hand on the skin of her drum to quiet it. \"That's the third time I've heard what I said over supper.\"\n\nShe walks over to the men and pulls up a stool. \"Would you like to hear what I had ready to say?\"",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Say that the words were yours, and make them listen",
+       "k": "talk",
+       "win": {
+        "text": "\"She never said that,\" you tell the man. \"I said it. She was standing there with her mouth open, and I was hungry.\" You go from bench to bench and take the spoons away from people. It becomes completely quiet. Somebody's stomach rumbles.\n\nDrifa stands up on the stool. She has it all ready. It has been ready for a long time. She tells them what six years are, one at a time: how many evenings, how many cups, how many songs about other people's ships. Nobody's supper stays warm. When she has finished, a big man at the end of the table stands up and gives her back a ring that she had lost at dice. \"Now you can eat,\" says Drifa.",
+        "effects": {
+         "log": "You told the hall that you had spoken over Drifa, and got everybody to listen to her.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 15
+          }
+         ],
+         "flags": [
+          "ho_d_bad_drum_silence_done"
+         ],
+         "drop": [
+          "ho_bad_drum_silence"
+         ],
+         "qend": "ho_drum_silver_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that it was well put, though",
+       "k": "talk",
+       "win": {
+        "text": "\"It was,\" says Drifa. \"That's why they remember it.\" She sits down with the two men and begins. She gets as far as the second year. Then the pork comes in, and one of them turns round to see if there's any crackling.\n\nShe plays for the rest of the evening, and she plays well. It's only that every time you open your mouth to say something, the drum gets a bit louder.",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_drum_silence_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_red_seam",
+   "title": "A Cow on a Rope",
+   "label": "Bergny is shaking an iron ring under your nose",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_red_seam"
+    ],
+    "not_flags": [
+     "ho_d_bad_red_seam_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_last_meal": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    },
+    {
+     "id": "hervor",
+     "name": "Hervor",
+     "gender": "woman",
+     "age": 62,
+     "being": "human",
+     "role": "Runs the mill where the village takes its grain.",
+     "wish": "Get every farm through to the first harvest.",
+     "flaw": "She makes decisions for the whole village in private.",
+     "pic": "a3_1"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Bergny wakes you by shaking a heavy iron ring under your nose. The farmer whose seed you handed out is waiting outside with a cow on a rope.\n\n\"He's selling her to buy seed,\" she says. \"He came here first. He thought we might let him have a little of the milk now and then.\"\n\nThe man has brought the peg that goes through the ring. He shows you how to fasten it to a post with one hand. With the other he keeps scratching the cow between the ears.",
+     "pic": "p1_1",
+     "day": true,
+     "choices": [
+      {
+       "t": "Pay for the seed yourself, and send the cow home",
+       "k": "do",
+       "win": {
+        "text": "You turn out everything that you've got on the table. It isn't quite enough. Bergny looks at it, and at you, and goes and fetches her stocking from behind the chest. \"I ate from that sack, too,\" she says.\n\nOut in the yard you tell the farmer that it was your foot. \"It was standing on your sack, and I ought to have asked you first. All of us should have paid for it.\" He counts the silver twice. He still can't say anything, so he hangs the iron ring on a nail by your door. \"For when she has a calf,\" he gets out at last. The cow won't leave. She has found the sleeping bench, and there are four of you pushing.",
+        "effects": {
+         "silver": -5,
+         "log": "You paid the farmer for the seed that you had shared out, and he kept his cow.",
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 9
+          },
+          {
+           "id": "hervor",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_red_seam_done"
+         ],
+         "drop": [
+          "ho_bad_red_seam"
+         ],
+         "qend": "ho_last_meal_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Say that the milk is welcome",
+       "k": "talk",
+       "win": {
+        "text": "He thanks you. That's the worst thing about it. He fastens the peg and shows you once more, and tells you that she likes to have somebody talk to her while she's being milked. \"It doesn't matter what about,\" he says.\n\nHe stands outside the fence for a while before he goes. In the evening the cow stands with her head turned towards the road. Bergny milks her. You can hear her through the wall, and she's not talking to the cow about the weather.",
+        "effects": {
+         "food": 2,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -8
+          }
+         ],
+         "flags": [
+          "ho_d_bad_red_seam_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "home"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_front_row",
+   "title": "Twelve Empty Places",
+   "label": "There is a play, and you have the best seat",
+   "k": "talk",
+   "at": "hall",
+   "who": "drifa",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_front_row"
+    ],
+    "not_flags": [
+     "ho_d_bad_front_row_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_e_vote": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "drifa",
+     "name": "Drifa",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Thrall and drummer in the hall. Hears everything.",
+     "wish": "Earn enough silver to buy her freedom.",
+     "flaw": "Lies too fast.",
+     "pic": "a6_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "You can see every stitch in the horse's head from your place in the front row. The twelve places beside you are empty. Snari's crew are down at the landing with a load of salt.\n\nAn old woman at the back calls out to ask why everyone is laughing. The horse stops in the middle of a fine gallop.\n\nDrifa lifts the head off. \"Would you mind coming up here and sitting beside our guest? I'll do that bit again.\"\n\nThe whole back bench gets up with her.",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Go right to the back, and carry the old woman's stool to the front",
+       "k": "do",
+       "win": {
+        "text": "She doesn't weigh much, and she wants to be carried, too, now that you've begun. You put her down in the middle of the front row. After her comes the whole back bench, with cushions and children and a hen.\n\nYour own place is at the back now, behind a post. You can see one of the horse's ears. Drifa puts the head on again, and trots down between the benches, all the way to you, and does the gallop there. Straw flies in all directions. \"Best seat in the hall,\" says the horse. The old woman turns round and shushes the two of you.",
+        "effects": {
+         "log": "You gave the front row to the people on the back bench, and got the horse to yourself.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_front_row_done"
+         ],
+         "drop": [
+          "ho_bad_front_row"
+         ],
+         "qend": "ho_e_vote_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Stay where you are. A place is a place",
+       "k": "talk",
+       "win": {
+        "text": "The old woman sits down beside you. Then the next one does, and the next. They sit where Snari's men should have been, and somebody has eaten onion. \"Whose places are these?\" the old woman asks. \"That one knows,\" says somebody, and nods at Drifa. \"I never asked for a front row,\" says Drifa from inside the horse. \"I asked for a floor.\"\n\nShe does the bit again. Everybody laughs in the right place this time. You do, too, a little late.",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_front_row_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
   }
  ]
 }

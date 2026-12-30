@@ -1,4 +1,123 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 22 of 43
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 22 of 44
+
+======================================================================
+SCENE ho_reed_market: Alva Goes Where Nobody Knows Her
+label: Walk to the market in the next bay, k: adv, at: harbour, who: alva, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_reed_market_done], min_age: 18, start: ridge
+People: id: alva, name: Alva, gender: woman, age: 24, role: Barmaid in the hall. Carries nine cups at once and forgets nothing.; id: dalla, name: Dalla Redcap, gender: woman, age: 42, role: Keeps a food stall in Reed Bay and hires cooks for other markets.
+
+[step ridge] pic: p4_1
+Alva is waiting where the path to Reed Bay leaves the harbour. She has put bread and cheese in a cloth and tied her good shoes round her neck by the laces. "I want to wear them when we get there. I don't want to wear them getting there. There's a difference of about six blisters."
+You walk over the low ridge together. From the top you can see the market in the next bay. There are bright bits of cloth on poles so people can find the same stalls they went to last time. Alva picks out a red one beside a cooking fire.
+"I want to sit down and have somebody bring me my dinner. I want to tell somebody I'm a great lady from the south and have them believe me. What shall I tell them I do?"
+A woman in a red cap comes up the path carrying an empty pot. "Dalla Redcap," she says. "Either of you know anything about cooking for a crowd?"
+  * Let Alva introduce herself for once
+    then: Alva stands up very straight. "I feed more people than anybody else in Alder Bay. Usually all at once. I can carry nine cups and tell you which of the nine hasn't paid."
+      The woman puts down the pot. "I've got a line of paying customers and a cook who's gone to see a dancing bear. How many bowls?" Alva takes her shoes off her neck. "Let's find out."
+      -> effects: people: [id: alva, bond: 8], xp: 10, next: stall
+  * Offer to carry the pot if Dalla saves Alva a place at her table
+    then: Dalla hands you the pot. "I've got another one on the fire and a line of people waiting. My cook's gone off to see a bear. I'm looking for somebody to help serve the stew before it sticks." She promises Alva the best seat under the cloth.
+      Alva looks down at the red flag. "I walked all the way here to sit down," she says. "I should have known better."
+      -> effects: people: [id: alva, bond: 8; id: dalla, bond: 5], next: stall
+  * Introduce Alva as the best judge of soup in the North   (roll: stat: CHA, dc: 12)
+    goes well: Dalla takes the news very seriously. She tells you her cook has gone off to see a bear and asks whether a judge would be willing to taste the stew before she serves it. "I have a spoon for that very purpose," says Alva.
+      On the way down she whispers, "I have no spoon." You pass her yours behind the pot. She carries it in front of her with both hands.
+      -> effects: people: [id: alva, bond: 10], renown: 2, next: stall
+    goes wrong: Dalla says she knows a judge when she sees one. "Usually they expect to eat for nothing. You can buy your dinner like everybody else." You pay for both bowls. She asks whether either of you has seen a woman with a ladle chasing a bear.
+      "Your cook?" asks Alva. Dalla nods. Alva looks across the market. "I think you'll find it's the bear that's got the ladle."
+      -> effects: silver: -2, people: [id: alva, bond: 7], next: stall
+  + extra choice: Introduce her as a princess who is travelling in secret   (same result as choice 1)
+    then: "Hush!" says Alva. "You mustn't SAY it!" She draws herself up to her full height, and with two shoes around her neck she looks completely convincing. Dalla looks at her. "And what is a princess doing on this path?" "She has run away," you say. "From a wedding." "With a TOAD," says Alva.
+      Dalla puts down the pot. "Can princesses serve stew?" she asks. "My cook has gone to look at a bear." Alva thinks about it for as long as a princess has to. "In my country," she says, "we do nothing else." She has tucked up her sleeves already.
+  + extra choice: Say that you think she should tell the truth, and see that it is enough   (same result as choice 1)
+    then: "The truth?" says Alva. "That I am a barmaid?" "That you can carry nine cups, and know who hasn't paid," you say. "That you have never forgotten a face." She is quiet for a few steps. It is strange to see Alva quiet.
+      "I feed people," she says to the woman with the red cap. She says it as if she was hearing it for the first time. "I'm good at it." Dalla has got a line of hungry people behind her, and a cook who has run off to see a bear. She looks as if the gods had finally listened. "How good?" she says. Alva takes the shoes off her neck. "Come and see."
+
+[step stall] pic: p3_1
+At the stall under the red flag there is a pot of hot stew nearly as wide as the table. Dalla's cook comes back with a bent ladle and a very good story about a bear. Alva takes the bowls out while the cook fills them. You find a seat at the end and keep it for her.
+A man asks for more meat. Alva takes his bowl back, turns it round and puts it down again. "There you are. It was behind the turnip."
+When Alva finally sits beside you, Dalla brings her a bowl with the best piece of meat in it. "I'm taking another stall on the road. I need a cook who can keep a crowd happy. Can you make stew as well as you serve it? My carts are going to Alder Bay. Come and talk to me at the hall before we leave."
+Under the table Alva catches your sleeve. "Find out what she pays."
+  * Watch how the cook and Dalla divide the money   (roll: stat: PER, dc: 12)
+    goes well: Dalla puts a little red stone aside each time a pot is emptied. When the cook comes for her share, Dalla counts out silver against the red stones. "Your meals and a bed as usual," she tells her. You repeat the words to Alva.
+      On the path back to Alder Bay, Alva asks you to come to the hall with her within the week. "I want to see those red stones when it's my turn."
+      -> effects: flags: [ho_alva_offer; ho_reed_market_done], facts: [alva_wages], people: [id: alva, bond: 10], xp: 15
+    goes wrong: You count the bright red stones Dalla moves about. Then a man tips his change into the same dish and you lose the count. "How much?" asks Alva. "Quite a lot if they're worth a piece of silver each. Very little if they're beans."
+      On the way back over the ridge Alva asks you to help her find out properly at the hall. "Within the week. The carts leave then. And I'm fairly sure they're stones."
+      -> effects: flags: [ho_alva_offer; ho_reed_market_done], people: [id: alva, bond: 7], xp: 5
+  * Ask the cook in private what a fair offer would be
+    then: The cook puts the bent ladle down. "A bed. Meals. And a share of the money from every pot you empty. See the red stones she puts aside? That's my share. Make her count them in front of you."
+      You walk back over the ridge with Alva. At the first house in Alder Bay she turns to you. "Come and sit beside me in the hall when I speak to her. We've got a week. I want to do it right."
+      -> effects: flags: [ho_alva_offer; ho_reed_market_done], facts: [alva_wages], people: [id: alva, bond: 12]
+  * Ask Dalla for a sample of the work and the pay
+    then: Dalla gives Alva a knife and a board full of onions. She gives you the dirtier end of the job and pays you both when the board is clear. "That's for helping out. The cook's pay is something we'll settle at the hall."
+      Back on the path into Alder Bay Alva takes off her good shoes. "Come with me to talk to her before the carts leave in a week. I forgot to ask her a very important question. Who washes up?"
+      -> effects: flags: [ho_alva_offer; ho_reed_market_done], people: [id: alva, bond: 9], silver: 2
+  + extra choice: Buy the bear a bowl of stew, and ask HIM what they pay here   (same result as choice 2)
+    then: The bear is sitting behind the next stall, and he does not look like somebody who has had an easy day. He eats the stew in one mouthful and gives you a deep, warm sigh. The cook with the bent ladle has come after you. "He likes you," she says. "He hit ME."
+      People who have both had to do with the same bear become friends quickly. She tells Alva the whole thing, between two bites: food, a bed, and a share of every pot that gets emptied. "She counts it in red stones. Do not let her talk about shoes." On the way home Alva repeats it to herself for each step. "Not shoes. Stones. Not shoes. Stones."
+  + extra choice: Praise the stones Dalla uses, and ask if you may hold one   (same result as choice 1)
+    then: "Pretty, aren't they?" says Dalla. She has been on her feet since before sunrise, and nobody has praised anything of hers all day. She puts a red one in your hand. "I found them myself, down by the river. One for every pot that's been emptied. Then I can see what the cook has earned."
+      "So that's the cook's?" you say. "That's the cook's," says Dalla. Then she hears what she has said. She takes the stone back, not quite so friendly. But Alva has heard it. All the way over the ridge she walks beside you humming, and in each hand she has a red pebble from the path.
+
+======================================================================
+SCENE ho_steps: The Steps to the Spring
+label: See what Bergny is doing with the axe, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [midday], needs: flags: [ho_married], not_flags: [ho_steps_done], min_age: 18, yrs: [bergny; 5; 99], start: step
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step step] pic: p1_2
+Your aunt Bergny is sitting on the path above the little spring behind the house. She has a bucket between her feet and an axe in her hand. Beside her lies the wooden step you put in last time you went down for water.
+"Too high," she says. "And it tilts."
+You try it with your foot. It tilts because she has just cut through one of the pegs. You tell her so. She lifts the axe and has a very good look at the edge.
+"Must have been a poor peg."
+There are little dark marks on the path above the step. When you put your hand against one it fits exactly. Bergny has been coming up the last bit of the bank on her hands and knees. When she sees what you're looking at she reaches across with the axe and pulls loose earth over the marks.
+  * Ask her to show you how she gets a full bucket up the bank
+    then: She puts the axe away and gives you the bucket. "First I find somebody standing about with nothing to do." You carry it up. You set it on the wall above her and stand with your back to the bank.
+      You hear her put a hand down in the loose earth. Then she takes hold of the back of your belt. "Walk," she says. "Slowly. If you tell me I'm doing well I'll put you in the spring."
+      -> effects: people: [id: bergny, bond: 6], xp: 5, next: seat
+  * Look for a way round the steep part   (roll: stat: PER, dc: 12)
+    goes well: You find a shallow ditch running towards a split alder at the foot of the bank. "You could walk up that," you say. "If we cleared the grass."
+      "That's the old boundary ditch," says Bergny. "Goes right under this path and out across the hay meadow. I could find it blind." She shows you where to look, then takes your arm to get up the last part of the bank.
+      -> effects: xp: 15, facts: [old_cut], next: seat
+    goes wrong: You try walking sideways across the bank. The grass goes out from under you and you sit down hard beside your aunt. She looks at you, picks a bit of earth off your ear and says, "Too high. And it tilts."
+      You put the loose step against the bank and use it to push yourselves up. At the top you both sit down again without having to ask each other why.
+      -> effects: hp: -2, people: [id: bergny, bond: 5], next: seat
+  * Sit beside her and tell her about the first time she sent you for water
+    then: You remember carrying a full bucket all the way to the kitchen and finding barely enough water in it to wash an egg. "I saw you tipping it out every time it got heavy," Bergny says. "I said nothing."
+      She looks down at the bucket. You look too. It has hardly any water in it. You take an end of the handle each and climb the bank together.
+      -> effects: people: [id: bergny, bond: 9], xp: 5, next: seat
+  + extra choice: Tell the step what you think of it   (same result as choice 3)
+    then: "You are too high," you say to it. "And you tilt." You give it a severe look. "I expected more of you." Bergny has stopped with the axe in the air. "That is what I said to it," she says. "It didn't listen to me either." You sit down on it, both of you, side by side. It tilts.
+      You slide very slowly down towards the spring, and nobody does anything about it. When you stop, you have wet shoes. You laugh, and then she laughs, and she takes hold of your arm to get up again. She does not let go of it once you are standing. "Take the bucket," says your aunt.
+  + extra choice: Say that you have seen the marks, and that you are worried   (same result as choice 1)
+    then: She goes on scraping earth over them for a moment. Then she stops. "I knew you would say that," says Bergny. "That is why I was going to be finished before you came." She looks at the axe as if it had let her down. She is smaller than you remember. When did that happen?
+      "I am not worried about the bucket," you say. "I'm worried about YOU." "It is the same thing," says your aunt. "I am the one who carries it." But then she holds out her hand. You pull her up. She walks the last steep bit behind you, holding on to your belt, and neither of you says a word about it.
+
+[step seat] pic: p1_2
+At the top of the bank Bergny sits on the low wall with her feet well apart. She puts her hands flat on her knees and waits for her breath to come back. You sit down beside her.
+"I don't want somebody coming after me every time I pick up a bucket," she says. "I go down there in the morning before anybody's up. I sit on that stone and drink the first cup straight out of the spring. Sometimes I sit there and think about your mother. Sometimes I don't think about anything at all."
+She looks at the loose step below you. "I went down on my knees once. Well, more than once. If I tell you how often you'll start coming out in your shirt to see where I am."
+She holds out the axe, handle first. "What are you going to do with that?"
+  * Make several low steps with a rail she can reach on either side   (roll: stat: STR, dc: 12)
+    goes well: You cut the old step into shorter lengths. Bergny tells you exactly how far apart to put them and which poles on the woodpile you may use for rails. You try the steps together. She goes back down alone.
+      "How is it?" you call. She puts a finger to her lips and sits on the stone. You can see the tops of her shoes swinging above the water.
+      -> effects: flags: [ho_spring_rail; ho_steps_done], people: [id: bergny, bond: 12], xp: 20
+    goes wrong: The first post hits solid rock. The blow runs up your arm and you have to put the axe down. Bergny takes the post and tries it beside her on the path. "About that much off the top," she says.
+      You cut it to fit her hand and make a stout walking stick. She goes down the gentler side of the bank. "If anyone asks," she calls, "I'm looking for a place to put this post."
+      -> effects: flags: [ho_spring_stick; ho_steps_done], hp: -1, people: [id: bergny, bond: 8]
+  * Ask if you can bring the water up and leave her the first cup
+    then: Bergny says you'll have to leave the cup on the flat stone at the top. "I want to go down and get my own drink. I don't need a bucket for that." You set the cup there and offer her the axe back.
+      She leaves it in your hand. "You can cut down that bit of hedge by the path. I want to be able to see the spring from the door when I don't fancy the walk."
+      -> effects: flags: [ho_spring_cup; ho_steps_done], people: [id: bergny, bond: 12]
+  * Open up the old boundary ditch as a path   (req: facts: [old_cut])
+    then: You cut through the thick grass where she tells you. A shallow path runs all the way round to the spring with barely a rise in it. Bergny goes down and comes back carrying a little water. "That took me twice as long," she says.
+      She puts the bucket down. "There's a robin down there with a white tail. I don't think I've ever seen one like it." She goes back for another look.
+      -> effects: flags: [ho_spring_path; ho_steps_done], people: [id: bergny, bond: 14], xp: 20
+  + extra choice: Ask if you may come along in the morning now and then, and be quiet   (same result as choice 2)
+    then: "Can you be quiet?" says Bergny. It is a fair question. "I can practise," you say. She sits there with her big hands on her knees and thinks about it for a good while. A bird is singing down by the water. "There is room for two on that stone," she says. "Your mother used to sit there. She talked the WHOLE time."
+      The next morning there are two cups standing on the flat stone. You sit there and see the light come through the alder leaves, and you say nothing. After a while your aunt puts her head against your shoulder. "That will do," she says. She means that it is good.
+  + extra choice: Say that you will use the axe on the first one who says that she is old   (same result as choice 2)
+    then: "That will be me, then," says Bergny. "I say it every morning." "Then I will have to begin with you," you say. She looks at the axe, and at you. "You couldn't hit a barn," says your aunt, very warmly.
+      You cut down the hedge instead. It takes the entire afternoon, and she sits on the wall and tells you what you are doing wrong. When it is gone, you can see the spring all the way from the kitchen door, with the flat stone, and a cup on it. "There," says Bergny. "Now I can go there without moving my feet." She goes down there all the same, the next morning, and you stand in the doorway and wave.
 
 ======================================================================
 SCENE ho_old_guest: The Man in Your Mother's Chair
@@ -57,65 +176,5 @@ Styr waits for your answer. His plate is still empty.
   + extra choice: Ask him to walk the boundary with you on his own feet, tonight   (same result as choice 3)
     then: "Now?" says Styr. "It's dark." "She walked it in the snow," says Bergny. So the entire feast gets up, with torches and cups, and follows him out over the fields: along the ditch, past the split alder, all the way round. At every stone he has to say it. "This was hers. I moved it." His voice gets hoarser, and clearer.
       By the last one he is crying. Two of the grey men take the stone between them and carry it back to where it stood. "HERE," says your aunt, and stamps on the grass. "Say it once more. There's a cow down there that didn't hear you." After that there is peace. She pours his ale herself.
-
-======================================================================
-SCENE ho_two_cups: Which Side Did You Sleep On?
-label: Sit down together after supper, k: talk, at: home, who: partner, repeat: False, adult: True, where: [village], time: [evening], needs: flags: [ho_married], not_flags: [ho_two_cups_done], min_age: 18, wed: 10, start: cups
-People: id: partner
-
-[step cups] pic: p1_1, fx: fire, day: False
-You and {partner.name} are alone by the fire after supper. The rain is coming in under the door again. You put down an old cloth without getting up from your chair. {partner.name} reaches out a foot and pushes the other end into the corner where the water collects.
-"We do that very well," {partner.he} says. "Do you remember the first time we had to do it? We took the door off."
-There are two cups on the table. {partner.name} moves one to the left and the other to the right. "This is the bed on the first night we slept in it together. That's you. That's me. I slept on the side next to the wall."
-You remember it the other way round. When you tell {partner.him} so, {partner.he} moves the cups back again. "We ought to know this. We've been together all this time. How can we both remember the same room so well and have put each other on the wrong side of it?"
-  * Get up and look for the mark the bed left in the wall
-    then: You run your hand along the boards. There is a little hole where the head of the bed used to rub. You put a finger into it and pull out a very old hazelnut.
-      "I put nuts there," says {partner.name} behind you. "I could reach it without getting up. There you are. I was by the wall." You point to the other end of the bed. "Then why is the hole down by our feet?"
-      -> effects: xp: 10, next: wall
-  * Ask what {partner.he} remembers about coming in through the door
-    then: {partner.name} walks to the door and turns to face the room. "Flowers on every chair. You were standing there. I had a bit of grass in my hair and I couldn't get it out because I had both hands full."
-      "Full of what?" you ask. {partner.He} looks down at two open hands. "I don't know. I can remember wanting somewhere to put everything down so I could hold on to you."
-      -> effects: people: [id: partner, bond: 8], next: wall
-  * Move the cups round to show how the bed stood before you turned it
-    then: You turn the cups round together. {partner.name} puts the bread board on its side to stand for the wall. "There's the trouble. We turned the bed because the door caught the foot of it. Look."
-      You move the little door made out of a piece of bread. It catches your cup and tips it over. {partner.name} takes off a piece of crust with a knife. "There. That's what we should have done to the door."
-      -> effects: xp: 10, people: [id: partner, bond: 6], next: wall
-  + extra choice: Say that neither of you had a side. The goat was in the middle   (same result as choice 3)
-    then: {partner.name} looks at the cups. Slowly {partner.he} fetches the salt bowl and puts it down between them. You both look at it. "By all the gods," says {partner.name}. "You're RIGHT." She had come in when nobody was looking. She had lain there with her hooves in your stomach and her horns in {partner.his} armpit.
-      "I thought that it was you," you say. "I thought that it was YOU," says {partner.name}. "I whispered to it. I said the most beautiful things I knew." It takes a while until any of you is able to speak again. "She has never told anybody," {partner.name} says at last. "You have to give her that."
-  + extra choice: Say that you remember it as if you had been lying on both sides   (same result as choice 2)
-    then: {partner.name} lets go of the cups. "So do I," {partner.he} says, surprised. "I can see the wall. And I can see the door as well." You think about it. All those nights lie on top of each other now, like leaves on the ground, and it is not possible to pull out just the first one.
-      "Then perhaps it doesn't matter," you say. {partner.He} puts the cups so close together that they clink. "One wants to have the first one, though," says {partner.name}. "You had grass in your hair," you say. "You cannot have been sure about anything, with that much grass." {partner.He} laughs and pulls the cloth a bit closer to the door with one foot.
-
-[step wall] pic: p1_1, fx: fire, day: False
-You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, when we were old, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
-The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
-"I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
-{partner.He} lets go of the cloth. "What are you glad you remember?"
-(alt)
-  1:
-    flag: ho_true_love
-    text: You go back to your places at the table. {partner.name} puts the cups together in the middle. "I was so sure I'd remember it all. I wanted to tell you, in a hundred years, exactly what you said when we got in and shut the door. Now I can remember what was on the chairs and I can't remember a word you said."
-      The cloth at the door is beginning to get wet through. You reach for another one. {partner.name} reaches at the same time. For a moment you sit there with a hand on each end of it.
-      "I do remember the first time we had a really bad quarrel," {partner.he} says. "I went outside. When I came back you'd set a bowl out for me. I was still so angry I ate it standing up."
-      {partner.He} lets go of the cloth. "What are you glad you remember?"
-  * Tell {partner.him} about the way you crossed the room to each other after that quarrel
-    then: You remember putting a hand out. You remember {partner.name} coming towards you with the bowl still in one hand and the spoon in the other. "I was afraid if I put them down you'd think I wanted more soup," {partner.he} says.
-      You ask if {partner.he} would like a kiss. "Very much." This time the bowl is on the table. You meet halfway across the room with both hands free.
-      -> effects: flags: [ho_cups_quarrel; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
-  * Tell {partner.him} about a very ordinary morning and ask for another one just like it
-    then: You describe the morning you both woke up early and lay quite still because it was the other person's turn to get up and light the fire. "I could tell you were awake," says {partner.name}. "You kept trying to breathe slowly. You nearly choked."
-      You put your hand on the table between the cups. {partner.He} puts a warm hand over yours. "You can have that morning again. It's your turn."
-      -> effects: flags: [ho_cups_morning; ho_two_cups_done], people: [id: partner, bond: 12], romance: partner
-  * Ask if the hens have been fed   (req: flags: [ho_door_words])
-    then: {partner.name} looks up at once. "Would you like to go outside?" You say you're glad {partner.he} still remembers what to ask when a room gets too full for you. "I remember," {partner.he} says. "Even when it's just us."
-      You sit close together on the dry end of the step. After a little while {partner.name} asks if you would mind answering the question about the hens. "Because I've done it twice. If you've done it too we'll have to widen the door of the hen house."
-      -> effects: flags: [ho_cups_hens; ho_two_cups_done], people: [id: partner, bond: 15], romance: partner
-  + extra choice: Say: "I am glad I remember what your face looked like when the goat fell through the roof"   (same result as choice 2)
-    then: "WHICH time?" says {partner.name}. You have to count. There was all that trouble with the porridge, but that was before {partner.his} time. There was the one in the winter. And the one on the feast night, when she landed on Yusuf. {partner.name} plays all the parts. {partner.He} is best as Yusuf.
-      Somewhere in the middle of the story your aunt bangs on the wall. You hold on to each other and laugh without a sound until your ribs hurt. "I'll remember this," says {partner.name} when {partner.he} is able to. "This one here. That we sat and laughed about the others." You put your cup beside {partner.his}. The rain drips in the corner, exactly where it should.
-  + extra choice: Say that you are glad you remember {partner.his} hands, all the times they have changed   (same result as choice 1)
-    then: You take one of them and lay it on the table between the cups. You show {partner.him}. That scar was from the first winter. That one from the wedding wood. That finger got stuck in the gate, and {partner.he} said something that nobody has dared to repeat since. "I had forgotten that," says {partner.name}.
-      "I haven't," you say. {partner.He} sits there quite quietly while you go over the whole hand. When you come to the last finger, {partner.he} turns it around, takes yours, and begins with the thumb. "This one," says {partner.name}, "took mine when I was too afraid to ask." You do not notice when the fire goes out.
 
 === END OF FILE hearth-scenes-22.txt

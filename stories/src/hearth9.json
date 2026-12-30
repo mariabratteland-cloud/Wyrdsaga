@@ -1583,12 +1583,15 @@
          ],
          "xp": 15,
          "flags": [
-          "ho_e_vote_done"
+          "ho_e_vote_done",
+          "ho_good_temple_floor"
          ],
          "log": "The village voted: Snari got the ground, and the players got the floor."
         }
        },
-       "tone": "honest"
+       "tone": "honest",
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Call for the people who gave their names for the players",
@@ -1619,7 +1622,9 @@
         "flags": [
          "ta_stage"
         ]
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask Snari and Drifa to change places, and speak for each other",
@@ -1640,12 +1645,15 @@
          ],
          "xp": 15,
          "flags": [
-          "ho_e_vote_done"
+          "ho_e_vote_done",
+          "ho_good_two_voices"
          ],
          "log": "The village voted: Snari got the ground, and the players got the floor."
         }
        },
-       "tone": "kind"
+       "tone": "kind",
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Say that you will only tell them once you have seen the play",
@@ -1671,7 +1679,9 @@
          "log": "The village voted: Snari got the ground, and the players got the floor."
         }
        },
-       "tone": "funny"
+       "tone": "funny",
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Let Snari win, and ask very innocently what he will do with the old boards",
@@ -1696,7 +1706,37 @@
          "log": "The village voted: Snari got the ground, and the players got the floor."
         }
        },
-       "tone": "sly"
+       "tone": "sly",
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Reserve the front row for yourself and Snari's crew if they move the boards",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You point out that the floor comes apart. Snari can have the ground if his men carry the boards wherever Drifa wants them. In return you offer them the best seats at every play.\n\n\"Eleven places,\" says Snari. \"Twelve if I come.\"\n\n\"Thirteen,\" you say. \"I like to see what's going on.\"\n\nThe crew cheer. Hands go up all round the well. Oddveig turns the stick over to make room for the names.\n\nDrifa watches her cut yours. \"Do you want us to carry you there as well?\"",
+        "effects": {
+         "flags": [
+          "ho_e_vote_done",
+          "ho_bad_front_row"
+         ],
+         "log": "Snari got the ground and the players got the floor. You kept the front row for yourself, Snari and his crew.",
+         "people": [
+          {
+           "id": "snari",
+           "bond": 6
+          },
+          {
+           "id": "drifa",
+           "bond": -3
+          }
+         ],
+         "qend": "ho_e_vote_done"
+        }
+       }
       }
      ],
      "extra": [

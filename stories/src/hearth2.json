@@ -587,7 +587,10 @@
            "bond": 10
           }
          ],
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_well_rope"
+         ]
         },
         "next": "yard"
        },
@@ -600,10 +603,14 @@
            "bond": 8
           }
          ],
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_well_rope"
+         ]
         },
         "next": "yard"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Get the loose end of the rope round the post",
@@ -622,7 +629,10 @@
            "bond": 10
           }
          ],
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_well_rope"
+         ]
         },
         "next": "yard"
        },
@@ -635,10 +645,14 @@
            "bond": 9
           }
          ],
-         "silver": -2
+         "silver": -2,
+         "flags": [
+          "ho_good_well_rope"
+         ]
         },
         "next": "yard"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Tell Grelod to hold your legs and go down after the bucket",
@@ -654,11 +668,15 @@
            "bond": 9
           }
          ],
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_well_rope"
+         ]
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_2"
@@ -687,7 +705,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Give her a hand with the wet boots",
@@ -710,7 +729,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask why she tried to stop the pole",
@@ -733,7 +754,57 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Pass your worn tunic off as new and ask for a sleeve",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "\"I only just got this tunic,\" you say, tucking the worn cuff under your arm. \"Could you pay for a sleeve?\" A new sleeve would save you a good deal of mending before winter.\n\n\"I can get most of that out,\" says Vigdis. \"Mind you, I did put it there.\"\n\nShe takes a piece of silver out of her belt and slips it into your hand. \"Bring me the old sleeve when you cut it off. I want to try something with the blue. If it works, I'll show you how to do it.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis1_done",
+          "ho_bad_blue_sleeve"
+         ],
+         "log": "Vigdis paid you for a new sleeve after you hid the worn cuff.",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 7
+          }
+         ],
+         "silver": 1,
+         "qend": "ho_vigdis1_done"
+        }
+       }
+      },
+      {
+       "t": "Take the waiting pails down to the stream yourself",
+       "k": "do",
+       "mark": 2,
+       "th": "home",
+       "win": {
+        "text": "\"Tell Bergny you'll be late,\" says Vigdis. \"There are eight of them.\"\n\nYou get the first two pails back up the bank and discover a ninth. By the time you come up with the last one, Vigdis has found dry clothes and a lump of chalk. She has drawn a little picture on each pail to show you where to take it.\n\n\"Take that one to the house with the goat,\" she says.\n\n\"Is that a goat?\"\n\n\"Go and look at the man who lives there. Then come back and tell me what you'd have drawn.\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis1_done",
+          "ho_good_water_round"
+         ],
+         "log": "You carried water from the stream while the well was out of use.",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": 10
+          }
+         ],
+         "xp": 10
+        }
+       }
       }
      ],
      "pic": "p3_1"
@@ -805,7 +876,9 @@
         },
         "next": "line"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Look at the pin instead of reading any more names",
@@ -842,7 +915,9 @@
          "hp": -1
         },
         "next": "line"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Turn the sticks face down and help pick them up",
@@ -859,12 +934,15 @@
           }
          ],
          "flags": [
-          "ho_discreet"
+          "ho_discreet",
+          "ho_good_cloak_names"
          ]
         },
         "next": "line"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ],
      "pic": "p1_2",
@@ -889,12 +967,15 @@
          ],
          "flags": [
           "ho_plain",
-          "ho_vigdis2_done"
+          "ho_vigdis2_done",
+          "ho_good_cloak_truth"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Help her work out what the loans really bring in",
@@ -917,7 +998,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Offer to be the first customer who pays in silver",
@@ -941,7 +1024,33 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Tell a doubtful customer which neighbour has borrowed the cloak",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "A woman knocks and Vigdis opens the gate. The woman would like to borrow the blue cloak, but she has seen how much blue comes off on Vigdis's hands. She has a fine white dress.\n\nYou recognise a name on one of the sticks. You remember seeing the woman who lives next door to her in blue and white. \"Ask your neighbour. She wore it over white wool. She can tell you how it came out.\"\n\n\"Then I'll take it,\" she says. \"I'll bring a whole fleece.\"\n\nVigdis shuts the gate. \"That would pay for quite a few loans,\" she says. \"Did you have to tell her whose door to knock on?\"",
+        "effects": {
+         "flags": [
+          "ho_vigdis2_done",
+          "ho_bad_cloak_name"
+         ],
+         "log": "You won Vigdis a customer by giving away another borrower's name.",
+         "people": [
+          {
+           "id": "vigdis",
+           "bond": -3
+          }
+         ],
+         "qend": "ho_vigdis2_done"
+        }
+       }
       }
      ],
      "pic": "p1_2",
@@ -1033,7 +1142,9 @@
         },
         "next": "gate"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Call through the doors and ask what other colours they like",
@@ -1068,7 +1179,9 @@
          "renown": -2
         },
         "next": "gate"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Stand across the passage with a cloth and let Vigdis speak for herself",
@@ -1084,11 +1197,33 @@
            "bond": 9
           }
          ],
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_two_doors"
+         ]
         },
         "next": "gate"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Ask for a loaf for yourself in return for the red cloak",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You could do with something to eat. You put your head round the back door and offer the woman first use of a fine red cloak if she has a loaf to spare.\n\n\"I've got the one I was taking to the feast,\" she says. \"Will that do?\"\n\nBy the time Vigdis has told her mother about the loans, you have a warm loaf under your arm. Rannveig cuts the red cloth and you help hold it straight. A few crumbs fall into the fold.\n\n\"Shake those out,\" says Rannveig. \"I charge extra for mice.\"",
+        "effects": {
+         "flags": [
+          "ho_bad_red_loaf"
+         ],
+         "log": "You kept the loaf a borrower paid you for the red cloak."
+        },
+        "next": "gate"
+       }
       }
      ],
      "pic": "p1_2"
@@ -1118,7 +1253,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Offer her your hand and ask to court her slowly",
@@ -1142,7 +1278,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Tell her you want to stay friends",
@@ -1159,7 +1296,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_2"
@@ -1478,7 +1616,10 @@
            "bond": 10
           }
          ],
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_mooring_rope"
+         ]
         },
         "next": "chest"
        },
@@ -1491,10 +1632,14 @@
            "bond": 8
           }
          ],
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_mooring_rope"
+         ]
         },
         "next": "chest"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Shout to the crew to drop their end",
@@ -1510,11 +1655,15 @@
            "bond": 9
           }
          ],
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_mooring_rope"
+         ]
         },
         "next": "chest"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Pull the loop off the post before the boat takes the strain",
@@ -1533,7 +1682,10 @@
            "bond": 11
           }
          ],
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_mooring_rope"
+         ]
         },
         "next": "chest"
        },
@@ -1546,10 +1698,14 @@
            "bond": 9
           }
          ],
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_mooring_rope"
+         ]
         },
         "next": "chest"
-       }
+       },
+       "mark": 0
       }
      ],
      "pic": "p3_2"
@@ -1578,7 +1734,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Offer him half the fish and ask where he learned his trade",
@@ -1601,7 +1758,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say he can use your name if he tells the truth",
@@ -1624,7 +1783,34 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Take Aslak's next sale and keep the fee for yourself",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "A woman with three rolls of sailcloth comes over to ask if Aslak is ready to start.\n\n\"I'll do the talking,\" you tell him. You step up on the chest and call out the price of the first roll.\n\nIt takes you a while to learn to spot a bid. Njal is only scratching his ear. Still, you sell the lot. When the woman offers you the silver she had put aside for Aslak, you close your hand round it.\n\n\"I could have done the last two,\" says Aslak.",
+        "effects": {
+         "flags": [
+          "ho_aslak1_done",
+          "ho_bad_sale_fee"
+         ],
+         "log": "You took the whole fee for a sale the skald had arranged.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 7
+          }
+         ],
+         "silver": 2,
+         "qend": "ho_aslak1_done"
+        }
+       }
       }
      ],
      "pic": "p3_2"
@@ -1696,7 +1882,9 @@
         },
         "next": "sum"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask what he needed the silver for",
@@ -1731,7 +1919,9 @@
          "renown": -1
         },
         "next": "sum"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask him to sing it once more, to the end",
@@ -1751,7 +1941,8 @@
         },
         "next": "sum"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p4_3",
@@ -1776,12 +1967,15 @@
          ],
          "flags": [
           "ho_verse",
-          "ho_aslak2_done"
+          "ho_aslak2_done",
+          "ho_good_dagrun_verse"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Help him count how much work would pay the debt",
@@ -1805,7 +1999,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask him to go to Dagrun's sister before he sings it again",
@@ -1823,12 +2019,62 @@
          ],
          "flags": [
           "ho_sister",
-          "ho_aslak2_done"
+          "ho_aslak2_done",
+          "ho_good_dagrun_kin"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Tell the singer outside that Dagrun's sister agreed to the change",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "It sounds like an easy way to spare Aslak a difficult visit. You duck under the sail and catch up with the singer, a boy with a sack on his back. By the time you get back, he is singing about Grani's father again.\n\n\"You told him she agreed?\" Aslak asks.\n\n\"He thought it was very kind of her. He wants to tell his mother.\"\n\nAslak holds the sail up for you. The water has run down his arm and into his coat. \"I was rather hoping to get up the hill to her house before the next bit of this story did.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak2_done",
+          "ho_bad_sister_agreed"
+         ],
+         "log": "You claimed Dagrun's sister had agreed to the change of name in the song.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": -3
+          }
+         ],
+         "qend": "ho_aslak2_done"
+        }
+       }
+      },
+      {
+       "t": "Walk Dagrun's route with Aslak and ask what else she did",
+       "k": "do",
+       "mark": 2,
+       "th": "people",
+       "win": {
+        "text": "At the first door an old man asks if you've come about the race. You look at Aslak. He looks at you.\n\nIt takes four more visits to find out that Dagrun used to race a snail. She'd put it at the foot of a fence post on her way down. If it reached the top before she got back with the water, it won.\n\n\"What did it get?\" Aslak asks at the last house.\n\nA woman takes you round to her cabbage bed. \"She used to let the little beast in here.\"",
+        "effects": {
+         "flags": [
+          "ho_aslak2_done",
+          "ho_good_bucket_round"
+         ],
+         "log": "You walked the hill with Aslak and found a new story for Dagrun's song.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 12
+          }
+         ],
+         "xp": 10
+        }
+       }
       }
      ],
      "pic": "p4_3",
@@ -1923,12 +2169,15 @@
           }
          ],
          "flags": [
-          "ho_true_father"
+          "ho_true_father",
+          "ho_good_father_song"
          ]
         },
         "next": "stairs"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Count what Grani has taken for the seats",
@@ -1966,7 +2215,9 @@
          "silver": -3
         },
         "next": "stairs"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Stand up and offer to work beside Aslak at the sales",
@@ -1983,12 +2234,38 @@
           }
          ],
          "flags": [
-          "ho_auction"
+          "ho_auction",
+          "ho_good_sale_work"
          ]
         },
         "next": "stairs"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Ask the traders how much a good father costs these days",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "A man in the front row names a price. Someone offers half as much for a father who is only good in summer. The traders begin calling out bids across the hall.\n\nGrani tries to speak. You cup a hand behind your ear and the bids go higher.\n\n\"Keep the silver,\" he says at last. \"Just leave my father out of it.\"\n\nHe walks to the far end of the hall and turns his bench to face the wall. Aslak gathers up the silver. Alva leans across the table. \"Go on, Aslak. They can hear you now.\"",
+        "effects": {
+         "flags": [
+          "ho_bad_father_price"
+         ],
+         "log": "You got Grani to drop his claim by making his father a joke among the traders.",
+         "people": [
+          {
+           "id": "grani",
+           "bond": -8
+          }
+         ]
+        },
+        "next": "stairs"
+       }
       }
      ],
      "pic": "p2_1",
@@ -2020,7 +2297,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Take his hand and agree to court him",
@@ -2044,7 +2322,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say you like him very much as a friend",
@@ -2061,7 +2340,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p2_1",
@@ -2148,7 +2428,9 @@
         },
         "next": "room"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask him whether he would like a song about running away",
@@ -2177,7 +2459,9 @@
          "xp": 5
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Find out why he thinks you would let Aslak go hungry",
@@ -2211,7 +2495,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p2_1"
@@ -2245,7 +2531,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Promise and ask Vemund to sing at your wedding",
@@ -2271,7 +2559,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give your word and ask for help with the very first expense",
@@ -2284,7 +2574,8 @@
          "flags": [
           "ho_engaged",
           "ho_with_aslak",
-          "ho_vemund_done"
+          "ho_vemund_done",
+          "ho_good_first_expense"
          ],
          "xp": 15,
          "people": [
@@ -2296,7 +2587,36 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Give your word, then borrow for the feast behind Aslak's back",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "\"I promise,\" you say. Vemund takes your hands in his. \"Then I'm glad you're getting married. Aslak, you'll need a steady hand to carve the two of you on the bedposts. Give me the knife when the time comes.\"\n\nOn your way out, you stop to speak to a farmer. You borrow enough silver for a fine joint of beef. You can pay it back after harvest. Why spoil Aslak's good day by telling him how little you have to spare?\n\nAslak comes back for you, looking very pleased. \"Uncle says that if we're short of anything, we only have to ask.\"",
+        "effects": {
+         "flags": [
+          "ho_engaged",
+          "ho_with_aslak",
+          "ho_vemund_done",
+          "ho_bad_hidden_loan"
+         ],
+         "log": "Vemund welcomed your marriage to Aslak. You kept a loan for the feast from Aslak.",
+         "people": [
+          {
+           "id": "aslak",
+           "bond": 8
+          }
+         ],
+         "silver": 3,
+         "qend": "ho_vemund_done"
+        }
+       }
       }
      ],
      "pic": "p2_1"
@@ -2374,7 +2694,9 @@
          "silver": -1
         },
         "next": "bill"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask what she would do if you left your knife for an onion",
@@ -2394,7 +2716,8 @@
         },
         "next": "bill"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Put the cup and cloth where she usually keeps silver",
@@ -2408,7 +2731,9 @@
         },
         "next": "bill"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ],
      "pic": "p3_1"
@@ -2436,7 +2761,8 @@
         },
         "next": "both"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask why Vemund lost his place",
@@ -2458,7 +2784,8 @@
         },
         "next": "both"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Help pack the stall and hear both stories in private",
@@ -2484,7 +2811,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p1_2"
@@ -2516,7 +2845,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Stand an onion in the cup and use it to show off her goods",
@@ -2542,7 +2873,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask her to tell you the rest while you rub wax into the letters",
@@ -2563,7 +2896,31 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Shave off the verse and sell the cup before anyone fills it",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "You shave away the verse. A thread of daylight appears in the wood. You put your thumb over it to show a customer the lovely smooth rim. He buys the cup for his wife.\n\nGrelod gives you an onion for your trouble. \"Now remember both stories. Vemund lost his place because he wouldn't say the jarl's son saved the crew. The cook did it. And Rannveig sewed our names inside the wedding cloak she lent us.\"\n\nThe man turns back to ask if you have another cup like it. You shake your head and put your knife away.",
+        "effects": {
+         "flags": [
+          "ho_two_secrets_done",
+          "ho_bad_thin_rim"
+         ],
+         "log": "You hid a hole in Grelod's cup from the buyer and heard both family stories.",
+         "facts": [
+          "lost_verse",
+          "blue_lining"
+         ],
+         "qend": "ho_two_secrets_done"
+        }
+       }
       }
      ],
      "pic": "p3_1"
@@ -2614,7 +2971,9 @@
         },
         "next": "root"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Remember what the old people say about houses shared with the hidden folk",
@@ -2637,7 +2996,9 @@
          "hp": -1
         },
         "next": "root"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Step through the doorway backwards to see what she sees",
@@ -2651,7 +3012,8 @@
         },
         "next": "root"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p5_2"
@@ -2672,7 +3034,8 @@
         "effects": {
          "flags": [
           "ho_dairy_brace",
-          "ho_birches_done"
+          "ho_birches_done",
+          "ho_good_oak_brace"
          ],
          "xp": 20,
          "gear_add": [
@@ -2686,12 +3049,15 @@
         "effects": {
          "flags": [
           "ho_dairy_bath",
-          "ho_birches_done"
+          "ho_birches_done",
+          "ho_good_oak_brace"
          ],
          "hp": -2
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask her to guide your hand from her side",
@@ -2709,7 +3075,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Work out where to wedge the oak by watching the bowls",
@@ -2743,6 +3111,46 @@
          "silver": -2
         },
         "next": null
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Fit the oak and keep the woodcutter's axe for your trouble",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "people",
+       "win": {
+        "text": "You slide the oak along the root until the woman can reach it. She knocks it into place. There is a long, low creak and a row of little white faces appears between the boards. They are bowls full of milk.\n\n\"Would you take his axe back?\" she asks.\n\nYou pick it up. Somebody has spent a long time getting a good edge on it. It would split a winter's worth of wood in half the time.\n\n\"Tell him he can come and cut the dead branches,\" she calls after you.\n\nYou take the path home with the axe on your shoulder.",
+        "effects": {
+         "flags": [
+          "ho_birches_done",
+          "ho_bad_dairy_axe"
+         ],
+         "log": "You helped prop up the dairy and took the woodcutter's axe home.",
+         "gear_add": [
+          "A woodcutter's sharp axe"
+         ],
+         "qend": "ho_birches_done"
+        }
+       }
+      },
+      {
+       "t": "Brace the shelf and build a low wall to protect the root",
+       "k": "do",
+       "mark": 2,
+       "th": "home",
+       "win": {
+        "text": "You help slide the oak into place. Then you ask the woman to tap on the root while you lay stones along it. One tap tells you to go left, two to go right. You soon have a low wall between the path and the root.\n\n\"Whoever cuts wood here next will have to move all that first,\" you say.\n\nA stone rises off the wall. You put it back. It rises again.\n\n\"Leave a little gap there, please,\" the woman says. \"That's where we pass the butter through.\"",
+        "effects": {
+         "flags": [
+          "ho_birches_done",
+          "ho_good_root_guard"
+         ],
+         "log": "You braced the shelf and built a low wall to protect the root.",
+         "xp": 15
+        }
        }
       }
      ],
@@ -2816,17 +3224,24 @@
        "win": {
         "text": "You run the loop over his heels and pull gently to the left. Grani turns on his side and comes out backwards with his arms stretched out in front of him. In one fist he holds a little white fish tail made of bone.\n\n\"Couldn't you leave it there?\" asks Njal. \"I carved it myself,\" says Grani. \"You have no idea what a man ought to charge for work like that.\"",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_tide_rescue"
+         ]
         },
         "next": "stones"
        },
        "lose": {
         "text": "You get the loop round the loose end of his belt. When you pull, Grani's belt comes out with a purse on it. You fall backwards across a stone. Grani can now turn round quite easily.\n\nHe crawls out after his purse. \"I could have done that myself.\" Njal hands you a piece of bone that came out with the belt. \"Keep this till he remembers to thank you.\"",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_tide_rescue"
+         ]
         },
         "next": "stones"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Look for a way in from the field",
@@ -2839,17 +3254,24 @@
        "win": {
         "text": "Just above the water you find a flat stone with finger marks in the mud under it. You lift one end. Grani sits up in the middle of a bed of leeks. For a moment he looks quite as surprised as you are.\n\n\"There's a way through,\" you tell Njal. \"I can see that,\" he says. \"I wonder how many leeks he meant to take home in his sleeves.\"",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_tide_rescue"
+         ]
         },
         "next": "stones"
        },
        "lose": {
         "text": "You step into a bed of young leeks and go down to your knee in wet mud. A hand grabs your ankle. You have found Grani. Between you and Njal you get the stone above his head out of the way.\n\nYou leave silver for the ruined leeks. Grani brushes the mud off a small white clasp on his pouch. \"You might have watched where you put your feet.\"",
         "effects": {
-         "silver": -1
+         "silver": -1,
+         "flags": [
+          "ho_good_tide_rescue"
+         ]
         },
         "next": "stones"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Njal to make the fish back out the way it went in",
@@ -2865,11 +3287,15 @@
            "bond": 8
           }
          ],
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_tide_rescue"
+         ]
         },
         "next": "stones"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p4_1"
@@ -2887,7 +3313,8 @@
         "effects": {
          "flags": [
           "ho_shore_gate",
-          "ho_low_water_done"
+          "ho_low_water_done",
+          "ho_good_shore_board"
          ],
          "facts": [
           "salt_cut",
@@ -2902,7 +3329,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Test which way the board is meant to open",
@@ -2917,7 +3346,8 @@
         "effects": {
          "flags": [
           "ho_shore_drain",
-          "ho_low_water_done"
+          "ho_low_water_done",
+          "ho_good_shore_test"
          ],
          "facts": [
           "salt_cut",
@@ -2932,7 +3362,8 @@
         "effects": {
          "flags": [
           "ho_shore_mud",
-          "ho_low_water_done"
+          "ho_low_water_done",
+          "ho_good_shore_test"
          ],
          "facts": [
           "bone_clasp",
@@ -2941,7 +3372,9 @@
          "hp": -1
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask Grani who moved the board",
@@ -2963,7 +3396,58 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Save time by packing the drain with stones",
+       "k": "do",
+       "bad": 1,
+       "mark": -1,
+       "th": "home",
+       "win": {
+        "text": "You kick the board up the bank and fill the gap with stones. You and Grani sit down and push the biggest stone in with your feet. The little stream of salt water stops.\n\n\"Well, that saves us hunting for a peg,\" says Njal. \"Who'll come down and open it when the fields need to drain?\"\n\nYou tell him there will be plenty of hands about on a wet day. Grani is already halfway up the beach. You give the big stone one last push and follow him.",
+        "effects": {
+         "flags": [
+          "ho_low_water_done",
+          "ho_bad_blocked_cut"
+         ],
+         "log": "You stopped the sea with stones and left the field drain blocked.",
+         "facts": [
+          "salt_cut",
+          "bone_clasp"
+         ],
+         "qend": "ho_low_water_done"
+        }
+       }
+      },
+      {
+       "t": "Stay with Njal through a turn of the tide",
+       "k": "do",
+       "mark": 2,
+       "th": "home",
+       "win": {
+        "text": "You cut a wooden peg for the loop. The sea pushes the board shut, and Grani goes home to dry his feet. You and Njal sit down to see what happens when the sea goes out again.\n\nYou hear a little knock. The board has caught on a stone. You prise it loose and a rush of brown water comes out of the field.\n\nNjal dips his hand into the stream. He comes up with a little bone tail between two fingers.\n\n\"Well,\" he says, \"there's one fish I can sell to Grani.\"",
+        "effects": {
+         "flags": [
+          "ho_low_water_done",
+          "ho_good_tide_watch"
+         ],
+         "log": "You stayed to make sure the gate kept salt out and let water drain from the field.",
+         "people": [
+          {
+           "id": "njal",
+           "bond": 8
+          }
+         ],
+         "facts": [
+          "salt_cut",
+          "bone_clasp"
+         ],
+         "xp": 15
+        }
+       }
       }
      ],
      "pic": "p3_2"
@@ -3063,7 +3547,9 @@
         },
         "next": "pail"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Compare the roots with the mud on Ubbe's bucket",
@@ -3090,7 +3576,9 @@
          }
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Ubbe what his father told him to do",
@@ -3122,7 +3610,9 @@
          }
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p2_3"
@@ -3140,7 +3630,8 @@
         "effects": {
          "flags": [
           "ho_leeks_paid",
-          "ho_leeks_done"
+          "ho_leeks_done",
+          "ho_good_leek_gate"
          ],
          "people": [
           {
@@ -3152,7 +3643,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask both men to work beside Grelod until the bed is fit to plant",
@@ -3164,7 +3657,8 @@
         "effects": {
          "flags": [
           "ho_leeks_work",
-          "ho_leeks_done"
+          "ho_leeks_done",
+          "ho_good_leek_soil"
          ],
          "people": [
           {
@@ -3176,7 +3670,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask Grelod to name a fair price in front of the neighbours",
@@ -3203,7 +3699,64 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Spare the smith and have Ubbe work off the whole debt",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "Your plough needs a new point, and there are already three waiting at the smithy. You tell the neighbours that the man who chose the bucket can do the digging. Hroar can get back to his iron.\n\n\"I can do it,\" says Ubbe. \"How much earth will you need?\"\n\nGrelod marks out the length of the bed on the grass, counting her steps. By the time she turns to measure the width, Ubbe has stopped smiling.\n\nHroar catches you by the elbow. \"Bring that plough round in the morning. I'll see to it first.\"",
+        "effects": {
+         "flags": [
+          "ho_leeks_done",
+          "ho_bad_ubbe_debt"
+         ],
+         "log": "You left Ubbe to pay off the whole debt in work. Hroar promised to mend your plough first.",
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": -5
+          },
+          {
+           "id": "hroar",
+           "bond": 2
+          }
+         ],
+         "qend": "ho_leeks_done"
+        }
+       }
+      },
+      {
+       "t": "Ask Hroar to lend Grelod his own bed of good earth",
+       "k": "talk",
+       "mark": 2,
+       "th": "home",
+       "win": {
+        "text": "You ask what Hroar grows on his side of the fence.\n\n\"Mostly nettles,\" says Grelod. \"I know. Half of them lean over to see how I'm getting on.\"\n\nYou propose that Hroar clear his best patch and let Grelod use it until the salt is out of hers. Ubbe offers to dig a ditch to carry fresh water across the old bed. Hroar will bring seed and pay for the lost leeks.\n\nThorolf calls for witnesses. Grelod is already measuring Hroar's stride against hers. \"When you say twelve paces, whose legs do you mean?\"",
+        "effects": {
+         "flags": [
+          "ho_leeks_done",
+          "ho_good_spare_bed"
+         ],
+         "log": "Hroar agreed to pay for the leeks and give Grelod ground to plant while Ubbe helped clear the salt.",
+         "people": [
+          {
+           "id": "grelod",
+           "bond": 9
+          },
+          {
+           "id": "ubbe",
+           "bond": 5
+          }
+         ],
+         "xp": 10
+        }
+       }
       }
      ],
      "pic": "p2_3"
@@ -3308,7 +3861,9 @@
         },
         "next": "table"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Look for the other end of the cut cord",
@@ -3341,7 +3896,9 @@
          }
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Grani to show Yusuf how much he can pay for a private song",
@@ -3374,7 +3931,8 @@
          }
         },
         "next": null
-       }
+       },
+       "mark": 0
       }
      ],
      "pic": "p2_1"
@@ -3392,7 +3950,8 @@
         "effects": {
          "flags": [
           "ho_drum_public",
-          "ho_drum_silver_done"
+          "ho_drum_silver_done",
+          "ho_good_drifa_heard"
          ],
          "people": [
           {
@@ -3404,7 +3963,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask her if she wants the crew to hear it too",
@@ -3428,7 +3989,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer to witness a claim for payment as well as the return of her silver",
@@ -3440,7 +4003,8 @@
         "effects": {
          "flags": [
           "ho_drum_witness",
-          "ho_drum_silver_done"
+          "ho_drum_silver_done",
+          "ho_good_drifa_claim"
          ],
          "people": [
           {
@@ -3452,7 +4016,56 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Speak for Drifa so everyone can get back to supper",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "You stand beside Drifa and tell Grani that he took six years of work from her. Now that every piece is back, you say, there is no reason for anybody's supper to get cold.\n\nSeveral people knock their spoons against the table in agreement. Somebody passes you a dish of hot pork.\n\nYusuf stays at the door. He waits for Drifa.\n\n\"Let them go,\" she says. She gathers up her silver and ties the cord so tight that Alva has to help her get her finger out of the knot.",
+        "effects": {
+         "flags": [
+          "ho_drum_silver_done",
+          "ho_bad_drum_silence"
+         ],
+         "log": "You spoke over Drifa when she wanted to tell Grani herself what he had taken.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": -8
+          }
+         ],
+         "qend": "ho_drum_silver_done"
+        }
+       }
+      },
+      {
+       "t": "Stand beside Drifa and serve the guests while she speaks",
+       "k": "do",
+       "mark": 2,
+       "th": "people",
+       "win": {
+        "text": "You stand shoulder to shoulder with Drifa. When a guest calls for a cup you reach across the table and fill it yourself.\n\n\"How long did you mean to keep my silver?\" Drifa asks.\n\n\"Until I sold the skins.\"\n\n\"And if the buyer didn't come?\"\n\nGrani looks towards the door. Alva brings you another jug. You pour until your wrist aches.\n\n\"Until the next ship,\" he says at last.\n\nDrifa puts her silver away. \"Now tell me how many ships you'd have waited for if it was your freedom in that bag.\"",
+        "effects": {
+         "flags": [
+          "ho_drum_silver_done",
+          "ho_good_drum_time"
+         ],
+         "log": "You served the guests beside Drifa so she could take her time questioning Grani.",
+         "people": [
+          {
+           "id": "drifa",
+           "bond": 15
+          }
+         ],
+         "xp": 10
+        }
+       }
       }
      ],
      "pic": "p2_1"
