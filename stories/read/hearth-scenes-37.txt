@@ -1,0 +1,167 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 37 of 37
+
+======================================================================
+SCENE ho_d_good_q_scare: Two Sets of Footprints
+label: Arnkel is walking backwards across his field, k: talk, at: pasture, who: arnkel, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_scare], not_flags: [ho_d_good_q_scare_done], min_age: 18, after: ho_q_scare: 7, warm: 1, start: a
+People: id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluckiest farmer in the bay
+
+[step a] pic: p1_4, day: True
+Arnkel is walking backwards across the field, waving you over. "Look where my feet are going!"
+He tells you the scarecrow helped him lay out a new row of turnips last night. There are two sets of footprints in the soft earth. One is his. In the other, a few ends of straw stick out of every heel. For the length of the field the second set follows the first, even round a particularly crooked bend.
+"He always went ahead to show me how," says Arnkel. "Last night I chose where the row should go." He presses the first seed into the bend in the row.
+  * Walk the crooked row with him
+    then: You walk the whole length of the field, one step for him and one for you. In the crooked bend you both walk crooked. When you turn round, there are three sets of footprints behind you.
+      "Did you see anybody?" asks Arnkel. You didn't. But there is a bit of straw in your hood.
+      -> effects: people: [id: arnkel, bond: 5], flags: [ho_d_good_q_scare_done]
+  * Ask what he will sow after that
+    then: "Something that he never had," says Arnkel. He has clearly been thinking about it. "Peas. He didn't trust peas." There is a dry little rustle from the pole. It might be the wind.
+      "I'm doing it ANYWAY, Father!" shouts Arnkel. The scarecrow's hat comes off. After a while it is put back on again.
+      -> effects: people: [id: arnkel, bond: 6], flags: [ho_d_good_q_scare_done]
+
+======================================================================
+SCENE ho_d_bad_q_dream: Will You Stay Here?
+label: Tuva has a handful of owl feathers, k: talk, at: mound, who: tuva, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_dream], not_flags: [ho_d_bad_q_dream_done], min_age: 18, after: ho_q_dream: 5, start: a
+People: id: tuva, name: Tuva Underhill, gender: woman, age: ancient, role: Lives in the mound, and is curious; id: eilif, name: Eilif Mosscloak, gender: man, age: ancient, role: Guards the door of the mound
+
+[step a] pic: p7_2, day: True
+Tuva takes a handful of owl feathers out of her pocket. "They told me the young owls would fly that night. I knew where to sit. I even knew which one would go first."
+She had to stay at the gate instead. In the morning the nest was empty. Eilif went out and found her the feathers.
+"Do they come back?" she asks you. A soft cry comes from the trees. Tuva shuts her hand round the feathers. "Will you stay here while I look?"
+  * Stay until she comes back, however long it takes   (mark: 1, th: word)
+    then: "However long?" asks Tuva. "However long," you say. She looks at you for a moment, and then she runs. The sun goes down. It starts to rain, of course it does. You stand where you said that you would stand. A mound has a terrible draught.
+      It's almost light when she comes back, with twigs in her hair and hardly any voice left. "THREE," she whispers. "One of them landed on my HEAD." Then she sees how blue you are. She takes off her cloak and hangs it round you.
+      -> effects: hp: -1, log: You kept a whole night's watch at the mound, so that Tuva could see the owls fly., people: [id: tuva, bond: 13; id: eilif, bond: 4], flags: [ho_d_bad_q_dream_done], drop: [ho_bad_q_dream], qend: ho_q_dream_done, xp: 15
+  * Say yes, and sit down somewhere dry instead   (mark: -2, th: word)
+    then: There is a good spruce a bit further down. You can almost see the gate from there. You only shut your eyes for a moment.
+      When you open them, Tuva is standing in front of you with a new feather in her hair. She isn't angry. You would have preferred that. "They were there," she says. "I ran back to fetch you, so that you could see them, too."
+      -> effects: people: [id: tuva, bond: -7], flags: [ho_d_bad_q_dream_done]
+
+======================================================================
+SCENE ho_d_good_q_dream: You Have to See Me Go
+label: Eilif is teaching somebody to keep watch, k: talk, at: mound, who: eilif, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_dream], not_flags: [ho_d_good_q_dream_done], min_age: 18, after: ho_q_dream: 7, start: a
+People: id: eilif, name: Eilif Mosscloak, gender: man, age: ancient, role: Guards the door of the mound
+
+[step a] pic: p7_2, day: True
+Eilif is teaching two of the hidden folk how to take over a watch. He asks you to stand beside him while they practise. The first one takes the spear. The second one says, "You may go now."
+Eilif waits.
+"Have we forgotten something?" the first one asks.
+"Yes," says Eilif. "You have to see me go. Otherwise I might still be here in six hundred years."
+He walks down the hill, looking back every few steps. Each time, all three of you wave.
+  * Wave until you cannot see him any more
+    then: It takes a good while. He turns round every time, to make sure. At the bottom of the hill he lifts his arm, and holds it up for so long that you begin to think he has fallen asleep like that. Then he is gone behind the birches.
+      "Is it over now?" asks the one with the spear. "Not quite," you say. A mossy head comes out from behind the last birch to look.
+      -> effects: people: [id: eilif, bond: 5], flags: [ho_d_good_q_dream_done]
+  * Shout after him that all is quiet
+    then: "ALL QUIET!" you shout. Far down there he stops. He straightens his back, all six hundred years of it, and answers as loudly as he can: "THEN GOOD NIGHT!"
+      It can be heard all over Alder Bay. It's broad daylight. Two dogs begin to bark, and an old völva calls from the village that SOME people were asleep.
+      -> effects: people: [id: eilif, bond: 6], flags: [ho_d_good_q_dream_done]
+
+======================================================================
+SCENE ho_d_bad_q_silver: Wet Wool
+label: Omund is washing wool at the well, k: talk, at: well, who: omund, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_silver], not_flags: [ho_d_bad_q_silver_done], min_age: 18, after: ho_q_silver: 5, start: a
+People: id: omund, name: Omund Hundred-Coats, gender: man, age: 64, role: A beggar with the manners of a king
+
+[step a] pic: p1_2, day: True
+Omund is washing handfuls of grey wool at the well. He spreads them on the grass. There is enough to fill a bed.
+"The roof is sound now," he tells you. "The rain got in that first night while we waited for a cart. The smallest slept in the flour chest. We had to put the flour somewhere else."
+You ask where he put it. Omund takes off his outer coat and turns out a pocket. A hard lump of dough drops into your hand, with a perfect copy of the seam down one side.
+  * Take the widow a sack of flour   (mark: 1, th: home)
+    then: You carry it all the way out to the marsh yourself. A very small person opens the door and looks at you, and then at the sack. "Are you rain or roof?" she asks. You have to think about it. "I was rain," you say. "I'm trying to be flour."
+      That's good enough. You are let in. The smallest one climbs straight into the empty chest and pulls the lid down. "One gets used to it," says Omund from the bench by the fire. He has kept a seat for you.
+      -> effects: silver: -3, log: You carried flour out to the widow by the marsh, and were let in., people: [id: omund, bond: 12], flags: [ho_d_bad_q_silver_done], drop: [ho_bad_q_silver], qend: ho_q_silver_done, xp: 15
+  * Say that they have a roof now, at least   (mark: -1, th: home)
+    then: "They have," says Omund. "A splendid roof." He wrings out a handful of wool and puts it down beside the others. He is a man with a hundred coats and the manners of a king, and he has never before let you stand without offering you a seat.
+      "Mind the wool," he says when you go.
+      -> effects: people: [id: omund, bond: -5], flags: [ho_d_bad_q_silver_done]
+
+======================================================================
+SCENE ho_d_good_q_silver: Something Sticky on the Stone
+label: Yngvi cannot get a bowl off the offering stone, k: talk, at: grove, who: yngvi, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_silver], not_flags: [ho_d_good_q_silver_done], min_age: 18, after: ho_q_silver: 7, start: a
+People: id: yngvi, name: Yngvi Softvoice, gender: man, age: 24, role: Helps Thorolf with the offerings; id: thorolf, name: Thorolf Greycloak, gender: man, age: 70, role: The goði. Leads the offerings to the gods in the grove.
+
+[step a] pic: p2_2, day: True
+Yngvi is trying to lift a silver bowl off the offering stone. Something sticky holds it down. He whispers that he hopes you haven't got anything urgent to ask the gods.
+You take the other side. Up comes the bowl, full of fresh cheese. Underneath, stuck to the stone with honey, is a little wooden house with four faces in the doorway.
+"The widow said she'd send us something when the roof was on," says Yngvi. He turns the house round. Four more faces are up on the roof.
+  * Put the little house back on the stone
+    then: "It ought to stand here," you say. Yngvi looks worried. Then he puts it back, right in the middle, where the silver used to be.
+      Thorolf comes past, leans on his staff, and counts the faces. He looks around in the grass for a while. Then he lays a daisy in front of the little door. "One should have something to offer," he says.
+      -> effects: people: [id: yngvi, bond: 5], flags: [ho_d_good_q_silver_done]
+  * Taste the cheese on behalf of the gods
+    then: "Is one allowed to do that?" asks Yngvi. "Somebody has to," you say. It's good. It's very good. You let him try it as well.
+      He turns his face up to the sky and listens for a long time, with his mouth full. "I think they want us to finish it," says Yngvi.
+      -> effects: food: 1, people: [id: yngvi, bond: 5], flags: [ho_d_good_q_silver_done]
+
+======================================================================
+SCENE ho_d_bad_q_mother: A Broken Staff
+label: Rannulf is sitting in the forest when he should be at work, k: talk, at: forest, who: rannulf, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_mother], not_flags: [ho_d_bad_q_mother_done], min_age: 18, after: ho_q_mother: 5, start: a
+People: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, role: Was an outlaw, and shoots well
+
+[step a] pic: p5_2, day: True
+Rannulf is shaving the bark off a new bow. Beside him lies a shepherd's staff, snapped in two.
+"I had work for the winter," he tells you. "The shepherd heard about me at the well. The very next day he came up here, broke the staff and told me he'd found somebody else."
+A curl of bark falls on your knee. "Mother thinks I walk to work every morning. I leave before she gets up." He turns the bow over. "I come here."
+  * Go to the shepherd, and tell him what you know   (mark: 1, th: word)
+    then: The shepherd is a stubborn man. You have to say it three times: one sheep, one hungry winter, three years in the forest, and all of it paid for. "He gave the meat to his mother," you say. "What did you do that winter?" The shepherd looks at his boots.
+      Before evening he comes up to Rannulf himself, with a new staff in his hand. He doesn't say that he is sorry. He just holds it out. "The lambs don't know what people say," he mumbles. Rannulf takes it. "I'll be there at sunrise," he says. "I'm always up."
+      -> effects: log: You spoke to the shepherd, and Rannulf got his work back., people: [id: rannulf, bond: 14], flags: [ho_d_bad_q_mother_done], drop: [ho_bad_q_mother], qend: ho_q_mother_done, xp: 15
+  * Say that people will have forgotten it by spring   (mark: -1, th: people)
+    then: "They haven't forgotten it in three years," says Rannulf. "It wasn't even a BIG sheep." He goes on working. A curl of bark falls, and then another.
+      He holds the bow up and looks along it with one eye. It's a very good bow. It's the kind that one makes when one has begun to think about living in the forest again.
+      -> effects: people: [id: rannulf, bond: -5], flags: [ho_d_bad_q_mother_done]
+
+======================================================================
+SCENE ho_d_good_q_mother: Three Years of Evenings
+label: Somebody is knocking inside a hollow tree, k: talk, at: forest, who: rannulf, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_q_mother], not_flags: [ho_d_good_q_mother_done], min_age: 18, after: ho_q_mother: 7, start: a
+People: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, role: Was an outlaw, and shoots well
+
+[step a] pic: p5_2, day: True
+You hear a knock from inside a hollow tree. Rannulf steps out, carrying a bundle wrapped in linen. He has come to collect the things he kept hidden while he was an outlaw.
+"Mother asked what I'd like to bring home," he says. "I said I hadn't got anything."
+He opens the bundle. There are three years' worth of little wooden animals inside, all carved to stand on the narrow ledge above her door. He puts the first one in your hand. "Mind the antlers."
+  * Help him carry them home
+    then: You carry them through the village in your arms, elks and foxes and one that Rannulf says is a hedgehog. His mother puts them up on the ledge one by one, and says good evening to each of them. When she gets to the last one, she stops.
+      It's a sheep. There is no doubt at all that it's a sheep. She laughs until she has to sit down on the doorstep.
+      -> effects: people: [id: rannulf, bond: 6], flags: [ho_d_good_q_mother_done]
+  * Ask which one he made first
+    then: He finds it right at the bottom. It's hardly an animal, only a lump with four cuts in it. "That was the first night," he says. "It was going to be a wolf. I made it into a dog instead. I thought that would be better company."
+      He puts that one in his own pocket. Then he changes his mind, and puts it in yours.
+      -> effects: people: [id: rannulf, bond: 7], flags: [ho_d_good_q_mother_done]
+
+======================================================================
+SCENE ho_d_bad_q_fire: No Charcoal
+label: There is a line of people outside Brenna's hut, k: talk, at: forest, who: brenna, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_q_fire], not_flags: [ho_d_bad_q_fire_done], min_age: 18, after: ho_q_fire: 5, start: a
+People: id: brenna, name: Brenna Charcoal, gender: woman, age: 33, role: Burns charcoal in the forest
+
+[step a] pic: p5_2, day: True
+Brenna has a line of people waiting outside her hut. One has a broken axe. Another has brought a ploughshare in two pieces. The smith sent them up to see why his charcoal never came.
+"Tell them about the two sacks," says Brenna. She keeps her shovel moving. "I'll see to the next lot."
+A small grey nose pokes out of the earth. Brenna bends down to it. "You can go back to sleep. You didn't lose those sacks."
+  * Tell them, and take the shovel out of her hands   (mark: 1, th: home)
+    then: You tell them. The man with the axe says a word that you have never heard before. Then you dig. You dig a new pit, and stack wood, and carry turf, and by evening you have a back like an old gate and hardly any eyebrows. The people in the line have stopped grumbling. Two of them have started to carry.
+      "It has to burn for nine days," says Brenna. "Somebody must sit up with it." She moves over on the log. The little one has already gone to sleep on your foot.
+      -> effects: hp: -1, log: You told the truth about the smith's charcoal, and dug a new pit for Brenna., people: [id: brenna, bond: 13], flags: [ho_d_bad_q_fire_done], drop: [ho_bad_q_fire], qend: ho_q_fire_done, xp: 15
+  * Tell them that the little dragon burned it   (mark: -2, th: word)
+    then: It's easy to say. All the faces turn to the small grey nose. It sneezes. "It ought to be driven off," says the one with the ploughshare. "Before it gets any bigger."
+      Brenna puts down the shovel. She goes and stands in front of her charcoal pile, black from head to foot, with her arms out. She isn't looking at them. She is looking at you. "They believe you," says Brenna. "That's the sad thing about it."
+      -> effects: people: [id: brenna, bond: -9], flags: [ho_d_bad_q_fire_done]
+
+======================================================================
+SCENE ho_d_fire_home: A Scale to Slide On
+label: Brenna is on her way up the mountain with a pair of tongs, k: talk, at: forest, who: brenna, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_fire_home], not_flags: [ho_d_fire_home_done], min_age: 18, after: ho_q_fire: 7, start: a
+People: id: brenna, name: Brenna Charcoal, gender: woman, age: 33, role: Burns charcoal in the forest
+
+[step a] pic: p5_2, day: True
+Brenna is carrying the black scale back up the mountain with a pair of wooden tongs. "It's getting hotter," she says. "I think she wants it back."
+At the crack in the rock a small grey head comes out. Two enormous feet follow. The little one takes the scale, slides down the slope on it and crashes into your legs.
+From deep in the mountain comes a long, tired sigh. Brenna picks up the scale. "How many times have you had to do this today?"
+  * Carry the scale up, and sit down on it behind the little one
+    then: "Is that wise?" asks Brenna. It isn't. It's very, very fast. First you lose your hat, then your breath, and then the path. When you stop, there are far too big feet on top of you, and something rough and warm is licking your ear.
+      "How far did you get?" you hear from above. "To the stream!" you shout. Brenna comes down after you with long steps and takes the scale. "Move over," she says.
+      -> effects: people: [id: brenna, bond: 5], flags: [ho_d_fire_home_done]
+  * Say good evening down into the crack
+    then: You bend down and say it politely. It's quiet for a moment. Then there comes a breath out of the dark, as warm as new bread. It dries your cloak and curls your hair. "She likes you," says Brenna. "I only got a sneeze."
+      The little one lies down on the scale and puts its feet over its nose. Somebody big has decided that it's bedtime.
+      -> effects: people: [id: brenna, bond: 6], flags: [ho_d_fire_home_done]
+
+=== END OF FILE hearth-scenes-37.txt

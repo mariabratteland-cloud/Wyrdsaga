@@ -1,4 +1,11 @@
 WYRDSAGA: STORIES. The game code, file 11 of 11
+84: function lifeTie(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k),x=L.p.find(x=>x.f===id&&x.hk),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk);return[c&&(c.k===1?c.a===id?'in love with '+first(c.b):'':(c.k===3?'married to ':'together with ')+first(mateOf(c,id))),x&&'expecting a child',K.length&&(K[0].f===id?'mother of ':'father of ')+K.map(k=>k.name).join(', ').replace(/, ([^,]*)$/,' and $1')].filter(Boolean).join(', ')}
+85: const lifeHint=id=>lifeTalk(id,1)?'Has something to tell you':'';
+86: /* scenes and talks that lead to a love story with somebody who belongs with another */
+87: const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[s],r=new Set();for(const o of O)if(o&&o.effects){for(const f of o.effects.flags||[]){const y=/^ho_with_(\w+)$/.exec(f)||/^ho_(\w+)_love$/.exec(f);if(y)r.add(y[1])}if(o.effects.intimacy)r.add(o.effects.intimacy)}COURT.set(s,[...r])}return COURT.get(s)},heldIn=s=>courtsOf(s).find(id=>HP.town.talks[id]&&held(id));
+88: 
+
+##### pregfolk.js
 1: /* ---- the hero's own pregnancy told for each folk (Mawk 28.12). Texts: pregfolk_src.py -> pregfolk.json.
 2:    Dreams in month 3 and 8, a kick in month 5, less room in month 7, a birth, and the first days with the child. ---- */
 3: const PF=@@PREGFOLKDATA@@;let PASSING=false;

@@ -37,7 +37,7 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 3: const MORE=@@MOREDATA@@,RE=@@REACTDATA@@;
 4: /* every scene gets its extra choices. An extra one copies the consequences of an old one, with its own words. _i = which old one it follows */
 5: function addMore(s){const X=MORE[s.id]||[];if(s.talk)return s;const steps={};for(const k in s.steps){const st=s.steps[k];steps[k]={...st,choices:st.choices.map((c,i)=>({...c,_i:i}))};
-6:   for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,win:{...w,mood:undefined,text:x.x,effects:{...(x.o||w.effects),...x.e,flags:[...((x.o||w.effects).flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
+6:   for(const x of X)if(x.k===k){const w=st.choices[x.a].win;steps[k].choices.push({t:x.t,k:x.i,tone:x.tone,req:x.req,_i:x.a,mark:x.mark,th:x.th,win:{...w,mood:undefined,text:x.x,effects:{...(x.o||w.effects),...x.e,flags:[...((x.o||w.effects).flags||[]),...(x.e&&x.e.flags||[]),...(x.mem?[x.mem]:[])]}}})}}
 7:  return{...s,steps}}
 8: /* what kind of person you are: counted from the choices you make */
 9: const TONE={kind:['kind','You have a warm heart, and people can feel it','WIS'],funny:['merry','You make people laugh','CHA'],honest:['honest','You say it as it is, and people trust your word','PER'],bold:['brave','You do not step back for anybody','STR'],sly:['clever','You always find another way in','DEX']};
@@ -60,6 +60,17 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 26:    if(I.length){const i=I[Math.floor(Math.random()*I.length)],e=L[i][1];W.glSeen.push(key(i));g[at]={t:L[i][0],tr,e};if(e.food)W.food+=e.food;if(e.silver)H.silver+=e.silver;if(e.hp)H.hp=Math.min(maxhp(),H.hp+e.hp);saveW()}}}
 27:  const x=g[at];return x?`<p class="gl">${esc(x.t)}${Object.keys(x.e).map(k=>` <b>+${x.e[k]} ${{food:'food',silver:'silver',hp:'health'}[k]}</b>`).join('')}</p>`:''}
 28: 
+
+##### deeds.js
+1: /* How the hero treats people adds up through the whole story (Mawk 29.12): every choice with a mark (-2 to 2) is counted, never the dice. The player never sees the number, only what comes of it.
+2:    th = people, word or home. Data: deeds_src.py. W.deeds = {n: choices with a mark, s: sum, people, word, home} */
+3: const deeds=()=>W.deeds||(W.deeds={n:0,s:0,people:0,word:0,home:0});
+4: function weigh(c){if(!W||c.mark==null)return;const d=deeds();d.n++;d.s+=c.mark;if(c.th)d[c.th]+=c.mark}
+5: /* a tempting choice must not always stand last: it gets a fixed place among the others */
+6: function mixBad(s){const steps={};for(const k in s.steps){const st=s.steps[k],C=st.choices||[],B=C.filter(c=>c.bad);if(!B.length){steps[k]=st;continue}const L=C.filter(c=>!c.bad);for(const c of B){const h=[...s.id+c.t].reduce((a,x)=>(a*31+x.charCodeAt(0))%9973,7);L.splice(h%L.length,0,c)}steps[k]={...st,choices:L}}return{...s,steps}}
+7: /* Mimir's well also shows what people will think of it */
+8: const deedHint=c=>!c.mark?'':c.mark>0?'people will remember it well':'it will cost you later';
+9: 
 
 ##### preg.js
 1: /* ---- pregnancy: the same rules as the real game (Mawk). Only a woman can carry a child, and only a man can father it.
@@ -124,8 +135,5 @@ WYRDSAGA: STORIES. The game code, file 6 of 11
 60: const babyNames=girl=>{const busy=used(),free=n=>!busy.has(n)&&n!==called(),L=(girl?NG:NB).filter(free);if(L.length>5)return L;const k=girl?'woman':'man',M=[...new Set([...L,...RU.nm.all[k].filter(free)])];/* in the end a name may be given again, but never twice in the same family */if(M.length>5)return M;const near=new Set([...Object.keys(HP.town.talks).map(first),...(W.kids||[]).map(x=>x.name),called()]);return[...M,...RU.nm.all[k].filter(n=>!near.has(n)&&!M.includes(n))]};
 61: /* what happens this morning? At most one thing a day */
 62: function news(){cleanPreg();const a=JSON.stringify(pregs()),sc=news0();if(!sc||sc.id.startsWith('ho_'))return sc;const b=W.preg;W.preg=JSON.parse(a);return{...sc,ev:1,now:()=>{W.preg=b;if(sc.now)sc.now()}}}
-63: function news0(){const tl=trueLove();if(tl)return tl;for(const x of pregs()){const me=carrier(x),id=x.by,m=mon(x),sp=id===W.spouse,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},au=person('bergny'),od=person('oddveig'),s=x.s||(x.s={}),B=BLOOD[H.folk],once=k=>!s[k]&&(s[k]=W.day),know=()=>{x.know=W.day},kn={flags:['ho_exp']};
-64:  if(sp&&x.told&&!flags.has('ho_child_done')){flags.add('ho_expecting');flags.add('ho_want_child')}
-65:  /* the hero's own blood needs no dice */
 
 === END OF FILE code-6.txt

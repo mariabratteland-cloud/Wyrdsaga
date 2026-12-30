@@ -225,7 +225,7 @@ WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk an
 1:
   text: "The Jarl asks after you," says Frida. "The crow. He calls when he sees somebody with your walk, and then he is disappointed." She holds out a silver button. "This is for you. I am supposed to say that it is not a gift. It is WAGES."
   once: 1
-  needs: after: ho_q_shuttle: 4, flags: [ho_q_shuttle_done]
+  needs: after: ho_q_shuttle: 4, flags: [ho_q_shuttle_done], not_flags: [ho_bad_q_shuttle]
 
 --- extra_greet / jorunn
 1:
@@ -237,25 +237,25 @@ WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk an
 1:
   text: Eyvind puts a pot of honey in your hands. It is almost white. "It has turned out quite different this year," he says. "I tell them everything now. Yesterday I told them about a pair of trousers." He goes red. "They thought that I ought to come to the hall some evening. I am thinking about it. They are thinking about it too."
   once: 1
-  needs: after: ho_q_swarm: 4, flags: [ho_q_swarm_done]
+  needs: after: ho_q_swarm: 4, flags: [ho_q_swarm_done], not_flags: [ho_bad_q_swarm]
 
 --- extra_greet / sigrun
 1:
   text: Sigrun is wearing the red cloak. "Eleven years I have sailed with bad luck on board," she says, "and it was only somebody who wanted me to put on something warm." She pulls it closer. "We made it home from the islands in three days. It has never been done in less than five. The wind smelled of soup."
   once: 1
-  needs: after: ho_q_cargo: 4, flags: [ho_q_cargo_done]
+  needs: after: ho_q_cargo: 4, flags: [ho_q_cargo_done], not_flags: [ho_bad_q_cargo]
 
 --- extra_greet / thyra
 1:
   text: "The boy lost nine times in a row last night," says Thyra proudly. "NINE! And he did not cry until the eighth." She is turning the ring on her finger. "He asked if he could call me something other than Thyra. I said that he could try. He is still trying. It gets stuck."
   once: 1
-  needs: after: ho_q_dice: 4, flags: [ho_q_dice_done]
+  needs: after: ho_q_dice: 4, flags: [ho_q_dice_done], not_flags: [ho_bad_q_dice]
 
 --- extra_greet / arnkel
 1:
   text: "It moved the gate again," says Arnkel. "Father did. The scarecrow. I came out this morning, and it was standing two steps further to the left." He sighs. "And it is much BETTER there. That is the worst thing about it." A pine cone falls out of the sky and lands in his hand. He looks at it. "Huh," says Arnkel. "I caught one."
   once: 1
-  needs: after: ho_q_scare: 4, flags: [ho_q_scare_done]
+  needs: after: ho_q_scare: 4, flags: [ho_q_scare_done], not_flags: [ho_bad_q_scare]
 
 --- extra_greet / eilif
 1:
@@ -267,13 +267,13 @@ WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk an
 1:
   text: "The gods have given me an office," says Omund. He has got a silver brooch on the outermost of his coats. "I am to tell Thorolf who needs what. In the daytime. On my feet." He leans closer. "I find it a little dull, between you and me. So I still go through the window. But now I leave the door open afterwards."
   once: 1
-  needs: after: ho_q_silver: 4, flags: [ho_q_silver_done]
+  needs: after: ho_q_silver: 4, flags: [ho_q_silver_done], not_flags: [ho_bad_q_silver]
 
 --- extra_greet / rannulf
 1:
   text: Rannulf has put on weight. He is wearing a new shirt, and his hair has been cut round a bowl. "She has got three years of suppers to catch up on," he says. "She says that we take them one at a time. Yesterday we had four." He looks up at the edge of the forest, and then down at the village. "I sleep indoors now," says Rannulf. "On the side nearest to the door. But indoors."
   once: 1
-  needs: after: ho_q_mother: 4, flags: [ho_q_mother_done]
+  needs: after: ho_q_mother: 4, flags: [ho_q_mother_done], not_flags: [ho_bad_q_mother]
 
 --- extra_greet / brenna
 1:
@@ -365,30 +365,5 @@ lose:
   1: "Nobody saw it," says Vigdis at once. "I did not see it either. What are we talking about?"
   2: Vigdis takes you by the arm and begins to talk loudly about the weather until people look away.
   3: "Once I dyed a bride green," says Vigdis. "All of her. So do not come and tell me about bad days."
-
---- who / aslak
-stats: [CHA; HIS]
-good: a silver tongue who knows the old songs
-yes: "Will it be dangerous?" asks Aslak. "Perhaps," you say. "Will it be a song?" "Perhaps." He throws the thing he was selling to a surprised man, straightens his green coat and offers you his arm. "Tell me on the way. Leave out the boring parts. No, take them with you. I can make them better."
-bye: "I have nine verses," says Aslak happily. "In the fourth one you are taller." He bows deeply, steps into a puddle, and leaves as if it had been a part of the bow.
-road:
-  1: Aslak is humming. Every now and then he looks at you and changes a word.
-  2: "What rhymes with your name?" asks Aslak. You tell him. "That is what I was afraid of," he says.
-  3: "I walk in front, so that they will think that I am the brave one," says Aslak. A hen comes out of the grass. Now he is walking behind you.
-kinds:
-  old: Aslak has become silent. It is a rare thing. "There is a song about this place," he whispers. "I have always sung the ending wrong. On purpose. The right one is not nice."
-  danger: "In the song I am standing further in front," says Aslak from behind your back. But he does not run. You notice that.
-  people: Aslak smiles at everybody in the room. In the time it takes, he has found out who is angry, who is in love and who is going to pay.
-  water: "Skalds float," says Aslak. "It is all the hot air." He takes a very good hold of something that is fastened to land.
-  work: Aslak works for a quarter of an hour. Then he sits down and sings, so that the others can keep the beat. The strange thing is that they work faster.
-  kin: Aslak opens his mouth, looks at your face, and closes it again. "This one I will not sing about," he says quietly. "Not if you do not ask me." He goes a little way off.
-win:
-  1: "Hold that!" shouts Aslak. "Do not move! How did you hold your arm?" He is trying to learn it by heart.
-  2: Aslak takes off his cap to you, and for once there is no joke in it.
-  3: "I do not even have to lie about that one," says Aslak. He sounds almost disappointed.
-lose:
-  1: "In the song you will do it on purpose," says Aslak, and gives you his hand.
-  2: Aslak laughs, sees that it hurt, and stops in the middle. "Sorry," he says, and he looks as if he means it. "Lean on me."
-  3: "The best songs have a part where everything goes wrong," says Aslak. "Now we have that part."
 
 === END OF FILE hearth-people-26.txt

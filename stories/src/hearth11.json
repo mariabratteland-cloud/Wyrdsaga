@@ -1,0 +1,2424 @@
+{
+ "pack": "hearth11",
+ "scenes": [
+  {
+   "id": "ho_d_bad_q_shuttle",
+   "title": "A Bare Finger",
+   "label": "Jorunn and a woman at the well are looking at you",
+   "k": "talk",
+   "at": "well",
+   "who": "jorunn",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_shuttle"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_shuttle_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_shuttle": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "jorunn",
+     "name": "Jorunn Quickloom",
+     "gender": "woman",
+     "age": 31,
+     "being": "human",
+     "role": "Weaver",
+     "pic": "a1_3"
+    },
+    {
+     "id": "frida",
+     "name": "Frida Foxglove",
+     "gender": "woman",
+     "age": 22,
+     "being": "huldrekall-born",
+     "role": "Sells mushrooms, and most of them are safe",
+     "pv": [
+      "av",
+      "hk_wa"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Jorunn is winding blue wool round a woman's hands. Every few turns the woman stops to feel the bare place on her finger.\n\n\"She lent me her wedding ring to measure the width of a band,\" Jorunn tells you. \"The crow took it off my knee. Now she won't let me pay for it.\"\n\nShe bites through the wool and looks up at you. \"Frida says you saw the ring in the tree. Can you tell us where it went?\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Tell them the truth, and pay for it",
+       "k": "talk",
+       "win": {
+        "text": "You tell them. You tell all of it, and it isn't pleasant to hear yourself say it. The woman listens, with her bare finger in her other hand.\n\n\"Then you know where it is,\" she says. You do. It costs you five pieces of silver and most of the day to get hold of it, but before supper the ring is back on her finger. She doesn't thank you. Jorunn does. She gives you a bit of blue wool. \"For the next time you feel like leaving something out,\" she says. \"Tie it round your tongue.\"",
+        "effects": {
+         "silver": -5,
+         "log": "You told the truth about the ring in the crow's nest, and got it back for the woman who had lost it.",
+         "people": [
+          {
+           "id": "jorunn",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_shuttle_done"
+         ],
+         "drop": [
+          "ho_bad_q_shuttle"
+         ],
+         "qend": "ho_q_shuttle_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that you only saw the shuttle",
+       "k": "talk",
+       "win": {
+        "text": "\"I only saw the shuttle,\" you say. The woman nods, and looks down into the well. On its roof sits the Jarl of the Birches with his head on one side. \"Only the shuttle,\" he says, in your voice. He is enjoying it. \"Only the shuttle. Only the shuttle.\"\n\nJorunn has stopped winding. She looks at the crow, and then at you. \"That's odd,\" she says. \"He never says anything that he hasn't heard.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "jorunn",
+           "bond": -4
+          },
+          {
+           "id": "frida",
+           "bond": -3
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_shuttle_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_shuttle",
+   "title": "What Things Are For",
+   "label": "Frida is standing in front of a row of shining things",
+   "k": "talk",
+   "at": "forest",
+   "who": "frida",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_shuttle"
+    ],
+    "not_flags": [
+     "ho_d_good_q_shuttle_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_shuttle": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "frida",
+     "name": "Frida Foxglove",
+     "gender": "woman",
+     "age": 22,
+     "being": "huldrekall-born",
+     "role": "Sells mushrooms, and most of them are safe",
+     "pv": [
+      "av",
+      "hk_wa"
+     ]
+    },
+    {
+     "id": "jorunn",
+     "name": "Jorunn Quickloom",
+     "gender": "woman",
+     "age": 31,
+     "being": "human",
+     "role": "Weaver",
+     "pic": "a1_3"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Frida catches your sleeve just before you step on a row of bright things in the moss. Each one lies on a scrap of bark. The Jarl is sitting at the far end beside a very small heap of mushrooms.\n\n\"Ever since you explained about Jorunn, you can get your things back if you tell him what they're for,\" says Frida. \"I've been here all morning.\"\n\nShe takes a breath. \"I need the buckle because if I let go of my skirt, you'll see why.\"",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Tell the Jarl what you need most yourself",
+       "k": "talk",
+       "win": {
+        "text": "You kneel down in the moss and think about it. \"Somebody to say good day to,\" you say. The Jarl walks along his row. He walks past the buckle and the spoon, and stops in front of you. Then he hops up on your shoulder, and there he stays.\n\n\"That isn't FAIR,\" says Frida. \"I've been here since BREAKFAST.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "frida",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_shuttle_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Speak for Frida, very formally",
+       "k": "talk",
+       "win": {
+        "text": "\"My lord,\" you say, \"without that buckle there will be a tail in the village, and people will ask where it came from.\" The Jarl looks at Frida's skirt. Something red is swinging behind it.\n\nHe lays the buckle in her hand. Then he turns round, and puts one wing over his eyes. He is a jarl, after all.",
+        "effects": {
+         "people": [
+          {
+           "id": "frida",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_shuttle_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_swarm",
+   "title": "Far Too Much Company",
+   "label": "Somebody is hiding behind a beehive",
+   "k": "talk",
+   "at": "pasture",
+   "who": "eyvind",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_swarm"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_swarm_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_swarm": 5
+    },
+    "warm": 1
+   },
+   "cast": [
+    {
+     "id": "eyvind",
+     "name": "Eyvind Honeyhand",
+     "gender": "man",
+     "age": 38,
+     "being": "human",
+     "role": "Beekeeper",
+     "pv": [
+      "av",
+      "hum_mb"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "You find Eyvind eating cold porridge behind a hive. A bee is dragging a lump of it off his spoon.\n\n\"They come in pairs now,\" he says. \"One to keep me company and one to tell the first one what a sad winter I've had. Yesterday I stood outside my own house until they went home.\"\n\nA voice calls his name from the path. Eyvind ducks. \"Will you go and tell them I can ask for a visit myself?\"",
+     "pic": "p1_4",
+     "day": true,
+     "choices": [
+      {
+       "t": "Go and tell them, and say that you should have kept quiet",
+       "k": "talk",
+       "win": {
+        "text": "Two neighbours are standing on the path with a cake and very sad faces. You tell them that it was never yours to tell, and that Eyvind will ask when he wants company. They look at the cake. \"We only meant it kindly,\" says one of them. \"I know,\" you say. \"That's why he can't get away from it.\"\n\nWhen you come back, there are two bowls on top of the hive. \"Now I'M asking,\" says Eyvind. \"Porridge?\" The bee gets there first.",
+        "effects": {
+         "log": "You sent the kind neighbours home, and Eyvind asked you in himself.",
+         "people": [
+          {
+           "id": "eyvind",
+           "bond": 11
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_swarm_done"
+         ],
+         "drop": [
+          "ho_bad_q_swarm"
+         ],
+         "qend": "ho_q_swarm_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that a little company never hurt anybody",
+       "k": "talk",
+       "win": {
+        "text": "\"It's a LOT of company,\" says Eyvind. He crawls on behind the next hive with the bowl in one hand. Three neighbours come round the corner with a honey cake and a song about loneliness. It has nine verses. You slip away during the second one.\n\nYou can hear them far down the path. They've found him. He is saying thank you, very politely, after every verse.",
+        "effects": {
+         "people": [
+          {
+           "id": "eyvind",
+           "bond": -4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_swarm_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_swarm",
+   "title": "The Bit about the Seal",
+   "label": "Eyvind has a full bucket and a plan",
+   "k": "talk",
+   "at": "well",
+   "who": "eyvind",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_swarm"
+    ],
+    "not_flags": [
+     "ho_d_good_q_swarm_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_swarm": 7
+    },
+    "warm": 1
+   },
+   "cast": [
+    {
+     "id": "eyvind",
+     "name": "Eyvind Honeyhand",
+     "gender": "man",
+     "age": 38,
+     "being": "human",
+     "role": "Beekeeper",
+     "pv": [
+      "av",
+      "hum_mb"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "\"Don't say a word,\" says Eyvind. \"I'm going to try what you did in the hall. You went first.\"\n\nHe walks up to a neighbour at the well. \"I like it when you sing while you draw water. I've been coming down here with a full bucket just to hear you.\"\n\nThe neighbour peers into his bucket. \"So you have. Do you know the bit about the seal?\"\n\nEyvind takes the low part. A dozen bees come out of his collar to help.",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Sing the high part",
+       "k": "talk",
+       "win": {
+        "text": "It's a song about a seal who wants to be a fisherman. You don't know it, and that turns out not to matter. By the third verse there are six people round the well, and nobody is drawing any water.\n\n\"Same time tomorrow?\" asks the neighbour. Eyvind looks down into his full bucket. \"I'll have to pour this out first,\" he says.",
+        "effects": {
+         "people": [
+          {
+           "id": "eyvind",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_swarm_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Leave them to it, and carry his bucket home",
+       "k": "do",
+       "win": {
+        "text": "You take the bucket. He doesn't notice. When you put it down by his door, you see that the table is laid for two, as it always is. But he has moved one of the cups. It stands where one can see the path from it.\n\nYou can hear them singing all the way up here. It's the bit about the seal again.",
+        "effects": {
+         "people": [
+          {
+           "id": "eyvind",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_swarm_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_cargo",
+   "title": "The Third Harbour",
+   "label": "Sigrun has a story that she wants you to tell",
+   "k": "talk",
+   "at": "harbour",
+   "who": "sigrun",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_cargo"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_cargo_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_cargo": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "sigrun",
+     "name": "Sigrun Redsail",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Captain of the Red Hen",
+     "pv": [
+      "foe",
+      "f4_3"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "A stranger on the quay calls out to Sigrun. He wants to know whether the little shoes still walk up and down the deck looking for their mother.\n\n\"That's the third harbour I've heard that in,\" she tells you. \"I asked one person to come aboard with me. I remember which one.\"\n\nShe leads you to a ship about to sail. The men are begging for the story. Sigrun puts you in front of them. \"Start with how many people I invited.\"",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Say it: she invited one, and that was you",
+       "k": "talk",
+       "win": {
+        "text": "\"One,\" you say. \"She asked one person to come with her. It was me, and I brought the others.\" It isn't the story they were waiting for. You tell them the rest as well: that there was no ghost in the barrel, only a mother who wanted her daughter to be warm. One of the men takes off his hat.\n\n\"That's how it goes,\" says Sigrun. \"Tell it like that in the next harbour.\" She stands there for a while. Then she kicks an empty barrel over to you, so that you have something to sit on.",
+        "effects": {
+         "log": "You told the true story of Sigrun's barrel, and your own part in it.",
+         "people": [
+          {
+           "id": "sigrun",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_cargo_done"
+         ],
+         "drop": [
+          "ho_bad_q_cargo"
+         ],
+         "qend": "ho_q_cargo_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Tell them about the shoes that walk. They are waiting for it",
+       "k": "talk",
+       "win": {
+        "text": "You tell it well. The shoes walk, the barrel howls, and at the end you grab the nearest man by the leg. They roar with laughter. Somebody throws you two pieces of silver.\n\nWhen you look round, there is nobody beside you. Far away on the quay a red cloak is walking off. It doesn't turn round. \"AGAIN!\" shout the men.",
+        "effects": {
+         "silver": 2,
+         "people": [
+          {
+           "id": "sigrun",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_cargo_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_cargo",
+   "title": "The Left Shoe",
+   "label": "Sigrun is waving you aboard with a needle in her hand",
+   "k": "talk",
+   "at": "harbour",
+   "who": "sigrun",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_cargo"
+    ],
+    "not_flags": [
+     "ho_d_good_q_cargo_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_cargo": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "sigrun",
+     "name": "Sigrun Redsail",
+     "gender": "woman",
+     "age": 36,
+     "being": "human",
+     "role": "Captain of the Red Hen",
+     "pv": [
+      "foe",
+      "f4_3"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Sigrun waves you aboard. She's sitting on the very spot where you offered to open the barrel for her, mending the hole in the left shoe. The stitches go every which way.\n\n\"I can mend a sail in a gale,\" she says. \"Try getting a hand inside that.\"\n\nYou hold the shoe open with two fingers. Under the worn leather you find a tiny red hen, scratched there long ago. Sigrun counts the toes twice. Then she takes down the other shoe.",
+     "pic": "p4_3",
+     "day": true,
+     "choices": [
+      {
+       "t": "Ask her to tell you about the first red hen",
+       "k": "talk",
+       "win": {
+        "text": "\"It was on her sail,\" says Sigrun. \"She painted it herself. Everybody said that it looked like a boot.\" She tells you about the ship, and about a song against bad weather, and about a soup that one could stand a spoon in.\n\nThe lamp burns down. When you go ashore, both shoes are hanging from the mast again, mended. One can see the stitches from the quay.",
+        "effects": {
+         "people": [
+          {
+           "id": "sigrun",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_cargo_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Show her how you would have sewn it",
+       "k": "do",
+       "win": {
+        "text": "You show her. It doesn't go any better. Now there are two kinds of terrible stitches in the left shoe, and a sailmaker who is walking past has to hold on to the rail.\n\n\"Let me,\" he says, and puts out his hand. \"Don't you DARE,\" says Sigrun. She hangs the shoe back on the mast. \"It's exactly as it should be.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "sigrun",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_cargo_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_eye",
+   "title": "Half a Field",
+   "label": "Arnkel is counting little heaps of grain",
+   "k": "talk",
+   "at": "pasture",
+   "who": "arnkel",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_eye"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_eye_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_eye": 5
+    },
+    "warm": 1
+   },
+   "cast": [
+    {
+     "id": "arnkel",
+     "name": "Arnkel Hayseed",
+     "gender": "man",
+     "age": 30,
+     "being": "human",
+     "role": "The unluckiest farmer in the bay",
+     "pv": [
+      "av",
+      "hum_ma"
+     ]
+    },
+    {
+     "id": "kolbein",
+     "name": "Kolbein One-Eye",
+     "gender": "man",
+     "age": 63,
+     "being": "human",
+     "role": "Old steersman",
+     "pv": [
+      "foe",
+      "f4_4"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Arnkel has laid out the grain he has left in little heaps along the wall. You walk beside him as he points to the strip of ground each heap will sow. The heaps run out well before the wall does.\n\n\"Kolbein brought me the corn he could spare,\" he says. \"Fluffy brought me a worm. It was a good one.\"\n\nHe draws a line across the bare earth with his heel. \"How much of this side can you find seed for?\"",
+     "pic": "p1_4",
+     "day": true,
+     "choices": [
+      {
+       "t": "Buy him seed for the whole strip",
+       "k": "do",
+       "win": {
+        "text": "\"All of it,\" you say. You carry sacks up from the harbour until your back feels like a plank. Arnkel lets the first handful run through his fingers. \"That's better than what I HAD,\" he says. He sounds almost offended.\n\nYou sow until it gets dark. Behind you comes Fluffy, very slowly. Not one hen in the whole of Alder Bay dares to go past her. She looks down at the grain. She looks at you. She steps over it.",
+        "effects": {
+         "silver": -6,
+         "log": "You bought new seed for Arnkel, and Fluffy kept the other hens away from it.",
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": 11
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_eye_done"
+         ],
+         "drop": [
+          "ho_bad_q_eye"
+         ],
+         "qend": "ho_q_eye_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Say that a smaller field is less work, too",
+       "k": "talk",
+       "win": {
+        "text": "\"That's true,\" says Arnkel. He really thinks about it. That's the worst thing about Arnkel. \"I can sit on the wall, then. And look at it.\"\n\nHe sits down and looks at the bare earth. A pine cone falls out of the sky and hits him on the head. \"I think I'll keep fewer sheep this winter,\" he says after a while. \"They eat as well.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": -4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_eye_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "home"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_eye",
+   "title": "The Part He Used to Leave Out",
+   "label": "Kolbein is telling the story of his eye again",
+   "k": "talk",
+   "at": "hall",
+   "who": "kolbein",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_eye"
+    ],
+    "not_flags": [
+     "ho_d_good_q_eye_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_eye": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "kolbein",
+     "name": "Kolbein One-Eye",
+     "gender": "man",
+     "age": 63,
+     "being": "human",
+     "role": "Old steersman",
+     "pv": [
+      "foe",
+      "f4_4"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "You hear Kolbein telling the story of his eye. When he gets to the eggs he starts to say something about a monster. A black head rises slowly above the table.\n\n\"I took every last egg,\" he says. \"Then I laughed at her. That's the part I used to leave out.\"\n\nSomeone asks how big the hen was. Kolbein looks down at Fluffy. She stretches up on her toes. He holds his hand a little higher still.",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Swear that she was exactly that big",
+       "k": "talk",
+       "win": {
+        "text": "\"I was there,\" you say. \"Bigger, if anything.\" Fluffy walks down the whole length of the table, slowly, so that everybody has time to see it. She stops in front of you and sits down in your bowl. When she gets up, there is a black egg in it.\n\n\"That's an HONOUR,\" whispers Kolbein. \"Don't eat it while she's looking.\"",
+        "effects": {
+         "food": 1,
+         "people": [
+          {
+           "id": "kolbein",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_eye_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Ask Fluffy to tell her side of it",
+       "k": "talk",
+       "win": {
+        "text": "It becomes quiet in the hall. Fluffy takes a deep breath. It's a long story, with a sad part in the middle, and nobody understands a word of it.\n\nWhen she has finished, Kolbein is the first to get up and clap. \"That's just how it was,\" he says, and wipes his eye. \"She tells it better.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "kolbein",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_eye_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_dice",
+   "title": "The Little Boat",
+   "label": "Thyra needs somebody with butter",
+   "k": "talk",
+   "at": "hall",
+   "who": "thyra",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_dice"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_dice_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_dice": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "thyra",
+     "name": "Thyra Loudlaugh",
+     "gender": "woman",
+     "age": 47,
+     "being": "human",
+     "role": "Plays dice, and wins",
+     "pic": "a2_2"
+    },
+    {
+     "id": "stig",
+     "name": "Stig",
+     "gender": "man",
+     "age": 22,
+     "being": "human",
+     "role": "A stranger who always wins",
+     "pic": "a9_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Thyra is trying to get her husband's ring off. Her knuckle has swollen, and you have to fetch her a little butter.\n\n\"Stig sailed without coming back,\" she says. \"I wanted to show him this.\"\n\nInside the ring somebody has scratched a crooked little boat. \"His father let him do it. I thought if he saw I'd worn it all these years, he might stay long enough to hear the rest.\"\n\nShe works the ring back over the sore knuckle.",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Row after Stig, and tell him that there was more",
+       "k": "do",
+       "win": {
+        "text": "Stig has got no further than the next bay. He is sitting on the pier with his new boots in his hands, waiting for wind. \"There was more,\" you say. \"She was going to tell you, and I cut her off.\" He looks at the blisters on your hands. Then he gets into the boat.\n\nThyra puts the ring in his palm before anybody has said good evening. His thumb finds the crooked little boat. \"It was meant to be a whale,\" says Stig. She laughs so loudly that the lamps swing. It's the first time in days.",
+        "effects": {
+         "hp": -1,
+         "log": "You rowed after Stig and brought him back to Thyra, so that he could hear the rest.",
+         "people": [
+          {
+           "id": "thyra",
+           "bond": 14
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_dice_done"
+         ],
+         "drop": [
+          "ho_bad_q_dice"
+         ],
+         "qend": "ho_q_dice_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Say that he would have left anyway",
+       "k": "talk",
+       "win": {
+        "text": "\"Maybe,\" says Thyra. She sits down at her table and throws the dice. Two sixes. She throws again. Two sixes. People get up from their benches and come closer. They're waiting for the laugh that can be heard all the way to the harbour.\n\nIt doesn't come. \"Somebody else can have a go,\" says Thyra.",
+        "effects": {
+         "people": [
+          {
+           "id": "thyra",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_dice_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_dice",
+   "title": "A Short Leg",
+   "label": "Thyra and Stig have lost something under a bench",
+   "k": "talk",
+   "at": "hall",
+   "who": "thyra",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_dice"
+    ],
+    "not_flags": [
+     "ho_d_good_q_dice_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_dice": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "thyra",
+     "name": "Thyra Loudlaugh",
+     "gender": "woman",
+     "age": 47,
+     "being": "human",
+     "role": "Plays dice, and wins",
+     "pic": "a2_2"
+    },
+    {
+     "id": "stig",
+     "name": "Stig",
+     "gender": "man",
+     "age": 22,
+     "being": "human",
+     "role": "A stranger who always wins",
+     "pic": "a9_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Thyra and Stig are on their hands and knees under the bench. You bend down to ask what they've lost.\n\n\"His father had a way of fixing a short leg,\" says Thyra. \"Stig says he used a bit of leather. I say he used whatever was nearest.\"\n\nStig pulls out a folded strip of leather and grins. Then he unfolds it. It has five little fingers.\n\n\"I wondered where my other glove went,\" he says. Thyra's laugh brings the cook running.",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Sit down, and see which of them is right",
+       "k": "do",
+       "win": {
+        "text": "You sit down. The bench tips. You, and it, and two cups of ale go over backwards. \"It was the leather,\" says Thyra from the floor. \"It WAS the leather,\" says Stig.\n\nThey have exactly the same laugh, although they aren't related at all. The cook says that when everybody has finished, there is a broom.",
+        "effects": {
+         "people": [
+          {
+           "id": "thyra",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_dice_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Fold up the little glove, and give it to Thyra",
+       "k": "do",
+       "win": {
+        "text": "She smooths it out on her knee. It's no bigger than a birch leaf. \"You had lost it,\" she says to Stig. \"You cried for two days. He told you that a fox had borrowed it.\" \"I left porridge out for that fox,\" says Stig. \"All winter.\"\n\n\"I know,\" says Thyra. \"Your father ate it.\" It takes a long time before either of them can say anything sensible again.",
+        "effects": {
+         "people": [
+          {
+           "id": "thyra",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_dice_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_poem",
+   "title": "The Ewe in the Front Row",
+   "label": "Bodvar is going to read a new poem",
+   "k": "talk",
+   "at": "hall",
+   "who": "bodvar",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_poem"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_poem_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_poem": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "bodvar",
+     "name": "Bodvar Bearshirt",
+     "gender": "man",
+     "age": 45,
+     "being": "human",
+     "role": "A berserker who makes woollen socks",
+     "pv": [
+      "foe",
+      "f2_1"
+     ]
+    },
+    {
+     "id": "aslak",
+     "name": "Aslak Fairweather",
+     "gender": "man",
+     "age": 29,
+     "being": "human",
+     "role": "A skald who makes songs for pay and calls out goods for sale on the quay.",
+     "wish": "Make a song that outlives the man who paid for it.",
+     "flaw": "Cannot resist a good line even when it hurts someone.",
+     "pic": "a2_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Aslak asks you to move along the bench. Bodvar has brought another poem, and he wants a face he knows in front of him.\n\nYou get up. From the door you see him settle a very old ewe in your place. He has made little woollen bags for her feet so she won't slip on the boards.\n\n\"She was there when I found the lamb,\" he tells Aslak. \"I know what she'll do if she's frightened.\"",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Stay by the door, and listen to every word",
+       "k": "do",
+       "win": {
+        "text": "It's about somebody who comes home. Halfway through, he loses his place. The bark shakes. It becomes quiet in that dangerous way, and somebody draws breath to laugh. \"Take your time,\" you say from the door. You say it as if there was all the time in the world.\n\nHe takes it. He reads it to the end. Afterwards the old ewe is led out past you in her woollen bags. She stops and eats a bit of your sleeve. \"She doesn't do that with just anybody,\" says Bodvar. He clears his throat. \"There's room on that bench for two.\"",
+        "effects": {
+         "log": "You stood by the door while Bodvar read, and he made room for you on the bench again.",
+         "people": [
+          {
+           "id": "bodvar",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_poem_done"
+         ],
+         "drop": [
+          "ho_bad_q_poem"
+         ],
+         "qend": "ho_q_poem_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Go home. You have been replaced by a sheep",
+       "k": "adv",
+       "win": {
+        "text": "You shut the door a bit harder than you had to. Through the wall you hear the deep voice begin, and stop, and begin again. Then somebody laughs, warmly, and then the whole hall does. It must have been a good line.\n\nYou stand out in the yard and wait for one more. When you come home, the soup has gone cold.",
+        "effects": {
+         "people": [
+          {
+           "id": "bodvar",
+           "bond": -4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_poem_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_poem",
+   "title": "Thirty Voices",
+   "label": "Bodvar wants you to stand up in the hall",
+   "k": "talk",
+   "at": "hall",
+   "who": "bodvar",
+   "time": [
+    "morning",
+    "midday",
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_poem"
+    ],
+    "not_flags": [
+     "ho_d_good_q_poem_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_poem": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "bodvar",
+     "name": "Bodvar Bearshirt",
+     "gender": "man",
+     "age": 45,
+     "being": "human",
+     "role": "A berserker who makes woollen socks",
+     "pv": [
+      "foe",
+      "f2_1"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Bodvar pulls you up in front of the whole hall. \"You helped me get through the first line,\" he says. \"Now say the last one. I want you to hear something.\"\n\nYou say the words about the lamb going to sleep. From the benches, a little behind you, come thirty voices saying them too. Bodvar has to sit down.\n\n\"How many pieces of bark did you give out?\" you ask him.\n\nHe shakes his head. \"They learned it by ear.\"",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Ask him for a new one",
+       "k": "talk",
+       "win": {
+        "text": "\"There is one about YOU,\" says Bodvar. He goes red right up to the ears of the bear. \"It isn't finished. I can't find anything that rhymes.\" Thirty people begin to help him. It takes the whole evening.\n\nThe best they can come up with is \"stew\". He writes it down with great care.",
+        "effects": {
+         "people": [
+          {
+           "id": "bodvar",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_poem_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Sit down beside him, and say nothing",
+       "k": "do",
+       "win": {
+        "text": "The bench bends under the two of you. He gets out his wool, and you hold the yarn. Behind you they have started again from the beginning, softly, because there is somebody by the door who hasn't heard it.\n\n\"It was so small,\" says Bodvar to himself. He nods at every line.",
+        "effects": {
+         "people": [
+          {
+           "id": "bodvar",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_poem_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_string",
+   "title": "Ten Small Fingers",
+   "label": "Somebody has been digging in the mound",
+   "k": "talk",
+   "at": "mound",
+   "who": "geir",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_string"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_string_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_string": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "geir",
+     "name": "Geir Gravespade",
+     "gender": "man",
+     "age": 42,
+     "being": "human",
+     "role": "Digs graves and talks to the ones in them",
+     "pv": [
+      "foe",
+      "f5_4"
+     ]
+    },
+    {
+     "id": "svala",
+     "name": "Svala Stringfinger",
+     "gender": "woman",
+     "age": 25,
+     "being": "fossegrim-born",
+     "role": "Plays the fiddle too fast",
+     "pv": [
+      "av",
+      "fos_wa"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Geir is on his knees, fitting pieces of turf back over a hole in the mound. Someone has dug down as far as the stones. A thin sound comes up between them every time he presses down.\n\n\"They knew just where to dig,\" he says. \"She still gives Svala her lesson. I can hear her counting. Then she sits up all night listening for spades.\"\n\nHe lifts a piece of turf. Under it you find the prints of ten small fingers pushing up.",
+     "pic": "p7_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Help him close the hole, and keep watch tonight",
+       "k": "do",
+       "win": {
+        "text": "Geir looks at you for a while. Then he hands you the other spade. You carry stones, and you lay the turf so that nobody can see where it has been. You take away everything that shows the way up here. When it gets dark, two men come along the path with a lantern.\n\nYou get up, quite slowly, with earth in your hair and the spade over your shoulder, and wish them good evening. They run so fast that they forget the lantern. Under the turf somebody plucks a string, twice. \"She says that you have a good voice for it,\" says Geir.",
+        "effects": {
+         "log": "You closed the harp player's grave again, and frightened away the ones who came to dig.",
+         "people": [
+          {
+           "id": "geir",
+           "bond": 11
+          },
+          {
+           "id": "svala",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_string_done"
+         ],
+         "drop": [
+          "ho_bad_q_string"
+         ],
+         "qend": "ho_q_string_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Say that it is only a grave",
+       "k": "talk",
+       "win": {
+        "text": "\"Yes,\" says Geir. \"Most of my friends live in one.\" He presses the turf down with both hands and leaves them lying there, as one does with somebody who can't sleep.\n\n\"You can go,\" he says. \"One, two, three, four,\" counts a thin voice under the ground. The whole way home you notice that you're walking in time with it.",
+        "effects": {
+         "people": [
+          {
+           "id": "geir",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_string_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_string",
+   "title": "He Says That He Can Keep Up",
+   "label": "Svala is running down the mound towards you",
+   "k": "talk",
+   "at": "mound",
+   "who": "svala",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_string"
+    ],
+    "not_flags": [
+     "ho_d_good_q_string_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_string": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "svala",
+     "name": "Svala Stringfinger",
+     "gender": "woman",
+     "age": 25,
+     "being": "fossegrim-born",
+     "role": "Plays the fiddle too fast",
+     "pv": [
+      "av",
+      "fos_wa"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Svala comes racing down the mound to fetch you. \"You asked who she was waiting for. Come and see what he can do!\"\n\nUp on the grass two pale feet are going so fast you can hardly see them. The man from the other grave has tucked his long coat into his belt. His partner plays faster and faster on the harp.\n\nSvala puts the fiddle under her chin. \"He says he can keep up with me.\" She grins. \"Hold my cloak.\"",
+     "pic": "p7_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Hold her cloak, and count for them",
+       "k": "talk",
+       "win": {
+        "text": "\"One, two, three, four!\" you call. Soon one can't see the feet at all. Then the harp gives up. She sits there with both hands on her knees and laughs without a sound. Svala goes on for four notes more.\n\n\"I WON!\" she pants. The man of mist bows to her, so deeply that his head falls off. He picks it up. He seems to be used to it.",
+        "effects": {
+         "people": [
+          {
+           "id": "svala",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_string_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Throw off your own cloak, too, and dance",
+       "k": "do",
+       "win": {
+        "text": "You last longer than you had thought. It still isn't very long. A cold hand catches you before you roll down the whole mound, and puts you back on your feet, and off you go again.\n\nIn the morning there is a ring in the grass, worn right down to the earth. Three pairs of feet have made it. Only one of them had shoes on.",
+        "effects": {
+         "people": [
+          {
+           "id": "svala",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_string_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_scare",
+   "title": "A Really Dreadful Stitch",
+   "label": "Arnkel is pulling at the scarecrow's sleeve",
+   "k": "talk",
+   "at": "pasture",
+   "who": "arnkel",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_scare"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_scare_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_scare": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "arnkel",
+     "name": "Arnkel Hayseed",
+     "gender": "man",
+     "age": 30,
+     "being": "human",
+     "role": "The unluckiest farmer in the bay",
+     "pv": [
+      "av",
+      "hum_ma"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "There is a neatly mended sleeve on the scarecrow. Arnkel keeps pulling it down over the straw wrist. Every time he turns away, it rolls itself up.\n\n\"That's a piece of my shirt,\" he tells you. \"The bit that's gone had a crooked blue seam. It was the first thing Father ever showed me how to sew. He wore it like that for years.\"\n\nHe hands you a needle threaded with blue wool. \"Can you make a really dreadful stitch?\"",
+     "pic": "p1_4",
+     "day": true,
+     "choices": [
+      {
+       "t": "Make the most dreadful stitch that you have in you",
+       "k": "do",
+       "win": {
+        "text": "You do your best. That is to say, your worst. The needle goes in where it should have come out, and you sew your own sleeve on to the scarecrow's. It takes a while before you notice. Arnkel has got the giggles. \"EXACTLY like that,\" he says. \"He sewed himself to a cow once.\"\n\nWhen you have been cut loose, the scarecrow lifts its arm. It turns its wrist, and looks at the crooked blue line for a long time. The sleeve stays down.",
+        "effects": {
+         "log": "You mended the scarecrow's sleeve as badly as you could, and that was the right way.",
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_scare_done"
+         ],
+         "drop": [
+          "ho_bad_q_scare"
+         ],
+         "qend": "ho_q_scare_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Say that a shirt is only a shirt",
+       "k": "talk",
+       "win": {
+        "text": "\"I suppose so,\" says Arnkel. He takes the needle back and puts it in his hat. He holds the sleeve down with one hand until you have gone past.\n\nWhen you look back from the gate, it has started to rain, on that one field and nowhere else. The scarecrow is standing with its back to you. You are quite sure that it was looking the other way before.",
+        "effects": {
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": -4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_scare_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_scare",
+   "title": "Two Sets of Footprints",
+   "label": "Arnkel is walking backwards across his field",
+   "k": "talk",
+   "at": "pasture",
+   "who": "arnkel",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_scare"
+    ],
+    "not_flags": [
+     "ho_d_good_q_scare_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_scare": 7
+    },
+    "warm": 1
+   },
+   "cast": [
+    {
+     "id": "arnkel",
+     "name": "Arnkel Hayseed",
+     "gender": "man",
+     "age": 30,
+     "being": "human",
+     "role": "The unluckiest farmer in the bay",
+     "pv": [
+      "av",
+      "hum_ma"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Arnkel is walking backwards across the field, waving you over. \"Look where my feet are going!\"\n\nHe tells you the scarecrow helped him lay out a new row of turnips last night. There are two sets of footprints in the soft earth. One is his. In the other, a few ends of straw stick out of every heel. For the length of the field the second set follows the first, even round a particularly crooked bend.\n\n\"He always went ahead to show me how,\" says Arnkel. \"Last night I chose where the row should go.\" He presses the first seed into the bend in the row.",
+     "pic": "p1_4",
+     "day": true,
+     "choices": [
+      {
+       "t": "Walk the crooked row with him",
+       "k": "do",
+       "win": {
+        "text": "You walk the whole length of the field, one step for him and one for you. In the crooked bend you both walk crooked. When you turn round, there are three sets of footprints behind you.\n\n\"Did you see anybody?\" asks Arnkel. You didn't. But there is a bit of straw in your hood.",
+        "effects": {
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_scare_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Ask what he will sow after that",
+       "k": "talk",
+       "win": {
+        "text": "\"Something that he never had,\" says Arnkel. He has clearly been thinking about it. \"Peas. He didn't trust peas.\" There is a dry little rustle from the pole. It might be the wind.\n\n\"I'm doing it ANYWAY, Father!\" shouts Arnkel. The scarecrow's hat comes off. After a while it is put back on again.",
+        "effects": {
+         "people": [
+          {
+           "id": "arnkel",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_scare_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_dream",
+   "title": "Will You Stay Here?",
+   "label": "Tuva has a handful of owl feathers",
+   "k": "talk",
+   "at": "mound",
+   "who": "tuva",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_dream"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_dream_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_dream": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "tuva",
+     "name": "Tuva Underhill",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "hidden",
+     "role": "Lives in the mound, and is curious",
+     "pv": [
+      "av",
+      "hid_wa"
+     ]
+    },
+    {
+     "id": "eilif",
+     "name": "Eilif Mosscloak",
+     "gender": "man",
+     "age": "ancient",
+     "being": "hidden",
+     "role": "Guards the door of the mound",
+     "pv": [
+      "av",
+      "hid_mb"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Tuva takes a handful of owl feathers out of her pocket. \"They told me the young owls would fly that night. I knew where to sit. I even knew which one would go first.\"\n\nShe had to stay at the gate instead. In the morning the nest was empty. Eilif went out and found her the feathers.\n\n\"Do they come back?\" she asks you. A soft cry comes from the trees. Tuva shuts her hand round the feathers. \"Will you stay here while I look?\"",
+     "pic": "p7_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Stay until she comes back, however long it takes",
+       "k": "do",
+       "win": {
+        "text": "\"However long?\" asks Tuva. \"However long,\" you say. She looks at you for a moment, and then she runs. The sun goes down. It starts to rain, of course it does. You stand where you said that you would stand. A mound has a terrible draught.\n\nIt's almost light when she comes back, with twigs in her hair and hardly any voice left. \"THREE,\" she whispers. \"One of them landed on my HEAD.\" Then she sees how blue you are. She takes off her cloak and hangs it round you.",
+        "effects": {
+         "hp": -1,
+         "log": "You kept a whole night's watch at the mound, so that Tuva could see the owls fly.",
+         "people": [
+          {
+           "id": "tuva",
+           "bond": 13
+          },
+          {
+           "id": "eilif",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_dream_done"
+         ],
+         "drop": [
+          "ho_bad_q_dream"
+         ],
+         "qend": "ho_q_dream_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say yes, and sit down somewhere dry instead",
+       "k": "do",
+       "win": {
+        "text": "There is a good spruce a bit further down. You can almost see the gate from there. You only shut your eyes for a moment.\n\nWhen you open them, Tuva is standing in front of you with a new feather in her hair. She isn't angry. You would have preferred that. \"They were there,\" she says. \"I ran back to fetch you, so that you could see them, too.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "tuva",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_dream_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_dream",
+   "title": "You Have to See Me Go",
+   "label": "Eilif is teaching somebody to keep watch",
+   "k": "talk",
+   "at": "mound",
+   "who": "eilif",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_dream"
+    ],
+    "not_flags": [
+     "ho_d_good_q_dream_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_dream": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "eilif",
+     "name": "Eilif Mosscloak",
+     "gender": "man",
+     "age": "ancient",
+     "being": "hidden",
+     "role": "Guards the door of the mound",
+     "pv": [
+      "av",
+      "hid_mb"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Eilif is teaching two of the hidden folk how to take over a watch. He asks you to stand beside him while they practise. The first one takes the spear. The second one says, \"You may go now.\"\n\nEilif waits.\n\n\"Have we forgotten something?\" the first one asks.\n\n\"Yes,\" says Eilif. \"You have to see me go. Otherwise I might still be here in six hundred years.\"\n\nHe walks down the hill, looking back every few steps. Each time, all three of you wave.",
+     "pic": "p7_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Wave until you cannot see him any more",
+       "k": "do",
+       "win": {
+        "text": "It takes a good while. He turns round every time, to make sure. At the bottom of the hill he lifts his arm, and holds it up for so long that you begin to think he has fallen asleep like that. Then he is gone behind the birches.\n\n\"Is it over now?\" asks the one with the spear. \"Not quite,\" you say. A mossy head comes out from behind the last birch to look.",
+        "effects": {
+         "people": [
+          {
+           "id": "eilif",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_dream_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Shout after him that all is quiet",
+       "k": "talk",
+       "win": {
+        "text": "\"ALL QUIET!\" you shout. Far down there he stops. He straightens his back, all six hundred years of it, and answers as loudly as he can: \"THEN GOOD NIGHT!\"\n\nIt can be heard all over Alder Bay. It's broad daylight. Two dogs begin to bark, and an old völva calls from the village that SOME people were asleep.",
+        "effects": {
+         "people": [
+          {
+           "id": "eilif",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_dream_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_silver",
+   "title": "Wet Wool",
+   "label": "Omund is washing wool at the well",
+   "k": "talk",
+   "at": "well",
+   "who": "omund",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_silver"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_silver_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_silver": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "omund",
+     "name": "Omund Hundred-Coats",
+     "gender": "man",
+     "age": 64,
+     "being": "human",
+     "role": "A beggar with the manners of a king",
+     "pic": "a6_3"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Omund is washing handfuls of grey wool at the well. He spreads them on the grass. There is enough to fill a bed.\n\n\"The roof is sound now,\" he tells you. \"The rain got in that first night while we waited for a cart. The smallest slept in the flour chest. We had to put the flour somewhere else.\"\n\nYou ask where he put it. Omund takes off his outer coat and turns out a pocket. A hard lump of dough drops into your hand, with a perfect copy of the seam down one side.",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Take the widow a sack of flour",
+       "k": "do",
+       "win": {
+        "text": "You carry it all the way out to the marsh yourself. A very small person opens the door and looks at you, and then at the sack. \"Are you rain or roof?\" she asks. You have to think about it. \"I was rain,\" you say. \"I'm trying to be flour.\"\n\nThat's good enough. You are let in. The smallest one climbs straight into the empty chest and pulls the lid down. \"One gets used to it,\" says Omund from the bench by the fire. He has kept a seat for you.",
+        "effects": {
+         "silver": -3,
+         "log": "You carried flour out to the widow by the marsh, and were let in.",
+         "people": [
+          {
+           "id": "omund",
+           "bond": 12
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_silver_done"
+         ],
+         "drop": [
+          "ho_bad_q_silver"
+         ],
+         "qend": "ho_q_silver_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Say that they have a roof now, at least",
+       "k": "talk",
+       "win": {
+        "text": "\"They have,\" says Omund. \"A splendid roof.\" He wrings out a handful of wool and puts it down beside the others. He is a man with a hundred coats and the manners of a king, and he has never before let you stand without offering you a seat.\n\n\"Mind the wool,\" he says when you go.",
+        "effects": {
+         "people": [
+          {
+           "id": "omund",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_silver_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "home"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_silver",
+   "title": "Something Sticky on the Stone",
+   "label": "Yngvi cannot get a bowl off the offering stone",
+   "k": "talk",
+   "at": "grove",
+   "who": "yngvi",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_silver"
+    ],
+    "not_flags": [
+     "ho_d_good_q_silver_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_silver": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "yngvi",
+     "name": "Yngvi Softvoice",
+     "gender": "man",
+     "age": 24,
+     "being": "valkyrie-born",
+     "role": "Helps Thorolf with the offerings",
+     "pv": [
+      "av",
+      "valk_ma"
+     ]
+    },
+    {
+     "id": "thorolf",
+     "name": "Thorolf Greycloak",
+     "gender": "man",
+     "age": 70,
+     "being": "human",
+     "role": "The goði. Leads the offerings to the gods in the grove.",
+     "wish": "Understand one single sign before he dies.",
+     "flaw": "Falls asleep during his own speeches.",
+     "pic": "a3_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Yngvi is trying to lift a silver bowl off the offering stone. Something sticky holds it down. He whispers that he hopes you haven't got anything urgent to ask the gods.\n\nYou take the other side. Up comes the bowl, full of fresh cheese. Underneath, stuck to the stone with honey, is a little wooden house with four faces in the doorway.\n\n\"The widow said she'd send us something when the roof was on,\" says Yngvi. He turns the house round. Four more faces are up on the roof.",
+     "pic": "p2_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Put the little house back on the stone",
+       "k": "do",
+       "win": {
+        "text": "\"It ought to stand here,\" you say. Yngvi looks worried. Then he puts it back, right in the middle, where the silver used to be.\n\nThorolf comes past, leans on his staff, and counts the faces. He looks around in the grass for a while. Then he lays a daisy in front of the little door. \"One should have something to offer,\" he says.",
+        "effects": {
+         "people": [
+          {
+           "id": "yngvi",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_silver_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Taste the cheese on behalf of the gods",
+       "k": "do",
+       "win": {
+        "text": "\"Is one allowed to do that?\" asks Yngvi. \"Somebody has to,\" you say. It's good. It's very good. You let him try it as well.\n\nHe turns his face up to the sky and listens for a long time, with his mouth full. \"I think they want us to finish it,\" says Yngvi.",
+        "effects": {
+         "food": 1,
+         "people": [
+          {
+           "id": "yngvi",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_silver_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_mother",
+   "title": "A Broken Staff",
+   "label": "Rannulf is sitting in the forest when he should be at work",
+   "k": "talk",
+   "at": "forest",
+   "who": "rannulf",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_mother"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_mother_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_mother": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "rannulf",
+     "name": "Rannulf Ashbow",
+     "gender": "man",
+     "age": 26,
+     "being": "human",
+     "role": "Was an outlaw, and shoots well",
+     "pv": [
+      "foe",
+      "f1_2"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Rannulf is shaving the bark off a new bow. Beside him lies a shepherd's staff, snapped in two.\n\n\"I had work for the winter,\" he tells you. \"The shepherd heard about me at the well. The very next day he came up here, broke the staff and told me he'd found somebody else.\"\n\nA curl of bark falls on your knee. \"Mother thinks I walk to work every morning. I leave before she gets up.\" He turns the bow over. \"I come here.\"",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Go to the shepherd, and tell him what you know",
+       "k": "talk",
+       "win": {
+        "text": "The shepherd is a stubborn man. You have to say it three times: one sheep, one hungry winter, three years in the forest, and all of it paid for. \"He gave the meat to his mother,\" you say. \"What did you do that winter?\" The shepherd looks at his boots.\n\nBefore evening he comes up to Rannulf himself, with a new staff in his hand. He doesn't say that he is sorry. He just holds it out. \"The lambs don't know what people say,\" he mumbles. Rannulf takes it. \"I'll be there at sunrise,\" he says. \"I'm always up.\"",
+        "effects": {
+         "log": "You spoke to the shepherd, and Rannulf got his work back.",
+         "people": [
+          {
+           "id": "rannulf",
+           "bond": 14
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_mother_done"
+         ],
+         "drop": [
+          "ho_bad_q_mother"
+         ],
+         "qend": "ho_q_mother_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Say that people will have forgotten it by spring",
+       "k": "talk",
+       "win": {
+        "text": "\"They haven't forgotten it in three years,\" says Rannulf. \"It wasn't even a BIG sheep.\" He goes on working. A curl of bark falls, and then another.\n\nHe holds the bow up and looks along it with one eye. It's a very good bow. It's the kind that one makes when one has begun to think about living in the forest again.",
+        "effects": {
+         "people": [
+          {
+           "id": "rannulf",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_mother_done"
+         ]
+        }
+       },
+       "mark": -1,
+       "th": "people"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_good_q_mother",
+   "title": "Three Years of Evenings",
+   "label": "Somebody is knocking inside a hollow tree",
+   "k": "talk",
+   "at": "forest",
+   "who": "rannulf",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_good_q_mother"
+    ],
+    "not_flags": [
+     "ho_d_good_q_mother_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_mother": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "rannulf",
+     "name": "Rannulf Ashbow",
+     "gender": "man",
+     "age": 26,
+     "being": "human",
+     "role": "Was an outlaw, and shoots well",
+     "pv": [
+      "foe",
+      "f1_2"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "You hear a knock from inside a hollow tree. Rannulf steps out, carrying a bundle wrapped in linen. He has come to collect the things he kept hidden while he was an outlaw.\n\n\"Mother asked what I'd like to bring home,\" he says. \"I said I hadn't got anything.\"\n\nHe opens the bundle. There are three years' worth of little wooden animals inside, all carved to stand on the narrow ledge above her door. He puts the first one in your hand. \"Mind the antlers.\"",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Help him carry them home",
+       "k": "do",
+       "win": {
+        "text": "You carry them through the village in your arms, elks and foxes and one that Rannulf says is a hedgehog. His mother puts them up on the ledge one by one, and says good evening to each of them. When she gets to the last one, she stops.\n\nIt's a sheep. There is no doubt at all that it's a sheep. She laughs until she has to sit down on the doorstep.",
+        "effects": {
+         "people": [
+          {
+           "id": "rannulf",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_mother_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Ask which one he made first",
+       "k": "talk",
+       "win": {
+        "text": "He finds it right at the bottom. It's hardly an animal, only a lump with four cuts in it. \"That was the first night,\" he says. \"It was going to be a wolf. I made it into a dog instead. I thought that would be better company.\"\n\nHe puts that one in his own pocket. Then he changes his mind, and puts it in yours.",
+        "effects": {
+         "people": [
+          {
+           "id": "rannulf",
+           "bond": 7
+          }
+         ],
+         "flags": [
+          "ho_d_good_q_mother_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_bad_q_fire",
+   "title": "No Charcoal",
+   "label": "There is a line of people outside Brenna's hut",
+   "k": "talk",
+   "at": "forest",
+   "who": "brenna",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_bad_q_fire"
+    ],
+    "not_flags": [
+     "ho_d_bad_q_fire_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_fire": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "brenna",
+     "name": "Brenna Charcoal",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Burns charcoal in the forest",
+     "pv": [
+      "foe",
+      "f1_3"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Brenna has a line of people waiting outside her hut. One has a broken axe. Another has brought a ploughshare in two pieces. The smith sent them up to see why his charcoal never came.\n\n\"Tell them about the two sacks,\" says Brenna. She keeps her shovel moving. \"I'll see to the next lot.\"\n\nA small grey nose pokes out of the earth. Brenna bends down to it. \"You can go back to sleep. You didn't lose those sacks.\"",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Tell them, and take the shovel out of her hands",
+       "k": "do",
+       "win": {
+        "text": "You tell them. The man with the axe says a word that you have never heard before. Then you dig. You dig a new pit, and stack wood, and carry turf, and by evening you have a back like an old gate and hardly any eyebrows. The people in the line have stopped grumbling. Two of them have started to carry.\n\n\"It has to burn for nine days,\" says Brenna. \"Somebody must sit up with it.\" She moves over on the log. The little one has already gone to sleep on your foot.",
+        "effects": {
+         "hp": -1,
+         "log": "You told the truth about the smith's charcoal, and dug a new pit for Brenna.",
+         "people": [
+          {
+           "id": "brenna",
+           "bond": 13
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_fire_done"
+         ],
+         "drop": [
+          "ho_bad_q_fire"
+         ],
+         "qend": "ho_q_fire_done",
+         "xp": 15
+        }
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Tell them that the little dragon burned it",
+       "k": "talk",
+       "win": {
+        "text": "It's easy to say. All the faces turn to the small grey nose. It sneezes. \"It ought to be driven off,\" says the one with the ploughshare. \"Before it gets any bigger.\"\n\nBrenna puts down the shovel. She goes and stands in front of her charcoal pile, black from head to foot, with her arms out. She isn't looking at them. She is looking at you. \"They believe you,\" says Brenna. \"That's the sad thing about it.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "brenna",
+           "bond": -9
+          }
+         ],
+         "flags": [
+          "ho_d_bad_q_fire_done"
+         ]
+        }
+       },
+       "mark": -2,
+       "th": "word"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_d_fire_home",
+   "title": "A Scale to Slide On",
+   "label": "Brenna is on her way up the mountain with a pair of tongs",
+   "k": "talk",
+   "at": "forest",
+   "who": "brenna",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fire_home"
+    ],
+    "not_flags": [
+     "ho_d_fire_home_done"
+    ],
+    "state": [],
+    "min_age": 18,
+    "after": {
+     "ho_q_fire": 7
+    }
+   },
+   "cast": [
+    {
+     "id": "brenna",
+     "name": "Brenna Charcoal",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Burns charcoal in the forest",
+     "pv": [
+      "foe",
+      "f1_3"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Brenna is carrying the black scale back up the mountain with a pair of wooden tongs. \"It's getting hotter,\" she says. \"I think she wants it back.\"\n\nAt the crack in the rock a small grey head comes out. Two enormous feet follow. The little one takes the scale, slides down the slope on it and crashes into your legs.\n\nFrom deep in the mountain comes a long, tired sigh. Brenna picks up the scale. \"How many times have you had to do this today?\"",
+     "pic": "p5_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Carry the scale up, and sit down on it behind the little one",
+       "k": "do",
+       "win": {
+        "text": "\"Is that wise?\" asks Brenna. It isn't. It's very, very fast. First you lose your hat, then your breath, and then the path. When you stop, there are far too big feet on top of you, and something rough and warm is licking your ear.\n\n\"How far did you get?\" you hear from above. \"To the stream!\" you shout. Brenna comes down after you with long steps and takes the scale. \"Move over,\" she says.",
+        "effects": {
+         "people": [
+          {
+           "id": "brenna",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_d_fire_home_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Say good evening down into the crack",
+       "k": "talk",
+       "win": {
+        "text": "You bend down and say it politely. It's quiet for a moment. Then there comes a breath out of the dark, as warm as new bread. It dries your cloak and curls your hair. \"She likes you,\" says Brenna. \"I only got a sneeze.\"\n\nThe little one lies down on the scale and puts its feet over its nose. Somebody big has decided that it's bedtime.",
+        "effects": {
+         "people": [
+          {
+           "id": "brenna",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_d_fire_home_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

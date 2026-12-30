@@ -1,4 +1,128 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 33 of 35
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 33 of 37
+
+======================================================================
+SCENE ho_q_dream: The Guard Who Could Not Sleep
+label: Find the one who is dreaming too hard, k: adv, at: mound, who: eilif, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_dream_on], not_flags: [ho_q_dream_done], min_age: 18, start: a
+People: id: eilif, name: Eilif Mosscloak, gender: man, age: ancient, role: Guards the door of the mound; id: tuva, name: Tuva Underhill, gender: woman, age: ancient, role: Lives in the mound, and is curious
+
+[step a] pic: p7_2, day: False
+Tuva is sitting on the top of the mound with her chin in her hands. "It is him," she says and points with her toe. "He has stood there since they closed the door. He says that he is not sleeping. But look."
+Eilif Mosscloak is standing at the gate with his spear. His eyes are open, but he does not see you. His lips are moving. "Nobody may enter," he mumbles. "Nobody may enter. I must not sit down. They said that they would come and relieve me. They said that it was only until the morning." There are tears running down through the moss.
+"That was six hundred years ago," whispers Tuva. "They forgot him. Nobody has dared to say it to him."
+  * Say it to him, kindly   (mark: 1, th: word)
+    then: You stand in front of him, and wait until he sees you. "Eilif," you say, "the morning has come. It came a long time ago. They forgot to tell you, and that was wrong of them." He looks at you. He looks for a very long time.
+      "So I did it?" he asks at last. "I stood here until the morning?" "You did it," you say. "Nobody has ever kept a watch better." The spear falls out of his hand. He is asleep before he reaches the grass, and Tuva catches his head. Down in the village an old völva turns over in her bed and begins to snore.
+      -> effects: xp: 40, people: [id: eilif, bond: 20; id: tuva, bond: 6; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
+  * Put on his helmet, and say that you have come to relieve him   (roll: stat: CHA, dc: 12, mark: 2, th: word)
+    goes well: You straighten your back and stamp your foot. "Guard Eilif!" you call. "I am here to relieve you." Something wakes up in his face. He turns, stiffly, one step to the left, and salutes. "All quiet," says Eilif. His voice cracks. "All quiet for... for a while."
+      "Well done," you say. "Go and lie down." And he does. You stand there the whole night with the spear, since you said that you would. Tuva comes up with soup. At dawn there is a primrose growing between your feet.
+      -> effects: xp: 45, people: [id: eilif, bond: 20; id: tuva, bond: 8; id: groa, bond: 10], flags: [ho_q_dream_done; ho_good_q_dream], log: You relieved a guard who had stood at his post for six hundred years.
+    goes wrong: The helmet slides down over your eyes. You salute a tree. "I am here to relieve you," you say to the tree.
+      It is quiet. Then you hear a rusty sound, like a gate that has not been opened for a very long time. It is Eilif, laughing. "You hold the spear upside down," he says. "Nobody has ever sent anybody worse." He takes the helmet off you, wipes his eyes, and sits down in the grass. "They are not coming, are they?" he says. "No," you say. "But I am here." That turns out to be enough.
+      -> effects: xp: 35, people: [id: eilif, bond: 22; id: tuva, bond: 6; id: groa, bond: 10], flags: [ho_q_dream_done; ho_good_q_dream], log: You relieved a guard who had stood at his post for six hundred years.
+  * Ask Tuva to fetch everybody inside, so that they can thank him   (mark: 1, th: people)
+    then: "Now?" says Tuva. "In the middle of supper?" Then she sees his face, and she runs. And they come, hundreds of them, with lamps in their hands, in fine clothes that have not been out in the air since the ice. They become quiet when they see him.
+      The oldest of them goes first. She takes off her crown and puts it in the grass in front of his feet. "We forgot you," she says. "And yet you stood there." One after another they bow. Eilif blinks. "Was it the right door?" he asks. It was the right door. They carry him in to supper.
+      -> effects: xp: 45, people: [id: eilif, bond: 16; id: tuva, bond: 12; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
+  * Promise to take his watch and leave once he sleeps   (bad: 1, mark: -2, th: word)
+    then: Eilif makes you repeat the promise. You will stand at the gate until morning. He gives you his spear, lies down and falls asleep with one hand still round your ankle.
+      It starts to rain. There is a warm bed at home, and nobody has tried to get into this mound for longer than you have been alive.
+      You ease your foot free and lean the spear against the gate. As you head down the hill, you hear Tuva running barefoot to take your place.
+      -> effects: people: [id: tuva, bond: -9], flags: [ho_q_dream_done; ho_bad_q_dream], log: You promised Eilif a full night's watch and left Tuva to guard the gate in the rain., qend: ho_q_dream_done
+  * Give Tuva the watch without waiting for her answer   (bad: 1, mark: -1, th: people)
+    then: As the first drops of rain fall, you lift the spear out of Eilif's hand and put it into Tuva's. "There you are. Nobody could see more than she does. You can go to sleep now."
+      Eilif sits down with a sigh that stirs the grass halfway down the hill. The tears stop. You can go home before the rain gets any worse.
+      "How long is a watch?" Tuva calls after you. "Is it as long as his? I've got things I want to see!"
+      -> effects: people: [id: tuva, bond: -4], flags: [ho_q_dream_done; ho_bad_q_dream], log: You put Tuva on guard in the rain without asking her or arranging a time for her to stop., qend: ho_q_dream_done
+  + extra choice: Ask him to tell you about the morning he is waiting for   (same result as choice 1, mark: 1)
+    then: "The morning?" says Eilif. It's the first question he's had in six hundred years. His eyes find you, slowly. "There'll be sun on the gate. And they'll come with bread. And somebody'll say, good, Eilif, go home and lie down." He swallows. "I've thought about the bread a lot."
+      You've got a slice in your bag. It isn't quite fresh. You put it in his hand, and turn him round by the shoulders, very gently. The sun's coming up behind the hill. It hits the gate. "Good, Eilif," you say. "Go home and lie down." He's asleep before he's finished chewing. Tuva catches him. She's crying, and she doesn't mind that you see it.
+  + extra choice: Bang on the gate and shout that they have forgotten somebody   (same result as choice 3, mark: 1)
+    then: You bang so that the entire mound rings. "HELLO!" you shout. "YOU'VE LEFT A MAN OUT HERE!" It goes quiet in there. Then comes a clatter, as if two hundred people had dropped their spoons at the same time. The gate opens, just a crack. An old eye looks out. It looks at the guard. It gets bigger and bigger.
+      "Is that EILIF?" says the eye. "We thought that he'd gone HOME!" And then they all come out, in their slippers, with blankets, and soup, and shame. They stand in a queue to say sorry. "Did anybody get in?" asks Eilif. "Nobody," says the oldest one. "Not in six hundred years." He nods. He's smiling. Then he lets them carry him.
+
+======================================================================
+SCENE ho_q_silver: Somebody Is Humming
+label: Hide in the grove and see who takes the bowls, k: adv, at: grove, who: yngvi, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_silver_on], not_flags: [ho_q_silver_done], min_age: 18, start: a
+People: id: yngvi, name: Yngvi Softvoice, gender: man, age: 24, role: Helps Thorolf with the offerings; id: thorolf, name: Thorolf Greycloak, gender: man, age: 70, role: The goði. Leads the offerings to the gods in the grove.; id: omund, name: Omund Hundred-Coats, gender: man, age: 64, role: A beggar with the manners of a king
+
+[step a] pic: p2_2, day: False
+It is almost dark. Yngvi is lying beside you under a bush, with freshly combed hair. Then you hear it: somebody is humming, a children's song. A man comes between the trees. He walks as if he was in his own hall. It is Omund Hundred-Coats.
+He bows to the stone. He takes the silver bowl, and dries it on his sleeve. "Thank you, my lords," he says. "It goes to the widow by the marsh this time. She has four little ones, and the roof has fallen in. I will tell her that it is from you." Then he puts something in its place: a daisy.
+Yngvi grips your arm. Behind you a branch breaks. Thorolf is standing there, wide awake, with his staff in his hand. He has heard every word.
+  * Go out and speak for Omund before anybody else does   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: "He takes from the gods," you say, "and he gives it to those who have prayed to them. Who is it, then, who has answered?" It becomes quiet in the grove. Omund stands with a straight back and waits, like a king who is about to lose his head.
+      Thorolf comes forward. He picks up the daisy, and he looks at it for a long time. "For fifty years I have wondered how they do it," he says. "I thought that it was with thunder." He puts the bowl back in Omund's hands. "Next week there will be two," says Thorolf.
+      -> effects: xp: 45, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 16], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
+    goes wrong: "He, um, the bowls, the roof," you say. It does not come out as you had planned. "THE WIDOW!" you shout at last, a little desperately.
+      Thorolf looks at you with great patience. "I am old, not deaf," he says. "I heard him." He goes over to Omund, and for a moment you think that he is going to hit him. Then he takes off his own cloak and hangs it around the beggar's shoulders. "It is cold by the marsh," says Thorolf.
+      -> effects: xp: 35, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 16], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
+  * Whisper to Yngvi that he should decide, since he is the one who serves here   (mark: 1, th: people)
+    then: Yngvi has never decided anything. He gets up, with leaves in his hair. His voice shakes. "Omund," he says. "You should have asked." Omund bows his head. "And I should have looked," says Yngvi. "I polish those bowls every day. I never once asked myself who needed them."
+      He takes the last bowl down from the stone and gives it to him. "Freyja says yes," says Yngvi, and now his voice is not shaking. Thorolf says nothing at all. He looks at the boy as one looks at the sun when it comes up.
+      -> effects: xp: 45, people: [id: yngvi, bond: 22; id: thorolf, bond: 8; id: omund, bond: 12], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
+  * Go with Omund to the marsh this very night   (mark: 2, th: home)
+    then: You walk there together, all four of you, with the bowl, a sack of flour and Thorolf's only hammer. The widow opens the door with a knife in her hand and lowers it slowly. You mend the roof by lamplight. Thorolf holds the ladder, and falls asleep standing.
+      The children count the men on their fingers. "Are you the gods?" the smallest one asks. Omund looks at Yngvi, who has straw in his hair, and at Thorolf, who is snoring. "Tonight we are," says Omund.
+      -> effects: xp: 45, hp: -1, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 18], flags: [ho_q_silver_done; ho_good_q_silver], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
+  * Claim part of the widow's silver for finding the thief   (bad: 1, mark: -2, th: home)
+    then: "There should be a reward for finding out where the bowls went," you say. "Take it out of this one."
+      Omund looks at Thorolf. "I should like to get to the marsh before it rains," he says. He takes out a little purse. "The widow gave me this to hire a cart for the roof timbers. I shall owe her five pieces." He empties it into your palm. "Perhaps the timber will walk."
+      He bows, takes the bowl and sets off. Yngvi looks up at the clouds, then hurries after him with his good cloak folded under his arm.
+      -> effects: silver: 5, people: [id: omund, bond: -7], flags: [ho_q_silver_done; ho_bad_q_silver], log: You took the silver Omund needed to bring roof timbers to the marsh by cart., qend: ho_q_silver_done
+  * Keep the cart for your own wood until morning   (bad: 1, mark: -1, th: home)
+    then: Omund asks if he can use the cart you have borrowed. There are timbers ready for the widow's roof. He can get them there tonight if you help him unload your firewood first.
+      You have already stacked that wood once today. "You can have the cart in the morning," you say.
+      Omund looks at the sky. "Then I shall have to ask the rain to wait as well." He bows to the clouds. A drop lands on the end of his nose.
+      -> effects: flags: [ho_q_silver_done; ho_bad_q_silver], log: You left your wood on the borrowed cart. Omund could not move the roof timbers before the rain., qend: ho_q_silver_done
+  + extra choice: Come out and ask if he needs somebody to carry the other end   (same result as choice 3, mark: 2, but with: flags: [ho_good_q_silver])
+    then: Omund doesn't jump. He looks at you as if you were the first person on time. "Yes, please," he says. "It's a long way, and there's a roof." Yngvi crawls out from under the bush with leaves in his hair. "I've got a hammer," says Thorolf's voice out of the dark. All of you jump at that.
+      So you walk to the marsh, four guilty consciences and one silver bowl. The widow has a knife in her hand when she opens the door. Afterwards she's got a roof. The smallest one falls asleep on Thorolf's foot, so he can't leave before it gets light. "I've prayed for sixty years," he whispers to you. "I believe that this is the first time I've been of any USE."
+  + extra choice: Ask Omund why he always leaves a daisy   (same result as choice 1, mark: 1)
+    then: "One can't just TAKE," says Omund, quite shocked. "I'm not a thief." It becomes very quiet in the grove. He looks at the daisy, and at the silver bowl, and at Thorolf, who is standing there with his staff. "It's a very GOOD daisy," he says.
+      A strange sound comes from Thorolf. It takes a while before you understand that he's laughing. "I've wondered about those," says the old gode, wiping his eyes. "Eleven bowls gone, and eleven daisies. I thought that Freyja was trying to tell me something." He picks it up and puts it in his beard. "She was. Take the bowl, man. And ask, next time. I'd have helped you carry it."
+
+======================================================================
+SCENE ho_q_mother: The Table for One
+label: Stand beside Rannulf when his mother comes, k: adv, at: well, who: rannulf, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_mother_on], not_flags: [ho_q_mother_done], min_age: 18, start: a
+People: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, role: Was an outlaw, and shoots well; id: ragnhild, name: Ragnhild, gender: woman, age: 61, role: Rannulf's mother
+
+[step a] pic: p1_2, day: True
+She is small and grey, with a stick and a basket of eggs. Rannulf is standing behind the baker's wall with his back pressed against the stones. He has washed. He has shaved, and cut himself. "I cannot do it," he says. "I can shoot a pine cone at eighty steps. I cannot do this."
+She is bargaining over a cabbage. She has a laugh that is just like his, only more worn. Then she turns around to go, and she drops an egg. It rolls across the street, over the stones, without breaking, and it stops against the wall. Right beside Rannulf's boot.
+She comes after it. In three steps she will be around the corner.
+  * Take his hand, and do not let go of it   (mark: 2, th: people)
+    then: His hand is as cold as ice. She comes around the corner. She bends down for the egg, and she sees the boots. She knows those boots. She made them.
+      She gets up very slowly. She does not scream. She puts her hand up and wipes the blood off his chin with her thumb, as if he was six years old. "You never learned to do that properly," she says. Then he bends down, and she holds him, and the whole basket of eggs falls to the ground, and nobody cares. You let go then. It is all right now.
+      -> effects: xp: 45, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done; ho_good_q_mother], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
+  * Go to meet her first, so that she can sit down when she hears it   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: "Good day," you say. "Would you sit down for a moment?" She looks at your face. "Is it about my boy?" she asks. "Have they found him?" You help her down onto the bench. "He found himself," you say. "He is standing behind that wall. He is afraid that you are angry about the sheep."
+      She is up again before you have finished. "ANGRY?" she shouts so that it rings. "I ATE THAT SHEEP! IT SAVED MY LIFE! RANNULF!" He comes out. He has never been so well scolded in his life, and she kisses him between every word.
+      -> effects: xp: 45, people: [id: rannulf, bond: 20], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
+    goes wrong: "Good day," you say. "Your son is... he is not... do not be frightened." It is the worst thing you could have said. She turns white and drops the stick.
+      "MOTHER!" shouts Rannulf, and he is there, he has jumped over the entire wall. He catches her before she falls. It turned out that he could do it after all, when he did not have time to think. "You are thin," she whispers against his shoulder. "You should talk," says Rannulf.
+      -> effects: xp: 35, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
+  * Knock on the wall beside him, three times   (mark: 2, th: people)
+    then: Knock, knock, knock. Rannulf looks at you. Then he understands it. He turns to face the corner, and lifts his own hand. She has stopped on the other side. It is completely quiet.
+      Knock, knock, knock, says Rannulf on the stones. "Who is there?" says an old voice. He tries to answer. He has to try three times. "It is me, Mother," he says. "May I come in?" "You have never needed to ask about that," she says, and then she is around the corner.
+      -> effects: xp: 45, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done; ho_good_q_mother], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
+  * Offer to point out the former outlaw for a trader's silver   (bad: 1, mark: -2, th: people)
+    then: A trader at the corner has heard there's a man here who stole a sheep. He offers you silver to point him out before he gets near the pens.
+      "His three years are over," you say, but you take the silver and step aside.
+      The trader seizes Rannulf by the sleeve. Ragnhild comes round the corner, sees her son alive and very nearly falls. Rannulf catches her. She clings to him with one arm and beats the trader's hand away with her stick.
+      -> effects: silver: 3, people: [id: rannulf, bond: -9], flags: [ho_q_mother_done; ho_bad_q_mother], log: You took silver to point Rannulf out to a trader. His mother had to drive the man off., qend: ho_q_mother_done
+  * Make a joke about hiding the sheep to ease the silence   (bad: 1, mark: -1, th: people)
+    then: "Here comes Rannulf," you say as Ragnhild rounds the corner. "Somebody had better hide the sheep."
+      A few people laugh. For a moment you feel much less awkward. Ragnhild drops her stick and puts both hands on her son's face. He has to bend a long way down.
+      "You're alive," she says. He nods against her hands.
+      By the time you pick up her stick, the joke has reached the pens. Somebody is counting the sheep aloud.
+      -> effects: people: [id: rannulf, bond: -4], flags: [ho_q_mother_done; ho_bad_q_mother], log: You made a joke about stolen sheep when Rannulf met his mother. The traders took it up., qend: ho_q_mother_done
+  + extra choice: Say that she has kept a place for him at the table every single day   (same result as choice 1, mark: 1)
+    then: "She has?" says Rannulf. He knows it, because he's heard it from others. But it's something different when somebody says it to his face. He looks down at his hands. They can shoot a pine cone at eighty steps. "I've got nothing with me," he says. "I can't come home with nothing."
+      You pick up the egg and put it in his hand. "There," you say. So when she comes round the corner, he's standing there, tall as a door, washed and cut and terrified, and holds out an egg. She looks at the egg. She looks up, and up. "You're late for supper," says his mother. Her voice breaks in the middle. You turn and look at the well for a good while.
+  + extra choice: Say that he can always go and hide behind an even smaller wall   (same result as choice 3, mark: 0)
+    then: He looks at the wall. It reaches to his belly button. He looks at you. Something that's stuck fast in his chest lets go, and out comes a laugh, far too loud, and it's exactly the same as hers. On the other side of the corner the steps stop.
+      "That laugh," says an old voice. "I know that laugh." He puts his hand over his mouth. It's too late. "It's your father's," says the voice. "And mine. There are only two people who've got it, and one of them's ME." Rannulf shuts his eyes. "Good day, Mother," he says to the wall. Then the basket falls to the ground. Not one egg makes it.
 
 ======================================================================
 SCENE ho_q_fire: A Very Small Dragon
@@ -9,163 +133,37 @@ People: id: brenna, name: Brenna Charcoal, gender: woman, age: 33, role: Burns c
 It is hot long before you see it. In the middle of a clearing the moss is burning with a white flame, and in the flame lies an egg. That is to say: there WAS an egg. Now there are only shells, and something the size of a cat with far too big feet. It is grey, with a flat nose, and it sneezes. A bush catches fire.
 "That is a lindworm," says Brenna slowly. "A newly hatched one. They grow as long as a ship." It looks at her. It sneezes again, and it gets such a fright from its own flame that it tries to hide under its own foot.
 Brenna has lifted her shovel. She does not use it. "It is freezing," she says. "Look at it. It is only trying to keep warm."
-  * Wrap it in your wet cloak and carry it to the charcoal pile   (roll: stat: CON, dc: 12)
+  * Wrap it in your wet cloak and carry it to the charcoal pile   (roll: stat: CON, dc: 12, mark: 1, th: home)
     goes well: It hisses, and it steams, and it bites you in the thumb. Then it feels the warmth from the pile, from nine days of slow embers under the earth. It digs itself in, turns around three times, and sighs. A ring of smoke comes out.
       "It keeps the heat even," says Brenna after a while. She has put her hand on the earth. "It is BETTER at it than I am." She leans on her shovel, and pretends that she has got something in her eye. "It can stay until it gets big," she says. "I shall call it Spark."
       -> effects: xp: 40, hp: -1, people: [id: brenna, bond: 20], flags: [ho_q_fire_done], log: You and Brenna put out a fire in the forest. It had far too big feet, and it was called Spark.
     goes wrong: It is too hot. You drop it, and it runs, straight through the clearing, and everything it touches begins to burn. You run after it with the cloak, and Brenna runs after you with the shovel.
       An hour later you are both sitting there, as black as the night, with no eyebrows. The fire is out. The little one has fallen asleep in Brenna's hood. "Well," says Brenna. "NOW you look like a charcoal burner." She laughs until she coughs.
       -> effects: xp: 30, hp: -3, people: [id: brenna, bond: 20], flags: [ho_q_fire_done], log: You and Brenna put out a fire in the forest. It turned out to be a newly hatched lindworm with far too big feet.
-  * Follow the shells to find out where it came from
+  * Follow the shells to find out where it came from   (mark: 2, th: home)
     then: The shells lead to a crack in the mountain. Warm air comes out of it, like breath. Deep down in there something is breathing, very slowly. "Mother," you both say, and become very quiet.
       Brenna goes back, picks up the little one in her shovel, and carries it all the way there at arm's length. It sneezes nineteen times. She lets it slide down into the dark. There is a deep rumble, then a sound that can only be a very large tongue. The next day there is a black scale lying by Brenna's hut, as big as a shield. It never gets cold.
       -> effects: xp: 45, people: [id: brenna, bond: 18], flags: [ho_q_fire_done; ho_fire_home], log: You and Brenna put out a fire in the forest. It turned out to be a newly hatched lindworm with far too big feet.
-  * Let Brenna decide. She is the one who knows fire
+  * Let Brenna decide. She is the one who knows fire   (mark: 1, th: people)
     then: "I should put it out," says Brenna. "That is what I do. I sit there and see to it that nothing burns up." The little one looks at her, and shivers. She throws away the shovel, sits down in the hot ashes, and opens her jacket.
       It crawls in. For a while there are only two bumps that move around under the wool. "Ow," says Brenna. "Ow. There." Her whole face is shining, and it is not only the glow. "Nobody has ever thought that I was the warm one before," she says.
       -> effects: xp: 40, people: [id: brenna, bond: 22], flags: [ho_q_fire_done], log: You and Brenna put out a fire in the forest. It turned out to be a newly hatched lindworm with far too big feet.
-  + extra choice: Hold up your porridge bowl, and ask if it wants it warmed up or cooked   (same result as choice 3)
+  * Take the finished charcoal as payment and leave Brenna the fire   (bad: 1, mark: -2, th: home)
+    then: Two sacks of charcoal stand ready for the smith. You have spent half the morning climbing up here, and a trader on the path will pay well for them.
+      "I'll take these for my trouble," you call. Brenna has both hands full of wet moss. By the time she can answer, you are halfway down the slope.
+      You sell both sacks. When you come back for your cloak, the fire is out and the little lindworm is asleep under Brenna's warm pile. She is following the trail of black dust down to the path.
+      -> effects: silver: 6, people: [id: brenna, bond: -9], flags: [ho_q_fire_done; ho_bad_q_fire], log: You sold two sacks meant for the smith while Brenna put out the fire and sheltered the lindworm., qend: ho_q_fire_done
+  * Roll the burning bush onto the bare patch by the charcoal sacks   (bad: 1, mark: -1, th: home)
+    then: Brenna starts digging a trench around the burning moss. She asks you to fetch sand from the stream. There is a much quicker way. You drag the burning bush out of the moss with a long branch and roll it onto bare ground.
+      "Watch the sacks!" she calls.
+      The bush stops well short of them. The sparks go on. By the time you beat out the last flame, two sacks of charcoal meant for the smith have burned away.
+      Brenna settles the shivering lindworm in her warm pile and hands you the shovel. "Start digging another pit."
+      -> effects: people: [id: brenna, bond: -4], flags: [ho_q_fire_done; ho_bad_q_fire], log: You rolled a burning bush too close to the smith's charcoal. Two sacks went up in flames., qend: ho_q_fire_done
+  + extra choice: Hold up your porridge bowl, and ask if it wants it warmed up or cooked   (same result as choice 3, mark: 0)
     then: It sniffs. It sneezes. You now have a very small, very black pancake, and no eyebrow on your left side. It eats the pancake. It eats the spoon as well. Then it lies down on Brenna's foot, puts its much too big feet over its nose, and starts to purr. It sounds like a boiling kettle.
       "No," says Brenna. "No, no. I live alone. I like living alone." It blows a tiny smoke ring. She stands there as still as a post, so as not to wake it. An hour later she's still standing there. "I suppose I could make a bit of room," says Brenna. "It could sleep in the ashes. It could be called something."
-  + extra choice: Hum to it, low and deep, the way its mother might have   (same result as choice 2)
+  + extra choice: Hum to it, low and deep, the way its mother might have   (same result as choice 2, mark: 2)
     then: It stops shaking. It lifts one ear, or what's going to be an ear some day. Far away, deep down below the moss, something hums back. All three of you can feel it in the soles of your feet. The little one gets up so fast that it falls over its own tail.
       It runs, sneezing fire the whole way, and you two run after it and stamp. By a crack in the mountain it stops and turns round. It comes back, licks Brenna on the hand, and then it's gone, down in the warm dark. "It burned me," says Brenna. She looks at the mark. It has the shape of a small tongue. "I'm keeping that," she says. The next day there's a black scale outside her hut that never gets cold.
-
-======================================================================
-SCENE ho_e_table: Eight Chairs and a Table
-label: Remind your aunt of a certain bet, k: talk, at: home, who: bergny, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_m_bet; ho_family], not_flags: [ho_e_table_done], min_age: 18, after: ho_child: 3, start: a
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.
-
-[step a] pic: p1_1, day: False
-All eight chairs are full tonight. You count them once, and then you count them once more, only because it feels so good. Somebody is chewing. Somebody is laughing. Somebody very small is asleep.
-Your aunt is standing with her back to you, stirring the pot much longer than the soup needs. "I know what you are going to say," says Bergny to the pot.
-"What are they going to say?" asks Oddveig at once. She has got very good ears when it suits her. The whole table becomes quiet. "If all the chairs were full," you begin. "One was to dance," says Bergny. She has put down the ladle. "On the table," you say.
-  * Clear away the bowls and hold out your hand to her   (tone: kind)
-    then: You lift the bowls down, one by one, and hold out your hand. Bergny looks at it. She looks at the table that she has scrubbed every single day for more than twenty years. Then she takes off her shoes, sets them neatly side by side, and climbs up.
-      It starts very small, with one foot. Oddveig claps. The other foot comes along. And then your aunt lifts her skirt with both hands, throws back her head, and DANCES, so that the roof beams sing and the soup slops over. "I have been practising!" she shouts. "Every night! For ALL that time!" She has never been so beautiful.
-      -> effects: renown: 2, people: [id: bergny, bond: 12], xp: 15, flags: [ho_e_table_done], log: All eight chairs were full, and your aunt danced on the table.
-  * Climb up yourself, and say that you will do it together   (tone: bold)
-    then: "We made that bet together," you say, and step up on the bench. The table creaks. "It holds," says Bergny. "Your grandfather made it." You have each other by the elbows, and there is just enough room, if one of you keeps an eye on the edge and the other one on the lamp.
-      You dance until the last bowl has gone over. Nobody picks it up. "I thought that I would lose that bet," gasps your aunt into your ear. "No. That is a lie. I HOPED that I would lose it." She holds on to you for much longer than the dance lasts.
-      -> effects: people: [id: bergny, bond: 14], xp: 15, flags: [ho_e_table_done], log: All eight chairs were full, and your aunt danced on the table.
-  * Say that she can get out of it if she does the dishes   (tone: funny)
-    then: "Until you die?" says Bergny. "THAT was what I was going to have if I won." She puts her hands on her hips. "I do not get out of things. I have never got out of a thing in my life." And before anybody can blink, she is standing on the table with a spoon in each hand.
-      She dances once around the soup pot, with great dignity. It is over quickly. She climbs down, red in the face, and looks sternly around at everybody. "There," says your aunt. "Is there anybody who would like some more?" Oddveig has lost her voice from laughing.
-      -> effects: people: [id: bergny, bond: 9; id: oddveig, bond: 4], xp: 15, flags: [ho_e_table_done], log: All eight chairs were full, and your aunt danced on the table.
-  * Say that you do not need any dance, because this was what you wanted to win   (tone: honest)
-    then: It becomes quiet. You are looking at the chairs, and she is following your eyes. The old one with the crooked leg. The one that stood facing the wall for so long. "Yes," says Bergny after a while, a little hoarse. "It was this."
-      She wipes her hands on her apron, and strokes your hair, as she did when you were small and could not sleep. "But a bet is a bet," she says. And while she is still crying, your aunt takes off her shoes and gets up on the table.
-      -> effects: people: [id: bergny, bond: 15], xp: 15, flags: [ho_e_table_done], log: All eight chairs were full, and your aunt danced on the table.
-  * Ask Oddveig if she dares to go first   (tone: sly)
-    then: "DARE?" says Oddveig. She is seventy-nine, and she is up on the bench before anybody can get hold of her. "Help me with the last bit," she orders. You lift. She weighs no more than a cat. She does three steps and a half, and a turn, and it is a dance that nobody has seen for sixty years.
-      "Move over," says Bergny. She has already taken off her shoes. The two of them go on until late at night, one big and one tiny, and quarrel all the time about who is leading.
-      -> effects: people: [id: bergny, bond: 8; id: oddveig, bond: 14], xp: 15, flags: [ho_e_table_done], log: All eight chairs were full, and your aunt danced on the table.
-
-======================================================================
-SCENE ho_e_howl: The Whole Pack
-label: Something is howling down by the stream, k: talk, at: pasture, who: rurik, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_m_howl], not_flags: [ho_e_howl_done], min_age: 18, after: ho_rurik2: 4, start: a
-People: id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.
-
-[step a] pic: p1_4, day: False
-The green eyes are back. They are in a row along the edge of the forest, seven pairs of them, and they are not moving. Rurik has his axe in his hand. He is not lifting it.
-"They have been there for a while," he says quietly. "They are not looking at the sheep. They are looking at HER." He nods. In the middle of the flock stands the lamb you saved. She has grown. She plants her four legs wide apart, puts back her head, and howls.
-It is quite a good howl. The wolves look at each other. "I think that they are waiting for the rest of the pack," says Rurik. He clears his throat. "I think that they mean us."
-  * Howl, with everything you have got   (tone: bold)
-    then: You do it. You have become better at it. Rurik joins in, so deep that you can feel it in your stomach, and from the house comes a small, shrill "A-OOOOH" from somebody who should have been asleep. The lamb is quite beside herself with pride.
-      When it is quiet, the biggest wolf bends its head. Then they turn, all seven, and trot away along the ridge, in the direction of the next valley. They never take another sheep here. "They think that we LIVE here," says Rurik. He laughs until he has to hold on to you.
-      -> effects: people: [id: rurik, bond: 10], xp: 15, flags: [ho_e_howl_done], log: The wolves came back, and went away again. They think that you are a pack.
-  * Take a step forward and tell them politely that this place is taken   (tone: honest)
-    then: "Good evening," you say. Your voice only shakes a bit. "This hill is ours. There are deer on the other side of the stream." Seven pairs of ears turn towards you. The lamb stamps her foot, to underline it.
-      The old wolf in front looks at you, as one neighbour looks at another across a fence. Then it lies down for a moment, only to show that it was not being chased, gets up again, shakes itself and leaves. "You talked to them as if they were Grelod," says Rurik, full of wonder. "It works on Grelod, too," you say.
-      -> effects: people: [id: rurik, bond: 10], xp: 15, flags: [ho_e_howl_done], log: The wolves came back, and went away again. They think that you are a pack.
-  * Ask the lamb to take care of it   (tone: funny)
-    then: You bow to the lamb, and step to one side. She walks forward. She does not hurry. She goes right out to where the grass ends, forty sheep behind her and seven wolves in front of her, and says: "Baa." Then, after a bit of thought: "A-OOOH."
-      The wolves have never been so confused in their lives. The smallest one hides behind its mother. "I am going to have to make her a bigger bell," whispers Rurik. "With a crown on." When the sun comes up, there is only the lamb there, chewing, with a face as if nothing had happened.
-      -> effects: people: [id: rurik, bond: 8], xp: 15, flags: [ho_e_howl_done], log: The wolves came back, and went away again. They think that you are a pack.
-  * Put out the meat from your own supper, a good way from the flock   (tone: kind)
-    then: You walk out into the dark with your hands full, further than you like, and put it on a flat stone. You walk backwards all the way home. For a long time nothing happens. Then the stone is empty, and nobody saw it happen.
-      "My father would have called that madness," says Rurik. He has put away the axe. "So would I, last year." The next morning there is a deer's antler lying on the stone, gnawed quite clean and white. He hangs it over the door. "One should not owe anybody anything," says Rurik. "They seem to think so as well."
-      -> effects: food: -1, people: [id: rurik, bond: 10], xp: 15, flags: [ho_e_howl_done], log: The wolves came back, and went away again. They think that you are a pack.
-
-======================================================================
-SCENE ho_e_mittens: Mittens, the Second Order
-label: A stranger asks for the one with the mittens, k: talk, at: harbour, who: skarde, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_m_mittens], not_flags: [ho_e_mittens_done], min_age: 18, after: ho_rurik2: 6, start: a
-People: id: skarde, name: Skarde, gender: man, age: 38, role: One of Hrafnar’s raiders, with a scar right across his face; id: rurik, name: Rurik Ashmane, gender: man, age: 34, role: Shepherd with a raider's scars. A widower with a small daughter.; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
-
-[step a] pic: p4_3, day: True
-A longship has come in, and everybody on the quay has suddenly got something to do indoors. Only Njal is still there. In the bow stands a man with a scar right across his face. "I am looking for somebody," he says. "The one with the mittens."
-Everybody who is hiding looks at you. "Hrafnar sent me," says the man with the scar. His name is Skarde. He looks around, and lowers his voice. "It was cold off Orkney. We had ice in our beards. And the captain stood there in the bow with WARM HANDS."
-He puts a bag on the barrel. It clinks. "Eleven pairs," says Skarde. "With sheep on. And you are not to tell anybody."
-  * Fetch Rurik, and let him take the order himself   (tone: kind)
-    then: Rurik comes down from the hill with his axe on his shoulder. The two men look at each other. They once stood in the same shield wall. "Which size?" says Rurik. Skarde holds up his hands. Rurik measures them, with a piece of wool, very seriously.
-      "What colour?" he asks. "Are there several?" says Skarde. It takes them half the day. When the ship finally rows out, eleven hardened raiders have been told how to wash wool. "They used to be afraid of me," says Rurik. He looks at the bag of silver in his hand. "This is much better."
-      -> effects: silver: 6, people: [id: rurik, bond: 12], xp: 15, flags: [ho_e_mittens_done], log: Eleven raiders ordered mittens with sheep on.
-  * Say that it costs a promise: they are never to come here with axes   (tone: honest)
-    then: Skarde looks at the bag. He looks at his fingers. Two of them are blue. "The captain will not like that," he says. "The captain has warm hands," you say. "Ask the others." He turns to the ship. Ten men nod so hard that their helmets rattle.
-      So that is how Alder Bay gets its peace: on a barrel, for eleven pairs of mittens, with an old fisherman as a witness. "I have seen kings pay a hundred times that," says Njal afterwards, "and get less for it." The news spreads. That year nobody rows into the bay who has not left his axe at home.
-      -> effects: renown: 4, silver: 2, people: [id: rurik, bond: 8; id: njal, bond: 6], xp: 15, flags: [ho_e_mittens_done], log: Eleven raiders ordered mittens with sheep on.
-  * Ask why he is whispering   (tone: funny)
-    then: "Because," whispers Skarde. He cannot think of a reason. "Do they laugh at you?" you ask. "Nobody has ever laughed at me," says Skarde. "They have not had time to." He looks down. "It is only that one is supposed to FREEZE. My father froze. His father froze to death."
-      "And was he happy about it?" you ask. Skarde thinks for a good long time. Then he lifts up his face, scar and all, and roars, so that it echoes from the hills: "ELEVEN PAIRS OF MITTENS! WITH SHEEP ON!" The crew cheers. He looks ten years younger.
-      -> effects: silver: 6, people: [id: rurik, bond: 8], xp: 15, flags: [ho_e_mittens_done], log: Eleven raiders ordered mittens with sheep on.
-  * Haggle until he has to sit down   (tone: sly, roll: stat: CHA, dc: 12)
-    goes well: "Eleven pairs," you say. "Left AND right?" Skarde had not thought of that. "Thumbs are extra," you say. By the time you get to the sheep (front view or from the side?), he is sitting on a coil of rope with his head in his hands.
-      He pays double, and says thank you. Halfway out in the bay you can see him standing in the bow and counting on his fingers. "Was that quite honest?" asks Njal. "Rurik has got a daughter who grows out of her shoes every month," you say. "Ah," says Njal. "Then it was honest."
-      -> effects: silver: 10, people: [id: rurik, bond: 7; id: njal, bond: 3], xp: 15, flags: [ho_e_mittens_done], log: Eleven raiders ordered mittens with sheep on.
-    goes wrong: You try. But Skarde has been in Miklagard, and it turns out that he can haggle in four languages. When you come to yourself again, you have promised twelve pairs for the price of ten, and a hat.
-      "A HAT?" says Rurik when he hears about it. He thinks it over. "With ears?" he says then. He has already begun to draw in the sand.
-      -> effects: people: [id: rurik, bond: 8], xp: 15, flags: [ho_e_mittens_done], log: Eleven raiders ordered mittens with sheep on.
-
-======================================================================
-SCENE ho_e_pan: The Holy Frying Pan
-label: Two strangers are asking to borrow your frying pan, k: talk, at: home, who: bergny, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_m_pan], not_flags: [ho_e_pan_done], min_age: 18, after: ho_wedding: 5, start: a
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: embla, name: Embla, gender: woman, age: 24, role: A bride from the next bay; id: hallvard, name: Hallvard, gender: man, age: 26, role: A bridegroom from the next bay
-
-[step a] pic: p1_1, day: True
-There are two people standing outside the door, holding hands. They are in their best clothes, and they have walked all the way from the next bay. "Is it here that the holy frying pan lives?" asks the young man.
-"The WHAT?" says your aunt. There is a pancake in it. "We are getting married tomorrow," says the woman beside him. Her name is Embla. "And our goði says that he would like Thor's hammer, but my grandmother says that she wants what the people in Alder Bay had. She says that nobody has ever seen such a cheerful wedding."
-Bergny looks at the pan. She looks at the pancake. "I need it," she says. "I have got people to feed." But she has gone quite pink.
-  * Suggest that the frying pan and your aunt both go to the wedding   (tone: kind)
-    then: "It does not work without her," you say. "It is the arm that is holy." Bergny opens her mouth to say something. She shuts it again. She goes in to put on her good apron.
-      They come home three days later. Your aunt has danced with two chieftains, and she has told the whole of the next bay what she thinks of their soup. The frying pan has a wreath of flowers around the handle. "They have asked me to come back," says Bergny. "Four of them. Somebody has to hold the thing properly." She hums while she does the dishes.
-      -> effects: renown: 2, people: [id: bergny, bond: 13], xp: 15, flags: [ho_e_pan_done], log: The frying pan went to another wedding.
-  * Give them the pan with the pancake in it, as part of the blessing   (tone: funny)
-    then: "It has to be eaten together," you say solemnly. "Half each. Otherwise it does not count." They nod with big eyes. They eat it right there on the step, from each end, until their noses meet. Your aunt has to go in and look for something.
-      "Did you make that up now?" she asks when they have gone down the road with the pan between them. "Yes," you say. "Hm," says Bergny. "It is good. Keep it." By the next summer there is not a couple along the entire coast who dare to get married without a pancake.
-      -> effects: people: [id: bergny, bond: 9], xp: 15, flags: [ho_e_pan_done], log: The frying pan went to another wedding.
-  * Ask Hroar to make a new one for them, so that they can keep it   (tone: honest)
-    then: Hroar makes it in one evening. He swears the whole time, very tenderly. Bergny fries the first thing in it herself, because a pan has to be taught, she says, and it must learn from somebody who knows how. Then she spits on her thumb and rubs it on the handle.
-      "There," says your aunt. "Now they are sisters." Embla holds it against her as one holds a baby. In the autumn a message comes that it has already driven off a bear. Bergny is so proud that she has to tell everybody at the well about it. Twice.
-      -> effects: silver: -2, people: [id: bergny, bond: 9; id: hroar, bond: 6], xp: 15, flags: [ho_e_pan_done], log: The frying pan went to another wedding.
-  * Say yes, but that they have to earn it by chopping your wood   (tone: sly)
-    then: "That is part of it," you say. "Everybody does it." They chop. Hallvard does the splitting, and Embla does the stacking, and you can hear them quarrel, and laugh, and then it is quiet for a while, and then they quarrel again. Your aunt stands behind the hatch and listens.
-      "They will be all right," she says. "She does not let him give her a crooked log." By evening the shed is full. They get the frying pan, wrapped in a cloth, and it comes back within the week with a whole cheese in it. "You are quite clever," says Bergny. "I do not know who you get it from."
-      -> effects: food: 2, people: [id: bergny, bond: 7], xp: 15, flags: [ho_e_pan_done], log: The frying pan went to another wedding.
-
-======================================================================
-SCENE ho_e_honey: They Want to Know If There Is More
-label: Somebody very small is tapping on your boot, k: talk, at: mound, who: bla, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_m_honey], not_flags: [ho_e_honey_done], min_age: 18, after: ho_mound: 5, start: a
-People: id: bla, name: The woman in blue, gender: woman, age: ancient, role: Lives in the mound with far too many children
-
-[step a] pic: p7_2, day: False
-Something is tapping on your boot. You look down. There are three of them, no higher than your knee, with grey skirts and grey trousers and their hair standing straight up. They have got a bowl with them. It is scraped quite clean.
-"Are you the one with the honey?" asks the biggest one. She has got a very hoarse voice for somebody so small. "Mother says that we must wait. She says that it is only on the longest night. That is a HUNDRED years away." "It isn't," whispers the second one. "It FEELS like it," says the first one.
-The smallest one does not say anything. It has just discovered your pocket, and it is climbing in.
-  * Sit down in the grass and share the food you have with you   (tone: kind)
-    then: You have got bread, and at the bottom of your bag there is a honey cake that is only a bit flat. It turns out that three small people can make such a cake last for an entire evening. They eat one crumb at a time, with their eyes shut.
-      Afterwards the biggest one wipes her fingers on your trousers and becomes formal. "Now you have eaten with us," she says. "So now you are an uncle or an aunt. You may choose." From that day on there is always somebody who holds the gate open for you when your hands are full. You never see who it is.
-      -> effects: food: -1, people: [id: bergny, bond: 1], xp: 15, flags: [ho_e_honey_done], log: You got three very small friends at the mound.
-  * Say that you will have to talk to their mother first   (tone: honest)
-    then: It becomes quite silent. "Do you HAVE to?" says the biggest one. "What do I have to?" says a voice behind you. The woman in the blue skirt is standing there with her arms folded. Three small people try to hide behind the same blade of grass.
-      You explain. She listens. "They asked nicely?" she says. "Very," you say. "Hm," says the woman. She looks at the bowl. She has got a bit of honey at the corner of her own mouth, still, after all this time. "Perhaps," she says slowly, "one might have a rule about full moons as well." Four pairs of eyes look at you.
-      -> effects: xp: 15, flags: [ho_e_honey_done], log: You got three very small friends at the mound.
-  * Teach them to trade: a spoonful of honey for something useful   (tone: sly)
-    then: You have hardly finished explaining it before they are gone. They come back with their arms full. A comb. Two of your own socks. Grelod's left shoe. A piece of silver as thin as a leaf, with a king on it whom nobody remembers any more.
-      "Is that useful?" asks the biggest one anxiously. "Very," you say. You put the shoe back on Grelod's doorstep on the way home. They have got a real little market going up there now, every seventh evening. You have been told that prices are rising.
-      -> effects: silver: 4, xp: 15, flags: [ho_e_honey_done], log: You got three very small friends at the mound.
-  * Pretend that you cannot find the one who is in your pocket   (tone: funny)
-    then: "There were three of you," you say, worried. "Now there are only two. How dreadful!" Your pocket giggles. "Have you eaten it?" you ask the biggest one. She shakes her head so that her hair flies. You look under a stone. You look inside your hat. Your pocket is shaking.
-      It goes on until the moon is high. In the end they are lying on their backs in the grass, all three, hiccupping. "You are much better than the last one who had that house," says the biggest one. "He only screamed." The bowl is quite forgotten. You fill it with honey anyway, and leave it by the door.
-      -> effects: xp: 15, flags: [ho_e_honey_done], log: You got three very small friends at the mound.
 
 === END OF FILE hearth-scenes-33.txt

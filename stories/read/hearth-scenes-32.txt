@@ -1,4 +1,91 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 32 of 35
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 32 of 37
+
+======================================================================
+SCENE ho_q_dice: The Boy with the New Boots
+label: Watch the stranger who always wins, k: adv, at: hall, who: thyra, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_dice_on], not_flags: [ho_q_dice_done], min_age: 18, start: a
+People: id: thyra, name: Thyra Loudlaugh, gender: woman, age: 47, role: Plays dice, and wins; id: stig, name: Stig, gender: man, age: 22, role: A stranger who always wins; id: eldrid, name: Eldrid Nightbraid, gender: woman, age: 30, role: Buys and sells secrets
+
+[step a] pic: p2_1, day: False
+He is called Stig, he is twenty-two years old, and he smiles as if everybody was his friend. A pile of silver lies in front of him. On top of it there is a plain, thin ring. He rolls. Two sixes. "Lucky again," he says and spreads out his arms.
+Thyra is sitting across from him with her hands flat on the table. There is no laughter in her. Behind her, in the shadows, sits Eldrid. She lifts one finger, and moves it, very slightly, downwards. She knows something. She also wants to be paid for it.
+You look at the dice. They are ordinary. You look at his hands. They are clean. And yet you have the feeling that somebody is laughing at you, very quietly, from under the table.
+  * Look under the table   (roll: stat: WIS, dc: 12, mark: 1, th: word)
+    goes well: You drop your spoon and bend down to get it. Under the table sits a nisse, no bigger than a cat. He is lying on his back and pushing the plank up from below, exactly when the dice stop. He sees you. He puts a finger on his lips.
+      You put your porridge down on the floor, with butter in it. He looks at it. He looks at the boy. "He only gives me water gruel," says the nisse aloud. And then he moves to the other side of the table. Thyra rolls eleven double sixes in a row. The whole hall hears her laugh again.
+      -> effects: xp: 35, silver: 4, people: [id: thyra, bond: 18], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
+    goes wrong: You bend down, and get a boot in the face. "Oh, sorry," says Stig sweetly.
+      But the boot is new, and it is stiff, and it hurt him more than it hurt you. "Ow!" says Stig, and jumps up. The table goes over, and out from under it rolls a very small, very angry nisse in a red cap. It becomes quiet. "That," says Thyra slowly, "is actually a really good trick." She starts to laugh. She wins the ring back in the next round.
+      -> effects: xp: 25, hp: -1, people: [id: thyra, bond: 18], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
+  * Tell Eldrid a secret, and hear what she knows   (mark: 1, th: people)
+    then: You bend down to her ear. You tell her something that you have never told anybody. Eldrid listens, and for a moment she looks quite moved. "He is Thyra's stepson," she whispers back. "The old man's boy from before. He thinks that she only took the silver. He has come to take it back."
+      You say it aloud. Thyra lifts her head. "Little Stig?" she says. "You were seven. You hid under the table." His smile disappears, and there is only a boy left. "I loved him, you fool," says Thyra. She pushes the entire pile over to him. "That was always yours. But the ring is mine." He gives it to her. They sit there until dawn and talk about the same man.
+      -> effects: xp: 40, people: [id: thyra, bond: 20; id: eldrid, bond: 10], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
+  * Challenge him yourself, with Thyra's two-tailed coin   (mark: 0)
+    then: "One throw," you say. "Everything against the ring. Heads you win, tails I win." Stig looks at the coin. He looks at you. Under the table something begins to giggle.
+      Tails. "One cannot push on a coin in the air," you say kindly to the table. The nisse comes out. He takes off his cap to you, with great respect. Stig turns around and is going to run, but he stops when Thyra calls. "Sit down, boy," she says. "You need somebody to teach you to lose first." He is there every evening now. He is getting quite good at it.
+      -> effects: xp: 35, people: [id: thyra, bond: 16], flags: [ho_q_dice_done], log: You found out why Thyra Loudlaugh lost at dice, and she got her laugh and her ring back.
+  * Ask why Thyra married and take her first answer as the whole truth   (bad: 1, mark: -2, th: word)
+    then: "That ring was my father's!" Stig shouts. "Did you ever love him?"
+      People start shouting back. You ask Thyra why she married the man.
+      "For his money," she says. "And then I..."
+      You turn to Stig. "There you are. You've had your answer. Give her the ring and you can go."
+      It ends the shouting. He puts the ring in her hand and walks out. Thyra tries to follow, but a whole bench has to move first.
+      "I had eleven years with that man," she says. "You might have given me another breath."
+      -> effects: people: [id: thyra, bond: -8], flags: [ho_q_dice_done; ho_bad_q_dice], log: You cut Thyra short. Stig left believing she had wanted only his father's money., qend: ho_q_dice_done
+  * Send Stig away before Thyra can make a scene   (bad: 1, mark: -1, th: people)
+    then: You point to the ring. "What do you want with that?"
+      "It was my father's," Stig says. Thyra gets up so fast that the bench goes over. You know how far her voice carries. You would like to get out of this with some dignity.
+      "Give it back and go," you whisper. "I'll calm her down."
+      Stig slips the ring off the pile and puts it beside her hand. By the time she gets round the table, he's gone.
+      "Little Stig," she says. You have to lean close to hear her. "Where's he staying?"
+      -> effects: people: [id: thyra, bond: -4], flags: [ho_q_dice_done; ho_bad_q_dice], log: You got the ring back for Thyra and sent her stepson away before she could speak to him., qend: ho_q_dice_done
+  + extra choice: Play against him with your eyes shut, and lose on purpose until he gets dizzy   (same result as choice 3, mark: 0)
+    then: You lose your belt. You lose your hat. You lose a cow that you don't have. "Again!" you say, beaming. Stig is starting to sweat. Nobody has ever been this happy about losing. Under the table somebody is panting; it's hard work to push up a plank forty times in a row. "Again!" you say.
+      At forty-one the plank stays down. There's a small, exhausted sound, and a red cap rolls out on the floor with a nisse in it. "I want my SUPPER," he says. The whole hall roars. Thyra laughs so that the lamps swing. She takes her ring back, and she picks up the boy by his collar. "Sit," says Thyra Loudlaugh. "And you too, little one. There's porridge."
+  + extra choice: Ask Stig, quietly, what he really came here for   (same result as choice 2, mark: 2, but with: flags: [ho_good_q_dice])
+    then: "To win," says Stig. The smile is in place. But you just wait, and it isn't easy to keep a smile up on your own. It slides a bit at one side. He looks at the ring. "It was my father's," he says. "She took everything. I was seven." His voice has become much younger than his boots.
+      Thyra has heard it. She has gone quite white. "Stig?" she says. "LITTLE Stig? I looked for you for two years, boy. Your uncle said that you were dead." Nobody at the table is breathing. Eldrid pushes the whole pile of silver over to him with one finger, and for once she doesn't ask for anything for it. Those two sit there until morning. They have the same laugh. You hadn't noticed that before.
+
+======================================================================
+SCENE ho_q_poem: The Lamb
+label: Sit in the front row for Bodvar, k: adv, at: hall, who: bodvar, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_poem_on], not_flags: [ho_q_poem_done], min_age: 18, start: a
+People: id: bodvar, name: Bodvar Bearshirt, gender: man, age: 45, role: A berserker who makes woollen socks; id: aslak, name: Aslak Fairweather, gender: man, age: 29, role: A skald who makes songs for pay and calls out goods for sale on the quay.
+
+[step a] pic: p2_1, day: False
+The hall is full. Bodvar comes up on the floor, and the planks bend under him. He is wearing his bearskin, but somebody has combed it. The birch bark looks tiny in his hand. It shakes.
+"The Lamb," he growls. Somebody at the back giggles, out of nerves. Bodvar's eyes begin to turn red. A vein comes up in his forehead. The bench beside him creaks, because he has got hold of it. Aslak, who is keeping the evening going, takes a quick step back.
+Bodvar looks for you. He finds you. You can see it in his face: the old rage is right behind it, and it would be so easy. It has always been easier than this.
+  * Say the first line together with him   (roll: stat: CHA, dc: 12, mark: 2, th: people)
+    goes well: You have heard him mumble it over his wool for a week. "It was so small," you say aloud. The red goes out of his eyes. "It was so small," says Bodvar, "and it was wet. I held it, and I did not know yet, that hands like mine can also be a place to sleep."
+      It is completely quiet in the hall. Then somebody sniffs. It is Hrolf. Then it is everybody. Afterwards Aslak comes over. "I have made poems for silver for ten years," he says. "I have never got them to stop drinking." Bodvar gives him a mitten.
+      -> effects: xp: 40, renown: 1, people: [id: bodvar, bond: 20; id: aslak, bond: 5], flags: [ho_q_poem_done; ho_good_q_poem], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
+    goes wrong: "It was so SHEEP," you say, much too loudly. It is not the right line. It is quiet for one terrible moment. Then Bodvar begins to laugh. It starts as thunder far away, and then it is right above you. The whole hall laughs, and nobody is laughing AT anybody.
+      "It was so small," he says afterwards, easily, with tears in his eyes, and he reads all of it. Nobody makes a sound. They ask to hear it again. He reads it three times.
+      -> effects: xp: 30, people: [id: bodvar, bond: 20; id: aslak, bond: 5], flags: [ho_q_poem_done; ho_good_q_poem], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
+  * Hold up the hat he made for you, and put it on   (mark: 1, th: people)
+    then: You put it on, with ear flaps and everything. It is a very ugly hat. Everybody can see it. Bodvar sees it, and his chin begins to tremble.
+      He lets go of the bench. He reads. It is about a lamb who came too early, and about a man who sat up with it for three nights because he did not have anybody else who needed him. When he has finished, he does not hear the applause. He has gone straight down from the floor and lifted you up. "You put it ON," says Bodvar.
+      -> effects: xp: 35, people: [id: bodvar, bond: 22], flags: [ho_q_poem_done], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
+  * Turn around and stare at the one who giggled   (mark: 0)
+    then: You do not say anything. You only look. One by one the others turn as well, until the whole hall is looking at Torfi Saltlip. "It was a sneeze," says Torfi in a small voice.
+      Bodvar clears his throat. "It is all right," he says. "I was also afraid of lambs in the beginning." This time everybody laughs, and so does he. Then he reads. Torfi is the one who cries most. He asks if he may have it on birch bark.
+      -> effects: xp: 30, people: [id: bodvar, bond: 16], flags: [ho_q_poem_done], log: You sat in the front row when a berserker read his first poem. There was not a dry eye in the hall.
+  * Get the first laugh by bleating from the front row   (bad: 1, mark: -2, th: word)
+    then: You would rather have the hall laughing with you than sit there waiting for that bench to break. You give a small, frightened bleat. It is a very good likeness. Even Aslak has to turn away.
+      Bodvar lets go of the bench. He reads the whole poem, looking at the roof. When he comes to the line about the lamb falling asleep in his hands, somebody bleats again.
+      Afterwards he bends down to you. "I picked that seat for you myself."
+      -> effects: people: [id: bodvar, bond: -10], flags: [ho_q_poem_done; ho_bad_q_poem], log: You started the bleating that followed Bodvar through his first reading of The Lamb., qend: ho_q_poem_done
+  * Slip out of the front row before the bench breaks   (bad: 1, mark: -1, th: people)
+    then: You move to the door. From here you can reach the yard in two steps if the rage takes him. It feels good to have the latch in your hand.
+      Bodvar looks down at your empty place. He pushes the bench away very carefully, sits on the floor and reads the poem to his knees. By the last line you can hear people crying.
+      You start back towards him. Bodvar puts his bearskin on your seat and sits beside it.
+      -> effects: people: [id: bodvar, bond: -4], flags: [ho_q_poem_done; ho_bad_q_poem], log: You left the seat Bodvar had asked you to take. He finished his poem looking down., qend: ho_q_poem_done
+  + extra choice: Take his mitten out of your pocket and start to work on it, badly   (same result as choice 1, mark: 1)
+    then: You haven't the faintest idea how one does it. The bone needle flies across the floor. Bodvar stares at you. The red in his eyes flickers. "You're holding it upside down," he growls across the hall. "Like this?" you say. "NO," says Bodvar. "Round the THUMB." He's let go of the bench. He's quite forgotten to be a berserker.
+      "What was it that you were going to read?" you ask. He looks down at the birch bark. "Oh. That," he says. "It was so small, and it was wet." He says it as if there was nobody there but you. When he's finished, you could hear a feather fall. Then Hrolf blows his nose, and everybody wants to hear it again.
+  + extra choice: Shout that anybody who laughs has to read one of their own   (same result as choice 3, mark: 1)
+    then: You could cut the silence with a knife. Twenty hardened men look down into their cups. "I haven't got one," somebody mumbles. "I've got one," says a small voice from the corner. It's the one who giggled. "But it's about my cow."
+      Bodvar looks at him. The red goes out like embers in the rain. "I'd like to hear that one," he says. "Afterwards." And then he reads. It's about a lamb and a pair of big hands. That evening it turns out that eleven men in Alder Bay have a piece of birch bark in their pocket. They go on until it gets light. The one about the cow makes Aslak cry.
 
 ======================================================================
 SCENE ho_q_string: The One Who Owned the String
@@ -9,25 +96,36 @@ People: id: svala, name: Svala Stringfinger, gender: woman, age: 25, role: Plays
 Geir has lit a lantern and put out a honey cake. "For whoever it is," he says. "One should have something to offer." Svala unties the blanket. Her hands are shaking.
 The fiddle begins at once. One string, thin and clear, and it is a tune that goes up like a question and never gets an answer. The grass on the mound moves, although there is no wind. A woman of mist is sitting there. She has a harp in her lap. It lacks one string.
 "I sold it to you," says Geir to Svala. He is quite white. "It was lying on top of the ground after the rain. I thought that it was only a bit of gut. I did not know that it was HERS." The woman turns her face towards you. She does not look angry. She is only listening, the way one listens for steps on the stairs.
-  * Ask Svala to answer the tune
+  * Ask Svala to answer the tune   (mark: 1, th: people)
     then: "I do not know it," says Svala. "It is a question," you say. "What would you answer?" She lifts the bow. For once she does not play fast. She plays four slow notes.
       The woman of mist closes her eyes. Then she answers, and Svala answers her again, and they go on like that until the moon is high, one living and one dead, and you and Geir sit in the grass and hold hands out of pure emotion. When it is quiet, the string is back in the harp. In its place on the fiddle there is a new one. It shines like silver.
       -> effects: xp: 40, people: [id: svala, bond: 18; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  * Put the string back in the harp yourself   (roll: stat: DEX, dc: 12)
+  * Put the string back in the harp yourself   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You loosen it, and hold it out. Your hand goes right into the cold, and it hurts all the way up to your shoulder. But you find the peg. You twist, once, twice. The woman lays her hand on yours to show you how tight.
       She plays the tune, the whole of it, and it has an ending. It is so beautiful that Geir takes off his hat. "That was all she wanted," says Svala. "To be allowed to finish." Your fingers are cold for a week, but they can suddenly play a little.
       -> effects: xp: 40, hp: -1, people: [id: svala, bond: 16; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
     goes wrong: The peg is made of mist, and it is not easy to get hold of. The string snaps back and hits you on the nose. The woman of mist puts her hand over her mouth. Is she laughing? She IS laughing. It sounds like small bells.
       Then she takes the string out of your hand, puts it in place with one single movement, as only a person can who has done it ten thousand times, and pats you on the cheek. It is like being patted by a snowdrift.
       -> effects: xp: 30, hp: -2, people: [id: svala, bond: 16; id: geir, bond: 8], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  * Ask her who she is waiting for
+  * Ask her who she is waiting for   (mark: 2, th: people)
     then: She lifts her hand and points at Geir. "Me?" says Geir. No, she points at the thing he is wearing around his neck, an old bronze key. "I found that one too," he says. "On the other side. In the other grave." It becomes quiet.
       You walk around the mound together with the lantern. Geir puts the key back, and says sorry. A man of mist sits up, rubs his eyes, and hears the tune. You have never seen anybody run like that. Svala takes the string off her fiddle and gives it back, and the woman winds it onto her harp. On that night there is dancing in the mound, and Svala is the one who plays.
-      -> effects: xp: 45, people: [id: svala, bond: 16; id: geir, bond: 12], flags: [ho_q_string_done], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
-  + extra choice: Clear your throat and ask if she takes requests   (same result as choice 3)
+      -> effects: xp: 45, people: [id: svala, bond: 16; id: geir, bond: 12], flags: [ho_q_string_done; ho_good_q_string], log: You gave a string back to the one who owned it, and she had been dead for three hundred years.
+  * Take silver to show a treasure hunter the grave   (bad: 1, mark: -2, th: home)
+    then: A man with a spade stops on the path. "I'll pay well if Geir can show me where he finds such things."
+      You point out the grave yourself and hold out your hand. He pays you four pieces of silver.
+      Svala gives the string back. As the woman tightens it, the man asks Geir whether he found anything else worth digging for.
+      Geir stands up. "You can put that spade down," he says very politely. Behind him the woman folds both arms over her harp.
+      -> effects: silver: 4, people: [id: geir, bond: -7], flags: [ho_q_string_done; ho_bad_q_string], log: You sold the location of the harp player's grave while Svala returned her string., qend: ho_q_string_done
+  * Mark the grave so others can hear the tune without you   (bad: 1, mark: -1, th: home)
+    then: People will want you to bring them here night after night once they hear about this. You cut a harp into the turf above the grave and make a trail of white stones from the path.
+      "She might like to choose her company," says Geir.
+      Svala fits the string to the harp. The woman plays one clear note. Two men on the path stop, see your trail and come up to ask what else is buried here. One starts feeling about in the grass.
+      -> effects: people: [id: geir, bond: -3], flags: [ho_q_string_done; ho_bad_q_string], log: You marked the harp player's grave for visitors, and strangers began searching it., qend: ho_q_string_done
+  + extra choice: Clear your throat and ask if she takes requests   (same result as choice 3, mark: 1)
     then: The woman of mist looks up. Nobody has asked her that for three hundred years. She has almost forgotten that people ask. She thinks about it, and then she holds up the harp, and points at the gap where the string should've been, with a small shrug. It's so ordinary that all three of you start to breathe again.
       "We'll fix that," says Svala. She loosens the string herself and hands it over. The woman tightens it. Then she nods to you, and raises one eyebrow. "Something you can dance to," you say. There's movement in the other mound. A man of mist sits up, sleepy, and he hears it. You've never seen anybody run like that.
-  + extra choice: Sit down beside her in the grass, without saying anything   (same result as choice 1)
+  + extra choice: Sit down beside her in the grass, without saying anything   (same result as choice 1, mark: 1)
     then: It's cold there, as it is by an open well. She looks at you out of the corner of her eye. The fiddle plays its question, over and over. After a while Svala comes and sits on the other side of her, and Geir puts the honey cake in the middle. So you sit there, all four of you, and look out over the bay.
       "I also wait for people," says Svala into the air. The mist turns its face to her. Then Svala lifts her bow and plays, not an answer, only something that keeps the question company. When the moon goes down, the string is back in the harp. In the fiddle there's a new one, thin as moonlight. The honey cake is gone, too.
 
@@ -40,119 +138,36 @@ People: id: arnkel, name: Arnkel Hayseed, gender: man, age: 30, role: The unluck
 You lie on your stomachs behind a wall. The moon is up. The scarecrow stands in the middle of the field with its arms out and a turnip for a head. Nothing happens for a very long time. Arnkel has got an ant in his ear.
 Then the scarecrow climbs down from its pole. It stretches its back. It bends down and starts to pick stones. One by one it carries them over to the edge of the field and puts them in a neat pile. It pulls up a weed. It shakes its turnip head at the crooked furrows.
 "It is WORKING," whispers Arnkel. "That is my father's old shirt," he says then, in quite another voice. "I put it in my father's shirt."
-  * Go out to it together, without the pitchfork
+  * Go out to it together, without the pitchfork   (mark: 2, th: home)
     then: You walk slowly over the field. The scarecrow stops, with a stone in its arms. Arnkel stands in front of it. He tries to say something, and cannot do it. Then he bends down, takes hold of the next stone, and carries it over to the pile.
       They work side by side all night, and you carry as well. Nobody says a word. When the sun comes up, the field is clean, and the scarecrow is back on its pole with its hat on. There is a hand made of straw on Arnkel's shoulder. It is only the wind that has put it there, of course.
-      -> effects: xp: 40, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-  * Sneak up close to hear if it says something   (roll: stat: DEX, dc: 12)
+      -> effects: xp: 40, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done; ho_good_q_scare], log: You watched over a scarecrow that was somebody's father.
+  * Sneak up close to hear if it says something   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You crawl along a furrow, and you hear it. The turnip is mumbling. "Too deep," it says. "Too deep, my boy. And why have you put the gate THERE?" You crawl back and repeat it word for word.
       Arnkel puts both hands over his face. "He said that every single day," he says. "I thought that I would never have to hear it again." He laughs, and dries his eyes. The next morning he moves the gate. The sun comes out. A scarecrow cannot smile, but somebody has carved the mouth a little higher.
       -> effects: xp: 40, people: [id: arnkel, bond: 18], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
     goes wrong: You step on a rake. It hits you right between the eyes. The scarecrow turns around. It looks at you, lying there, and it looks at Arnkel, who has got himself caught in the wall. It puts its straw hands on its hips.
       "That is how he always stood," says Arnkel, and then he begins to laugh. "EXACTLY like that!" The scarecrow comes over, helps you up, and gives the rake to Arnkel. It points at the field. "Yes, Father," says Arnkel.
       -> effects: xp: 30, hp: -1, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-  * Whisper to Arnkel that he should tell it that he is managing
+  * Whisper to Arnkel that he should tell it that he is managing   (mark: 1, th: people)
     then: "But I am not," whispers Arnkel. "The roof leaks. The gate has no fence. It only rains on me." "And you are still here," you say.
       He gets up. "Father!" he shouts across the field. His voice breaks. "It is going terribly! But I am not giving up!" The scarecrow stands quite still. Then it takes off its hat, and bows its turnip head, for a long, long time. In the morning the shirt is hanging folded over the gate. The first straight turnip Arnkel has ever grown is lying on top of it.
       -> effects: xp: 40, food: 2, people: [id: arnkel, bond: 20], flags: [ho_q_scare_done], log: You watched over a scarecrow that was somebody's father.
-  + extra choice: Cough, and offer it a cup of something warm   (same result as choice 1)
+  * Lend the scarecrow to a neighbour in return for a cartload of hay   (bad: 1, mark: -2, th: home)
+    then: You call across the wall to a neighbour who is still out picking stones. He offers a whole cartload of hay for a night's help. You shake hands over the wall before Arnkel can speak.
+      The neighbour leads the scarecrow away by the sleeve. At the gap in the wall a strip of cloth tears loose and blows out over the fields.
+      All night you hear stones falling on the other side of the wall. On this side Arnkel works alone. When the sun comes up, you find the hay at your gate.
+      -> effects: people: [id: arnkel, bond: -8], flags: [ho_q_scare_done; ho_bad_q_scare], log: You traded a night's work for hay. Arnkel worked alone while the scarecrow cleared another field., qend: ho_q_scare_done
+  * Use the loose sleeve to haul the stones away faster   (bad: 1, mark: -1, th: home)
+    then: You have no wish to spend the whole night going back and forth with one stone at a time. You roll three into the long fold of cloth hanging from the scarecrow's wrist.
+      "That shirt was old when I was little," Arnkel says.
+      You lift. The seam holds. The cloth beside it doesn't. The stones tumble out and the scarecrow starts picking them up again with its bare straw arm. Arnkel crawls along the furrow gathering every scrap of cloth he can find.
+      -> effects: people: [id: arnkel, bond: -4], flags: [ho_q_scare_done; ho_bad_q_scare], log: You tore the sleeve of Arnkel's father's shirt trying to carry three stones at once., qend: ho_q_scare_done
+  + extra choice: Cough, and offer it a cup of something warm   (same result as choice 1, mark: 1)
     then: The scarecrow freezes with a weed in its hand, like somebody who's been caught in the middle of the night with their fingers in the honey. You hold out the cup. It looks at the cup. It looks down at its straw stomach. Then it takes it, very politely, and pours it out over the driest turnip in the row.
       "He never took anything for himself either," says Arnkel. His voice isn't quite behaving. "Father. You can rest now." The scarecrow shakes its head. It points at the row, all the way down. So you take a row each. When the sun comes up, everything has been weeded. It's back on its pole, and the empty cup is hanging on its thumb.
-  + extra choice: Tell Arnkel that he should ask what he has been wondering about   (same result as choice 3)
+  + extra choice: Tell Arnkel that he should ask what he has been wondering about   (same result as choice 3, mark: 2, but with: flags: [ho_good_q_scare])
     then: He lies there with his nose in the grass for a good while. Then he gets up, with an ant in his ear, and goes out on the field. "Were you disappointed?" he asks. That's all. He's been carrying it for nine years. "That it was me who got the farm? And not somebody who could do it?"
       The scarecrow puts down its stone. It walks over to him, with that stiff gait, and it takes off its hat and puts it on Arnkel's head. It pulls it well down over the ears. Then it pats the hat, twice, so that the straw flies. You've got something in your eye. In the morning the shirt lies folded on the gate, and there's a turnip on top of it, as straight as a candle.
-
-======================================================================
-SCENE ho_q_dream: The Guard Who Could Not Sleep
-label: Find the one who is dreaming too hard, k: adv, at: mound, who: eilif, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_dream_on], not_flags: [ho_q_dream_done], min_age: 18, start: a
-People: id: eilif, name: Eilif Mosscloak, gender: man, age: ancient, role: Guards the door of the mound; id: tuva, name: Tuva Underhill, gender: woman, age: ancient, role: Lives in the mound, and is curious
-
-[step a] pic: p7_2, day: False
-Tuva is sitting on the top of the mound with her chin in her hands. "It is him," she says and points with her toe. "He has stood there since they closed the door. He says that he is not sleeping. But look."
-Eilif Mosscloak is standing at the gate with his spear. His eyes are open, but he does not see you. His lips are moving. "Nobody may enter," he mumbles. "Nobody may enter. I must not sit down. They said that they would come and relieve me. They said that it was only until the morning." There are tears running down through the moss.
-"That was six hundred years ago," whispers Tuva. "They forgot him. Nobody has dared to say it to him."
-  * Say it to him, kindly
-    then: You stand in front of him, and wait until he sees you. "Eilif," you say, "the morning has come. It came a long time ago. They forgot to tell you, and that was wrong of them." He looks at you. He looks for a very long time.
-      "So I did it?" he asks at last. "I stood here until the morning?" "You did it," you say. "Nobody has ever kept a watch better." The spear falls out of his hand. He is asleep before he reaches the grass, and Tuva catches his head. Down in the village an old völva turns over in her bed and begins to snore.
-      -> effects: xp: 40, people: [id: eilif, bond: 20; id: tuva, bond: 6; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
-  * Put on his helmet, and say that you have come to relieve him   (roll: stat: CHA, dc: 12)
-    goes well: You straighten your back and stamp your foot. "Guard Eilif!" you call. "I am here to relieve you." Something wakes up in his face. He turns, stiffly, one step to the left, and salutes. "All quiet," says Eilif. His voice cracks. "All quiet for... for a while."
-      "Well done," you say. "Go and lie down." And he does. You stand there the whole night with the spear, since you said that you would. Tuva comes up with soup. At dawn there is a primrose growing between your feet.
-      -> effects: xp: 45, people: [id: eilif, bond: 20; id: tuva, bond: 8; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
-    goes wrong: The helmet slides down over your eyes. You salute a tree. "I am here to relieve you," you say to the tree.
-      It is quiet. Then you hear a rusty sound, like a gate that has not been opened for a very long time. It is Eilif, laughing. "You hold the spear upside down," he says. "Nobody has ever sent anybody worse." He takes the helmet off you, wipes his eyes, and sits down in the grass. "They are not coming, are they?" he says. "No," you say. "But I am here." That turns out to be enough.
-      -> effects: xp: 35, people: [id: eilif, bond: 22; id: tuva, bond: 6; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
-  * Ask Tuva to fetch everybody inside, so that they can thank him
-    then: "Now?" says Tuva. "In the middle of supper?" Then she sees his face, and she runs. And they come, hundreds of them, with lamps in their hands, in fine clothes that have not been out in the air since the ice. They become quiet when they see him.
-      The oldest of them goes first. She takes off her crown and puts it in the grass in front of his feet. "We forgot you," she says. "And yet you stood there." One after another they bow. Eilif blinks. "Was it the right door?" he asks. It was the right door. They carry him in to supper.
-      -> effects: xp: 45, people: [id: eilif, bond: 16; id: tuva, bond: 12; id: groa, bond: 10], flags: [ho_q_dream_done], log: You relieved a guard who had stood at his post for six hundred years.
-  + extra choice: Ask him to tell you about the morning he is waiting for   (same result as choice 1)
-    then: "The morning?" says Eilif. It's the first question he's had in six hundred years. His eyes find you, slowly. "There'll be sun on the gate. And they'll come with bread. And somebody'll say, good, Eilif, go home and lie down." He swallows. "I've thought about the bread a lot."
-      You've got a slice in your bag. It isn't quite fresh. You put it in his hand, and turn him round by the shoulders, very gently. The sun's coming up behind the hill. It hits the gate. "Good, Eilif," you say. "Go home and lie down." He's asleep before he's finished chewing. Tuva catches him. She's crying, and she doesn't mind that you see it.
-  + extra choice: Bang on the gate and shout that they have forgotten somebody   (same result as choice 3)
-    then: You bang so that the entire mound rings. "HELLO!" you shout. "YOU'VE LEFT A MAN OUT HERE!" It goes quiet in there. Then comes a clatter, as if two hundred people had dropped their spoons at the same time. The gate opens, just a crack. An old eye looks out. It looks at the guard. It gets bigger and bigger.
-      "Is that EILIF?" says the eye. "We thought that he'd gone HOME!" And then they all come out, in their slippers, with blankets, and soup, and shame. They stand in a queue to say sorry. "Did anybody get in?" asks Eilif. "Nobody," says the oldest one. "Not in six hundred years." He nods. He's smiling. Then he lets them carry him.
-
-======================================================================
-SCENE ho_q_silver: Somebody Is Humming
-label: Hide in the grove and see who takes the bowls, k: adv, at: grove, who: yngvi, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_q_silver_on], not_flags: [ho_q_silver_done], min_age: 18, start: a
-People: id: yngvi, name: Yngvi Softvoice, gender: man, age: 24, role: Helps Thorolf with the offerings; id: thorolf, name: Thorolf Greycloak, gender: man, age: 70, role: The goði. Leads the offerings to the gods in the grove.; id: omund, name: Omund Hundred-Coats, gender: man, age: 64, role: A beggar with the manners of a king
-
-[step a] pic: p2_2, day: False
-It is almost dark. Yngvi is lying beside you under a bush, with freshly combed hair. Then you hear it: somebody is humming, a children's song. A man comes between the trees. He walks as if he was in his own hall. It is Omund Hundred-Coats.
-He bows to the stone. He takes the silver bowl, and dries it on his sleeve. "Thank you, my lords," he says. "It goes to the widow by the marsh this time. She has four little ones, and the roof has fallen in. I will tell her that it is from you." Then he puts something in its place: a daisy.
-Yngvi grips your arm. Behind you a branch breaks. Thorolf is standing there, wide awake, with his staff in his hand. He has heard every word.
-  * Go out and speak for Omund before anybody else does   (roll: stat: WIS, dc: 12)
-    goes well: "He takes from the gods," you say, "and he gives it to those who have prayed to them. Who is it, then, who has answered?" It becomes quiet in the grove. Omund stands with a straight back and waits, like a king who is about to lose his head.
-      Thorolf comes forward. He picks up the daisy, and he looks at it for a long time. "For fifty years I have wondered how they do it," he says. "I thought that it was with thunder." He puts the bowl back in Omund's hands. "Next week there will be two," says Thorolf.
-      -> effects: xp: 45, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 16], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
-    goes wrong: "He, um, the bowls, the roof," you say. It does not come out as you had planned. "THE WIDOW!" you shout at last, a little desperately.
-      Thorolf looks at you with great patience. "I am old, not deaf," he says. "I heard him." He goes over to Omund, and for a moment you think that he is going to hit him. Then he takes off his own cloak and hangs it around the beggar's shoulders. "It is cold by the marsh," says Thorolf.
-      -> effects: xp: 35, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 16], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
-  * Whisper to Yngvi that he should decide, since he is the one who serves here
-    then: Yngvi has never decided anything. He gets up, with leaves in his hair. His voice shakes. "Omund," he says. "You should have asked." Omund bows his head. "And I should have looked," says Yngvi. "I polish those bowls every day. I never once asked myself who needed them."
-      He takes the last bowl down from the stone and gives it to him. "Freyja says yes," says Yngvi, and now his voice is not shaking. Thorolf says nothing at all. He looks at the boy as one looks at the sun when it comes up.
-      -> effects: xp: 45, people: [id: yngvi, bond: 22; id: thorolf, bond: 8; id: omund, bond: 12], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
-  * Go with Omund to the marsh this very night
-    then: You walk there together, all four of you, with the bowl, a sack of flour and Thorolf's only hammer. The widow opens the door with a knife in her hand and lowers it slowly. You mend the roof by lamplight. Thorolf holds the ladder, and falls asleep standing.
-      The children count the men on their fingers. "Are you the gods?" the smallest one asks. Omund looks at Yngvi, who has straw in his hair, and at Thorolf, who is snoring. "Tonight we are," says Omund.
-      -> effects: xp: 45, hp: -1, people: [id: yngvi, bond: 16; id: thorolf, bond: 12; id: omund, bond: 18], flags: [ho_q_silver_done], log: You found out who was taking the silver of the gods, and it turned out that they were in on it.
-  + extra choice: Come out and ask if he needs somebody to carry the other end   (same result as choice 3)
-    then: Omund doesn't jump. He looks at you as if you were the first person on time. "Yes, please," he says. "It's a long way, and there's a roof." Yngvi crawls out from under the bush with leaves in his hair. "I've got a hammer," says Thorolf's voice out of the dark. All of you jump at that.
-      So you walk to the marsh, four guilty consciences and one silver bowl. The widow has a knife in her hand when she opens the door. Afterwards she's got a roof. The smallest one falls asleep on Thorolf's foot, so he can't leave before it gets light. "I've prayed for sixty years," he whispers to you. "I believe that this is the first time I've been of any USE."
-  + extra choice: Ask Omund why he always leaves a daisy   (same result as choice 1)
-    then: "One can't just TAKE," says Omund, quite shocked. "I'm not a thief." It becomes very quiet in the grove. He looks at the daisy, and at the silver bowl, and at Thorolf, who is standing there with his staff. "It's a very GOOD daisy," he says.
-      A strange sound comes from Thorolf. It takes a while before you understand that he's laughing. "I've wondered about those," says the old gode, wiping his eyes. "Eleven bowls gone, and eleven daisies. I thought that Freyja was trying to tell me something." He picks it up and puts it in his beard. "She was. Take the bowl, man. And ask, next time. I'd have helped you carry it."
-
-======================================================================
-SCENE ho_q_mother: The Table for One
-label: Stand beside Rannulf when his mother comes, k: adv, at: well, who: rannulf, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_q_mother_on], not_flags: [ho_q_mother_done], min_age: 18, start: a
-People: id: rannulf, name: Rannulf Ashbow, gender: man, age: 26, role: Was an outlaw, and shoots well; id: ragnhild, name: Ragnhild, gender: woman, age: 61, role: Rannulf's mother
-
-[step a] pic: p1_2, day: True
-She is small and grey, with a stick and a basket of eggs. Rannulf is standing behind the baker's wall with his back pressed against the stones. He has washed. He has shaved, and cut himself. "I cannot do it," he says. "I can shoot a pine cone at eighty steps. I cannot do this."
-She is bargaining over a cabbage. She has a laugh that is just like his, only more worn. Then she turns around to go, and she drops an egg. It rolls across the street, over the stones, without breaking, and it stops against the wall. Right beside Rannulf's boot.
-She comes after it. In three steps she will be around the corner.
-  * Take his hand, and do not let go of it
-    then: His hand is as cold as ice. She comes around the corner. She bends down for the egg, and she sees the boots. She knows those boots. She made them.
-      She gets up very slowly. She does not scream. She puts her hand up and wipes the blood off his chin with her thumb, as if he was six years old. "You never learned to do that properly," she says. Then he bends down, and she holds him, and the whole basket of eggs falls to the ground, and nobody cares. You let go then. It is all right now.
-      -> effects: xp: 45, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
-  * Go to meet her first, so that she can sit down when she hears it   (roll: stat: WIS, dc: 12)
-    goes well: "Good day," you say. "Would you sit down for a moment?" She looks at your face. "Is it about my boy?" she asks. "Have they found him?" You help her down onto the bench. "He found himself," you say. "He is standing behind that wall. He is afraid that you are angry about the sheep."
-      She is up again before you have finished. "ANGRY?" she shouts so that it rings. "I ATE THAT SHEEP! IT SAVED MY LIFE! RANNULF!" He comes out. He has never been so well scolded in his life, and she kisses him between every word.
-      -> effects: xp: 45, people: [id: rannulf, bond: 20], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
-    goes wrong: "Good day," you say. "Your son is... he is not... do not be frightened." It is the worst thing you could have said. She turns white and drops the stick.
-      "MOTHER!" shouts Rannulf, and he is there, he has jumped over the entire wall. He catches her before she falls. It turned out that he could do it after all, when he did not have time to think. "You are thin," she whispers against his shoulder. "You should talk," says Rannulf.
-      -> effects: xp: 35, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
-  * Knock on the wall beside him, three times
-    then: Knock, knock, knock. Rannulf looks at you. Then he understands it. He turns to face the corner, and lifts his own hand. She has stopped on the other side. It is completely quiet.
-      Knock, knock, knock, says Rannulf on the stones. "Who is there?" says an old voice. He tries to answer. He has to try three times. "It is me, Mother," he says. "May I come in?" "You have never needed to ask about that," she says, and then she is around the corner.
-      -> effects: xp: 45, people: [id: rannulf, bond: 22], flags: [ho_q_mother_done], log: You stood beside a man who did not dare to knock, and his mother set the table for two.
-  + extra choice: Say that she has kept a place for him at the table every single day   (same result as choice 1)
-    then: "She has?" says Rannulf. He knows it, because he's heard it from others. But it's something different when somebody says it to his face. He looks down at his hands. They can shoot a pine cone at eighty steps. "I've got nothing with me," he says. "I can't come home with nothing."
-      You pick up the egg and put it in his hand. "There," you say. So when she comes round the corner, he's standing there, tall as a door, washed and cut and terrified, and holds out an egg. She looks at the egg. She looks up, and up. "You're late for supper," says his mother. Her voice breaks in the middle. You turn and look at the well for a good while.
-  + extra choice: Say that he can always go and hide behind an even smaller wall   (same result as choice 3)
-    then: He looks at the wall. It reaches to his belly button. He looks at you. Something that's stuck fast in his chest lets go, and out comes a laugh, far too loud, and it's exactly the same as hers. On the other side of the corner the steps stop.
-      "That laugh," says an old voice. "I know that laugh." He puts his hand over his mouth. It's too late. "It's your father's," says the voice. "And mine. There are only two people who've got it, and one of them's ME." Rannulf shuts his eyes. "Good day, Mother," he says to the wall. Then the basket falls to the ground. Not one egg makes it.
 
 === END OF FILE hearth-scenes-32.txt
