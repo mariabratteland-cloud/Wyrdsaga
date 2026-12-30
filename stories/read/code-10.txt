@@ -1,4 +1,10 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
+14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
+15: const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
+16: /* Ubbe may have married Alva already. Then it is their son Thorir who grows up, and who asks */
+17: const thorir=()=>{const d=W.arc&&W.arc[ARC.findIndex(a=>a[4].includes('ho_au3'))];return d==null?0:Math.floor((W.day-d)/YEAR)};
+18: function grower(){const o=oldest();if(o)return kage(o[0])>=21?{own:1,i:o[1],c:{...kidCast(o[0],o[1]),id:'gk'},girl:o[0].gender==='girl'}:null;if(pregs().length||W.day-W.wed<20*YEAR)return null;const id=flags.has('ho_leif_home')&&yrs('leif')>=12?'leif':flags.has('ho_rurik1_done')&&yrs('tora')>=14?'tora':'ubbe';if(id==='ubbe'&&flags.has('ho_au1'))return thorir()<21?null:{own:0,id:'thorir',c:{id:'gk',name:'Thorir',gender:'man',being:'human',role:'son of Alva and Ubbe',age:thorir(),pic:'a9_2',fixed:1},girl:false};const p=person(id);return{own:0,id,c:{...p,id:'gk',name:first(id),fixed:1,...(p.pic?{pic:p.pic}:{})},girl:p.gender==='woman'}}
 19: const mate=g=>{const k=W.kin;return{id:'gs',name:k.name,gender:g.girl?'man':'woman',age:g.c.age>30?30:Math.max(20,g.c.age),being:'human',role:g.girl?'boat builder':'weaver',pic:g.girl?'a9_4':'a4_2',fixed:1}};
 20: const tsteps=(id,title,cast,steps)=>({id,title,adult:true,where:['farm'],needs:{},cast:[...cast,person('bergny')],start:Object.keys(steps)[0],steps});
 21: const to=(o,next)=>{o.win.next=next;return o};
@@ -180,11 +186,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 71:   }else if(x.m===id){const o=x.f;
 72:    if(x.km&&!s.fk&&(b>=5||along_)&&W.day>=x.km){return peek?'tell':(s.fk=1,(k0=>{x.hk=x.hk||W.day;return{o,text:lifeText(id,'father_by_other',o)+(k0?'\n\nYou do your very best to look surprised.':''),L:reactTo('good',id,o)}})(x.hk))}
 73:    if(!x.km&&x.hk&&!s.dn&&W.day>x.hk&&lmon(x)>=2)return peek?'':(s.dn=1,{o,text:lifeText(id,'does_not_know',o),L:[lsay('Say nothing. It is not your news','You talk about the weather. You talk about it for much longer than the weather deserves. "You are strange today," says {n}.',{xp:10},id,o),lsay('Ask when he last took a proper look at {o}','"What do you mean?" says {n}. You only look at {p.him}. It takes a while. You can see it travel through {p.his} whole head, from one side to the other. Then {p.he} drops what {p.he} is holding, and runs.',{xp:10,people:[{id,bond:5},{id:o,bond:-3}],life:{f:o,k:'km'}},id,o)]})}}
-74:  const N=L.n[id]||[];if(!N.length)return peek?'':null;if(peek)return'tell';const x=N.shift(),o=x.o;if(!N.length)delete L.n[id];if(!/wed|newborn/.test(x.t)&&L.n[o])L.n[o]=L.n[o].filter(y=>!(y.t===x.t&&y.o===id));
-75:  const c=L.c.find(c=>same(id,o,c)),k=x.k?L.k.find(k=>k.name===x.k):null;if(c&&/in_love|courting|wed|newborn/.test(x.t))c.k=Math.max(c.k||0,{in_love:1,courting:2,wed:3,newborn:c.s}[x.t]);if(x.t==='wed'&&!x.log&&!(c&&c.log)){if(c)c.log=1;logIt(`${first(id)} and ${first(o)} are married.`)}if(k&&!k.hk){k.hk=1;logIt(`${first(k.f)} and ${first(k.m)} have a ${k.gender==='girl'?'daughter':'son'}, ${k.name}, with ${hairWord(seenHair(k))} hair.`)}
-76:  const old=k&&W.day-k.day>=YEAR+90;return{o,text:lifeText(id,old?'grown':x.t,o,k),L:reactTo(/quarrel|over/.test(x.t)?'bad':k?'kid':'good',id,o,k).slice(0,old?1:2)}}
-77: /* once a day you can ask about the one they love, and about their child */
-78: function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk),o=c?mateOf(c,id):'',O=[];if(W.did['lf_'+id]===W.day)return O;
-79:  if(c)O.push(lsay('Ask about {o}',pick('lf_ask',LF.ask),{did:'lf_'+id,people:[{id,bond:2}]},id,o));
 
 === END OF FILE code-10.txt
