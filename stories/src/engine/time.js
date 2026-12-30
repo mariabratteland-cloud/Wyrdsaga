@@ -172,34 +172,59 @@ const ARC=[
 const other=()=>W.spouse||taken()||lovers()[0]||'';
 const canHave=id=>{if(!id)return false;const p=person(id);return !!p&&(p.age==='ancient'||p.age>=18)&&(p.gender==='woman')!==heroW()&&(p.gender==='woman'?p.age<46:canBear())};
 function conceive(id){pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}
-const HOPE={yes:['We hope for a child',.1],fate:['Let fate decide',.03],no:['We try to be careful',.006],wait:['We wait with nights together',0]},
+/* the chance for a child in one night while time goes by. With about two nights a week: hoping about every second month, fate about one month in five, careful one in forty */
+const HOPE={yes:['We hope for a child',.08],fate:['Let fate decide',.025],no:['We try to be careful',.003],wait:['We wait with nights together',0]},
  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
+/* who shares a bed with the hero while time goes by (Mawk 30.12): husband, wife, sweetheart and lovers, and those who have said yes to a night before. Grown people only, never behind the back of somebody the hero belongs with, never gods (they are asked every time), and nobody while the hero has chosen to wait */
+function mates(){if(hope()==='wait')return[];const tk=taken(),open=!tk||flags.has('ho_open_'+tk),L=[...new Set([other(),...(open?[...lovers(),...[...flags].filter(f=>f.startsWith('ho_night_')).map(f=>f.slice(9))]:[])])];
+ return L.filter(id=>{const p=id&&person(id);return p&&grown(p)&&!isGod(id)&&!held(id)&&!apart(id)&&!(id==='toste'&&(tosteAway()||flags.has('ta_kiss_waits')))&&!(W.hurt&&W.hurt.id===id)&&(id===W.spouse||flags.has('ho_night_'+id)||id===tk&&W.hope&&W.hopeFor===id)})}
+/* nights together are counted (W.nc), not told. Each one can lead to a child */
+function nightsOn(){const N=W.nc||(W.nc={}),main=other();for(const id of mates()){if(heavyNow()||pregs().some(x=>x.by===id&&!carrier(x)&&mon(x)>=8)||W.born&&W.day<W.born+40||Math.random()>=(id===main?.29:.08))continue;N[id]=(N[id]||0)+1;
+ if(canHave(id)&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&Math.random()<(fert()?{always:1,high:.2,low:.001,never:0}[trick('fert')]:HOPE[hope()][1]))conceive(id)}}
 /* one day goes by. Returns something when the clock has to stop */
-function dayOn(c){W.day++;W.season=seasonOf();liveDay();const id=other();
- if(canHave(id)&&!pregs().length&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&hope()!=='wait'&&Math.random()<(fert()?fert()[2]:HOPE[hope()][1])/30)conceive(id);
- PASSING=true;const nw=news();PASSING=false;if(nw&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
+function dayOn(c){W.day++;W.season=seasonOf();liveDay();
+ nightsOn();
+ const hd=heardOf();if(hd)return{nx:hd,l:'Somebody wants to talk'};
+ PASSING=c.q;const nw=news();PASSING=false;if(nw&&c.q&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
  const late=tooLate();if(late)return{tip:late};
  if(moonIn()===0&&!(W.did.moonstop>W.day-85)&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end))&&(W.did.moonstop=W.day))/* once in a season is enough */return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
  return null}
-function pass(n){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.part=W.late=0;const c={d0:W.day,s0:W.season};let st=null,i=0;W.left=0;while(i<n&&!st){i++;st=dayOn(c)}W.halt=0;if(st&&n-i>=7){W.left=n-i;W.halt=i}if(st&&st.nx&&st.nx.ev)W.ev=1;
- W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';if(!(st&&st.nx&&st.nx.id==='ho_winter'))W.part=0;
- const F=W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
+function pass(n,f){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.left=0;goId='';W.go={n,i:0,d0:W.day,s0:W.season,f:f||'',seen:[],ev:[],last:W.day-6,q:n>360};return goOn()}
+/* time goes by one day at a time (Mawk 30.12): something happens, you live it, and the clock goes on by itself until all the days have gone. Then one summary of everything.
+   W.go = {n: how many days, i: gone, ev: what happened, seen: scenes already shown, last: the day of the last one, q: more than a year, only the big things, stop: the player wants to stay} */
+let goId='',goTitle='';
+function goOn(){const g=W.go;S=null;if(goId){g.seen.push(goId);if(goTitle)g.ev.push(goTitle);goId=goTitle=''}W.part=W.late=0;W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';
+ let st=null;while(!g.stop&&g.i<g.n&&!st){g.i++;st=dayOn(g)||villageDay(g)}
+ if(!st)return goEnd();const gone=W.day-(g.card||g.d0),s0=g.sea||g.s0;g.card=W.day;g.sea=W.season;if(st.nx)g.last=W.day;saveW();
+ const more=g.i<g.n,line=`${dur(gone).replace(/^./,x=>x.toUpperCase())} went by.`+(s0!==W.season?' '+{spring:'The snow has gone, and it is spring.',summer:'The nights are light, and it is summer.',autumn:'The leaves are yellow, and it is autumn.',winter:'There is ice in the bucket, and it is winter.'}[W.season]:'');
+ const show_=()=>{goId=st.nx.id;goTitle=st.nx.title||'';if(st.part!=null)W.part=st.part;return st.nx},home_={t:'Stay here today',k:'adv',go:()=>{g.stop=1;return goOn()}};
+ return{id:'timecard',title:`Day ${yday()%90+1} of ${cap(W.season)}`,where:['farm'],needs:{},cast:[],time_:1,start:'a',steps:{a:{pic:{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[W.season]||'p1_2',day:true,text:line+(st.tip?'\n\n'+st.tip:''),choices:st.nx?[{t:st.nx.title||st.l,k:'adv',go:show_},...(more&&!g.f?[{t:'See this, and then stop the clock',k:'exp',go:()=>{W.go.stop=1;return show_()}}]:[])]:[...(g.f?[]:[home_]),{t:more?'Let time go on':'Go on',k:'adv',go:()=>goOn()}]}}}}
+/* the player walked away from it: the rest of the days wait by the fire */
+function goOff(){const g=W.go;W.go=null;goId=goTitle='';W.left=!g.f&&g.n-g.i>=7?g.n-g.i:0}
+/* things that happen in the village meanwhile: scenes that are ready, dreams about the gods, and small everyday things (meanwhile.js) */
+const GOEV=/^ho_(e_|d_|tl_(?!grand)|f1_|hands$|confidence$|last_meal$|guest_board$|steps$|old_guest$|two_cups$|toste_wish$)/;
+function villageDay(g){const n=g.n;if(g.f||n<7||W.day-g.last<(n<15?5:n<46?9:n<100?16:n<200?26:n<400?50:280)||Math.random()>.35)return null;
+ const L=[];for(const s of HP.scenes)if(GOEV.test(s.id)&&!s.repeat&&!g.seen.includes(s.id))for(const p of[0,2]){W.part=p;if(block(s)===''){L.push({nx:s,part:p});break}}W.part=0;
+ if(L.length&&Math.random()<.6)return L[Math.floor(Math.random()*L.length)];const dr=godDream();if(dr)return{nx:dr};const m=meanwhile();return m?{nx:m}:L[0]||null}
+function goEnd(){const g=W.go,i=g.i;W.go=null;W.left=!g.f&&g.n-i>=7?g.n-i:0;const c=g,st=null;
+ const F=g.f||W.focus||'family',L=[],w=i/7;let sv=Math.round(w*(F==='work'?.9:.35));if(sv)H.silver+=sv;
  if(F==='family'){for(const k of W.kids||[])k.h=Math.min(100,k.h+Math.min(15,Math.round(i/40)));if(W.spouse)W.bond[W.spouse]=Math.min(100,(W.bond[W.spouse]||0)+Math.min(10,Math.round(i/30)))}else if(i>=150)for(const k of W.kids||[])k.h=Math.max(0,k.h-Math.min(12,Math.round(i/60)));
  if(F==='friends')for(const k in W.bond)if(W.bond[k]>0)W.bond[k]=Math.min(100,W.bond[k]+Math.min(10,Math.ceil(i/45)));
  let found='';if(F==='wander'&&i>=25){const L_=FIND.filter(x=>!W.gear.includes(x));if(L_.length){found=L_[Math.floor(Math.random()*L_.length)];W.gear.push(found)}}
- const s=summary(c,i,st,sv,found);saveW();return s}
+ PASSING=g.q;const s=summary(c,i,st,sv,found);PASSING=false;saveW();return s}
 const FIND=['A silver coin with a horse on it, from very far away','An arrowhead of black stone, older than the oldest song','A raven feather that is always warm','A bear tooth on a leather string','A small bronze bell without a sound','A piece of amber with a fly in it','A whistle made of bird bone','A blue glass bead from a grave that the rain had opened'];
-function summary(c,n,st,sv,found){const F=W.focus||'family',P_=[],big=n>=120,A=[],id=other(),kids=(W.kids||[]).map((k,i)=>[k,i]).filter(([k])=>W.day-k.day>5&&!gone(k)),cast=[],told=new Set();
+function summary(c,n,st,sv,found){const F=c.f||W.focus||'family',P_=[],big=n>=120,A=[],id=other(),kids=(W.kids||[]).map((k,i)=>[k,i]).filter(([k])=>W.day-k.day>5&&!gone(k)),cast=[],told=new Set();
  const once=(key,L)=>{const T=pick(key,L);if(told.has(T))return'';told.add(T);return T};
  const add=(text,pic,o)=>P_.push({text,pic,day:true,...o});
  /* the year outside */
  const S_=[];for(let d=c.d0+45;d<=W.day;d+=90){const s=seasonOf(d);if(!S_.includes(s))S_.push(s)}if(!S_.length&&n>=25)S_.push(W.season);
  const head_=n<14?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by.`:n<330?`${dur(n).replace(/^./,x=>x.toUpperCase())} went by in Alder Bay.`:`${dur(n).replace(/^./,x=>x.toUpperCase())} went by. That is how it is with years. They look very long from the front, and very short from behind.`;
- add(head_+' '+(n<25?pick('hap',HAP):S_.slice(-(big?2:1)).map(s=>pick('o'+s,OPEN[s])).join(' ')),{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[S_[S_.length-1]||W.season]||'p1_2');
+ add(head_+' '+(n<25||n<90&&c.s0===W.season?pick('hap',HAP):S_.slice(-(big?2:1)).map(s=>pick('o'+s,OPEN[s])).join(' ')),{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[S_[S_.length-1]||W.season]||'p1_2');
  add(pick('f'+F,FOCUS[F])+(sv>1?` You have put aside ${sv} pieces of silver.`:'')+(found?` You brought one thing home: ${found[0].toLowerCase()+found.slice(1)}.`:''),F==='work'?'p4_3':F==='friends'?'p2_1':F==='wander'?'p1_4':F==='trip'?'p4_1':'p1_1');
+ if(c.ev&&c.ev.length){const E=[...new Set(c.ev)].slice(-9).map(x=>'“'+x+'”');add('This is what you will remember best: '+(E.length>1?E.slice(0,-1).join(', ')+' and '+E[E.length-1]:E[0])+'.','p1_1',{fx:'fire'})}
  /* love */
  if(W.spouse||id&&loved(id)){const p=person(W.spouse||id);cast.push({...p,id:p.id});if(n>=25||Math.random()<.5){const T=loveOn()&&n>=330?pick('plove',PART_LOVE):PART_[W.spouse]?pick('p'+W.spouse,loveOn()?PART_.toste.slice(0,3):PART_[W.spouse]):pick('lover',LOVER).replace(/\{n\}/g,first(p.id)).replace(/\{pp\./g,`{${p.id}.`);add(T,'p1_1',{fx:'fire',day:false})}}else if(n>=25)add(pick('alone',ALONE),'p1_1',{fx:'fire',day:false});
  for(const x of pregs()){const m=mon(x);if((x.told||x.know)&&m>=1&&!(st&&st.nx&&/birth|ho_child|tell/.test(st.nx.id)))add((carrier(x)?`You are in month ${m} of 9 now. ${m>=5?'The belly goes through the door first, and the rest of you comes after.':'It does not show much yet, but you know it, and it makes you smile at strange moments.'}`:`${first(x.by)} is in month ${m} of 9 now. ${m>=5?'Everybody in Alder Bay has an opinion about whether it is a boy or a girl.':'It does not show much yet, but the two of you know it.'}`)+pregNote(x),'p1_1')}
@@ -222,18 +247,14 @@ const holdLeft=q=>Math.max(0,q.hold.days-(W.day-((W.qday||{})[q.start]||W.day)))
 function tooLate(){const q=waiting().find(q=>q.hold&&q.hold.strict&&W.day-((W.qday||{})[q.start]||W.day)>q.hold.days);if(!q)return'';dropQ(q);return q.hold.lost}
 /* why the days cannot go by just now */
 function whyNot(n){if(flags.has('ho_engaged')&&!W.spouse&&n>30)return'You are getting married! The guests cannot wait that long';const q=waiting().find(q=>q.hold&&n>(q.hold.strict?holdLeft(q):q.hold.days));if(q)return q.hold.why;return W.day+n>lastDay()+1?'This story is written for '+(loveOn()?'fifty':'twenty')+' years, so far':''}
-/* something came up while time was passing: the player decides at once whether the rest of the days shall go by too */
-function stopPage(){const n=W.left,w=W.halt,no=whyNot(n),d=W.day+n;W.halt=0;W.here='home';saveW();S=null;
- m.innerHTML=`<div class="home">${head('p1_1','Time stopped')}<p>You wanted ${n+w} days to go by. Only ${w} day${w===1?'':'s'} went by before something came up, so today is day ${yday()%90+1} of ${W.season}. ${n} days are left.</p><div class="list"><button class="wood${no?' off':' go'}" id="on" ${no?'disabled':''}><span>Let the rest of the time pass<small>${esc(no||`Until day ${yday(d)%90+1} of ${seasonOf(d)}, year ${yearNo(d)}`)}</small></span></button><button class="wood" id="b"><span>Stay here for now<small>You can let the rest pass later, by your fire</small></span></button></div></div></div>`;scrollTo(0,0);tip='';
- $('#on').onclick=()=>scene(pass(n));$('#b').onclick=()=>place('home','camp')}
 function timePage(){const Q=waiting(),id=other(),h=hope(),F=W.focus||'family',b=(d,t,sm,off,on)=>`<button class="wood${off?' off':''}${on?' go':''}" ${off?'disabled':d}><span>${esc(t)}${off||sm?`<small>${esc(off||sm)}</small>`:''}</span></button>`;
  const why=whyNot,hold=Q.filter(q=>q.hold);
  const till=n=>{const d=W.day+n;return`Until day ${yday(d)%90+1} of ${seasonOf(d)}, year ${yearNo(d)}`},nxt=90-yday()%90,spans=[...SPAN,[nxt,'Until '+seasonOf(W.day+nxt)]].sort((a,b)=>a[0]-b[0]);
- m.innerHTML=`<div class="home">${head('p1_1','Let time pass')}<p>You live your life, and the days go by. Children grow, people change, and you are told what happened. If something important comes up, time stops, so that you can be there.</p><p class="hint">It is day ${yday()%90+1} of ${W.season}. A season is 90 days, or three months.</p>
+ m.innerHTML=`<div class="home">${head('p1_1','Let time pass')}<p>You live your life, and the days go by. Children grow, people change, and you are told what happened. When something happens you will be there, and after that the days go on. At the end you get to hear about all of it.</p><p class="hint">It is day ${yday()%90+1} of ${W.season}. A season is 90 days, or three months.</p>
  ${Q.length?`<h2 class="sec">This is waiting for you</h2><ul class="wt">${Q.map(q=>`<li><b>${esc(q.title)}</b>${q.hold?' (cannot wait long)':q.moon?` (at the full moon, ${moonIn()?'in '+moonIn()+' nights':'tonight'})`:''}</li>`).join('')}</ul>`:''}
  ${hold.map((q,i)=>`<div class="list">${b(`data-h="${i}"`,q.hold.drop,q.hold.lost)}</div>`).join('')}
  <h2 class="sec">Spend most of the time on</h2><div class="duo">${[['family','My family and home','You grow closer'],['work','Work','More silver'],['friends','Friends','Everybody likes you more'],['wander','Wandering','You find strange things']].map(x=>b(`data-f="${x[0]}"`,x[1],x[2],'',x[0]===F)).join('')}</div>
- ${canHave(id)&&!pregs().length?`<h2 class="sec">You and ${esc(first(id))}</h2><div class="duo">${Object.keys(HOPE).map(k=>b(`data-c="${k}"`,HOPE[k][0],'','',k===h)).join('')}</div><p class="hint">${h==='wait'?'No child will come while you wait.':'There is always a chance for a child.'}</p>`:''}
+ ${canHave(id)&&!pregs().length||mates().some(canHave)?`<h2 class="sec">You and ${id?esc(first(id)):'your nights'}</h2><div class="duo">${Object.keys(HOPE).map(k=>b(`data-c="${k}"`,HOPE[k][0],'','',k===h)).join('')}</div><p class="hint">${h==='wait'?'No child will come while you wait.':'You will have nights together while time goes by, and each one can lead to a child.'}</p>`:''}
  <h2 class="sec">How long?</h2><div class="list">${Q.some(q=>q.moon)&&moonIn()>0?b(`data-d="${moonIn()}"`,'Until the full moon','In '+moonIn()+' nights',whyNot(moonIn())):''}${spans.map(([n,t])=>b(`data-d="${n}"`,t,/^U/.test(t)?`In ${n} day${n===1?'':'s'}`:till(n),why(n))).join('')}</div><div class="row"><button class="wood" id="b">‹ Back to the fire</button></div></div></div>`;scrollTo(0,0);tip='';
  $('#b').onclick=()=>place('home','camp');const y=f=>{const s=scrollY;f();timePage();scrollTo(0,s)};
  m.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>y(()=>W.focus=x.dataset.f));m.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>y(()=>{W.hope=x.dataset.c;W.hopeFor=other()}));m.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>y(()=>{dropQ(hold[+x.dataset.h])}));

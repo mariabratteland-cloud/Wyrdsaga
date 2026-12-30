@@ -1,4 +1,110 @@
-WYRDSAGA: STORIES. The game code, file 10 of 11
+WYRDSAGA: STORIES. The game code, file 10 of 12
+258:  <h2 class="sec">How long?</h2><div class="list">${Q.some(q=>q.moon)&&moonIn()>0?b(`data-d="${moonIn()}"`,'Until the full moon','In '+moonIn()+' nights',whyNot(moonIn())):''}${spans.map(([n,t])=>b(`data-d="${n}"`,t,/^U/.test(t)?`In ${n} day${n===1?'':'s'}`:till(n),why(n))).join('')}</div><div class="row"><button class="wood" id="b">‹ Back to the fire</button></div></div></div>`;scrollTo(0,0);tip='';
+259:  $('#b').onclick=()=>place('home','camp');const y=f=>{const s=scrollY;f();timePage();scrollTo(0,s)};
+260:  m.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>y(()=>W.focus=x.dataset.f));m.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>y(()=>{W.hope=x.dataset.c;W.hopeFor=other()}));m.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>y(()=>{dropQ(hold[+x.dataset.h])}));
+261:  m.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>scene(pass(+x.dataset.d)))}
+262: 
+
+##### meanwhile.js
+1: /* ---- small everyday things that happen while time goes by (Mawk 30.12: events shall still come up when a month is skipped).
+2:    Each is [id, title, season or '', who is there, text, choices, picture, day or night, needs]. The same one does not come back before a year has gone. No AI ---- */
+3: const MW=[
+4: ['boat','The Boat That Would Not Wake','spring',['njal','torgrim'],`Old Njal is standing beside his boat, which has slept under the snow all winter. He has knocked on it. He has spoken to it. Now he is whispering something, and he does not want you to hear what it is.
+5: 
+6: "She leaks," says Torgrim from the pier. "She is thinking," says Njal.`,[
+7:  ['Help Njal to fill the cracks with tar','You are black to the elbows before noon, and Njal is black to the ears. In the evening the boat lies on the water and does not sink. Njal looks at you as if you had pulled the moon up in a net.',{people:[{id:'njal',bond:6},{id:'torgrim',bond:2}],xp:10},'do'],
+8:  ['Ask Njal what he is whispering','He turns red under the beard. "I tell her what the fish looks like," he says. "The big one. So that she knows what we are after." You put your hand on the boat and tell her that it is a very big fish.',{people:[{id:'njal',bond:7}],xp:10}]],'p4_3'],
+9: ['lamb','A Lamb in the Kitchen','spring',['bergny','rurik'],`There is a lamb in the kitchen. It is wearing your scarf. "It was cold," says your aunt. "And its mother has two others, and Rurik has only two hands."
+10: 
+11: The lamb looks at you, opens its mouth, and says one word, very loudly. It is hungry.`,[
+12:  ['Feed it through the night','It wants milk when the moon comes up, and when the moon goes down, and three times in between. Towards the morning you both fall asleep on the floor. Rurik finds you there. He says nothing, but he hangs his coat over you.',{people:[{id:'rurik',bond:6}],xp:15},'do'],
+13:  ['Give it a name','"You must never give them names," says Rurik. "Then you can never..." He stops. He looks at the lamb. "What is it called?" he asks. You tell him. He nods slowly. He will have to keep that one until it dies of old age.',{people:[{id:'rurik',bond:5},{id:'bergny',bond:3}],xp:10}]],'p1_1'],
+14: ['hay','Hay Before the Rain','summer',['hroar','ylva','bergny'],`The cloud over the hill is as black as a pot. The hay is lying in the field, dry and golden, and it has perhaps an hour left to live.
+15: 
+16: People come running from every house in Alder Bay. Hroar has a rake in each hand. Ylva has taken off her shoes. "What are you waiting for?" shouts your aunt. "For it to walk in by itself?"`,[
+17:  ['Run, and carry as much as you can','You run until you can taste iron. The last armful goes in through the barn door at the same moment as the first drop falls. Everybody lies down on their backs in the hay and laughs, and nobody can say why.',{people:[{id:'hroar',bond:3},{id:'ylva',bond:3},{id:'bergny',bond:3}],xp:15},'do',{stat:'CON',dc:11},'You run until your legs say no. They say it in the middle of the field, and you fall headlong into the hay you were carrying. Half of it gets wet. So do you. Ylva pulls you up by the arm, and she is laughing so much that she has to sit down in the mud herself.'],
+18:  ['Make up a song, so that they all pull at the same time','It is a bad song. It has only two lines, and one of them is about Hroar\'s behind. But they sing it, all of them, and the rakes begin to move together. The hay is in before the rain. Hroar sings it for weeks.',{people:[{id:'hroar',bond:5}],renown:1,xp:10}]],'p1_4'],
+19: ['swim','The First Swim','summer',['alva','ubbe'],`It is so warm that the dogs are lying in the brook. Half the village has gone down to the bay. Ubbe is standing up to his ankles, and has been standing there for a long time.
+20: 
+21: "Is it cold?" shouts Alva. "No," says Ubbe. He is blue.`,[
+22:  ['Run past him, and jump in','You fly. For one moment everything is quiet and golden. Then it is not golden any more, it is ICE, and you come up with a scream that sends the gulls into the air. "Is it cold?" shouts Alva. "No," you say.',{people:[{id:'alva',bond:4},{id:'ubbe',bond:4}],xp:10},'do'],
+23:  ['Keep Ubbe company in the shallow water','You stand there together, with your feet in the sea. "I am only waiting for the right wave," says Ubbe. "I can see that," you say. You wait together until the sun goes down. The right wave does not come, but it is a good evening.',{people:[{id:'ubbe',bond:7}],xp:10}]],'p4_2'],
+24: ['apples','The Tree Nobody Owns','autumn',['oddveig','grelod'],`There is an apple tree between Oddveig's fence and Grelod's. Every autumn it is nobody's tree when the leaves have to be raked, and everybody's tree when the apples are red.
+25: 
+26: Now the two of them are standing on either side of it, each with a basket. They have not said a word for an hour. "You there," says Oddveig to you. "You are young. Climb."`,[
+27:  ['Climb up, and throw one to each of them, turn by turn','One to the left, one to the right. They count aloud, both of them. When there is one apple left, you sit down on the branch and eat it yourself. It becomes very quiet under the tree. Then Oddveig begins to laugh, and Grelod has to look the other way.',{people:[{id:'oddveig',bond:4},{id:'grelod',bond:4}],food:2,xp:10},'do'],
+28:  ['Suggest that they bake one large cake together','"With HER?" they both say. But the smell reaches the harbour that evening, and there is a light in Grelod\'s window until late. You find a piece of cake on your doorstep. It has two different kinds of crust.',{people:[{id:'oddveig',bond:5},{id:'grelod',bond:5}],xp:15}]],'p1_2'],
+29: ['geese','The Geese Are Leaving','autumn',['bergny'],`You hear them before you see them. The geese are flying over the bay in a long, crooked line, all of them talking at the same time.
+30: 
+31: Your aunt has come out with flour on her hands. She stands beside you without a word until they are only a thread, and then nothing. "Every year I think that one of them will change its mind," says Bergny.`,[
+32:  ['Put your arm around her','She smells of bread and smoke. "My sister used to wave at them," she says after a while. "Every single one. It took the whole afternoon." You lift your hand and wave at the empty sky. A little later Bergny does the same.',{people:[{id:'bergny',bond:7}],xp:10}],
+33:  ['Ask her where they go','"South," says Bergny. "To somewhere where the soup is thinner." She thinks about it. "But they come back. That is the only thing one needs to know about geese." Then she goes in, because the bread does not care about birds.',{people:[{id:'bergny',bond:5}],xp:10}]],'p1_4'],
+34: ['snow','Snow Up to the Door','winter',['bergny','hroar'],`You open the door in the morning, and there is a wall there. It is white, and it has a print of the door on it, with all the nails.
+35: 
+36: "Hello?" says the wall, in a muffled voice. After a while a spade comes through, and then a red nose, and behind the nose is Hroar. "I have dug from the smithy," he says. "I thought that I was digging towards the hall."`,[
+37:  ['Dig on together, all the way to the hall','You dig, and you talk, and now and then you dig up somebody else who is on the way to the same place. When you break through at the other end, seven people crawl out behind you, and Yusuf has soup for everybody.',{people:[{id:'hroar',bond:6}],xp:15},'do'],
+38:  ['Pull him in, and give him porridge','He sits by the fire with a bowl in his lap, and the ice melts out of his beard, drop by drop. "It is a nice tunnel," says Hroar. "It would be a shame if nobody used it." By the evening all the children in Alder Bay have been through it nine times.',{people:[{id:'hroar',bond:5},{id:'bergny',bond:3}],xp:10}]],'p6_3'],
+39: ['lights','Lights in the North','winter',['partner','bergny'],`Somebody is knocking on the wall from the outside. "Come out!" calls a voice. "You must come out NOW!"
+40: 
+41: The whole sky is moving. Green and white it runs over the bay, like cloth that somebody is shaking out, and there is not a sound. All along the shore people have come out in their blankets, and nobody is talking.`,[
+42:  ['Lie down on your back in the snow','The cold comes up through your clothes, and you do not care. Somebody lies down beside you, and then somebody else. For a while there is only you, and the sky, and a long row of people who breathe. You will remember it when you are old.',{xp:20},'exp'],
+43:  ['Ask your aunt what it is','"Some say that it is light from the shields of the valkyries," says Bergny. "And some say that it is the sea, which is mirrored up there. My mother said that nobody knows, and that one ought to be polite to it." She bows a little to the sky. You do the same.',{people:[{id:'bergny',bond:5}],xp:10}]],'p6_3',0],
+44: ['pedlar','A Man with a Box','',['grelod','yusuf'],`A pedlar has come over the hill with a box on his back that is larger than he is. He opens it by the well, and it has more doors than a jarl's hall. There are needles, ribbons, a stuffed owl, and something in a jar.
+45: 
+46: "Everything is cheap," says the pedlar. "Apart from the owl. She has been with me for a long time."`,[
+47:  ['Buy something small, for four silver','You choose a comb of white bone, with a tiny ship on it. The pedlar wraps it up in a leaf. "It has been to Miklagard," he says. "It has seen more than I have." You decide to believe him.',{silver:-4,gear_add:['A bone comb with a tiny ship on it'],xp:10},'do'],
+48:  ['Ask for the story of the owl','It is a long story. There is a storm in it, and a widow, and a door that should not have been opened. When it is over, Yusuf is crying, and half of the village has forgotten to buy anything. The pedlar gives you a ribbon. "That was the first time that anybody asked," he says.',{people:[{id:'yusuf',bond:4}],xp:15}]],'p1_2'],
+49: ['fence','Four Fingers of Earth','',['torgrim','hroar','thorolf'],`Torgrim and Hroar are quarrelling about a fence. It has moved, says Torgrim, four fingers to the east. Fences do not move, says Hroar. This one has, says Torgrim, and it has had help.
+50: 
+51: They have been to Thorolf, but Thorolf has fallen asleep. Now they are both looking at you.`,[
+52:  ['Measure it properly, with a rope','You measure, with everybody looking on. The fence has moved four fingers. It has moved to the WEST. Torgrim has been standing on Hroar\'s land the whole time. He looks at the rope, and at his feet. "Ale?" he says at last.',{people:[{id:'torgrim',bond:3},{id:'hroar',bond:6}],renown:1,xp:15},'exp',{stat:'INT',dc:12},'You measure once from the left and once from the right, and get two different answers. You measure a third time, and get one more. "So the earth is moving," says Hroar slowly. They both go home, deeply worried, and nobody talks about the fence again.'],
+53:  ['Say that you will plant a bush right on the line','"A bush?" says Torgrim. "With berries," you say. "And both of you may pick them." They look at each other. They have not agreed on anything since the spring, but they agree that it ought to be blackcurrants.',{people:[{id:'torgrim',bond:5},{id:'hroar',bond:5}],xp:10}]],'p1_2'],
+54: ['cold','Your Aunt Is Not Ill','',['bergny','oddveig'],`"I am not ill," says your aunt. She is sitting by the fire in three shawls, and her nose is as red as a rowan berry. "I am only sitting down."
+55: 
+56: Your aunt never sits down. The house does not know what to do. The soup has gone cold, and the goat has come in to see what is going on.`,[
+57:  ['Cook the soup yourself','You do everything as she has always done it. She tastes it. She closes her eyes. You wait. "It lacks salt," says Bergny, and then she eats three bowls. Three days later she is on her feet again and moves everything you have tidied.',{people:[{id:'bergny',bond:8}],xp:10},'do'],
+58:  ['Fetch Oddveig, although she forbids it','Oddveig comes with a jar that smells like a wet dog. "Drink," she says. Bergny drinks, and says a word that you did not know that she knew. The next morning she is quite well. She claims that it was from anger.',{people:[{id:'bergny',bond:5},{id:'oddveig',bond:4}],xp:10}]],'p1_1'],
+59: ['whale','Something Large on the Beach','',['njal','rurik','grelod'],`A boy comes running through the village, and he is out of breath. "It is as big as the hall," he pants. "It is lying on the beach. It has an eye!"
+60: 
+61: It is a whale, and it is dead, washed in by the storm. There is meat and oil in it for the whole winter. People have already begun to look at one another, and to hold a little tighter around their knives.`,[
+62:  ['Say that every house gets the same share','You climb up on a stone and say it aloud, before anybody else has said anything. "Every hearth, one share. The old ones first." It becomes quiet. Then Grelod nods, and after her everybody else. It is the best day\'s work of the year, and nobody quarrels.',{people:[{id:'grelod',bond:4},{id:'njal',bond:4}],food:4,renown:2,xp:20},'talk',{stat:'CHA',dc:12},'You climb up on a stone and say it aloud, but the stone is slippery, and you say the last half of it sitting in the sea. They laugh so much that they forget to quarrel. In the end every house gets its share, and you get the driest place by the fire.'],
+63:  ['Put your hand on it first, and say thank you','The skin is cool and smooth, like a wet stone. Njal comes and stands beside you, and takes off his hat. "She has been all the way to the edge," he says. One after the other they come up and do the same. After that nobody has any wish to quarrel.',{people:[{id:'njal',bond:7}],food:3,xp:15}]],'p4_3'],
+64: ['song','A Song about You','',['aslak','yusuf'],`You come into the hall, and it becomes quiet. That is never a good sign. Aslak is standing on a bench with his mouth open.
+65: 
+66: "It is not about you," he says quickly. "It is about somebody who looks like you. And has your name." Yusuf hides behind a barrel.`,[
+67:  ['Ask to hear it from the beginning','There are eleven verses. In the third one you wrestle a bear, which was in fact a cow. In the ninth one everybody is crying, Aslak as well. When it is over, the whole hall is looking at you. "The cow was very angry," you say, and they cheer until the dust falls from the roof.',{people:[{id:'aslak',bond:7}],renown:2,xp:10}],
+68:  ['Sing along, and make up a verse about him','You make up one about a man who is so fond of his own voice that he falls in the harbour with his mouth open. Aslak puts his hand on his heart. "That is the finest thing that anybody has ever stolen from me," he says. He has sung it every evening since.',{people:[{id:'aslak',bond:8},{id:'yusuf',bond:3}],xp:15},'do']],'p2_1',0],
+69: ['quiet','An Evening with Nothing to Do','',['partner'],`The work is done. The wood is in, the bread is baked, and nobody is ill, angry or missing. You and {partner.name} are sitting by the fire, and you look at each other.
+70: 
+71: "What do we do now?" asks {partner.name}. It has been so long since the last time that neither of you can remember.`,[
+72:  ['Play a board game, and cheat a little','You move a piece while {partner.he} is putting wood on the fire. {partner.He} moves two while you fetch the ale. Neither of you says anything. In the end there are four kings on the board, and you both insist that it has always been like that.',{people:[{id:'partner',bond:7}],xp:10},'do'],
+73:  ['Ask about something you have never asked before','"What were you afraid of when you were little?" you ask. {partner.name} has to think. Then {partner.he} tells you, and it is something that you would never have guessed. You tell {partner.him} yours. The fire burns down, and you do not notice.',{people:[{id:'partner',bond:9}],xp:10}],
+74:  ['Do nothing at all, together','You lean against each other. Somebody\'s stomach rumbles. The rain begins to fall on the roof, softly, and it is outside, and you are inside. That is all that happens. It is one of the best evenings of the whole year.',{people:[{id:'partner',bond:7}],xp:10},'exp']],'p1_1',0,'love'],
+75: ['present','Something Behind the Back','',['partner','bergny'],`{partner.name} has been strange for three days. {partner.He} goes quiet when you come in. {partner.He} has shut the door to the shed. Your aunt smiles whenever you ask, and that is the most suspicious thing of all.
+76: 
+77: Now {partner.he} is standing in front of you with both hands behind {partner.his} back. "It is not a special day," says {partner.name}. "That is why."`,[
+78:  ['Guess, as wildly as you can','"A horse," you say. "A sword. An island." {partner.name} shakes {partner.his} head and laughs more and more. It is a spoon. {partner.He} has carved it {partner.himself}, and it is a little crooked, and it fits your hand as if it had grown there.',{people:[{id:'partner',bond:9}],gear_add:['A crooked spoon, carved just for you'],xp:10}],
+79:  ['Say that you have something as well','You do not. You go out, and come back with the finest stone from the whole yard. {partner.name} receives it with both hands, very seriously. It has been lying beside the bed ever since, and nobody is allowed to move it.',{people:[{id:'partner',bond:8}],xp:15},'do']],'p1_1',1,'love']];
+80: /* one of them that fits the season and has not been seen for a year, or null */
+81: function meanwhile(){const id=other(),lv=id&&(W.spouse===id||loved(id))&&!apart(id)&&!(id==='toste'&&tosteAway())&&!isGod(id)?id:'',here=id2=>!(id2===lv&&lv);
+82:  const L=MW.filter(x=>(!x[2]||x[2]===W.season)&&!(W.did['mw_'+x[0]]>W.day-YEAR)&&(x[8]!=='love'||lv)&&!(x[0]==='pedlar'&&H.silver<4));if(!L.length)return null;const x=L[Math.floor(Math.random()*L.length)];
+83:  const cast=x[3].filter(k=>k!=='partner'?here(k)||!x[3].includes('partner'):lv).map(k=>k==='partner'?{...person(lv),id:'partner',real:lv,name:first(lv),img:pimg(lv),fixed:1}:person(k));
+84:  return mk('mw_'+x[0],x[1],cast,x[4].replace(/\{partner\.name\}/g,lv?first(lv):''),x[5].map(c=>{const f=t=>t&&t.replace(/\{partner\.name\}/g,lv?first(lv):'');const r=ch(f(c[0]),f(c[1]),c[2],c[3],c[4],f(c[5]));return r}),{pic:x[6],...(x[7]===0?{day:false,fx:x[6]==='p6_3'?undefined:'fire'}:{})})}
+85: 
+
+##### truelove.js
+1: /* ---- TRUE LOVE (Mawk): the golden wind, two who never grow old, and how their story ends ---- */
+2: /* gold dust in the picture. 'glitter' drifts through the room, 'swirl' goes around the two of them */
+3: let glitOn='';
+4: function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx==='swirl'?fx:'';let c=st.querySelector('canvas');if(c&&glitOn===mode)return;if(c)c.remove();glitOn=mode;if(!mode)return;
+5:  c=document.createElement('canvas');c.setAttribute('aria-hidden','true');st.querySelector('.fxl').append(c);const w=st.clientWidth,h=st.clientHeight,d=Math.min(2,devicePixelRatio||1),g=c.getContext('2d'),R=Math.random,sw=mode==='swirl';c.width=w*d;c.height=h*d;g.scale(d,d);
+6:  const s=document.createElement('canvas');s.width=s.height=32;const q=s.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.18,'#ffe08a');gr.addColorStop(.5,'#f0a83055');gr.addColorStop(1,'#f0a83000');q.fillStyle=gr;q.fillRect(0,0,32,32);
+7:  const P_=Array.from({length:sw?280:130},()=>({a:R()*6.28,r:.55+R()*.6,y:R(),x:R(),v:.5+R(),p:R()*6.28,z:3+R()*R()*13})),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0;
+8:  const draw=now=>{if(!c.isConnected)return;t0=t0==null?now:t0;const t=(now-t0)/1000,on=still?1:Math.min(1,t/1.2);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+9:   for(const o of P_){let x,y,z=o.z,a=.45+.55*Math.sin(t*4*o.v+o.p);if(sw){const k=o.a+t*1.9*o.v;y=((o.y-t*.09*o.v)%1+1)%1;const r=o.r*(.24+.2*(1-Math.abs(y-.5)));x=w/2+Math.cos(k)*r*Math.min(w*1.15,h*1.3);y=h*(1.05-y*1.1)+Math.sin(k)*h*.07;const f=(Math.sin(k)+1)/2;z*=.55+f*.75;a*=.45+f*.55}else{x=((o.x+t*.06*o.v)%1.1-.05)*w;y=((o.y+Math.sin(t*.7*o.v+o.p)*.05-t*.012*o.v)%1+1)%1*h}g.globalAlpha=Math.max(0,a)*on;g.drawImage(s,x-z,y-z,z*2,z*2)}
+10:   if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
+12: /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
 13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
 14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
 15: const freeName=L=>L.filter(n=>!used().has(n)&&n!==called())[0]||L[0];
@@ -55,136 +161,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 66: 
 67: "It takes the time it takes," you say, for the eleventh time.
 68: 
-69: And then you hear it. It is a small sound, thin and absolutely furious.
-70: 
-71: The door flies open. {${f}.name} is standing there with {${f}.his} hair straight up. "It is a ${k.baby}!" {${f}.he} shouts. "{gb.He} is angry with everybody!"
-72: 
-73: "Then {gb.he} takes after Bergny," says Toste, and bursts into tears.`,choices:[
-74:   hold(ch('Take the child in your arms',`{${m}.name} is lying in the bed, pale and proud, and holds out a small bundle to you. It weighs almost nothing. It looks at you with one eye, as if it was not quite sure about you yet.
-75: 
-76: "This is your ${gr}," {${m}.name} says to it. "And this is {gb.name}." A tiny hand comes out of the blanket. It finds your finger, and closes around it, and it does not let go for the rest of the evening.`,{xp:20})),
-77:   hold(ch('Let Toste hold {gb.him} first',`He sits down before he dares to take the bundle. He holds it as if it was made of light. "Good evening," he whispers. "I am Toste. I sing a little."
-78: 
-79: Then he sings. It is the one about the troll that cannot find anybody with enough teeth. The child stops crying in the middle of the first verse and listens. "{gb.He} has not got any either," says Toste, quite overcome. "What is {gb.his} name?" "{gb.Name}," says {${m}.name}. He tries it out, very softly, until it fits the tune.`.replace('{gb.Name}',bn),{people:[{id:'toste',bond:15}],xp:20})),
-80:   hold(ch('Ask what the child is going to be called',`"{gb.name}," say {gk.name} and {gs.name} at the same time. They look at each other. It is plain to see that they have quarrelled about it all winter, and that both of them believe that they have won.
-81: 
-82: "{gb.name}," you say to the bundle. It sneezes. Your aunt leans over your shoulder. She has held every single child in this family, and she looks this one over from top to toe. "Good," says Bergny. "That one we will keep."`,{xp:20}))]},
-83:  fire:{pic:'p4_3',day:false,fx:'fire',text:`Late in the evening, when all the others have fallen asleep where they were sitting, you and Toste make a fire down by the water. It is a clear, quiet night. You share a log, and a blanket, and what is left of the honey cake.
-84: 
-85: "Grandfather," says Toste. He tastes the word. "Grandfather Toste. It sounds like somebody with a bad back."
-86: 
-87: "Have you got a bad back?" you ask. He moves his shoulders, and listens. "No," he says. He sounds almost disappointed.
-88: 
-89: You look at him in the light from the fire. There are the fair braids and the crooked nose, and there is not one line in his face that was not there on the day you were married. He is looking at you in the same way.
-90: 
-91: "Grelod asked me today what you wash your face with," he says. "And {gk.name} has got a wrinkle. Here." He points between his eyebrows. "I have carried {gk.him} on my shoulders. And now {gk.he} has got a wrinkle, and you have not."
-92: 
-93: For a while there is only the sound of the fire. "We are never going to grow old, are we?" you say.
-94: 
-95: "No," says Toste. "I do not think that we are."`,choices:[
-96:   to(ch('Say that he must learn to walk with a stick, or people will talk',`He gets up at once. He finds a piece of driftwood, bends his back and limps around the fire. "Oh, my knee," he groans. "In my day the herring was much bigger!" He steps on the end of the blanket, and sits down in the water.
-97: 
-98: Then you have to show him how it is really done. You take the other stick. Two people who will never grow old hobble around a fire in the middle of the night, and complain about the young, and each time one of you manages to stop laughing, the other one says "Oh, my knee" again.`,{people:[{id:'toste',bond:20}],xp:30},'do'),'end'),
-99:   to(ch('Ask him if he has ever been sorry that he shared it with you',`"Once," says Toste. Your heart stops. "It was the winter when you wanted to learn to play the fiddle."
-100: 
-101: It takes a moment. Then you hit him with the honey cake, and he laughs so much that he falls backwards off the log, and he takes the blanket and you with him. You lie there in the sand and gasp for air. "I carried it alone for such a long time," he says up to the stars, when he can speak again. "It was so heavy that I thought it was a curse. It was only that it was made for two."`,{people:[{id:'toste',bond:22}],xp:30}),'end'),
-102:   to(ch('Ask him what the two of you are going to do for the next hundred years',`He counts on his fingers. "The roof," he says. "The gate. I owe Njal a fish. And then I have thought that I would learn to cook porridge."
-103: 
-104: "NO!" you say. It comes out so loudly that a seal dives. Toste looks at you, deeply hurt. Then the corner of his mouth begins to shake, and then yours does, and then neither of you can stop. "A hundred years," he gasps, "is not enough," and you have to hold on to each other so as not to fall into the fire.`,{people:[{id:'toste',bond:20}],xp:30}),'end')]},
-105:  end:{pic:'p4_3',day:false,text:'',parts:[
-106:   {pic:'p4_3',day:false,fx:'fire',text:`You laugh until the gulls wake up and complain. And then, while you are both sitting there and drying your eyes, you feel it on your neck.`},
-107:   {pic:'p4_3',day:false,fx:'swirl',text:`It is a wind, and it is warm, although it is the middle of the night. It smells of grass and honey, and it is full of gold.
-108: 
-109: It goes around the fire once, and then around the two of you, around and around, just as it did the first time. Then it goes on up from the beach, towards the house where somebody very small is asleep, only to have a look.
-110: 
-111: "LOVELY WEATHER!" shouts your aunt from a window hatch. "NOW GO TO BED!"
-112: 
-113: Toste leans his head against yours. "True love," he says. He tastes that word, too. "She was not drunk after all, the one with the geese."`},
-114:   {pic:'p1_4',day:true,fx:'glitter',text:`In Alder Bay they still tell the story of the two who lived in the house on the hill, and never grew old. Some people say that it is only a story. Others say that they have heard a fiddle on clear nights, and two people laughing.
-115: 
-116: But sometimes, on a quite ordinary day, a warm wind comes in from the sea, and there is something in it that glitters. Then people put down what they have in their hands. They look up, and they smile, and they do not know why.
-117: 
-118: "Lovely weather," they say to each other.`}],choices:[
-119:   ch('Put one more piece of wood on the fire','The fire takes hold of it, and burns up again. There is no hurry with anything.',{flags:['ho_tl_match','ho_tl_end'],log:`${bn} was born, your first grandchild${own?'':', in every way that matters'}. You and Toste laughed by the fire until your aunt told you to go to bed.`},'do')]}})}
-120: /* the last page. The player may go on living there if they want to */
-121: function endPage(){S=null;W.here=null;saveW();const y=yearNo();m.innerHTML=`<div class="home"><div class="tw" id="st" style="background-image:url(img/place/p4_3.webp);height:300px"><div class="fxl"></div></div><div class="in"><h1 class="sec" style="font-size:38px;margin-top:6px">The End</h1><p style="color:var(--tx)">This was the saga of ${esc(H.name||'you')} and Toste Fjallsmed, and of true love. It is year ${y} in Alder Bay now, and neither of you has grown one day older since the golden wind came to stay.</p>${(W.log||[]).length?`<h2 class="sec">Your saga</h2><ul>${W.log.map(x=>`<li>${cap(when(x.d))}: ${esc(x.t)}</li>`).join('')}</ul>`:''}<div class="list"><button class="wood go" id="kp"><img src="img/rot/i_home.webp" alt=""><span>Go on living in Alder Bay<small>The story is over, but your days are not</small></span></button><button class="wood" id="al"><img src="img/rot/i_saga.webp" alt=""><span>All stories</span></button></div></div></div>`;scrollTo(0,0);glitOn='';glit('glitter');$('#kp').onclick=town;$('#al').onclick=home}
-122: /* what people say about two who do not change */
-123: const PART_LOVE=['People grow a little older, all of them, except for two. Grelod has asked Toste what the two of you wash your faces with. "Happiness," he said, "and a little goat butter." Half the village smells of goat now.','A trader who was here many years ago came back. He looked at you, and then at Toste, and then he put down his ale and said that he would not have any more today. "Same table," he mumbled. "Same faces." Your aunt told him that it was the sea air.','You and Toste stood by the water one evening and looked at your faces in it, side by side, as one does on the first day of a new year. Nothing had moved. "Good evening," said Toste to the one in the water. "Are you still here?" "Yes," you said, "and so am I."'];
-124: 
-
-##### lives.js
-1: /* people have lives of their own (Mawk 28.12): grown-ups in Alder Bay fall in love, spend nights together, marry, quarrel and have children, while the hero is somewhere else.
-2:    The hero only hears about it from the people themselves: when they meet again, or when a companion comes along. Nobody gossips about a pregnancy: it is told, seen or sensed.
-3:    Aunt Bergny, the children and Toste are never part of it. Texts: lives_src.py -> lives.json */
-4: const LF=@@LIVESDATA@@,NEVER=['bergny','leif','toste','odin','thor','loki','freyr','njord','heimdall','bragi','freyja','skadi','gefjon','frigg','eir','nisse','volva','guardian'],KIN=[['torgrim','ylva'],['hroar','ubbe']],STORY=['ylva','rurik','vigdis','aslak','alva','yusuf'],
-5:  SENSE_={'wolf-kin':'Wolf-kin',huldr:'Hulder','light elf':'Light elf',hidden:'Hidden-folk-born','troll-born':'Troll-born',huldrekall:'Huldrekall-born','huldrekall-born':'Huldrekall-born',changeling:'Changeling','dark elf':'Dark elf','sea-born':'Sea-born','fossegrim-born':'Fossegrim-born'};
-6: const lives=()=>W.lives||(W.lives={c:[],p:[],k:[],n:{},f:{}}),mateOf=(c,id)=>c.a===id?c.b:c.a,pairOf=id=>lives().c.find(c=>c.a===id||c.b===id),carries=id=>lives().p.find(x=>x.f===id),
-7:  same=(a,b,c)=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a),isW=id=>person(id).gender==='woman';
-8: /* steady = sweethearts or married. Then they say no to the hero, unless the cheat for allure is on */
-9: const steady=id=>{const c=pairOf(id);return c&&c.s>1?c:null},held=id=>!trick('charm')&&!!steady(id);
-10: /* the hero always comes first: nobody the hero is together with, or has flirted with lately, finds somebody else */
-11: const heroTie=id=>taken()===id||lovers().includes(id)||pregs().some(x=>x.by===id)||flags.has('ho_'+id+'_love');
-12: const courted=id=>{const f=lives().f;if(!flags.has('ho_flirt_'+id)&&!flags.has('ho_night_'+id))return false;if(f[id]==null)f[id]=W.day;return W.day-f[id]<180};
-13: const inTown=id=>meant(id)&&(CR[id]&&CR[id].new&&!isBeing(id)||!!W.bond[id]);
-14: const single=id=>!NEVER.includes(id)&&!!HP.town.talks[id]&&grown(person(id))&&inTown(id)&&!heroTie(id)&&!courted(id)&&!pairOf(id)&&(id!=='drifa'||flags.has('ho_drifa_free'));
-15: /* the six with a love story of their own wait a year for the hero, unless the hero has chosen somebody else */
-16: const lasting=id=>!(STORY.includes(id)&&!taken()&&W.day<360)&&!(/^(alva|ubbe)$/.test(id)&&flags.has('ho_barrel_done')&&!heroTie('alva'));
-17: const likes_=(a,b)=>{const l=CR[a]?CR[a].likes:'all';return l==='all'||(l==='women')===isW(b)};
-18: const suits=(a,b)=>{if(a===b||KIN.some(k=>k.includes(a)&&k.includes(b))||!likes_(a,b)||!likes_(b,a))return false;const x=person(a).age,y=person(b).age;return x==='ancient'||y==='ancient'||Math.abs(x-y)<=20};
-19: /* only a woman can carry a child, and only a man can be the father */
-20: const canCarry=id=>isW(id)&&(person(id).age==='ancient'||person(id).age<46)&&!carries(id)&&!pregs().some(x=>x.by===id)&&!lives().k.some(k=>k.f===id&&W.day-k.day<330),
-21:  begin=(a,b,near)=>{if(isW(a)===isW(b))return;const[f,mm]=isW(a)?[a,b]:[b,a];if(canCarry(f))lives().p.push({f,m:mm,day:W.day,near:near?1:0,r:40+Math.floor(Math.random()*36),w:near?5+Math.floor(Math.random()*16):25+Math.floor(Math.random()*66),kf:0,km:0,hk:0,s:{}})};
-22: /* something to tell. A newer thing about the same two replaces the older one, but a wedding and a child are always told */
-23: function tellLater(id,t,o,x){const n=lives().n,L=(n[id]||[]).filter(y=>y.t==='newborn'||y.o!==o||y.t==='wed'&&t!=='over');L.push({t,o,d:W.day,...x});n[id]=L.filter(y=>y.t!=='newborn').slice(-2).concat(L.filter(y=>y.t==='newborn').slice(-2)).sort((a,b)=>a.d-b.d||(b.t==='newborn')-(a.t==='newborn'))}
-24: const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
-25: function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
-26: const anyOf=L=>L[Math.floor(Math.random()*L.length)];
-27: /* one day in the lives of the others */
-28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
-29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
-30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
-31:  for(const c of [...L.c]){if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
-32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
-33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
-34:   if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
-35:   else if(c.s===2&&!c.arc&&!kids&&!carries(c.a)&&!carries(c.b)&&R()<1/420){part(c);continue}
-36:   if(kids<3&&R()<(c.s===3?.07:.035)/30)begin(c.a,c.b,1)}
-37:  for(const x of [...L.p]){const n=d-x.day,sees=id=>{const B=BLOOD[SENSE_[person(id).being]];return B&&n>=(B[0]===1?12:40)};
-38:   if(!x.kf&&(sees(x.f)||n>=x.r))x.kf=d;
-39:   /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
-40:   if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
-41:   if(n>=270)birth_(x)}}
-42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};hairInit(k,x.f,x.m);L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
-43:  if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
-44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
-45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
-46: const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
-47: function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
-48: /* ---- words ---- */
-49: const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
-50:  return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
-51: const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
-52: function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
-53: /* ---- what the hero gets to know ---- */
-54: const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
-55: const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
-56: /* the hero has understood it, or somebody hears it from the hero */
-57: function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
-58: const lmon=x=>(W.day-x.day)/30;
-59: function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
-60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
-61:   if(x.f===id){const o=x.m;
-62:    if(!x.hk){
-63:     if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
-64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
-65:     /* the blood of the hero's folk needs no dice */
-66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
-67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
-68:    }else{
-69:     if(x.kf&&!x.km&&!s.nt&&W.day>x.hk)return peek?'tell':(s.nt=1,{o,text:lifeText(id,'not_told',o),L:[lsay('Say that {o} would want to hear it from {p.him}','"I know," says {n}. {p.He} gets up, brushes {p.his} clothes, and takes a deep breath. "Now," {p.he} says. "Before I get hungry again." You see {p.him} walk away with long steps, straight to {o}.',{people:[{id,bond:5}],xp:10,life:{f:id,k:'km'}},id,o),lsay('Say that {p.he} must take the time {p.he} needs','{n} lets {p.his} shoulders sink. "Thank you," {p.he} says. "Everything goes so fast now, apart from me."',{people:[{id,bond:6}]},id,o)]});
-70:     if(x.kf)for(const[k,m0]of[['heavy',8],['kick',6],['belly',5]])if(mo>=m0){if(s[k])break;return peek?'tell':(s[k]=1,{o,text:lifeText(id,k,o),L:reactTo('good',id,o).slice(0,1)})}}
-71:   }else if(x.m===id){const o=x.f;
-72:    if(x.km&&!s.fk&&(b>=5||along_)&&W.day>=x.km){return peek?'tell':(s.fk=1,(k0=>{x.hk=x.hk||W.day;return{o,text:lifeText(id,'father_by_other',o)+(k0?'\n\nYou do your very best to look surprised.':''),L:reactTo('good',id,o)}})(x.hk))}
-73:    if(!x.km&&x.hk&&!s.dn&&W.day>x.hk&&lmon(x)>=2)return peek?'':(s.dn=1,{o,text:lifeText(id,'does_not_know',o),L:[lsay('Say nothing. It is not your news','You talk about the weather. You talk about it for much longer than the weather deserves. "You are strange today," says {n}.',{xp:10},id,o),lsay('Ask when he last took a proper look at {o}','"What do you mean?" says {n}. You only look at {p.him}. It takes a while. You can see it travel through {p.his} whole head, from one side to the other. Then {p.he} drops what {p.he} is holding, and runs.',{xp:10,people:[{id,bond:5},{id:o,bond:-3}],life:{f:o,k:'km'}},id,o)]})}}
 
 === END OF FILE code-10.txt

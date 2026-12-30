@@ -6,7 +6,7 @@ const pfText=(key,i,o)=>{const d=PF[(FOLK.find(f=>f[0]===H.folk)||[])[1]];if(!d)
 const pfNo=x=>(W.kids||[]).length+Math.max(0,pregs().findIndex(y=>y.by===x.by)),
  pfDream=(x,n2)=>pfText(carrier(x)?'carry_dream':'father_dream',pfNo(x)+n2,{n:first(x.by)}),
  pfKick=x=>pfText('carry_kick',pfNo(x),{kicked:x.s&&x.s.kick_});
-/* a small scene in the morning. When time passes quickly it is told in the summary instead */
+/* a small scene in the morning. When more than a year passes it is told in the summary instead */
 function folkPreg(x,p,au,m){if(PASSING||!x.told||m<2||m>8)return null;const s=x.s,n=first(x.by),me=carrier(x),once=k=>!s[k]&&(s[k]=W.day);
  if(m<5&&once('fd')||m===8&&once('fd2')){const two=m===8;return mk('fdream_'+x.by,two?'One More Dream':'Somebody in Your Dream',[p,au],pfDream(x,two?1:0),[
   ch(`Tell ${n} about it`,two?`${n} has had a dream as well, but in that one the child was a very polite goat. You agree that your dream is the better one. {partner.He} asks you to tell it once more, more slowly this time.`:`${n} wants to hear all of it, and then all of it again. "What did the voice sound like?" {partner.he} asks. "Was it happy?" You say that it was. {partner.He} goes around smiling to {partner.himself} for the rest of the day.`,{people:[{id:x.by,bond:5}],xp:10}),
@@ -98,6 +98,6 @@ function firstDays(){if(PASSING)return null;const i=(W.kids||[]).findIndex(newKi
   ch('Ask your aunt if you were like that',`"You were much worse," says Bergny at once. Then she tells you about it, and she has forgotten nothing. It takes a long time, and ${k.name} falls asleep in her lap in the middle of it.`,{people:[{id:'bergny',bond:6}],xp:15}),
   ch(`Stay a little longer with ${k.name}`,`There is water to carry, and wood to chop. It can wait. ${k.name} takes hold of your finger and falls asleep, and you do not dare to move until it is almost dark.`,{xp:20},'do')],{pic:'p1_1',fx:'fire'}),now:()=>{k.fs=W.day}}}
 /* for the summary after "Let time pass": the first of these that the player has not seen */
-function pregNote(x){if(!x.told)return'';const s=x.s||(x.s={}),m=mon(x),me=carrier(x),t=m<2||m>8?'':me&&m>=7?(s.fb?'':(s.fb=W.day,pfText('carry_belly',pfNo(x),{}))):me&&m>=5?(s.fk?'':(s.fk=W.day,pfKick(x))):s.fd?'':(s.fd=W.day,pfDream(x,0));return t?'\n\n'+t:''}
+function pregNote(x){if(!x.told||!PASSING)return'';const s=x.s||(x.s={}),m=mon(x),me=carrier(x),t=m<2||m>8?'':me&&m>=7?(s.fb?'':(s.fb=W.day,pfText('carry_belly',pfNo(x),{}))):me&&m>=5?(s.fk?'':(s.fk=W.day,pfKick(x))):s.fd?'':(s.fd=W.day,pfDream(x,0));return t?'\n\n'+t:''}
 /* wise women help a hero who is carrying a child: one piece of advice at a time, each once in every pregnancy (texts: "helps" in dialogN) */
 function helpAsk(id){const x=pregs().find(x=>carrier(x)&&x.know),h=(LF.own[id]||{}).helps;if(!x||!h)return[];const i=h.map((t,i)=>i).filter(i=>h[i].m<=mon(x)&&!W.heard.includes('help_'+id+i+'_'+x.day)).sort((a,b)=>h[b].m-h[a].m)[0];return i==null?[]:[{t:words('Ask {p.him} for advice about the baby',id),k:'talk',tid:'help_'+id+i+'_'+x.day,win:{text:h[i].text,effects:{people:[{id,bond:3}]},next:'more'}}]}

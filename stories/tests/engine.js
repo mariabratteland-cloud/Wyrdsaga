@@ -1,5 +1,5 @@
 /* report 11 (the engine): love that has ended, lost answers, saving in the middle of things, days of children, ages. node engine.js [folder] */
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),D0=process.argv[2]||'/mnt/project-files/dnd-spill/design/scenes/tester';await Promise.all([[390,844],[840,900]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});const er=[];p.on('pageerror',e=>er.push(String(e.stack||e).slice(0,300)));await p.goto('file://'+D0+'/index.html');await p.waitForTimeout(400);
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),D0=process.argv[2]||'/mnt/project-files/dnd-spill/design/scenes/tester';await Promise.all([[390,844],[840,900]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});const er=[];p.on('pageerror',e=>er.push(String(e.stack||e).slice(0,300)));await p.addInitScript(()=>{/* time goes by until something important happens, and all the way to the end */window.E1=n=>{let s=pass(n),i=0;while(s.id==='timecard'&&i++<300){const c=s.steps.a.choices[0];if(c.t==='Stay here today')return s;const e=c.go();if(!/^mw_|^ho_/.test(e.id))return{nx:e};s=goOn()}return s};window.ALL=n=>{let s=pass(n);while(s.id==='timecard')s=goOn();return s}});await p.goto('file://'+D0+'/index.html');await p.waitForTimeout(400);
 console.log(w,await p.evaluate(async()=>{const q=x=>document.querySelector(x),bad=[],T=(o,t)=>{if(!o)bad.push(t)},rnd=Math.random;
 const start=(f='wa',day=100)=>{H.folk='Mortal human';H.f=f;H.age=24;suggest();heart='';home();ADM=0;for(const k in AUTO)delete AUTO[k];localStorage.removeItem('wt.world');delete AUTO['wt.world'];openTown(HP);q('#nw').click();flags.clear();flags.add('ho_start_done');S=null;W.day=day;W.food=9;H.silver=50;place('home')};
 const next=()=>{for(let g=0;g<80&&q('#n');g++)q('#n').click()},pickC=i=>{next();q(`#ch [data-i="${i}"]`).click()},reload=()=>{const o=JSON.parse(JSON.stringify(autoGet()));play(o)},fakeKid=(age,o={})=>{W.kids=[{name:'Asta',gender:'girl',by:null,day:W.day-Math.round(age*360),...o}];kidInit(W.kids[0]);[1,4,8,12,16,18].forEach(m=>{if(m<Math.floor(age))W.kids[0].m[m]=1})};
@@ -24,7 +24,7 @@ start();W.day=12;saveW();const so=Storage.prototype.setItem;Storage.prototype.se
 start();const sc=HP.scenes.find(s=>s.id==='ho_ylva1');scene(sc);for(let g=0;g<30&&!q('#x');g++){next();if(q('#x'))break;q('#ch [data-i]').click()}T(autoGet().W.did.ho_ylva1===100,'no date');reload();T(W.did.ho_ylva1===100,'no date after load');
 start();['ta_end','ta_spring','ta_good_door_done'].forEach(f=>flags.add(f));saveW();reload();T(W.did.ta_good_door===100,'date mended');W.day=100+5*360+1;W.season='spring';T(!block(HP.scenes.find(s=>s.id==='ho_e_cuckoo')).startsWith('no'),'cuckoo too old');T(/cuckoo/.test(goal()),'goal');
 /* 13, 22, 24: big days wait for an answer, also one day at a time */
-start();fakeKid(0.99);W.kids[0].day=W.day-355;let s=pass(30);T(s.nx&&s.nx.id==='moment_1','moment '+(s.nx&&s.nx.id));T(!W.kids[0].m[1],'marked too early');reload();T(S&&S.id==='moment_1','moment lost');T(q('#b').style.display==='none','leave shown');pickC(0);next();T(W.kids[0].m[1]===1,'not marked');q('#x').click();T(!kidEvent()&&!W.ev,'again');
+start();fakeKid(0.99);W.kids[0].day=W.day-355;let s=E1(30);T(s.nx&&s.nx.id==='moment_1','moment '+(s.nx&&s.nx.id));T(!W.kids[0].m[1],'marked too early');reload();T(S&&S.id==='timecard'&&S.steps.a.choices[0].t==='The First Word','moment lost');while(q('#n'))q('#n').click();q('[data-i]').click();T(S.id==='moment_1','moment not shown');T(q('#b').style.display==='none','leave shown');pickC(0);next();T(W.kids[0].m[1]===1,'not marked');q('#x').click();T(!kidEvent()&&!W.ev,'again');
 start();fakeKid(4);W.kids[0].day=W.day-4*360+1;W.sleep=1;back();T(S&&S.id==='moment_4','not on a long rest');
 /* 14: news */
 start();W.preg=[{by:'rurik',w:'hero',day:W.day-155,know:20,told:0,s:{dad:1,blood:1,m2:1}}];W.sleep=1;back();T(S&&S.id==='tell_rurik','late '+(S&&S.id));reload();T(S&&S.id==='tell_rurik'&&W.preg[0].told,'news lost');pickC(0);next();q('#x').click();T(autoGet().W.preg[0].told>0&&!autoGet().W.ev,'told not kept');
@@ -36,9 +36,9 @@ start('wa',1);W.spouse='toste';W.wed=1;flags.add('ho_wind_declined');W.day=1+5*3
 /* 18 */
 start();flags.add('ho_with_rurik');flags.add('ho_engaged');T(other()==='rurik'&&hope()==='wait','engaged takes for granted');Math.random=()=>0;W.preg=[];for(let i=0;i<5;i++)dayOn({});Math.random=rnd;T(!pregs().length,'child while waiting');flags.add('ho_night_rurik');T(hope()==='fate','fate');
 /* 21 */
-start('wa',2);const Q0=HP.town.quests.find(q=>q.hold&&q.hold.strict);if(Q0){flags.add(Q0.start);W.qday={[Q0.start]:W.day};T(whyNot(13),'full moon past the limit');const r=pass(60);T(!flags.has(Q0.start)&&r,'limit crossed in time')}else bad.push('no strict quest');
+start('wa',2);const Q0=HP.town.quests.find(q=>q.hold&&q.hold.strict);if(Q0){flags.add(Q0.start);W.qday={[Q0.start]:W.day};T(whyNot(13),'full moon past the limit');const r=E1(60);T(!flags.has(Q0.start)&&r,'limit crossed in time')}else bad.push('no strict quest');
 /* 23 */
-start();W.preg=[{by:'rurik',w:'hero',day:W.day-119,know:0,told:0,s:{blood:1,m2:1,m3:1}}];s=pass(20);T(s.nx&&s.nx.id==='kick_self','kick '+(s.nx&&s.nx.id));
+start();W.preg=[{by:'rurik',w:'hero',day:W.day-119,know:0,told:0,s:{blood:1,m2:1,m3:1}}];s=E1(20);T(s.nx&&s.nx.id==='kick_self','kick '+(s.nx&&s.nx.id));
 /* 25 */
 start();T(!/data-do="over"/.test(card_({id:'x',slot:'wt.admired',label:'a',at:1,o:autoGet()},1)),'save over other story');
 /* 27, 28 */
@@ -54,7 +54,7 @@ start();flags.add('ho_boy');flags.add('ho_leif_home');saveW();W.day+=720;T(yrs('
 /* 35 */
 fakeKid(2.2);T(kidDay(W.kids[0]).steps.a.choices.some(c=>/spoon/.test(c.t))&&!kidDay(W.kids[0]).steps.a.choices.some(c=>/dangerous/.test(c.t)),'toddler');
 /* 36 */
-start();fakeKid(12.1);s=kidEvent();T(s&&s.id==='moment_12','12');scene(s);pickC(0);next();q('#x').click();T(gone(W.kids[0]),'not away');place('home','talk');T(/farm in the south/.test(m.innerText),'not said');s=pass(400);T(s.nx&&s.nx.id==='home_again','home again '+(s.nx&&s.nx.id));scene(s.nx);pickC(0);next();T(!gone(W.kids[0]),'still away');
+start();fakeKid(12.1);s=kidEvent();T(s&&s.id==='moment_12','12');scene(s);pickC(0);next();q('#x').click();T(gone(W.kids[0]),'not away');place('home','talk');T(/farm in the south/.test(m.innerText),'not said');s=E1(400);T(s.nx&&s.nx.id==='home_again','home again '+(s.nx&&s.nx.id));scene(s.nx);pickC(0);next();T(!gone(W.kids[0]),'still away');
 /* 39, 40 */
 hero();q('#h').value='Women';q('#h').onchange({target:q('#h')});T(JSON.parse(localStorage.getItem('wt.hero')).heart==='Women','heart');start();S={cast:[]};gains({renown:2,moral:{honor:1}});S=null;place('home');panel('Hero');T(/Fame 2/.test(q('#panel').innerText)&&/Honor \+1/.test(q('#panel').innerText),'fame');panel('');
 for(const L of Object.values(PART_))for(const t of L)T(!/bishop/.test(t),'bishop');
