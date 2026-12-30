@@ -10,25 +10,30 @@ At the feast in Alder Bay tonight, your aunt Bergny is trying to get a bench thr
 "It's a great pity you can't see what goes on behind your back," says Bergny. "Kormak saw you coming in and tried to put his cap back on. He'd forgotten he was holding the onion bowl in that hand."
 Kormak, who breeds horses and can throw most men in the village, is picking bits of onion skin out of his hair. The stranger looks over at you. For a moment he forgets to keep his end up. Then he sets the bench down very gently on his own foot.
 "Are you with the players?" asks Drifa, who beats the drum for them. "Yes," he says. She points into the hall. "Well, we've got a bench full of people in there who won't move, and nowhere for the players to sit."
-  * Help Bergny lift the bench over the heads of the people in the way   (roll: stat: STR, dc: 12)
+  * Help Bergny lift the bench over the heads of the people in the way   (roll: stat: STR, dc: 12, mark: 1, th: home)
     goes well: Bergny takes the middle and the man in the fur cloak lifts his end high enough to clear the door. With you at the front you get the whole thing in above the heads of the guests. Drifa shows you where to put it behind a hanging cloth by the fire.
       The man sets down his end and takes a short walk round the bench. "Have I hurt you?" asks Bergny. "I'm just counting my toes," he says. "They're all here."
       -> effects: people: [id: bergny, bond: 6], xp: 10, next: chest
     goes wrong: The bench goes up quite well until a man near the door stands on tiptoe for a better look. His head catches the underside and the corner comes down hard on your shoulder. Bergny orders everybody out of the way. This time they listen.
       "Sit down here by the bread," she tells you. "Put that cold cloth on it." The stranger tries to get to you with the cloth. By the time he sits down beside you, three people have tried to take the cloth from him for the honour of bringing it to you.
       -> effects: hp: -1, next: supper
-  * Ask the guests to make room for the singers, then ask, "And Drifa?"
+  * Ask the guests to make room for the singers, then ask, "And Drifa?"   (mark: 2, th: people)
     then: When you ask, the guests slide along until there's a place for each of the visiting singers. "And Drifa?" At that, a farmer points to the floor beside his feet. Drifa came to this hall as a thrall, a servant without freedom. He expects her to eat down there while she waits for his empty plate.
       The stranger brings the new bench in with Bergny, sets it beside the singers and holds out a hand for Drifa's drum. She sits down among them. "Come round behind the cloth," she says to you. "I'd like to show you something."
-      -> effects: people: [id: drifa, bond: 8], flags: [ta_drum], next: chest
-  * Set a place beside the bread for whoever finishes serving last
+      -> effects: people: [id: drifa, bond: 8], flags: [ta_drum; ho_good_ta_first_bench_hall_2], next: chest
+  * Set a place beside the bread for whoever finishes serving last   (mark: 2, th: people)
     then: There is just room for a stool between the bread board and the wall. You set out a bowl and lay a slice of bread across it so nobody takes it away. The last person carrying dishes is a man with a round bronze brooch on his dark tunic.
       He puts his load down beside you. Without the fur cloak it's hard to tell if he's the man who brought the bench. Then he sits down and takes his boot off to look at his toes.
-      -> effects: flags: [ta_empty_seat], moral: mercy: 2, next: supper
-  + extra choice: Turn round, and tell the whole doorway that you bite   (same result as choice 1)
+      -> effects: flags: [ta_empty_seat; ho_good_ta_first_bench_hall_3], moral: mercy: 2, next: supper
+  * Take the warm seat meant for the drummer before somebody else does   (bad: 1, mark: -1, th: people)
+    then: A woman by the fire pats the seat beside her. "We're keeping this for the one with the drum. Oh, it's you! Come and sit down." She spreads her cloak over your knees and gives you the crisp brown edge of the loaf.
+      Bergny and the stranger finally get the bench through. Drifa sits down where the door catches her elbow every time it opens. At last she gives up, comes round to the bread board and plants her drum between your feet.
+      "You can warm that too."
+      -> effects: flags: [ho_bad_ta_warm_seat], food: 1, log: You took Drifa's place by the fire. She had to play by the door., next: supper
+  + extra choice: Turn round, and tell the whole doorway that you bite   (same result as choice 1, mark: 0)
     then: The doorway empties so fast that two people get stuck in it. Bergny sails in with her end of the bench before anybody can come back. The man in the fur cloak follows her. He gives you a very careful look on his way past.
       "Is that true?" he asks. "Only when I'm hungry," you say. He puts down the bench, goes off somewhere and comes back with a piece of cheese. He holds it out to you at the full length of his arm.
-  + extra choice: Sit down on the floor yourself, beside Drifa's place   (same result as choice 2)
+  + extra choice: Sit down on the floor yourself, beside Drifa's place   (same result as choice 2, mark: 2, but with: flags: [ho_good_ta_first_bench_hall_5])
     then: A farmer points at the floor beside his feet when Drifa asks where she's meant to sit. So you sit down there yourself. It goes very quiet. The person everybody has been staring at is sitting in the rushes with a bowl on their knees. The farmer looks at his own feet. Then he gets up and gives Drifa his seat. So does the man beside him. Before long there are six good places on the bench and nobody who dares to take them.
       "You've made a fine mess of the seating," says Drifa. She pulls you up by the hand. Behind her the man in the fur cloak has already sat down on the floor. He gets up again, looking a little disappointed. "Come round behind the cloth," says Drifa. "I'd like to show you something."
 
@@ -37,25 +42,25 @@ Behind the cloth Drifa opens a wooden chest. A row of painted faces looks up at 
 She takes a long wooden nose out of the chest. A man with loose, dark blond hair and several thin braids puts his own slightly crooked nose inside it. It's the fellow who was carrying the bench.
 "There's Toste Fjallsmed for you," says Drifa. "People have rowed all the way across the bay to hear him sing and he's spent half the feast asking me if I think this is big enough."
 "It has to show at the back," says Toste. He lies down on the bench. Bergny draws the cloth aside so the guests can see. Drifa holds out an onion and a little bag of ground pepper. "I can make him sneeze all right. How do I get him to do it just when I hit the drum?"
-  * Use the old song about waking the dead so the guests know when to sneeze for him   (roll: stat: HIS, dc: 12)
+  * Use the old song about waking the dead so the guests know when to sneeze for him   (roll: stat: HIS, dc: 12, mark: 1, th: home)
     goes well: You sing the first line of the song people used to sing in the little temple by the sea. The older guests know exactly where the dead man sits up. Drifa shows them how to rub their noses as the song goes on.
       At the beat of the drum the whole back bench sneezes. Toste sits up so fast his wooden nose stays on the pillow. He looks straight across at you. "Will you do that again? I'm missing an ear as well."
       -> effects: flags: [ta_temple; odd_song; ta_first_bench_done], xp: 15
     goes wrong: You start the right tune, but the words that go with it here in Alder Bay are about a goat that gets into a garden. The guests are halfway through the verse about eating the cabbages before Drifa can bring her stick down.
       Toste sits up and finds a man on his knees beside the bench chewing the end of his blanket. "How long have I been dead?" he asks. "Long enough for your goats to learn the words," says Drifa. Toste has to lie down again to laugh.
       -> effects: flags: [ta_goat; ta_first_bench_done], renown: 1
-  * Give Drifa the onion and let her do the sneeze herself
+  * Give Drifa the onion and let her do the sneeze herself   (mark: 1, th: people)
     then: Drifa cuts the onion right under her own nose. Her eyes water. She draws breath, lifts her stick and gives a sneeze that blows the lamp out. From the bench comes a very small voice. "Am I dead again?"
       The guests call for Drifa to stand up on the bench and take a bow. The first bit of silver lands on her drum. Toste holds the bench steady for her while she collects the rest. "Half for you?" she asks. "I was asleep," he says.
       -> effects: flags: [ta_sneeze; ta_drum; ta_first_bench_done], people: [id: drifa, bond: 12]
-  * Offer to play the neighbour who has come to get the nose back
+  * Offer to play the neighbour who has come to get the nose back   (mark: 0)
     then: Drifa gives you a push towards the bench. You hold out your hand for the nose. Toste opens one eye. "I was hoping to keep it a little longer. It's very damp down there." He takes it off with a great sneeze and hands it over.
       A little later, while Drifa is putting the masks away, the wooden nose comes round the edge of the cloth again. Toste is looking for you over the top of it. This time he has forgotten what he came to say.
       -> effects: flags: [ta_nose; ta_first_bench_done], people: [id: toste, bond: 10]
-  + extra choice: Ask the dead man if he would like to be buried with a snack   (same result as choice 2)
+  + extra choice: Ask the dead man if he would like to be buried with a snack   (same result as choice 2, mark: 0)
     then: "Yes, please," says the dead man, without opening his eyes. The whole back row falls about. Drifa puts half an onion on his chest. He sniffs. His nose twitches. The wooden one falls off, and then comes a sneeze that puts out the lamp.
       "That wasn't in the play," says Drifa when they've found a light. The first bit of silver has already landed on her drum. "It is now," says Toste. He's still lying down, and he's eating the onion. He's looking at you, and his eyes are streaming. "It's the onion," he says.
-  + extra choice: Hide the pepper in the cushion of the loudest guest   (same result as choice 1)   (only the next step is the same; its own effects: flags: [ta_first_bench_done], xp: 15)
+  + extra choice: Hide the pepper in the cushion of the loudest guest   (same result as choice 1, mark: 0)   (only the next step is the same; its own effects: flags: [ta_first_bench_done], xp: 15)
     then: The loudest guest is Kormak. He sits down. A little grey cloud comes up around him. Drifa lifts her stick, you count to three on your fingers, and Kormak sneezes so that the lamps swing. The dead man sits straight up in his grave.
       "WHO DARES TO WAKE ME?" cries Toste. "Sorry," says Kormak. He means it. He has tears running down his cheeks, and he doesn't understand why the whole hall is clapping. Toste looks past him, at you, and at the empty pepper bag in your hand. "That," he says slowly, "was the best sneeze I've ever been dead for."
 
@@ -64,28 +69,28 @@ At the bread board the man with the bronze brooch has a fiddle across his knees.
 The man beside you takes an enormous bite of warm bread. He puts the rest down, still chewing, and starts to play. You can hear the tune quite clearly even when the people at the other tables start singing along.
 "My little boat came home to me, as full as full could be. I took a spoon and sat inside and ate my share of sea."
 He leaves a gap before the last word. At the far end of the hall the guests come in too late and drown out the start of the next verse. Drifa leans across you. "Can you help me get that end of the room to watch my stick? He's got a mouthful of bread and I need both hands."
-  * Show the far table where to sing the last word of the boat song   (roll: stat: INT, dc: 12)
+  * Show the far table where to sing the last word of the boat song   (roll: stat: INT, dc: 12, mark: 0)
     goes well: You tap the beat on the bread board and lift the loaf when Drifa lifts her stick. Every mouth in the room opens at exactly the right moment. Toste lets the note go on under the voices until you can hear the words of the next verse coming round again.
       He plays the tune slowly for you, quite close, with his foot keeping time beside the stool. When Drifa calls him back he plays the last bit once more for you alone.
       -> effects: flags: [ta_air; ta_first_bench_done], people: [id: toste, bond: 8], xp: 10
     goes wrong: You lift the bread a beat too soon. The far table misses the last word and goes straight on to the next verse. Everybody else starts the old one again. Drifa puts her sticks down. The man beside you gets up on the stool to hear both ends at once.
       His bow goes back and forth between the two tunes. By the time the last boat comes home, the guests by the door are still going out to catch fish. "Keep that," he says to Drifa. "We'll need a longer hall."
       -> effects: flags: [ta_wrong; ta_first_bench_done], renown: -1
-  * Keep up the beat on the drum while Drifa goes down to lead the singing   (roll: stat: CON, dc: 12)
+  * Keep up the beat on the drum while Drifa goes down to lead the singing   (roll: stat: CON, dc: 12, mark: 1, th: people)
     goes well: Drifa puts the sticks into your hands and takes the shortest way to the far table, straight along the empty stretch of bench. From there she gets even Kormak to watch her. His low voice makes the cups shake.
       The fiddler turns his stool so he can follow your hands. When Drifa comes back for her drum he plays a little tune to match the sound of your last few taps. She tries it herself. He shakes his head. "No, it went like this."
       -> effects: flags: [ta_drum; ta_first_bench_done], people: [id: drifa, bond: 10]
     goes wrong: The dance that follows the song gets faster at every turn. Your arm gives out. The fiddler slows down with you until the last pair on the floor are taking tiny steps to keep from falling over.
       Drifa comes back to find him singing a song for putting a baby to sleep. The dancers are on the bench with their heads on each other's shoulders, snoring loudly. "I can take over if you like," she says. "No," says Toste. "I want to see what happens when they wake up."
       -> effects: flags: [ta_sleep; ta_first_bench_done], people: [id: drifa, bond: 6]
-  * Carry the hot bread to the far table and slip out before the song ends
+  * Carry the hot bread to the far table and slip out before the song ends   (mark: 1, th: people)
     then: With the bread in front of them the guests at the far table settle down to eat. Drifa can make herself heard again. Bergny meets you at the door with your cloak and a small loaf wrapped in a cloth.
       As you walk up the lane a tune comes out through the open door behind you. The singing stops when the door shuts. The fiddle goes on a little longer. A man is playing on the step, one boot on and one foot bare.
       -> effects: flags: [ta_early; ta_first_bench_done], people: [id: bergny, bond: 6]
-  + extra choice: Break the bread, and hold the pieces for him while he plays   (same result as choice 3)
+  + extra choice: Break the bread, and hold the pieces for him while he plays   (same result as choice 3, mark: 1)
     then: He needs both hands for the fiddle. So every time he gets to the end of a verse he opens his mouth like a baby bird, and you put a bit of bread in. The far table forgets to talk. They've never seen a song being fed before. Drifa gets every last one of them to watch her stick.
       Bergny comes past with your cloak. "Is that a guest or a pet?" she asks. He tries to answer, and gets a crumb down the wrong way. When you go out into the dark, he's still coughing, and he's still playing. The tune follows you all the way up the lane.
-  + extra choice: Tell him he has bread in his beard   (same result as choice 3)
+  + extra choice: Tell him he has bread in his beard   (same result as choice 3, mark: 1)
     then: His hand flies up to his beard. The bow slides over all four strings and makes a sound like a cat on a wet roof. The whole hall turns round. "Left side," you say helpfully. He brushes the right side. "The other left," you say.
       When he has found it at last, he looks at the crumb, and then he eats it. "Nobody else told me," says the man. "I've been sitting here since the soup." He plays the rest of the song with his chin held very high. When you go home, the tune follows you out through the door, and every now and then there's a small stop in it, as if somebody was checking his beard.
 

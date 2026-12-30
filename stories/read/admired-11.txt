@@ -10,28 +10,33 @@ Kormak has got to the farm ahead of Toste. He has a bunch of little flowers made
 Toste stands on the dry side with his fiddle under his arm. "I have a short song about this," he says. Kormak turns round, interested in spite of himself.
 "I wish I had a handsome horse. I wish I had a farm. I wish the man who has them both would take away his arm."
 Kormak drops his arm. A couple walking up the road start singing the last two lines. "Oh, no," says Toste very quietly. "That's a much better tune than I meant it to be." The couple turn back to hear the beginning. Kormak looks at you. "I'd rather not have that sung at me every time I take a horse to market."
-  * Ask the couple to help you give Kormak the best line in the song   (roll: stat: CHA, dc: 12)
+  * Ask the couple to help you give Kormak the best line in the song   (roll: stat: CHA, dc: 12, mark: 2, th: people)
     goes well: The woman sings about two men who own a horse between them. Kormak takes the part of the man who owns the front half. "I have to pay for all the hay. He gets the dung for free."
       The couple go off singing about the horse. Kormak leaves the flowers on the wall and follows them to get his share of the laughter. Toste carries the lamp from the gate to the step. "Could we sit here a moment?"
-      -> effects: people: [id: kormak, bond: 8], next: step
+      -> effects: people: [id: kormak, bond: 8], flags: [ho_good_ta_verse_flowers_1], next: step
     goes wrong: The couple know Kormak well enough to ask him to sing about his arm himself. He lets the flowers fall in the puddle and goes down the road without a word. Toste takes a step after him, then stops. "I owe him an apology. If I run after him now I'll only bring those two along."
       Bergny comes out with a lamp and her cloak on. "I'm going to sit with Grima. You can talk by the fire in peace if you shut the door."
-      -> effects: renown: -1, next: fire
-  * Decline the flowers and the walk and ask Toste for a quiet word inside
+      -> effects: renown: -1, flags: [ho_good_ta_verse_flowers_1], next: fire
+  * Decline the flowers and the walk and ask Toste for a quiet word inside   (mark: 0)
     then: Kormak tucks the flowers in his belt. Toste comes over to him. "That was a mean thing to do. I'm sorry." Kormak looks round at the two people still waiting for the song. "You can make it up to me by keeping that mouth of yours shut till I'm out of sight."
       Toste does. Even when Bergny calls goodnight on her way out to see Grima he gives her a little wave and goes indoors with his lips pressed together. He hangs the fiddle on a peg inside the door.
       -> effects: moral: honor: 1, next: fire
-  * Play the tune on the wooden duck so the singers follow the duck instead   (req: flags: [ta_whistle])
+  * Play the tune on the wooden duck so the singers follow the duck instead   (req: flags: [ta_whistle], mark: 1, th: people)
     then: The first two notes come out beautifully. For the rest you have to turn the head of the duck back and forth so fast that Kormak offers to wring its neck for you. The couple go on down the lane trying to make the same noise with their hands.
       Kormak leaves his flowers on the wall. "Keep that thing handy in case he starts again." Toste waits until Kormak has gone before he sets the lamp on the step. "I was very proud of that duck until just now."
       -> effects: xp: 15, next: step
-  + extra choice: Accept the arm, the flowers and the fiddle, and walk in the middle   (same result as choice 2)
+  * Teach the couple the first two lines while Kormak is still there   (bad: 1, mark: -1, th: people)
+    then: It's been a long time since you had a chance to make Kormak hear what it's like to have a whole road talking about you. You give the couple the tune. By the second time through they're singing in two parts.
+      Kormak waits for them to finish. "There's a bit of wire in the stems," he says. "Bend it round whatever you want them to stay on." He lays the flowers on the gatepost and walks away.
+      Toste takes his fiddle under the roof. He wipes a speck of mud off the wood with his sleeve.
+      -> effects: flags: [ho_bad_ta_horse], people: [id: kormak, bond: -4], log: You taught the passing couple the song Kormak asked you to keep quiet., next: step
+  + extra choice: Accept the arm, the flowers and the fiddle, and walk in the middle   (same result as choice 2, mark: 0)
     then: You take Kormak under one arm and Toste under the other, and you march straight through the puddle, all three of you. The water goes over their boots. "There," you say on the other side. "Now everybody's walked with me." Kormak looks down at his shoes. They were his best ones. Then he looks at Toste, who has a wet sock hanging out.
       "That song was mean," says Toste. "I'm sorry. The horse didn't deserve it either." Kormak grunts. "She'll take care of herself," he says. He sticks one of the wool flowers in Toste's cap, rather hard, and goes home, squelching. Inside, Bergny has hung two pairs of socks over the fire before you've got the door shut. She's off to see Grima.
-  + extra choice: Take the flowers and thank Kormak, and say that the walk belongs to somebody else   (same result as choice 2)
+  + extra choice: Take the flowers and thank Kormak, and say that the walk belongs to somebody else   (same result as choice 2, mark: 0)
     then: "They're beautiful," you say, and you mean it. The stitches are tiny. "Did you make them yourself?" Kormak goes red all the way down his neck. "My mother taught me," he says. "Nobody knows that." "Nobody's going to hear it from me," you say. You look over at Toste, who's gone very quiet. "But I'm walking with him."
       Toste steps out into the middle of the puddle. He doesn't seem to notice. "I made a song about you because I was afraid of you," he tells Kormak. "I'm sorry. They're very fine flowers." Kormak looks at him, and nods, one time. Bergny goes off to see Grima, and she takes the big man with her. The house is empty when you come in, and the fire is lit.
-  + extra choice: Sing a verse about the singer who was standing in the puddle   (same result as choice 1)
+  + extra choice: Sing a verse about the singer who was standing in the puddle   (same result as choice 1, mark: 0)
     then: "I'm not standing in the..." says Toste, and looks down. He has come a step closer, to hear better. Splash. "I wish I had a singing man. I wish that he had looked. He's standing in the only hole that anybody dug." It isn't your best. It's good enough. The couple on the road howl. Kormak throws back his head, and laughs so that a crow falls off the roof.
       "That one I'd like to learn," he says. He learns it on the spot. He sings it all the way down the lane with the other two, and he does all the voices. Toste pulls his feet out of the mud, one after the other. "I deserved that," he says. "I deserved every line. It didn't even RHYME." He carries the lamp over to the step and sits down to pour the water out of his boots.
 
@@ -40,25 +45,25 @@ On the house step Toste puts the lamp between his boots so the wind won't blow i
 "I didn't know that was there," says Toste. He watches her go. "I was thinking how nice it would be to take you over that bit of water myself. Then I saw Kormak there with his arm out. I wanted the whole road to laugh at him."
 He lifts the fiddle by the neck. "I was jealous. You hadn't even given him an answer and there I was trying to give him one for you. I'm sorry. I'll tell him that myself."
 A drop of rain lands on the fiddle. He puts it behind him under the roof. "Can I ask you something? If I do it again, how would you like me to put it right?"
-  * Ask him to apologise in public and take a walk with you in the rain
+  * Ask him to apologise in public and take a walk with you in the rain   (mark: 2, th: word)
     then: He promises to speak in front of the people who heard the song. He puts his fiddle safely inside and comes out again with two cloaks over one arm. "You may have whichever of these belongs to you. I've got no idea which it is in this light."
       The two of you go round by the little gate and down to the well. At the far end of the lane a voice begins singing about the handsome horse. Toste lifts his head. "Kormak? Is that you?" A voice answers, "I've made up a bit about you."
-      -> effects: flags: [ta_walk; ta_verse_done], moral: honor: 2, people: [id: toste, bond: 8]
-  * Tell him to leave the answering to you and invite him in to finish the talk
+      -> effects: flags: [ta_walk; ta_verse_done; ho_good_ta_verse_step_1], moral: honor: 2, people: [id: toste, bond: 8]
+  * Tell him to leave the answering to you and invite him in to finish the talk   (mark: 1, th: word)
     then: He nods. "I can do that. It may mean biting quite a hole in my tongue." He gets up with the lamp and holds the door while you go in. The wind catches it and blows the flame out.
       For a moment neither of you can see the latch. Toste gets the door shut with his heel. Light from the hearth falls across the floor. He hangs his fiddle up on a peg, takes it down again and moves it well away from the dripping cloaks.
       -> effects: people: [id: toste, bond: 8], next: fire
-  * Tell him you've kept the kiss for a quieter moment and ask to sit here a little longer   (req: flags: [ta_slow])
+  * Tell him you've kept the kiss for a quieter moment and ask to sit here a little longer   (req: flags: [ta_slow], mark: 0)
     then: He goes very still. "Do you mean now might be a good moment? I'd like that." He tries to lift the lamp to a safer place and gets the end of his sleeve caught under his own boot. He sits back down rather suddenly.
       "I did think I'd be quite good at this once I knew you better." He gets his foot off his sleeve. "I'm worse." He turns towards you with the lamp safe on the stone behind him.
       -> effects: people: [id: toste, bond: 10], next: lamp
-  + extra choice: Say that you are the one who chooses, and that you have chosen   (same result as choice 2)
+  + extra choice: Say that you are the one who chooses, and that you have chosen   (same result as choice 2, mark: 0)
     then: He takes it in. You can see that it goes all the way down. "Yes," says Toste. "It's not his arm I should have been thinking about. It's yours." He sits quietly with the lamp between his boots. "Have you?" he says then, very low. "Chosen?"
       "You're sitting on my step," you say. "There's a hint in that." He starts to smile, and it spreads, and it won't stop. A gust of wind takes the flame. In the dark you hear him get up, bump into the doorpost and say sorry to it. "Shall we go in?" asks Toste. "I'd like to look at you, and I can't find you."
-  + extra choice: Say that he can start by writing a song about how handsome Kormak is   (same result as choice 2)
+  + extra choice: Say that he can start by writing a song about how handsome Kormak is   (same result as choice 2, mark: 1)
     then: Toste looks at you to see if you're joking. You aren't. He groans. "How handsome?" "Very," you say. "I want the arms in it." He puts his head in his hands. Then you hear him mumble into them: "His arms were like two sleeping calves..." "That's good," you say. "I HATE that it's good," says Toste.
       He has got four verses before the lamp blows out. You've been laughing for so long that your stomach hurts. "He'll get it tomorrow," he promises in the dark. "In front of everybody. I'll sing it with feeling." He gets up, and feels his way to the door, and holds it open for you. "And after this I'll leave your answers to you."
-  + extra choice: Lean your head on his shoulder, and say that he has said sorry now   (same result as choice 1)
+  + extra choice: Lean your head on his shoulder, and say that he has said sorry now   (same result as choice 1, mark: 0)
     then: He sits as if a bird had landed on him. The rain is drumming on the roof above your heads. "One is allowed to be jealous," you say. "It's what one does with it." "I sang it," says Toste. "In rhyme." "Yes," you say. "That was the stupid part." You feel him laugh, right down in his chest, without a sound.
       After a while the two of you get up and go for a walk in the rain, with one cloak over both your heads. You meet Kormak by the well. Toste stops, and takes his half of the cloak off, and says sorry so that the whole lane can hear it. The water runs down his nose. Kormak looks at him for a long time. "Get under that cloak, man," he says. "You'll catch your death."
 

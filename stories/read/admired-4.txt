@@ -10,28 +10,28 @@ At the farm gate Drifa has a little wooden spoon in one hand and a flat piece of
 Someone has carved a mouse sitting on a chair into the handle of the spoon. Its little paws rest on its belly. There's a loaf on the table in front of it, with a slice already missing.
 Bergny holds the edge of her knife against the neat rows of runes and reads the verse aloud. "A hall turns round to look at you. You'd spot a hungry mouse and give it half your supper and the best seat in the house. I made this spoon to say hello. I walked up here before the lark. I had some more to say to you, but now I've got no room or bark."
 "He had plenty left," says Drifa. "He used most of it trying to tell you why he picked you."
-  * Ask Drifa to show you the line he had the most trouble with   (roll: stat: WIS, dc: 12)
+  * Ask Drifa to show you the line he had the most trouble with   (roll: stat: WIS, dc: 12, mark: 0)
     goes well: Drifa feels in the bag where she keeps her drumsticks. "Here. He kept putting this in and taking it out." A line of runes runs right round the edge of a strip. "I think you might be somebody I could be quiet with."
       "I told him it sounded as if he didn't want you to speak," she says. "He said he spends all his time keeping people merry and sometimes he'd like to eat his bread with somebody who'd let him finish it."
       -> effects: people: [id: drifa, bond: 8], next: stick
     goes wrong: Drifa closes the flap of her bag. "He asked me to bring you the good one. I shouldn't have said anything about the rest." A strip of bark is sticking out under the flap. She pushes it inside with a finger.
       Bergny carries a board with a fresh loaf out to the low wall. "If you want your breakfast you'll have to help divide it. I've got a field full of hungry people and a loaf that was quite big enough when I started."
       -> effects: people: [id: drifa, bond: -2], next: loaf
-  * Give Drifa breakfast and put the mouse in charge of sharing the bread
+  * Give Drifa breakfast and put the mouse in charge of sharing the bread   (mark: 1, th: people)
     then: You set the spoon at the head of the long board Bergny uses for cutting bread. Drifa breaks off a bit of crust for the mouse. "I get the next bit. Everybody heard the bargain." She takes her slice out to the low wall beside the field.
       Bergny comes out with the rest of the loaf. "I hope your friend there is good at counting. I've got more people helping me dig today than I had names for when I made this."
       -> effects: people: [id: drifa, bond: 7], next: loaf
-  * Ask Drifa to play the verse with you, after your help at the feast   (req: flags: [ta_drum])
+  * Ask Drifa to play the verse with you, after your help at the feast   (req: flags: [ta_drum], mark: 1, th: people)
     then: Drifa sets her drum on the flat stone beside the gate. "Here, you can be the mouse." She gives you a stick. It's a short one with a comfortable place for your thumb. The same little chair is cut into the end of it.
       "He asked me who helped me out at the feast. When I told him about you he sat down on the floor and made that. He says you can keep it."
       -> effects: people: [id: drifa, bond: 10], next: stick
-  + extra choice: Ask the mouse if it has eaten yet   (same result as choice 2)
+  + extra choice: Ask the mouse if it has eaten yet   (same result as choice 2, mark: 0)
     then: You hold it up to your ear. "It says no," you say. "It says that it has walked all the way from the other end of the village on very short legs." Drifa puts her hand on her stomach. "How strange. That's exactly what I was going to say." Bergny has already gone in to fetch the bread knife.
       So the mouse gets the high seat at the end of the board, with a crumb in front of it, and Drifa gets a thick slice with butter right out to the edges. "He sat up half the night with those ears," she says with her mouth full. "I'm going to tell him that you talked to it. He's going to be impossible for a week."
-  + extra choice: Say that the verse is lovely, and ask if he was nervous   (same result as choice 1)
+  + extra choice: Say that the verse is lovely, and ask if he was nervous   (same result as choice 1, mark: 1)
     then: "Nervous?" says Drifa. "He walked past my door eleven times. I counted. The twelfth time I went out and took the spoon from him, or he'd have worn a hole in the road." She lowers her voice. "He asked me if you'd think that the mouse was too fat."
       You look at the mouse. It's exactly fat enough. "Tell him that," says Drifa. "No, don't. Tell him yourself." She takes out a second strip of bark, one that he had thrown away. It only says: I think that you might be somebody I could be quiet with. Across the road, behind the hedge, a fiddle starts, and stops, and starts again.
-  + extra choice: Say that you will need to test the spoon before you can thank anybody for it   (same result as choice 2)
+  + extra choice: Say that you will need to test the spoon before you can thank anybody for it   (same result as choice 2, mark: 0)
     then: A spoon must be tested with porridge. After that it must be tested with honey, to be sure. Drifa understands at once. She fetches her own spoon, so that you'll have something to compare it with. Bergny looks from one to the other. "I've known you since you were small enough to lie in a bread trough," says your aunt, "and I know what this is." But she puts out the butter.
       "It holds," you say at last. "It's a very good spoon," says Drifa with her mouth full. "Now it only needs a loaf." Bergny lifts the bread knife, points at the field with it, and says that anybody who can eat like that can also carry.
 
@@ -40,25 +40,25 @@ Drifa is sitting with you by the gate, with the drum between her knees. Across t
 "He'll do that until a cow comes over and shows him how it goes," Drifa says. "He heard it in the eastern lands where he grew up. We do it differently here. I know our part. He's got the rest."
 She beats out the dance with the ends of her fingers. The fiddle stops. A man's voice asks, "Would you mind doing that again?" He sounds close enough to be sitting against the hedge on the other side.
 Drifa puts a stick across your knees. "He's always there when somebody needs a tune. He goes very quiet when somebody offers him a seat. Shall we see if we can get him to play with us?"
-  * Keep the beat going while Drifa calls out the steps for the fiddler   (roll: stat: CON, dc: 12)
+  * Keep the beat going while Drifa calls out the steps for the fiddler   (roll: stat: CON, dc: 12, mark: 1, th: people)
     goes well: You keep your wrist loose and let the stick bounce back off the drum. Drifa calls for everybody to turn. The fiddle goes up where she expects it to go down. She tries turning the other way and there it is, the whole dance all the way to the end.
       She drops onto the grass. "That's enough for me." The two of you on either side of the hedge play on quite comfortably together. When you stop, he taps the last beat on the fence for you.
       -> effects: flags: [ta_duet; ta_spoon_done; ta_bark_read], people: [id: toste, bond: 10; id: drifa, bond: 6]
     goes wrong: Your arm gets tired and the beat slows right down. The fiddle slows with it. A cow lifts her head over the wall and gives a long low cry. The fiddler plays the note back to her. This brings the rest of the cattle over at a run.
       Drifa takes the drum out of the way. The man stands up behind the hedge to see what he's done. He has to wipe his eyes on his sleeve before he can see through the tears of laughter.
       -> effects: flags: [ta_cows; ta_late; ta_spoon_done; ta_bark_read], people: [id: drifa, bond: 8]
-  * Invite him to share the bread in peace and leave the dance for another time
+  * Invite him to share the bread in peace and leave the dance for another time   (mark: 2, th: people)
     then: A long pause follows the invitation. "Would it be very rude to have my piece on this side? I made a dreadful show of myself trying to talk to you by the well." Drifa passes a slice of bread through a gap in the hedge.
       She takes her share down to the field. From the other side of the leaves comes the quiet sound of somebody eating a good crust. A hand reaches through the gap with a piece of cheese for you.
-      -> effects: flags: [ta_welcome; ta_spoon_done; ta_bark_read], people: [id: toste, bond: 10]
-  * Play the mouse's part on the spoon and let Drifa teach the fiddler her version
+      -> effects: flags: [ta_welcome; ta_spoon_done; ta_bark_read; ho_good_ta_spoon_stick_2], people: [id: toste, bond: 10]
+  * Play the mouse's part on the spoon and let Drifa teach the fiddler her version   (mark: 1, th: people)
     then: You take the spoon by the bowl and walk the little chair across the drum each time Drifa calls for the dancers to change places. The fiddler misses a turn trying to see through the hedge. "Is that my mouse?" he asks.
       Drifa holds the branches apart for him. You give the mouse a deep bow at the end of the dance. A hand comes through the hedge with a hazelnut held between finger and thumb. "That was very good. Would the little fellow take a pupil?"
       -> effects: flags: [ta_answer; ta_spoon_done; ta_bark_read], xp: 15
-  + extra choice: Say that you also like it best when nobody is looking   (same result as choice 2)
+  + extra choice: Say that you also like it best when nobody is looking   (same result as choice 2, mark: 1)
     then: There's a long silence in the hedge. "Do you?" says the voice. "You? I thought that people like you were used to it." "One doesn't get used to it," you say. "One gets good at it." There's a rustle. He has sat down with his back against the other side. You can feel the branches give a bit.
       Drifa takes her drum under her arm and goes off without a sound. You sit there, the two of you, with a hedge in between, and eat bread, and don't say anything clever at all. After a while a hand comes through the leaves with a piece of cheese. "This was nice," says the voice. "Could we do it again and not talk about something else?"
-  + extra choice: Say to Drifa, very loudly, that it is a pity the bread will be wasted   (same result as choice 2)
+  + extra choice: Say to Drifa, very loudly, that it is a pity the bread will be wasted   (same result as choice 2, mark: 0)
     then: "Such a big slice," you say to the sky. "With butter. And nobody to eat it." The fiddle has stopped. "I suppose that the cow will get it," says Drifa just as loudly. The hedge rustles. "What kind of butter?" asks the hedge.
       You put the slice on a flat stone and turn your back. When you look again there's a hazelnut there instead, and a clean stone. "Thank you," says the voice. "I'm better at this than at talking." "At eating?" you ask. "At hedges," he says. You eat the rest on your side, and he eats his on the other. Nobody has to say anything clever.
 
@@ -67,25 +67,30 @@ On the low wall behind the farm the loaf lies cut into thick slices. Drifa count
 "Has he?" asks Bergny. Drifa shakes her head. "He gave me his piece to bring here in case there wasn't enough. He took a long look at it before he gave it up."
 There's a bit of birch bark under the bread board. On it the man who made the spoon has cut a table with a place for everybody, right down to the mouse. Beside your place there's an empty stool. The words under it say, "I've never seen anybody get a whole room to turn round just by coming in. I'd like to know what you get up to when they're all looking the other way."
 A man behind the far gate puts down a wooden hammer. "That's him," says Drifa. "He came to mend it for your aunt."
-  * Take half your slice to the gate and put the little stool beside him
+  * Take half your slice to the gate and put the little stool beside him   (mark: 2, th: people)
     then: You carry the milking stool down to the gate with half a thick slice on the seat. The man has gone round to the other side of the wall. A hand above the stones takes the bread. "I was going to tell you I'd eaten," he says. "I'm very glad you didn't ask."
       The hammer starts up again. Now there's a little pause between blows while he chews. Bergny passes you another piece. "I was keeping that for myself. He's made a very good job of the hinge."
-      -> effects: flags: [ta_kind; ta_welcome; ta_spoon_done; ta_bark_read], people: [id: toste, bond: 10]
-  * Work out how to cut the loaf again so everyone gets an equal share   (roll: stat: INT, dc: 12)
+      -> effects: flags: [ta_kind; ta_welcome; ta_spoon_done; ta_bark_read; ho_good_ta_spoon_loaf_1], people: [id: toste, bond: 10]
+  * Work out how to cut the loaf again so everyone gets an equal share   (roll: stat: INT, dc: 12, mark: 2, th: people)
     goes well: You cut a narrow strip from the end of each slice. There is enough bread left over to make a good pile of little pieces for the man at the gate. Drifa puts the mouse on top and carries the pile down to him.
       When she comes back there's a fresh drawing on the bark. The mouse has climbed out of its chair to help a man carry an enormous pile of crusts. "That's you there," says Drifa. "He asked me to make sure you knew."
-      -> effects: flags: [ta_kind; ta_spoon_done; ta_bark_read], xp: 15
+      -> effects: flags: [ta_kind; ta_spoon_done; ta_bark_read; ho_good_ta_spoon_loaf_2], xp: 15
     goes wrong: You count Drifa twice and leave Bergny out. By the time she notices, the last of the bread has gone to the man at the gate. She goes over to the gate and tells the man exactly whose dinner he's eating.
       He divides it with her. She comes back with half a slice and a little wooden sheep with a bag of food on its back. "He made this for the mouse to ride. I've told him the next thing we need round here is a cook."
-      -> effects: flags: [ta_sheep; ta_spoon_done; ta_bark_read], people: [id: bergny, bond: -2]
-  * Send a thank you with Drifa and let Bergny ask him what he'd like to eat
+      -> effects: flags: [ta_sheep; ta_spoon_done; ta_bark_read; ho_good_ta_spoon_loaf_2], people: [id: bergny, bond: -2]
+  * Send a thank you with Drifa and let Bergny ask him what he'd like to eat   (mark: 1, th: people)
     then: Drifa takes your thanks to the far side of the gate. The man asks her to say you're very welcome. He starts again twice, hoping to come up with something better. At last she comes back and says, "He means it. I was there for all three."
       Bergny gets as far as offering him a bowl of broth. Then she holds up the ladle with its broken handle. He takes it through the gate. "Can I have my dinner first? I work much better when I've eaten."
       -> effects: flags: [ta_thanks; ta_ladle; ta_spoon_done; ta_bark_read], people: [id: bergny, bond: 6]
-  + extra choice: Shout to the man at the gate that the mouse is asking for him   (same result as choice 1)
+  * Keep your thick slice and let the man at the gate go without   (bad: 1, mark: -1, th: people)
+    then: You fold the slice round a lump of butter before anybody can suggest cutting it again. Warm butter runs down your thumb. Drifa looks at the empty board and then at the little mouse on your spoon.
+      "You'd better tell that one to make other plans."
+      The man at the gate wanders over. He tips the crumbs off the board into his palm and eats them. Then he takes the board back to the gate and starts smoothing out the cuts your knife has left in it.
+      -> effects: flags: [ho_bad_ta_crust; ta_bark_read; ta_spoon_done], food: 1, log: You ate your full share after the man mending the gate gave up his bread., qend: ta_spoon_done
+  + extra choice: Shout to the man at the gate that the mouse is asking for him   (same result as choice 1, mark: 1)
     then: The hammer stops. "What does it want?" he calls. "It says there's an empty stool," you call back. He looks down at himself. He's all over sawdust. He takes one step out, and one step back again. "Tell it that I'd love to," he calls. "Tell it I'm just going to stand here and be brave for a bit first."
       In the end you carry the stool down to him, with half your slice on it. A hand comes over the wall and takes the bread. "Thank you," says the wall. "I got a lot further that time than I usually do." Bergny comes and looks at the hinge. "He may stay shy," says your aunt, "as long as he does the other gate as well."
-  + extra choice: Climb over the gate, and sit down on the ground beside him   (same result as choice 1)
+  + extra choice: Climb over the gate, and sit down on the ground beside him   (same result as choice 1, mark: 2, but with: flags: [ho_good_ta_spoon_loaf_5])
     then: He's sitting with his back against the post and the hammer in his lap. He sees your boots first. Then he sees that there's somebody in them. You can see him look for a hedge, and there isn't one. So you don't look at him. You look at the hinge. You break your bread in two and hold out one half in the direction of the hinge.
       "It's a good hinge," you say. After a while the bread disappears from your hand. "It squeaked," says the man. "I couldn't bear it." You sit there and chew, and look at the hinge together until the bread is gone. He's quite red around the ears, but he hasn't run away. "That's the longest I've managed," he says, more to himself than to you.
 

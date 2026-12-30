@@ -9,22 +9,27 @@ People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wande
 Toste and Drifa are carrying a bench past the well. When he sees you he puts his end down. Drifa's end is still up in the air. "I can hold this all day," she says. "No, I can't."
 He helps her set it down, and then he dries his hands on his tunic and stays where he is, on the other side of the well. "I said I'd leave the farm to you," says Toste. "I meant it. I've gone round by the beach every time. I know that beach very well now."
 He turns the rope of the bucket between his fingers. "There's something I'd like to ask you. Would you walk a little way with me? Here on the road, where everybody can see us?" Behind him Drifa sits down on the bench. It has a very good view.
-  * Walk with him along the road
+  * Walk with him along the road   (mark: 0)
     then: You go round the well, to his side. He looks at the place where you were standing, and then at the place where you are standing now. "That went much faster than I thought it would," says Toste.
       "Shall I come along and carry something?" asks Drifa. "No, thank you," you both say. She lies down on the bench with her hands under her head. "Then I'll be here," she says. "Somebody has to guard it."
       -> effects: people: [id: toste, bond: 6], next: road
-  * Tell him that he may come to the farm again, and that there is hay to turn
+  * Tell him that he may come to the farm again, and that there is hay to turn   (mark: 0)
     then: "At the farm?" says Toste. "At the farm," you say. "In through the gate. I'm asking you to." He has to think about it for a moment, to be sure that he heard it right. "I'll bring a rake," he says. "We have rakes." "I'll bring one anyway. I'd like to have something to hold on to."
       He bows, and walks off towards the beach out of old habit. Then he stops, turns round, and goes up the road past your farm instead. He walks very straight. "He forgot to ask his question," says Drifa. "He'll have to do it over the hay."
       -> effects: drop: [ta_keep_away], people: [id: toste, bond: 10]
-  * Give him a kind no before he asks, and say goodbye
+  * Give him a kind no before he asks, and say goodbye   (mark: 0)
     then: "Ah," says Toste. He lets go of the rope. "Thank you for telling me here, and not letting me walk all the way to the bend first." He smiles a little, and it is a real one. "I'm glad I met you. I'm even glad I met the tree."
       He says goodbye, and then he takes his end of the bench, because it has to be carried anyway. Drifa takes hers. She doesn't make a joke. A bit down the road you see her say something to him, and he nods.
       -> effects: flags: [ta_kind_no; ta_goodbye; ta_end; ta_hay_done], moral: honor: 2
-  + extra choice: Ask what he and the beach have been talking about   (same result as choice 1)
+  * Ask Toste to walk now and leave Drifa to carry the bench alone   (bad: 1, mark: -1, th: people)
+    then: There's a stretch of empty road beyond the houses. If you go now you might have it to yourselves. "Drifa can manage the bench. Come on."
+      Toste looks back. "Could we give you a hand first?"
+      Drifa stands up. "I had two. I seem to have lost them both." She gets one end onto her shoulder and walks off with the other end scraping along behind her. Toste takes a step after her. You point out the empty road. He hesitates, then comes with you.
+      -> effects: flags: [ho_bad_ta_bench], people: [id: drifa, bond: -3], log: You hurried Toste away and left Drifa to drag the bench by herself., next: road
+  + extra choice: Ask what he and the beach have been talking about   (same result as choice 1, mark: 0)
     then: "Mostly about you," says Toste. It slips out of him. Drifa puts both hands over her mouth. "And about seaweed," he adds quickly. "It knows a lot about seaweed."
       You go round the well and stand beside him. "Then I'd like to hear the rest," you say. "Not the bit about the seaweed." He offers you his arm. He offers you the wrong one first, the one that still has a bucket on it.
-  + extra choice: Say that he kept his word, and that you noticed it   (same result as choice 2)
+  + extra choice: Say that he kept his word, and that you noticed it   (same result as choice 2, mark: 0)
     then: Toste doesn't answer at once. "I nearly didn't," he says. "There was a hen of yours out on the road. I had to stand there and explain to her that I couldn't take her home." "Next time you may take her home," you say. "Through the gate. And there's hay to turn."
       He looks at you to see if you mean it. You do. "I'll come tomorrow," says Toste. "With or without a hen."
 
@@ -61,28 +66,33 @@ A cart stands crooked on the track beside your hay barn. One wheel has dropped i
 "I can see what you're doing," says Bergny. "If you're trying to keep the fiddler busy so he can't ask anybody for a walk, you might tell him. I'm the one doing all the work."
 A laugh comes from the other side of the cart. Toste steps round the wheel with a long pole on his shoulder. When he sees you he stops laughing. He has a bit of hay caught in one of his thin braids. Kormak reaches over and pulls it out for him with rather more force than it needs.
 "I came to ask if I might walk with you," says Toste. "There's something I'd like to say where we can't be heard." From above him Bergny says, "I'd be delighted to get down and go indoors."
-  * Lift the wheel with Toste so Bergny can get down and the two of you can walk   (roll: stat: STR, dc: 12)
+  * Lift the wheel with Toste so Bergny can get down and the two of you can walk   (roll: stat: STR, dc: 12, mark: 1, th: home)
     goes well: You put your weight on the pole beside Toste. The wheel comes up. Kormak shoves a piece of oak under it and Bergny climbs down his back before he can get out of the way.
       "You'll want to tie that load again," she tells the two of you. "Kormak, come and hold the ladder steady for me." He looks at the ladder lying flat on the ground. Toste waits until they're round the corner to let out a very long breath.
       -> effects: xp: 15, next: rope
     goes wrong: The pole sinks into the soft ground. The wheel stays where it is and the hay slides gently off the cart with Bergny sitting on top of it. Toste takes the weight of the pole off your shoulder. Kormak hauls your aunt to her feet.
       "Well, I did want it off," she says. "Nobody's lifting another thing till we've eaten." She takes Kormak into the house with her to carry out the food and sends you and Toste to the bench by the barn.
       -> effects: hp: -1, next: bread
-  * Ask Bergny to give Kormak the heavy work and take Toste to the bench by the barn
+  * Ask Bergny to give Kormak the heavy work and take Toste to the bench by the barn   (mark: 0)
     then: Bergny shows Kormak where to put the pole. "Just hold the wheel up till I can find something to put under it." He lifts the cart, quite easily at first. Bergny takes her time coming down.
       On the bench by the barn Toste sits at the far end to give you room. A loose board tips up at your end. He moves a little nearer. The board comes down. He moves back to see if it will do it again.
       -> effects: people: [id: bergny, bond: 6], next: bread
-  * Ask about the cut above his eye where you held the cloth   (req: flags: [ta_tended])
+  * Ask about the cut above his eye where you held the cloth   (req: flags: [ta_tended], mark: 1, th: people)
     then: Toste bends his head for you to see. There's a thin pale line above his eye. "I can still remember the sound of your sleeve brushing against my ear while you held that cloth. I could have sat like that quite a bit longer."
       His ears go red. Behind him Kormak lifts the wheel clear and Bergny climbs down. She hands Toste the loose end of the cart rope. "Take your time over that. I can tell you've got more to say."
       -> effects: people: [id: toste, bond: 8], next: rope
-  + extra choice: Ask Kormak if the hay is supposed to go on or off   (same result as choice 2)
+  * Leave the fallen hay in the wet rut and take Toste round to the bench   (bad: 1, mark: -1, th: home)
+    then: You pull down enough hay for Bergny to slide off the cart. Some of it lands in the water round the wheel. "That'll need lifting before the cart goes over it," she calls.
+      Kormak has gone to fetch another pole. You can hear the door of the barn swinging shut behind him. For once you have a chance to get away without him following. You take it.
+      Bergny comes round the corner a little later carrying your supper. Wet hay sticks to her skirt all the way to the knee.
+      -> effects: flags: [ho_bad_ta_wet_hay], log: You left Bergny to pull the hay out of the wet rut., next: bread
+  + extra choice: Ask Kormak if the hay is supposed to go on or off   (same result as choice 2, mark: 0)
     then: "Off," says Bergny. "On," says Kormak at the same moment. They look at each other. "I've been taking it off since breakfast," says your aunt, dangerously gently. Kormak suddenly gets very interested in the wheel. She puts the pole in his hands and shows him where he can stand and hold it up. For as long as it takes.
       Toste has come round to your side. He's biting his lip so as not to laugh. "There's a bench by the barn," you say. "It's a bit wobbly." "So am I," says Toste. When he sits down at one end, the other one tips up. He moves closer. It goes down again. He looks at the board with great gratitude.
-  + extra choice: Tell Kormak that somebody is looking at his horse   (same result as choice 1)
+  + extra choice: Tell Kormak that somebody is looking at his horse   (same result as choice 1, mark: 0)
     then: "WHO?" says Kormak. He's gone. You've never seen a big man climb a wall so quickly. The cart is standing there, and Bergny is on top of it with her arms full of hay, and it's suddenly very peaceful. "Is somebody looking at it?" asks Toste. "I am," you say. You can see its ears from here.
       Toste laughs so much that he has to hold on to the wheel. When he's holding on to it anyway, you both lift. It comes up out of the hole as if it had only been waiting for the two of you. Your aunt climbs down. "I'm going in," she says. "I'm going to be in there for a LONG time. Tie up that load."
-  + extra choice: Say that you have been hoping that he would ask   (same result as choice 2)
+  + extra choice: Say that you have been hoping that he would ask   (same result as choice 2, mark: 0)
     then: It gets quite quiet. Even the horse stops chewing. "Have you?" says Toste. "Since the pit," you say. "Or since the tree. I'm not sure." Kormak puts down the hay he's holding. He looks at you, and at Toste, and something in the big face gives way. "Well," he says roughly. "Then I suppose I'd better hold that wheel."
       He holds it alone. He holds it until Bergny is down, and longer. "Go and SIT, then," he says with his face to the cart. There's a bench by the barn. Your aunt goes to fetch bread. She pats Kormak on the back as she walks past, twice, and quite hard.
 
@@ -91,28 +101,28 @@ The wheel is back on firm ground. Toste passes the rope under the cart to you. A
 "Would you mind if we stood here for a bit?" he asks. "I'm making a very poor job of doing two things at once."
 He lays his end on the cart. "I wrote that verse about the sun because I thought you were beautiful. I still do. But when I had my fiddle out on the hill I kept thinking, if I finish this tune I have to go away. So I played the middle over and over until even I was sick of it."
 He rubs a rough bit of rope between his fingers. "I'd like to court you. I'd like to come to the door and ask for you by name. Would you walk as far as the gate with me before you answer?"
-  * Tie the load together and take the long way round the barn with him   (roll: stat: DEX, dc: 12)
+  * Tie the load together and take the long way round the barn with him   (roll: stat: DEX, dc: 12, mark: 1, th: home)
     goes well: You make a loop and he feeds his end through. You pull together until the hay sits firm. The knot takes a moment. Neither of you moves away from the cart while he tucks in every loose end he can find.
       On the path round the barn his hand swings very near yours. At the corner he stops. "This is a terribly short way to the gate," he says. "I've been counting on there being a great deal more barn."
       -> effects: people: [id: toste, bond: 8], next: gate
     goes wrong: The knot slips. A whole sheet of hay comes off the top of the load and buries the path you meant to take. Bergny puts her head out of the door. "Leave that where it is. I have a use for it. I'll tell you what it is when I've thought of one."
       The only way left is straight across the yard in full view of the house. Toste takes a step towards the gate. "Would you mind if we went very slowly?"
       -> effects: flags: [ta_straw], people: [id: bergny, bond: -2], next: gate
-  * Tell him you'd like to hear him finish the tune on the walk to the gate
+  * Tell him you'd like to hear him finish the tune on the walk to the gate   (mark: 0)
     then: He sings it under his breath while he fastens the rope. The end is very simple. It goes down a little and comes straight back up to the note he started on. He could go round again as often as he likes.
       On the walk to the gate he gets as far as the bit he used to play on the hill. He stops there. "I did mean to finish it this time. I wanted to hear how it sounds with your footsteps beside mine."
       -> effects: people: [id: toste, bond: 10], next: gate
-  * Ask him to pay what he owes for that verse and turn the hay with you first   (req: flags: [ta_sun_answer])
+  * Ask him to pay what he owes for that verse and turn the hay with you first   (req: flags: [ta_sun_answer], mark: 1, th: home)
     then: He reaches into his belt pouch and takes out the strip of bark with the little rake you cut under your answer. The edges are soft from being handled. "I've been carrying this about in case anybody asked what business I had here."
       He ties the load. Together you turn the loose hay that fell beside the barn. On the way to the gate he puts the bark away again. "I could put it in my chest, I suppose. I like being able to put my hand on it."
       -> effects: people: [id: toste, bond: 12], next: gate
-  + extra choice: Say that you have been lying awake, listening for that tune   (same result as choice 2)
+  + extra choice: Say that you have been lying awake, listening for that tune   (same result as choice 2, mark: 0)
     then: He stands there with the end of the rope in his hand. "Have you?" says Toste. It comes out as almost nothing. "With the shutter open," you say. "Even when it rained." "I thought I was playing to the sheep," he says. "I thought, well, THEY like it, anyway."
       He ties the load, and unties it again, because he has tied himself to it. Then you go round the barn, slowly, as close to each other as one can get without it being noticed. It's noticed. Kormak sighs so loudly that the horse looks up. Toste hums it all the way, just for you, and he stops right before the end. "I'm saving that," he says.
-  + extra choice: Put your hand over his on the rope, and leave it there   (same result as choice 1)
+  + extra choice: Put your hand over his on the rope, and leave it there   (same result as choice 1, mark: 0)
     then: You don't say anything. You only do it. He looks down at the two hands as if they belonged to somebody he'd like to know. There's a scar on his thumb, and wood dust in the lines, and his pulse is running like a hare. "Is that an answer?" he asks, very low. "It's the beginning of one," you say.
       Tying a knot with one hand each takes a long time. It gets very big. It'll have to be cut off with an axe some day. Then you walk round the barn, and he's still holding the end of the rope, because nobody has told him to let go of it. The cart comes a little way with you before either of you notices.
-  + extra choice: Say that if he plays the middle one more time, you will finish the tune for him   (same result as choice 2)
+  + extra choice: Say that if he plays the middle one more time, you will finish the tune for him   (same result as choice 2, mark: 0)
     then: "You can't," says Toste. "I've tried for weeks." So you sing it. The middle, that you've heard a hundred times through the shutter, and then on, just as it comes, down a bit, and round, and home. It takes about as long as it takes to tie a boot. He's standing there with the rope in his hand, and he's stopped breathing.
       "It goes DOWN," he says. "I was always going up." He sings it back to you, and gets it right, and his voice cracks on the last note. "I thought that I couldn't end it because then I'd have to leave," says Toste. He ties the load without looking at it. "Yours doesn't sound like leaving." You walk to the gate, and he hums it with every step.
 
@@ -121,25 +131,25 @@ Bergny sets a loaf and a small crock of butter on the bench between you. Kormak 
 "I should," says Bergny. "There's another loaf inside." She takes him back with her. The door stays open a crack. Toste looks at the loaf. "I hope there's enough bread in there to keep him busy. I want to ask if I may court you."
 His hand goes out for the butter. He takes the lid off, puts it back and sits with his hand on it. "I could tell you how beautiful you are. I expect you know what I think about that from the verse. What I couldn't get into the verse was how much I'd like to sit down to a meal with you and know I could ask you to do it again."
 He takes his hand off the crock. "Would you rather give me an answer here, or shall we walk a little?"
-  * Ask what he would do on an ordinary visit and walk with him to the gate
+  * Ask what he would do on an ordinary visit and walk with him to the gate   (mark: 0)
     then: He takes out his own knife, cuts the bread and spreads butter right out to the edges. "I'd bring something to mend. There's a good stretch of time when you're mending a thing where you can sit quite happily and say whatever comes into your head."
       He hands you a piece and takes his own along on the walk. "I could teach you to carve a very ugly face. Then you could ask me to stay to supper. That last bit's only a suggestion."
       -> effects: people: [id: toste, bond: 8], next: gate
-  * Find a way to send the people watching from the door back inside before the walk   (roll: stat: WIS, dc: 12)
+  * Find a way to send the people watching from the door back inside before the walk   (roll: stat: WIS, dc: 12, mark: 1, th: people)
     goes well: The tip of Bergny's shoe is sticking out through the gap. A little tap on the toe with the end of the loaf is enough. The shoe disappears. Your aunt sends Kormak out the back to draw water and starts singing very loudly over the sound of his protests.
       Toste gets up from the bench. On the way to the gate he listens to her singing. "Oh, that's a fine one. I didn't know the miller ever got his trousers back."
       -> effects: people: [id: bergny, bond: 8], next: gate
     goes wrong: Kormak catches sight of you watching the door. He throws it wide open. "You can have the yard to yourselves," he announces to everybody on the track. A man stops his cart to see who wants the yard so badly.
       Toste carries the bread out to the driver. The man offers to take Bergny's sheep up the lane for her. You and Toste have company all the way to the gate. He holds it wide while the last sheep goes through.
       -> effects: renown: -1, next: gate
-  * Give him a kind no here and share the bread before you part
+  * Give him a kind no here and share the bread before you part   (mark: 0)
     then: Toste looks down at the loaf. "Thank you for telling me plainly. Yes, I'd like to finish this with you." He gets the last of the butter out of the crock with a piece of crust.
       When he gets up to leave he takes the crock to the door. Bergny opens it with her hand already out. "I heard enough," she tells him. "Safe journey, Toste." He turns to you by the bench, gives you a small bow and says goodbye.
       -> effects: flags: [ta_kind_no; ta_goodbye; ta_end; ta_hay_done], moral: honor: 2
-  + extra choice: Say yes to the bread, and that you will think about the rest until the gate   (same result as choice 1)
+  + extra choice: Say yes to the bread, and that you will think about the rest until the gate   (same result as choice 1, mark: 0)
     then: "That's fair," says Toste. He butters a slice for you with such care that he gets every single corner. Then he sees how it looks, and puts it down a little too fast. "I'm a grown man," he says to the bread. "I've stood in front of two hundred people with a wooden nose on. This is much worse."
       You walk together towards the gate, each with your own slice. Behind you a window shutter closes with a bang, and somebody says "OW, Bergny!" It's sixty steps to the gate. You're counting them. So is he. You can see his lips move. "Have you finished thinking?" he asks at fifty-eight.
-  + extra choice: Say that you only answer questions from people who have had enough to eat   (same result as choice 1)
+  + extra choice: Say that you only answer questions from people who have had enough to eat   (same result as choice 1, mark: 0)
     then: "That's wise," says Toste. He eats. He eats as fast as a man can who also wants to look well brought up. He looks at you over the crust the whole time. "One more," you say. He takes one more. There's a sound from the crack in the door, as if two people were fighting about who should have the lowest place.
       After the third slice he puts his hand on his stomach. "I can't," he says. "I'll have to stay a bachelor. But I'll be a fat one." You get up, and hold out your hand. "We could walk it off," you say. "As far as the gate, for example." He's on his feet so quickly that the bench tips over.
 

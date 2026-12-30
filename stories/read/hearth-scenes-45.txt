@@ -1,0 +1,202 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 45 of 46
+
+======================================================================
+SCENE ho_d_en_listen: A Nudge from Njal
+label: Meet Njal by the well, and hear what the others have to say, k: talk, at: well, who: njal, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_good_hearth_listen], not_flags: [ho_d_en_listen_done], min_age: 18, after: en_hearth_okay: 1, start: a
+People: id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.
+
+[step a] pic: p1_2, day: True
+Njal is waiting by the well in his thickest socks. He has brought the woman who always sings the verse about the grain chest. She doesn't look as if she had come of her own free will. He has probably promised her a fish.
+"Go on," says Njal. "I'll do the kicking."
+She takes a deep breath. "Some days you're the best neighbour we have," she says. "You carried my wood for a whole week. Then you walk right past me, as if I was a post. I never know which one of you is coming up the road."
+You feel it all the way out in your fingers how much you want to explain.
+  * Keep your mouth shut until she has finished   (mark: 2, th: people)
+    then: There is more. There is a pail that you borrowed, and a joke that you made in the hall. You open your mouth once, and something soft hits you on the shin. "That was the wind," says Njal.
+      When she has got to the end, she looks quite surprised. "I've never been allowed to finish before," she says. "Not even at home." You ask how the verse goes, the one about the chest. She sings it for you. The seal had gone in there for a bit of peace and quiet.
+      -> effects: xp: 10, log: You listened to a neighbour until she had finished. Njal only had to nudge you once., people: [id: njal, bond: 10], flags: [ho_d_en_listen_done]
+  * Say that both of them are you, and that you are sorry   (mark: 1, th: word)
+    then: "Both of them are me," you say. "I'm sorry about the one who walks past. I'm usually only thinking about something, and it's hardly ever anything important."
+      She laughs before she can stop herself. "What were you thinking about on market day?" You try to remember. It was cheese. "CHEESE," she says to Njal. "And I've been angry since the first snow." She picks up her bucket. "Next time I'll throw something at you."
+      -> effects: log: You said that you were sorry, and had to admit that it was mostly cheese., xp: 15, people: [id: njal, bond: 7], flags: [ho_d_en_listen_done]
+  * Tell her about all the times when you were tired   (mark: -1, th: people)
+    then: Njal nudges you. You go on. He nudges you again, and that isn't a nudge any more. You have a great deal to say about how early you get up, and how far it is to the harbour.
+      When you have finished, the bucket is full and the woman is gone. "She went at the part about your back," says Njal. He rubs his toes. "I ought to have worn boots."
+      -> effects: xp: 15, people: [id: njal, bond: -3], flags: [ho_d_en_listen_done]
+
+======================================================================
+SCENE ho_d_en_small: Without a Fish
+label: You have promised supper to Njal and Oddveig tonight, k: talk, at: home, who: oddveig, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_en_hearth_small_feast], not_flags: [ho_d_en_small_done], min_age: 18, after: en_hearth_okay: 28, start: a
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: False, fx: fire
+It's the first evening of the month. You have cooked, swept and put out four bowls. Up the path come Oddveig and Njal, and Njal is holding his empty hands up in the air, so that everybody can see them.
+"I didn't recognise him," says Oddveig. "I nearly hit him."
+Behind the two of them, at the gate, stands a third one. It's a neighbour who stayed at home on Winter Nights. He is turning his hat round and round. "I told him that he could walk with me as far as the gate," says Oddveig loudly. "I never said anything about what happens AFTER the gate."
+  * Go down and ask him in yourself   (mark: 1, th: people)
+    then: You meet him halfway. He says that he has already eaten. You say that that's a pity, because there is too much. He says that he could possibly eat a little more.
+      He eats three bowls. Afterwards he sings the seal song from beginning to end, with all the verses, and barks as well. "And that," says Bergny to the pot, "makes five." She says it several times that evening. She seems to like the sound of it.
+      -> effects: log: You kept your promise about a small supper, and a neighbour who had stayed away came, too., xp: 15, people: [id: oddveig, bond: 8; id: njal, bond: 6; id: bergny, bond: 6], flags: [ho_d_en_small_done]
+  * Set a fifth bowl on the table and leave the door open   (mark: 1, th: home)
+    then: You don't say anything. You put the bowl on the end of the table that can be seen from the gate, and let the steam do the rest. It takes some time. The soup has to be warmed up twice.
+      Then there's a cold draught, and a hat on the bench. "It was open," says the neighbour. "It was," says your aunt. Njal takes a small dried herring out of his sleeve and lays it beside the fifth bowl. "I feel naked without one," he says.
+      -> effects: log: You kept your promise about a small supper, and left the door open for one more., xp: 15, people: [id: njal, bond: 9; id: bergny, bond: 5], flags: [ho_d_en_small_done]
+  * Shut the door. You only cooked for four   (mark: -1, th: people)
+    then: It's true, too. There are four portions. It's a good supper, and Oddveig wins at dice. But she has put herself where she can see out through the hatch, and from time to time she tells you what is going on.
+      "He is still there," she says. "Now he has sat down on the wall. Now he has got up again." A little later she says, "Now he's gone," and takes the last of the bread.
+      -> effects: log: You kept your promise about a small supper for Njal and Oddveig., xp: 15, people: [id: oddveig, bond: -3; id: njal, bond: 2], flags: [ho_d_en_small_done]
+
+======================================================================
+SCENE ho_d_en_open: Every Seventh Evening
+label: Cook supper for everybody who usually eats alone, k: talk, at: home, who: bergny, time: [evening], repeat: False, adult: False, where: [village], needs: flags: [ho_good_hearth_open_supper], not_flags: [ho_d_en_open_done], min_age: 18, after: en_hearth_good: 7, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: False, fx: fire
+It's the seventh evening. You had thought that there would be four or five of them. There are nineteen. They stand in line in the yard, each with a bowl and a spoon, and hardly any of them know what to say to each other.
+You have put in the barley. All of it. It has begun to grow. It has lifted the lid, and is on its way down the side of the pot.
+"I said early," says Bergny. She has pulled up a chair, and has both feet on a stool. "I wanted to be sure of a good seat." She points with her spoon. "It's coming out on the left."
+  * Call everybody in to help you before it reaches the floor   (mark: 1, th: people)
+    then: Nineteen people with nineteen spoons turn out to be exactly enough. They stand round the pot and eat as fast as it grows. It's a close thing. Somebody shouts "LEFT!", somebody else shouts "It's got the ladle!", and an old man who hasn't spoken to anybody since the summer laughs until he has to be held up.
+      When it is over, they know each other. "Same time next week?" asks the one with the ladle. "Bring a bigger pot," says your aunt.
+      -> effects: xp: 10, log: You cooked for everybody who usually eats alone. The barley nearly won., people: [id: bergny, bond: 10], flags: [ho_d_en_open_done]
+  * Fill a bowl for Bergny first, and let the barley do as it likes   (mark: 1, th: home)
+    then: You bring it to her while it's still hot. She takes a spoonful, and chews. She goes on chewing. "Well," says Bergny. "One can also build a wall with it."
+      She eats all of it. By then somebody has got the lid back on, and somebody else is sitting on the lid. He stays there the whole evening. He says that it's the warmest seat he has ever had.
+      -> effects: log: You cooked for everybody who usually eats alone, and Bergny ate first., xp: 15, people: [id: bergny, bond: 14], flags: [ho_d_en_open_done]
+  * Tip in all the salt, and hope for the best   (mark: 0)
+    then: It stops growing. You will never know why. It lies there in the pot, quite still, as if you had hurt its feelings.
+      "It tastes of the sea," says the first one in line, in a friendly voice. "I like the sea," says the second one. By the time the line has reached the wall, they have all told each other where they went by boat when they were young. Nobody goes home before midnight. The well has to be visited many times.
+      -> effects: log: You cooked for everybody who usually eats alone. It tasted of the sea., xp: 15, people: [id: bergny, bond: 6], flags: [ho_d_en_open_done]
+
+======================================================================
+SCENE ho_tend_love_good: What Went On Behind Your Back
+state: good, label: Bergny has brought a piece of the hall door to the well, k: talk, at: well, who: toste, repeat: False, adult: True, where: [village], time: [morning], needs: min_age: 18, warm: 1, start: panel, rel: love
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Gives orders in pairs.
+
+[step panel] pic: p1_2, day: True
+Bergny comes down to the well carrying a wide piece of oak. You know the iron nails along one edge. "What have you done to the hall door?"
+"We put a new board in and kept the old one. Do you remember what I said the night of the feast? I wished you could see what went on behind your back."
+Toste comes up behind her, covered in shavings. On the oak he's carved the whole hall as it looked the moment you walked in. Even the people furthest from the door have faces you know. A little wooden hand is reaching out of the crowd to pull somebody clear of the bench.
+  * Ask who helped him remember all those faces   (mark: 1, th: people)
+    then: "They came and sat for me," he says. "Some came every day. It was the first time I've had to get up before the birds to avoid a man who wanted a larger chin."
+      Bergny points to the hand. "They all wanted me to put in something you'd done for them. I said they'd have to bring us a bigger door." She turns the oak so the light falls across the faces.
+      -> effects: flags: [ho_ta_sitters], log: You heard how your neighbours sat for Toste's carving of the feast., next: turn
+  * Find the stranger who stood on his own foot   (mark: 0)
+    then: You find the fur cloak. Beneath it, a boot is caught so firmly under the bench that there's a little fold in the leather.
+      "I thought you hadn't seen," says Toste.
+      "You smiled and told my aunt to take her time."
+      "I was hoping she'd be quick. I was also hoping to stand there looking at you for the rest of the evening. It was a difficult moment." He runs a finger over the flattened toe.
+      -> effects: flags: [ho_ta_heel], log: You found Toste in the crowd by his trapped boot., next: turn
+  * Ask Bergny to show you where she stood   (mark: 1, th: people)
+    then: "There, under the elbow." Your aunt is barely visible behind a very large man. You tip the board. There she is, with one hand on the bench and the other hooked through the belt of a guest who's about to fall.
+      "You saved him a nasty bump," you say.
+      "I saved the stew. He was heading straight for it." Toste shows you the tiny pot, with a string of onions hanging over it.
+      -> effects: flags: [ho_ta_elbow], log: Bergny showed you how close a guest came to falling into the stew., next: turn
+
+[step turn] pic: p1_2, day: True
+"There's another side," says Bergny. "I'm told to go and draw water for a very long time." She carries the bucket away.
+Toste turns the board over. Here the two of you are sitting on a low wall, shelling peas. There's a little heap of empty pods on his knee. You've never done this together.
+"I can remember feasts from before there was a hall here," he says. "But I wanted to know what we'd do on a day when nobody came to see us. I got as far as the peas." He produces a bulging bag of dried peas still in their pods. "I may have bought too many."
+  * Sit on the wall and see how close he came   (mark: 0)
+    then: You sit exactly as he's carved you. He balances the pods on his knee. The first time he laughs they all fall off, and when he bends to pick them up the bag goes over too.
+      "I shall have to take quite a lot of wood off this side," he says down by your feet.
+      You catch the last rolling pea between two fingers. He gets out his knife and starts carving it right there, between the fingers of your wooden hand.
+      -> effects: flags: [ho_ta_pods; ho_tend_love_good_done], log: You and Toste sat for your own carving and lost most of a bag of peas., xp: 25, people: [id: toste, bond: 8]
+  * Give Bergny the peas and take over her work together   (mark: 2, th: home)
+    then: "I can do the sitting down," says Bergny at once. She takes the bag and the whole length of the wall.
+      By the fourth trip with the water, Toste has worked out how to swing the buckets so you can walk side by side. On the fifth he starts to sing. At the gate you discover your aunt has company. Three neighbours are shelling peas and Bergny is drawing the two of you carrying water on the ground with a stick.
+      -> effects: flags: [ho_ta_water_day; ho_tend_love_good_done], log: You and Toste carried the day's water while Bergny sat with the neighbours., xp: 25, people: [id: toste, bond: 8]
+  * Tell him what you would carve on your side   (mark: 1, th: word)
+    then: "I'd put my hand inside your sleeve," you say. "My fingers get cold doing peas. And I know where you keep the warmest bit of you."
+      Toste lifts his arm. "Would you care to try it before we cut anything?"
+      You slip your hand up to his elbow. His fingers close over yours through the wool. For a long time neither of you moves. Then a pea hits him on the ear.
+      "I can see that bag from here," calls Bergny.
+      -> effects: flags: [ho_ta_sleeve; ho_tend_love_good_done], log: You showed Toste what was missing from his carving of an ordinary day., xp: 25, people: [id: toste, bond: 8]
+
+======================================================================
+SCENE ho_tend_love_okay: As Far as the Red Sail
+state: okay, label: Toste is waiting where the path divides, k: talk, at: harbour, who: toste, repeat: False, adult: True, where: [village], time: [midday], needs: min_age: 18, warm: 1, start: fork, rel: love
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.
+
+[step fork] pic: p4_3, day: True
+You find Toste at the fork in the path with a little pot wrapped in wool. A boat with a red sail lies on the mud below him.
+"I asked for the afternoon off. I thought we might walk out to the island and eat there until the tide turns."
+He takes the lid off. There's enough hot fish for one.
+"I used to tell people you'd be coming whenever I went somewhere. Sometimes I was right. Other times I had to make up reasons for coming alone. I'm afraid I've got rather good at it." He offers you the pot. "Have you got time to eat?"
+  * Ask him which excuses he made for you   (mark: 1, th: word)
+    then: "Once I said you'd gone to fetch a midwife. That was unfortunate. There was a midwife at the table." He breaks a piece of fish off the bone. "Mostly I just said you were needed at the farm."
+      You tell him which times you really were needed. It takes less time than you'd like. When you finish he clears a space on the flat rock beside him and sets the pot between you.
+      -> effects: flags: [ho_ta_excuses], log: You told Toste when the farm had really kept you away., next: tide
+  * Buy another fish and have it cooked for him   (mark: 1, th: people)
+    then: A woman is frying little fish on a stone by the boats. You pay her for a big one. She lifts it by the tail, looks at Toste and throws in two small ones as well.
+      "Do I look that hungry?" he asks.
+      "You bought one this morning and walked about smelling it till I had to heat it again." She turns it over. "Sit down with that one of yours. I'll bring this up."
+      -> effects: flags: [ho_ta_fish], log: You bought Toste a hot meal at the landing., silver: -1, next: tide
+  * Tell him you can only stay for the meal   (mark: 0)
+    then: "Then I can tell the man with the red sail I won't need his boat to come back in." He gets to his feet and calls down. The man waves and promptly goes to sleep with his head on a coil of rope.
+      "He was going to charge me for waiting," says Toste. "I thought he'd have to be awake." He sits down again and finds a second spoon in the wool.
+      -> effects: flags: [ho_ta_short_meal], log: You told Toste how much time you had before you sat down., next: tide
+
+[step tide] pic: p4_3, day: True
+By the time you've eaten, there's a little silver line of water across the path to the island. Toste washes out the pot. He takes a strip of bark from inside his tunic and shows you three places cut into it. There's a spring, a hill with a single pine, and a grave with a view of the bay.
+"These are the other walks I wanted to take with you. I love you. I still want every one of them. But I should like to be the one who gets asked for a while." He puts the bark in your hand.
+  * Ask him to meet you at the spring tomorrow and go early   (mark: 2, th: word)
+    then: You wake while it's still dark. The path is slippery, and by the time you reach the spring you've got mud on both knees. You sit on a stone and listen to the water.
+      Somewhere very close a man clears his throat. Toste is on the other side of the spring, hidden by a bush.
+      "How long have you been there?"
+      "Long enough to see you go down the second time. I thought you might prefer to arrive alone."
+      -> effects: flags: [ho_ta_spring_walk; ho_tend_love_okay_done], log: You asked Toste to the spring and kept your word the next morning., xp: 25, people: [id: toste, bond: 4]
+  * Keep the bark but make no plans today   (mark: 0)
+    then: You tuck the bark into your belt. Toste watches you do it. "I was rather hoping you'd pick the grave. They've put a seat up there. You can see who's coming to visit you long before they get there."
+      He waits until you've both got up before he asks if you still want to hear how the man came to be buried there. You do. He gets halfway through it on the path and finishes it standing in the road.
+      -> effects: flags: [ho_ta_no_date; ho_tend_love_okay_done], log: You kept the three walks for another day and heard the story of the grave., xp: 25, people: [id: toste, bond: 4]
+  * Invite him up the hill after work and let him go ahead   (mark: 1, th: people)
+    then: "If I'm late, take your fiddle and play as long as you please. I'll find you."
+      When you finally climb the hill, the pine is dripping on an empty patch of grass. For a moment you think you've missed him. Then you hear a thin, sweet tune coming from above your head.
+      "There's a good dry branch up here," says Toste. "I can get down. I'd be very glad if you went round the other side while I did it."
+      -> effects: flags: [ho_ta_pine; ho_tend_love_okay_done], log: You found Toste playing in the pine after you finished your work., xp: 25, people: [id: toste, bond: 4]
+
+======================================================================
+SCENE ho_tend_love_bad: The Sound of the Latch
+state: bad, label: Toste is coming down the lane with his pack, k: talk, at: well, who: toste, repeat: False, adult: True, where: [village], time: [morning], needs: min_age: 18, start: dawn, rel: love
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.
+
+[step dawn] pic: p1_2, day: True
+In the grey light before sunrise Toste lifts his pack over the low wall by the well. He sees you and takes off his cap. "Good morning. I hope I haven't disturbed anybody. Would you be so kind as to tell your aunt that the loose latch is mended?"
+He is being so polite that you know he's frightened.
+"I used to listen for that latch because it meant you were coming. Lately when I hear it I try to remember who I've spoken to, and what I've said, and whether it's safe for me to tell you about it."
+He puts his cap in his pocket. "I love you. I tried to stay. I'm leaving this morning."
+  * Ask whether he was going to leave without saying goodbye   (mark: 0)
+    then: "Yes. I got all the way down to the boats in the dark." He rubs his thumb along the top of the wall. "Then I thought of you waking up and having to ask somebody else where I'd gone."
+      He puts his hand on the wall beside yours. "I love you more than anybody I've ever known. I don't know how to live with being afraid of what you'll do next." He takes hold of the straps again.
+      -> effects: flags: [ho_ta_still], log: Toste told you why he came back to the well before leaving., next: house
+  * Tell him what you wish you had done differently   (mark: 1, th: word)
+    then: It's hard to get the first words out. After that there are so many that twice you have to stop and start again. Toste sets his pack down to listen.
+      "I wanted you to say that," he says. "I've had a great many arguments with you on the road. I always got as far as this and then I could never think what I'd say back."
+      He reaches for the strap. You lift it clear of a thorn for him.
+      -> effects: flags: [ho_ta_admit], log: You told Toste what you regretted. He listened before he left., next: house
+  * Offer to carry his pack to the bend   (mark: 1, th: people)
+    then: He lets you take it. Something hard knocks against your hip at every step. You reach round to shift it and feel the curve of the little ship through the wool.
+      At the bend you nearly walk on. He puts out his hand for the strap. "Thank you. I can manage from here."
+      He takes the pack back and settles the hard bit against his own hip without once looking to see what it is.
+      -> effects: flags: [ho_ta_last_load], log: You carried Toste's pack as far as the bend., next: house
+
+[step house] pic: p1_2, day: True
+Toste goes east as the first light reaches the roofs. You can hear the little buckles on his pack until he passes the last house.
+Back at the farm the latch lifts without a sound. Beside your bowl stands the little house he made you. You lift the roof. Under a loose square of floor he's left two tiny figures. One is holding a lamp while the other tries to get a splinter out of a foot.
+On the back of the square he's cut a few words. "If you ever want to talk, send word with the boat that takes wool east. Ask for me at the dyer's house."
+  * Find the wool boat and ask the crew to carry a message when he is ready   (mark: 1, th: word)
+    then: It takes three mornings to find the boat. The woman who takes the wool knows the dyer. She offers to wait for an answer.
+      You cut your name on a strip of bark and add, "I'd like to come and listen. Tell me when I may." You ask her to leave it there and come home when her work is done.
+      She winds it into the first bundle to go ashore. You stand on the landing until she lifts the sail.
+      -> effects: flags: [ho_ta_find_love; ho_tend_love_bad_done], log: Toste went east at dawn. You sent word to the dyer's house asking when you may visit., xp: 25, toste: gone
+  * Put the two figures back and leave his message where you found it   (mark: 0)
+    then: You tip them out into your palm. In the morning light you can see the bend in the nose of the one holding the lamp. He's got his mouth open. You know exactly what he'd be saying about the size of that splinter.
+      You put the floor back. The latch lifts behind you and for one breath you turn towards the door with the words ready. A gust of wind pushes it wide open.
+      -> effects: flags: [ho_ta_loose_floor; ho_tend_love_bad_done], log: Toste left at dawn. You put his two carved figures back under the little floor., xp: 25, toste: gone
+  * Go round the village and ask who still needs you to put things right   (mark: 2, th: people)
+    then: The first door shuts before you finish asking. At the second a woman listens all the way through and says she'd like you to come back when she's had time to think.
+      By the third you've nearly lost your nerve. An old man comes out and gives you a spade. "I've been doing your share as well as mine. You can start there."
+      He shows you how far the ditch runs. You take off your cloak and begin at the deep end.
+      -> effects: flags: [ho_ta_round; ho_tend_love_bad_done], log: After Toste left at dawn you asked where you could make amends and took over the digging., xp: 25, toste: gone
+
+=== END OF FILE hearth-scenes-45.txt

@@ -1,0 +1,222 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 46 of 46
+
+======================================================================
+SCENE ho_tend_friend_good: A Place in the Audience
+state: good, label: Drifa wants you to keep Toste off the stage, k: talk, at: hall, who: toste, repeat: False, adult: False, where: [village], time: [evening], needs: min_age: 18, start: wings, rel: friend
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: drifa, name: Drifa, gender: woman, age: 33, role: Came to the hall as a thrall. Plays the drum and delivers jokes without changing her face.
+
+[step wings] pic: p2_1, day: False
+Drifa catches you just inside the hall. "Get him to sit down. We've been trying since the lamps were lit."
+Toste is on his knees behind the hanging cloth, offering to make the sound of a door opening in a burial mound. He does it beautifully. A woman in the front row grabs her neighbour.
+"He told me once he's never seen a whole play from the front," says Drifa. "We asked everybody who's had a good turn from you two to learn a part. We've even got somebody for the door."
+From behind the cloth comes a long, horrible creak. Toste gets up to see who did it.
+  * Tell him what his friends have been doing in secret   (mark: 1, th: people)
+    then: He peeps round the cloth. A dozen people wave him away at once. "How long have they been at this?"
+      "Long enough for the man who does the door to lose his voice twice."
+      Toste looks from them to you. "And all I've got to do is sit down?" He tries it. A woman comes up with a cushion. He stands up again to thank her and she slips it under him before he can sit.
+      -> effects: flags: [ho_ta_secret_show], log: You told Toste who had learned the play for him., next: audience
+  * Challenge him to guess the whole story from the front bench   (mark: 0)
+    then: Toste accepts on condition that you tell him nothing about the ending. You lead him to the bench and he shuts his eyes to listen.
+      "There's a grave robber with a lame horse," he says. "Somebody's digging in very wet ground. And the dead man's got a sister."
+      "How do you know about the sister?"
+      "She's just asked him to move over so she can get at the money." He leans forward in delight.
+      -> effects: flags: [ho_ta_guess_show], log: You got Toste to sit down by asking him to guess the story., next: audience
+  * Take the last job behind the cloth so he can sit down   (mark: 2, th: people)
+    then: The last job is rain. Drifa hands you a shallow bowl of barley and shows you how to roll them from side to side. When the grave opens you're to make it pour.
+      You get so interested in Toste's face through a hole in the cloth that you tip the whole lot over the edge. The dead man scrambles out of his grave to save himself. Toste is on his feet clapping when you come round to join him.
+      -> effects: flags: [ho_ta_rain], log: You made it rain for the players so Toste could watch., next: audience
+
+[step audience] pic: p2_1, day: False
+Halfway through the play a thief comes out of the mound with a silver dish. A hand comes out after him and takes it back. The thief sits down to think. The hand comes out again and steals his shoes.
+Toste makes a noise you've never heard from him. It starts low down and ends in a high squeak. The players stop. Then they do the whole thing again just to hear it.
+When the cloth comes down, Toste wipes his eyes. "My brother used to get me to do that in the middle of very solemn occasions. I'd quite forgotten I could." Drifa brings the shoe thief out to bow.
+  * Ask Drifa to teach you both how the hand worked   (mark: 1, th: home)
+    then: There are two holes in the back of the mound. Drifa puts you behind one and Toste behind the other. "You're the same man. Try to agree on what you want."
+      A shoe comes past. You grab it. So does Toste. On the far side of the cloth the owner of the shoe starts to hop.
+      "I think we've got it," says Toste. "Would you mind telling me which of us is going to let go?"
+      -> effects: flags: [ho_ta_hand; ho_tend_friend_good_done], log: You and Toste learned to play the two hands of one dead man., xp: 25, people: [id: toste, bond: 8]
+  * Stand up and thank every player by name   (mark: 2, th: people)
+    then: You get as far as the woman who played the horse before she interrupts. "Both of us, please." Another woman puts her head out from under the tail.
+      You start again. Toste helps you with the names, and by the end the whole hall is calling for the man who did the door. He's gone home to save his voice. You all go round to his house and give him a bow when he opens up.
+      -> effects: flags: [ho_ta_names; ho_tend_friend_good_done], log: You and Toste thanked the players, right down to the man who played the door., xp: 25, people: [id: toste, bond: 8]
+  * Ask Toste when his brother made him laugh the hardest   (mark: 1, th: people)
+    then: "We were witnesses to a sale of land. I had to remember exactly where the boundary ran. Just as the men shook hands, my brother very quietly put a live crab in my hand."
+      Toste folds his fingers round an imaginary crab. "I can still tell you every stone on that boundary. Would you like to hear them?"
+      You settle back on the bench. He gets to the third stone before you hear the squeak again.
+      -> effects: flags: [ho_ta_solemn; ho_tend_friend_good_done], log: Toste told you about a crab at a sale of land., xp: 25, people: [id: toste, bond: 8]
+
+======================================================================
+SCENE ho_tend_friend_okay: The Price of a Window
+state: okay, label: Toste has brought a shutter to the landing, k: talk, at: harbour, who: toste, repeat: False, adult: False, where: [village], time: [morning], needs: min_age: 18, start: shutter, rel: friend
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: snari, name: Snari, gender: man, age: 45, role: Boat owner. Talks in weights and measures.
+
+[step shutter] pic: p4_3, day: True
+Toste has brought a shutter down to the landing to show Snari. When he opens it a carved face leans out, looks up at the sky and pulls its head in again. Snari opens it six times.
+"I'll have three of those for the shed. Who do I pay?"
+"Me," says Toste. "If my friend here wants to help, you can pay us separately."
+Snari goes off to measure the windows. Toste keeps one finger on the little wooden head. "There was a time I'd have let you settle the whole bargain. Some days I still would. I'd rather we knew what belonged to whom before we began."
+  * Ask him which part of the bargain worries him   (mark: 1, th: word)
+    then: "I know how it goes. Somebody asks for one little thing more. You look round and there's a whole crowd waiting to see what you'll say. Then I get to stay up all night making the little thing."
+      He opens the shutter. The face comes out and gives you a long, tired look. "That was me this morning. I was up until the birds started singing getting the mouth right."
+      -> effects: flags: [ho_ta_terms], log: Toste explained why he wanted a say in how much work you took on., next: share
+  * Suggest a separate price for fitting each shutter   (mark: 1, th: home)
+    then: You measure the width of the frame with a cord. The first window is wider by a hand. The second has a corner missing. The third is so high that the two of you have to borrow a ladder just to look at it.
+      "I was going to tell him we'd put them up for nothing," says Toste as you carry the ladder back. "I'd be much obliged if you forgot I said anything." You set the ladder down beside the shutter.
+      -> effects: flags: [ho_ta_fitting], log: You measured Snari's windows before agreeing on a price for the fitting., next: share
+  * Offer to lend a hand just for today   (mark: 0)
+    then: "Until the shadows reach the boats?" Toste asks. You agree. He draws a line in the sand at the bow of the nearest boat.
+      While you work out how to hang the shutter, the tide comes in. The boat swings round. Its bow is now well inside the shadow of a shed.
+      "I see a small fault in our agreement," says Toste. You move the line to a rock and get back to work.
+      -> effects: flags: [ho_ta_one_day], log: You set a limit on how much work you could take on., next: share
+
+[step share] pic: p4_3, day: True
+Snari comes back with a request. "I'll pay for three faces if the middle one spits at the gulls."
+Toste opens his mouth. Snari has already turned to you. "You're the one who can get him to do it. I'll give you a piece of silver now."
+You hear the coin land on the shutter. Toste picks it up and balances it on its edge in a groove. "There are two things I should like to know. Where is the water coming from? And who is going up there to put it in?" The coin rolls towards you.
+  * Name your price for filling it today   (mark: 1, th: word)
+    then: You name a price for every trip up the ladder and tell Snari he'll have to pay someone the same tomorrow. Snari counts the gulls on the roof. You can see him making an honest effort to stop at ten.
+      "Three ordinary faces," he says at last.
+      Toste puts the coin back in Snari's hand. "We will have our pay separately, if you please." As you carry the shutter up the beach together, he quietly asks what you would charge for a very small gull.
+      -> effects: flags: [ho_ta_fill; ho_tend_friend_okay_done], log: You named your price for hauling water. Snari chose three ordinary faces., xp: 25, people: [id: toste, bond: 4]
+  * Take the silver and promise Toste will make it work   (mark: -2, th: word)
+    then: "I haven't agreed to that," says Toste. He takes a step away from the shutter. "I should be quite interested to see how you do it."
+      Snari leaves you a bucket and a length of hollow elder. You spend the afternoon getting water down your neck. Toste finishes his work beside you. When he goes he leaves you a dry cloth and takes his tools with him.
+      -> effects: flags: [ho_ta_spout; ho_tend_friend_okay_done], log: You took silver for a job Toste never agreed to do and had to try it yourself., silver: 1, xp: 25, people: [id: toste, bond: 4]
+  * Give the coin back and wait for Toste to answer   (mark: 1, th: people)
+    then: Toste looks at the gutter along the roof. "I can make it spit when it rains."
+      "The gulls are wet already when it rains."
+      "Yes. That's why I think we might get away with it."
+      Snari decides on three plain faces. He pays you separately for the work you do that day. Afterwards Toste buys a smoked fish, cuts it exactly in half and gives you the end with more meat on it.
+      -> effects: flags: [ho_ta_gulls; ho_tend_friend_okay_done], log: You left Toste to answer for his work. Snari paid you separately., silver: 1, xp: 25, people: [id: toste, bond: 4]
+
+======================================================================
+SCENE ho_tend_friend_bad: Who Keeps the Other Key
+state: bad, label: There is a cart on the landing before sunrise, k: talk, at: harbour, who: toste, repeat: False, adult: False, where: [village], time: [morning], needs: min_age: 18, start: cart, rel: friend
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.; id: drifa, name: Drifa, gender: woman, age: 33, role: Came to the hall as a thrall. Plays the drum and delivers jokes without changing her face.
+
+[step cart] pic: p4_3, day: True
+It's just getting light when you hear the cart on the landing. Toste and Drifa are lifting his chest onto it. He locks the chest and gives Drifa a second key.
+"If I send for it, please see that it goes on a dry boat. You can take out anything you need for the plays."
+Drifa turns the key over. Your name is cut into the bit of wood tied to it. She looks from you to him.
+"Yes," he says. "I had it made a while ago. I kept thinking there'd be a morning when I'd feel easy about giving it to you." He takes his fiddle off the cart.
+  * Ask him to tell you when he stopped trusting you   (mark: 1, th: word)
+    then: "I can't give you a day. I started counting things when we'd been out together. The money first. Then I'd go round asking people what we'd agreed to do for them. Yesterday I caught myself counting my knives while you were talking to me."
+      He looks down at his hands. "I missed half of what you said. I used to go miles out of my way to hear the end of one of your stories."
+      -> effects: flags: [ho_ta_count], log: Toste told you how he had come to check everything after a day with you., next: tune
+  * Help Drifa get the chest under cover   (mark: 1, th: home)
+    then: You fetch a piece of sailcloth from the shed. There's a tear near the edge, so you fold it double and tuck the torn end under the chest. Toste follows you round the cart pulling at every fold to see if it'll hold.
+      At the last corner he catches you watching him. He takes his hand away. For a little while the two of you stand there with nothing left to tuck in.
+      -> effects: flags: [ho_ta_dry_cart], log: You covered Toste's chest for Drifa. He checked the work himself., next: tune
+  * Ask Drifa to give you a moment alone with him   (mark: 0)
+    then: Drifa walks up the beach. You'd hoped that once you had him to yourself you'd know what to say. Toste waits while you pick a long splinter out of the rail.
+      "I should warn you," he says at last, "that if you ask me to stay, I'm very likely to say yes. I'd be grateful if you didn't ask me this morning." You put the splinter down on the rail.
+      -> effects: flags: [ho_ta_quiet_quay], log: Drifa gave you time alone. You respected Toste's request to let him go., next: tune
+
+[step tune] pic: p4_3, day: True
+Toste takes the shore road at dawn. Before he goes he turns back once. "You're still the dearest friend I've ever had. I'll miss you terribly at supper."
+Something falls out of your cloak when you lift it from the rail. He's left you a little flute with a strip of bark wrapped round it. There are marks to show you where to put your fingers for the boat song from the feast. You start to play. Between the notes you can still hear his boots on the stones. When you stop to take a breath you can't hear them any more.
+On the back he's written, "I'll be playing at the autumn market across the bay next year. I could manage supper."
+  * Keep the invitation and arrange passage to next year's market   (mark: 1, th: word)
+    then: You find the woman who takes cattle across the bay every autumn. She knows the market and the long shed where the players eat. She'll take you if you can get six heifers aboard.
+      You agree to meet her on the beach a day before the market. She shows you where to build a pen. She cuts your mark beside hers on a stick and splits it down the middle. She gives you half.
+      -> effects: flags: [ho_ta_find_friend; ho_tend_friend_bad_done], log: Toste left at dawn. You arranged a crossing to meet him for supper at next year's market., xp: 25, toste: gone
+  * Play the tune all the way through   (mark: 0)
+    then: You reach the place where the people at the far table were supposed to sing. There's a mark for every note except the last one. You try every hole in turn. They all sound wrong.
+      Then you take the flute away from your mouth and sing the word yourself. From a boat just coming in a man sings it back much too late. You lift the flute and start again.
+      -> effects: flags: [ho_ta_last_note; ho_tend_friend_bad_done], log: After Toste left, you found the missing note in the gift he left behind., xp: 25, toste: gone
+  * Ask Drifa for work that she can trust you to finish   (mark: 2, th: home)
+    then: Drifa looks at the little flute. "You can start with the things that don't go in the chest. We've got a whole sea to wash."
+      She brings you three lengths of blue wool stiff with salt. It takes you until evening to rinse them in fresh water and spread them out to dry. When you go to turn the last one, there's a bowl of supper on the grass. Drifa has already eaten her share.
+      -> effects: flags: [ho_ta_cloths; ho_tend_friend_bad_done], log: After Toste left you washed the players' sea and stayed to finish the work., xp: 25, toste: gone
+
+======================================================================
+SCENE ho_tback_love: The Dyer's House
+label: The boat that takes wool east has room for one more, k: talk, at: harbour, who: toste, repeat: False, adult: True, where: [village], time: [morning; midday], needs: min_age: 18, start: boat
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.
+
+[step boat] pic: p4_1, day: True
+You've had wool to deliver to the dyer's house in the east. That's what you tell people, at least. It's two days by boat, and you've got one bag of wool. Your aunt looked at the bag and didn't say anything. She put in an extra loaf.
+You haven't told anybody that you were coming. But people travel on that road, and they talk about who has mended what in Alder Bay, and for whom.
+The dyer's house lies by itself beside a stream that runs red one day and yellow the next.
+(alt)
+  1:
+    flag: ho_ta_find_love
+    text: "There you are!" shouts the woman on the wool boat, before she has even thrown the rope. She holds up a strip of bark. "He read yours eleven times. I counted. Then he asked if I had room for one more on the way back, and then he said no, and then he asked again."
+      On the bark it says, in small, neat runes: "I would like that. T." Underneath he has carved a very small bird. It looks more like a turnip.
+      She takes you along on her next trip. It's two days with your back against a sack of wool. The dyer's house lies by itself beside a stream that runs red one day and yellow the next.
+  * Knock on the door like everybody else   (mark: 0)
+    then: Nobody answers. You knock once more. Then you hear something from behind the house: three notes on a fiddle, and somebody who says "Sorry" to a goat.
+      You go round the corner. The tune stops in the middle.
+      -> effects: , next: talk
+  * Sit down by the stream, and wait until he comes himself   (mark: 1, th: people)
+    then: It takes most of the afternoon. You see a curtain move, twice. You eat half the loaf and put the other half on a flat stone, a bit away from you.
+      In the end the stone creaks. Somebody has sat down on it. "It's good bread," says a low voice. "Your aunt is well, then."
+      -> effects: , next: talk
+  * Call out who you are, so that he can choose to go out of the back door   (mark: 1, th: word)
+    then: "It's me!" you shout. "I'm standing here. I'm not coming any closer. If you'd rather not, there's surely a back door."
+      There's a long silence. "There is one," says a voice you know through the wall. "I'm standing in it." You can hear his boots go one step out, and one step back again. Then the front door opens.
+      -> effects: , next: talk
+
+[step talk] pic: p4_1, day: True
+Toste has got blue hands up to the elbows, and there's yellow in his beard. He's thinner. He takes off his cap, looks at the marks that he has put on it, and puts it on again.
+"I've practised this," he says. "I practised on the goat. She was much better at it than I am." He looks at you, quickly, and then for longer. "People come by here. They tell me things about you. At first I went out when they did. Then I began to stay in the room."
+He moves over on the stone, so that there's space for one more. "I haven't stopped," says Toste. "I want you to know that. I've only been frightened. They're two different things, and I have had plenty of time to look at both."
+  * Say what you did, all of it, and ask him to come home when he can   (mark: 2, th: word)
+    then: You don't leave anything out. It takes a long time, and he doesn't help you. He only listens, with his blue hands quite still in his lap. When you have finished, the stream has turned red.
+      "You didn't say 'but' one single time," says Toste. "I was listening for it." He gets up. He sits down again. "I'd have to tell the dyer. And the goat." Then he lays his forehead against yours, and both of you become blue.
+      The latch at home makes a sound again when you come in the door. He loosened it himself, the very first evening. "I like to hear who's coming," he says.
+      -> effects: toste: back, flags: [ho_tback_love_done], people: [id: toste, bond: 15], xp: 30, log: You went east to the dyer's house and told Toste everything. He came home with you.
+  * Ask if you can be friends, and leave the rest lying   (mark: 1, th: people)
+    then: He thinks about it for so long that a duck has time to swim past. "Yes," says Toste. "I would like that. I've missed your stories more than I've missed my own bed." He swallows. "It'll sting a bit. But so does the blue, and it comes off in the end."
+      He walks with you to the boat and carries your empty bag. A few weeks later he's sitting in the corner of the hall that has the least light, as if he'd never got up. He has kept a place for you. There's half an onion on it.
+      -> effects: toste: friend, flags: [ho_tback_love_done], people: [id: toste, bond: 8], xp: 25, log: You went east to the dyer's house. You and Toste are friends now, and he has come back to the village.
+  * Say that you only came to listen, and go home again alone   (mark: 1, th: people)
+    then: So he talks. He talks about the latch, and about lying awake, and once he gets angry, and looks quite shocked at himself. You don't answer. You nod. When he's finished, he looks as if he has put down something heavy.
+      "Thank you," he says. "Nobody has ever done that. Come here all this way, and not wanted anything." He stands on the bank until the boat has gone round the bend. Then he runs. You can see his cap above the reeds for quite a long way. "ONE MORE TIME!" he shouts. "COME ONE MORE TIME!"
+      -> effects: people: [id: toste, bond: 6], xp: 15, log: You went east to the dyer's house and listened to Toste. He asked you to come again.
+
+======================================================================
+SCENE ho_tback_friend: I Could Manage Supper
+label: Somebody at the landing is asking for you, k: talk, at: harbour, who: toste, repeat: False, adult: True, where: [village], time: [morning; midday], needs: min_age: 18, start: shed
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.
+
+[step shed] pic: p4_3, day: True
+There's a man sitting on an upturned boat down at the landing, with his back to the village. He has a cap that you know. He gets up when he sees you, and then he bows, since he can't think of anything better.
+"I was only going past," says Toste. It's a very long way to go past. "People talk on the road, you see. Everywhere I came they were talking about somebody who had mended something in Alder Bay. I thought that I'd like to meet that one."
+He has got a fiddle with him, but no pack. The pack is standing a good bit further away, as if it hadn't made up its mind.
+(alt)
+  1:
+    flag: ho_ta_find_friend
+    text: The market across the bay smells of smoke, sheep and wet wool. The six heifers were seasick the whole way, and so was the woman who owns them. You've got half a stick with a mark on it, and a flute with one note missing.
+      There's a long shed where the players eat. You can hear it before you can see it. In the middle of all the noise there's a fiddle, and it's playing the boat song from the feast.
+  * Sing the last word of the song, much too late   (mark: 1, th: people)
+    then: "...ASHORE!" you sing, long after everybody else would have finished. The fiddle howls. Then there is a sound that starts low down and ends in a high squeak.
+      "I took that note out on purpose," says Toste, and wipes his eyes. "I thought that if you found it, you would come. And if you didn't find it, you would come and complain."
+      -> effects: , next: supper
+  * Give him some food before you say anything at all   (mark: 1, th: people)
+    then: You buy a smoked fish from a man who is passing, and cut it in two. You're careful about it. You lay one half against the other, and cut a little sliver off the one that is too big. You eat that one yourself.
+      Toste looks at the two halves. He looks for longer than it takes to see that they're the same. "Yes," he says to himself. "Yes. That's fish."
+      -> effects: , next: supper
+  * Ask him if he has counted his knives   (mark: 0)
+    then: It comes out before you've thought about it. Toste stops. He looks down at his belt. One, two, three. "I have now," he says.
+      Then he begins to laugh, and he laughs so much that he has to hold on to you. "Nobody else would dare to say that," he gets out. "I had forgotten how terrible you are."
+      -> effects: , next: supper
+
+[step supper] pic: p4_3, day: True
+You find a bench with your backs to a wall. Toste turns his bowl round three times before he begins to eat. "I had thought that I'd be angry," he says. "I had a whole speech. It rhymed in several places."
+He pokes at an onion. "But I sat there in the evenings, and somebody would tell a good story, and I turned round to see if you were laughing. And there was a stranger sitting there. He was very nice. He didn't laugh at all in the right places."
+  * Ask him to come home to the village, and promise him nothing that you can't keep   (mark: 2, th: word)
+    then: "I can't promise that I'll never do anything stupid," you say. "I can promise to tell you first, before you hear it from somebody else." Toste holds out his hand. You shake it. There's onion on it.
+      "That's a much better promise than the ones I had written for you," he says. He goes and fetches his pack, and has a little talk with it on the way.
+      Drifa is standing on the pier when the two of you come ashore together. She doesn't change her face. She only unties a key from the drum cord, and throws it. It's you she throws it to.
+      -> effects: toste: friend, flags: [ho_tback_friend_done], people: [id: toste, bond: 14; id: drifa, bond: 4], xp: 30, log: You had supper with Toste, and he came home to the village. Drifa threw you the other key.
+  * Tell him that you have missed him, and leave the rest to him   (mark: 1, th: people)
+    then: He puts down his spoon. "Say it again," says Toste. "I wasn't quite ready." You say it again. He nods, with his mouth shut tight, and looks at the wall for a while.
+      "I've got a stool in the hall," he says then. "In your village. I was afraid that somebody else had taken it." Nobody has. They've been walking round it the whole time, and Yusuf has dusted it every Saturday. When Toste sits down on it again, it creaks, and the whole hall says "Ah".
+      -> effects: toste: friend, flags: [ho_tback_friend_done], people: [id: toste, bond: 12], xp: 25, log: You told Toste that you had missed him. He has taken back his stool in the hall.
+  * Eat your supper and say goodbye, until next time   (mark: 0)
+    then: You talk about herring, and about a man in the south who has taught a goose to open doors. It's a good evening. Nobody asks anybody for anything.
+      "Same time some other day?" says Toste when the bowls are empty. "I could manage another one." He walks off along the beach. This time he's playing while he walks, so you can hear for a long time where he is.
+      -> effects: people: [id: toste, bond: 5], xp: 10, log: You had supper with Toste, and the two of you agreed to do it again.
+
+=== END OF FILE hearth-scenes-46.txt

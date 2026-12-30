@@ -26,7 +26,7 @@ const r=await p.evaluate(()=>{const o=[],bad=[],base=JSON.stringify(W),F0=[...fl
  // leaving in the middle does not count
  reset();scene(Q[0]);wait_('l');opt()[0].click();wait_('l');const mid=deeds().n;
  return{n,m,right,big,back:seen.size,D:D.length,hint,mid,pos,bad:[...new Set(bad)].slice(0,12)}});
-ok(!r.bad.length&&r.D===54&&r.big===30&&r.back===30&&r.hint>3,w+' '+JSON.stringify(r));
+ok(!r.bad.length&&r.D===62&&r.big===30&&r.back===30&&r.hint>3,w+' '+JSON.stringify(r));
 if(O){for(const[id,f]of[['ho_q_dice',''],['ho_d_bad_q_dice',1],['ho_d_good_q_scare',1],["ho_d_bad_front_row",1],["ho_d_bad_dairy_axe",1]]){await p.evaluate(([id])=>{W.part=0;W.cheats={};scene(HP.scenes.find(s=>s.id===id));for(let i=0;i<30&&document.querySelector('#n');i++)document.querySelector('#n').click()},[id]);await p.waitForTimeout(500);await p.screenshot({path:`${O}${id}_${w}.png`,fullPage:true})}
  await p.evaluate(()=>{const i=S.steps.a.choices.length;document.querySelectorAll('[data-i]')[0].click()});await p.waitForTimeout(400);await p.screenshot({path:`${O}ans_${w}.png`})}
 ok(!E.length,w+' no errors '+E.slice(0,3))}));await b.close();console.log(bad?bad+' BAD':'all ok');process.exit(bad?1:0)})();

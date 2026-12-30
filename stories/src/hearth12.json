@@ -3329,6 +3329,1460 @@
      "fx": "fire"
     }
    }
+  },
+  {
+   "id": "ho_tend_love_good",
+   "title": "What Went On Behind Your Back",
+   "state": "good",
+   "label": "Bergny has brought a piece of the hall door to the well",
+   "k": "talk",
+   "at": "well",
+   "who": "toste",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18,
+    "warm": 1
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    },
+    {
+     "name": "Bergny",
+     "id": "bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Gives orders in pairs.",
+     "wish": "Keep the farm in your hands.",
+     "flaw": "She opens other people's parcels.",
+     "pic": "a7_3"
+    }
+   ],
+   "start": "panel",
+   "steps": {
+    "panel": {
+     "text": "Bergny comes down to the well carrying a wide piece of oak. You know the iron nails along one edge. \"What have you done to the hall door?\"\n\n\"We put a new board in and kept the old one. Do you remember what I said the night of the feast? I wished you could see what went on behind your back.\"\n\nToste comes up behind her, covered in shavings. On the oak he's carved the whole hall as it looked the moment you walked in. Even the people furthest from the door have faces you know. A little wooden hand is reaching out of the crowd to pull somebody clear of the bench.",
+     "pic": "p1_2",
+     "choices": [
+      {
+       "t": "Ask who helped him remember all those faces",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"They came and sat for me,\" he says. \"Some came every day. It was the first time I've had to get up before the birds to avoid a man who wanted a larger chin.\"\n\nBergny points to the hand. \"They all wanted me to put in something you'd done for them. I said they'd have to bring us a bigger door.\" She turns the oak so the light falls across the faces.",
+        "effects": {
+         "flags": [
+          "ho_ta_sitters"
+         ],
+         "log": "You heard how your neighbours sat for Toste's carving of the feast."
+        },
+        "next": "turn"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Find the stranger who stood on his own foot",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "You find the fur cloak. Beneath it, a boot is caught so firmly under the bench that there's a little fold in the leather.\n\n\"I thought you hadn't seen,\" says Toste.\n\n\"You smiled and told my aunt to take her time.\"\n\n\"I was hoping she'd be quick. I was also hoping to stand there looking at you for the rest of the evening. It was a difficult moment.\" He runs a finger over the flattened toe.",
+        "effects": {
+         "flags": [
+          "ho_ta_heel"
+         ],
+         "log": "You found Toste in the crowd by his trapped boot."
+        },
+        "next": "turn"
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Ask Bergny to show you where she stood",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"There, under the elbow.\" Your aunt is barely visible behind a very large man. You tip the board. There she is, with one hand on the bench and the other hooked through the belt of a guest who's about to fall.\n\n\"You saved him a nasty bump,\" you say.\n\n\"I saved the stew. He was heading straight for it.\" Toste shows you the tiny pot, with a string of onions hanging over it.",
+        "effects": {
+         "flags": [
+          "ho_ta_elbow"
+         ],
+         "log": "Bergny showed you how close a guest came to falling into the stew."
+        },
+        "next": "turn"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "day": true
+    },
+    "turn": {
+     "text": "\"There's another side,\" says Bergny. \"I'm told to go and draw water for a very long time.\" She carries the bucket away.\n\nToste turns the board over. Here the two of you are sitting on a low wall, shelling peas. There's a little heap of empty pods on his knee. You've never done this together.\n\n\"I can remember feasts from before there was a hall here,\" he says. \"But I wanted to know what we'd do on a day when nobody came to see us. I got as far as the peas.\" He produces a bulging bag of dried peas still in their pods. \"I may have bought too many.\"",
+     "pic": "p1_2",
+     "choices": [
+      {
+       "t": "Sit on the wall and see how close he came",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You sit exactly as he's carved you. He balances the pods on his knee. The first time he laughs they all fall off, and when he bends to pick them up the bag goes over too.\n\n\"I shall have to take quite a lot of wood off this side,\" he says down by your feet.\n\nYou catch the last rolling pea between two fingers. He gets out his knife and starts carving it right there, between the fingers of your wooden hand.",
+        "effects": {
+         "flags": [
+          "ho_ta_pods",
+          "ho_tend_love_good_done"
+         ],
+         "log": "You and Toste sat for your own carving and lost most of a bag of peas.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Give Bergny the peas and take over her work together",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "\"I can do the sitting down,\" says Bergny at once. She takes the bag and the whole length of the wall.\n\nBy the fourth trip with the water, Toste has worked out how to swing the buckets so you can walk side by side. On the fifth he starts to sing. At the gate you discover your aunt has company. Three neighbours are shelling peas and Bergny is drawing the two of you carrying water on the ground with a stick.",
+        "effects": {
+         "flags": [
+          "ho_ta_water_day",
+          "ho_tend_love_good_done"
+         ],
+         "log": "You and Toste carried the day's water while Bergny sat with the neighbours.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Tell him what you would carve on your side",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"I'd put my hand inside your sleeve,\" you say. \"My fingers get cold doing peas. And I know where you keep the warmest bit of you.\"\n\nToste lifts his arm. \"Would you care to try it before we cut anything?\"\n\nYou slip your hand up to his elbow. His fingers close over yours through the wool. For a long time neither of you moves. Then a pea hits him on the ear.\n\n\"I can see that bag from here,\" calls Bergny.",
+        "effects": {
+         "flags": [
+          "ho_ta_sleeve",
+          "ho_tend_love_good_done"
+         ],
+         "log": "You showed Toste what was missing from his carving of an ordinary day.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      }
+     ],
+     "day": true
+    }
+   },
+   "rel": "love"
+  },
+  {
+   "id": "ho_tend_love_okay",
+   "title": "As Far as the Red Sail",
+   "state": "okay",
+   "label": "Toste is waiting where the path divides",
+   "k": "talk",
+   "at": "harbour",
+   "who": "toste",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "midday"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18,
+    "warm": 1
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    }
+   ],
+   "start": "fork",
+   "steps": {
+    "fork": {
+     "text": "You find Toste at the fork in the path with a little pot wrapped in wool. A boat with a red sail lies on the mud below him.\n\n\"I asked for the afternoon off. I thought we might walk out to the island and eat there until the tide turns.\"\n\nHe takes the lid off. There's enough hot fish for one.\n\n\"I used to tell people you'd be coming whenever I went somewhere. Sometimes I was right. Other times I had to make up reasons for coming alone. I'm afraid I've got rather good at it.\" He offers you the pot. \"Have you got time to eat?\"",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Ask him which excuses he made for you",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"Once I said you'd gone to fetch a midwife. That was unfortunate. There was a midwife at the table.\" He breaks a piece of fish off the bone. \"Mostly I just said you were needed at the farm.\"\n\nYou tell him which times you really were needed. It takes less time than you'd like. When you finish he clears a space on the flat rock beside him and sets the pot between you.",
+        "effects": {
+         "flags": [
+          "ho_ta_excuses"
+         ],
+         "log": "You told Toste when the farm had really kept you away."
+        },
+        "next": "tide"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Buy another fish and have it cooked for him",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "A woman is frying little fish on a stone by the boats. You pay her for a big one. She lifts it by the tail, looks at Toste and throws in two small ones as well.\n\n\"Do I look that hungry?\" he asks.\n\n\"You bought one this morning and walked about smelling it till I had to heat it again.\" She turns it over. \"Sit down with that one of yours. I'll bring this up.\"",
+        "effects": {
+         "flags": [
+          "ho_ta_fish"
+         ],
+         "log": "You bought Toste a hot meal at the landing.",
+         "silver": -1
+        },
+        "next": "tide"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Tell him you can only stay for the meal",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"Then I can tell the man with the red sail I won't need his boat to come back in.\" He gets to his feet and calls down. The man waves and promptly goes to sleep with his head on a coil of rope.\n\n\"He was going to charge me for waiting,\" says Toste. \"I thought he'd have to be awake.\" He sits down again and finds a second spoon in the wool.",
+        "effects": {
+         "flags": [
+          "ho_ta_short_meal"
+         ],
+         "log": "You told Toste how much time you had before you sat down."
+        },
+        "next": "tide"
+       },
+       "lose": null,
+       "mark": 0
+      }
+     ],
+     "day": true
+    },
+    "tide": {
+     "text": "By the time you've eaten, there's a little silver line of water across the path to the island. Toste washes out the pot. He takes a strip of bark from inside his tunic and shows you three places cut into it. There's a spring, a hill with a single pine, and a grave with a view of the bay.\n\n\"These are the other walks I wanted to take with you. I love you. I still want every one of them. But I should like to be the one who gets asked for a while.\" He puts the bark in your hand.",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Ask him to meet you at the spring tomorrow and go early",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "You wake while it's still dark. The path is slippery, and by the time you reach the spring you've got mud on both knees. You sit on a stone and listen to the water.\n\nSomewhere very close a man clears his throat. Toste is on the other side of the spring, hidden by a bush.\n\n\"How long have you been there?\"\n\n\"Long enough to see you go down the second time. I thought you might prefer to arrive alone.\"",
+        "effects": {
+         "flags": [
+          "ho_ta_spring_walk",
+          "ho_tend_love_okay_done"
+         ],
+         "log": "You asked Toste to the spring and kept your word the next morning.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Keep the bark but make no plans today",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "You tuck the bark into your belt. Toste watches you do it. \"I was rather hoping you'd pick the grave. They've put a seat up there. You can see who's coming to visit you long before they get there.\"\n\nHe waits until you've both got up before he asks if you still want to hear how the man came to be buried there. You do. He gets halfway through it on the path and finishes it standing in the road.",
+        "effects": {
+         "flags": [
+          "ho_ta_no_date",
+          "ho_tend_love_okay_done"
+         ],
+         "log": "You kept the three walks for another day and heard the story of the grave.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Invite him up the hill after work and let him go ahead",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"If I'm late, take your fiddle and play as long as you please. I'll find you.\"\n\nWhen you finally climb the hill, the pine is dripping on an empty patch of grass. For a moment you think you've missed him. Then you hear a thin, sweet tune coming from above your head.\n\n\"There's a good dry branch up here,\" says Toste. \"I can get down. I'd be very glad if you went round the other side while I did it.\"",
+        "effects": {
+         "flags": [
+          "ho_ta_pine",
+          "ho_tend_love_okay_done"
+         ],
+         "log": "You found Toste playing in the pine after you finished your work.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "day": true
+    }
+   },
+   "rel": "love"
+  },
+  {
+   "id": "ho_tend_love_bad",
+   "title": "The Sound of the Latch",
+   "state": "bad",
+   "label": "Toste is coming down the lane with his pack",
+   "k": "talk",
+   "at": "well",
+   "who": "toste",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    }
+   ],
+   "start": "dawn",
+   "steps": {
+    "dawn": {
+     "text": "In the grey light before sunrise Toste lifts his pack over the low wall by the well. He sees you and takes off his cap. \"Good morning. I hope I haven't disturbed anybody. Would you be so kind as to tell your aunt that the loose latch is mended?\"\n\nHe is being so polite that you know he's frightened.\n\n\"I used to listen for that latch because it meant you were coming. Lately when I hear it I try to remember who I've spoken to, and what I've said, and whether it's safe for me to tell you about it.\"\n\nHe puts his cap in his pocket. \"I love you. I tried to stay. I'm leaving this morning.\"",
+     "pic": "p1_2",
+     "choices": [
+      {
+       "t": "Ask whether he was going to leave without saying goodbye",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"Yes. I got all the way down to the boats in the dark.\" He rubs his thumb along the top of the wall. \"Then I thought of you waking up and having to ask somebody else where I'd gone.\"\n\nHe puts his hand on the wall beside yours. \"I love you more than anybody I've ever known. I don't know how to live with being afraid of what you'll do next.\" He takes hold of the straps again.",
+        "effects": {
+         "flags": [
+          "ho_ta_still"
+         ],
+         "log": "Toste told you why he came back to the well before leaving."
+        },
+        "next": "house"
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Tell him what you wish you had done differently",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "It's hard to get the first words out. After that there are so many that twice you have to stop and start again. Toste sets his pack down to listen.\n\n\"I wanted you to say that,\" he says. \"I've had a great many arguments with you on the road. I always got as far as this and then I could never think what I'd say back.\"\n\nHe reaches for the strap. You lift it clear of a thorn for him.",
+        "effects": {
+         "flags": [
+          "ho_ta_admit"
+         ],
+         "log": "You told Toste what you regretted. He listened before he left."
+        },
+        "next": "house"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Offer to carry his pack to the bend",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "He lets you take it. Something hard knocks against your hip at every step. You reach round to shift it and feel the curve of the little ship through the wool.\n\nAt the bend you nearly walk on. He puts out his hand for the strap. \"Thank you. I can manage from here.\"\n\nHe takes the pack back and settles the hard bit against his own hip without once looking to see what it is.",
+        "effects": {
+         "flags": [
+          "ho_ta_last_load"
+         ],
+         "log": "You carried Toste's pack as far as the bend."
+        },
+        "next": "house"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "day": true
+    },
+    "house": {
+     "text": "Toste goes east as the first light reaches the roofs. You can hear the little buckles on his pack until he passes the last house.\n\nBack at the farm the latch lifts without a sound. Beside your bowl stands the little house he made you. You lift the roof. Under a loose square of floor he's left two tiny figures. One is holding a lamp while the other tries to get a splinter out of a foot.\n\nOn the back of the square he's cut a few words. \"If you ever want to talk, send word with the boat that takes wool east. Ask for me at the dyer's house.\"",
+     "pic": "p1_2",
+     "choices": [
+      {
+       "t": "Find the wool boat and ask the crew to carry a message when he is ready",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "It takes three mornings to find the boat. The woman who takes the wool knows the dyer. She offers to wait for an answer.\n\nYou cut your name on a strip of bark and add, \"I'd like to come and listen. Tell me when I may.\" You ask her to leave it there and come home when her work is done.\n\nShe winds it into the first bundle to go ashore. You stand on the landing until she lifts the sail.",
+        "effects": {
+         "flags": [
+          "ho_ta_find_love",
+          "ho_tend_love_bad_done"
+         ],
+         "log": "Toste went east at dawn. You sent word to the dyer's house asking when you may visit.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Put the two figures back and leave his message where you found it",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You tip them out into your palm. In the morning light you can see the bend in the nose of the one holding the lamp. He's got his mouth open. You know exactly what he'd be saying about the size of that splinter.\n\nYou put the floor back. The latch lifts behind you and for one breath you turn towards the door with the words ready. A gust of wind pushes it wide open.",
+        "effects": {
+         "flags": [
+          "ho_ta_loose_floor",
+          "ho_tend_love_bad_done"
+         ],
+         "log": "Toste left at dawn. You put his two carved figures back under the little floor.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Go round the village and ask who still needs you to put things right",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "The first door shuts before you finish asking. At the second a woman listens all the way through and says she'd like you to come back when she's had time to think.\n\nBy the third you've nearly lost your nerve. An old man comes out and gives you a spade. \"I've been doing your share as well as mine. You can start there.\"\n\nHe shows you how far the ditch runs. You take off your cloak and begin at the deep end.",
+        "effects": {
+         "flags": [
+          "ho_ta_round",
+          "ho_tend_love_bad_done"
+         ],
+         "log": "After Toste left at dawn you asked where you could make amends and took over the digging.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      }
+     ],
+     "day": true
+    }
+   },
+   "rel": "love"
+  },
+  {
+   "id": "ho_tend_friend_good",
+   "title": "A Place in the Audience",
+   "state": "good",
+   "label": "Drifa wants you to keep Toste off the stage",
+   "k": "talk",
+   "at": "hall",
+   "who": "toste",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    },
+    {
+     "name": "Drifa",
+     "id": "drifa",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Came to the hall as a thrall. Plays the drum and delivers jokes without changing her face.",
+     "wish": "Lead a company of players and decide for herself where to play.",
+     "flaw": "She risks her savings on good stories.",
+     "pic": "a6_2"
+    }
+   ],
+   "start": "wings",
+   "steps": {
+    "wings": {
+     "text": "Drifa catches you just inside the hall. \"Get him to sit down. We've been trying since the lamps were lit.\"\n\nToste is on his knees behind the hanging cloth, offering to make the sound of a door opening in a burial mound. He does it beautifully. A woman in the front row grabs her neighbour.\n\n\"He told me once he's never seen a whole play from the front,\" says Drifa. \"We asked everybody who's had a good turn from you two to learn a part. We've even got somebody for the door.\"\n\nFrom behind the cloth comes a long, horrible creak. Toste gets up to see who did it.",
+     "pic": "p2_1",
+     "choices": [
+      {
+       "t": "Tell him what his friends have been doing in secret",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "He peeps round the cloth. A dozen people wave him away at once. \"How long have they been at this?\"\n\n\"Long enough for the man who does the door to lose his voice twice.\"\n\nToste looks from them to you. \"And all I've got to do is sit down?\" He tries it. A woman comes up with a cushion. He stands up again to thank her and she slips it under him before he can sit.",
+        "effects": {
+         "flags": [
+          "ho_ta_secret_show"
+         ],
+         "log": "You told Toste who had learned the play for him."
+        },
+        "next": "audience"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Challenge him to guess the whole story from the front bench",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "Toste accepts on condition that you tell him nothing about the ending. You lead him to the bench and he shuts his eyes to listen.\n\n\"There's a grave robber with a lame horse,\" he says. \"Somebody's digging in very wet ground. And the dead man's got a sister.\"\n\n\"How do you know about the sister?\"\n\n\"She's just asked him to move over so she can get at the money.\" He leans forward in delight.",
+        "effects": {
+         "flags": [
+          "ho_ta_guess_show"
+         ],
+         "log": "You got Toste to sit down by asking him to guess the story."
+        },
+        "next": "audience"
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Take the last job behind the cloth so he can sit down",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "The last job is rain. Drifa hands you a shallow bowl of barley and shows you how to roll them from side to side. When the grave opens you're to make it pour.\n\nYou get so interested in Toste's face through a hole in the cloth that you tip the whole lot over the edge. The dead man scrambles out of his grave to save himself. Toste is on his feet clapping when you come round to join him.",
+        "effects": {
+         "flags": [
+          "ho_ta_rain"
+         ],
+         "log": "You made it rain for the players so Toste could watch."
+        },
+        "next": "audience"
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      }
+     ],
+     "day": false
+    },
+    "audience": {
+     "text": "Halfway through the play a thief comes out of the mound with a silver dish. A hand comes out after him and takes it back. The thief sits down to think. The hand comes out again and steals his shoes.\n\nToste makes a noise you've never heard from him. It starts low down and ends in a high squeak. The players stop. Then they do the whole thing again just to hear it.\n\nWhen the cloth comes down, Toste wipes his eyes. \"My brother used to get me to do that in the middle of very solemn occasions. I'd quite forgotten I could.\" Drifa brings the shoe thief out to bow.",
+     "pic": "p2_1",
+     "choices": [
+      {
+       "t": "Ask Drifa to teach you both how the hand worked",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "There are two holes in the back of the mound. Drifa puts you behind one and Toste behind the other. \"You're the same man. Try to agree on what you want.\"\n\nA shoe comes past. You grab it. So does Toste. On the far side of the cloth the owner of the shoe starts to hop.\n\n\"I think we've got it,\" says Toste. \"Would you mind telling me which of us is going to let go?\"",
+        "effects": {
+         "flags": [
+          "ho_ta_hand",
+          "ho_tend_friend_good_done"
+         ],
+         "log": "You and Toste learned to play the two hands of one dead man.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Stand up and thank every player by name",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You get as far as the woman who played the horse before she interrupts. \"Both of us, please.\" Another woman puts her head out from under the tail.\n\nYou start again. Toste helps you with the names, and by the end the whole hall is calling for the man who did the door. He's gone home to save his voice. You all go round to his house and give him a bow when he opens up.",
+        "effects": {
+         "flags": [
+          "ho_ta_names",
+          "ho_tend_friend_good_done"
+         ],
+         "log": "You and Toste thanked the players, right down to the man who played the door.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Ask Toste when his brother made him laugh the hardest",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"We were witnesses to a sale of land. I had to remember exactly where the boundary ran. Just as the men shook hands, my brother very quietly put a live crab in my hand.\"\n\nToste folds his fingers round an imaginary crab. \"I can still tell you every stone on that boundary. Would you like to hear them?\"\n\nYou settle back on the bench. He gets to the third stone before you hear the squeak again.",
+        "effects": {
+         "flags": [
+          "ho_ta_solemn",
+          "ho_tend_friend_good_done"
+         ],
+         "log": "Toste told you about a crab at a sale of land.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "day": false
+    }
+   },
+   "rel": "friend"
+  },
+  {
+   "id": "ho_tend_friend_okay",
+   "title": "The Price of a Window",
+   "state": "okay",
+   "label": "Toste has brought a shutter to the landing",
+   "k": "talk",
+   "at": "harbour",
+   "who": "toste",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    },
+    {
+     "name": "Snari",
+     "id": "snari",
+     "gender": "man",
+     "age": 45,
+     "being": "human",
+     "role": "Boat owner. Talks in weights and measures.",
+     "wish": "Turn the old temple into a store for salt.",
+     "flaw": "He treats every kindness as a debt.",
+     "pic": "a2_3"
+    }
+   ],
+   "start": "shutter",
+   "steps": {
+    "shutter": {
+     "text": "Toste has brought a shutter down to the landing to show Snari. When he opens it a carved face leans out, looks up at the sky and pulls its head in again. Snari opens it six times.\n\n\"I'll have three of those for the shed. Who do I pay?\"\n\n\"Me,\" says Toste. \"If my friend here wants to help, you can pay us separately.\"\n\nSnari goes off to measure the windows. Toste keeps one finger on the little wooden head. \"There was a time I'd have let you settle the whole bargain. Some days I still would. I'd rather we knew what belonged to whom before we began.\"",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Ask him which part of the bargain worries him",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"I know how it goes. Somebody asks for one little thing more. You look round and there's a whole crowd waiting to see what you'll say. Then I get to stay up all night making the little thing.\"\n\nHe opens the shutter. The face comes out and gives you a long, tired look. \"That was me this morning. I was up until the birds started singing getting the mouth right.\"",
+        "effects": {
+         "flags": [
+          "ho_ta_terms"
+         ],
+         "log": "Toste explained why he wanted a say in how much work you took on."
+        },
+        "next": "share"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Suggest a separate price for fitting each shutter",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "You measure the width of the frame with a cord. The first window is wider by a hand. The second has a corner missing. The third is so high that the two of you have to borrow a ladder just to look at it.\n\n\"I was going to tell him we'd put them up for nothing,\" says Toste as you carry the ladder back. \"I'd be much obliged if you forgot I said anything.\" You set the ladder down beside the shutter.",
+        "effects": {
+         "flags": [
+          "ho_ta_fitting"
+         ],
+         "log": "You measured Snari's windows before agreeing on a price for the fitting."
+        },
+        "next": "share"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Offer to lend a hand just for today",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"Until the shadows reach the boats?\" Toste asks. You agree. He draws a line in the sand at the bow of the nearest boat.\n\nWhile you work out how to hang the shutter, the tide comes in. The boat swings round. Its bow is now well inside the shadow of a shed.\n\n\"I see a small fault in our agreement,\" says Toste. You move the line to a rock and get back to work.",
+        "effects": {
+         "flags": [
+          "ho_ta_one_day"
+         ],
+         "log": "You set a limit on how much work you could take on."
+        },
+        "next": "share"
+       },
+       "lose": null,
+       "mark": 0
+      }
+     ],
+     "day": true
+    },
+    "share": {
+     "text": "Snari comes back with a request. \"I'll pay for three faces if the middle one spits at the gulls.\"\n\nToste opens his mouth. Snari has already turned to you. \"You're the one who can get him to do it. I'll give you a piece of silver now.\"\n\nYou hear the coin land on the shutter. Toste picks it up and balances it on its edge in a groove. \"There are two things I should like to know. Where is the water coming from? And who is going up there to put it in?\" The coin rolls towards you.",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Name your price for filling it today",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "You name a price for every trip up the ladder and tell Snari he'll have to pay someone the same tomorrow. Snari counts the gulls on the roof. You can see him making an honest effort to stop at ten.\n\n\"Three ordinary faces,\" he says at last.\n\nToste puts the coin back in Snari's hand. \"We will have our pay separately, if you please.\" As you carry the shutter up the beach together, he quietly asks what you would charge for a very small gull.",
+        "effects": {
+         "flags": [
+          "ho_ta_fill",
+          "ho_tend_friend_okay_done"
+         ],
+         "log": "You named your price for hauling water. Snari chose three ordinary faces.",
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Take the silver and promise Toste will make it work",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"I haven't agreed to that,\" says Toste. He takes a step away from the shutter. \"I should be quite interested to see how you do it.\"\n\nSnari leaves you a bucket and a length of hollow elder. You spend the afternoon getting water down your neck. Toste finishes his work beside you. When he goes he leaves you a dry cloth and takes his tools with him.",
+        "effects": {
+         "flags": [
+          "ho_ta_spout",
+          "ho_tend_friend_okay_done"
+         ],
+         "log": "You took silver for a job Toste never agreed to do and had to try it yourself.",
+         "silver": 1,
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": -2,
+       "th": "word"
+      },
+      {
+       "t": "Give the coin back and wait for Toste to answer",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "Toste looks at the gutter along the roof. \"I can make it spit when it rains.\"\n\n\"The gulls are wet already when it rains.\"\n\n\"Yes. That's why I think we might get away with it.\"\n\nSnari decides on three plain faces. He pays you separately for the work you do that day. Afterwards Toste buys a smoked fish, cuts it exactly in half and gives you the end with more meat on it.",
+        "effects": {
+         "flags": [
+          "ho_ta_gulls",
+          "ho_tend_friend_okay_done"
+         ],
+         "log": "You left Toste to answer for his work. Snari paid you separately.",
+         "silver": 1,
+         "xp": 25,
+         "people": [
+          {
+           "id": "toste",
+           "bond": 4
+          }
+         ]
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "day": true
+    }
+   },
+   "rel": "friend"
+  },
+  {
+   "id": "ho_tend_friend_bad",
+   "title": "Who Keeps the Other Key",
+   "state": "bad",
+   "label": "There is a cart on the landing before sunrise",
+   "k": "talk",
+   "at": "harbour",
+   "who": "toste",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    },
+    {
+     "name": "Drifa",
+     "id": "drifa",
+     "gender": "woman",
+     "age": 33,
+     "being": "human",
+     "role": "Came to the hall as a thrall. Plays the drum and delivers jokes without changing her face.",
+     "wish": "Lead a company of players and decide for herself where to play.",
+     "flaw": "She risks her savings on good stories.",
+     "pic": "a6_2"
+    }
+   ],
+   "start": "cart",
+   "steps": {
+    "cart": {
+     "text": "It's just getting light when you hear the cart on the landing. Toste and Drifa are lifting his chest onto it. He locks the chest and gives Drifa a second key.\n\n\"If I send for it, please see that it goes on a dry boat. You can take out anything you need for the plays.\"\n\nDrifa turns the key over. Your name is cut into the bit of wood tied to it. She looks from you to him.\n\n\"Yes,\" he says. \"I had it made a while ago. I kept thinking there'd be a morning when I'd feel easy about giving it to you.\" He takes his fiddle off the cart.",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Ask him to tell you when he stopped trusting you",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "\"I can't give you a day. I started counting things when we'd been out together. The money first. Then I'd go round asking people what we'd agreed to do for them. Yesterday I caught myself counting my knives while you were talking to me.\"\n\nHe looks down at his hands. \"I missed half of what you said. I used to go miles out of my way to hear the end of one of your stories.\"",
+        "effects": {
+         "flags": [
+          "ho_ta_count"
+         ],
+         "log": "Toste told you how he had come to check everything after a day with you."
+        },
+        "next": "tune"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Help Drifa get the chest under cover",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You fetch a piece of sailcloth from the shed. There's a tear near the edge, so you fold it double and tuck the torn end under the chest. Toste follows you round the cart pulling at every fold to see if it'll hold.\n\nAt the last corner he catches you watching him. He takes his hand away. For a little while the two of you stand there with nothing left to tuck in.",
+        "effects": {
+         "flags": [
+          "ho_ta_dry_cart"
+         ],
+         "log": "You covered Toste's chest for Drifa. He checked the work himself."
+        },
+        "next": "tune"
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Ask Drifa to give you a moment alone with him",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "Drifa walks up the beach. You'd hoped that once you had him to yourself you'd know what to say. Toste waits while you pick a long splinter out of the rail.\n\n\"I should warn you,\" he says at last, \"that if you ask me to stay, I'm very likely to say yes. I'd be grateful if you didn't ask me this morning.\" You put the splinter down on the rail.",
+        "effects": {
+         "flags": [
+          "ho_ta_quiet_quay"
+         ],
+         "log": "Drifa gave you time alone. You respected Toste's request to let him go."
+        },
+        "next": "tune"
+       },
+       "lose": null,
+       "mark": 0
+      }
+     ],
+     "day": true
+    },
+    "tune": {
+     "text": "Toste takes the shore road at dawn. Before he goes he turns back once. \"You're still the dearest friend I've ever had. I'll miss you terribly at supper.\"\n\nSomething falls out of your cloak when you lift it from the rail. He's left you a little flute with a strip of bark wrapped round it. There are marks to show you where to put your fingers for the boat song from the feast. You start to play. Between the notes you can still hear his boots on the stones. When you stop to take a breath you can't hear them any more.\n\nOn the back he's written, \"I'll be playing at the autumn market across the bay next year. I could manage supper.\"",
+     "pic": "p4_3",
+     "choices": [
+      {
+       "t": "Keep the invitation and arrange passage to next year's market",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You find the woman who takes cattle across the bay every autumn. She knows the market and the long shed where the players eat. She'll take you if you can get six heifers aboard.\n\nYou agree to meet her on the beach a day before the market. She shows you where to build a pen. She cuts your mark beside hers on a stick and splits it down the middle. She gives you half.",
+        "effects": {
+         "flags": [
+          "ho_ta_find_friend",
+          "ho_tend_friend_bad_done"
+         ],
+         "log": "Toste left at dawn. You arranged a crossing to meet him for supper at next year's market.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Play the tune all the way through",
+       "k": "do",
+       "roll": null,
+       "win": {
+        "text": "You reach the place where the people at the far table were supposed to sing. There's a mark for every note except the last one. You try every hole in turn. They all sound wrong.\n\nThen you take the flute away from your mouth and sing the word yourself. From a boat just coming in a man sings it back much too late. You lift the flute and start again.",
+        "effects": {
+         "flags": [
+          "ho_ta_last_note",
+          "ho_tend_friend_bad_done"
+         ],
+         "log": "After Toste left, you found the missing note in the gift he left behind.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Ask Drifa for work that she can trust you to finish",
+       "k": "talk",
+       "roll": null,
+       "win": {
+        "text": "Drifa looks at the little flute. \"You can start with the things that don't go in the chest. We've got a whole sea to wash.\"\n\nShe brings you three lengths of blue wool stiff with salt. It takes you until evening to rinse them in fresh water and spread them out to dry. When you go to turn the last one, there's a bowl of supper on the grass. Drifa has already eaten her share.",
+        "effects": {
+         "flags": [
+          "ho_ta_cloths",
+          "ho_tend_friend_bad_done"
+         ],
+         "log": "After Toste left you washed the players' sea and stayed to finish the work.",
+         "xp": 25,
+         "toste": "gone"
+        },
+        "next": null
+       },
+       "lose": null,
+       "mark": 2,
+       "th": "home"
+      }
+     ],
+     "day": true
+    }
+   },
+   "rel": "friend"
+  },
+  {
+   "id": "ho_tback_love",
+   "title": "The Dyer's House",
+   "label": "The boat that takes wool east has room for one more",
+   "k": "talk",
+   "at": "harbour",
+   "who": "toste",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    }
+   ],
+   "start": "boat",
+   "steps": {
+    "boat": {
+     "text": "You've had wool to deliver to the dyer's house in the east. That's what you tell people, at least. It's two days by boat, and you've got one bag of wool. Your aunt looked at the bag and didn't say anything. She put in an extra loaf.\n\nYou haven't told anybody that you were coming. But people travel on that road, and they talk about who has mended what in Alder Bay, and for whom.\n\nThe dyer's house lies by itself beside a stream that runs red one day and yellow the next.",
+     "alt": [
+      {
+       "flag": "ho_ta_find_love",
+       "text": "\"There you are!\" shouts the woman on the wool boat, before she has even thrown the rope. She holds up a strip of bark. \"He read yours eleven times. I counted. Then he asked if I had room for one more on the way back, and then he said no, and then he asked again.\"\n\nOn the bark it says, in small, neat runes: \"I would like that. T.\" Underneath he has carved a very small bird. It looks more like a turnip.\n\nShe takes you along on her next trip. It's two days with your back against a sack of wool. The dyer's house lies by itself beside a stream that runs red one day and yellow the next."
+      }
+     ],
+     "choices": [
+      {
+       "t": "Knock on the door like everybody else",
+       "k": "do",
+       "mark": 0,
+       "win": {
+        "text": "Nobody answers. You knock once more. Then you hear something from behind the house: three notes on a fiddle, and somebody who says \"Sorry\" to a goat.\n\nYou go round the corner. The tune stops in the middle.",
+        "effects": {
+         "flags": []
+        },
+        "next": "talk"
+       }
+      },
+      {
+       "t": "Sit down by the stream, and wait until he comes himself",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "It takes most of the afternoon. You see a curtain move, twice. You eat half the loaf and put the other half on a flat stone, a bit away from you.\n\nIn the end the stone creaks. Somebody has sat down on it. \"It's good bread,\" says a low voice. \"Your aunt is well, then.\"",
+        "effects": {
+         "flags": []
+        },
+        "next": "talk"
+       }
+      },
+      {
+       "t": "Call out who you are, so that he can choose to go out of the back door",
+       "k": "talk",
+       "mark": 1,
+       "th": "word",
+       "win": {
+        "text": "\"It's me!\" you shout. \"I'm standing here. I'm not coming any closer. If you'd rather not, there's surely a back door.\"\n\nThere's a long silence. \"There is one,\" says a voice you know through the wall. \"I'm standing in it.\" You can hear his boots go one step out, and one step back again. Then the front door opens.",
+        "effects": {
+         "flags": []
+        },
+        "next": "talk"
+       }
+      }
+     ],
+     "pic": "p4_1",
+     "day": true
+    },
+    "talk": {
+     "text": "Toste has got blue hands up to the elbows, and there's yellow in his beard. He's thinner. He takes off his cap, looks at the marks that he has put on it, and puts it on again.\n\n\"I've practised this,\" he says. \"I practised on the goat. She was much better at it than I am.\" He looks at you, quickly, and then for longer. \"People come by here. They tell me things about you. At first I went out when they did. Then I began to stay in the room.\"\n\nHe moves over on the stone, so that there's space for one more. \"I haven't stopped,\" says Toste. \"I want you to know that. I've only been frightened. They're two different things, and I have had plenty of time to look at both.\"",
+     "choices": [
+      {
+       "t": "Say what you did, all of it, and ask him to come home when he can",
+       "k": "talk",
+       "mark": 2,
+       "th": "word",
+       "win": {
+        "text": "You don't leave anything out. It takes a long time, and he doesn't help you. He only listens, with his blue hands quite still in his lap. When you have finished, the stream has turned red.\n\n\"You didn't say 'but' one single time,\" says Toste. \"I was listening for it.\" He gets up. He sits down again. \"I'd have to tell the dyer. And the goat.\" Then he lays his forehead against yours, and both of you become blue.\n\nThe latch at home makes a sound again when you come in the door. He loosened it himself, the very first evening. \"I like to hear who's coming,\" he says.",
+        "effects": {
+         "toste": "back",
+         "flags": [
+          "ho_tback_love_done"
+         ],
+         "people": [
+          {
+           "id": "toste",
+           "bond": 15
+          }
+         ],
+         "xp": 30,
+         "log": "You went east to the dyer's house and told Toste everything. He came home with you."
+        }
+       }
+      },
+      {
+       "t": "Ask if you can be friends, and leave the rest lying",
+       "k": "talk",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "He thinks about it for so long that a duck has time to swim past. \"Yes,\" says Toste. \"I would like that. I've missed your stories more than I've missed my own bed.\" He swallows. \"It'll sting a bit. But so does the blue, and it comes off in the end.\"\n\nHe walks with you to the boat and carries your empty bag. A few weeks later he's sitting in the corner of the hall that has the least light, as if he'd never got up. He has kept a place for you. There's half an onion on it.",
+        "effects": {
+         "toste": "friend",
+         "flags": [
+          "ho_tback_love_done"
+         ],
+         "people": [
+          {
+           "id": "toste",
+           "bond": 8
+          }
+         ],
+         "xp": 25,
+         "log": "You went east to the dyer's house. You and Toste are friends now, and he has come back to the village."
+        }
+       }
+      },
+      {
+       "t": "Say that you only came to listen, and go home again alone",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "So he talks. He talks about the latch, and about lying awake, and once he gets angry, and looks quite shocked at himself. You don't answer. You nod. When he's finished, he looks as if he has put down something heavy.\n\n\"Thank you,\" he says. \"Nobody has ever done that. Come here all this way, and not wanted anything.\" He stands on the bank until the boat has gone round the bend. Then he runs. You can see his cap above the reeds for quite a long way. \"ONE MORE TIME!\" he shouts. \"COME ONE MORE TIME!\"",
+        "effects": {
+         "people": [
+          {
+           "id": "toste",
+           "bond": 6
+          }
+         ],
+         "xp": 15,
+         "log": "You went east to the dyer's house and listened to Toste. He asked you to come again.",
+         "flags": []
+        }
+       }
+      }
+     ],
+     "pic": "p4_1",
+     "day": true
+    }
+   }
+  },
+  {
+   "id": "ho_tback_friend",
+   "title": "I Could Manage Supper",
+   "label": "Somebody at the landing is asking for you",
+   "k": "talk",
+   "at": "harbour",
+   "who": "toste",
+   "repeat": false,
+   "adult": true,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "needs": {
+    "flags": [],
+    "not_flags": [],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "name": "Toste Fjallsmed",
+     "id": "toste",
+     "gender": "man",
+     "age": "ancient",
+     "being": "enigma",
+     "role": "Wanderer from the Swedish lands in the east. Speaks quietly and makes dry jokes at his own expense.",
+     "wish": "Be known for the work of his hands and keep his brother's memory close.",
+     "flaw": "He hides behind good manners when he is afraid."
+    }
+   ],
+   "start": "shed",
+   "steps": {
+    "shed": {
+     "text": "There's a man sitting on an upturned boat down at the landing, with his back to the village. He has a cap that you know. He gets up when he sees you, and then he bows, since he can't think of anything better.\n\n\"I was only going past,\" says Toste. It's a very long way to go past. \"People talk on the road, you see. Everywhere I came they were talking about somebody who had mended something in Alder Bay. I thought that I'd like to meet that one.\"\n\nHe has got a fiddle with him, but no pack. The pack is standing a good bit further away, as if it hadn't made up its mind.",
+     "alt": [
+      {
+       "flag": "ho_ta_find_friend",
+       "text": "The market across the bay smells of smoke, sheep and wet wool. The six heifers were seasick the whole way, and so was the woman who owns them. You've got half a stick with a mark on it, and a flute with one note missing.\n\nThere's a long shed where the players eat. You can hear it before you can see it. In the middle of all the noise there's a fiddle, and it's playing the boat song from the feast."
+      }
+     ],
+     "choices": [
+      {
+       "t": "Sing the last word of the song, much too late",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "\"...ASHORE!\" you sing, long after everybody else would have finished. The fiddle howls. Then there is a sound that starts low down and ends in a high squeak.\n\n\"I took that note out on purpose,\" says Toste, and wipes his eyes. \"I thought that if you found it, you would come. And if you didn't find it, you would come and complain.\"",
+        "effects": {
+         "flags": []
+        },
+        "next": "supper"
+       }
+      },
+      {
+       "t": "Give him some food before you say anything at all",
+       "k": "do",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "You buy a smoked fish from a man who is passing, and cut it in two. You're careful about it. You lay one half against the other, and cut a little sliver off the one that is too big. You eat that one yourself.\n\nToste looks at the two halves. He looks for longer than it takes to see that they're the same. \"Yes,\" he says to himself. \"Yes. That's fish.\"",
+        "effects": {
+         "flags": []
+        },
+        "next": "supper"
+       }
+      },
+      {
+       "t": "Ask him if he has counted his knives",
+       "k": "talk",
+       "mark": 0,
+       "win": {
+        "text": "It comes out before you've thought about it. Toste stops. He looks down at his belt. One, two, three. \"I have now,\" he says.\n\nThen he begins to laugh, and he laughs so much that he has to hold on to you. \"Nobody else would dare to say that,\" he gets out. \"I had forgotten how terrible you are.\"",
+        "effects": {
+         "flags": []
+        },
+        "next": "supper"
+       }
+      }
+     ],
+     "pic": "p4_3",
+     "day": true
+    },
+    "supper": {
+     "text": "You find a bench with your backs to a wall. Toste turns his bowl round three times before he begins to eat. \"I had thought that I'd be angry,\" he says. \"I had a whole speech. It rhymed in several places.\"\n\nHe pokes at an onion. \"But I sat there in the evenings, and somebody would tell a good story, and I turned round to see if you were laughing. And there was a stranger sitting there. He was very nice. He didn't laugh at all in the right places.\"",
+     "choices": [
+      {
+       "t": "Ask him to come home to the village, and promise him nothing that you can't keep",
+       "k": "talk",
+       "mark": 2,
+       "th": "word",
+       "win": {
+        "text": "\"I can't promise that I'll never do anything stupid,\" you say. \"I can promise to tell you first, before you hear it from somebody else.\" Toste holds out his hand. You shake it. There's onion on it.\n\n\"That's a much better promise than the ones I had written for you,\" he says. He goes and fetches his pack, and has a little talk with it on the way.\n\nDrifa is standing on the pier when the two of you come ashore together. She doesn't change her face. She only unties a key from the drum cord, and throws it. It's you she throws it to.",
+        "effects": {
+         "toste": "friend",
+         "flags": [
+          "ho_tback_friend_done"
+         ],
+         "people": [
+          {
+           "id": "toste",
+           "bond": 14
+          },
+          {
+           "id": "drifa",
+           "bond": 4
+          }
+         ],
+         "xp": 30,
+         "log": "You had supper with Toste, and he came home to the village. Drifa threw you the other key."
+        }
+       }
+      },
+      {
+       "t": "Tell him that you have missed him, and leave the rest to him",
+       "k": "talk",
+       "mark": 1,
+       "th": "people",
+       "win": {
+        "text": "He puts down his spoon. \"Say it again,\" says Toste. \"I wasn't quite ready.\" You say it again. He nods, with his mouth shut tight, and looks at the wall for a while.\n\n\"I've got a stool in the hall,\" he says then. \"In your village. I was afraid that somebody else had taken it.\" Nobody has. They've been walking round it the whole time, and Yusuf has dusted it every Saturday. When Toste sits down on it again, it creaks, and the whole hall says \"Ah\".",
+        "effects": {
+         "toste": "friend",
+         "flags": [
+          "ho_tback_friend_done"
+         ],
+         "people": [
+          {
+           "id": "toste",
+           "bond": 12
+          }
+         ],
+         "xp": 25,
+         "log": "You told Toste that you had missed him. He has taken back his stool in the hall."
+        }
+       }
+      },
+      {
+       "t": "Eat your supper and say goodbye, until next time",
+       "k": "do",
+       "mark": 0,
+       "win": {
+        "text": "You talk about herring, and about a man in the south who has taught a goose to open doors. It's a good evening. Nobody asks anybody for anything.\n\n\"Same time some other day?\" says Toste when the bowls are empty. \"I could manage another one.\" He walks off along the beach. This time he's playing while he walks, so you can hear for a long time where he is.",
+        "effects": {
+         "people": [
+          {
+           "id": "toste",
+           "bond": 5
+          }
+         ],
+         "xp": 10,
+         "log": "You had supper with Toste, and the two of you agreed to do it again.",
+         "flags": []
+        }
+       }
+      }
+     ],
+     "pic": "p4_3",
+     "day": true
+    }
+   }
   }
  ],
  "extra_greet": {
@@ -3413,6 +4867,15 @@
     "text": "Bergny is still wearing her good cloak. \"I went round to see why we hadn't been asked to supper. They were all there. They'd even set a place for me.\"\n\nShe struggles with the pin. \"I asked where you were to sit. Somebody took my cloak down and helped me into it.\"",
     "needs": {
      "how": "bad"
+    }
+   },
+   {
+    "text": "Your aunt has put out one bowl too many again. She stands there with it, and then she fills it anyway and puts it by the door. \"For the cat,\" says Bergny. You haven't got a cat that eats onions. \"News travels along that road,\" she says. \"Make sure that it's good news.\"",
+    "needs": {
+     "flags": [
+      "ho_ta_gone"
+     ],
+     "tl": 1
     }
    }
   ],
@@ -3794,6 +5257,91 @@
     "text": "\"I am afraid I spoke for you,\" says Toste. \"I told them you would put things right. They asked whether you had said so.\"\n\nHe unwinds the strap of his fiddle bag from his hand. It has left a deep red mark. \"If you decide to go and see them, may I come with you? I promise to be very quiet.\"",
     "needs": {
      "how": "bad"
+    }
+   },
+   {
+    "text": "Toste has peas in his pockets. He has had them there for days. \"I keep one in each,\" he says. \"When somebody asks me how it went with us, I give them one, and tell them to plant it and wait.\" He looks down. \"I'm afraid that there may be quite a lot of peas in this village next year.\"",
+    "needs": {
+     "flags": [
+      "ho_tend_love_good_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
+    }
+   },
+   {
+    "text": "\"I've cut a new mark in the bark,\" says Toste. \"For the spring. It has got a small person in it who is lying in the mud.\" He shows you. It's a very good likeness. \"There are two walks left,\" he says. \"I can wait. I only wanted to mention that the grave has a seat.\"",
+    "needs": {
+     "flags": [
+      "ho_ta_spring_walk"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
+    }
+   },
+   {
+    "text": "\"I told somebody yesterday that you'd be coming,\" says Toste. \"And then I had to sit down, since I noticed that I believed it.\" He smiles into his beard. \"It's much less work than thinking of a reason.\"",
+    "needs": {
+     "flags": [
+      "ho_tend_love_okay_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
+    }
+   },
+   {
+    "text": "\"I have seen a whole play now,\" says Toste. \"From the front. I tell everybody I meet.\" He lowers his voice. \"I went back the next evening, to see if it was as good from behind. It was. But there was nobody beside me who squeaked.\"",
+    "needs": {
+     "flags": [
+      "ho_tend_friend_good_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
+    }
+   },
+   {
+    "text": "Toste opens and shuts a small shutter for you. A wooden gull looks out, and goes in again. \"Nobody has ordered it,\" he says. \"Nobody has paid for it. I made it because I wanted to.\" He looks quite proud. \"I did ask myself first. Politely. And I said yes.\"",
+    "needs": {
+     "flags": [
+      "ho_tend_friend_okay_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
+    }
+   },
+   {
+    "text": "Toste still has a little blue under his fingernails. \"It won't come out,\" he says. \"I've tried everything.\" He looks at them, and then at you. \"I think that I'll keep it. Then I can see how far I went, and that there was a way back.\"",
+    "needs": {
+     "flags": [
+      "ho_tback_love_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye",
+      "ta_m_friendnow"
+     ]
+    }
+   },
+   {
+    "text": "\"I counted my knives this morning,\" says Toste. You wait. \"Three,\" he says. \"And then I thought: why am I standing here counting? I've got a friend to have breakfast with.\" He puts half an onion in your hand.",
+    "needs": {
+     "flags": [
+      "ho_tback_friend_done"
+     ],
+     "tl": 1,
+     "not_flags": [
+      "ta_goodbye"
+     ]
     }
    }
   ],

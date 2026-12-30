@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 41 of 44
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 41 of 46
 
 ======================================================================
 SCENE ho_d_bad_drum_silence: What I Had Ready to Say
@@ -40,7 +40,7 @@ The man has brought the peg that goes through the ring. He shows you how to fast
 ======================================================================
 SCENE ho_d_bad_front_row: Twelve Empty Places
 label: There is a play, and you have the best seat, k: talk, at: hall, who: drifa, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_front_row], not_flags: [ho_d_bad_front_row_done], min_age: 18, after: ho_e_vote: 5, start: a
-People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.; id: snari, name: Snari, gender: man, age: 45, role: Boat owner. Talks in weights and measures.
 
 [step a] pic: p2_1, day: False
 You can see every stitch in the horse's head from your place in the front row. The twelve places beside you are empty. Snari's crew are down at the landing with a load of salt.
@@ -57,152 +57,146 @@ The whole back bench gets up with her.
       -> effects: people: [id: drifa, bond: -6], flags: [ho_d_bad_front_row_done]
 
 ======================================================================
-SCENE en_hearth_good: How Many More Can You Fit?
-state: good, label: Join Bergny for the feast of Winter Nights, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], min_age: 18, start: door, if: [thread: people, state: good, text: A woman who has hardly spoken all evening comes up behind you. "When I first came here, you used to wait while I found the words," she says. "I've been practising something for you." She stands on a stool and tells a story in which you play a very large part. She does all the voices, including yours.; thread: people, state: okay, text: A neighbour stops you on the way to the pot. "We've had good days together," he says. "And one or two when I was glad to see the back of you. I nearly stayed home tonight." He looks down at the dog asleep across his boots. "Now I'd like to know how I'm going to leave."; thread: word, state: good, text: Two neighbours are arguing over who was promised the use of a boat first. They both turn to you. You tell them what you heard, although the man who has to wait is sitting on your cloak. He gets up. You reach for the cloak. He folds it first and puts it round your shoulders.; thread: word, state: okay, text: You offer to take a borrowed pot back tomorrow. Its owner puts a little strip of wool round your wrist. "You remembered last time," she says. "The time before that I had to cook in a pan for a week." She ties a second strip round the handle. "Now you'll know what the first one's for."; thread: home, state: good, text: Somebody has put a pair of muddy boots on the clean shelf. As you reach to take them down, their owner turns them over. There isn't a drop of water inside. "First time I've walked up here since we finished that ditch," he says. He takes off a dry sock and passes it round for everybody to feel.; thread: home, state: okay, text: The wind finds a gap by the window and blows a fine line of ash across your bread. You packed the lower half of the frame with wool some time ago. You meant to do the rest. Grelod rolls up her sleeves. "Where do you keep the wool? I prefer salt on my bread."]
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: hroar, name: Hroar Blacktongue, gender: man, age: 46, role: The smith. Swears at iron and is kind to people.; id: ubbe, name: Ubbe, gender: man, age: 20, role: The smith's son. Strong, kind and terribly clumsy.; id: grelod, name: Grelod Greenhand, gender: woman, age: 48, role: Sells cabbage, onions and peas from her own farm.
+SCENE ho_d_bad_ta_warm_seat: A Bar across the Legs
+label: Drifa has got a new stool, k: talk, at: hall, who: drifa, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_warm_seat], not_flags: [ho_d_bad_ta_warm_seat_done], min_age: 18, after: ta_first_bench: 5, start: a
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.
 
-[step door] pic: p1_1, day: False, fx: fire
-On the first evening of Winter Nights, you open the door to let Hroar in. He comes through backwards, holding one end of a long bench. Ubbe has the other end. The people sitting on it wave to you.
-"They sat down while we waited for you to open," says Ubbe. "I didn't like to ask them to get up."
-Every chair in the house is taken. There are people eating on the wood chest. Behind Ubbe, all the way down to the gate, you can see little clouds of breath in the cold air.
-Bergny puts her mouth to your ear. "Where shall we put the rest of them?"
-  * Give up your place and take supper out to the yard   (mark: 1, th: people)
-    then: You give your chair to a woman who has walked all the way from the far side of the bay. Outside you set a lamp on the chopping block and start handing out bowls.
-      Before long somebody comes out to see why you are laughing. Two more follow. By the time Bergny reaches you with fresh bread, Hroar is doing a very fine imitation of his own hammer falling on his foot.
-      "There's room indoors now," she tells you. "We can eat in turns. I'll take the next lot inside."
-      -> effects: people: [id: hroar, bond: 4], next: bowl
-  * Take the door off its hinges to make another table   (mark: 1, th: home)
-    then: You and Hroar lay the door across two low chests. Cold air pours into the house. For a moment you wonder whether you have made a terrible mistake.
-      Then every spare cloak in the room goes up across the opening. A man finds the latch under his bread and lifts it. A woman crawling under the new table to find a dropped spoon knocks politely from below.
-      "Come in," you tell her. She peers out between the chests. "Could you pass me the butter while I'm down here?"
-      -> effects: people: [id: hroar, bond: 6], next: bowl
-  * Ask everyone to move up until the last person fits   (mark: 0)
-    then: You start at the wall. Each person moves along the width of a hand. By the time you reach the other end, there is a whole empty bench.
-      Ubbe looks at it with his mouth open. "Where did we all go?"
-      You bring the last guests in. Someone by the wall asks for a little room to lift a spoon. The request travels the length of the table and comes back again. "Which hand?"
-      -> next: bowl
-
-[step bowl] pic: p1_1, day: False, fx: fire
-Halfway through supper you find a bowl of soup on the shelf where Bergny keeps the salt. A thick skin has formed on top. You know the bowl by the little cut in the rim. It is hers.
-You find your aunt by the hearth, cutting meat for a neighbour who has hurt a hand. She says she ate earlier. You hold up the bowl.
-"Well, I meant to," she says. "I got as far as putting the spoon in."
-Across the room Grelod catches your eye. She lifts the lid of the pot. There is one good helping left.
-(extra)
-  1:
-    flag: ho_child_done
-    first: True
-    text: You catch a man trying to sit on the little oak chair with the goat on the back. Bergny gets there first. "That one's taken," she tells him. "Who's sitting there?" he asks. Your aunt looks him up and down. "Somebody who can get out of it again without the help of a smith."
-  * Take over the serving and give Bergny the hot soup   (mark: 2, th: people)
-    then: It takes you the rest of supper to do what your aunt has been doing between two mouthfuls all her life. There is a bone to take out, a spill to wipe up and a man who wants to know if the meat had a name.
-      When you finally look round, Bergny is sitting with her feet up, eating the last hot helping. She is telling a story about you.
-      "I was hoping you'd be busy a little longer," she says. "I've just got to the bit about the nettles."
-      -> effects: people: [id: bergny, bond: 10], flags: [ho_good_hearth_supper], next: year
-  * Ask Grelod to share the last helping with your aunt   (mark: 1, th: people)
-    then: Grelod brings two spoons and sits down beside Bergny. They eat from opposite sides of the bowl. Halfway across, their spoons meet under a particularly fine piece of meat.
-      "I grew the leeks," says Grelod.
-      "I raised the pig," says your aunt.
-      You wait for the quarrel. Instead Bergny cuts the meat in two and Grelod fishes something out of her pocket. "I grew this as well," she says, and gives your aunt a pear.
-      -> effects: people: [id: grelod, bond: 5; id: bergny, bond: 4], next: year
-  * Eat the last hot helping while Bergny finishes her work   (mark: -1, th: people)
-    then: You have been on your feet too. The fat is still hot enough to soak into your bread, and for a little while you can sit and listen to the talk.
-      When Bergny comes over, she tips the pot towards her and scrapes the bottom. You offer her the end of your bread.
-      "I know where mine is," she says. She takes the bowl down from the shelf and lifts the cold skin off the soup in one piece.
-      -> effects: hp: 3, people: [id: bergny, bond: -3], flags: [ho_bad_hearth_supper], next: year
-
-[step year] pic: p1_1, day: False, fx: fire
-Late in the evening a chair tips back. Its two hind legs drop neatly into the dents in the floor that Bergny has scrubbed round for years.
-"Will you stop rocking on that chair!" she shouts. Then she starts to laugh. "I used to say that to your mother. I could almost hear her telling me to mind my own feet."
-You sit beside her. People are making plans across the table for the coming year. Three different voices call your name at once.
-Bergny leans back against the wall. "Go on, then. Which of them shall I tell to come back in the morning?"
-  * Offer a regular supper to people who eat alone   (mark: 2, th: people)
-    then: You offer to cook every seventh evening for anyone who usually eats alone. A neighbour shyly asks if that includes someone who has a great many people to cook for and always eats after they have finished.
-      "It does," you say.
-      Bergny reaches across you and takes the woman's hand. "You and I shall come early," she says. "I want to see what happens when nobody tells this one how much barley to put in."
-      -> effects: flags: [ho_good_hearth_open_supper; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: bergny, bond: 8], log: At Winter Nights you ran out of chairs. You offered to cook a weekly supper for people who eat alone., xp: 30
-  * Give the first working day of each month to the village   (mark: 1, th: home)
-    then: Hroar wants a hand with the roof of the smithy. Grelod needs a ditch cleared. You offer them the first working day of every month if they will decide between them where you go first.
-      They get their heads together. You can hear a great deal about water and very little about iron.
-      "Bring a spade," says Hroar at last. He puts his head in his hands. "I've agreed to bring one too."
-      -> effects: flags: [ho_en_hearth_workdays; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: hroar, bond: 5; id: grelod, bond: 5], log: Your house ran out of seats at Winter Nights. You set aside a day each month for work around Alder Bay., xp: 30
-  * Keep tomorrow morning for breakfast with Bergny   (mark: 0)
-    then: You tell them all to come after midday. In the morning you want to sit down with your aunt and have a long breakfast while the food is still hot.
-      "Just you and me?" she asks. You nod.
-      She goes to the doorway and calls down the road after the last of the guests. "If any of you have left anything behind, you'll get it tomorrow afternoon!"
-      A voice calls back, "Even my husband?"
-      -> effects: flags: [ho_en_hearth_breakfast; ho_en_hearth_done; ho_en_hearth_good_done; ho_good_hearth], people: [id: bergny, bond: 6], log: There were more guests than seats at Winter Nights. You kept the next morning free for breakfast with Bergny., xp: 30
+[step a] pic: p2_1, day: False
+There's a short wooden bar across the legs of Drifa's new stool. You put a foot on it and she tips you off with one finger.
+"I played half the feast standing up after you took my seat. I found out what people at the back do when they think I can't see them."
+She stands on the bar. From up there she can reach right across the table. She takes her missing drumstick out of a man's sleeve.
+  * Give her your own seat by the fire for the whole evening   (mark: 1, th: people)
+    then: You carry it over yourself, cloak and all. Drifa sits down on it. She gets up again, turns it a little, and sits down once more. "It's warm," she says suspiciously. "How long have you been sitting on it?" Since midday, you say.
+      She lets you have the tall stool. It's a good stool if you like doors. Every time somebody comes in, it gives you a knock on the elbow, and Drifa gives you one beat on the drum. By the end of the evening the whole hall is waiting for it. "Now you've played, too," says Drifa.
+      -> effects: log: You gave Drifa the warm seat by the fire, and learned what it's like by the door., people: [id: drifa, bond: 12], flags: [ho_d_bad_ta_warm_seat_done], drop: [ho_bad_ta_warm_seat], qend: ta_first_bench_done, xp: 15
+  * Say that it was a nice, warm seat   (mark: -1, th: people)
+    then: "I know," says Drifa. "I could see that on your ears." She climbs down from the bar and gets her sticks ready.
+      That evening she plays the song about the guest who came early and left late. It has nine verses. She plays it standing, and she looks at the fire the whole time, and people begin to look there, too.
+      -> effects: people: [id: drifa, bond: -5], flags: [ho_d_bad_ta_warm_seat_done]
 
 ======================================================================
-SCENE en_hearth_okay: The Verse Nobody Knows
-state: okay, label: Join Bergny for the feast of Winter Nights, k: talk, at: home, who: bergny, repeat: False, adult: False, where: [village], time: [evening], needs: flags: [ho_start_done], min_age: 18, start: places, if: [thread: people, state: good, text: Oddveig has tucked a little parcel inside her shawl. A neighbour asked her to bring you a pair of soft leather insoles. "She remembers who walked beside her when she couldn't keep up," says Oddveig. "I told her you had bigger feet." You try them. They fit. Oddveig inspects both feet in considerable annoyance.; thread: people, state: bad, text: You hear a laugh outside and recognise the woman who used to stop to talk whenever she saw you. This time she has walked up only to bring Oddveig a shawl. You make room for her. She glances at the others. "I'd rather you didn't tell them any more stories about me," she says, and goes.; thread: word, state: good, text: Njal sets a little bag of silver beside you. The owners of three boats need somebody to divide the money from a catch while they are away. "I gave them six names," he says. "They crossed out five." He empties the bag on the cloth and catches the one piece trying to roll away.; thread: word, state: bad, text: There is a fresh cut on the handle of the knife you borrowed to carve the fish. Njal shows you the matching cut on a stick in his pocket. "The owner wants to know which knife comes back," he says. "I told him I'd know it anywhere." He takes another look at the handle.; thread: home, state: good, text: Bergny lifts the lid of the bread chest to show you the flour at the bottom. There isn't a single mouse track in it. You spent a long afternoon fitting that lid. Your aunt picks up a loaf with a little round hole in the side. "That was me. I couldn't wait for the crust to cool."; thread: home, state: bad, text: A gust of wind rattles the loose board under the eaves. You know every knock by now. You have been putting off the climb for weeks. Njal gets up and goes to the door. When he comes back, he sets a wet piece of your roof on the table beside his fish.]
-People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: njal, name: Njal Herringbeard, gender: man, age: 68, role: Sells fish by the harbour. Sees everything that happens at night.; id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.
+SCENE ho_d_bad_ta_poet: The One about the Sun
+label: A woman wants to hear your poem, k: talk, at: well, who: oddveig, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_poet], not_flags: [ho_d_bad_ta_poet_done], min_age: 18, after: ta_sun: 5, start: a
+People: id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.
 
-[step places] pic: p1_1, day: False, fx: fire
-It is Winter Nights. Njal comes up the hill with a smoked salmon under his arm. Oddveig comes behind him, carrying the tail end and telling him that she could walk a good deal faster if the fish would let her.
-You had expected the people from the lower farms as well. You go out twice to look for them. On the second trip you can hear them singing together in a house below the well.
-"They knew where the feast was," says Oddveig when you come back. "I walked down there myself to ask them."
-Bergny has put the good blue cloth over the whole length of the table.
-  * Draw the chairs round one end and sit close   (mark: 1, th: people)
-    then: You slide the chairs along until Oddveig can reach the fish without standing. Njal cuts her the thickest slice. She puts half of it on your bread when she thinks you aren't looking.
-      At the far end of the table, the blue cloth stretches away into the dark. You reach to fold it back.
-      "Leave it," says Bergny. "Do you know how long it took me to get that crease out?" She smooths it with the back of her hand.
-      -> effects: people: [id: oddveig, bond: 4], next: song
-  * Ask Oddveig what the others actually said   (mark: 1, th: word)
-    then: "One said you'd been good to her when she needed it," says Oddveig. "Another said she was tired of wondering whether you'd be glad to see her or make fun of her. They decided to eat together."
-      "Did you tell them what you thought of that?" you ask.
-      "Naturally." She takes the knife from Njal. "I told them they were cutting their fish the wrong way. Give me that before you do it too."
-      -> effects: people: [id: oddveig, bond: 5], next: song
-  * Tell Bergny the lower road is too muddy for visitors   (mark: -1, th: word)
-    then: For a few breaths your aunt looks relieved. She says she ought to have thought of the road before asking people to walk up in their good shoes.
-      Then Njal puts a foot on the edge of the hearth. The sole of his shoe is quite dry.
-      "We came by the lower road," he says. You look at the floor. He puts his foot down. Bergny takes the cloth she had ready for muddy shoes and folds it in half.
-      -> effects: flags: [ho_bad_hearth_road], people: [id: bergny, bond: -3], next: song
+[step a] pic: p1_2, day: True
+The woman who paid you for a poem catches you at the well. "My sister wants the one about the sun after all. Will you sing it the way you first made it?"
+You get as far as the hay. Someone by the trough supplies the next line. Three more voices argue about the tune.
+Oddveig has the verse on her knee. "I could read it to you again," she offers in a whisper that carries to the last house.
+  * Tell her whose bird it is, and give her silver back   (mark: 1, th: word)
+    then: "I didn't make it," you say. "It was made for me. That's better, really, but I was greedy." The woman looks at the two pieces of silver in her hand. The well has become very quiet. Even the rope has stopped creaking.
+      "Made FOR you?" says the woman. "By somebody who isn't even here to boast about it?" She sits down on the edge of the trough. "Then I don't want one that I've paid for," she says. "I want one of those." Oddveig strokes the little bird on the bark with her thumb. "You will have to be patient, then," she says. "And have hay."
+      -> effects: silver: -2, log: You told people that somebody else had made the sun verse, and gave the silver back., people: [id: oddveig, bond: 12], flags: [ho_d_bad_ta_poet_done], drop: [ho_bad_ta_poet], qend: ta_sun_done, xp: 15
+  * Say that a poet never sings the same thing twice   (mark: -2, th: word)
+    then: "How practical," says Oddveig. The woman asks for a new one, then. Right now. It can be a short one. You look round. There's a bucket. You begin with the bucket.
+      It doesn't rhyme. It doesn't rhyme in several places. When you have finished, somebody by the trough claps, once. The woman says thank you very much, and that her sister will probably make do with a cheese.
+      -> effects: people: [id: oddveig, bond: -6], flags: [ho_d_bad_ta_poet_done]
 
-[step song] pic: p1_1, day: False, fx: fire
-After supper Njal begins the song about the seal that married a farmer. Oddveig sings the farmer's part. You and Bergny bark whenever the seal's relations come to visit.
-It goes very well until the farmer opens his grain chest and finds his wife inside with a whole herring in her mouth.
-Njal stops. Oddveig mouths a few words and shakes her head. The woman who always sings that verse is eating down by the well.
-Through the open hatch you hear the very same song drifting up the hill. Down there, they have just reached the chest.
-(extra)
-  1:
-    flag: ho_e_table_done
-    first: True
-    text: Oddveig runs a finger over a little mark on the edge of the table where the cloth has slipped. "I know what happened here," she says. Bergny puts a dish over it. "You've seen me dance on this table once. If you want me up there again, you'll have to bring a younger pair of knees." Oddveig looks under the table. "Whose?"
-  * Open the hatch wider and listen for the missing words   (mark: 0)
-    then: You all lean out. The wind carries the first line up quite clearly. Then somebody down there drops a dish and the rest is lost in the laughter.
-      "She wanted a dry place to eat," says Njal. "I'm almost sure of it."
-      "Then why marry a farmer?" says Oddveig. "She could have bought a chest."
-      Bergny laughs against your shoulder. When the wind turns again, the people below are already singing something else.
-      -> next: year
-  * Make up a verse in which the farmer gets in too   (mark: 1, th: people)
-    then: You sing that the farmer climbed in beside his wife because he thought the herring looked good. Njal supplies the sound of the lid coming down. Oddveig immediately wants to know who let them out.
-      You have to invent a second verse about a very strong mouse.
-      By the time you finish, Bergny is wiping her eyes with the corner of the blue cloth. "Wait until we sing that down at the well," she says. "I know just who ought to do the mouse."
-      -> effects: people: [id: bergny, bond: 4; id: njal, bond: 4], next: year
-  * Sing the seal's part down the hill and wait   (mark: 1, th: people)
-    then: You lean out and give the loudest bark you can manage. The song below stops. You are about to close the hatch when a single bark comes back.
-      Njal joins you. So does Bergny. For a little while the two houses sound like a pair of rocks covered in seals.
-      Then a shutter closes down by the well. You wait for it to open again. Oddveig reaches past you for the latch. "You'll get your ears frozen off."
-      -> effects: people: [id: njal, bond: 5], next: year
+======================================================================
+SCENE ho_d_bad_ta_false_vote: A Coin on the Scale
+label: Snari is talking to a man with a load of wool, k: talk, at: harbour, who: snari, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_false_vote], not_flags: [ho_d_bad_ta_false_vote_done], min_age: 18, after: ta_embers: 5, start: a
+People: id: snari, name: Snari, gender: man, age: 45, role: Boat owner. Talks in weights and measures.; id: oddveig, name: Oddveig, gender: woman, age: 79, role: The oldest woman in Alder Bay. Lost her only daughter.
 
-[step year] pic: p1_1, day: False, fx: fire
-When the guests get up to leave, Oddveig takes a heel of bread for the walk home. Njal wraps the fish bones for tomorrow's broth. On the other side of the table three little pats of butter still have the flowers Bergny pressed into them with a wooden stamp.
-"I was saving those for the people who didn't come," she says. "I've spent half the evening listening for them. I couldn't tell you how that song began."
-Njal is nearly at the gate. Your aunt calls after him. "What are we going to do differently this coming year, Njal?"
-"I can't see that far in the dark," he calls back. "What shall we do tomorrow?"
-  * Ask Njal to walk down with you and listen to the others   (mark: 2, th: people)
-    then: "I'd like to hear their side of it," you say. "I might be tempted to do most of the talking. Will you kick me if I start?"
-      Njal comes back up the path to look at your shoes. "Those are quite thin," he says. "I can manage with a nudge."
-      You agree to meet him by the well in the morning. When you start explaining what you mean to say, he gives you a little push with his toe.
-      -> effects: flags: [ho_good_hearth_listen; ho_en_hearth_done; ho_en_hearth_okay_done], people: [id: njal, bond: 7], log: Njal and Oddveig came for Winter Nights. You arranged to visit the neighbours who stayed away and hear them out., xp: 30
-  * Invite tonight's guests back for a smaller meal next month   (mark: 1, th: word)
-    then: You invite them both back and ask Njal to come without a fish next time. You will have a meal ready on the first evening of the next month.
-      "How will I know it's you coming up the path?" asks Oddveig. "I've never seen you without a fish."
-      Njal rubs his beard. A silver scale comes away on his finger. He presses it carefully back into place. "There. You'll know me by that."
-      -> effects: flags: [ho_en_hearth_small_feast; ho_en_hearth_done; ho_en_hearth_okay_done], people: [id: njal, bond: 4; id: oddveig, bond: 4], log: Some neighbours stayed away from Winter Nights. You promised Njal and Oddveig another supper next month., xp: 30
-  * Spend tomorrow learning to make Bergny's flower stamps   (mark: 0)
-    then: "We're carving flowers," you call. Njal wishes you luck and goes on down the hill. You ask Bergny to bring out the old wooden stamp. There is a tiny cut across one petal.
-      "That was me," she says. "My father said I could finish the last flower. I was so pleased I cut right through it."
-      She finds a piece of birch for you and sets it by your bowl. "You can have all the petals."
-      -> effects: flags: [ho_en_hearth_carving; ho_en_hearth_done; ho_en_hearth_okay_done], people: [id: bergny, bond: 6], log: You spent Winter Nights with a few guests and asked Bergny to teach you how to carve a butter stamp., xp: 30
+[step a] pic: p4_3, day: True
+A man with a load of wool wants to know what Snari pays you to count a vote. "I've got a bit of trouble with my crew," he says. "I hear you can get an answer without having to ask anybody."
+Snari takes a weight off his scales. "I paid for two hands to carry salt. Next time I'll ask to see the hands that went up." The man puts a coin on the empty scale and looks at you.
+  * Put Snari's silver on the other scale, and tell the man that you lied   (mark: 1, th: word)
+    then: Three pieces. The scale goes down with a clang. "Nobody voted," you tell the man. "There was one person down there, and he wanted salt on his egg. I made up the rest." The man with the wool takes back his coin rather quickly.
+      Snari looks at the silver. He weighs it, for the sake of order. "Ask your crew," he says at last to the man. "It takes longer. I've tried both." Then he does something that nobody has seen him do before. He pushes one of the pieces back to you. "Carrying back six sacks," says Snari. "One man. You start now."
+      -> effects: silver: -2, log: You admitted that nobody had voted for the salt, and carried six sacks back again., people: [id: snari, bond: 6; id: oddveig, bond: 6], flags: [ho_d_bad_ta_false_vote_done], drop: [ho_bad_ta_false_vote], qend: ta_embers_done, xp: 15
+  * Take the coin, and ask him what answer he would like   (mark: -2, th: word)
+    then: He'd like a yes. You get as far as the first bench on the landing. There are four men from his crew sitting there, and they've been sitting there the whole time.
+      "We thought that we'd count ourselves," says one of them, "to save you the trouble." They raise their hands. It's four against one. You're the one. Snari has taken down his scales, and he's wiping them with a cloth.
+      -> effects: people: [id: snari, bond: -3; id: oddveig, bond: -3], flags: [ho_d_bad_ta_false_vote_done]
+
+======================================================================
+SCENE ho_d_bad_ta_alone: The Heavy End of the Gate
+label: Bergny has lifted the gate off its hinges, k: talk, at: home, who: bergny, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_alone], not_flags: [ho_d_bad_ta_alone_done], min_age: 18, after: ta_pit: 5, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: True
+Your aunt has taken the gate off its hinges. She's standing under the heavy end with a red face. "Get under here and lift. You got that great oak off your leg by yourself."
+You lift together. The gate moves the width of a fingernail. Bergny eases it down onto a stone.
+"I went back to the pit. I saw the mark his pole left in the bank." She hands you the end of a long branch. "Show me how he did it."
+  * Show her how he did it, and tell her why you kept quiet   (mark: 1, th: word)
+    then: You put the branch under the gate, and a stone under the branch, and lean. The gate goes up as if it was nothing. "Like that," you say. "He leaned on it until his feet left the ground. I only pulled out my foot." You look down. "I thought that you would start walking me home again."
+      "I would," says Bergny. She holds the gate while you put in the pins. "I'd have walked you home until you were ninety. And I'd have had somebody to thank, too, all this time." She goes in and puts a whole cheese in a cloth. She doesn't know where to send it. She leaves it by the ash tree. It's gone in the morning, and the cloth has been folded.
+      -> effects: log: You told Bergny that a man had lifted the oak off you in the wolf pit., people: [id: bergny, bond: 12], flags: [ho_d_bad_ta_alone_done], drop: [ho_bad_ta_alone], qend: ta_pit_done, xp: 15
+  * Say that the ground must have been softer up there   (mark: -1, th: word)
+    then: "Yes," says Bergny. "Soft enough to take a mark." She takes the branch from you and lifts the gate herself. It takes her three tries, and she doesn't ask you to hold.
+      At supper there are two bowls on the table and a third one on the window ledge. "That's for whoever it wasn't," says your aunt.
+      -> effects: people: [id: bergny, bond: -6], flags: [ho_d_bad_ta_alone_done]
+
+======================================================================
+SCENE ho_d_bad_ta_linen: Eight Pieces of Linen
+label: Grima is tearing cloth by the well, k: talk, at: well, who: grima, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_linen], not_flags: [ho_d_bad_ta_linen_done], min_age: 18, after: ta_ladle: 5, start: a
+People: id: grima, name: Grima, gender: woman, age: 38, role: Healer. Gives plants the credit for every cure.
+
+[step a] pic: p1_2, day: True
+Grima has brought a strip of linen to the well. She tears it into eight pieces. "This is what I can buy for what you gave me. Now show me how much Kormak paid for."
+The woman who held the cloth that day is watching. She's carrying a basket of eggs she meant to sell to pay for Grima's help.
+"Keep your eggs," Grima tells her. She turns to you. "I seem to have some silver coming."
+  * Give Grima the silver, and buy her a whole roll besides   (mark: 1, th: word)
+    then: You put it on the edge of the well, in front of everybody. "He paid for twice as much," you say. "I took the other half." Grima lets it lie there until the woman with the eggs has seen it, too.
+      The linen that you buy is so long that three women have to help to roll it up. Grima ties the first piece round your thumb. There's nothing wrong with your thumb. "Now you know what it's supposed to feel like," she says, "and what it costs. It costs nothing if you haven't got it." The woman with the eggs gives you one. It's boiled. She has been saving it for somebody all day.
+      -> effects: silver: -4, food: 1, log: You paid Grima what you had kept back, and bought her a whole roll of linen., people: [id: grima, bond: 12], flags: [ho_d_bad_ta_linen_done], drop: [ho_bad_ta_linen], qend: ta_ladle_done, xp: 15
+  * Say that you had the work of asking for it   (mark: -2, th: word)
+    then: "It must have been heavy," says Grima. She gathers up the eight pieces and lays them in a row on her arm. She gives one of them to the woman with the eggs, for free. That leaves seven.
+      "If you should cut yourself some time," she says to you, "come and see me. I'll bind it for you. I'll do it properly." She puts the rest in her basket. "And I shall tell you the price first, out loud."
+      -> effects: people: [id: grima, bond: -7], flags: [ho_d_bad_ta_linen_done]
+
+======================================================================
+SCENE ho_d_bad_ta_jaw: Hold That End Up
+label: Drifa is making a man hold two benches, k: talk, at: hall, who: drifa, time: [morning; midday; evening], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_jaw], not_flags: [ho_d_bad_ta_jaw_done], min_age: 18, after: ta_spare: 5, start: a
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.; id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east.
+
+[step a] pic: p2_1, day: False
+A man in the hall asks for the hungry whale. Drifa sets two heavy benches one on top of the other. "Hold that end up," she tells him. "I'll tell you when you can put it down."
+He lasts until she gets to the bit about the cook. Then the benches hit the floor and three bowls jump.
+"It was longer than that," she says, looking straight at you. "I was underneath. I counted every breath he took."
+  * Take the benches yourself, and hold them until she says stop   (mark: 1, th: people)
+    then: They're heavier than they look. At first it goes well. After the cook, your arms begin to shake. After the storm you can't feel your fingers. Nobody laughs. Drifa counts, quite quietly, and she isn't in a hurry.
+      "There," says Drifa. "That was how long." You can't open your hands. She takes hold of them and bends the fingers up, one by one, and rubs them with something that smells of sheep. "He got the same," she says. "He said thank you to the pot. You ought to go and say sorry to HIM. He's sitting outside. He couldn't bear to watch."
+      -> effects: log: You held up Drifa's benches for as long as Toste had held up the whale. Then you went out and told him that you were sorry., people: [id: drifa, bond: 11; id: toste, bond: 8], flags: [ho_d_bad_ta_jaw_done], drop: [ho_bad_ta_jaw], qend: ta_spare_done, xp: 15
+  * Say that people laughed, though   (mark: -2, th: people)
+    then: "They did," says Drifa. "I could hear it from underneath. It's another sound down there." She sets the benches back where they belong, one at a time, without a sound.
+      When you ask what you're going to play next, she says that it's a small play, and that there's nothing in it for you to say. She has nothing against you. She just wants to have somebody by the pin whom she knows will pull it.
+      -> effects: people: [id: drifa, bond: -6; id: toste, bond: -3], flags: [ho_d_bad_ta_jaw_done]
+
+======================================================================
+SCENE ho_d_bad_ta_key: Did I Take That?
+label: Drifa is holding out her hand on the landing, k: talk, at: harbour, who: drifa, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_key], not_flags: [ho_d_bad_ta_key_done], min_age: 18, after: ta_missing_oar: 5, start: a
+People: id: drifa, name: Drifa, gender: woman, age: 33, role: Thrall and drummer in the hall. Hears everything.; id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wandering singer from the old Swedish lands in the east.
+
+[step a] pic: p4_3, day: True
+Drifa walks up the landing and holds out her hand. "Give me something with a bit of weight to it." You give her your purse.
+She walks away with it. Just short of the steps she turns round. "Did I take that from you? Or did you give it to me?"
+She puts it back in your hand. "Toste came to ask me about the key. He took his cap off and said please. I'd have liked to shout at somebody. Where were you?"
+  * Go to Toste with her, and say that you gave it to her   (mark: 1, th: word)
+    then: He's sitting in the net shed with the lid of the chest on his knees. "She didn't take anything," you say from the doorway. "I had the key in my hand, and I opened it, and then I got scared of your face." Toste feels his face.
+      "It IS rather a frightening face," he says after a while. "It's mostly the nose." He gets up, and he goes to Drifa first. He takes off his cap for the second time, and says that he had been polite to the wrong person. Then he turns to you. "Next time, please be frightened out loud," says Toste. "I'm quite good at that. I could have helped you."
+      -> effects: log: You told Toste that it was you who had opened his chest, and Drifa was there and heard it., people: [id: drifa, bond: 12; id: toste, bond: 8], flags: [ho_d_bad_ta_key_done], drop: [ho_bad_ta_key], qend: ta_missing_oar_done, xp: 15
+  * Say that you were going to tell him some time   (mark: -1, th: word)
+    then: "Good," says Drifa. "He's sitting in there. It's eleven steps." She waits. You look at the door. A gull walks past.
+      "Tell me when you've counted them," says Drifa. She goes past you with her drum on her back, and in through the door herself. It isn't shut properly, so you can hear them laughing at something. After a while somebody shuts it.
+      -> effects: people: [id: drifa, bond: -7; id: toste, bond: -3], flags: [ho_d_bad_ta_key_done]
+
+======================================================================
+SCENE ho_d_bad_ta_beam: The Best Milk Goat
+label: The post under the beam has moved, k: talk, at: home, who: bergny, time: [morning; midday], repeat: False, adult: False, where: [village], needs: flags: [ho_bad_ta_beam], not_flags: [ho_d_bad_ta_beam_done], min_age: 18, after: ta_bride_chest: 5, start: a
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step a] pic: p1_1, day: True
+The post under the split beam has caught the handle of Bergny's basket. When you lift the basket free, the post moves with it. Your aunt stands very still.
+"Put that back and get the mallet."
+You drive the wedge in again while she steadies the post. By the time you finish, a neighbour has brought a length of good oak. Bergny leads your best milk goat out through the gate and hands over the rope.
+  * Run after the goat, and pay for the oak with your own silver   (mark: 1, th: home)
+    then: You catch up with them at the ash tree. The neighbour is quite willing. He says that he has only had the goat for as long as it takes to walk from there to here, and she has already eaten one of his mittens.
+      The oak goes up before dark. Bergny leads the goat back in herself, right under the new beam, and stops there. She looks up. She stamps on the floor. She jumps, which nobody has seen her do since the wedding of a cousin. Not one speck of dust. "NOW we can have a feast," says your aunt. The goat eats the hanging.
+      -> effects: silver: -5, log: You bought back the milk goat, and put a sound oak beam over the door., people: [id: bergny, bond: 13], flags: [ho_d_bad_ta_beam_done], drop: [ho_bad_ta_beam], qend: ta_bride_chest_done, xp: 15
+  * Say that there are other goats   (mark: -2, th: home)
+    then: "There are," says Bergny. "They don't give any milk." She holds the post while the neighbour measures. She has a bit of goat hair on her sleeve, and she doesn't brush it off.
+      It's a fine beam. In the evening you drink water with your porridge, all of you, and nobody says anything about it. From the neighbour's yard you can hear somebody who isn't used to being milked by strangers.
+      -> effects: food: -1, people: [id: bergny, bond: -7], flags: [ho_d_bad_ta_beam_done]
 
 === END OF FILE hearth-scenes-41.txt
