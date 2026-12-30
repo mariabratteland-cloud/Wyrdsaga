@@ -1,0 +1,60 @@
+WYRDSAGA: STORIES. Folktales, file 4 of 4
+
+======================================================================
+SCENE the_last_hound: The Last Hound
+adult: False, where: [village], season: [winter], time: [night], needs: not_flags: [the_last_hound_done], min_age: 0, start: yard, ends: good: The next midwinter Stormdis sets a basin of warm water inside the gate. A paw comes through the slats, then another. You help her rub the ice out from between the toes. By the time the hunt rides over, half the pack is asleep in the straw. Stormdis counts the dogs twice. "Which one of you ate my supper?", okay: The horses spend the rest of the winter in the low shed. You help the stable hands line the roof with brushwood. It muffles the sound of the hunt well enough for the horses to keep eating. In the morning you count twelve neat holes in the thatch. A wet black nose pokes through the thirteenth and sniffs your hand., bad: The stable hands hear Stormdis counting horses in the dark. Each night she comes to the last one and starts again. You climb up to the roof to listen. High above you, a rider lowers a leather loop. Every horse below takes a step back. The loop closes round the ridge beam and tears the roof clean off.
+People: id: stormdis, name: Stormdis, gender: woman, age: 39, role: Stable keeper. She counts losses aloud.; id: vargeld, name: Vargeld, gender: man, age: ancient, role: Master of the rear hounds. He speaks in hunting calls.
+
+[step yard] 
+At midwinter Stormdis stuffs wool into the ears of her horses. She gives you what is left.
+"Keep clear of the road. Lie flat if you hear them. Never answer their hunting cry."
+The stars go out over the ridge. Dogs give tongue high above the village. You hear the iron rings of a harness strike together. Snow slides from the roofs on the far side of the road.
+Something scratches at the yard gate. Through the slats you see a great dog holding up a sore paw. Behind it the snow is full of hoofprints.
+  * Let the dog in without a word   (mark: 2, th: people)
+    then: The dog slips under your arm and lies across your feet. Ice has packed hard between its toes. Stormdis draws the gate shut. "A sound mare for a lame dog. That's what this will cost me." The roof begins to shake.
+      -> effects: moral: mercy: 2, flags: [ho_good_the_last_hound_yard_1], next: roof
+  * Look for the rear rider   (roll: stat: PER, dc: 15, mark: 0)
+    goes well: Far behind the rushing host a rider circles low. He wears a hood sewn with dogs' teeth. When he turns his head the teeth whistle. The dog squeezes under the gate and presses its nose into your shadow. The rider turns towards the sound.
+      -> effects: xp: 20, next: roof
+    goes wrong: A lash of frozen leather catches your cheek as you look up. A rider wheels low over the yard. His horse strikes sparks from the ridge beam. Below him the dog digs through the snow and comes up inside the gate.
+      -> effects: hp: -3, next: roof
+  * Sing the last line of the naming song   (req: flags: [eydis_named], mark: 1, th: people)
+    then: A small voice finishes the tune high in the dark. The riders part above the yard. Through the gap the stars return. The dog pushes inside and lies down. A lone horn sounds above the stable after the rest have passed.
+      -> effects: flags: [eydis_guard], xp: 20, next: roof
+  * Answer the hunting cry from the road   (mark: 0)
+    then: Your answer comes back from every hill. Hands lift you by the coat. Roofs pass beneath your boots until the cloth tears and you drop into a drift. High above you a rider calls your name to the pack for next winter.
+      -> effects: flags: [hunt_mark; the_last_hound_done], hp: -6
+
+[step roof] 
+Vargeld rides along the ridge beam. "Here, lame foot! Here, warm blood!" The dog will not rise. Stormdis lifts the stable bar. "Let him take whatever stands outside." She starts to shut the door in your face.
+  * Roll under the door with the dog   (roll: stat: DEX, dc: 12, mark: 2, th: people)
+    goes well: You roll across the sill. Stormdis drops the bar behind you and leans her forehead against it. The dog limps into an empty stall. Overhead a heavy hoof tests the turf between the beams. Loose earth falls into the manger.
+      -> effects: people: [id: stormdis, bond: -5], flags: [ho_good_the_last_hound_roof_1], next: stall
+    goes wrong: The door catches your hip. The dog takes your sleeve in its teeth and pulls until you tumble inside. Stormdis throws the bar across. A hoof comes through the turf above the empty stall and hangs there, dripping frost. The dog bares its teeth at it.
+      -> effects: hp: -4, flags: [ho_good_the_last_hound_roof_1], next: stall
+  * Lie flat across the threshold   (mark: 1, th: people)
+    then: The flying host turns back. Cold air presses you hard against the sill. Hooves pass so close that your hair lifts. When the wind eases the dog crawls over you into the stable. Stormdis has to let you in to close the door.
+      -> effects: moral: courage: 2, next: stall
+  * Show Stormdis the ice in the dog's paw   (mark: 1, th: people)
+    then: She looks from the paw to the iron shoes on her mares. "A lame beast slows the whole string." She lets you bring it inside. Outside the wind changes. A horn calls the scattered riders back above the stable. The mares crowd against the far wall.
+      -> effects: people: [id: stormdis, bond: 6], next: stall
+  * Point Vargeld towards the best mare   (mark: -2, th: people)
+    then: The stable bar jumps clear of its hooks. A grey mare rises through the turf with her legs tucked tight against her belly. Stormdis stands under the hole counting what she has lost. She starts with the foal due in spring.
+      -> effects: flags: [mare_taken; the_last_hound_done; ho_bad_the_last_hound_roof_4], people: [id: stormdis, bond: -18]
+
+[step stall] 
+The ice comes loose under your thumb. The dog sets its paw down. Vargeld lowers a long leash through the roof. There are loops for a hound and a rider. Stormdis looks up. "He always goes home with both full."
+  * Fasten the spare loop round a bundle of straw   (mark: 1, th: home)
+    then: The dog rises through the roof beside a rider of straw in an old coat. A tooth drops from Vargeld's hood into your palm. Far off over the ridge the horn gives a short, angry blast. Straw falls with the snow.
+      -> effects: flags: [hunt_fooled; the_last_hound_done], gear_add: [Hound tooth]
+  * Take the loose loop and ride till dawn   (mark: 2, th: people)
+    then: The dog runs beside your shoulder through the dark. Below you the sea lies open between fields of ice. At dawn you fall among warm horses in the yard. Stormdis parts your hair to show you where the frost has turned it white.
+      -> effects: flags: [winter_rider; the_last_hound_done; ho_good_the_last_hound_stall_2], hp: -5, renown: 6
+  * Cut the leash and hide the hound in the hay   (mark: 2, th: people)
+    then: The cut loops fly up through the turf. Vargeld circles until the cocks wake. You try a soft whistle, and the dog crawls out from under the hay and rests its chin on your boot. Stormdis counts the horses again. "And meat for that mouth. You find it." The dog opens a yellow eye.
+      -> effects: flags: [hunt_hound; the_last_hound_done; ho_good_the_last_hound_stall_3], quests_add: [Shelter the hound until the thaw], people: [id: stormdis, bond: -8]
+  * Call out Stormdis's name in answer   (mark: -2, th: people)
+    then: The loop drops over her shoulders. Stormdis has time to say what a good mare costs before the roof opens. The dog follows her up. All winter the horses turn their ears towards the sky at feeding time. She leaves her mittens in the snow.
+      -> effects: flags: [stormdis_taken; the_last_hound_done; ho_bad_the_last_hound_stall_4], moral: honor: -5
+
+=== END OF FILE folktales-4.txt

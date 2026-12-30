@@ -69,7 +69,9 @@
          "hp": -1
         },
         "next": "stake"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "See what the man is measuring",
@@ -92,7 +94,8 @@
          "renown": -1
         },
         "next": "tree"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask {birk.him} to drop the rope from the basket",
@@ -106,7 +109,9 @@
         },
         "next": "tree"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -144,7 +149,9 @@
          ]
         },
         "next": "stakes"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Cut a thin slice without losing the juice",
@@ -177,7 +184,8 @@
          ]
         },
         "next": "stakes"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask for your share in fruit and work",
@@ -191,7 +199,8 @@
         },
         "next": "stakes"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -209,17 +218,25 @@
        "win": {
         "text": "You lay the cord along the bank at an angle. The boats can turn if the old fish racks move uphill. The man takes the measure back to his crew. {birk.name} pats a flat stone under the tree. You have bought the grower time to think.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_fm_birk_stake_1"
+         ]
         },
         "next": "seat"
        },
        "lose": {
         "text": "You measure from the water at low tide. The man asks whether you will carry his boats up the bank each morning and put them back at night. {birk.name} drops the little stick into a belt pouch. The sale is still the only plan on the table.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_fm_birk_stake_1"
+         ]
         },
         "next": "stakes"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Hold the line at high water until the men return",
@@ -232,17 +249,25 @@
        "win": {
         "text": "You stand in the sun with the cord stretched tight until the crew comes back. The wet line on the post proves the landing needs less ground than the men asked for. They offer to leave the oldest tree. You give {birk.name} a better bargain to consider.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_fm_birk_stake_2"
+         ]
         },
         "next": "stakes"
        },
        "lose": {
         "text": "The glare off the water brings on a pounding ache behind your eyes. {birk.name} takes the line from you and sends the men away for the day. \"I know what grows well in shade.\" You get a wet cloth and a seat beneath the oldest tree.",
         "effects": {
-         "hp": -1
+         "hp": -1,
+         "flags": [
+          "ho_good_fm_birk_stake_2"
+         ]
         },
         "next": "seat"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Tell how you found Gro a way past the sandbar",
@@ -265,7 +290,33 @@
         },
         "next": "seat"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Move the shore mark for a free crossing",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "The boatman offers you a place on the next boat if you can get him room for one more post. While {birk.name} studies the price, you move the end stake a tree farther into the orchard. You tell the crew it stood there when you first came ashore.\n\nThe crew makes room for you in the bow. As you push off, you see {birk.name} walking the distance from stake to stake, counting out loud.",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -10
+          }
+         ],
+         "flags": [
+          "fm_birk_done",
+          "ho_bad_pear_measure"
+         ],
+         "log": "You gave the boatman a false measure of the orchard in exchange for a free crossing.",
+         "qend": "fm_birk_done"
+        }
+       }
       }
      ]
     },
@@ -288,6 +339,9 @@
            "id": "birk",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_fm_birk_stakes_1"
          ]
         },
         "next": "thread"
@@ -295,10 +349,15 @@
        "lose": {
         "text": "Your little saw comes out looking like a row of pigs. {birk.name} asks very quietly whether you intend to eat the fallen fruit yourself. You start again on a stone under the tree. Your plan for winter work still needs putting into words.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_fm_birk_stakes_1"
+         ]
         },
         "next": "seat"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Ask for the whole story behind that last word",
@@ -331,7 +390,9 @@
          ]
         },
         "next": "seat"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Leave the sale to the grower and go back aboard",
@@ -351,7 +412,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -586,7 +648,12 @@
      ]
     }
    },
-   "start": "ladder"
+   "start": "ladder",
+   "ends": {
+    "good": "Come spring, a boat draws in under the first white blossoms. You count six people in the bow with pruning hooks, all looking rather pleased with themselves. \"Much too late,\" {birk.name} says softly from the bank. \"We finished weeks ago.\" A basket goes down on a rope. \"Since you have come all this way, you might as well stay for breakfast.\"",
+    "okay": "A new landing takes a bite out of the bank. The oldest pear tree still stands, though the crews have to tie back a branch each time a boat comes in. You watch {birk.name} let it go too soon. A man who has just stepped ashore finds himself sitting neatly between two baskets in the stern.",
+    "bad": "In winter the boatmen put their posts through the orchard. You see {birk.name} kneeling on the bare bank with a little knife. Every tree has been cut down, but a strip of bark still clings to one stump. \"Would you mind holding this open?\" A single live shoot lies flat against the wood. The knife shakes too hard to make the cut."
+   }
   },
   {
    "id": "fm_eld",
@@ -655,7 +722,8 @@
          "renown": -1
         },
         "next": "mare"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Find out what the mare has actually come for",
@@ -678,7 +746,9 @@
          "renown": -1
         },
         "next": "hat"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask for a proper introduction to the mare instead",
@@ -694,7 +764,8 @@
         },
         "next": "mare"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -727,7 +798,9 @@
          "hp": -1
         },
         "next": "ford"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Hold the gate while {eld.name} goes in",
@@ -750,7 +823,9 @@
          "silver": -2
         },
         "next": "fair"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer to wear the hat just as it is",
@@ -769,7 +844,8 @@
         },
         "next": "fair"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -792,6 +868,9 @@
            "id": "eld",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_fm_eld_mare_1"
          ]
         },
         "next": "ford"
@@ -804,10 +883,15 @@
            "id": "eld",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_fm_eld_mare_1"
          ]
         },
         "next": "fair"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Walk at her pace all the way down",
@@ -820,17 +904,25 @@
        "win": {
         "text": "Butter examines each strip of green along the ditch. By the time her hooves reach the ford you know which horses {eld.name} trained and which ones trained {eld.him}. The trader takes the old mare off the sale rope. You give her a last day in the string.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_fm_eld_mare_2"
+         ]
         },
         "next": "ford"
        },
        "lose": {
         "text": "You sit on a bank to rest your legs. Butter promptly walks off at a smart pace towards a stall selling oats. {eld.name} has to run the length of the field to catch her. The mare chooses the busiest part of the fair for her rest.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_fm_eld_mare_2"
+         ]
         },
         "next": "fair"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell the trader about Eira's bed on wheels",
@@ -853,7 +945,9 @@
         },
         "next": "ford"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Offer to find Butter a gentler owner",
@@ -865,11 +959,41 @@
         "effects": {
          "moral": {
           "mercy": 1
-         }
+         },
+         "flags": [
+          "ho_good_fm_eld_mare_4"
+         ]
         },
         "next": "fair"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Use the crack of the whip to earn silver from the crowd",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "A whip cracks in the field. Butter sinks onto her haunches. A buyer asks if you taught her that, and you see a way to earn the price of a meal. You ask for silver to show the trick again.\n\nYou wait until the whip goes up, then hold out an apple. Butter drops at the crack. Her legs are shaking. {eld.name} steps between you and the mare. \"You have had your money. I shall take the apple.\"",
+        "effects": {
+         "silver": 3,
+         "people": [
+          {
+           "id": "eld",
+           "bond": -10
+          }
+         ],
+         "flags": [
+          "fm_eld_done",
+          "ho_bad_butter_crowd"
+         ],
+         "log": "You took silver for making a show of Butter's fear. The trader stepped in.",
+         "qend": "fm_eld_done"
+        }
+       }
       }
      ]
     },
@@ -1102,7 +1226,12 @@
      ]
     }
    },
-   "start": "rope"
+   "start": "rope",
+   "ends": {
+    "good": "Butter has a field of her own by the lower road. When you pass, the gate is open and a dozen young horses are following her round the outside of the fence. {eld.name} rides up beside you. \"I offered her a share of the profits if she would teach them to follow me.\" Butter turns. The whole line turns with her.",
+    "okay": "You find Butter up to her knees in a stream, refusing to come out until the last horse has passed. {eld.name} sits on the bank in the shade. \"I have had three offers for her this morning, all from people who live downstream and would like some water.\" The mare lifts one hoof and puts it down on the lead rope.",
+    "bad": "At the next fair a crowd gathers round a grey mare in a pen. Someone holds up an apple. Butter backs into the rail so hard it breaks, and the traders scatter. You reach for the loose rein. \"Please stand back,\" says {eld.name}. It takes the trader until dark to get close enough to take the saddle off."
+   }
   },
   {
    "id": "fm_vig",
@@ -1251,7 +1380,9 @@
          ]
         },
         "next": "bench"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask why the buyer changed the colour",
@@ -1284,7 +1415,9 @@
          ]
         },
         "next": "fox"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Turn the shield over and look for the order",
@@ -1296,11 +1429,16 @@
         "effects": {
          "moral": {
           "honor": 1
-         }
+         },
+         "flags": [
+          "ho_good_fm_vig_bill_3"
+         ]
         },
         "next": "bench"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Use the true weights from the porters' market",
@@ -1314,11 +1452,33 @@
        "win": {
         "text": "You weigh the red earth against a piece of silver checked at the cloth market. The seller has charged for the weight of the jar as well. {vig.name} lets out a long whistle. You find enough wrong with the bill to give the painter room to bargain.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_fm_vig_bill_4"
+         ]
         },
         "next": "fox"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Tell the buyer you heard him order red",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You offer to collect enough silver for the red earth. At the landing you tell the buyer you heard him order a red fox yourself. He has a crew waiting and little time to argue. He gives you the extra silver.\n\n\"Bring the shield down when it is dry,\" he says. \"We will look at the mark I cut under the grip together.\" You hurry back and put the money beside the red pot.",
+        "effects": {
+         "flags": [
+          "ho_bad_fox_bill"
+         ],
+         "log": "You lied about the order and got the buyer to pay extra for the red earth."
+        },
+        "next": "fox"
+       }
       }
      ]
     },
@@ -1346,7 +1506,8 @@
          "renown": -2
         },
         "next": "flock"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Haul the wet shields out of reach of his sheep",
@@ -1364,6 +1525,9 @@
            "id": "vig",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_fm_vig_uncle_2"
          ]
         },
         "next": "fox"
@@ -1371,10 +1535,15 @@
        "lose": {
         "text": "A ewe rubs a lovely streak of blue across her neck. Arnfinn charges you for the stained wool while {vig.name} yells that the blue is worth more than the whole animal. You pay to settle the noise. The uncle spots the tally hidden behind the shield.",
         "effects": {
-         "silver": -2
+         "silver": -2,
+         "flags": [
+          "ho_good_fm_vig_uncle_2"
+         ]
         },
         "next": "flock"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask what sort of feast he has in mind",
@@ -1388,7 +1557,8 @@
         },
         "next": "flock"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1426,7 +1596,9 @@
          ]
         },
         "next": "fox"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give Arnfinn the old rule for speaking for kin",
@@ -1441,17 +1613,25 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_fm_vig_flock_2"
+         ]
         },
         "next": "fox"
        },
        "lose": {
         "text": "You quote a saying about joining fishing crews. \"I can get a boat,\" Arnfinn says at once. {vig.name} kicks the gate shut on the rest of his plans. You lose the argument outside but gain a private talk with the painter at the workbench.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_fm_vig_flock_2"
+         ]
         },
         "next": "bench"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell him you want no part of his bargain",
@@ -1471,7 +1651,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1499,7 +1680,9 @@
          "renown": -1
         },
         "next": "bench"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Hold the board through the last long coat",
@@ -1532,7 +1715,9 @@
          ]
         },
         "next": "bench"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take your leave before the buyer comes",
@@ -1550,7 +1735,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1788,7 +1974,12 @@
      ]
     }
    },
-   "start": "shop"
+   "start": "shop",
+   "ends": {
+    "good": "The next shield you see in the lane carries a fox so lifelike that a dog follows it all the way to the landing. The buyer sends for two more. \"How much?\" Arnfinn calls from the gate. {vig.name} names a price that makes him sit down. \"That,\" the painter tells you, \"is the very shade of white I wanted for the tail.\"",
+    "okay": "A line of little wooden lids hangs over the workbench. Each buyer chooses a colour and takes half the lid away. You ask {vig.name} how well it works. \"Beautifully. There is a man out there with half a lid who can prove that I owe him a purple cow.\" The painter dips a brush in blue and reaches for the red.",
+    "bad": "The buyer shows the mark under the grip to every crew in the bay. By the time you pass the workshop again, Arnfinn is carrying the last of the painted shields out to cover the debt. On the bare wall {vig.name} has drawn a fox in charcoal. The painter wets a thumb and slowly rubs out the eye."
+   }
   },
   {
    "id": "fm_market",
@@ -1870,7 +2061,9 @@
          "silver": -2
         },
         "next": "rumour"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Get the honey seller to part with a sticky spoon",
@@ -1893,7 +2086,9 @@
          "silver": -1
         },
         "next": "clay"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask the potter whether the pot or the pig comes first",
@@ -1909,7 +2104,8 @@
         },
         "next": "clay"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1947,7 +2143,9 @@
          ]
         },
         "next": "lip"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask if {mild.he} would like to hear it again",
@@ -1980,7 +2178,8 @@
          ]
         },
         "next": "lip"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Tell {mild.him} the pig is your best listener",
@@ -1994,7 +2193,8 @@
         },
         "next": "lip"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2022,7 +2222,9 @@
          "renown": -1
         },
         "next": "lip"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give {mild.him} the truth about the old pig call",
@@ -2040,6 +2242,9 @@
            "id": "mild",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_fm_market_rumour_2"
          ]
         },
         "next": "lip"
@@ -2047,10 +2252,15 @@
        "lose": {
         "text": "You give the wrong village credit for the tune. The honey seller sings the old ending so loudly that every pig on the street starts walking this way. {mild.name} grabs the pots and runs. You reach the river together with a herd at your heels.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_fm_market_rumour_2"
+         ]
         },
         "next": "lip"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Walk the pig down to its owner",
@@ -2062,11 +2272,16 @@
         "effects": {
          "moral": {
           "mercy": 1
-         }
+         },
+         "flags": [
+          "ho_good_fm_market_rumour_3"
+         ]
         },
         "next": "lip"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -2215,7 +2430,8 @@
          "renown": -1
         },
         "next": "cart"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Carry the low bench to a patch of sun",
@@ -2233,6 +2449,9 @@
            "id": "ravn",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_fm_market_afternoon_2"
          ]
         },
         "next": "judge"
@@ -2240,10 +2459,15 @@
        "lose": {
         "text": "The seat lifts clean off the rotten legs. {ravn.name} raises an eyebrow. \"Did it confess?\" The stall owner asks you to take the wreckage away before the next customers arrive. You carry the board to the wagon with the retired law speaker walking beside you.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_fm_market_afternoon_2"
+         ]
         },
         "next": "cart"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Admit you only care about the rhyme",
@@ -2257,7 +2481,34 @@
         },
         "next": "cart"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Swear you saw the pig in the rye in return for honey",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "The honey seller comes back to the stall and waves you over. A strip of rye behind the market has been trampled flat. The seller blames the potter for letting the pig run loose and offers you a comb of honey to swear you saw it in the rye. All you saw was a pig among the stalls.\n\nYou swear to it anyway. The seller takes the price of the rye out of the money owed to {mild.name} for honey jars. \"Which gate?\" asks {ravn.name}. You point to the nearest one. \"We shall have a word about witnesses.\" The old law speaker takes you over to the wagon.",
+        "effects": {
+         "gear_add": [
+          "Honeycomb"
+         ],
+         "people": [
+          {
+           "id": "mild",
+           "bond": -10
+          }
+         ],
+         "flags": [
+          "ho_bad_rye_witness"
+         ],
+         "log": "You took honey to swear you saw the pig in the rye. The seller charged the potter."
+        },
+        "next": "cart"
+       }
       }
      ]
     },
@@ -2499,7 +2750,12 @@
      ]
     }
    },
-   "start": "pots"
+   "start": "pots",
+   "ends": {
+    "good": "At the next market {mild.name} brings a set of little clay pigs, each with a hole for a tail. You put a twist of rye straw in one. \"Whose straw?\" asks {ravn.name} from behind you. The potter produces a tiny clay farmer holding out a bowl. By evening the farmer has earned more than the honey seller.",
+    "okay": "The honey seller has asked everyone to stop singing near the stall. You hear the tune coming from a row of little clay whistles instead. {mild.name} has sold nearly all of them. \"Is whistling allowed?\" you ask {ravn.name}. The old law speaker buys the last one, tests it twice and slips it into a sleeve.",
+    "bad": "The market judge accepts your word about the rye and lets the honey seller keep the potter's money. Weeks later {mild.name} is still handing over jars for nothing. You meet {ravn.name} by the field. \"Where did you stand?\" You show the spot. The old law speaker takes you by the elbow and turns you towards the rye. A high turf wall fills your whole view."
+   }
   },
   {
    "id": "the_dry_bowl_mother",
@@ -2583,7 +2839,9 @@
          ]
         },
         "next": "song"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Look at what Tinna is trying to wash off",
@@ -2611,7 +2869,8 @@
          ]
         },
         "next": "grain"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Set the old grain measure on the table",
@@ -2625,7 +2884,8 @@
         },
         "next": "grain"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2660,7 +2920,9 @@
          ]
         },
         "next": "road"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Tinna to say how old she was when you left",
@@ -2693,7 +2955,9 @@
          ]
         },
         "next": "road"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Admit that you took a second place for wages of your own",
@@ -2708,11 +2972,16 @@
            "id": "yrsael",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_mother_grain_3"
          ]
         },
         "next": "summer"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -2750,7 +3019,8 @@
          ]
         },
         "next": "summer"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Read the family marks beneath the boat",
@@ -2778,7 +3048,9 @@
          ]
         },
         "next": "road"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Tell her the song was easier to send home than the truth",
@@ -2790,11 +3062,16 @@
         "effects": {
          "moral": {
           "honor": 1
-         }
+         },
+         "flags": [
+          "ho_good_the_dry_bowl_mother_song_3"
+         ]
         },
         "next": "road"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -2811,11 +3088,16 @@
         "effects": {
          "moral": {
           "honor": 3
-         }
+         },
+         "flags": [
+          "ho_good_the_dry_bowl_mother_summer_1"
+         ]
         },
         "next": "alone"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Stay at the table through your sister's anger",
@@ -2833,6 +3115,9 @@
            "id": "tinna",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_mother_summer_2"
          ]
         },
         "next": "door"
@@ -2845,10 +3130,15 @@
            "id": "tinna",
            "bond": -8
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_mother_summer_2"
          ]
         },
         "next": "alone"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask what Yrsael wishes you had done that morning",
@@ -2881,7 +3171,9 @@
          ]
         },
         "next": "door"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -2914,7 +3206,9 @@
          "renown": -2
         },
         "next": "door"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer to pull the old nail free",
@@ -2939,7 +3233,8 @@
          "hp": -1
         },
         "next": "door"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Call the household out and name your part in it",
@@ -2951,11 +3246,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_dry_bowl_mother_road_3"
+         ]
         },
         "next": "door"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -2972,7 +3272,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_truth"
+          "yrsael_truth",
+          "ho_good_the_dry_bowl_mother_alone_1"
          ],
          "people": [
           {
@@ -2983,7 +3284,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Ask if she wants to hear what you called her before the naming",
@@ -3024,7 +3327,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Tell her why you stayed away and offer to leave her in peace",
@@ -3044,7 +3349,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Use a handful of grain to show how long you stayed away",
@@ -3082,7 +3389,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -3099,7 +3408,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_claim"
+          "yrsael_claim",
+          "ho_good_the_dry_bowl_mother_door_1"
          ],
          "people": [
           {
@@ -3113,7 +3423,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give the whole account and let Yrsael answer",
@@ -3128,7 +3440,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_public"
+          "yrsael_public",
+          "ho_good_the_dry_bowl_mother_door_2"
          ],
          "moral": {
           "honor": 2
@@ -3141,12 +3454,15 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_public"
+          "yrsael_public",
+          "ho_good_the_dry_bowl_mother_door_2"
          ],
          "renown": -4
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Acknowledge her birth but deny her a share",
@@ -3158,7 +3474,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_denied"
+          "yrsael_denied",
+          "ho_bad_the_dry_bowl_mother_door_3"
          ],
          "moral": {
           "honor": -4
@@ -3172,7 +3489,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       },
       {
        "t": "Hold your place and hear every witness before you answer",
@@ -3187,7 +3506,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_claim"
+          "yrsael_claim",
+          "ho_good_the_dry_bowl_mother_door_4"
          ],
          "moral": {
           "honor": 3
@@ -3200,7 +3520,8 @@
         "effects": {
          "flags": [
           "the_dry_bowl_done",
-          "yrsael_rift"
+          "yrsael_rift",
+          "ho_good_the_dry_bowl_mother_door_4"
          ],
          "people": [
           {
@@ -3210,12 +3531,19 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "wash"
+   "start": "wash",
+   "ends": {
+    "good": "Yrsael comes to help you mend the henhouse. She has a question for every peg you drive. What did you earn in the second summer? Did you have a bed to yourself? When you get to the last peg she takes it out of your hand. \"Leave that one. I want to come back tomorrow.\"",
+    "okay": "Tinna tells you when Yrsael will be at the house. Sometimes your daughter stays for a meal. Sometimes she comes for a tool and leaves before you get up from the table. One morning you find her at the door with two empty pails. \"I have a question,\" she says. \"It can wait until we get to the well.\"",
+    "bad": "At the assembly Yrsael asks Tinna to hold the bowl up high so the people at the back can see the marks. You step forward to help her name the women who stood with you that day. Your daughter turns to the lawspeaker. \"Must I hear from this witness? I have someone here who stayed.\" Tinna gets to her feet."
+   }
   }
  ]
 }

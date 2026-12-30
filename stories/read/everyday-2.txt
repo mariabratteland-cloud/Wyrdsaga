@@ -1,8 +1,8 @@
-WYRDSAGA: STORIES. Everyday life, file 2 of 5
+WYRDSAGA: STORIES. Everyday life, file 2 of 6
 
 ======================================================================
 SCENE bread_by_the_ell: Bread by the Armful
-adult: False, where: [market], season: [any], time: [day], needs: not_flags: [bread_by_the_ell_done], min_age: 0, start: stall
+adult: False, where: [market], season: [any], time: [day], needs: not_flags: [bread_by_the_ell_done], min_age: 0, start: stall, ends: good: The porters have chosen the smallest man among them to buy their bread. He buys the whole batch on condition that Bergthor eat whichever loaf the porters pick. You watch the baker take a second board of fine brown bread out from under the table. "A fine thing," he says at last, "to have so much of my own work come back to me.", okay: Torun pays the porters in silver on days when the trader brings his scales. On other days you see men rubbing their arms for a long time before they get in line for bread. One catches you looking. "I can get another two fingers out of this elbow if somebody pulls. Take the other end.", bad: A porter slips under a bale on the hill. When you lift it off him, he asks you to finish the climb so he can draw his pay. You carry his load to the top and bring his loaf back. He breaks it open, scrapes out the grey filling and saves the crust in his cap for supper.
 People: id: bergthor, name: Bergthor, gender: man, age: 38, role: Baker. He makes every complaint sound like praise.; id: torun, name: Torun, gender: woman, age: 56, role: Cloth seller. She speaks in exact lengths.
 
 [step stall] 
@@ -10,83 +10,83 @@ At the cloth market a line of porters waits for bread. Each worker gets a loaf a
 Aslak the baker has a fine eye for length. He also has a thumb that goes deep into the dough. When you pick up a loaf it weighs about as much as the wooden spoon beside it.
 "A fine crust," Bergthor tells you. "You can hear it all the way down the row."
 A porter breaks his loaf. Dust falls out.
-  * Compare the dust with the flour   (roll: stat: PER, dc: 12)
+  * Compare the dust with the flour   (roll: stat: PER, dc: 12, mark: 1, th: word)
     goes well: You rub the dust between your fingers. A tiny curl of wood catches on your skin. The same pale curls lie under the baker's table beside a broom. You follow the trail behind the stall. The dust comes from Bergthor's work floor.
       -> effects: xp: 10, next: oven
     goes wrong: A gust blows the dust into your eyes. The porter leads you to a water tub beside a trader with brass scales. Torun follows with the broken loaf tucked under her arm. You can test the weight of the bread here.
       -> effects: hp: -1, next: scales
-  * Ask Torun what she pays per loaf   (roll: stat: CHA, dc: 12)
+  * Ask Torun what she pays per loaf   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: Torun rolls up a sleeve and shows you the length she buys. "From here to here, for a full weight of silver." She leads you to a trader with brass scales. Torun will let you weigh the bread against her payment.
       -> effects: people: [id: torun, bond: 5], next: scales
     goes wrong: Torun tells you to earn a loaf before asking what it costs. The porters laugh and close the line. Bergthor waves you round the back with his flour spoon. The baker offers to show you how he makes a living.
       -> effects: people: [id: torun, bond: -4], next: oven
-  * Carry a bale for a loaf
+  * Carry a bale for a loaf   (mark: 1, th: people)
     then: The bale leaves a raw patch on your neck. Torun lays bread along your arm and cuts it close to the wrist. The porter beside you leads you towards the brass scales. You have earned a loaf to use as evidence.
       -> effects: hp: -1, next: scales
-  * Offer to help with the next batch
+  * Offer to help with the next batch   (mark: 1, th: word)
     then: Bergthor wipes his hands on his apron and gives you the broom. "A fine chance to learn a trade." He shows you where to stand between the hot stones and the table. You can see what goes into the next batch.
       -> effects: people: [id: bergthor, bond: 4], next: oven
 
 [step oven] 
 Bergthor tips the sweepings into a bowl. "Torun pays for length. Good grain costs weight." Behind him a clean batch cools on a board marked for the chief's table.
-  * Switch the boards under his nose   (roll: stat: DEX, dc: 12)
+  * Switch the boards under his nose   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: You slide the good loaves onto the market board while Bergthor bends for more flour. The porters pass them along so fast that the far end of the line finishes first. The chief's servant takes the dusty bread up to the hall.
       -> effects: xp: 15, next: chief
     goes wrong: Bergthor catches your wrist against the hot board. A loaf rolls into the path of the chief's servant and splits open. The servant picks up a pinch of dust. He takes you and the broken loaf to the hall for an answer.
       -> effects: hp: -1, next: chief
-  * Get Bergthor to eat his own bread   (roll: stat: CHA, dc: 12)
+  * Get Bergthor to eat his own bread   (roll: stat: CHA, dc: 12, mark: 1, th: word)
     goes well: You call the porters over to hear Bergthor praise his crust. A man hands him a loaf. Bergthor takes a bite and chews until his eyes water. He tips the dirty dough into the pig bucket. The porters get fresh bread from clean flour.
       -> effects: people: [id: bergthor, bond: -8], renown: 3, flags: [bread_by_the_ell_done]
     goes wrong: Bergthor eats the whole loaf with a pleasant smile. He even asks for the crumbs. The porters drift away before he bends over the pig bucket behind the stall. You still have a dirty loaf to show the market judge.
       -> effects: renown: -2, quests_add: [Bring a loaf to the market judge], flags: [bread_by_the_ell_done]
-  * Throw the dirty flour on the fire
+  * Throw the dirty flour on the fire   (mark: 1, th: people)
     then: The flour flashes up and takes the hair off your wrist. Bergthor beats at his apron while the porters drag the good board clear. The last of the sweepings burns away. Bergthor has only clean bread left to pay the workers.
       -> effects: hp: -2, people: [id: bergthor, bond: -12], flags: [bread_by_the_ell_done]
-  * Take a clean loaf and keep quiet
+  * Take a clean loaf and keep quiet   (mark: -2, th: word)
     then: Bergthor wraps a warm loaf in a scrap of linen. "A fine eye you have for bread," he says. A porter outside shakes his lunch to hear how much is inside. You leave with better food than the people who earned it.
-      -> effects: gear_add: [Chief's loaf], moral: honor: -2, flags: [bread_by_the_ell_done]
+      -> effects: gear_add: [Chief's loaf], moral: honor: -2, flags: [bread_by_the_ell_done; ho_bad_bread_by_the_ell_oven_4]
 
 [step scales] 
 Torun lays a silver weight on the scales. A dark hole shows underneath it. The trader quietly hands you a sound weight of the same size. Torun keeps her thumb on the pan.
-  * Work out the missing weight   (roll: stat: INT, dc: 12)
+  * Work out the missing weight   (roll: stat: INT, dc: 12, mark: 2, th: word)
     goes well: You weigh the hollow piece against bits of cut silver. The trader calls out the difference for the porters to hear. Torun opens her purse and pays the missing share along the line. Every worker receives silver to make up the short wage.
-      -> effects: people: [id: torun, bond: -10], renown: 4, flags: [fair_weights; bread_by_the_ell_done]
+      -> effects: people: [id: torun, bond: -10], renown: 4, flags: [fair_weights; bread_by_the_ell_done; ho_good_bread_by_the_ell_scales_1]
     goes wrong: Your sums leave the trader short of silver. He takes the difference from you and locks his box. Torun offers to wait while you find a better set. The goldsmith across the market can lend you the weights for another test.
-      -> effects: silver: -3, quests_add: [Borrow a full set of weights], flags: [bread_by_the_ell_done]
-  * Keep the pan level against her thumb   (roll: stat: STR, dc: 12)
+      -> effects: silver: -3, quests_add: [Borrow a full set of weights], flags: [bread_by_the_ell_done; ho_good_bread_by_the_ell_scales_1]
+  * Keep the pan level against her thumb   (roll: stat: STR, dc: 12, mark: 1, th: word)
     goes well: You hold the beam still until the trader slips the sound weight onto the pan. Torun presses harder. The thin brass bends under her thumb in full view of the line. The trader bars Torun from his scales for cheating.
       -> effects: people: [id: torun, bond: -6], xp: 15, flags: [bread_by_the_ell_done]
     goes wrong: The cord snaps and the pan lands on your toes. Torun pockets her weight before the trader can look under it. He offers you work carrying his chest to the river. You can clear your debt for the cord by helping him.
       -> effects: hp: -1, quests_add: [Pay for the broken scale cord], flags: [bread_by_the_ell_done]
-  * Offer to keep quiet for a share
+  * Offer to keep quiet for a share   (mark: -2, th: word)
     then: Torun measures a strip of silver against the nail of her little finger. She clips it off and drops it into your palm under the table. The porters get their long thin loaves. You take a share of the money Torun keeps from them.
-      -> effects: silver: 8, moral: honor: -3, people: [id: torun, bond: 7], flags: [bread_by_the_ell_done]
-  * Hand both weights to the porters
+      -> effects: silver: 8, moral: honor: -3, people: [id: torun, bond: 7], flags: [bread_by_the_ell_done; ho_bad_bread_by_the_ell_scales_3]
+  * Hand both weights to the porters   (mark: 2, th: people)
     then: The weights go down the line from hand to hand. Nobody says a word. When Torun points at the next load of cloth the porters sit down to eat. The bales stay where they are until Torun agrees to pay in silver.
-      -> effects: renown: 2, people: [id: torun, bond: -9], flags: [bread_by_the_ell_done]
+      -> effects: renown: 2, people: [id: torun, bond: -9], flags: [bread_by_the_ell_done; ho_good_bread_by_the_ell_scales_4]
 
 [step chief] 
 In the hall a servant sets the dusty loaf beside a bowl of soup. The chief is away hunting. His hungry servants want their meal and the name of whoever spoiled it.
-  * Show how the dust floats in broth   (roll: stat: PER, dc: 8)
+  * Show how the dust floats in broth   (roll: stat: PER, dc: 8, mark: 1, th: word)
     goes well: You dip a slice in the bowl. Wood curls float to the edge. A servant fishes them out and lays them beside a shaving from Bergthor's table. The cook sends the whole board back. Bergthor must replace the bread before he gets paid.
       -> effects: renown: 2, people: [id: bergthor, bond: -8], flags: [bread_by_the_ell_done]
     goes wrong: The hot broth splashes your hand. The dust sinks under a layer of fat and the cook blames you for spoiling the soup. He gives you an empty basket and points downhill. You can earn another hearing by bringing the servants clean bread.
       -> effects: hp: -1, quests_add: [Fetch clean bread for the hall], flags: [bread_by_the_ell_done]
-  * Speak for the hungry porters   (roll: stat: CHA, dc: 15)
+  * Speak for the hungry porters   (roll: stat: CHA, dc: 15, mark: 2, th: people)
     goes well: You tell the servants what a morning of lifting buys outside. The oldest turns his loaf over in his hands. "We carry his chairs," he says. "What does that buy us?" The hall workers join the porters in asking for a fair meal.
-      -> effects: moral: honor: 3, flags: [bread_right; bread_by_the_ell_done]
+      -> effects: moral: honor: 3, flags: [bread_right; bread_by_the_ell_done; ho_good_bread_by_the_ell_chief_2]
     goes wrong: A servant asks how many bales you saw each man lift. Nobody waits for the answer. The cook pushes the loaf back across the table and names a porter he trusts. He will hear the claim if that man comes in person.
-      -> effects: renown: -2, quests_add: [Bring a porter to speak at the hall], flags: [bread_by_the_ell_done]
-  * Buy fish for the servants
+      -> effects: renown: -2, quests_add: [Bring a porter to speak at the hall], flags: [bread_by_the_ell_done; ho_good_bread_by_the_ell_chief_2]
+  * Buy fish for the servants   (mark: 2, th: people)
     then: You return with a string of smoked fish from the market. The oldest servant takes the smallest and passes the rest along the bench. The cook hangs the dusty loaf above the door. The servants get a meal and keep the evidence.
-      -> effects: silver: -6, renown: 2, flags: [bread_by_the_ell_done]
-  * Blame Torun alone
+      -> effects: silver: -6, renown: 2, flags: [bread_by_the_ell_done; ho_good_bread_by_the_ell_chief_3]
+  * Blame Torun alone   (mark: -2, th: word)
     then: You give the servants Torun's name and point out her stall below. A runner leaves at once to fetch her. Bergthor comes up the hill with clean loaves and a face full of concern. Torun faces the charge and the baker goes free.
-      -> effects: people: [id: torun, bond: -15; id: bergthor, bond: 10], flags: [bread_by_the_ell_done]
+      -> effects: people: [id: torun, bond: -15; id: bergthor, bond: 10], flags: [bread_by_the_ell_done; ho_bad_bread_by_the_ell_chief_4]
 
 ======================================================================
 SCENE the_walking_bed: The Walking Bed
-adult: False, where: [road], season: [summer], time: [day], needs: not_flags: [the_walking_bed_done], min_age: 0, start: bed
+adult: False, where: [road], season: [summer], time: [day], needs: not_flags: [the_walking_bed_done], min_age: 0, start: bed, ends: good: The following summer you meet Eira at the fork again. This time she has the reins of a little cart. Gunn has already put a bag of her own in the back. "I thought I might come up and learn. May I?" Eira gives a sharp whistle. A dog puts both front paws on your chest. "Start by getting that one to listen to you.", okay: You find Eira sorting wool by the farm door. Gunn brings down a fleece from the hill every few days, and with it a long account of what the flock has been up to. Today Eira holds the fleece to her nose. "Go back," she tells Gunn. "You have just told me all about the wrong sheep.", bad: The shepherd takes the flock over the ridge, beyond the sound of Eira's whistle. Gunn brings her out to the fork anyway. You meet them there on the day the flock comes down for winter. Eira gives the old call. The sheep turn their heads, waiting. A single shout from the shepherd sends them past her down the hill.
 People: id: eira, name: Eira, gender: woman, age: 72, role: Retired shepherd. She whistles between orders.; id: gunn, name: Gunn, gender: woman, age: 28, role: Her niece. She asks permission after acting.
 
 [step bed] 
@@ -94,58 +94,62 @@ You meet a bed coming down the hill. It has wheels at the head and long handles 
 "Wrong way," the old woman tells you.
 Gunn lowers the handles. She says her aunt Eira has spent every summer up on the high pasture since she could walk. This spring Eira lost the use of her feet. Today Gunn means to take her home to a good roof and a warm fire.
 Eira gives a low whistle. Sheep begin to come down the hill behind her.
-  * Turn the bed uphill   (roll: stat: STR, dc: 12)
+  * Turn the bed uphill   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You lift the handles over a rut and swing the bed round. The lamb hops off and trots ahead. Gunn follows for fear the wheels will come loose. You reach the fork where the high path leaves the road to the farm.
       -> effects: people: [id: eira, bond: 6], next: fork
     goes wrong: The bed swings faster than the wheels can turn. A handle catches you in the ribs. Gunn grabs the frame before Eira can slide out onto the road. A wheel has come loose and the bed blocks the way downhill.
       -> effects: hp: -2, next: wheel
-  * Ask Gunn what waits at home   (roll: stat: WIS, dc: 12)
+  * Ask Gunn what waits at home   (roll: stat: WIS, dc: 12, mark: 0)
     goes well: Gunn shows you a key to a room of Eira's own. "I put her things there. Should I have asked?" Eira points up to a fork in the road. You bring the bed there to let Eira choose her way.
       -> effects: people: [id: gunn, bond: 6], next: fork
     goes wrong: Gunn turns away and starts downhill before you can finish. A wheel catches in a rut. The bed comes to a sudden stop and the lamb lands on the grass. Gunn needs your help to get the heavy bed moving again.
       -> effects: people: [id: gunn, bond: -4], next: wheel
-  * Look under the bed
+  * Look under the bed   (mark: 1, th: home)
     then: A piece of broken leather hangs from the axle. Gunn sees where you are looking and lowers the handles to the road. "It held all the way up," she says. You find a loose wheel before it can drop off on the slope.
       -> effects: xp: 5, next: wheel
-  * Lead the sheep to the fork
+  * Lead the sheep to the fork   (mark: 1, th: people)
     then: You walk ahead with the lamb in your arms. Eira whistles the flock round the bed and Gunn has little choice but to follow the woolly crowd. At the fork the sheep stop to crop grass. The family has a quiet place to talk.
       -> effects: xp: 10, next: fork
 
 [step fork] 
 Eira holds out her hand for the pasture key. Gunn keeps her fist shut. "I sold the hut to pay for your room," she says. Eira lowers her hand. The farm road lies open below.
-  * Help Eira bargain for a summer in the hut   (roll: stat: CHA, dc: 12)
+  * Help Eira bargain for a summer in the hut   (roll: stat: CHA, dc: 12, mark: 2, th: people)
     goes well: You suggest that the new owner might need someone who knows the sheep. Gunn hands over the key for the journey up. At the hut a young shepherd is trying to milk a ram. Eira has a good chance of finding work here.
-      -> effects: people: [id: eira, bond: 10], next: hill
+      -> effects: people: [id: eira, bond: 10], flags: [ho_good_the_walking_bed_fork_1], next: hill
     goes wrong: Gunn explains that the new owner wants silver in advance. She takes a small payment from you to carry an offer to him later. For now she wheels Eira downhill. You reach the farm while the offer is still open.
-      -> effects: silver: -3, next: home
-  * Carry Eira the last stretch uphill   (roll: stat: CON, dc: 12)
+      -> effects: silver: -3, flags: [ho_good_the_walking_bed_fork_1], next: home
+  * Carry Eira the last stretch uphill   (roll: stat: CON, dc: 12, mark: 2, th: people)
     goes well: Eira weighs less than the lamb and gives far more advice. You follow her orders up the stony path until the hut comes into view. Gunn brings the flock behind you. Eira reaches her old pasture in time for the evening milking.
-      -> effects: hp: -1, next: hill
+      -> effects: hp: -1, flags: [ho_good_the_walking_bed_fork_2], next: hill
     goes wrong: Your legs give way on loose stones. Eira catches a bush and hangs on until Gunn gets the bed beneath her. The old woman points downhill and whistles the flock away. Eira asks you to take her to the new room.
-      -> effects: hp: -3, next: home
-  * Walk down with Gunn
+      -> effects: hp: -3, flags: [ho_good_the_walking_bed_fork_2], next: home
+  * Walk down with Gunn   (mark: 0)
     then: Gunn lets you take the handles where the road runs steep. Eira says nothing until she sees the low farm gate. Then she asks how wide Gunn made the door. You bring Eira to the room that cost her the hut.
       -> effects: people: [id: gunn, bond: 5], next: home
-  * Take the flock up at Eira's pace
+  * Take the flock up at Eira's pace   (mark: 2, th: people)
     then: You push the bed a little way at a time while the sheep feed. Eira names every patch of grass on the slope. By the hut even Gunn can tell the sweet grass from the sour. The whole flock reaches the pasture together.
-      -> effects: xp: 10, next: hill
+      -> effects: xp: 10, flags: [ho_good_the_walking_bed_fork_4], next: hill
+  * Take Gunn's silver and give the summer work away   (bad: 1, mark: -2, th: people)
+    then: Gunn offers you three pieces of silver if you can get her back to the farm in time for supper. You take the handles and tell the first shepherd you meet that Eira is giving up the flock. He can have the work all summer.
+      "Will you tell him which ewe bites?" Eira asks. You turn to the shepherd. Eira whistles once, very softly. A ewe takes a good mouthful of his coat.
+      -> effects: silver: 3, people: [id: eira, bond: -12], flags: [ho_bad_eira_summer; the_walking_bed_done], log: You took Gunn's silver and gave away Eira's summer work without asking her., qend: the_walking_bed_done
 
 [step wheel] 
 Gunn holds the wheel upright. Eira pulls a long leather belt from under the blanket. "Good ox hide. Worth more than this bed." A farmer with a cart waits behind you on the narrow road.
-  * Bind the wheel with the belt   (roll: stat: DEX, dc: 12)
+  * Bind the wheel with the belt   (roll: stat: DEX, dc: 12, mark: 1, th: home)
     goes well: You cut a narrow strip off the belt and wind it tight round the axle. The wheel runs true when Gunn lifts the handles. The farmer pushes from behind until the road widens. The bed reaches the fork on its own wheels.
       -> effects: xp: 10, next: fork
     goes wrong: The strip snaps and the wheel rolls over your fingers. The farmer loads Eira onto his cart while Gunn ties the bed on behind. He has a load of hay for Gunn's farm. You get a ride straight to the new room.
       -> effects: hp: -1, next: home
-  * Trade the belt for a ride uphill   (roll: stat: CHA, dc: 15)
+  * Trade the belt for a ride uphill   (roll: stat: CHA, dc: 15, mark: 0)
     goes well: The farmer tests the belt with his teeth and makes room among the hay. Eira whistles all the way up. At the hut Gunn counts the sheep while the farmer unloads the bed. The family reaches the pasture at the cost of Eira's belt.
       -> effects: people: [id: gunn, bond: -3], next: hill
     goes wrong: The farmer wants silver for the delay and refuses to turn his team uphill. You pay him to carry the bed on top of the hay. Eira keeps the belt across her knees. The cart takes everyone down to Gunn's farm.
       -> effects: silver: -4, next: home
-  * Pull the bed off the road and make camp
+  * Pull the bed off the road and make camp   (mark: 0)
     then: You drag the bed onto level grass. Gunn builds a small fire while Eira trains the lamb to come to a whistle. She gives you the belt for clearing the road. The family spends a warm night halfway between the farm and the pasture.
       -> effects: gear_add: [Ox hide belt], people: [id: eira, bond: 8], flags: [the_walking_bed_done]
-  * Sell the wheels and hire the farmer for the hill
+  * Sell the wheels and hire the farmer for the hill   (mark: 0)
     then: The farmer likes the sound wood of the wheels. A little silver settles the rest. He takes the bed uphill on his cart and sets it down outside the hut. Eira can stay here but the bed has lost its wheels.
       -> effects: silver: -2, next: hill
 
@@ -153,37 +157,37 @@ Gunn holds the wheel upright. Eira pulls a long leather belt from under the blan
 The new shepherd offers Eira a bed by the door if she teaches him his trade. Gunn points at the snow still lying in the shade. "Who carries her out when winter comes?"
   * Teach the shepherd Eira's calls   (roll: stat: HIS, dc: 12)
     goes well: You whistle the old call for gathering sheep before a storm. The shepherd tries until the farthest ewe lifts her head. Eira makes him promise to bring a cart at first frost. She has a summer job and a ride home.
-      -> effects: people: [id: eira, bond: 15], flags: [hill_teacher; the_walking_bed_done]
+      -> effects: people: [id: eira, bond: 15], flags: [hill_teacher; the_walking_bed_done; ho_good_the_walking_bed_hill_1]
     goes wrong: Your call brings every dog on the slope running into the milk shed. The shepherd withdraws his offer until he has more help. Eira knows a good hand in the valley. You can secure her place by bringing that shepherd up here.
-      -> effects: renown: -1, quests_add: [Send an experienced shepherd to Eira], flags: [the_walking_bed_done]
+      -> effects: renown: -1, quests_add: [Send an experienced shepherd to Eira], flags: [the_walking_bed_done; ho_good_the_walking_bed_hill_1]
   * Build a shelter for Gunn beside the hut   (roll: stat: STR, dc: 12)
     goes well: You fit stones together against the warm wall of the hut. Gunn covers them with turf and lies down inside to test the length. "I'll stay. May I?" Eira answers with a blanket. Gunn can spend the summer here with her aunt.
-      -> effects: people: [id: gunn, bond: 10; id: eira, bond: 8], flags: [the_walking_bed_done]
+      -> effects: people: [id: gunn, bond: 10; id: eira, bond: 8], flags: [the_walking_bed_done; ho_good_the_walking_bed_hill_2]
     goes wrong: A loose stone lands on your foot. The wall leans so far out that Gunn takes it down herself. She ties a rope between the hut and a tree. She can stay with Eira if you bring cloth for a tent.
-      -> effects: hp: -2, quests_add: [Bring tent cloth to the pasture], flags: [the_walking_bed_done]
+      -> effects: hp: -2, quests_add: [Bring tent cloth to the pasture], flags: [the_walking_bed_done; ho_good_the_walking_bed_hill_2]
   * Promise to come back before winter
     then: Gunn puts the key to the farm gate in your hand. Eira gives you careful orders about the size of the cart and the depth of the hay. The shepherd brings her a milking stool. You are responsible for getting Eira home before winter.
-      -> effects: quests_add: [Fetch Eira before first snow], moral: loyalty: 3, flags: [the_walking_bed_done]
+      -> effects: quests_add: [Fetch Eira before first snow], moral: loyalty: 3, flags: [the_walking_bed_done; ho_good_the_walking_bed_hill_3]
   * Pay for a place by the fire
     then: The shepherd takes your silver and moves his own bed away from the hearth. Eira tests the heat with her palm. Then she tells him which sheep needs milking first. Eira has a warm place in the hut for as long as she needs it.
-      -> effects: silver: -10, people: [id: eira, bond: 12], flags: [the_walking_bed_done]
+      -> effects: silver: -10, people: [id: eira, bond: 12], flags: [the_walking_bed_done; ho_good_the_walking_bed_hill_4]
 
 [step home] 
 Gunn opens a broad door onto a room lined with fresh boards. Eira listens to the silence. "How far to the sheep?" she asks. Gunn looks across the yard at the empty pens.
-  * Make a low gate Eira can open   (roll: stat: DEX, dc: 12)
+  * Make a low gate Eira can open   (roll: stat: DEX, dc: 12, mark: 2, th: home)
     goes well: You hang a gate on leather loops and fasten a cord to the latch. Eira tries it from her bed. The lamb walks in and eats the corner of her blanket. Eira can let the sheep in and out without getting up.
-      -> effects: people: [id: eira, bond: 10; id: gunn, bond: 10], flags: [the_walking_bed_done]
+      -> effects: people: [id: eira, bond: 10; id: gunn, bond: 10], flags: [the_walking_bed_done; ho_good_the_walking_bed_home_1]
     goes wrong: The wood splits under your knife and a splinter catches your thumb. Gunn lifts the gate away before the lamb can push it over. She has iron saved for a better latch. You can bring a smith to finish the gate.
-      -> effects: hp: -1, quests_add: [Find a smith for Eira's latch], flags: [the_walking_bed_done]
-  * Get Gunn to keep lambs in the yard   (roll: stat: CHA, dc: 12)
+      -> effects: hp: -1, quests_add: [Find a smith for Eira's latch], flags: [the_walking_bed_done; ho_good_the_walking_bed_home_1]
+  * Get Gunn to keep lambs in the yard   (roll: stat: CHA, dc: 12, mark: 1, th: people)
     goes well: You ask Gunn who will feed the weak lambs when the flock goes up. She looks at Eira. Eira whistles and the lamb jumps onto the bed. Gunn sets a milk pail by the door. Eira will raise the young lambs at home.
       -> effects: people: [id: gunn, bond: 6], flags: [yard_lambs; the_walking_bed_done]
     goes wrong: Gunn opens her hay barn. A mouse runs the length of the empty floor in full view. She has no feed to spare for lambs. She gives you the name of a neighbour who cuts early grass. You can fill the pens by finding hay.
       -> effects: people: [id: gunn, bond: -4], quests_add: [Find hay for Gunn's pens], flags: [the_walking_bed_done]
-  * Leave the lamb in Eira's care
+  * Leave the lamb in Eira's care   (mark: 1, th: people)
     then: You lift the lamb over the sill and set it beside the bed. Gunn sighs and fetches a broom. Eira asks whether the lamb has its own room too. The lamb settles down under the blanket. Eira has company for the night.
       -> effects: people: [id: eira, bond: 8], flags: [the_walking_bed_done]
-  * Carry the bed out under the open sky
+  * Carry the bed out under the open sky   (mark: 1, th: people)
     then: Gunn helps you set the bed beside the empty pens. Eira lies still until the evening wind brings the sound of bells from the hill. Then she starts naming sheep by ear. Eira can hear her flock from the yard.
       -> effects: people: [id: gunn, bond: -3; id: eira, bond: 12], flags: [the_walking_bed_done]
 

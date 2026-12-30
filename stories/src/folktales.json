@@ -70,7 +70,8 @@
          "hp": -2
         },
         "next": "hold"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Yrsa what she owes him",
@@ -89,7 +90,9 @@
         },
         "next": "hold"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Put your weight on the blade",
@@ -103,7 +106,8 @@
         },
         "next": "hold"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Take your pay and go inland",
@@ -121,7 +125,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -151,7 +156,9 @@
          "hp": -3
         },
         "next": "shore"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer to pay for the share",
@@ -161,11 +168,16 @@
        "win": {
         "text": "Yrsa bites the silver. \"That buys the small ones.\" She starts picking through the catch. With each fish she puts aside the sea draws farther back. Out in the bay a roof of green planks comes into view. Smoke rises from a hole in it.",
         "effects": {
-         "silver": -6
+         "silver": -6,
+         "flags": [
+          "ho_good_the_spare_oar_hold_2"
+         ]
         },
         "next": "shore"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Show Brim the cut of Yrsa's tally stick",
@@ -180,11 +192,16 @@
            "id": "yrsa",
            "bond": -6
           }
+         ],
+         "flags": [
+          "ho_good_the_spare_oar_hold_3"
          ]
         },
         "next": "shore"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Push Yrsa under the hull",
@@ -199,12 +216,15 @@
          },
          "flags": [
           "yrsa_taken",
-          "the_spare_oar_done"
+          "the_spare_oar_done",
+          "ho_bad_the_spare_oar_hold_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -221,7 +241,8 @@
         "effects": {
          "flags": [
           "brim_paid",
-          "the_spare_oar_done"
+          "the_spare_oar_done",
+          "ho_good_the_spare_oar_shore_1"
          ],
          "people": [
           {
@@ -235,7 +256,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Make Yrsa swear before the dead",
@@ -247,7 +270,8 @@
         "effects": {
          "flags": [
           "yrsa_oath",
-          "the_spare_oar_done"
+          "the_spare_oar_done",
+          "ho_good_the_spare_oar_shore_2"
          ],
          "people": [
           {
@@ -258,7 +282,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Split the oar against the bow",
@@ -278,12 +304,15 @@
           }
          ],
          "flags": [
-          "the_spare_oar_done"
+          "the_spare_oar_done",
+          "ho_bad_the_spare_oar_shore_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "home"
       },
       {
        "t": "Take the empty bench for a crossing",
@@ -304,12 +333,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "beach"
+   "start": "beach",
+   "ends": {
+    "good": "Brim's mother takes a stool down to the boats. By the time you visit again, every crew on the beach brings her a share of the catch. A young fellow puts down one cod and quietly slips a second under her stool. An oar knocks twice against his boat. \"I can count to two without your help, Brim,\" she says.",
+    "okay": "You find Brim's mother gutting a fine catch on her doorstep. She shows you the empty rack where last week's fish ought to be drying. \"They do remember me when the water gets rough.\" She gives you a basket and points down the hill. \"It has been flat calm since morning. Go and remind them.\"",
+    "bad": "The crews move their boats round the headland. Brim's mother still walks down to the old landing every morning with a basket on her arm. You follow her one day. She sits at the water's edge and rocks back and forth in time with the strokes of an oar. \"Rest,\" she begs. The rowing goes on."
+   }
   },
   {
    "id": "the_weight_of_land",
@@ -370,7 +406,8 @@
         },
         "next": "court"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask where the old boundary ran",
@@ -398,7 +435,9 @@
          "renown": -2
         },
         "next": "court"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Set the stone back in its socket",
@@ -418,11 +457,16 @@
            "id": "geirlaug",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_weight_of_land_plough_3"
          ]
         },
         "next": "court"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Drive the ox away and abandon the strip",
@@ -442,7 +486,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -465,6 +510,9 @@
            "id": "skarn",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_the_weight_of_land_court_1"
          ]
         },
         "next": "spring"
@@ -472,10 +520,15 @@
        "lose": {
         "text": "Your blade slips into your thumb. Where the drops fall, roots catch your sleeve. Skarn tears it free and leaves his shoes behind. You reach the spring together with the roots still working their way up the cloth. A new leaf opens at your elbow.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_the_weight_of_land_court_1"
+         ]
         },
         "next": "spring"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask for the right to test the water",
@@ -489,7 +542,9 @@
         },
         "next": "spring"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Follow the brown grass",
@@ -503,7 +558,9 @@
         },
         "next": "spring"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Uphold her claim to everything rooted here",
@@ -515,7 +572,8 @@
         "effects": {
          "flags": [
           "skarn_buried",
-          "the_weight_of_land_done"
+          "the_weight_of_land_done",
+          "ho_bad_the_weight_of_land_court_4"
          ],
          "people": [
           {
@@ -529,7 +587,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -557,7 +617,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Cut a narrow channel with the spoon",
@@ -569,13 +630,16 @@
         "effects": {
          "flags": [
           "silver_channel",
-          "the_weight_of_land_done"
+          "the_weight_of_land_done",
+          "ho_good_the_weight_of_land_spring_2"
          ],
          "xp": 20
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Offer your service as water bearer",
@@ -595,12 +659,15 @@
           }
          ],
          "flags": [
-          "the_weight_of_land_done"
+          "the_weight_of_land_done",
+          "ho_good_the_weight_of_land_spring_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Buy the crop and leave the path dry",
@@ -619,17 +686,25 @@
          ],
          "flags": [
           "cursed_grain",
-          "the_weight_of_land_done"
+          "the_weight_of_land_done",
+          "ho_bad_the_weight_of_land_spring_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "plough"
+   "start": "plough",
+   "ends": {
+    "good": "By harvest the spring runs clear through two fields. Skarn wants you to see how straight he has cut the ditch. Halfway along it the water turns aside, runs round a single clump of flowers and comes back again. \"Did you dig that bit too?\" you ask. Skarn takes off his cap. \"She did that bit with a spoon.\"",
+    "okay": "A thin stream reaches the lower field every other day. The people below take turns watching for it. You sit a whole morning with a woman who has brought her washing. Just as she gathers it up to go, Geirlaug calls from under the bank. \"Put the bowl down, woman.\" Water shoots up through the grass and catches you both under the chin.",
+    "bad": "They bring you a sheaf from the disputed strip. Every ear is full, and every grain you bite passes straight through your teeth like water. A whole summer's work lies on the threshing floor. When a hungry man digs for the spring, a silver spoon comes up through the soil and carefully fills the hole again."
+   }
   },
   {
    "id": "the_hole_in_the_door",
@@ -699,7 +774,9 @@
          "hp": -2
         },
         "next": "ride"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Tug the braid loose",
@@ -713,7 +790,8 @@
         },
         "next": "ride"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Call Torhild by her name",
@@ -732,7 +810,9 @@
         },
         "next": "ride"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Slip outside and peg the hole behind you",
@@ -744,7 +824,8 @@
         "effects": {
          "flags": [
           "ragna_lost",
-          "the_hole_in_the_door_done"
+          "the_hole_in_the_door_done",
+          "ho_bad_the_hole_in_the_door_bed_4"
          ],
          "moral": {
           "honor": -3
@@ -752,7 +833,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -770,17 +853,25 @@
        "win": {
         "text": "You get your shoulder under a weight that keeps growing. Torhild rolls clear. The weight slides down your back and lands on the rushes. In the red light you see a small grey woman busy tying knots in her hair.",
         "effects": {
-         "hp": -1
+         "hp": -1,
+         "flags": [
+          "ho_good_the_hole_in_the_door_ride_1"
+         ]
         },
         "next": "wake"
        },
        "lose": {
         "text": "Your knees hit the floor. The weight presses the air out of you. Torhild hooks your belt with her foot and drags you sideways. Mirka falls between you and catches her long dark hair in the legs of the stool.",
         "effects": {
-         "hp": -4
+         "hp": -4,
+         "flags": [
+          "ho_good_the_hole_in_the_door_ride_1"
+         ]
         },
         "next": "wake"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Scatter the loose horsehair",
@@ -794,7 +885,9 @@
         },
         "next": "wake"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Whisper a promise of warm bedding in the stable",
@@ -813,7 +906,8 @@
         },
         "next": "wake"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Let Torhild pay for the bed she promised",
@@ -825,7 +919,8 @@
         "effects": {
          "flags": [
           "ragna_broken",
-          "the_hole_in_the_door_done"
+          "the_hole_in_the_door_done",
+          "ho_bad_the_hole_in_the_door_ride_4"
          ],
          "moral": {
           "mercy": -3
@@ -833,7 +928,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -861,7 +958,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Demand Torhild's voice before opening the way",
@@ -873,7 +971,8 @@
         "effects": {
          "flags": [
           "ragna_voice",
-          "the_hole_in_the_door_done"
+          "the_hole_in_the_door_done",
+          "ho_good_the_hole_in_the_door_wake_2"
          ],
          "people": [
           {
@@ -884,7 +983,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Keep the peg in until sunrise",
@@ -904,12 +1005,15 @@
           }
          ],
          "flags": [
-          "the_hole_in_the_door_done"
+          "the_hole_in_the_door_done",
+          "ho_bad_the_hole_in_the_door_wake_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Open the way into the stable",
@@ -921,18 +1025,26 @@
         "effects": {
          "flags": [
           "stable_ridden",
-          "the_hole_in_the_door_done"
+          "the_hole_in_the_door_done",
+          "ho_bad_the_hole_in_the_door_wake_4"
          ],
          "silver": 8
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "bed"
+   "start": "bed",
+   "ends": {
+    "good": "Torhild puts a bed in the loft for anyone who comes late. She takes you up to try it. There is a ladder at either end and the whole side facing the hayfield swings open. You ask how a guest is supposed to keep warm. \"I have plenty of blankets,\" she says. \"Try getting out in a hurry.\"",
+    "okay": "Torhild still takes guests, though she asks each one to sit up with her until the moon clears the roof. You nearly fall asleep over a game of stones. Something pulls a long grey hair out of the wall beside your cheek. Torhild quietly moves your stone back. She taps the board until you sit up straight.",
+    "bad": "Nobody stays at Torhild's now. A little way down the road you hear her whisper for help. You run back and find her standing in the yard with both hands pressed over her mouth. From inside the house her own voice calls out quite clearly, \"Come in. You can have my bed.\" Torhild gets between you and the door."
+   }
   },
   {
    "id": "the_long_back",
@@ -1002,7 +1114,9 @@
          "hp": -2
         },
         "next": "bank"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask Floki to come down",
@@ -1021,7 +1135,8 @@
         },
         "next": "bank"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Call it a nokk from dry ground",
@@ -1045,7 +1160,8 @@
         },
         "next": "bank"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Take the long road upstream",
@@ -1062,7 +1178,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1085,6 +1202,9 @@
            "id": "floki",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_long_back_bank_1"
          ]
         },
         "next": "pool"
@@ -1092,10 +1212,15 @@
        "lose": {
         "text": "The hook catches your sleeve on the throw. The line pulls you into the shallows. Iron brushes the horse under the jaw as you tear loose. The load slides off. Floki gets the dog clear while you cough up muddy water.",
         "effects": {
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_the_long_back_bank_1"
+         ]
         },
         "next": "pool"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell Keld the ferry can carry more",
@@ -1109,7 +1234,9 @@
         },
         "next": "pool"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Press the hook to the rope in its mouth",
@@ -1125,7 +1252,9 @@
         },
         "next": "pool"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Help Floki climb onto the empty space",
@@ -1137,7 +1266,8 @@
         "effects": {
          "flags": [
           "floki_drowned",
-          "the_long_back_done"
+          "the_long_back_done",
+          "ho_bad_the_long_back_bank_4"
          ],
          "moral": {
           "honor": -4
@@ -1145,7 +1275,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -1173,7 +1305,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Lash the rope to the alder",
@@ -1185,13 +1319,16 @@
         "effects": {
          "flags": [
           "ferry_saved",
-          "the_long_back_done"
+          "the_long_back_done",
+          "ho_good_the_long_back_pool_2"
          ],
          "renown": 3
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Call across the water in your own voice",
@@ -1209,7 +1346,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Pull beside Floki with the rope round you both",
@@ -1227,17 +1365,25 @@
           }
          ],
          "flags": [
-          "the_long_back_done"
+          "the_long_back_done",
+          "ho_good_the_long_back_pool_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "ford"
+   "start": "ford",
+   "ends": {
+    "good": "Floki has found a way to make a little more out of each crossing. For an extra bit of silver the dog will walk ahead of a traveller and sniff every horse on the bank. You watch a great white one back slowly into the river. \"That one owes me for the dog,\" Floki says. \"And for a rake.\"",
+    "okay": "The ferry runs again on a rope that takes three people to haul. You get across with a sore back and a piece of wool stuck to your sleeve. Floki picks it off and holds it to the light. \"Keep it,\" he decides. \"If the rest of the fleece comes up, I want half.\"",
+    "bad": "There is a new track over the hill. You walk it with a woman carrying wool to market. Far below, Floki's voice offers to take you both across for the price of one. The woman cuts the cord round her bundle. One fleece after another rolls downhill and disappears into the river. \"Last time it wanted my dog,\" she says."
+   }
   },
   {
    "id": "the_red_cow",
@@ -1298,7 +1444,8 @@
         },
         "next": "pine"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask the woman what she has lost",
@@ -1331,7 +1478,9 @@
          ]
         },
         "next": "pine"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Pull the moss from the bell",
@@ -1350,7 +1499,8 @@
         },
         "next": "pine"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Lead Oddrun out by the cattle tracks",
@@ -1362,7 +1512,8 @@
         "effects": {
          "flags": [
           "lost_herd",
-          "the_red_cow_done"
+          "the_red_cow_done",
+          "ho_bad_the_red_cow_bells_4"
          ],
          "people": [
           {
@@ -1373,7 +1524,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       }
      ]
     },
@@ -1393,17 +1546,25 @@
         "effects": {
          "moral": {
           "courage": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_red_cow_pine_1"
+         ]
         },
         "next": "milk"
        },
        "lose": {
         "text": "The bark peels away under your belly. You land among the roots with the calf across your legs. Oddrun lifts it clear. Hrafna runs a hand along its back and pulls a long splinter from its hide. The splinter smells of fresh pine.",
         "effects": {
-         "hp": -4
+         "hp": -4,
+         "flags": [
+          "ho_good_the_red_cow_pine_1"
+         ]
         },
         "next": "milk"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask Hrafna to call the calf down",
@@ -1422,7 +1583,9 @@
         },
         "next": "milk"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Show both women the milk on your sleeve",
@@ -1436,7 +1599,9 @@
         },
         "next": "milk"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take the red cow while they look up",
@@ -1456,12 +1621,15 @@
           }
          ],
          "flags": [
-          "the_red_cow_done"
+          "the_red_cow_done",
+          "ho_bad_the_red_cow_pine_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -1489,7 +1657,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Hold the calf back for Oddrun",
@@ -1510,12 +1680,15 @@
           }
          ],
          "flags": [
-          "the_red_cow_done"
+          "the_red_cow_done",
+          "ho_bad_the_red_cow_milk_2"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Divide the grazing by season",
@@ -1532,12 +1705,15 @@
           "honor": 2
          },
          "flags": [
-          "the_red_cow_done"
+          "the_red_cow_done",
+          "ho_good_the_red_cow_milk_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Break the bell and scatter the herd",
@@ -1550,17 +1726,25 @@
          "hp": -3,
          "flags": [
           "hill_cattle_loose",
-          "the_red_cow_done"
+          "the_red_cow_done",
+          "ho_bad_the_red_cow_milk_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "bells"
+   "start": "bells",
+   "ends": {
+    "good": "The following summer you help Oddrun bring the cattle in. A young red heifer stops where the track divides and bellows until Hrafna comes out of the trees. \"Grey sleeves, your beauty wants us both to say good night.\" Oddrun kisses the broad wet nose. Hrafna lifts the tail and scratches the spot that makes the heifer kick.",
+    "okay": "Oddrun gets milk enough to make cheese again. Every third cheese has a neat half circle bitten out of it by morning. You sit up with her to catch the thief. A long tail slips in at the shutter and sweeps one whole cheese off the shelf. \"Well,\" says Oddrun, \"that gives us two nights off.\"",
+    "bad": "All autumn Oddrun follows hoofprints through the pines. She sells the roof boards of the summer shed to buy hay for the cattle she still hopes to find. You meet her carrying the last armful up the hill. A dozen warm tongues lick the hay out of her hands. When she reaches for a halter, her fingers close on air."
+   }
   },
   {
    "id": "butter_underneath",
@@ -1626,7 +1810,8 @@
         },
         "next": "barn"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Stir the bowl before he leaves",
@@ -1654,7 +1839,9 @@
          "hp": -2
         },
         "next": "barn"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Check the barn latch",
@@ -1668,7 +1855,9 @@
         },
         "next": "barn"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Stay at the table for the joke",
@@ -1680,7 +1869,8 @@
         "effects": {
          "flags": [
           "empty_byre",
-          "butter_underneath_done"
+          "butter_underneath_done",
+          "ho_bad_butter_underneath_bowl_4"
          ],
          "moral": {
           "mercy": -3
@@ -1688,7 +1878,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -1706,17 +1898,25 @@
        "win": {
         "text": "The rail lifts clear of its pegs. The rope slides off the end and the cow draws in air. Grim hops down into the straw. He looks up at the loose rail. \"Oak to cut. Pegs to shape.\" He adds your name to the list.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_butter_underneath_barn_1"
+         ]
         },
         "next": "reckoning"
        },
        "lose": {
         "text": "The rail comes loose at your end and hits your chin. Valka saws through the rope with the edge of the fork. The cow breathes again. Grim picks up a broken tooth from the straw and hands it to you.",
         "effects": {
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_butter_underneath_barn_1"
+         ]
         },
         "next": "reckoning"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell him to smell the bowl",
@@ -1735,7 +1935,9 @@
         },
         "next": "reckoning"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Slip a sailor's hitch over the pin",
@@ -1749,11 +1951,16 @@
        "win": {
         "text": "The knot Brim taught you takes the strain. You ease the rope out slowly until the cow can breathe. Grim studies your work. \"Fine knot. Good for sacks.\" He tries it on the end of Valka's skirt. Valka pulls the cloth away.",
         "effects": {
-         "xp": 20
+         "xp": 20,
+         "flags": [
+          "ho_good_butter_underneath_barn_3"
+         ]
         },
         "next": "reckoning"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Let Valka drive the fork home",
@@ -1765,7 +1972,8 @@
         "effects": {
          "flags": [
           "grim_wounded",
-          "butter_underneath_done"
+          "butter_underneath_done",
+          "ho_bad_butter_underneath_barn_4"
          ],
          "people": [
           {
@@ -1776,7 +1984,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       }
      ]
     },
@@ -1804,7 +2014,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Go with Grim to steal the neighbour's cow",
@@ -1820,12 +2031,15 @@
          },
          "flags": [
           "stolen_cow",
-          "butter_underneath_done"
+          "butter_underneath_done",
+          "ho_bad_butter_underneath_reckoning_2"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       },
       {
        "t": "Give Grim fresh porridge with butter on top",
@@ -1837,7 +2051,8 @@
         "effects": {
          "flags": [
           "grim_guest",
-          "butter_underneath_done"
+          "butter_underneath_done",
+          "ho_good_butter_underneath_reckoning_3"
          ],
          "people": [
           {
@@ -1848,7 +2063,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Turn his cap inside out and drive him away",
@@ -1860,18 +2077,26 @@
         "effects": {
          "flags": [
           "grim_exiled",
-          "butter_underneath_done"
+          "butter_underneath_done",
+          "ho_bad_butter_underneath_reckoning_4"
          ],
          "renown": -2
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "bowl"
+   "start": "bowl",
+   "ends": {
+    "good": "Valka sends you up to the loft for hay. There you find a little man in a red cap fast asleep on top of a fresh stack. Even in his sleep he is counting. \"Four loads in. Two to go.\" Valka climbs up behind you with a bowl. \"Six loads in, you lazy thing. I brought in two myself.\" She sets the butter where he will see it when he wakes.",
+    "okay": "The little jobs at Valka's get done in a curious order. You find the barn door beautifully mended, with the hinges still on the kitchen bench. Valka looks at the door, then at the lump of butter she has been saving for supper. She slices it in two. \"Let us see what half a hinge costs.\"",
+    "bad": "Valka spends the winter carrying hay to a neighbour's barn. Her own roof came down in the first wet snow. She pays for every stall with a day's work and sleeps beside the animals to save the walk home. You offer to help clear the wreckage. \"How kind,\" she says. \"Start by finding the bed. I had all my silver under it.\""
+   }
   },
   {
    "id": "the_shadow_bridge",
@@ -1942,7 +2167,8 @@
         },
         "next": "ledge"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Judge the light on the peaks",
@@ -1965,7 +2191,8 @@
          "hp": -3
         },
         "next": "ledge"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Call up that the sun is rising",
@@ -1984,7 +2211,8 @@
         },
         "next": "ledge"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Cross under the arch while it holds",
@@ -1996,12 +2224,15 @@
         "effects": {
          "flags": [
           "brand_abandoned",
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_bad_the_shadow_bridge_arch_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       }
      ]
     },
@@ -2024,6 +2255,9 @@
            "id": "egil",
            "bond": 12
           }
+         ],
+         "flags": [
+          "ho_good_the_shadow_bridge_ledge_1"
          ]
         },
         "next": "light"
@@ -2031,10 +2265,15 @@
        "lose": {
         "text": "The rope runs hot through your hands. Egil goes over the edge. Hallveig catches him and jams her elbow into the gap to hold back the stream. Brand hacks through the rope and drags his brother onto dry stone. Then the two of them push the stone in under her arm, until it sits and she can pull her elbow free.",
         "effects": {
-         "hp": -4
+         "hp": -4,
+         "flags": [
+          "ho_good_the_shadow_bridge_ledge_1"
+         ]
         },
         "next": "light"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Remind her that Egil needs both hands",
@@ -2053,7 +2292,9 @@
         },
         "next": "light"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Cut the rope while Brand distracts her",
@@ -2072,7 +2313,9 @@
         },
         "next": "light"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Trade Brand for his brother",
@@ -2084,7 +2327,8 @@
         "effects": {
          "flags": [
           "brand_bound",
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_bad_the_shadow_bridge_ledge_4"
          ],
          "people": [
           {
@@ -2095,7 +2339,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -2112,7 +2358,8 @@
         "effects": {
          "flags": [
           "troll_road",
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_good_the_shadow_bridge_light_1"
          ],
          "people": [
           {
@@ -2123,7 +2370,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Stand aside for the sun",
@@ -2135,7 +2384,8 @@
         "effects": {
          "flags": [
           "stone_troll",
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_bad_the_shadow_bridge_light_2"
          ],
          "people": [
           {
@@ -2146,7 +2396,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Sell her the shadow of your cloak",
@@ -2164,12 +2416,15 @@
           }
          ],
          "flags": [
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_bad_the_shadow_bridge_light_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Break the bank to raise a curtain of spray",
@@ -2182,17 +2437,25 @@
          "hp": -3,
          "flags": [
           "bridge_flood",
-          "the_shadow_bridge_done"
+          "the_shadow_bridge_done",
+          "ho_good_the_shadow_bridge_light_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "arch"
+   "start": "arch",
+   "ends": {
+    "good": "A hammer wakes you under the bridge one night. Egil is humming, Brand is calling out where to strike, and Hallveig has a finger in each ear. They are making steps up the bank for people with short legs. You try the first one. It comes up to your waist. \"I told you,\" Brand says. \"Cut it again.\"",
+    "okay": "The stonecutters have put a low wall along the path under the arch. It keeps most of the water off the road. You find Brand chipping a little gutter into the top. \"Stand there,\" he orders. The next drop hits you squarely on the nose. He scratches a line on the stone. \"Move one foot to the left.\"",
+    "bad": "The men who go looking for work at the bridge tie a cord round the waist of the youngest and keep hold of the end. You help them pull when he cries out. The cord brings back a belt full of good tools. High in the arch a frightened voice asks how many stones there are in a second bridge."
+   }
   },
   {
    "id": "leave_room_for_the_door",
@@ -2258,7 +2521,9 @@
         },
         "next": "way"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Lift the mat by the wall",
@@ -2281,7 +2546,8 @@
          "hp": -2
         },
         "next": "way"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Lay a pine sprig at the opening",
@@ -2304,7 +2570,9 @@
         },
         "next": "way"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Tip the bucket through and help lay the hearth",
@@ -2322,12 +2590,15 @@
           }
          ],
          "flags": [
-          "leave_room_for_the_door_done"
+          "leave_room_for_the_door_done",
+          "ho_bad_leave_room_for_the_door_floor_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       }
      ]
     },
@@ -2355,7 +2626,9 @@
          "hp": -3
         },
         "next": "beam"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask to see how they carry their dead",
@@ -2374,7 +2647,9 @@
         },
         "next": "beam"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Scrape the earth away from the post",
@@ -2393,7 +2668,8 @@
         },
         "next": "beam"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Bar the opening until the roof is done",
@@ -2405,13 +2681,16 @@
         "effects": {
          "flags": [
           "lower_house_shut",
-          "leave_room_for_the_door_done"
+          "leave_room_for_the_door_done",
+          "ho_bad_leave_room_for_the_door_way_4"
          ],
          "silver": 9
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "home"
       }
      ]
     },
@@ -2439,7 +2718,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Cut the post and lower the roof",
@@ -2462,7 +2743,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask Duna to carry the house aside",
@@ -2482,12 +2764,15 @@
           }
          ],
          "flags": [
-          "leave_room_for_the_door_done"
+          "leave_room_for_the_door_done",
+          "ho_good_leave_room_for_the_door_beam_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Take the cord away and deny them passage",
@@ -2507,17 +2792,25 @@
           }
          ],
          "flags": [
-          "leave_room_for_the_door_done"
+          "leave_room_for_the_door_done",
+          "ho_bad_leave_room_for_the_door_beam_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "floor"
+   "start": "floor",
+   "ends": {
+    "good": "Svanhild has you over for supper. At dusk she pushes the benches back and the little bearers pass through without breaking step. The last one turns back to pick a fish bone off the floor. Duna runs a thumb along the little teeth on either side of the bone. \"This will do very well,\" she says. \"We have been needing a rake.\"",
+    "okay": "Svanhild keeps a clear way through the house at dusk. You forget and put your shoes down in it. By morning one is on the roof and the other is full of earth. Svanhild hands you a ladder. \"Fetch the shoe, please. While you are up there, see if they have finished with my good ladle.\"",
+    "bad": "Svanhild asks you to help her take the house apart. Nobody has slept there since the little bearers began making their way through the beds. Under the floor you find a row of tiny handles worn smooth by hands trying to lift the boards. \"Leave those where they are, please.\" She takes the first roof beam on her shoulder."
+   }
   },
   {
    "id": "carry_me_a_little",
@@ -2583,7 +2876,9 @@
         },
         "next": "bog"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Listen for the missing line",
@@ -2606,7 +2901,8 @@
          "hp": -2
         },
         "next": "bog"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Wrap the little hands in clean wool",
@@ -2618,11 +2914,16 @@
         "effects": {
          "moral": {
           "mercy": 2
-         }
+         },
+         "flags": [
+          "ho_good_carry_me_a_little_road_3"
+         ]
         },
         "next": "bog"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Run back towards the birches",
@@ -2640,7 +2941,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2660,17 +2962,25 @@
         "effects": {
          "moral": {
           "courage": 2
-         }
+         },
+         "flags": [
+          "ho_good_carry_me_a_little_bog_1"
+         ]
         },
         "next": "name"
        },
        "lose": {
         "text": "The bog closes over your mouth. Katla shoves the spade under your chin and levers you up onto the slab. The weight stays on your back. A piece of a wooden bowl floats out of the peat beside your hand.",
         "effects": {
-         "hp": -4
+         "hp": -4,
+         "flags": [
+          "ho_good_carry_me_a_little_bog_1"
+         ]
         },
         "next": "name"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask Katla to take her share of the weight",
@@ -2689,7 +2999,9 @@
         },
         "next": "name"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Trace the edge of the grave with the spade",
@@ -2703,7 +3015,9 @@
         },
         "next": "name"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Send the child back to the hall on Katla's shoulders",
@@ -2715,7 +3029,8 @@
         "effects": {
          "flags": [
           "katla_rider",
-          "carry_me_a_little_done"
+          "carry_me_a_little_done",
+          "ho_bad_carry_me_a_little_bog_4"
          ],
          "moral": {
           "honor": -2
@@ -2723,7 +3038,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -2740,7 +3057,8 @@
         "effects": {
          "flags": [
           "eydis_named",
-          "carry_me_a_little_done"
+          "carry_me_a_little_done",
+          "ho_good_carry_me_a_little_name_1"
          ],
          "quests_add": [
           "Speak for Eydis at the assembly"
@@ -2751,7 +3069,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Give her the name in secret and bury the bowl",
@@ -2774,7 +3094,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Name her as kin of your own house",
@@ -2786,7 +3108,8 @@
         "effects": {
          "flags": [
           "eydis_kin",
-          "carry_me_a_little_done"
+          "carry_me_a_little_done",
+          "ho_good_carry_me_a_little_name_3"
          ],
          "moral": {
           "loyalty": 3
@@ -2794,7 +3117,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Carry her to the hall for all to witness",
@@ -2807,18 +3132,26 @@
          "hp": -3,
          "flags": [
           "eydis_witness",
-          "carry_me_a_little_done"
+          "carry_me_a_little_done",
+          "ho_good_carry_me_a_little_name_4"
          ],
          "renown": 5
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "road"
+   "start": "road",
+   "ends": {
+    "good": "When you pass the bog in spring, Katla is teaching a woman to cut a name into a new bowl. The woman knows the little song. She sings it as she works, stopping to ask whether the last cut is deep enough. \"Deep enough?\" Katla runs a nail along it. \"You can feel Eydis all the way through the wood.\"",
+    "okay": "Katla goes to the birches each evening with clean wool. At the hall they still shut the door when she comes by. You find her on the step one wet evening, singing the first line of the little song over and over. At last a woman on the other side of the door sings the second line back to her.",
+    "bad": "A deep rut runs from the bog to the hall. Katla made it on her hands and knees. You find her outside the gate with raw palms and a bundle of wool in her lap. Each time she tries to stand, the latch lifts a little. Someone inside leans hard against it. \"Please,\" Katla says. \"Let her mother come out.\""
+   }
   },
   {
    "id": "the_last_hound",
@@ -2877,11 +3210,16 @@
         "effects": {
          "moral": {
           "mercy": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_last_hound_yard_1"
+         ]
         },
         "next": "roof"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Look for the rear rider",
@@ -2904,7 +3242,8 @@
          "hp": -3
         },
         "next": "roof"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Sing the last line of the naming song",
@@ -2925,7 +3264,9 @@
         },
         "next": "roof"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Answer the hunting cry from the road",
@@ -2943,7 +3284,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2966,6 +3308,9 @@
            "id": "stormdis",
            "bond": -5
           }
+         ],
+         "flags": [
+          "ho_good_the_last_hound_roof_1"
          ]
         },
         "next": "stall"
@@ -2973,10 +3318,15 @@
        "lose": {
         "text": "The door catches your hip. The dog takes your sleeve in its teeth and pulls until you tumble inside. Stormdis throws the bar across. A hoof comes through the turf above the empty stall and hangs there, dripping frost. The dog bares its teeth at it.",
         "effects": {
-         "hp": -4
+         "hp": -4,
+         "flags": [
+          "ho_good_the_last_hound_roof_1"
+         ]
         },
         "next": "stall"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Lie flat across the threshold",
@@ -2992,7 +3342,9 @@
         },
         "next": "stall"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Show Stormdis the ice in the dog's paw",
@@ -3011,7 +3363,9 @@
         },
         "next": "stall"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Point Vargeld towards the best mare",
@@ -3023,7 +3377,8 @@
         "effects": {
          "flags": [
           "mare_taken",
-          "the_last_hound_done"
+          "the_last_hound_done",
+          "ho_bad_the_last_hound_roof_4"
          ],
          "people": [
           {
@@ -3034,7 +3389,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     },
@@ -3059,7 +3416,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Take the loose loop and ride till dawn",
@@ -3071,14 +3430,17 @@
         "effects": {
          "flags": [
           "winter_rider",
-          "the_last_hound_done"
+          "the_last_hound_done",
+          "ho_good_the_last_hound_stall_2"
          ],
          "hp": -5,
          "renown": 6
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Cut the leash and hide the hound in the hay",
@@ -3090,7 +3452,8 @@
         "effects": {
          "flags": [
           "hunt_hound",
-          "the_last_hound_done"
+          "the_last_hound_done",
+          "ho_good_the_last_hound_stall_3"
          ],
          "quests_add": [
           "Shelter the hound until the thaw"
@@ -3104,7 +3467,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Call out Stormdis's name in answer",
@@ -3116,7 +3481,8 @@
         "effects": {
          "flags": [
           "stormdis_taken",
-          "the_last_hound_done"
+          "the_last_hound_done",
+          "ho_bad_the_last_hound_stall_4"
          ],
          "moral": {
           "honor": -5
@@ -3124,12 +3490,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "yard"
+   "start": "yard",
+   "ends": {
+    "good": "The next midwinter Stormdis sets a basin of warm water inside the gate. A paw comes through the slats, then another. You help her rub the ice out from between the toes. By the time the hunt rides over, half the pack is asleep in the straw. Stormdis counts the dogs twice. \"Which one of you ate my supper?\"",
+    "okay": "The horses spend the rest of the winter in the low shed. You help the stable hands line the roof with brushwood. It muffles the sound of the hunt well enough for the horses to keep eating. In the morning you count twelve neat holes in the thatch. A wet black nose pokes through the thirteenth and sniffs your hand.",
+    "bad": "The stable hands hear Stormdis counting horses in the dark. Each night she comes to the last one and starts again. You climb up to the roof to listen. High above you, a rider lowers a leather loop. Every horse below takes a step back. The loop closes round the ridge beam and tears the roof clean off."
+   }
   }
  ]
 }

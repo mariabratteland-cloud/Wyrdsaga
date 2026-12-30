@@ -1,8 +1,8 @@
-WYRDSAGA: STORIES. Everyday life, file 4 of 5
+WYRDSAGA: STORIES. Everyday life, file 4 of 6
 
 ======================================================================
 SCENE night_shift: The Night Threshers
-adult: False, where: [farm], season: [winter], time: [night], needs: not_flags: [night_shift_done], min_age: 0, start: barn
+adult: False, where: [farm], season: [winter], time: [night], needs: not_flags: [night_shift_done], min_age: 0, start: barn, ends: good: You hear Asny's stick again when the next threshing begins. Two quick blows bring half the crew out into the yard to stretch their backs. Two more bring the others out. Viggo says he has never paid so much for people to stand about. Asny hands him a stick. "Up and down. You have until I come back.", okay: The hands have found a warm corner to rest in between turns on the floor. Viggo still brings his knife to work, so they take turns watching him too. You sit down beside Asny. She hands you a sheaf and gives you a gentle push. "Lean it there. If he can see my feet, I lose a mouthful of supper.", bad: Asny has to sell her winter cloak to pay for food. You see it on Viggo's shoulders the next time he comes to market. He turns up the hem to show you where the wet has got into the wool. "A fine thick cloak. I got it for half what she asked." Asny walks past him with straw stuffed down her sleeves.
 People: id: viggo, name: Viggo, gender: man, age: 41, role: Farm owner. He praises the work before cutting the pay.; id: asny, name: Asny, gender: woman, age: 35, role: Field hand. She speaks to the beat of her stick.
 
 [step barn] 
@@ -10,83 +10,87 @@ On a farm below the ridge you hear the steady beat of sticks on dry barley. It i
 "Up and down. Up and down. If I stop, wake me."
 Her name is Asny. She shows you how to beat the grain loose from the straw. Across the floor Viggo sits by a lamp cutting marks in a stick of his own. He takes a little off each worker's pay whenever he sees a pair of eyes close.
 A stick hits the floor beside your foot.
-  * Take the tired worker's place   (roll: stat: CON, dc: 12)
+  * Take the tired worker's place   (roll: stat: CON, dc: 12, mark: 2, th: people)
     goes well: You keep the beat until the tired man can sit up without help. Asny draws you over to a pile of straw between strokes. She shows you where the workers go to rest. You can talk to the crew away from Viggo's lamp.
-      -> effects: people: [id: asny, bond: 6], next: straw
+      -> effects: people: [id: asny, bond: 6], flags: [ho_good_night_shift_barn_1], next: straw
     goes wrong: Your arms give out and the stick swings back against your knee. Viggo calls you over to the lamp and cuts a mark while you limp across the floor. He has taken part of your pay before you even agreed on a wage.
-      -> effects: hp: -2, next: lamp
-  * Count the cuts Viggo makes   (roll: stat: PER, dc: 12)
+      -> effects: hp: -2, flags: [ho_good_night_shift_barn_1], next: lamp
+  * Count the cuts Viggo makes   (roll: stat: PER, dc: 12, mark: 1, th: word)
     goes well: You watch the knife for a while. Viggo makes a cut when a man sneezes and another when Asny bends for a sheaf. He sees you watching and offers a seat. You can check the cuts against the names on his stick.
       -> effects: xp: 10, next: lamp
     goes wrong: A swinging stick clips your ankle while you watch the knife. Asny pulls you out of reach and sits you on a warm pile of straw. A snore comes from somewhere underneath. You have found where the tired workers hide.
       -> effects: hp: -1, next: straw
-  * Pull the fallen stick into the straw
+  * Pull the fallen stick into the straw   (mark: 1, th: home)
     then: You drag the stick clear of the busy floor. A hand reaches out of the straw and takes the far end from you. Asny follows with a finger to her lips. Someone is hiding under the straw close to the threshing floor.
       -> effects: xp: 5, next: straw
-  * Tell Viggo how Grim keeps count of chores   (req: flags: [grim_guest])
+  * Tell Viggo how Grim keeps count of chores   (req: flags: [grim_guest], mark: 0)
     then: You repeat the little farm keeper's list of chores as he spoke it over your boots. Viggo looks down at his own shoes. "Does he count the work done after dark?" He brings the lamp closer. Viggo offers to show you his whole tally.
       -> effects: flags: [grim_tally], next: lamp
 
 [step straw] 
 Asny lifts a mat of straw. A man sleeps beneath it with his arm tied close to his chest. "My stick slipped," she says. "If Viggo sees him like this he gets no pay at all."
-  * Check the arm for a break   (roll: stat: WIS, dc: 12)
+  * Check the arm for a break   (roll: stat: WIS, dc: 12, mark: 2, th: people)
     goes well: You feel along the bone while Asny holds the lamp low. The man can move his fingers and bend his elbow. You loosen the cloth until the colour comes back to his hand. He can take the lighter job of turning straw.
-      -> effects: people: [id: asny, bond: 12], moral: mercy: 2, flags: [night_shift_done]
+      -> effects: people: [id: asny, bond: 12], moral: mercy: 2, flags: [night_shift_done; ho_good_night_shift_straw_1]
     goes wrong: The man cries out when you lift the cloth. Asny takes his arm back and sends a boy to watch the door. She knows a woman who sets bones across the ridge. You can bring help before Viggo finds the injured man.
-      -> effects: people: [id: asny, bond: -4], quests_add: [Fetch help for the hurt worker], flags: [night_shift_done]
-  * Carry him to the warm kitchen   (roll: stat: STR, dc: 12)
+      -> effects: people: [id: asny, bond: -4], quests_add: [Fetch help for the hurt worker], flags: [night_shift_done; ho_good_night_shift_straw_1]
+  * Carry him to the warm kitchen   (roll: stat: STR, dc: 12, mark: 2, th: people)
     goes well: You get him over your shoulder under a bundle of straw. Asny opens the kitchen door and the cook clears a bench near the fire. Viggo sees only the bundle going out. The worker can sleep in warmth without another cut to his pay.
-      -> effects: hp: -1, people: [id: asny, bond: 10], flags: [night_shift_done]
+      -> effects: hp: -1, people: [id: asny, bond: 10], flags: [night_shift_done; ho_good_night_shift_straw_2]
     goes wrong: Your foot catches on a loose rope. The bundle falls apart at Viggo's feet. He crosses the man's name off the stick and points you back to the barley. You can earn the lost wage by finishing the man's share before dawn.
-      -> effects: hp: -3, quests_add: [Earn the injured man's wage], flags: [night_shift_done]
-  * Ask Asny to report the accident herself
+      -> effects: hp: -3, quests_add: [Earn the injured man's wage], flags: [night_shift_done; ho_good_night_shift_straw_2]
+  * Ask Asny to report the accident herself   (mark: 1, th: word)
     then: Asny walks into the light with her stick across her palms. The beat slows as she tells Viggo what happened. He takes her stick and sends her to the kitchen with the man. Asny loses her night's pay to keep his name on the tally.
       -> effects: moral: honor: 2, people: [id: asny, bond: -4], flags: [night_shift_done]
-  * Put silver in the man's sound hand
+  * Put silver in the man's sound hand   (mark: 2, th: people)
     then: The fingers close slowly round your silver. Asny counts it by touch in the dark and helps the man up through a gap in the straw. He walks out leaning on her shoulder. Your gift covers the wages he loses by leaving early.
-      -> effects: silver: -6, moral: mercy: 3, flags: [night_shift_done]
+      -> effects: silver: -6, moral: mercy: 3, flags: [night_shift_done; ho_good_night_shift_straw_4]
 
 [step lamp] 
 Viggo shows you a dark patch spreading across the roof. "Fine dry grain. Worth nothing by morning if that comes down." He offers you silver to keep watch while he gets a ladder.
-  * Find the source of the leak   (roll: stat: PER, dc: 12)
+  * Find the source of the leak   (roll: stat: PER, dc: 12, mark: 1, th: home)
     goes well: You follow a wet beam to the far wall. A strip of turf has slipped down under the snow. Viggo brings the ladder round to the low side of the barn. You know where to open the roof without disturbing the rest.
       -> effects: xp: 15, next: roof
     goes wrong: A lump of wet clay hits your cheek as you look up. The water runs along so many beams that the source stays hidden. Viggo plants the ladder against the wall outside. You have to search for the leak from above.
       -> effects: hp: -1, next: roof
-  * Make Viggo promise full pay for saving the grain   (roll: stat: CHA, dc: 15)
+  * Make Viggo promise full pay for saving the grain   (roll: stat: CHA, dc: 15, mark: 2, th: word)
     goes well: You ask the workers to stop beating long enough to hear the offer. In the sudden quiet Viggo can hear water hit the floor. He throws the tally into the fire. The crew gets full wages for moving the grain into the house.
-      -> effects: people: [id: asny, bond: 12], moral: honor: 3, flags: [night_shift_done]
+      -> effects: people: [id: asny, bond: 12], moral: honor: 3, flags: [night_shift_done; ho_good_night_shift_lamp_2]
     goes wrong: Viggo adds your name to the stick and cuts a deep mark beside it. "Fine speech. Costs you a share." He carries the ladder outside and leaves the door wide open. Your only paid work here now is to fix the roof.
-      -> effects: people: [id: viggo, bond: -6], next: roof
-  * Take his place and cut no marks
+      -> effects: people: [id: viggo, bond: -6], flags: [ho_good_night_shift_lamp_2], next: roof
+  * Take his place and cut no marks   (mark: 1, th: people)
     then: You turn the stick over and over in the lamplight. By the time Viggo comes back every worker has had a little sleep. He pays you for keeping the beat steady. Nobody loses another piece of silver while you keep watch.
       -> effects: silver: 5, people: [id: asny, bond: 10], flags: [night_shift_done]
-  * Cut a mark each time Viggo shuts his eyes
+  * Cut a mark each time Viggo shuts his eyes   (mark: 1, th: people)
     then: Viggo sits down to pull on his boots. His chin drops. Asny counts your cuts aloud to the beat until he wakes. He looks at the stick and pays out in silence. The workers win back as much as Viggo slept through.
       -> effects: renown: 3, people: [id: viggo, bond: -10], flags: [night_shift_done]
+  * Offer to watch for a share of the fines   (bad: 1, mark: -2, th: people)
+    then: Viggo hands you the knife. "A fine sharp eye is worth half of what it saves me." You take the seat by the lamp while he goes for the ladder. You are warm at last.
+      Asny closes her eyes for three strokes at a time. You count seven such rests before Viggo returns with the ladder. He gives you your share and sends Asny home. She holds out her hand for her pay. Viggo puts the seven little chips of wood in it.
+      -> effects: silver: 7, people: [id: asny, bond: -15; id: viggo, bond: 6], flags: [ho_bad_viggo_fines; night_shift_done], log: Viggo paid you out of the wages he took from Asny., qend: night_shift_done
 
 [step roof] 
 Outside, wet snow slides off the turf in sheets. Viggo holds the ladder. The ridge bends above the grain. You can reach the weak place from here if the wall holds.
-  * Push the loose turf back uphill   (roll: stat: STR, dc: 15)
+  * Push the loose turf back uphill   (roll: stat: STR, dc: 15, mark: 2, th: home)
     goes well: You work the turf uphill with the handle of a shovel. Viggo wedges boards under the edge until the water runs clear of the wall. Inside the barn the beat starts up again. Viggo pays you for keeping the barley dry.
-      -> effects: hp: -1, silver: 12, flags: [night_shift_done]
+      -> effects: hp: -1, silver: 12, flags: [night_shift_done; ho_good_night_shift_roof_1]
     goes wrong: The turf comes down with you under it. Viggo pulls you out by the boots as water pours into the barn. Asny has the barley in sacks by the time you stand up. You can save the grain by finding dry space nearby.
-      -> effects: hp: -4, quests_add: [Find dry floor space for Viggo], flags: [night_shift_done]
-  * Cut a channel through the snow   (roll: stat: DEX, dc: 12)
+      -> effects: hp: -4, quests_add: [Find dry floor space for Viggo], flags: [night_shift_done; ho_good_night_shift_roof_1]
+  * Cut a channel through the snow   (roll: stat: DEX, dc: 12, mark: 1, th: home)
     goes well: You cut a narrow path from the pool above the leak to the end of the roof. Water runs out over the empty pig yard. Viggo moves the ladder to dry ground. The roof stops leaking long enough for the crew to finish.
       -> effects: xp: 15, people: [id: viggo, bond: 8], flags: [night_shift_done]
     goes wrong: The shovel slips through the snow and sticks in the turf. You scrape your hands trying to pull it loose. Viggo knows a neighbour with a long hook for lifting wet turf. You can borrow the hook to clear the blocked channel.
       -> effects: hp: -2, quests_add: [Borrow a roof hook], flags: [night_shift_done]
-  * Order everyone out before the roof falls
+  * Order everyone out before the roof falls   (mark: 2, th: people)
     then: Asny hears your shout and drives the workers outside with their sticks. The ridge drops while Viggo is counting heads. A last worker staggers clear with his arm bound tight. The crew survives but most of the grain lies under wet earth.
-      -> effects: moral: courage: 3, people: [id: viggo, bond: -12], flags: [night_shift_done]
-  * Brace the wall with the ladder
+      -> effects: moral: courage: 3, people: [id: viggo, bond: -12], flags: [night_shift_done; ho_good_night_shift_roof_3]
+  * Brace the wall with the ladder   (mark: 2, th: home)
     then: You jam the foot of the ladder against a stone and lean the top hard into the wall. The wood creaks under the weight. Asny passes sacks out through the door until the floor lies bare. The crew gets the barley out before the wall gives way.
-      -> effects: xp: 10, people: [id: asny, bond: 6], flags: [night_shift_done]
+      -> effects: xp: 10, people: [id: asny, bond: 6], flags: [night_shift_done; ho_good_night_shift_roof_4]
 
 ======================================================================
 SCENE a_cut_of_the_road: A Cut of the Road
-adult: False, where: [road], season: [autumn], time: [day], needs: not_flags: [a_cut_of_the_road_done], min_age: 0, start: bar
+adult: False, where: [road], season: [autumn], time: [day], needs: not_flags: [a_cut_of_the_road_done], min_age: 0, start: bar, ends: good: Rolf stands at the bar with a group of porters when you arrive. They have brought their own weights, and the road owner has agreed to use them. "Any more charges?" the owner asks. "One," says Asbjorg. "By my mule's good teeth, somebody owes me a turnip." Rolf takes one from his pouch and bites it in half., okay: There are two sets of stones at the post now. The man at the bar uses one and the drivers use the other. You wait behind Asbjorg while they weigh a sack for the third time. "By my mule's strong back," she says, "we shall be here till the salt wears through the bag." A thin white heap grows between her boots., bad: The road owner sends a man to search every driver and take all the silver at the bar. You see him turn out Rolf's little box and shake the last scrap into his purse. Rolf goes down on his knees to look for a piece that rolled away. The man puts his boot over it. "Those are my orders," he says.
 People: id: rolf, name: Rolf, gender: man, age: 32, role: Road keeper. He repeats the words of his orders.; id: asbjorg, name: Asbjorg, gender: woman, age: 53, role: Cart driver. She swears by the health of her mule.
 
 [step bar] 
@@ -94,20 +98,20 @@ A pine trunk lies across the road between the salt sheds and the market. A man w
 Ahead of you a driver called Asbjorg has paid for her cart, her mule and the salt in the cart. Rolf points at the shadow under it.
 "Anything that goes across pays for the road," he says. "Those are my orders."
 Una looks up at the thick clouds coming over the hill. She asks you how long you think the shadow will last.
-  * Ask Rolf to repeat the orders word for word   (roll: stat: CHA, dc: 12)
+  * Ask Rolf to repeat the orders word for word   (roll: stat: CHA, dc: 12, mark: 1, th: word)
     goes well: Rolf finishes the turnip before he starts. The words cover carts and goods down to the last sack of salt. He has to stop there. He shows you a post beside the trunk. You can check his orders against the cuts on the post.
       -> effects: people: [id: rolf, bond: 6], next: post
     goes wrong: Rolf points his turnip at you and adds a charge for questions. Asbjorg pulls you onto the cart before he can name a price. She lifts a loose corner of the floor with her heel. Asbjorg has something private to show you.
       -> effects: people: [id: rolf, bond: -4], next: cart
-  * Look under Asbjorg's cart   (roll: stat: PER, dc: 12)
+  * Look under Asbjorg's cart   (roll: stat: PER, dc: 12, mark: 0)
     goes well: The shadow moves against the wind. A little leather bag swings from a hook under the boards. Asbjorg sees your head come up and calls you round to the back. You have found a load that Rolf has yet to see.
       -> effects: xp: 10, next: cart
     goes wrong: The mule steps back onto your foot. Rolf pulls you out by the belt and sits you beside a post covered in cuts. He offers you the last bite of his turnip. You have time to study the road charges while your foot recovers.
       -> effects: hp: -1, next: post
-  * Wait until the cloud covers the sun
+  * Wait until the cloud covers the sun   (mark: 0)
     then: The shadow fades. Asbjorg lifts the reins. Rolf stays where he is and asks for a fee for waiting. Asbjorg laughs so hard the mule turns round to look. Rolf sends you to the post to see what the law allows.
       -> effects: xp: 5, next: post
-  * Climb onto the cart with Asbjorg
+  * Climb onto the cart with Asbjorg   (mark: 0)
     then: Asbjorg shifts a sack to make room for you. "By my mule's good teeth, you weigh enough to earn a ride." The floor sinks under your feet and something below gives a little clink. Asbjorg asks you to help with a hidden load.
       -> effects: people: [id: asbjorg, bond: 5], next: cart
 
@@ -132,40 +136,40 @@ The post lists a charge for salt by weight. Rolf keeps a set of heavy stones bes
 
 [step cart] 
 Asbjorg lifts a board. The bag below holds silver arm rings with the mark of a local smith. "He pays me to get these past the bar. You can wear them across." Rolf starts towards the mule.
-  * Slip the rings onto your arms   (roll: stat: DEX, dc: 12)
+  * Slip the rings onto your arms   (roll: stat: DEX, dc: 12, mark: -1, th: word)
     goes well: The rings sit close under your sleeves. Rolf takes a small road fee from Asbjorg and waves you through on foot. Beyond the bar, at the first market stall, she counts each ring back into the bag. You earn a share of the smith's hidden payment.
-      -> effects: silver: 10, moral: honor: -2, flags: [salt_smuggler; a_cut_of_the_road_done]
+      -> effects: silver: 10, moral: honor: -2, flags: [salt_smuggler; a_cut_of_the_road_done; ho_bad_a_cut_of_the_road_cart_1]
     goes wrong: A ring catches on your cuff and falls at Rolf's feet. He takes the bag and charges you for hiding goods. Asbjorg gives you the smith's mark on a scrap of leather. You can send the smith to claim the seized rings.
-      -> effects: silver: -6, quests_add: [Ask the smith to claim his rings], flags: [a_cut_of_the_road_done]
-  * Persuade Asbjorg to pay for the rings   (roll: stat: CHA, dc: 15)
+      -> effects: silver: -6, quests_add: [Ask the smith to claim his rings], flags: [a_cut_of_the_road_done; ho_bad_a_cut_of_the_road_cart_1]
+  * Persuade Asbjorg to pay for the rings   (roll: stat: CHA, dc: 15, mark: 2, th: word)
     goes well: You ask what her mule will eat if Rolf takes the whole cart. Asbjorg scratches the animal between the ears. "By his fine fat belly, good hay costs less than pride." She declares the silver. The rings cross the bar with the fee paid.
-      -> effects: people: [id: asbjorg, bond: 6], moral: honor: 2, flags: [a_cut_of_the_road_done]
+      -> effects: people: [id: asbjorg, bond: 6], moral: honor: 2, flags: [a_cut_of_the_road_done; ho_good_a_cut_of_the_road_cart_2]
     goes wrong: Asbjorg pushes the board down and calls you a thief at the top of her voice. Rolf orders you off the cart while he searches it. Asbjorg still owes the smith his rings. You can reach his forge before she tells him her story.
-      -> effects: people: [id: asbjorg, bond: -8], quests_add: [Warn the smith about Asbjorg], flags: [a_cut_of_the_road_done]
-  * Tell Rolf where the bag hangs
+      -> effects: people: [id: asbjorg, bond: -8], quests_add: [Warn the smith about Asbjorg], flags: [a_cut_of_the_road_done; ho_good_a_cut_of_the_road_cart_2]
+  * Tell Rolf where the bag hangs   (mark: 1, th: word)
     then: Rolf kneels by the wheel and brings the bag out on the end of his stick. Asbjorg gives you a long account of what her mule thinks of you. Rolf pays you a small reward. Asbjorg loses the rings for hiding them.
       -> effects: people: [id: rolf, bond: 12; id: asbjorg, bond: -12], silver: 4, flags: [a_cut_of_the_road_done]
-  * Take a ring as your own fee
+  * Take a ring as your own fee   (mark: -2, th: word)
     then: You close your hand round a heavy ring and step down from the cart. Asbjorg watches you put it away. She says the smith knows every piece he makes by touch. You have stolen silver that the local smith can identify.
-      -> effects: gear_add: [Marked silver ring], moral: honor: -4, people: [id: asbjorg, bond: -10], flags: [a_cut_of_the_road_done]
+      -> effects: gear_add: [Marked silver ring], moral: honor: -4, people: [id: asbjorg, bond: -10], flags: [a_cut_of_the_road_done; ho_bad_a_cut_of_the_road_cart_4]
 
 [step price] 
 Rolf spreads his savings on the leather lid. He is close to the price of his freedom. Down the road you see porters coming back from market with empty baskets. Rolf starts gathering the silver.
-  * Ask the porters to stand witness to a purchase   (roll: stat: CHA, dc: 15)
+  * Ask the porters to stand witness to a purchase   (roll: stat: CHA, dc: 15, mark: 2, th: people)
     goes well: The porters follow you up to the road owner's farm. You add the missing silver and have the price counted in front of them. The owner unlocks the collar and holds out a hand for it. Rolf walks back down the road a free man.
-      -> effects: silver: -12, people: [id: rolf, bond: 15], flags: [rolf_free; a_cut_of_the_road_done]
+      -> effects: silver: -12, people: [id: rolf, bond: 15], flags: [rolf_free; a_cut_of_the_road_done; ho_good_a_cut_of_the_road_price_1]
     goes wrong: The porters take payment for the walk but refuse to speak against the road owner. Rolf shuts the box before anyone can count his money. He asks for someone who knows the law. You can bring a lawspeaker to witness the sale.
-      -> effects: silver: -3, quests_add: [Bring a lawspeaker to Rolf's sale], flags: [a_cut_of_the_road_done]
-  * Recall the local price for a broken contract   (roll: stat: HIS, dc: 12)
+      -> effects: silver: -3, quests_add: [Bring a lawspeaker to Rolf's sale], flags: [a_cut_of_the_road_done; ho_good_a_cut_of_the_road_price_1]
+  * Recall the local price for a broken contract   (roll: stat: HIS, dc: 12, mark: 2, th: word)
     goes well: You tell Rolf what his owner must pay if he accepts the price and keeps the collar locked. Rolf calls the porters over to hear the terms before he hands over any silver. He now has witnesses to the bargain for his freedom.
-      -> effects: people: [id: rolf, bond: 12], moral: honor: 2, flags: [a_cut_of_the_road_done]
+      -> effects: people: [id: rolf, bond: 12], moral: honor: 2, flags: [a_cut_of_the_road_done; ho_good_a_cut_of_the_road_price_2]
     goes wrong: A porter asks whether you have heard the owner's promise yourself. The others shake their heads and walk away. Rolf puts the silver back under the lid and tells you where his owner lives. You can still learn the terms from the owner.
-      -> effects: renown: -2, quests_add: [Learn the terms of Rolf's bargain], flags: [a_cut_of_the_road_done]
-  * Return the extra fees to the porters
+      -> effects: renown: -2, quests_add: [Learn the terms of Rolf's bargain], flags: [a_cut_of_the_road_done; ho_good_a_cut_of_the_road_price_2]
+  * Return the extra fees to the porters   (mark: 1, th: word)
     then: You call out the salt charge. The porters weigh a sack with the weights they use at the market, and it is a good deal lighter than Rolf's stones say. They take their missing silver from the lid while Rolf holds the empty box. When the road clears he starts counting again. The porters get their money back from Rolf's savings.
       -> effects: people: [id: rolf, bond: -15], renown: 3, flags: [a_cut_of_the_road_done]
-  * Help Rolf bury the box
+  * Help Rolf bury the box   (mark: -1, th: word)
     then: You dig under the old post while Rolf watches the bend. He sets the box on dry bark and smooths the dirt with the heel of his hand. The porters pass without stopping. You and Rolf know where his savings lie hidden.
-      -> effects: people: [id: rolf, bond: 10], flags: [hidden_road_silver; a_cut_of_the_road_done]
+      -> effects: people: [id: rolf, bond: 10], flags: [hidden_road_silver; a_cut_of_the_road_done; ho_bad_a_cut_of_the_road_price_4]
 
 === END OF FILE everyday-4.txt

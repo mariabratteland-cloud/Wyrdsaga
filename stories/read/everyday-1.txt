@@ -1,8 +1,8 @@
-WYRDSAGA: STORIES. Everyday life, file 1 of 5
+WYRDSAGA: STORIES. Everyday life, file 1 of 6
 
 ======================================================================
 SCENE goose_in_court: A Goose in Court
-adult: False, where: [farm], season: [spring], time: [day], needs: not_flags: [goose_in_court_done], min_age: 0, start: yard
+adult: False, where: [farm], season: [spring], time: [day], needs: not_flags: [goose_in_court_done], min_age: 0, start: yard, ends: good: At harvest Geirstein takes you down to the ditch. Arnbjorg has turned the flock loose on the stubble behind the men cutting barley. The birds pick up every fallen grain and leave a fine clean field. "Who pays whom?" Geirstein asks. Arnbjorg slips a warm egg into his hand. "That depends, dear. Do you want another one?", okay: Arnbjorg and Geirstein have agreed to share the cost of a fence. When you come to help, each has left room in the middle for a gate and counted on the other to make it. You finish both halves before Geirstein looks up. "What about the gate?" he asks. Six geese walk through the gap in single file., bad: Arnbjorg has sold all her laying birds. You find her pulling weeds in Geirstein's field for a pot of barley a day. When the wild geese fly over, she straightens up and calls to them. One breaks away and circles low enough to hear her. "Keep going, dear," she says. She bends to the weeds again.
 People: id: arnbjorg, name: Arnbjorg, gender: woman, age: 51, role: Goose keeper. She calls every bird dear.; id: geirstein, name: Geirstein, gender: man, age: 34, role: Sower. He speaks in short questions.
 
 [step yard] 
@@ -10,58 +10,58 @@ A white goose stands on a low stool in the farmyard. A leather strap runs from i
 "Evidence," says Geirstein. "Will you stay to see it?"
 Runa comes out of the goose shed with straw in her hair. She tells you Geirstein has caught her best bird in his barley field. He wants a sack of seed in payment. Arnbjorg says the bird eats nothing but grass.
 The goose looks down at the bowl. Geirstein moves it a little to the left.
-  * Study the dirt on its feet   (roll: stat: PER, dc: 12)
+  * Study the dirt on its feet   (roll: stat: PER, dc: 12, mark: 1, th: word)
     goes well: Black mud fills the gaps between the toes. You see the same mud along a ditch behind the shed. Geirstein hands the strap to Arnbjorg and takes you down to the ditch. You can follow the tracks into his field.
       -> effects: xp: 10, next: field
     goes wrong: The goose gets a good hold on your ear. Arnbjorg slips the strap off Geirstein's wrist while he tries to free you. She leads you inside with the bird still hanging on. You have a chance to see what she feeds her flock.
       -> effects: hp: -1, next: shed
-  * Get Arnbjorg to show you her stores   (roll: stat: CHA, dc: 12)
+  * Get Arnbjorg to show you her stores   (roll: stat: CHA, dc: 12, mark: 1, th: word)
     goes well: Arnbjorg opens the shed with a small bow. "Mind the dear ones. They like a soft ankle." She sets a basket on the floor and lifts the lid for you. You can see what she has left to feed the birds.
       -> effects: people: [id: arnbjorg, bond: 5], next: shed
     goes wrong: Arnbjorg slams the shed door so hard that a rake falls off the wall. Geirstein puts the bowl on the stool and waves you over to the ditch. You have to judge his loss from the state of the field.
       -> effects: people: [id: arnbjorg, bond: -4], next: field
-  * Wait for the bird to fill the bowl
+  * Wait for the bird to fill the bowl   (mark: 0)
     then: The goose takes its time. Geirstein changes hands. At last a wet lump lands in the bowl. Arnbjorg bends over it, then straightens up and wipes her nose. There are whole grains of barley in the mess. Arnbjorg drops her claim about the grass.
       -> effects: xp: 5, next: price
-  * Pay for the bird's release
+  * Pay for the bird's release   (mark: 1, th: people)
     then: Geirstein bites the silver and slips the strap off. "For today," he says. Arnbjorg carries the goose home under her arm and holds the door for you with a bare foot. The bird is free until it enters the field again.
       -> effects: silver: -3, next: shed
 
 [step field] 
 A strip of barley lies bare beside the ditch. Beyond it Geirstein has spread loose grain all the way back to the goose shed. "How else do you catch a thief?" he asks.
-  * Measure the bare strip against his seed bag   (roll: stat: INT, dc: 12)
+  * Measure the bare strip against his seed bag   (roll: stat: INT, dc: 12, mark: 2, th: word)
     goes well: You use the bottom of the bag to mark out the patch. Geirstein watches you fold the empty cloth until it fits the loss. He rubs his chin. "That little?" He agrees to ask Arnbjorg for a handful of seed.
-      -> effects: xp: 15, flags: [gc_little], next: price
+      -> effects: xp: 15, flags: [gc_little; ho_good_goose_in_court_field_1], next: price
     goes wrong: Geirstein walks ahead of you and kicks loose earth over the edge of the patch. By the time you spread the sack he can claim half the ditch. You have lost the chance to prove how little the bird ate.
-      -> effects: people: [id: geirstein, bond: -5], next: price
-  * Dig a steep bank to keep birds out   (roll: stat: STR, dc: 12)
+      -> effects: people: [id: geirstein, bond: -5], flags: [ho_good_goose_in_court_field_1], next: price
+  * Dig a steep bank to keep birds out   (roll: stat: STR, dc: 12, mark: 2, th: home)
     goes well: Geirstein lends you a spade and works beside you until the ditch runs deep. The goose comes out to watch. It tries the bank, slides backwards and goes home talking to itself. Geirstein accepts the new ditch as payment in full.
-      -> effects: hp: -1, flags: [field_bank; goose_in_court_done]
+      -> effects: hp: -1, flags: [field_bank; goose_in_court_done; ho_good_goose_in_court_field_2]
     goes wrong: Your spade cuts through the soft side of the ditch. Water spills over the fresh seed before Geirstein can stop it with his coat. He marches you back to the yard. He wants you to pay for the wet grain too.
-      -> effects: hp: -2, next: price
-  * Tell Arnbjorg about the bait
+      -> effects: hp: -2, flags: [ho_good_goose_in_court_field_2], next: price
+  * Tell Arnbjorg about the bait   (mark: 1, th: word)
     then: Arnbjorg comes down with a broom. She sweeps the loose grain into her skirt while Geirstein asks who gave her leave. "The dear one who laid it out for us," she says. The neighbours hear how Geirstein drew the bird into his field.
       -> effects: people: [id: arnbjorg, bond: 10; id: geirstein, bond: -8], flags: [goose_in_court_done]
-  * Leave Geirstein to guard his own seed
+  * Leave Geirstein to guard his own seed   (mark: 0)
     then: Geirstein sits down on an upturned bucket with a stick across his knees. The goose watches from the other bank. By the time you reach the road Geirstein is asleep. The bird has a clear path to the grain again.
       -> effects: people: [id: geirstein, bond: -3], flags: [goose_in_court_done]
 
 [step shed] 
 The basket holds dry leaves. Behind it a goose sits on a warm pile of eggs. "I can sell the eggs or hatch them," Arnbjorg says. "The dear things won't do both."
-  * Find buyers for the eggs among the neighbours   (roll: stat: CHA, dc: 12)
+  * Find buyers for the eggs among the neighbours   (roll: stat: CHA, dc: 12, mark: 2, th: people)
     goes well: You let the neighbours hold the warm eggs before you name a price. Arnbjorg sells enough to buy feed and keeps the rest under the bird. She saves a place for your basket by the door. You can trade eggs with Arnbjorg now.
-      -> effects: people: [id: arnbjorg, bond: 12], flags: [egg_trade; goose_in_court_done]
+      -> effects: people: [id: arnbjorg, bond: 12], flags: [egg_trade; goose_in_court_done; ho_good_goose_in_court_shed_1]
     goes wrong: The neighbours remember what happened to their cabbage beds last spring. Doors close along the lane. Arnbjorg puts the eggs in a basket lined with wool and ties it shut. She gives you the eggs to sell at the next market.
-      -> effects: renown: -2, quests_add: [Take Arnbjorg's eggs to market], flags: [goose_in_court_done]
-  * Move the sitting bird to look for older eggs   (roll: stat: DEX, dc: 12)
+      -> effects: renown: -2, quests_add: [Take Arnbjorg's eggs to market], flags: [goose_in_court_done; ho_good_goose_in_court_shed_1]
+  * Move the sitting bird to look for older eggs   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You slide a folded cloth under the bird and lift gently. A cool layer of eggs lies below the warm ones. Arnbjorg tests them in water and gives you the fresh ones from below. The bird keeps all the eggs it can hatch.
       -> effects: gear_add: [Goose eggs], people: [id: arnbjorg, bond: 6], flags: [goose_in_court_done]
     goes wrong: The goose strikes your nose with a wing. A rotten egg breaks under your thumb. Arnbjorg takes payment for the ruined bedding and points to a hay barn up the lane. She will let you back in with a load of clean straw.
       -> effects: hp: -1, silver: -2, quests_add: [Bring Arnbjorg clean straw], flags: [goose_in_court_done]
-  * Buy her a sack of feed
+  * Buy her a sack of feed   (mark: 2, th: people)
     then: The grain seller carries the sack inside himself. Arnbjorg loosens the cord and whistles. The noise that follows shakes dry leaves out of the roof. Even the bird on the eggs takes a mouthful. Arnbjorg has enough feed to last until fresh grass grows.
-      -> effects: silver: -9, people: [id: arnbjorg, bond: 15], flags: [goose_in_court_done]
-  * Help her sell the white goose
+      -> effects: silver: -9, people: [id: arnbjorg, bond: 15], flags: [goose_in_court_done; ho_good_goose_in_court_shed_3]
+  * Help her sell the white goose   (mark: 0)
     then: A passing cook offers good silver for a bird that size. Arnbjorg calls the goose dear as she hands it over. The cook says it certainly is. You get a share of the sale. Arnbjorg can feed the rest of her birds.
       -> effects: silver: 4, people: [id: arnbjorg, bond: -3], flags: [goose_in_court_done]
 
@@ -69,26 +69,26 @@ The basket holds dry leaves. Behind it a goose sits on a warm pile of eggs. "I c
 Geirstein holds out his empty seed bag. Arnbjorg has brought a small pot of barley and a much larger pot of goose fat. "Name a fair price," she says.
 (extra)
   1: flag: gc_little, text: "A handful," says Geirstein quickly, because he has remembered what the two of you measured out in the field. "But a big handful."
-  * Persuade Geirstein to take fat instead   (roll: stat: CHA, dc: 12)
+  * Persuade Geirstein to take fat instead   (roll: stat: CHA, dc: 12, mark: 1, th: people)
     goes well: You ask Geirstein how long it has been since he had hot bread fried in goose fat. He takes the lid off the big pot and smells it. His stomach settles the matter for him. Arnbjorg keeps her barley and Geirstein takes the fat.
       -> effects: people: [id: geirstein, bond: 10; id: arnbjorg, bond: 6], flags: [goose_in_court_done]
     goes wrong: Geirstein pushes the pot back. "Will it grow?" Arnbjorg has no more grain to offer. You put down silver to cover the missing seed and take the pot away. You can recover your money by selling the fat at market.
       -> effects: silver: -3, quests_add: [Find a buyer for goose fat], flags: [goose_in_court_done]
-  * Recall the local custom for stray birds   (roll: stat: HIS, dc: 12)
+  * Recall the local custom for stray birds   (roll: stat: HIS, dc: 12, mark: 1, th: word)
     goes well: You ask who saw the bird cross the boundary. Geirstein names the goose. Arnbjorg asks if the witness can speak for itself. A long hiss comes from the stool. Under the custom of this valley Geirstein gets only the grain he can show.
       -> effects: moral: honor: 2, flags: [goose_witness; goose_in_court_done]
     goes wrong: You quote the rule for wandering cattle. Geirstein asks where the horns are. Even Arnbjorg turns away to laugh into her sleeve. Neither will take your word for the price now. Both agree to bring the quarrel before the next assembly.
       -> effects: renown: -2, quests_add: [Ask the assembly about stray geese], flags: [goose_in_court_done]
-  * Divide the barley between them
+  * Divide the barley between them   (mark: 1, th: people)
     then: You pour until the little pot stands half empty. Geirstein shakes the bag beside his ear. Arnbjorg shakes the pot beside hers. The goose comes running at the sound and both pull their hands away. Each keeps a share of the grain.
       -> effects: moral: mercy: 1, flags: [goose_in_court_done]
-  * Give Geirstein both pots
+  * Give Geirstein both pots   (mark: -2, th: people)
     then: Geirstein ties the pots together and slings them over his shoulder. Arnbjorg picks up the empty bowl by the stool. "For your trouble, dear." She turns it upside down over your boots. Geirstein gets more than he lost and Arnbjorg has no feed left.
-      -> effects: people: [id: geirstein, bond: 12; id: arnbjorg, bond: -15], flags: [goose_in_court_done]
+      -> effects: people: [id: geirstein, bond: 12; id: arnbjorg, bond: -15], flags: [goose_in_court_done; ho_bad_goose_in_court_price_4]
 
 ======================================================================
 SCENE the_dry_seat: The Dry Seat
-adult: False, where: [river], season: [spring], time: [day], needs: not_flags: [the_dry_seat_done; floki_drowned], min_age: 0, start: landing
+adult: False, where: [river], season: [spring], time: [day], needs: not_flags: [the_dry_seat_done; floki_drowned], min_age: 0, start: landing, ends: good: By the time Kjar can walk without a stick, the passengers have put him in charge of the landing. He fits a rail along the steps and lets Brynja try it with both arms full of cloth. Floki holds out a hand. "What do I get for the use of my steps?" Kjar gives him a hammer. "Start at the bottom.", okay: Floki still charges extra for a dry seat. Brynja has made a thick wool cover that fits over a roll of cloth and ties under the chin of anyone willing to carry it. You try it on at the landing. "Can you see the boat?" she asks softly. You take one step and find it with your knee., bad: By autumn the people upriver will take neither a promise nor a piece of marked wood in payment. You come upon Kjar sitting by the landing with his tools spread out on the steps. He has offered the lot for a crossing. On the far bank a man starts taking down the roof Kjar came to mend.
 People: id: floki, name: Floki, gender: man, age: 25, role: Ferryman. He puts a price on every kindness.; id: brynja, name: Brynja, gender: woman, age: 44, role: Weaver. She speaks softly and waits for an answer.; id: kjar, name: Kjar, gender: man, age: 66, role: Carpenter. He gives orders with a nod.
 
 [step landing] 
@@ -96,97 +96,97 @@ The river has risen over the lower steps of the landing. You stand beside Floki 
 "Dry seat costs extra," he says.
 Brynja shows you a little piece of wood with a seat cut into it. She has paid to keep a roll of fine cloth above the water. An old carpenter called Kjar shows you a piece just like hers. His leg is bound between strips of wood.
 There is a dry seat in the boat. Floki sets the cooking pot on it and goes ashore to look for another pot.
-  * Make Floki empty his purse   (roll: stat: CHA, dc: 12)
+  * Make Floki empty his purse   (roll: stat: CHA, dc: 12, mark: 1, th: word)
     goes well: Floki turns out a purse full of little wooden seats. "Good for any crossing," he says. Kjar reaches for his stick. You get Floki behind the landing before the stick comes down. You have proof that he sells more seats than he has.
       -> effects: people: [id: floki, bond: -4], next: bank
     goes wrong: Floki insists on payment before he will even open the purse. He takes your silver and slips aboard without showing you a thing. Kjar follows on his good leg and drops onto the seat. You must settle the quarrel on the ferry.
       -> effects: silver: -2, next: deck
-  * Lift Kjar aboard   (roll: stat: STR, dc: 12)
+  * Lift Kjar aboard   (roll: stat: STR, dc: 12, mark: 2, th: people)
     goes well: Kjar hooks his arms round your neck. He weighs very little under his heavy coat. You lower him onto the seat and he points at a loose board near your heel. Kjar can reach the tools stored under the seat now.
-      -> effects: people: [id: kjar, bond: 8], next: deck
+      -> effects: people: [id: kjar, bond: 8], flags: [ho_good_the_dry_seat_landing_2], next: deck
     goes wrong: Kjar's good foot slips. You hit the step hard with his full weight on your back. Floki hauls you both onto the grass and ties the ferry short. Kjar refuses to board until Floki finds a safer way to carry him.
-      -> effects: hp: -2, next: bank
-  * Go upstream with Brynja
+      -> effects: hp: -2, flags: [ho_good_the_dry_seat_landing_2], next: bank
+  * Go upstream with Brynja   (mark: 1, th: people)
     then: Brynja tucks the roll under her arm and takes a narrow track past the willows. She says the cloth must reach a grieving family before sunset. A line of stones breaks the brown water ahead. You have found the old crossing.
       -> effects: people: [id: brynja, bond: 4], next: ford
-  * Call in the favour Floki owes for his ferry   (req: flags: [ferry_saved])
+  * Call in the favour Floki owes for his ferry   (req: flags: [ferry_saved], mark: 1, th: people)
     then: Floki looks at the alder that held his ferry when the river horse took the rope. "Still growing," he says. He puts Kjar on the seat and gives you the key to his tool chest. You have free use of the boat and its tools.
       -> effects: people: [id: floki, bond: 10], next: deck
 
 [step bank] 
 Behind the landing Floki keeps a small boat upside down on the grass. Fresh pitch covers a long crack. "My good boat," he says. "Good as long as it stays that way up."
-  * Test the repair with river water   (roll: stat: PER, dc: 12)
+  * Test the repair with river water   (roll: stat: PER, dc: 12, mark: 0)
     goes well: You pour water along the crack and crawl under the boat. A dark line spreads above your nose but nothing drips. Floki brings a pair of short oars from the reeds. The small boat can carry a light load across the river.
       -> effects: xp: 15, next: boat
     goes wrong: You press a palm against the pitch. A splinter drives deep into your skin and the board bends under your hand. Brynja wraps your palm in clean thread and leads you upstream. The spare boat is too weak to carry anyone.
       -> effects: hp: -1, next: ford
-  * Get Floki to return the fares   (roll: stat: CHA, dc: 15)
+  * Get Floki to return the fares   (roll: stat: CHA, dc: 15, mark: 2, th: word)
     goes well: You ask Floki to explain his wooden seats to the crowd gathering on the steps. He returns the silver before you can count the little pieces aloud. Kjar hires a cart and Brynja goes with him. Both have a paid ride to the bridge.
-      -> effects: people: [id: floki, bond: -8], moral: honor: 3, flags: [the_dry_seat_done]
+      -> effects: people: [id: floki, bond: -8], moral: honor: 3, flags: [the_dry_seat_done; ho_good_the_dry_seat_bank_2]
     goes wrong: Floki demands another fare for the delay. He keeps the silver and makes you help him turn the little boat over. "Take it or swim," he says. You have paid for a second boat and must judge the load yourself.
-      -> effects: silver: -4, next: boat
-  * Break the false seats in front of the crowd
+      -> effects: silver: -4, flags: [ho_good_the_dry_seat_bank_2], next: boat
+  * Break the false seats in front of the crowd   (mark: 1, th: word)
     then: The pieces snap easily between your fingers. People come down the steps asking Floki for their silver back. He sits in the wet bottom of his ferry with both hands over his purse. Nobody will buy a dry seat from him today.
       -> effects: renown: 3, people: [id: floki, bond: -15], flags: [the_dry_seat_done]
-  * Buy the boat for scrap
+  * Buy the boat for scrap   (mark: 0)
     then: Floki helps you pull the boards apart on the bank. Under the pitch the wood is pale and sound at the ends. Kjar offers to cut it for you when his leg heals. You own enough good wood for a new chest.
       -> effects: silver: -7, gear_add: [Pitch and boat planks], flags: [the_dry_seat_done]
 
 [step deck] 
 Kjar opens the tool chest. A short saw lies on a pile of wooden pegs. "Bench across the sides," he says. Brynja holds the cloth high as water creeps over the floor.
-  * Fit a new bench before the current turns   (roll: stat: DEX, dc: 12)
+  * Fit a new bench before the current turns   (roll: stat: DEX, dc: 12, mark: 2, th: home)
     goes well: Kjar taps your wrist each time the saw starts to wander. The bench drops into place with a soft knock. Brynja sits beside him with the cloth across their knees. The ferry reaches the far bank with both passengers dry.
-      -> effects: people: [id: kjar, bond: 12], flags: [ferry_bench; the_dry_seat_done]
+      -> effects: people: [id: kjar, bond: 12], flags: [ferry_bench; the_dry_seat_done; ho_good_the_dry_seat_deck_1]
     goes wrong: The saw catches on a knot and jumps against your knuckles. The thin blade breaks. Kjar gets the cloth across on his shoulders while you bail with the pot. You owe Kjar a saw and he tells you where to find a smith.
-      -> effects: hp: -2, quests_add: [Replace Kjar's saw], flags: [the_dry_seat_done]
-  * Hold the cloth overhead through the crossing   (roll: stat: CON, dc: 12)
+      -> effects: hp: -2, quests_add: [Replace Kjar's saw], flags: [the_dry_seat_done; ho_good_the_dry_seat_deck_1]
+  * Hold the cloth overhead through the crossing   (roll: stat: CON, dc: 12, mark: 2, th: people)
     goes well: The wind gets under the roll near the middle of the river. Brynja catches the loose end in her teeth and you hold the rest clear until the keel touches gravel. She cuts you a strip in thanks. The burial cloth arrives dry.
-      -> effects: people: [id: brynja, bond: 12], gear_add: [Strip of fine wool], flags: [the_dry_seat_done]
+      -> effects: people: [id: brynja, bond: 12], gear_add: [Strip of fine wool], flags: [the_dry_seat_done; ho_good_the_dry_seat_deck_2]
     goes wrong: Your arms give way near the far bank. The bottom of the roll dips into muddy water. Brynja unrolls it on the stones and shows you a hearth smoking up the hill. You can still dry the cloth before the burial.
-      -> effects: hp: -2, people: [id: brynja, bond: -6], quests_add: [Dry the cloth at the smithy], flags: [the_dry_seat_done]
-  * Give the seat to the cloth
+      -> effects: hp: -2, people: [id: brynja, bond: -6], quests_add: [Dry the cloth at the smithy], flags: [the_dry_seat_done; ho_good_the_dry_seat_deck_2]
+  * Give the seat to the cloth   (mark: -1, th: people)
     then: Kjar moves down without a word. By the far bank the wood round his leg has swollen tight. He hands you the saw and points to the strips. You cut them away on the landing. Kjar needs fresh support before he can walk.
-      -> effects: people: [id: kjar, bond: -12; id: brynja, bond: 8], flags: [the_dry_seat_done]
-  * Empty the tool chest and turn it into a seat
+      -> effects: people: [id: kjar, bond: -12; id: brynja, bond: 8], flags: [the_dry_seat_done; ho_bad_the_dry_seat_deck_3]
+  * Empty the tool chest and turn it into a seat   (mark: 1, th: people)
     then: You tip the tools into the cooking pot and turn the chest over. Brynja settles on it with the roll across her lap. Floki spends the crossing picking wet nails out of his lunch. Both fares get the seats they paid for.
       -> effects: people: [id: floki, bond: -6; id: kjar, bond: 6], flags: [the_dry_seat_done]
 
 [step ford] 
 At the ford Brynja opens the roll. A brown mark runs along the inside. "I spilled broth on it," she says quietly. "If the river takes it, the family will pay for another."
-  * Talk her into showing the stain   (roll: stat: WIS, dc: 12)
+  * Talk her into showing the stain   (roll: stat: WIS, dc: 12, mark: 2, th: word)
     goes well: You ask Brynja which side will lie against the dead. She folds the mark inside and walks with you to the bridge. At the house she opens the cloth herself. The family accepts the stained cloth for a little less silver.
-      -> effects: people: [id: brynja, bond: 10], moral: honor: 2, flags: [the_dry_seat_done]
+      -> effects: people: [id: brynja, bond: 10], moral: honor: 2, flags: [the_dry_seat_done; ho_good_the_dry_seat_ford_1]
     goes wrong: Brynja rolls the cloth tight. "You can tell them if you like." She heads for the stones before you can reach her. A path runs straight from here to the bridge. You can reach the family before Brynja makes her claim.
-      -> effects: people: [id: brynja, bond: -5], quests_add: [Warn the family at the bridge], flags: [the_dry_seat_done]
-  * Wash the mark in the shallows   (roll: stat: DEX, dc: 15)
+      -> effects: people: [id: brynja, bond: -5], quests_add: [Warn the family at the bridge], flags: [the_dry_seat_done; ho_good_the_dry_seat_ford_1]
+  * Wash the mark in the shallows   (roll: stat: DEX, dc: 15, mark: 1, th: people)
     goes well: You work fine sand through the greasy wool while Brynja holds the clean folds clear. The brown patch fades. She spreads the wet end over a warm stone and guards it from passing boots. The cloth dries in time for the burial.
       -> effects: people: [id: brynja, bond: 12], xp: 15, flags: [the_dry_seat_done]
     goes wrong: A sharp shell cuts the wet edge open. Brynja takes silver from you for the damage and folds the cut under her thumb. She knows how to hide it with a coloured band. You can help her finish the cloth by finding blue wool.
       -> effects: silver: -5, quests_add: [Find blue wool for a border], flags: [the_dry_seat_done]
-  * Let her throw it in
+  * Let her throw it in   (mark: -2, th: word)
     then: Brynja waits for a cart to pass on the high road. Then she cries out and lets the roll go. The driver sees the whole loss from above. Brynja has a witness who will swear the river took the cloth by accident.
-      -> effects: people: [id: brynja, bond: 6], moral: honor: -3, flags: [the_dry_seat_done]
-  * Buy the stained roll yourself
+      -> effects: people: [id: brynja, bond: 6], moral: honor: -3, flags: [the_dry_seat_done; ho_bad_the_dry_seat_ford_3]
+  * Buy the stained roll yourself   (mark: 1, th: people)
     then: Brynja counts your silver on a flat stone. "May it keep well," she says after a long pause. She goes home to fetch a shorter piece for the family. You have a length of fine wool with a mark at the edge.
       -> effects: silver: -15, gear_add: [Fine burial cloth], flags: [the_dry_seat_done]
 
 [step boat] 
 Floki pushes the little boat into quiet water. He points at a dry ledge under the bow. A bundle of stolen ferry ropes lies there with the marks of other landings still on them.
-  * Read the marks on the ropes   (roll: stat: HIS, dc: 12)
+  * Read the marks on the ropes   (roll: stat: HIS, dc: 12, mark: 1, th: word)
     goes well: You name the farms that share the upstream landing. Floki goes pale when you name the last farm. Its owner is standing on the steps behind him. By the time the little boat leaves, the ropes are back in their owners' hands.
       -> effects: renown: 4, flags: [rope_witness; the_dry_seat_done]
     goes wrong: You give the wrong farm name and a woman on the steps calls you a liar. Floki pushes away laughing. You press the end of a marked rope into a piece of soft clay. You can take the marks upstream to learn who owns them.
       -> effects: renown: -3, quests_add: [Trace the rope marks upstream], flags: [the_dry_seat_done]
-  * Row the ropes to the next landing   (roll: stat: STR, dc: 15)
+  * Row the ropes to the next landing   (roll: stat: STR, dc: 15, mark: 2, th: home)
     goes well: You keep the bow into the flood until the bend shelters you. Men on the next landing recognise their ropes and pull you in. Their own ferry has lain tied up for days. They can carry passengers across the river again.
-      -> effects: hp: -1, renown: 5, flags: [the_dry_seat_done]
+      -> effects: hp: -1, renown: 5, flags: [the_dry_seat_done; ho_good_the_dry_seat_boat_2]
     goes wrong: The current turns the boat sideways. You catch a branch and pull yourself ashore as the boat fills. A coil of rope sticks out above a bed of reeds downstream. You can still get the ropes back when the water falls.
-      -> effects: hp: -3, quests_add: [Recover the ropes from the reeds], flags: [the_dry_seat_done]
-  * Take payment for silence
+      -> effects: hp: -3, quests_add: [Recover the ropes from the reeds], flags: [the_dry_seat_done; ho_good_the_dry_seat_boat_2]
+  * Take payment for silence   (mark: -2, th: word)
     then: Floki slips silver into your wet hand. He takes the ropes ashore under his coat and lends the boat to Brynja for the crossing. She sits up front with her roll. Floki keeps the stolen ropes and you keep his secret.
-      -> effects: silver: 12, moral: honor: -3, people: [id: floki, bond: 8], flags: [the_dry_seat_done]
-  * Cut the ropes into short lines for the passengers
+      -> effects: silver: 12, moral: honor: -3, people: [id: floki, bond: 8], flags: [the_dry_seat_done; ho_bad_the_dry_seat_boat_3]
+  * Cut the ropes into short lines for the passengers   (mark: -1, th: home)
     then: You pass out lengths of good hemp along the landing. Kjar ties a carrying loop round his shoulders. Brynja binds her roll against the spray. Floki stares at the little heap of cut ends. He has lost his chance to sell the ropes.
-      -> effects: people: [id: floki, bond: -10], gear_add: [Short hemp line], flags: [the_dry_seat_done]
+      -> effects: people: [id: floki, bond: -10], gear_add: [Short hemp line], flags: [the_dry_seat_done; ho_bad_the_dry_seat_boat_4]
 
 === END OF FILE everyday-1.txt

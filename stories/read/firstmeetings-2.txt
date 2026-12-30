@@ -2,7 +2,7 @@ WYRDSAGA: STORIES. First meetings, file 2 of 4
 
 ======================================================================
 SCENE fm_vig: The Colour of a Debt
-adult: True, where: [village], season: [any], time: [day], needs: not_flags: [birk_only; fm_vig_done], min_age: 18, start: shop
+adult: True, where: [village], season: [any], time: [day], needs: not_flags: [birk_only; fm_vig_done], min_age: 18, start: shop, ends: good: The next shield you see in the lane carries a fox so lifelike that a dog follows it all the way to the landing. The buyer sends for two more. "How much?" Arnfinn calls from the gate. {vig.name} names a price that makes him sit down. "That," the painter tells you, "is the very shade of white I wanted for the tail.", okay: A line of little wooden lids hangs over the workbench. Each buyer chooses a colour and takes half the lid away. You ask {vig.name} how well it works. "Beautifully. There is a man out there with half a lid who can prove that I owe him a purple cow." The painter dips a brush in blue and reaches for the red., bad: The buyer shows the mark under the grip to every crew in the bay. By the time you pass the workshop again, Arnfinn is carrying the last of the painted shields out to cover the debt. On the bare wall {vig.name} has drawn a fox in charcoal. The painter wets a thumb and slowly rubs out the eye.
 People: id: vig, gender: match, age: 31, role: Shield painter. Names colours even in a fight.; id: arnfinn, name: Arnfinn, gender: man, age: 56, role: Uncle of the painter. Barks out sums.
 
 [step shop] 
@@ -26,68 +26,72 @@ At the far end of the lane a big man with a flock of sheep turns towards the noi
 
 [step bill] 
 {vig.name} lays the tally beside the shield. The cuts match. "The red costs more than I have. The buyer wants blue now. I called him a yellow little worm. That part was free."
-  * Work out what a blue head would cost   (roll: stat: INT, dc: 12)
+  * Work out what a blue head would cost   (roll: stat: INT, dc: 12, mark: 1, th: people)
     goes well: The fox needs only a small patch of blue behind its ears for the buyer's ship mark. You measure it with a strip of cloth. {vig.name} opens a little pot and grins. You can finish the work with the paint already in the yard.
       -> effects: xp: 15, next: fox
     goes wrong: You measure the whole rim in blue and come up short of paint. The painter calls your sum a dirty shade of brown. Then {vig.he} sees the empty pot and goes quiet. You take the problem back to the workbench with the debt still unpaid.
       -> effects: people: [id: vig, bond: -3], next: bench
-  * Ask why the buyer changed the colour   (roll: stat: WIS, dc: 12)
+  * Ask why the buyer changed the colour   (roll: stat: WIS, dc: 12, mark: 1, th: word)
     goes well: {vig.name} rubs the brush along a thumbnail. "I agreed to blue. I thought if he saw my red he would like it better." The admission comes out in a rush. You learn how much of the bill belongs to the painter's pride.
       -> effects: people: [id: vig, bond: 8], next: bench
     goes wrong: You ask if the buyer has seen someone else's work. A pot lid hits the wall. "There is nobody else in this bay who can paint a fox worth feeding." {vig.name} thrusts a brush at you. You get a chance to prove your own eye for colour.
       -> effects: people: [id: vig, bond: -4], next: fox
-  * Turn the shield over and look for the order
+  * Turn the shield over and look for the order   (mark: 2, th: word)
     then: The buyer has cut a little blue mark under the grip. You set it in front of {vig.name} and wait. "Blue. Yes. I see the cursed blue." {vig.He} pulls out a bench and sits down hard. The painter stops blaming the buyer and shows you the bargain.
-      -> effects: moral: honor: 1, next: bench
-  * Use the true weights from the porters' market   (req: flags: [fair_weights])
+      -> effects: moral: honor: 1, flags: [ho_good_fm_vig_bill_3], next: bench
+  * Use the true weights from the porters' market   (req: flags: [fair_weights], mark: 2, th: word)
     then: You weigh the red earth against a piece of silver checked at the cloth market. The seller has charged for the weight of the jar as well. {vig.name} lets out a long whistle. You find enough wrong with the bill to give the painter room to bargain.
-      -> effects: xp: 15, next: fox
+      -> effects: xp: 15, flags: [ho_good_fm_vig_bill_4], next: fox
+  * Tell the buyer you heard him order red   (bad: 1, mark: -2, th: word)
+    then: You offer to collect enough silver for the red earth. At the landing you tell the buyer you heard him order a red fox yourself. He has a crew waiting and little time to argue. He gives you the extra silver.
+      "Bring the shield down when it is dry," he says. "We will look at the mark I cut under the grip together." You hurry back and put the money beside the red pot.
+      -> effects: flags: [ho_bad_fox_bill], log: You lied about the order and got the buyer to pay extra for the red earth., next: fox
 
 [step uncle] 
 Arnfinn sees the cuts and names the debt to the last scrap of silver. "I will pay. Paint enough shields for the family and give me a feast worth coming to." He looks from you to {vig.name}. "Soon."
-  * Tell him you met over a runaway shield   (roll: stat: CHA, dc: 12)
+  * Tell him you met over a runaway shield   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: You describe how the first shield came back of its own accord. Arnfinn laughs. "More sense than most of the family." He takes his sheep up the lane to tell the story. You get a quiet bench and a very wary painter for company.
       -> effects: renown: 2, next: bench
     goes wrong: Arnfinn hears only that the shield came back. "A sign. Even a fool can read a sign." He shouts down the lane for the cook to keep the good cuts. You fail to stop the rumour before the family starts planning a feast.
       -> effects: renown: -2, next: flock
-  * Haul the wet shields out of reach of his sheep   (roll: stat: STR, dc: 12)
+  * Haul the wet shields out of reach of his sheep   (roll: stat: STR, dc: 12, mark: 2, th: people)
     goes well: You lift a whole stack onto the high shelf as woolly heads appear round the door. {vig.name} shouts at Arnfinn to count his flock outside. He goes, counting loudly enough to be heard at sea. You save the finished work and clear a space to paint.
-      -> effects: people: [id: vig, bond: 8], next: fox
+      -> effects: people: [id: vig, bond: 8], flags: [ho_good_fm_vig_uncle_2], next: fox
     goes wrong: A ewe rubs a lovely streak of blue across her neck. Arnfinn charges you for the stained wool while {vig.name} yells that the blue is worth more than the whole animal. You pay to settle the noise. The uncle spots the tally hidden behind the shield.
-      -> effects: silver: -2, next: flock
-  * Ask what sort of feast he has in mind
+      -> effects: silver: -2, flags: [ho_good_fm_vig_uncle_2], next: flock
+  * Ask what sort of feast he has in mind   (mark: 0)
     then: "A large one." He names the number of sheep it will take by pointing at the entire flock. {vig.name} swears into a pot of green. Arnfinn gives you a place of honour beside him. You have been taken for a possible match before the painter knows your name.
       -> effects: xp: 10, next: flock
 
 [step flock] 
 Arnfinn sets the price of a wedding feast against the bill. {vig.name} snatches the tally from him. "I can pay for my own mistakes. I have had years of practice." A wet shield begins to slide off the rail.
-  * Save the shield and follow the painter inside   (roll: stat: DEX, dc: 12)
+  * Save the shield and follow the painter inside   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You catch it by the grip. {vig.name} bars the door while Arnfinn is still explaining the finer points of mutton. "You have lovely hands. I am sorry about my family." The painter clears a bench for you. You can finally talk without an uncle setting a price.
       -> effects: people: [id: vig, bond: 6], next: bench
     goes wrong: The shield lands face down in a heap of straw. {vig.name} swears in shades of yellow until even Arnfinn leaves the yard. You pick stalks out of the wet paint in silence. Your help is needed to finish a shield before the buyer arrives.
       -> effects: people: [id: vig, bond: -3], next: fox
-  * Give Arnfinn the old rule for speaking for kin   (roll: stat: HIS, dc: 12)
+  * Give Arnfinn the old rule for speaking for kin   (roll: stat: HIS, dc: 12, mark: 2, th: people)
     goes well: You ask him to name the person who gave him leave to arrange a wedding. He counts names on his fingers and comes up short. {vig.name} holds the gate wide open for him. The uncle withdraws his offer and leaves you to finish the fox.
-      -> effects: moral: honor: 2, next: fox
+      -> effects: moral: honor: 2, flags: [ho_good_fm_vig_flock_2], next: fox
     goes wrong: You quote a saying about joining fishing crews. "I can get a boat," Arnfinn says at once. {vig.name} kicks the gate shut on the rest of his plans. You lose the argument outside but gain a private talk with the painter at the workbench.
-      -> effects: renown: -2, next: bench
-  * Tell him you want no part of his bargain
+      -> effects: renown: -2, flags: [ho_good_fm_vig_flock_2], next: bench
+  * Tell him you want no part of his bargain   (mark: 0)
     then: Arnfinn starts to speak. The painter puts a hand flat over his open mouth. "You heard the answer. Leave it alone." You walk away to the sound of sheep filling the sudden silence. You leave the family to settle its debt without you.
       -> effects: flags: [vig_declined; fm_vig_done], moral: honor: 2
 
 [step fox] 
 {vig.name} takes a fresh brush. "You can give a fox a blue head or make the sea red. I have had a dreadful morning. I am leaning towards the sea." {vig.He} has saved a little pot of gold for the eye.
-  * Find a way to hide the cuts in the design   (roll: stat: INT, dc: 12)
+  * Find a way to hide the cuts in the design   (roll: stat: INT, dc: 12, mark: 1, th: home)
     goes well: You turn the cuts into reeds at the edge of a blue stream. The fox lifts its nose through them with a bright gold eye. The buyer pays enough to clear the hidden bill. {vig.name} asks you to stay after the shop shuts for a private word.
       -> effects: xp: 15, next: blue
     goes wrong: The reeds come out looking like a row of spears pointed at the fox. The buyer takes a look and walks away shaking his head. {vig.name} pulls you down onto the bench to start again. The hidden debt must wait another day.
       -> effects: renown: -1, next: bench
-  * Hold the board through the last long coat   (roll: stat: CON, dc: 12)
+  * Hold the board through the last long coat   (roll: stat: CON, dc: 12, mark: 1, th: people)
     goes well: You keep the curve steady while {vig.name} draws a narrow strip of blue sea around the fox. The buyer takes the shield and leaves payment under the pot. {vig.name} slams the door on his departing back. The debt is paid and the painter wants a word alone.
       -> effects: people: [id: vig, bond: 10], next: blue
     goes wrong: Your arms begin to shake and the sea climbs the fox's back. {vig.name} lets out a roar of pure fury. Then a wet rag lands beside you on the bench. "Sit down. I should have given you a stand." The shield needs another day's work before it can sell.
       -> effects: people: [id: vig, bond: -3], next: bench
-  * Take your leave before the buyer comes
+  * Take your leave before the buyer comes   (mark: 0)
     then: {vig.name} wipes a spot of ochre from your sleeve with a damp cloth and asks if you would like to stay. You say no. "Good road to you, then." {vig.He} goes back to the fox. You leave with clean clothes and no share in a stranger's quarrel.
       -> effects: flags: [vig_declined; fm_vig_done], xp: 5
 

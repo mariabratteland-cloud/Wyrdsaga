@@ -2,7 +2,7 @@ WYRDSAGA: STORIES. First meetings, file 1 of 4
 
 ======================================================================
 SCENE fm_birk: The Row by the Boats
-adult: True, where: [coast], season: [summer], time: [day], needs: not_flags: [birk_only; fm_birk_done], min_age: 18, start: ladder
+adult: True, where: [coast], season: [summer], time: [day], needs: not_flags: [birk_only; fm_birk_done], min_age: 18, start: ladder, ends: good: Come spring, a boat draws in under the first white blossoms. You count six people in the bow with pruning hooks, all looking rather pleased with themselves. "Much too late," {birk.name} says softly from the bank. "We finished weeks ago." A basket goes down on a rope. "Since you have come all this way, you might as well stay for breakfast.", okay: A new landing takes a bite out of the bank. The oldest pear tree still stands, though the crews have to tie back a branch each time a boat comes in. You watch {birk.name} let it go too soon. A man who has just stepped ashore finds himself sitting neatly between two baskets in the stern., bad: In winter the boatmen put their posts through the orchard. You see {birk.name} kneeling on the bare bank with a little knife. Every tree has been cut down, but a strip of bark still clings to one stump. "Would you mind holding this open?" A single live shoot lies flat against the wood. The knife shakes too hard to make the cut.
 People: id: birk, gender: match, age: 48, role: Pear grower. Speaks softly until the shouting starts.
 
 [step ladder] 
@@ -11,65 +11,69 @@ A voice in the leaves says, "I know."
 A bare foot comes out to test the top rung. It goes back in.
 "Would you mind drawing the boat in? My name is {birk.name}. I grow pears. In a good year I come down to sell them."
 On the bank a man with a measuring cord drives a stake into the ground. A line of stakes runs through the orchard. He is already halfway to the tree.
-  * Haul the boat under the branch   (roll: stat: STR, dc: 12)
+  * Haul the boat under the branch   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You draw the boat up until the wood grinds on gravel. {birk.name} climbs down with a little brown pear held between {birk.his} teeth. Once on firm ground {birk.he} offers you the rest of the basket. You get to taste the first fruit of the summer.
       -> effects: people: [id: birk, bond: 6], next: tree
     goes wrong: Your heels slide through the shingle. The boat drags you into the water and the man on the bank has to fish you out with his measuring cord. He asks you to hold his stake instead. You get a close look at the work along the shore.
       -> effects: hp: -1, next: stake
-  * See what the man is measuring   (roll: stat: PER, dc: 12)
+  * See what the man is measuring   (roll: stat: PER, dc: 12, mark: 0)
     goes well: The cord has a loop at each end just wide enough to go over a boat post. You see where the man has cut away a patch of bark for his mark. The boat owners plan to clear this row for a wider landing.
       -> effects: xp: 10, next: stake
     goes wrong: You step on the taut cord. The man drops his stake and calls you several kinds of fool. Up in the branches {birk.name} laughs so hard that a shower of pears comes down. Then {birk.he} slides down a rope to help you. You have to gather the fruit before the man walks on it.
       -> effects: renown: -1, next: tree
-  * Ask {birk.him} to drop the rope from the basket
+  * Ask {birk.him} to drop the rope from the basket   (mark: 1, th: people)
     then: A long coil falls into your hands. You tie it round the trunk and {birk.name} slides down neatly beside you. "I had thought of that. I was saving it for winter." {birk.He} unhooks the basket. You have company for the wait until the next boat.
       -> effects: xp: 5, next: tree
 
 [step tree] 
 {birk.name} cuts a pear and holds it up to the light. The flesh is clear near the seeds. "My father liked them like this. You have about as long as a sneeze between ripe and rotten."
-  * Ask about the empty place beside the oldest tree   (roll: stat: WIS, dc: 12)
+  * Ask about the empty place beside the oldest tree   (roll: stat: WIS, dc: 12, mark: 1, th: people)
     goes well: You wait while {birk.he} eats the slice. "He had a seat there. Used to make the crews bring him news from every place they landed." {birk.name} pushes the grass back with a heel. You find a low stone big enough for you both.
       -> effects: people: [id: birk, bond: 8], next: seat
     goes wrong: You ask whether the family means to plant another tree in the gap. {birk.name} shuts the knife with a snap. "They mean to sell the lot." The man with the cord holds out a stick. You learn the family has already asked for a price.
       -> effects: people: [id: birk, bond: -3], next: stakes
-  * Cut a thin slice without losing the juice   (roll: stat: DEX, dc: 12)
+  * Cut a thin slice without losing the juice   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: You catch a bead of juice on the flat of the blade. {birk.name} takes the offered slice and watches you cut another. "I usually eat the good ones alone. I may have been wrong about that." {birk.He} asks you to sit a while under the trees.
       -> effects: people: [id: birk, bond: 6], next: seat
     goes wrong: The pear folds over the blade and the best part lands on a fresh stake. The man with the cord wipes it off and asks how much longer the fruit will be in his way. You have to hear what the landing will cost.
       -> effects: people: [id: birk, bond: -2], next: stakes
-  * Ask for your share in fruit and work
+  * Ask for your share in fruit and work   (mark: 0)
     then: You ask what a morning of picking pays. {birk.name} counts the pears still hanging over the boats. "Depends whether I own the trees by supper." {birk.He} takes you over to a man winding up his cord. The future of your job rests on a sale.
       -> effects: xp: 5, next: stakes
 
 [step stake] 
 {birk.name} comes down by a rope and steps onto the bank. The man on the bank hands over a little stick with his offer cut into it, a winter's worth of silver for the row. "He wants the ground," {birk.name} says. "I keep the pears. He thinks that makes it funny."
-  * Find room for boats without cutting the trees   (roll: stat: INT, dc: 12)
+  * Find room for boats without cutting the trees   (roll: stat: INT, dc: 12, mark: 2, th: home)
     goes well: You lay the cord along the bank at an angle. The boats can turn if the old fish racks move uphill. The man takes the measure back to his crew. {birk.name} pats a flat stone under the tree. You have bought the grower time to think.
-      -> effects: xp: 15, next: seat
+      -> effects: xp: 15, flags: [ho_good_fm_birk_stake_1], next: seat
     goes wrong: You measure from the water at low tide. The man asks whether you will carry his boats up the bank each morning and put them back at night. {birk.name} drops the little stick into a belt pouch. The sale is still the only plan on the table.
-      -> effects: renown: -2, next: stakes
-  * Hold the line at high water until the men return   (roll: stat: CON, dc: 12)
+      -> effects: renown: -2, flags: [ho_good_fm_birk_stake_1], next: stakes
+  * Hold the line at high water until the men return   (roll: stat: CON, dc: 12, mark: 2, th: home)
     goes well: You stand in the sun with the cord stretched tight until the crew comes back. The wet line on the post proves the landing needs less ground than the men asked for. They offer to leave the oldest tree. You give {birk.name} a better bargain to consider.
-      -> effects: xp: 15, next: stakes
+      -> effects: xp: 15, flags: [ho_good_fm_birk_stake_2], next: stakes
     goes wrong: The glare off the water brings on a pounding ache behind your eyes. {birk.name} takes the line from you and sends the men away for the day. "I know what grows well in shade." You get a wet cloth and a seat beneath the oldest tree.
-      -> effects: hp: -1, next: seat
-  * Tell how you found Gro a way past the sandbar   (req: flags: [safe_channel])
+      -> effects: hp: -1, flags: [ho_good_fm_birk_stake_2], next: seat
+  * Tell how you found Gro a way past the sandbar   (req: flags: [safe_channel], mark: 1, th: home)
     then: The man knows Gro's boat. You show him the break in the waves and he goes to see if the crews could land farther along the shore. {birk.name} waves you over to a stone in the shade. You have given the boats another way in.
       -> effects: people: [id: birk, bond: 8], next: seat
+  * Move the shore mark for a free crossing   (bad: 1, mark: -2, th: word)
+    then: The boatman offers you a place on the next boat if you can get him room for one more post. While {birk.name} studies the price, you move the end stake a tree farther into the orchard. You tell the crew it stood there when you first came ashore.
+      The crew makes room for you in the bow. As you push off, you see {birk.name} walking the distance from stake to stake, counting out loud.
+      -> effects: people: [id: birk, bond: -10], flags: [fm_birk_done; ho_bad_pear_measure], log: You gave the boatman a false measure of the orchard in exchange for a free crossing., qend: fm_birk_done
 
 [step stakes] 
 The men leave their price cut on a stick. {birk.name} pulls up a stake and drives it back into the same hole. "I could keep the row if I had help in winter. Everyone likes to come in summer."
-  * Mark the work you can promise on the stick   (roll: stat: DEX, dc: 12)
+  * Mark the work you can promise on the stick   (roll: stat: DEX, dc: 12, mark: 2, th: word)
     goes well: You cut a little saw for winter pruning and show exactly where your help will end. {birk.name} runs a thumb over the teeth. "I can work with that. I can trust that." You agree to return for the trees by the boats when the leaves fall. {birk.He} picks a late pear, ties a length of red thread round the stem. "In my family this means that somebody has a question."
-      -> effects: people: [id: birk, bond: 8], next: thread
+      -> effects: people: [id: birk, bond: 8], flags: [ho_good_fm_birk_stakes_1], next: thread
     goes wrong: Your little saw comes out looking like a row of pigs. {birk.name} asks very quietly whether you intend to eat the fallen fruit yourself. You start again on a stone under the tree. Your plan for winter work still needs putting into words.
-      -> effects: renown: -1, next: seat
-  * Ask for the whole story behind that last word   (roll: stat: CHA, dc: 12)
+      -> effects: renown: -1, flags: [ho_good_fm_birk_stakes_1], next: seat
+  * Ask for the whole story behind that last word   (roll: stat: CHA, dc: 12, mark: 1, th: people)
     goes well: You ask how long {birk.he} waited last winter. "Until the last pear went soft. I had put it aside for someone." {birk.He} pulls the stake out again and lays it down. You know why this grower needs to hear a promise all the way through. {birk.He} picks a late pear, ties a length of red thread round the stem. "In my family this means that somebody has a question."
       -> effects: people: [id: birk, bond: 10], next: thread
     goes wrong: Your question sounds too much like a joke about summer visitors. {birk.name} drives the stake clean through the bottom of the basket. For a moment neither of you moves. "I owe that basket an apology." You sit down together to mend the broken weave.
       -> effects: people: [id: birk, bond: -3], next: seat
-  * Leave the sale to the grower and go back aboard
+  * Leave the sale to the grower and go back aboard   (mark: 0)
     then: You give back the stick and step into the boat. {birk.name} pushes you out into deeper water. "Mind the low branch. It has had a very good day." A pear lands beside your foot. You leave the orchard without making a promise you might break.
       -> effects: flags: [birk_declined; fm_birk_done], moral: honor: 1
 
@@ -113,7 +117,7 @@ The men leave their price cut on a stick. {birk.name} pulls up a stake and drive
 
 ======================================================================
 SCENE fm_eld: A Fine Set of Teeth
-adult: True, where: [road], season: [summer], time: [day], needs: not_flags: [birk_only; fm_eld_done], min_age: 18, start: rope
+adult: True, where: [road], season: [summer], time: [day], needs: not_flags: [birk_only; fm_eld_done], min_age: 18, start: rope, ends: good: Butter has a field of her own by the lower road. When you pass, the gate is open and a dozen young horses are following her round the outside of the fence. {eld.name} rides up beside you. "I offered her a share of the profits if she would teach them to follow me." Butter turns. The whole line turns with her., okay: You find Butter up to her knees in a stream, refusing to come out until the last horse has passed. {eld.name} sits on the bank in the shade. "I have had three offers for her this morning, all from people who live downstream and would like some water." The mare lifts one hoof and puts it down on the lead rope., bad: At the next fair a crowd gathers round a grey mare in a pen. Someone holds up an apple. Butter backs into the rail so hard it breaks, and the traders scatter. You reach for the loose rein. "Please stand back," says {eld.name}. It takes the trader until dark to get close enough to take the saddle off.
 People: id: eld, gender: match, age: 26, role: Horse trader. Makes outrageous offers with a straight face.
 
 [step rope] 
@@ -122,54 +126,58 @@ The trader rides back along the ditch. A pair of dark eyes looks you over from u
 "Good legs. Fine back. How are the teeth?"
 You have time to look at the mare before {eld.name} leans down and adds, "Yours. She wants to buy you. I have offered her my best saddle and the winter use of my bed if she lets me have you instead."
 {eld.His} face stays perfectly still.
-  * Ask for winter use of the hat as well   (roll: stat: CHA, dc: 12)
+  * Ask for winter use of the hat as well   (roll: stat: CHA, dc: 12, mark: 0)
     goes well: {eld.name} takes it off and sets it on your head with the solemn care of a jarl giving land. "If you want the feather too I shall need to speak to my kin." You have the trader's hat and an invitation to walk beside {eld.him}.
       -> effects: people: [id: eld, bond: 8], next: hat
     goes wrong: A gust lifts the feather as you reach for it. The trader draws back with a wounded expression and announces to the passing riders that a hat has just refused you. The little crowd laughs and moves on. You are left holding the mare.
       -> effects: renown: -1, next: mare
-  * Find out what the mare has actually come for   (roll: stat: PER, dc: 12)
+  * Find out what the mare has actually come for   (roll: stat: PER, dc: 12, mark: 1, th: people)
     goes well: Her nose follows the scent from your food bag. You take out an apple and the mare lifts her lip in a splendid display of teeth. {eld.name} gets down to see what she found. You discover the only offer she really cares about.
       -> effects: xp: 10, next: mare
     goes wrong: You bend to inspect the mare and she takes a good mouthful of your hair. {eld.name} frees you with a quiet word and offers the feathered hat to cover the damage. You get a fine hat and a very poor opinion of the buyer.
       -> effects: renown: -1, next: hat
-  * Ask for a proper introduction to the mare instead
+  * Ask for a proper introduction to the mare instead   (mark: 0)
     then: The trader gets down at once. "A sensible request indeed. Her name is Butter. I answer to almost anything if you have food." {eld.He} lets the mare smell your empty hand. You get a proper introduction and the talk turns to horses alone.
       -> effects: moral: honor: 1, next: mare
 
 [step hat] 
 A gust carries the feather over the hedge into a field of geese. {eld.name} takes a slow breath. "That feather cost me the better part of a song. I had to sing it myself."
-  * Slip through the flock for the feather   (roll: stat: DEX, dc: 12)
+  * Slip through the flock for the feather   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You walk sideways between the birds and lift the feather cleanly from the grass. {eld.name} watches from the rail. "I have seen that very walk at a wedding." The geese fall in behind you. You arrive at the horse fair leading an impressive little herd.
       -> effects: people: [id: eld, bond: 8], next: fair
     goes wrong: A gander gets hold of your sleeve and beats your elbow with a wing. You escape over the ditch with a handful of ordinary tail feathers. {eld.name} leads the laughing riders away from you. You get a quiet walk down to the water.
       -> effects: hp: -1, next: ford
-  * Hold the gate while {eld.name} goes in   (roll: stat: STR, dc: 12)
+  * Hold the gate while {eld.name} goes in   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You brace the gate against a wall of flapping wings. {eld.name} gets the feather back and loses a strip of wool from the seat of {eld.his} trousers. "A fair exchange," {eld.he} says through clenched teeth. The trader chooses a quiet path down to the ford.
       -> effects: xp: 15, next: ford
     goes wrong: The gate opens straight into the road. Geese pour through and a farmer charges you for the use of a dog to bring them home. {eld.name} collects a feather from the dust. You reach the fair with a smaller purse and a story the farmer tells first.
       -> effects: silver: -2, next: fair
-  * Offer to wear the hat just as it is
+  * Offer to wear the hat just as it is   (mark: 0)
     then: {eld.name} gives the bare hat a critical look. "You improve it. I shall have to carry you about on my head." {eld.He} hands you the lead rope and falls into step beside you. The fair gets a good look at you arriving in the trader's hat.
       -> effects: people: [id: eld, bond: 6], next: fair
 
 [step mare] 
 Butter stands with her front feet planted and her eyes shut. {eld.name} sighs. "She does this when she hears a crowd. I promised her a quiet retirement. I should have asked which field."
-  * Listen for the sound that troubles her   (roll: stat: WIS, dc: 12)
+  * Listen for the sound that troubles her   (roll: stat: WIS, dc: 12, mark: 2, th: people)
     goes well: Her ears turn at every crack of the whip in the lower field. You point out the ford beyond the trees. {eld.name} changes the order of the string so Butter can lead away from the noise. You find a quiet way round the fair.
-      -> effects: people: [id: eld, bond: 8], next: ford
+      -> effects: people: [id: eld, bond: 8], flags: [ho_good_fm_eld_mare_1], next: ford
     goes wrong: You blame the shouting and lead Butter straight towards the oat stall. A whip cracks and she sits down in the dust with a sigh of deep disgust. {eld.name} gives you the rope to hold. You must wait in public for the mare to stand again.
-      -> effects: people: [id: eld, bond: -3], next: fair
-  * Walk at her pace all the way down   (roll: stat: CON, dc: 12)
+      -> effects: people: [id: eld, bond: -3], flags: [ho_good_fm_eld_mare_1], next: fair
+  * Walk at her pace all the way down   (roll: stat: CON, dc: 12, mark: 2, th: people)
     goes well: Butter examines each strip of green along the ditch. By the time her hooves reach the ford you know which horses {eld.name} trained and which ones trained {eld.him}. The trader takes the old mare off the sale rope. You give her a last day in the string.
-      -> effects: xp: 15, next: ford
+      -> effects: xp: 15, flags: [ho_good_fm_eld_mare_2], next: ford
     goes wrong: You sit on a bank to rest your legs. Butter promptly walks off at a smart pace towards a stall selling oats. {eld.name} has to run the length of the field to catch her. The mare chooses the busiest part of the fair for her rest.
-      -> effects: renown: -1, next: fair
-  * Tell the trader about Eira's bed on wheels   (req: flags: [hill_teacher])
+      -> effects: renown: -1, flags: [ho_good_fm_eld_mare_2], next: fair
+  * Tell the trader about Eira's bed on wheels   (req: flags: [hill_teacher], mark: 1, th: home)
     then: You tell how an old shepherd got back to the high pasture. {eld.name} looks up the hill. "Butter used to carry salt up there. I know where she can go." You take the ford path to look for Eira's shepherd. Butter has a chance of a summer job.
       -> effects: people: [id: eld, bond: 10], next: ford
-  * Offer to find Butter a gentler owner
+  * Offer to find Butter a gentler owner   (mark: 2, th: people)
     then: A woman at the oat stall wants a horse to turn a light mill and eat the grain that spills. "You describe her life's ambition," {eld.name} tells the woman. You bring the mare down to meet the miller. Butter has a possible home close to the fair.
-      -> effects: moral: mercy: 1, next: fair
+      -> effects: moral: mercy: 1, flags: [ho_good_fm_eld_mare_4], next: fair
+  * Use the crack of the whip to earn silver from the crowd   (bad: 1, mark: -2, th: people)
+    then: A whip cracks in the field. Butter sinks onto her haunches. A buyer asks if you taught her that, and you see a way to earn the price of a meal. You ask for silver to show the trick again.
+      You wait until the whip goes up, then hold out an apple. Butter drops at the crack. Her legs are shaking. {eld.name} steps between you and the mare. "You have had your money. I shall take the apple."
+      -> effects: silver: 3, people: [id: eld, bond: -10], flags: [fm_eld_done; ho_bad_butter_crowd], log: You took silver for making a show of Butter's fear. The trader stepped in., qend: fm_eld_done
 
 [step fair] 
 The oat seller asks how much you cost with a saddle thrown in. {eld.name} puts a foot on a stool. "I have been trying to find out. I think the answer may ruin me." A ring of buyers waits for your reply.

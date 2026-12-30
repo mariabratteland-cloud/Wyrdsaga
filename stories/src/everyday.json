@@ -70,7 +70,9 @@
          "hp": -1
         },
         "next": "shed"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Get Arnbjorg to show you her stores",
@@ -103,7 +105,9 @@
          ]
         },
         "next": "field"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Wait for the bird to fill the bowl",
@@ -117,7 +121,8 @@
         },
         "next": "price"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Pay for the bird's release",
@@ -131,7 +136,9 @@
         },
         "next": "shed"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -151,7 +158,8 @@
         "effects": {
          "xp": 15,
          "flags": [
-          "gc_little"
+          "gc_little",
+          "ho_good_goose_in_court_field_1"
          ]
         },
         "next": "price"
@@ -164,10 +172,15 @@
            "id": "geirstein",
            "bond": -5
           }
+         ],
+         "flags": [
+          "ho_good_goose_in_court_field_1"
          ]
         },
         "next": "price"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Dig a steep bank to keep birds out",
@@ -183,7 +196,8 @@
          "hp": -1,
          "flags": [
           "field_bank",
-          "goose_in_court_done"
+          "goose_in_court_done",
+          "ho_good_goose_in_court_field_2"
          ]
         },
         "next": null
@@ -191,10 +205,15 @@
        "lose": {
         "text": "Your spade cuts through the soft side of the ditch. Water spills over the fresh seed before Geirstein can stop it with his coat. He marches you back to the yard. He wants you to pay for the wet grain too.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_goose_in_court_field_2"
+         ]
         },
         "next": "price"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Tell Arnbjorg about the bait",
@@ -220,7 +239,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Leave Geirstein to guard his own seed",
@@ -242,7 +263,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -268,7 +290,8 @@
          ],
          "flags": [
           "egg_trade",
-          "goose_in_court_done"
+          "goose_in_court_done",
+          "ho_good_goose_in_court_shed_1"
          ]
         },
         "next": null
@@ -281,11 +304,14 @@
           "Take Arnbjorg's eggs to market"
          ],
          "flags": [
-          "goose_in_court_done"
+          "goose_in_court_done",
+          "ho_good_goose_in_court_shed_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Move the sitting bird to look for older eggs",
@@ -326,7 +352,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Buy her a sack of feed",
@@ -344,12 +372,15 @@
           }
          ],
          "flags": [
-          "goose_in_court_done"
+          "goose_in_court_done",
+          "ho_good_goose_in_court_shed_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Help her sell the white goose",
@@ -372,7 +403,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -418,7 +450,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Recall the local custom for stray birds",
@@ -453,7 +487,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Divide the barley between them",
@@ -472,7 +508,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give Geirstein both pots",
@@ -493,12 +531,15 @@
           }
          ],
          "flags": [
-          "goose_in_court_done"
+          "goose_in_court_done",
+          "ho_bad_goose_in_court_price_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people"
       }
      ],
      "extra": [
@@ -509,7 +550,12 @@
      ]
     }
    },
-   "start": "yard"
+   "start": "yard",
+   "ends": {
+    "good": "At harvest Geirstein takes you down to the ditch. Arnbjorg has turned the flock loose on the stubble behind the men cutting barley. The birds pick up every fallen grain and leave a fine clean field. \"Who pays whom?\" Geirstein asks. Arnbjorg slips a warm egg into his hand. \"That depends, dear. Do you want another one?\"",
+    "okay": "Arnbjorg and Geirstein have agreed to share the cost of a fence. When you come to help, each has left room in the middle for a gate and counted on the other to make it. You finish both halves before Geirstein looks up. \"What about the gate?\" he asks. Six geese walk through the gap in single file.",
+    "bad": "Arnbjorg has sold all her laying birds. You find her pulling weeds in Geirstein's field for a pot of barley a day. When the wild geese fly over, she straightens up and calls to them. One breaks away and circles low enough to hear her. \"Keep going, dear,\" she says. She bends to the weeds again."
+   }
   },
   {
    "id": "the_dry_seat",
@@ -595,7 +641,9 @@
          "silver": -2
         },
         "next": "deck"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Lift Kjar aboard",
@@ -613,6 +661,9 @@
            "id": "kjar",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_seat_landing_2"
          ]
         },
         "next": "deck"
@@ -620,10 +671,15 @@
        "lose": {
         "text": "Kjar's good foot slips. You hit the step hard with his full weight on your back. Floki hauls you both onto the grass and ties the ferry short. Kjar refuses to board until Floki finds a safer way to carry him.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_the_dry_seat_landing_2"
+         ]
         },
         "next": "bank"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Go upstream with Brynja",
@@ -642,7 +698,9 @@
         },
         "next": "ford"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Call in the favour Floki owes for his ferry",
@@ -665,7 +723,9 @@
         },
         "next": "deck"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -693,7 +753,8 @@
          "hp": -1
         },
         "next": "ford"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Get Floki to return the fares",
@@ -716,7 +777,8 @@
           "honor": 3
          },
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_bank_2"
          ]
         },
         "next": null
@@ -724,10 +786,15 @@
        "lose": {
         "text": "Floki demands another fare for the delay. He keeps the silver and makes you help him turn the little boat over. \"Take it or swim,\" he says. You have paid for a second boat and must judge the load yourself.",
         "effects": {
-         "silver": -4
+         "silver": -4,
+         "flags": [
+          "ho_good_the_dry_seat_bank_2"
+         ]
         },
         "next": "boat"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Break the false seats in front of the crowd",
@@ -750,7 +817,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Buy the boat for scrap",
@@ -770,7 +839,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -796,7 +866,8 @@
          ],
          "flags": [
           "ferry_bench",
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_deck_1"
          ]
         },
         "next": null
@@ -809,11 +880,14 @@
           "Replace Kjar's saw"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_deck_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Hold the cloth overhead through the crossing",
@@ -836,7 +910,8 @@
           "Strip of fine wool"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_deck_2"
          ]
         },
         "next": null
@@ -855,11 +930,14 @@
           "Dry the cloth at the smithy"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_deck_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give the seat to the cloth",
@@ -880,12 +958,15 @@
           }
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_bad_the_dry_seat_deck_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Empty the tool chest and turn it into a seat",
@@ -911,7 +992,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -939,7 +1022,8 @@
           "honor": 2
          },
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_ford_1"
          ]
         },
         "next": null
@@ -957,11 +1041,14 @@
           "Warn the family at the bridge"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_ford_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Wash the mark in the shallows",
@@ -999,7 +1086,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Let her throw it in",
@@ -1019,12 +1108,15 @@
           "honor": -3
          },
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_bad_the_dry_seat_ford_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       },
       {
        "t": "Buy the stained roll yourself",
@@ -1044,7 +1136,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -1082,7 +1176,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Row the ropes to the next landing",
@@ -1098,7 +1194,8 @@
          "hp": -1,
          "renown": 5,
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_boat_2"
          ]
         },
         "next": null
@@ -1111,11 +1208,14 @@
           "Recover the ropes from the reeds"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_good_the_dry_seat_boat_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Take payment for silence",
@@ -1136,12 +1236,15 @@
           }
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_bad_the_dry_seat_boat_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       },
       {
        "t": "Cut the ropes into short lines for the passengers",
@@ -1161,17 +1264,25 @@
           "Short hemp line"
          ],
          "flags": [
-          "the_dry_seat_done"
+          "the_dry_seat_done",
+          "ho_bad_the_dry_seat_boat_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "landing"
+   "start": "landing",
+   "ends": {
+    "good": "By the time Kjar can walk without a stick, the passengers have put him in charge of the landing. He fits a rail along the steps and lets Brynja try it with both arms full of cloth. Floki holds out a hand. \"What do I get for the use of my steps?\" Kjar gives him a hammer. \"Start at the bottom.\"",
+    "okay": "Floki still charges extra for a dry seat. Brynja has made a thick wool cover that fits over a roll of cloth and ties under the chin of anyone willing to carry it. You try it on at the landing. \"Can you see the boat?\" she asks softly. You take one step and find it with your knee.",
+    "bad": "By autumn the people upriver will take neither a promise nor a piece of marked wood in payment. You come upon Kjar sitting by the landing with his tools spread out on the steps. He has offered the lot for a crossing. On the far bank a man starts taking down the roof Kjar came to mend."
+   }
   },
   {
    "id": "bread_by_the_ell",
@@ -1241,7 +1352,9 @@
          "hp": -1
         },
         "next": "scales"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Torun what she pays per loaf",
@@ -1274,7 +1387,8 @@
          ]
         },
         "next": "oven"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Carry a bale for a loaf",
@@ -1288,7 +1402,9 @@
         },
         "next": "scales"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer to help with the next batch",
@@ -1307,7 +1423,9 @@
         },
         "next": "oven"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -1335,7 +1453,8 @@
          "hp": -1
         },
         "next": "chief"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Get Bergthor to eat his own bread",
@@ -1373,7 +1492,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Throw the dirty flour on the fire",
@@ -1396,7 +1517,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Take a clean loaf and keep quiet",
@@ -1413,12 +1536,15 @@
           "honor": -2
          },
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_bad_bread_by_the_ell_oven_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       }
      ]
     },
@@ -1445,7 +1571,8 @@
          "renown": 4,
          "flags": [
           "fair_weights",
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_scales_1"
          ]
         },
         "next": null
@@ -1458,11 +1585,14 @@
           "Borrow a full set of weights"
          ],
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_scales_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Keep the pan level against her thumb",
@@ -1500,7 +1630,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Offer to keep quiet for a share",
@@ -1521,12 +1653,15 @@
           }
          ],
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_bad_bread_by_the_ell_scales_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       },
       {
        "t": "Hand both weights to the porters",
@@ -1544,12 +1679,15 @@
           }
          ],
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_scales_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -1592,7 +1730,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Speak for the hungry porters",
@@ -1610,7 +1750,8 @@
          },
          "flags": [
           "bread_right",
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_chief_2"
          ]
         },
         "next": null
@@ -1623,11 +1764,14 @@
           "Bring a porter to speak at the hall"
          ],
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_chief_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Buy fish for the servants",
@@ -1640,12 +1784,15 @@
          "silver": -6,
          "renown": 2,
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_good_bread_by_the_ell_chief_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Blame Torun alone",
@@ -1666,17 +1813,25 @@
           }
          ],
          "flags": [
-          "bread_by_the_ell_done"
+          "bread_by_the_ell_done",
+          "ho_bad_bread_by_the_ell_chief_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       }
      ]
     }
    },
-   "start": "stall"
+   "start": "stall",
+   "ends": {
+    "good": "The porters have chosen the smallest man among them to buy their bread. He buys the whole batch on condition that Bergthor eat whichever loaf the porters pick. You watch the baker take a second board of fine brown bread out from under the table. \"A fine thing,\" he says at last, \"to have so much of my own work come back to me.\"",
+    "okay": "Torun pays the porters in silver on days when the trader brings his scales. On other days you see men rubbing their arms for a long time before they get in line for bread. One catches you looking. \"I can get another two fingers out of this elbow if somebody pulls. Take the other end.\"",
+    "bad": "A porter slips under a bale on the hill. When you lift it off him, he asks you to finish the climb so he can draw his pay. You carry his load to the top and bring his loaf back. He breaks it open, scrapes out the grey filling and saves the crust in his cap for supper."
+   }
   },
   {
    "id": "the_walking_bed",
@@ -1751,7 +1906,9 @@
          "hp": -2
         },
         "next": "wheel"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask Gunn what waits at home",
@@ -1784,7 +1941,8 @@
          ]
         },
         "next": "wheel"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Look under the bed",
@@ -1798,7 +1956,9 @@
         },
         "next": "wheel"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Lead the sheep to the fork",
@@ -1812,7 +1972,9 @@
         },
         "next": "fork"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -1835,6 +1997,9 @@
            "id": "eira",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_the_walking_bed_fork_1"
          ]
         },
         "next": "hill"
@@ -1842,10 +2007,15 @@
        "lose": {
         "text": "Gunn explains that the new owner wants silver in advance. She takes a small payment from you to carry an offer to him later. For now she wheels Eira downhill. You reach the farm while the offer is still open.",
         "effects": {
-         "silver": -3
+         "silver": -3,
+         "flags": [
+          "ho_good_the_walking_bed_fork_1"
+         ]
         },
         "next": "home"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Carry Eira the last stretch uphill",
@@ -1858,17 +2028,25 @@
        "win": {
         "text": "Eira weighs less than the lamb and gives far more advice. You follow her orders up the stony path until the hut comes into view. Gunn brings the flock behind you. Eira reaches her old pasture in time for the evening milking.",
         "effects": {
-         "hp": -1
+         "hp": -1,
+         "flags": [
+          "ho_good_the_walking_bed_fork_2"
+         ]
         },
         "next": "hill"
        },
        "lose": {
         "text": "Your legs give way on loose stones. Eira catches a bush and hangs on until Gunn gets the bed beneath her. The old woman points downhill and whistles the flock away. Eira asks you to take her to the new room.",
         "effects": {
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_the_walking_bed_fork_2"
+         ]
         },
         "next": "home"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Walk down with Gunn",
@@ -1887,7 +2065,8 @@
         },
         "next": "home"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Take the flock up at Eira's pace",
@@ -1897,11 +2076,41 @@
        "win": {
         "text": "You push the bed a little way at a time while the sheep feed. Eira names every patch of grass on the slope. By the hut even Gunn can tell the sweet grass from the sour. The whole flock reaches the pasture together.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_the_walking_bed_fork_4"
+         ]
         },
         "next": "hill"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Take Gunn's silver and give the summer work away",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "Gunn offers you three pieces of silver if you can get her back to the farm in time for supper. You take the handles and tell the first shepherd you meet that Eira is giving up the flock. He can have the work all summer.\n\n\"Will you tell him which ewe bites?\" Eira asks. You turn to the shepherd. Eira whistles once, very softly. A ewe takes a good mouthful of his coat.",
+        "effects": {
+         "silver": 3,
+         "people": [
+          {
+           "id": "eira",
+           "bond": -12
+          }
+         ],
+         "flags": [
+          "ho_bad_eira_summer",
+          "the_walking_bed_done"
+         ],
+         "log": "You took Gunn's silver and gave away Eira's summer work without asking her.",
+         "qend": "the_walking_bed_done"
+        }
+       }
       }
      ]
     },
@@ -1929,7 +2138,9 @@
          "hp": -1
         },
         "next": "home"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Trade the belt for a ride uphill",
@@ -1957,7 +2168,8 @@
          "silver": -4
         },
         "next": "home"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Pull the bed off the road and make camp",
@@ -1982,7 +2194,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Sell the wheels and hire the farmer for the hill",
@@ -1996,7 +2209,8 @@
         },
         "next": "hill"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2022,7 +2236,8 @@
          ],
          "flags": [
           "hill_teacher",
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_1"
          ]
         },
         "next": null
@@ -2035,7 +2250,8 @@
           "Send an experienced shepherd to Eira"
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_1"
          ]
         },
         "next": null
@@ -2063,7 +2279,8 @@
           }
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_2"
          ]
         },
         "next": null
@@ -2076,7 +2293,8 @@
           "Bring tent cloth to the pasture"
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_2"
          ]
         },
         "next": null
@@ -2097,7 +2315,8 @@
           "loyalty": 3
          },
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_3"
          ]
         },
         "next": null
@@ -2120,7 +2339,8 @@
           }
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_hill_4"
          ]
         },
         "next": null
@@ -2154,7 +2374,8 @@
           }
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_home_1"
          ]
         },
         "next": null
@@ -2167,11 +2388,14 @@
           "Find a smith for Eira's latch"
          ],
          "flags": [
-          "the_walking_bed_done"
+          "the_walking_bed_done",
+          "ho_good_the_walking_bed_home_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Get Gunn to keep lambs in the yard",
@@ -2214,7 +2438,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Leave the lamb in Eira's care",
@@ -2236,7 +2462,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Carry the bed out under the open sky",
@@ -2262,12 +2490,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "bed"
+   "start": "bed",
+   "ends": {
+    "good": "The following summer you meet Eira at the fork again. This time she has the reins of a little cart. Gunn has already put a bag of her own in the back. \"I thought I might come up and learn. May I?\" Eira gives a sharp whistle. A dog puts both front paws on your chest. \"Start by getting that one to listen to you.\"",
+    "okay": "You find Eira sorting wool by the farm door. Gunn brings down a fleece from the hill every few days, and with it a long account of what the flock has been up to. Today Eira holds the fleece to her nose. \"Go back,\" she tells Gunn. \"You have just told me all about the wrong sheep.\"",
+    "bad": "The shepherd takes the flock over the ridge, beyond the sound of Eira's whistle. Gunn brings her out to the fork anyway. You meet them there on the day the flock comes down for winter. Eira gives the old call. The sheep turn their heads, waiting. A single shout from the shepherd sends them past her down the hill."
+   }
   },
   {
    "id": "the_quiet_end",
@@ -2357,7 +2592,9 @@
          ]
         },
         "next": "fire"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Watch what Koll does with the rope",
@@ -2385,7 +2622,8 @@
          ]
         },
         "next": "seat"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Go sit with Koll",
@@ -2404,7 +2642,9 @@
         },
         "next": "fire"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Tell Arn how Brim collected his share",
@@ -2427,7 +2667,8 @@
         },
         "next": "seat"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2454,7 +2695,8 @@
          "renown": 4,
          "flags": [
           "arn_confessed",
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_seat_1"
          ]
         },
         "next": null
@@ -2472,11 +2714,14 @@
           "Bring Arn and Koll together in private"
          ],
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_seat_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Work out the unpaid share",
@@ -2499,7 +2744,8 @@
           "honor": 2
          },
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_seat_2"
          ]
         },
         "next": null
@@ -2512,11 +2758,14 @@
           "Find the old crew tally"
          ],
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_seat_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Turn the cup towards Thorhalla",
@@ -2542,7 +2791,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Give Arn the pleasant story Thorhalla asked for",
@@ -2562,12 +2813,15 @@
           "honor": -2
          },
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_bad_the_quiet_end_seat_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       }
      ]
     },
@@ -2595,7 +2849,9 @@
          "hp": -1
         },
         "next": "beam"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask why Koll stayed aboard",
@@ -2638,7 +2894,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Call Arn a coward",
@@ -2660,12 +2918,15 @@
           }
          ],
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_bad_the_quiet_end_fire_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Lay a place for the lost rower",
@@ -2680,12 +2941,15 @@
          },
          "flags": [
           "empty_place",
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_fire_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -2705,7 +2969,8 @@
         "effects": {
          "flags": [
           "arn_record",
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_beam_1"
          ],
          "xp": 20
         },
@@ -2719,11 +2984,14 @@
           "Return with a longer ladder"
          ],
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_beam_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Read the worn marks through the loops",
@@ -2763,7 +3031,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Cut down the rope for Koll",
@@ -2789,7 +3059,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask Thorhalla to guard the beam until the assembly",
@@ -2806,17 +3078,25 @@
           "honor": 2
          },
          "flags": [
-          "the_quiet_end_done"
+          "the_quiet_end_done",
+          "ho_good_the_quiet_end_beam_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     }
    },
-   "start": "table"
+   "start": "table",
+   "ends": {
+    "good": "Koll brings an oar to the hall and lays it across two stools. \"My brother sits here. I sit there. Now you tell it.\" Arn taps the oar where the little boat would have been. You hold the cup to his ear. For once the two men get all the way through that night together. Then Koll asks to hear it again.",
+    "okay": "Arn and Koll meet by the shore when the boats come in. They can agree on the wind now, and on how much water was in the little boat. You see Thorhalla bring them a hot meal. When she asks whose hand was on the rope, both men reach for the same spoon.",
+    "bad": "At the next launch a boy ties a line badly. The crew laughs and calls it the knot that Koll's brother taught them. You see Koll standing in the water with his trousers rolled up, ready to push. He wipes the wet sand from his hands and goes home. The boy runs after him with the rope still round his waist."
+   }
   },
   {
    "id": "six_red_beads",
@@ -2886,7 +3166,8 @@
          "hp": -1
         },
         "next": "fire"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Haki to show you his best work",
@@ -2919,7 +3200,8 @@
          ]
         },
         "next": "girl"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Buy the lot for bread",
@@ -2942,7 +3224,9 @@
         },
         "next": "girl"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Carry a bead straight to Haki",
@@ -2961,7 +3245,9 @@
         },
         "next": "fire"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -2987,7 +3273,8 @@
          ],
          "flags": [
           "yrla_fed",
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_girl_1"
          ],
          "alt": {
           "flag": "six_bought",
@@ -3009,11 +3296,14 @@
           "Bring a healer to Yrla"
          ],
          "flags": [
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_girl_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Show her how to smooth a cracked edge",
@@ -3053,7 +3343,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Smash the bad beads under a stone",
@@ -3082,7 +3374,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Help her sell them as good beads",
@@ -3098,7 +3391,8 @@
          },
          "flags": [
           "red_fraud",
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_bad_six_red_beads_girl_4"
          ],
          "alt": {
           "flag": "six_bought",
@@ -3107,7 +3401,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       }
      ]
     },
@@ -3135,7 +3431,9 @@
          "hp": -1
         },
         "next": "string"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Bargain for a lesson at his fire",
@@ -3160,7 +3458,8 @@
          ],
          "flags": [
           "yrla_lesson",
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_fire_2"
          ]
         },
         "next": null
@@ -3173,11 +3472,14 @@
           "Find charcoal for Yrla's lesson"
          ],
          "flags": [
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_fire_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Pay for the missing glass",
@@ -3195,12 +3497,15 @@
           }
          ],
          "flags": [
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_fire_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask for string and a needle",
@@ -3214,7 +3519,8 @@
         },
         "next": "string"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -3262,7 +3568,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Work out a faster order",
@@ -3286,7 +3594,8 @@
           }
          ],
          "flags": [
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_string_2"
          ]
         },
         "next": null
@@ -3299,11 +3608,14 @@
           "Replace the spilled beads"
          ],
          "flags": [
-          "six_red_beads_done"
+          "six_red_beads_done",
+          "ho_good_six_red_beads_string_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Demand she be paid for the test",
@@ -3329,7 +3641,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give Yrla the whole bench and step away",
@@ -3351,12 +3665,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "cloth"
+   "start": "cloth",
+   "ends": {
+    "good": "A string of tiny red birds hangs over Haki's bench. Each has a white line round its middle. You ask which one he made. \"Look at the feet,\" he says. \"A bird needs two.\" Yrla leans over his shoulder. \"He made the one with three, but I can take one off, and if you like I can do it now.\"",
+    "okay": "Yrla still sorts ash in the mornings. In the afternoon she has the end of the bench to herself. You ask her the price of a little blue bead. She names a sum that makes Haki drop his rod. \"You said to count the cost of the charcoal,\" she tells him. \"It took me all afternoon.\"",
+    "bad": "A woman brings the necklace back wrapped in a strip of linen spotted with blood. Haki pays her for the whole string. He takes his little board down and sends Yrla away with the last of her wages. When you catch up with her, she is trying to sell the grey cloth. She folds the cut edges out of sight."
+   }
   },
   {
    "id": "night_shift",
@@ -3421,6 +3742,9 @@
            "id": "asny",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_night_shift_barn_1"
          ]
         },
         "next": "straw"
@@ -3428,10 +3752,15 @@
        "lose": {
         "text": "Your arms give out and the stick swings back against your knee. Viggo calls you over to the lamp and cuts a mark while you limp across the floor. He has taken part of your pay before you even agreed on a wage.",
         "effects": {
-         "hp": -2
+         "hp": -2,
+         "flags": [
+          "ho_good_night_shift_barn_1"
+         ]
         },
         "next": "lamp"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Count the cuts Viggo makes",
@@ -3454,7 +3783,9 @@
          "hp": -1
         },
         "next": "straw"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Pull the fallen stick into the straw",
@@ -3468,7 +3799,9 @@
         },
         "next": "straw"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Tell Viggo how Grim keeps count of chores",
@@ -3488,7 +3821,8 @@
         },
         "next": "lamp"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -3516,7 +3850,8 @@
           "mercy": 2
          },
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_straw_1"
          ]
         },
         "next": null
@@ -3534,11 +3869,14 @@
           "Fetch help for the hurt worker"
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_straw_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Carry him to the warm kitchen",
@@ -3559,7 +3897,8 @@
           }
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_straw_2"
          ]
         },
         "next": null
@@ -3572,11 +3911,14 @@
           "Earn the injured man's wage"
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_straw_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask Asny to report the accident herself",
@@ -3601,7 +3943,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Put silver in the man's sound hand",
@@ -3616,12 +3960,15 @@
           "mercy": 3
          },
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_straw_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -3649,7 +3996,9 @@
          "hp": -1
         },
         "next": "roof"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Make Viggo promise full pay for saving the grain",
@@ -3672,7 +4021,8 @@
           "honor": 3
          },
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_lamp_2"
          ]
         },
         "next": null
@@ -3685,10 +4035,15 @@
            "id": "viggo",
            "bond": -6
           }
+         ],
+         "flags": [
+          "ho_good_night_shift_lamp_2"
          ]
         },
         "next": "roof"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Take his place and cut no marks",
@@ -3711,7 +4066,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Cut a mark each time Viggo shuts his eyes",
@@ -3734,7 +4091,38 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Offer to watch for a share of the fines",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "Viggo hands you the knife. \"A fine sharp eye is worth half of what it saves me.\" You take the seat by the lamp while he goes for the ladder. You are warm at last.\n\nAsny closes her eyes for three strokes at a time. You count seven such rests before Viggo returns with the ladder. He gives you your share and sends Asny home. She holds out her hand for her pay. Viggo puts the seven little chips of wood in it.",
+        "effects": {
+         "silver": 7,
+         "people": [
+          {
+           "id": "asny",
+           "bond": -15
+          },
+          {
+           "id": "viggo",
+           "bond": 6
+          }
+         ],
+         "flags": [
+          "ho_bad_viggo_fines",
+          "night_shift_done"
+         ],
+         "log": "Viggo paid you out of the wages he took from Asny.",
+         "qend": "night_shift_done"
+        }
+       }
       }
      ]
     },
@@ -3755,7 +4143,8 @@
          "hp": -1,
          "silver": 12,
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_roof_1"
          ]
         },
         "next": null
@@ -3768,11 +4157,14 @@
           "Find dry floor space for Viggo"
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_roof_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Cut a channel through the snow",
@@ -3810,7 +4202,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Order everyone out before the roof falls",
@@ -3830,12 +4224,15 @@
           }
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_roof_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Brace the wall with the ladder",
@@ -3853,17 +4250,25 @@
           }
          ],
          "flags": [
-          "night_shift_done"
+          "night_shift_done",
+          "ho_good_night_shift_roof_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "barn"
+   "start": "barn",
+   "ends": {
+    "good": "You hear Asny's stick again when the next threshing begins. Two quick blows bring half the crew out into the yard to stretch their backs. Two more bring the others out. Viggo says he has never paid so much for people to stand about. Asny hands him a stick. \"Up and down. You have until I come back.\"",
+    "okay": "The hands have found a warm corner to rest in between turns on the floor. Viggo still brings his knife to work, so they take turns watching him too. You sit down beside Asny. She hands you a sheaf and gives you a gentle push. \"Lean it there. If he can see my feet, I lose a mouthful of supper.\"",
+    "bad": "Asny has to sell her winter cloak to pay for food. You see it on Viggo's shoulders the next time he comes to market. He turns up the hem to show you where the wet has got into the wool. \"A fine thick cloak. I got it for half what she asked.\" Asny walks past him with straw stuffed down her sleeves."
+   }
   },
   {
    "id": "a_cut_of_the_road",
@@ -3943,7 +4348,9 @@
          ]
         },
         "next": "cart"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Look under Asbjorg's cart",
@@ -3966,7 +4373,8 @@
          "hp": -1
         },
         "next": "post"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Wait until the cloud covers the sun",
@@ -3980,7 +4388,8 @@
         },
         "next": "post"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Climb onto the cart with Asbjorg",
@@ -3999,7 +4408,8 @@
         },
         "next": "cart"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -4133,7 +4543,8 @@
          },
          "flags": [
           "salt_smuggler",
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_bad_a_cut_of_the_road_cart_1"
          ]
         },
         "next": null
@@ -4146,11 +4557,14 @@
           "Ask the smith to claim his rings"
          ],
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_bad_a_cut_of_the_road_cart_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": -1,
+       "th": "word"
       },
       {
        "t": "Persuade Asbjorg to pay for the rings",
@@ -4173,7 +4587,8 @@
           "honor": 2
          },
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_cart_2"
          ]
         },
         "next": null
@@ -4191,11 +4606,14 @@
           "Warn the smith about Asbjorg"
          ],
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_cart_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Tell Rolf where the bag hangs",
@@ -4222,7 +4640,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Take a ring as your own fee",
@@ -4245,12 +4665,15 @@
           }
          ],
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_bad_a_cut_of_the_road_cart_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word"
       }
      ]
     },
@@ -4277,7 +4700,8 @@
          ],
          "flags": [
           "rolf_free",
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_price_1"
          ]
         },
         "next": null
@@ -4290,11 +4714,14 @@
           "Bring a lawspeaker to Rolf's sale"
          ],
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_price_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Recall the local price for a broken contract",
@@ -4317,7 +4744,8 @@
           "honor": 2
          },
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_price_2"
          ]
         },
         "next": null
@@ -4330,11 +4758,14 @@
           "Learn the terms of Rolf's bargain"
          ],
          "flags": [
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_good_a_cut_of_the_road_price_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Return the extra fees to the porters",
@@ -4357,7 +4788,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Help Rolf bury the box",
@@ -4375,17 +4808,25 @@
          ],
          "flags": [
           "hidden_road_silver",
-          "a_cut_of_the_road_done"
+          "a_cut_of_the_road_done",
+          "ho_bad_a_cut_of_the_road_price_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "word"
       }
      ]
     }
    },
-   "start": "bar"
+   "start": "bar",
+   "ends": {
+    "good": "Rolf stands at the bar with a group of porters when you arrive. They have brought their own weights, and the road owner has agreed to use them. \"Any more charges?\" the owner asks. \"One,\" says Asbjorg. \"By my mule's good teeth, somebody owes me a turnip.\" Rolf takes one from his pouch and bites it in half.",
+    "okay": "There are two sets of stones at the post now. The man at the bar uses one and the drivers use the other. You wait behind Asbjorg while they weigh a sack for the third time. \"By my mule's strong back,\" she says, \"we shall be here till the salt wears through the bag.\" A thin white heap grows between her boots.",
+    "bad": "The road owner sends a man to search every driver and take all the silver at the bar. You see him turn out Rolf's little box and shake the last scrap into his purse. Rolf goes down on his knees to look for a piece that rolled away. The man puts his boot over it. \"Those are my orders,\" he says."
+   }
   },
   {
    "id": "sleeping_dogs",
@@ -4465,7 +4906,9 @@
          "hp": -1
         },
         "next": "kitchen"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Kara for the rest of her song",
@@ -4493,7 +4936,8 @@
          "renown": -2
         },
         "next": "kitchen"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Follow Orri out with the dog",
@@ -4512,7 +4956,9 @@
         },
         "next": "dog"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Call the dog with the whistle of the Hunt",
@@ -4530,7 +4976,8 @@
         },
         "next": "song"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -4556,7 +5003,8 @@
          ],
          "flags": [
           "dog_cleared",
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_dog_1"
          ]
         },
         "next": null
@@ -4574,11 +5022,14 @@
           "Find the fish seller for Orri"
          ],
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_dog_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Lift the well lid and look down",
@@ -4611,7 +5062,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Keep Orri's secret and vouch for the dog",
@@ -4631,12 +5084,15 @@
           "honor": -1
          },
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_bad_sleeping_dogs_dog_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "word"
       },
       {
        "t": "Tell Herdis about the stolen fat",
@@ -4659,7 +5115,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -4709,7 +5166,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Get Kara to sing her claim downstairs",
@@ -4730,7 +5189,8 @@
           }
          ],
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_song_2"
          ]
         },
         "next": null
@@ -4743,11 +5203,14 @@
           "Collect Kara's wages from the guests"
          ],
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_song_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give the bone to the hound",
@@ -4768,12 +5231,15 @@
           }
          ],
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_bad_sleeping_dogs_song_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people"
       },
       {
        "t": "Hire Kara to sing until the cook finds supper",
@@ -4796,7 +5262,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -4834,7 +5302,9 @@
          ]
         },
         "next": "store"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Trace the drops on the floor",
@@ -4857,7 +5327,8 @@
          "hp": -1
         },
         "next": "store"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Bar the kitchen and cook porridge",
@@ -4877,12 +5348,15 @@
           "mercy": 2
          },
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_kitchen_3"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Take the knife away and leave",
@@ -4907,7 +5381,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -4955,7 +5430,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Carry the spare food out to the tables",
@@ -4993,7 +5470,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask the lad to tell Orri what he saw",
@@ -5019,7 +5497,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Guard the store for late travellers",
@@ -5039,17 +5519,25 @@
           }
          ],
          "flags": [
-          "sleeping_dogs_done"
+          "sleeping_dogs_done",
+          "ho_good_sleeping_dogs_store_4"
          ]
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "hearth"
+   "start": "hearth",
+   "ends": {
+    "good": "The old hound has a place under the kitchen bench now. Herdis gives him a smell of everything she puts away. You see why when she sends him to find a dish of cold tongue. He leads her straight to a sleeping guest. \"Easy,\" Orri whispers as the dog climbs onto the bench. \"Let the man finish chewing.\"",
+    "okay": "Orri keeps the hound in the yard during meals. As soon as Herdis puts her knife away the old fellow may come in for his oats. You hear Kara try a new verse about a dog who waits outside for hours. The door swings open halfway through. Orri has been waiting in the rain as well.",
+    "bad": "By the first snow the hall has hired another dog keeper. The guests still say the old hound stole their meat. He walks out of the valley with the pack at his heels and the old hound across his shoulders. You take a turn carrying the dog. At the bend you feel the tail beat once against your arm. Someone in the hall has dropped a spoon."
+   }
   },
   {
    "id": "the_first_wake",
@@ -5129,7 +5617,9 @@
          "hp": -2
         },
         "next": "surf"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Jam a log across the track",
@@ -5152,7 +5642,9 @@
          "hp": -2
         },
         "next": "surf"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Drop down to see who spoke",
@@ -5168,7 +5660,8 @@
         },
         "next": "keel"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Let the rope go and pull the man clear",
@@ -5178,11 +5671,16 @@
        "win": {
         "text": "You catch a wool sleeve and haul the young man out on his back. His mallet comes with him and lands between your boots. The boat rolls past on the logs. Both of you are safe on the beach as Gro floats away.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_the_first_wake_beach_4"
+         ]
         },
         "next": "surf"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -5215,7 +5713,9 @@
          "hp": -1
         },
         "next": "board"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Bring Hallbjorg down to read the names",
@@ -5248,7 +5748,9 @@
          ]
         },
         "next": "board"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Go straight to Gro with Hauk's claim",
@@ -5267,7 +5769,8 @@
         },
         "next": "board"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Make a copy of the names in soft clay",
@@ -5281,7 +5784,34 @@
         },
         "next": "board"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Kick the strip loose for five pieces of silver",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "people",
+       "win": {
+        "text": "Gro calls down from the bow. \"Five pieces of silver to whoever gets that strip off before the tide turns!\" Hauk is still holding one end when you give the oak a hard kick. You can hear the pegs starting to give way, so you kick again.\n\nHauk cries out. His hand is caught between the loose strip and the keel. Hallbjorg crawls under with a wedge to lift the wood. When Gro comes down with your silver, Hauk is still trying to straighten his fingers.",
+        "effects": {
+         "silver": 5,
+         "people": [
+          {
+           "id": "hauk",
+           "bond": -18
+          }
+         ],
+         "flags": [
+          "ho_bad_launch_fee",
+          "the_first_wake_done"
+         ],
+         "log": "You earned five pieces of silver getting the strip off in a hurry. Hauk's hand was caught against the keel.",
+         "qend": "the_first_wake_done"
+        }
+       }
       }
      ]
     },
@@ -5299,17 +5829,25 @@
        "win": {
         "text": "You carry the plug in your teeth and catch a rope hanging over the side. Gro hauls you in by the shoulders. Water sloshes over the floorboards as she takes the plug. You reach the leaking boat before it leaves the shallows.",
         "effects": {
-         "hp": -1
+         "hp": -1,
+         "flags": [
+          "ho_good_the_first_wake_surf_1"
+         ]
         },
         "next": "boat"
        },
        "lose": {
         "text": "Cold water takes your breath and the plug slips out of your mouth. Hauk drags you back to shore while Hallbjorg throws a line to Gro. She catches it and ties it fast. The crew can pull her in from the beach.",
         "effects": {
-         "hp": -3
+         "hp": -3,
+         "flags": [
+          "ho_good_the_first_wake_surf_1"
+         ]
         },
         "next": "rope"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Cast a line over the bow",
@@ -5332,7 +5870,9 @@
          "silver": -3
         },
         "next": "boat"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Send Hauk after a rescue rope",
@@ -5351,7 +5891,9 @@
         },
         "next": "rope"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Wade out along the sandbar with the plug",
@@ -5365,7 +5907,9 @@
         },
         "next": "boat"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -5386,7 +5930,8 @@
          "renown": 4,
          "flags": [
           "crew_board",
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_board_1"
          ]
         },
         "next": null
@@ -5404,11 +5949,14 @@
           "Find a longer board for the crew"
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_board_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Lead a song naming the workers",
@@ -5429,7 +5977,8 @@
           }
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_board_2"
          ]
         },
         "next": null
@@ -5442,11 +5991,14 @@
           "Learn the rope makers' names"
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_board_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give the blank space to the cook",
@@ -5471,7 +6023,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Carry the board to the yard gate",
@@ -5497,7 +6051,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -5543,7 +6099,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Find a way through the shallows",
@@ -5581,7 +6139,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Cut the net away",
@@ -5606,7 +6166,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Drop the anchor and bail",
@@ -5629,7 +6190,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     },
@@ -5657,7 +6220,8 @@
           "courage": 2
          },
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_1"
          ]
         },
         "next": null
@@ -5670,7 +6234,8 @@
           "Take Hauk to a bone setter"
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_1"
          ]
         },
         "next": null
@@ -5695,7 +6260,8 @@
          ],
          "renown": 4,
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_2"
          ]
         },
         "next": null
@@ -5708,7 +6274,8 @@
           "Help Hallbjorg patch the bow"
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_2"
          ]
         },
         "next": null
@@ -5733,7 +6300,8 @@
           }
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_3"
          ]
         },
         "next": null
@@ -5756,7 +6324,8 @@
           }
          ],
          "flags": [
-          "the_first_wake_done"
+          "the_first_wake_done",
+          "ho_good_the_first_wake_rope_4"
          ]
         },
         "next": null
@@ -5766,7 +6335,12 @@
      ]
     }
    },
-   "start": "beach"
+   "start": "beach",
+   "ends": {
+    "good": "Gro takes you out to see what the boat can do with a full load. On the way in she asks what it would cost to build another just like it. Hallbjorg starts naming tools. Hauk takes a little knife from his belt and cuts a tiny boat into the handle of an oar. \"There,\" he says. \"That one is free.\"",
+    "okay": "Gro gets the boat out most mornings now. She makes a slow turn just off the beach so the builders can see how the bow sits in the water. You hear her ask what it would cost to have it sit a little higher. Hallbjorg leans over the side and lifts out Gro's basket of hooks.",
+    "bad": "Hauk can close his hand now, but the two smallest fingers will not open again. You find him cutting pegs for a man who used to sweep his bench. He asks you to hold a piece of oak steady. For a moment the old curve of a ship's bow takes shape under his knife. Then his hand locks round the handle."
+   }
   }
  ]
 }

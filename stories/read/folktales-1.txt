@@ -1,8 +1,8 @@
-WYRDSAGA: STORIES. Folktales, file 1 of 3
+WYRDSAGA: STORIES. Folktales, file 1 of 4
 
 ======================================================================
 SCENE the_spare_oar: The Spare Oar
-adult: False, where: [coast], season: [autumn], time: [night], needs: not_flags: [the_spare_oar_done], min_age: 0, start: beach
+adult: False, where: [coast], season: [autumn], time: [night], needs: not_flags: [the_spare_oar_done], min_age: 0, start: beach, ends: good: Brim's mother takes a stool down to the boats. By the time you visit again, every crew on the beach brings her a share of the catch. A young fellow puts down one cod and quietly slips a second under her stool. An oar knocks twice against his boat. "I can count to two without your help, Brim," she says., okay: You find Brim's mother gutting a fine catch on her doorstep. She shows you the empty rack where last week's fish ought to be drying. "They do remember me when the water gets rough." She gives you a basket and points down the hill. "It has been flat calm since morning. Go and remind them.", bad: The crews move their boats round the headland. Brim's mother still walks down to the old landing every morning with a basket on her arm. You follow her one day. She sits at the water's edge and rocks back and forth in time with the strokes of an oar. "Rest," she begs. The rowing goes on.
 People: id: yrsa, name: Yrsa, gender: woman, age: 42, role: Boat owner. She clips the ends off orders.; id: brim, name: Brim, gender: man, age: ancient, role: Drowned oarsman. He calls the stroke.
 
 [step beach] 
@@ -11,56 +11,56 @@ Yrsa pays you to help turn her boat over for the night. The catch lies in basket
 Halfway up the beach you hear the blade scrape over stones. It goes out to its full length. It comes back wet.
 Yrsa sets down her basket. Down by the boat a man calls the stroke in a low, steady voice. He has to stop now and then to cough up water.
 "Brim," she says. "Still at it."
-  * Read the tracks   (roll: stat: PER, dc: 12)
+  * Read the tracks   (roll: stat: PER, dc: 12, mark: 0)
     goes well: You find deep heel marks under the rim. They lead up the beach to a basket with a strip of red wool on the handle. A wet thumb has drawn a line across the fish where a fair share would come to.
       -> effects: xp: 15, next: hold
     goes wrong: A wave takes your feet away. Your cheek hits the hull. Through a split in the wood you see Brim sitting upside down on the bench. His feet press against the sky. He points past you at the fish. A crab walks across his open eye.
       -> effects: hp: -2, next: hold
-  * Ask Yrsa what she owes him
+  * Ask Yrsa what she owes him   (mark: 1, th: word)
     then: "Food for his old mother. Every landing. Till she dies." Yrsa rubs salt off her wrists. "She eats better than I do." The oar slides up the stones and stops against her ankle. "Well. She used to." She hides her purse behind her back.
       -> effects: people: [id: yrsa, bond: -4], next: hold
-  * Put your weight on the blade
+  * Put your weight on the blade   (mark: 0)
     then: The blade lifts you off the ground. For a breath you stand high enough to see over the boat. There is a long black wake behind it on the dry stones. At the far end sits an empty boatman's bench.
       -> effects: hp: -1, next: hold
-  * Take your pay and go inland
+  * Take your pay and go inland   (mark: 0)
     then: Yrsa throws you a twist of silver. The stroke follows you up the hill until the sea drops out of sight. Then a woman's voice takes up the call. At the ridge a basket of fish rolls past you downhill.
       -> effects: silver: 6, flags: [left_yrsa; the_spare_oar_done]
 
 [step hold] 
 The hull rises on a pair of swollen shoulders. Brim looks from Yrsa to you. "Pull. Rest. Pull. Rest." His hand closes round the oar. "A share ashore or a hand aboard." Beside Yrsa stands a basket of fish with red wool on the handle. The tally stick for the catch is pushed through the wool. She keeps her foot against it.
-  * Pull the basket free   (roll: stat: STR, dc: 12)
+  * Pull the basket free   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You pull low. Yrsa goes down on her seat and the fish spill into the wet sand. Brim stops calling. He lifts the boat high enough for you to carry the basket under it, if you bend your head. His shoulders begin to shake.
       -> effects: moral: courage: 2, next: shore
     goes wrong: The handle breaks. Yrsa kicks your knee and the boat comes down across the fish. A gap stays open at the bow. Through it Brim pushes a handful of red wool and the little wooden scoop used to divide the catch.
       -> effects: hp: -3, next: shore
-  * Offer to pay for the share
+  * Offer to pay for the share   (mark: 2, th: people)
     then: Yrsa bites the silver. "That buys the small ones." She starts picking through the catch. With each fish she puts aside the sea draws farther back. Out in the bay a roof of green planks comes into view. Smoke rises from a hole in it.
-      -> effects: silver: -6, next: shore
-  * Show Brim the cut of Yrsa's tally stick
+      -> effects: silver: -6, flags: [ho_good_the_spare_oar_hold_2], next: shore
+  * Show Brim the cut of Yrsa's tally stick   (mark: 2, th: word)
     then: You hold the stick where the moon can reach it. The shallow cuts for his mother's fish are fresh. Old cuts lie under them, rubbed nearly smooth. "Pull," Brim says. He waits a long time before he says the rest.
-      -> effects: people: [id: yrsa, bond: -6], next: shore
-  * Push Yrsa under the hull
+      -> effects: people: [id: yrsa, bond: -6], flags: [ho_good_the_spare_oar_hold_3], next: shore
+  * Push Yrsa under the hull   (mark: -2, th: people)
     then: The boat settles. Yrsa orders you to lift it. She keeps giving the order as the tide comes in over the keel. At last the boat floats free. It goes out stern first with the spare oar working hard. Her knife washes up at your feet.
-      -> effects: moral: mercy: -4, flags: [yrsa_taken; the_spare_oar_done]
+      -> effects: moral: mercy: -4, flags: [yrsa_taken; the_spare_oar_done; ho_bad_the_spare_oar_hold_4]
 
 [step shore] 
 Yrsa steps back from the catch. Under the lifted boat there is an empty place on the bench beside Brim. Brim opens his palm. In it lies a brass hook from a sea chest. "For fastening the door," he says. "Mother walks down here in her sleep." Yrsa draws a gutting knife. "Give him fish tonight and he'll come every landing."
-  * Carry the share and hook to his mother
+  * Carry the share and hook to his mother   (mark: 2, th: people)
     then: Brim ties the fish together for you with a sailor's hitch and makes you tie it again until you can do it. The old woman takes the fish through a crack in the door. You fit the hook on the inside for her. As you leave she calls the stroke softly. Far down the beach the oar comes to rest between the stones.
-      -> effects: flags: [brim_paid; the_spare_oar_done], people: [id: brim, bond: 12], moral: honor: 2
-  * Make Yrsa swear before the dead
+      -> effects: flags: [brim_paid; the_spare_oar_done; ho_good_the_spare_oar_shore_1], people: [id: brim, bond: 12], moral: honor: 2
+  * Make Yrsa swear before the dead   (mark: 2, th: word)
     then: Yrsa lays the flat of her knife against the keel and swears the share by her own breath. Brim spits seawater on the blade. When she tries to leave out the winter catch, her mouth fills with salt water too.
-      -> effects: flags: [yrsa_oath; the_spare_oar_done], people: [id: yrsa, bond: -10]
-  * Split the oar against the bow
+      -> effects: flags: [yrsa_oath; the_spare_oar_done; ho_good_the_spare_oar_shore_2], people: [id: yrsa, bond: -10]
+  * Split the oar against the bow   (mark: -1, th: home)
     then: You bring the shaft down hard. Brim folds up under the hull. Yrsa gets the fish away while the pieces still jump on the stones. You keep the blade. Come morning it has worn a wet patch through your pack.
-      -> effects: gear_add: [Broken sea oar], people: [id: brim, bond: -15], flags: [the_spare_oar_done]
-  * Take the empty bench for a crossing
+      -> effects: gear_add: [Broken sea oar], people: [id: brim, bond: -15], flags: [the_spare_oar_done; ho_bad_the_spare_oar_shore_3]
+  * Take the empty bench for a crossing   (mark: 1, th: people)
     then: You sit. The bench drops through the beach into cold green water. Beside you Brim pulls for the drowned roofs. When you surface at the headland, the hook is in your fist. Your palms bear the hard ridges of a lifetime at sea.
       -> effects: hp: -4, gear_add: [Brim's brass hook], flags: [dead_rower; the_spare_oar_done]
 
 ======================================================================
 SCENE the_weight_of_land: The Weight of Land
-adult: False, where: [mound], season: [spring], time: [day], needs: not_flags: [the_weight_of_land_done], min_age: 0, start: plough
+adult: False, where: [mound], season: [spring], time: [day], needs: not_flags: [the_weight_of_land_done], min_age: 0, start: plough, ends: good: By harvest the spring runs clear through two fields. Skarn wants you to see how straight he has cut the ditch. Halfway along it the water turns aside, runs round a single clump of flowers and comes back again. "Did you dig that bit too?" you ask. Skarn takes off his cap. "She did that bit with a spoon.", okay: A thin stream reaches the lower field every other day. The people below take turns watching for it. You sit a whole morning with a woman who has brought her washing. Just as she gathers it up to go, Geirlaug calls from under the bank. "Put the bowl down, woman." Water shoots up through the grass and catches you both under the chin., bad: They bring you a sheaf from the disputed strip. Every ear is full, and every grain you bite passes straight through your teeth like water. A whole summer's work lies on the threshing floor. When a hungry man digs for the spring, a silver spoon comes up through the soil and carefully fills the hole again.
 People: id: skarn, name: Skarn, gender: man, age: 31, role: Tenant. He asks questions he answers himself.; id: geirlaug, name: Geirlaug, gender: woman, age: ancient, role: Buried landowner. She speaks in judgments.
 
 [step plough] 
@@ -68,56 +68,56 @@ The plough cuts through a roof of birch bark. Warm air comes up out of the furro
 "Roots, is it? Aye, roots."
 A hand reaches up and brushes soil from his beard. Skarn crawls back to you without getting to his feet.
 A carved boundary stone lies on its side by the plough, pulled out of the ground not long ago. Beyond the field stands a burial mound with a fresh cut in its side. A narrow strip of turf runs from the cut to the spring. The grass on it is brown. Under your boots something heavy moves along the strip.
-  * Look down through the bark
+  * Look down through the bark   (mark: 0)
     then: A woman sits upright in a chair down there. The roots of the field hang over her face. She parts them with the back of a silver spoon and asks you to stand where she can see your feet. She counts the nails in your soles.
       -> effects: xp: 10, next: court
-  * Ask where the old boundary ran   (roll: stat: CHA, dc: 12)
+  * Ask where the old boundary ran   (roll: stat: CHA, dc: 12, mark: 1, th: word)
     goes well: "Along the spring path, was it? Aye." Skarn shows you the pale band round the stone beside the plough. It used to stand much deeper in the ground. From below comes the slow sound of hands clapping in earth. Skarn puts the stone between his knees.
       -> effects: people: [id: skarn, bond: 5], next: court
     goes wrong: "Calling me a thief, are you? Aye, you are." Skarn shouts it across the fields for everyone to hear. A silver spoon comes up through the furrow. Its bowl holds a plug of turf the exact size of his heel.
       -> effects: renown: -2, next: court
-  * Set the stone back in its socket   (req: class: [Grave-tender; Lawspeaker])
+  * Set the stone back in its socket   (req: class: [Grave-tender; Lawspeaker], mark: 2, th: home)
     then: The socket lies under a loose square of sod. You turn the carved face toward the mound as the old custom asks. A breath runs through the grass. "A witness who knows where to stand," says a woman beneath the field.
-      -> effects: people: [id: geirlaug, bond: 8], next: court
-  * Drive the ox away and abandon the strip
+      -> effects: people: [id: geirlaug, bond: 8], flags: [ho_good_the_weight_of_land_plough_3], next: court
+  * Drive the ox away and abandon the strip   (mark: 0)
     then: You lead the ox up to the road. Skarn follows with the harness across his back. Behind him the furrow opens all the way to the mound. By the time he turns round there is room for a farm beneath the earth.
       -> effects: flags: [skarn_landless; the_weight_of_land_done], moral: mercy: 1
 
 [step court] 
 Geirlaug raises her head above the furrow. A silver spoon pins her cloak shut. "The way to my water is closed. I take the field in payment. All that grows here goes with it." Skarn tries to lift a foot. Roots hold his shoe.
-  * Cut him out of his shoes   (roll: stat: DEX, dc: 12)
+  * Cut him out of his shoes   (roll: stat: DEX, dc: 12, mark: 2, th: people)
     goes well: You slip the blade under the laces. Skarn steps free and the shoes go down still standing side by side. Geirlaug turns her head toward the spring. "Fetch a drink for the court. The hearing has gone on long enough."
-      -> effects: people: [id: skarn, bond: 10], next: spring
+      -> effects: people: [id: skarn, bond: 10], flags: [ho_good_the_weight_of_land_court_1], next: spring
     goes wrong: Your blade slips into your thumb. Where the drops fall, roots catch your sleeve. Skarn tears it free and leaves his shoes behind. You reach the spring together with the roots still working their way up the cloth. A new leaf opens at your elbow.
-      -> effects: hp: -2, next: spring
-  * Ask for the right to test the water
+      -> effects: hp: -2, flags: [ho_good_the_weight_of_land_court_1], next: spring
+  * Ask for the right to test the water   (mark: 1, th: home)
     then: "Granted." Geirlaug lets the earth fall away from Skarn's feet. He leads you to the spring with short steps. "Good water, is it? Aye." He puts his back against a fresh wall of woven branches across the flow. Water trickles through his belt.
       -> effects: xp: 10, next: spring
-  * Follow the brown grass
+  * Follow the brown grass   (mark: 1, th: people)
     then: Under the dead grass you find flat stones worn hollow by bare feet. They end at a low dam. Skarn comes after you dragging a mat of roots. Each little hollow fills with water as soon as he passes it.
       -> effects: xp: 15, next: spring
-  * Uphold her claim to everything rooted here
+  * Uphold her claim to everything rooted here   (mark: -2, th: people)
     then: "So judged." The soil rises to Skarn's chin. He keeps asking whether you know what grows on a man's head. Geirlaug smooths his hair down with her spoon. Soon the field lies ready for the plough again. A lark lands where his mouth was.
-      -> effects: flags: [skarn_buried; the_weight_of_land_done], people: [id: geirlaug, bond: 10], moral: honor: -3
+      -> effects: flags: [skarn_buried; the_weight_of_land_done; ho_bad_the_weight_of_land_court_4], people: [id: geirlaug, bond: 10], moral: honor: -3
 
 [step spring] 
 The dam feeds a ditch to Skarn's seedlings. Below it the old spring bed lies dry. Geirlaug holds out her spoon from under the bank. "Fill it here, where I used to sit." A crack runs down the ditch wall.
-  * Break the dam
+  * Break the dam   (mark: 0)
     then: Water tears through the ditch wall and carries the seedlings into the spring. Geirlaug drinks. Skarn goes down on his knees in the mud to pick out the little green stems. He asks you what a sack of seed costs these days.
       -> effects: flags: [spring_free; the_weight_of_land_done], people: [id: skarn, bond: -12]
-  * Cut a narrow channel with the spoon
+  * Cut a narrow channel with the spoon   (mark: 2, th: home)
     then: You cut a groove just wide enough for the spoon. Water runs both ways. Geirlaug leaves the silver in the groove to keep it open. Skarn watches it shine. "Worth a good field, is it? Aye, a good field." His fingers stray towards the water.
-      -> effects: flags: [silver_channel; the_weight_of_land_done], xp: 20
-  * Offer your service as water bearer
+      -> effects: flags: [silver_channel; the_weight_of_land_done; ho_good_the_weight_of_land_spring_2], xp: 20
+  * Offer your service as water bearer   (mark: 2, th: word)
     then: Geirlaug sets the cold spoon against your tongue. "At the thaw. Until you lie down." She takes a mouthful from your cupped hands. A line of wet footprints leads home across the field and ends against the steep side of the mound.
-      -> effects: quests_add: [Bring water to Geirlaug each spring], people: [id: geirlaug, bond: 12], flags: [the_weight_of_land_done]
-  * Buy the crop and leave the path dry
+      -> effects: quests_add: [Bring water to Geirlaug each spring], people: [id: geirlaug, bond: 12], flags: [the_weight_of_land_done; ho_good_the_weight_of_land_spring_3]
+  * Buy the crop and leave the path dry   (mark: -1, th: home)
     then: Skarn takes your silver and cuts your mark into the ditch post. Geirlaug withdraws her hand. Small green shoots rise along the dry bed. Each bears a folded ear of grain. From inside the folds comes the sound of grinding teeth.
-      -> effects: silver: -12, people: [id: geirlaug, bond: -16], flags: [cursed_grain; the_weight_of_land_done]
+      -> effects: silver: -12, people: [id: geirlaug, bond: -16], flags: [cursed_grain; the_weight_of_land_done; ho_bad_the_weight_of_land_spring_4]
 
 ======================================================================
 SCENE the_hole_in_the_door: The Hole in the Door
-adult: False, where: [hall], season: [winter], time: [night], needs: not_flags: [the_hole_in_the_door_done], min_age: 0, start: bed
+adult: False, where: [hall], season: [winter], time: [night], needs: not_flags: [the_hole_in_the_door_done], min_age: 0, start: bed, ends: good: Torhild puts a bed in the loft for anyone who comes late. She takes you up to try it. There is a ladder at either end and the whole side facing the hayfield swings open. You ask how a guest is supposed to keep warm. "I have plenty of blankets," she says. "Try getting out in a hurry.", okay: Torhild still takes guests, though she asks each one to sit up with her until the moon clears the roof. You nearly fall asleep over a game of stones. Something pulls a long grey hair out of the wall beside your cheek. Torhild quietly moves your stone back. She taps the board until you sit up straight., bad: Nobody stays at Torhild's now. A little way down the road you hear her whisper for help. You run back and find her standing in the yard with both hands pressed over her mouth. From inside the house her own voice calls out quite clearly, "Come in. You can have my bed." Torhild gets between you and the door.
 People: id: torhild, name: Torhild, gender: woman, age: 54, role: Hall keeper. She whispers even outdoors.; id: mirka, name: Mirka, gender: woman, age: ancient, role: Night rider. She borrows the sleeper's voice.
 
 [step bed] 
@@ -125,107 +125,51 @@ A lock of horsehair hangs from every bed in Torhild's hall. Yours is still damp.
 "Easier for me to lift you that way."
 She takes her stool by the door. A peg rests in her lap. The fire burns down. Somewhere in the dark a horse begins to sweat. The smell gets stronger.
 Across the hall Torhild's chin sinks to her breast. The hair at the foot of your bed begins to braid itself.
-  * Watch the door   (roll: stat: PER, dc: 12)
+  * Watch the door   (roll: stat: PER, dc: 12, mark: 1, th: people)
     goes well: A thread of mist comes through a hole where a knot has fallen out. It thickens as it crosses the floor. You see the peg roll off Torhild's lap just as a bare heel settles on her ribs. Her breath catches halfway out.
       -> effects: xp: 15, next: ride
     goes wrong: The smoke stings your eyes. By the time you can see again, the horsehair has drawn tight round your wrist. Torhild lies on the floor beside her stool. Deep dents appear in the wool over her breast. Her lips have turned blue.
       -> effects: hp: -2, next: ride
-  * Tug the braid loose
+  * Tug the braid loose   (mark: 0)
     then: The hair cuts your fingers. The braid comes apart all the way up to the rafters. Something drops from the far end onto Torhild. Her eyes open wide. Her lips move with the soft click of a horse eating oats.
       -> effects: hp: -1, next: ride
-  * Call Torhild by her name
+  * Call Torhild by her name   (mark: 1, th: people)
     then: She wakes just long enough to whisper a warning. "Mirka comes through wood. Keep her way open till she's off me." Her back bends over the stool. The sound of hooves goes round the hall at a walk. The stool legs scrape the boards.
       -> effects: people: [id: torhild, bond: 5], next: ride
-  * Slip outside and peg the hole behind you
+  * Slip outside and peg the hole behind you   (mark: -2, th: people)
     then: The door shakes in its frame. Torhild whispers through the boards until the frost melts under your ear. At daybreak you pull the peg. A long grey braid spills out through the hole and lies steaming in the snow. The end is still warm.
-      -> effects: flags: [ragna_lost; the_hole_in_the_door_done], moral: honor: -3
+      -> effects: flags: [ragna_lost; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_bed_4], moral: honor: -3
 
 [step ride] 
 Mirka sits astride Torhild's chest. Her knees press deep into the wool. "A guest for the night," she whispers in Torhild's voice. "That's what she promised me." Torhild's fingers creep towards the peg.
-  * Lift Mirka while Torhild crawls clear   (roll: stat: STR, dc: 15)
+  * Lift Mirka while Torhild crawls clear   (roll: stat: STR, dc: 15, mark: 2, th: people)
     goes well: You get your shoulder under a weight that keeps growing. Torhild rolls clear. The weight slides down your back and lands on the rushes. In the red light you see a small grey woman busy tying knots in her hair.
-      -> effects: hp: -1, next: wake
+      -> effects: hp: -1, flags: [ho_good_the_hole_in_the_door_ride_1], next: wake
     goes wrong: Your knees hit the floor. The weight presses the air out of you. Torhild hooks your belt with her foot and drags you sideways. Mirka falls between you and catches her long dark hair in the legs of the stool.
-      -> effects: hp: -4, next: wake
-  * Scatter the loose horsehair
+      -> effects: hp: -4, flags: [ho_good_the_hole_in_the_door_ride_1], next: wake
+  * Scatter the loose horsehair   (mark: 1, th: people)
     then: Mirka leans down to gather it. A strand slips away each time she closes her hand. Soon she is on the floor picking through the rushes. Torhild draws a long breath that ends in a thin whistle. She clutches her ribs with both hands.
       -> effects: xp: 15, next: wake
-  * Whisper a promise of warm bedding in the stable
+  * Whisper a promise of warm bedding in the stable   (mark: 0)
     then: Mirka climbs down and tests the floor with a toe. "Warm enough to run?" Through the wall a horse kicks the boards. Torhild grips your sleeve. Her own voice is barely loud enough to reach you under the pounding. A nail works loose above her head.
       -> effects: people: [id: torhild, bond: 8], next: wake
-  * Let Torhild pay for the bed she promised
+  * Let Torhild pay for the bed she promised   (mark: -2, th: people)
     then: At cockcrow Mirka slips away through the door. Torhild lives. She has to sit up to breathe. When the next guest comes in from the cold she points to your bed and whispers the old words about the wool cover.
-      -> effects: flags: [ragna_broken; the_hole_in_the_door_done], moral: mercy: -3
+      -> effects: flags: [ragna_broken; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_ride_4], moral: mercy: -3
 
 [step wake] 
 Torhild slips the peg into the hole. Mirka stands trapped in the hall, small enough to step over. "Let me out." The voice is still Torhild's. The real Torhild opens her mouth and out comes a horse's cry.
-  * Pull the peg at once
+  * Pull the peg at once   (mark: 0)
     then: Mist streams over your knuckles. Torhild coughs and whispers her thanks. In the yard a horse starts running round its post. The rope creaks all night. By morning the mane is a hard knot against the neck. Foam hangs in ropes from its mouth.
       -> effects: flags: [mirka_free; the_hole_in_the_door_done], people: [id: mirka, bond: 10]
-  * Demand Torhild's voice before opening the way
+  * Demand Torhild's voice before opening the way   (mark: 2, th: people)
     then: Mirka puts her lips to Torhild's ear. A whisper passes between them. You pull the peg and the grey shape thins away. "I knew what would happen to you," Torhild says aloud. Her voice carries to every bed in the hall.
-      -> effects: flags: [ragna_voice; the_hole_in_the_door_done], people: [id: torhild, bond: 12]
-  * Keep the peg in until sunrise
+      -> effects: flags: [ragna_voice; the_hole_in_the_door_done; ho_good_the_hole_in_the_door_wake_2], people: [id: torhild, bond: 12]
+  * Keep the peg in until sunrise   (mark: -1, th: people)
     then: Sunlight creeps under the door. Mirka unravels from the feet up. A braid remains on the floor. You can hear Torhild whisper inside it when you hold it close. Across the hall she scratches words in the cold ash. The braid twists towards her fingers.
-      -> effects: gear_add: [Grey mare braid], people: [id: mirka, bond: -15], flags: [the_hole_in_the_door_done]
-  * Open the way into the stable
+      -> effects: gear_add: [Grey mare braid], people: [id: mirka, bond: -15], flags: [the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_wake_3]
+  * Open the way into the stable   (mark: -1, th: people)
     then: Torhild pays you from a purse under her stool. The stable wall takes a beating until dawn. When the yard wakes, the best horse stands with its legs wide apart. It sinks to its knees under an empty saddle. Torhild shuts the stable door herself.
-      -> effects: flags: [stable_ridden; the_hole_in_the_door_done], silver: 8
-
-======================================================================
-SCENE the_long_back: The Long Back
-adult: False, where: [river], season: [summer], time: [day], needs: not_flags: [the_long_back_done], min_age: 0, start: ford
-People: id: floki, name: Floki, gender: man, age: 25, role: Ferryman. He names a price for everything.; id: keld, name: Keld, gender: man, age: ancient, role: River horse. He repeats what people call across water.
-
-[step ford] 
-"Cheap crossing today," Floki calls from an alder tree. Water runs from the ends of his trousers. Below him a white horse grazes among the reeds.
-The ferry lies against the far bank. Its rope runs through the horse's mouth. A pack of good wool sits high on the animal's back. Behind it lies a wooden rake. Behind the rake sits a dog, quite still.
-The horse turns broadside to you. There is plenty of room behind the dog. As you watch, there is room for a cart.
-  * Look for the dog's tracks   (roll: stat: PER, dc: 12)
-    goes well: The dog has dug long furrows in the clay. They lead backwards to the water. A little patch of fur sticks to the horse's side where the dog has tried to pull a paw away. Its eyes follow you. A paw twists against the white hair.
-      -> effects: xp: 10, next: bank
-    goes wrong: The clay gives way. You catch a root and haul yourself up with a torn palm. Under the bank the horse has a mouth full of small river stones. They turn over each other as it says, "Cheap crossing today."
-      -> effects: hp: -2, next: bank
-  * Ask Floki to come down
-    then: "Cost me my boots getting up here." He shakes a branch. A boot drops onto the white back and sticks there. The dog strains towards the familiar smell. "Cost you less. Just put a hand on the rope." He points down with a bare toe.
-      -> effects: people: [id: floki, bond: -3], next: bank
-  * Call it a nokk from dry ground   (req: folk: [Sea-born; Fossegrim-born])
-    then: At the word, the horse folds in the middle. For a moment the broad back is a lane of running water. Then it straightens again. Floki drops a small iron hook into the clay beside you. "Do that again. Worth silver to me."
-      -> effects: people: [id: keld, bond: -8], next: bank
-  * Take the long road upstream
-    then: You follow the bank until the ford lies behind a bend. The dog begins to bark. The barking moves upstream faster than you can walk. At the next bend a wet rake stands upright in the middle of the road.
-      -> effects: flags: [ferry_empty; the_long_back_done]
-
-[step bank] 
-Floki points to a small iron hook in the clay. "Iron against its hide. That should free the load." The horse backs into the current. Water covers its knees. The dog lifts its nose.
-  * Throw the hook at the white flank   (roll: stat: DEX, dc: 12)
-    goes well: The iron touches hair. Everything on the horse slides down into the shallows. The dog scrambles up the bank. Floki comes down after it. The white head sinks and the ferry rope begins to run out across the pool. The far bank starts to crumble.
-      -> effects: people: [id: floki, bond: 8], next: pool
-    goes wrong: The hook catches your sleeve on the throw. The line pulls you into the shallows. Iron brushes the horse under the jaw as you tear loose. The load slides off. Floki gets the dog clear while you cough up muddy water.
-      -> effects: hp: -3, next: pool
-  * Tell Keld the ferry can carry more
-    then: "Carry more," says the horse. It tips its load into the reeds and swims under the ferry. Floki grabs the dog by the scruff. Across the pool the ferry rises high enough for daylight to show under its bottom. The dog hides behind his legs.
-      -> effects: xp: 15, next: pool
-  * Press the hook to the rope in its mouth
-    then: The horse spits the rope out so hard it strips bark from the alder. Its back turns to foam. Floki wades in for the dog. You keep the hook as a white shape passes under the ferry towards deeper water.
-      -> effects: gear_add: [Iron ferry hook], next: pool
-  * Help Floki climb onto the empty space
-    then: Floki reaches down for the rope. His fingers stick to the white neck. "That's dear," he says very quietly. The long back bends under the surface. For a while you can still see the dog sitting upright below the ripples.
-      -> effects: flags: [floki_drowned; the_long_back_done], moral: honor: -4
-
-[step pool] 
-The ferry drifts over the pool. Its loose rope snakes past your feet. From the deep comes Floki's own call. "Cheap crossing today." Floki takes the rope round his waist. "Give us a hand here."
-  * Cut him loose and let the ferry go
-    then: The end whips out of your hand. The ferry turns slowly over in the pool. Floki sits with the dog between his knees and tells you the price of every plank as it comes loose and floats away. Floki takes his cap off.
-      -> effects: flags: [floki_alive; the_long_back_done], people: [id: floki, bond: -6]
-  * Lash the rope to the alder
-    then: The alder bends until its leaves touch the water. Roots break through the bank. Then the strain eases. Floki hauls the ferry home. A neat row of little river stones lies along the seat where his fares usually sit. He sweeps them overboard with his sleeve.
-      -> effects: flags: [ferry_saved; the_long_back_done], renown: 3
-  * Call across the water in your own voice
-    then: The rope falls slack. Floki brings the ferry in and pays you well. On the far bank your voice calls for passage. Floki looks at you before he answers. The thing across the river knows the name of his dog.
-      -> effects: flags: [keld_voice; the_long_back_done], silver: 10
-  * Pull beside Floki with the rope round you both
-    then: You haul until the rope cuts through your clothes. The ferry grounds with a hard knock. Floki rolls you over and works the knot loose. Under the dark band across your belly a pulse keeps time with the river. It slows when the tide turns.
-      -> effects: hp: -5, people: [id: floki, bond: 15], flags: [the_long_back_done]
+      -> effects: flags: [stable_ridden; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_wake_4], silver: 8
 
 === END OF FILE folktales-1.txt

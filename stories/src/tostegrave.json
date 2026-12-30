@@ -103,7 +103,10 @@
            "bond": 8
           }
          ],
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_tb_empty_grave_feast_1"
+         ]
         },
         "next": "play"
        },
@@ -116,10 +119,15 @@
            "id": "toste",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_tb_empty_grave_feast_1"
          ]
         },
         "next": "play"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask your aunt who the stranger is",
@@ -141,7 +149,8 @@
         },
         "next": "play"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Look at what he drops when he stumbles",
@@ -167,7 +176,8 @@
          "hp": -1
         },
         "next": "play"
-       }
+       },
+       "mark": 0
       }
      ],
      "pic": "p2_1"
@@ -208,7 +218,8 @@
          ]
         },
         "next": "men"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Take the stick and play along as the angry god",
@@ -243,7 +254,9 @@
          ]
         },
         "next": "men"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say nothing and look towards the door",
@@ -266,7 +279,9 @@
         },
         "next": "men"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p2_1"
@@ -310,7 +325,9 @@
          ]
         },
         "next": "trapped"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask what the jarl wants with a dead man",
@@ -327,7 +344,8 @@
         },
         "next": "trapped"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Let the roasting pigs fall on the floor",
@@ -362,6 +380,34 @@
          ]
         },
         "next": "trapped"
+       },
+       "mark": 0
+      },
+      {
+       "t": "Ask Runolf to search Drifa's bed and spare Bergny",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You tell Runolf that Drifa arranged the whole visit and knows where the singer sleeps. You point out her bed and ask him to leave your aunt in peace.\n\n\"Your aunt may go,\" he says. The two men turn towards Drifa. She puts down her drum. \"I suppose I ought to be glad I have a bed.\"\n\nWhile the soldiers are pushing past the benches, Bergny gets you and Toste through the kitchen. \"I shall go back for her,\" she says. She shuts the door in your face.",
+        "effects": {
+         "people": [
+          {
+           "id": "drifa",
+           "bond": -14
+          },
+          {
+           "id": "bergny",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_bad_drifa_search"
+         ],
+         "log": "You blamed Drifa to get Bergny out of the hall. Bergny went back for her."
+        },
+        "next": "escape"
        }
       }
      ],
@@ -384,7 +430,10 @@
          "moral": {
           "courage": 3
          },
-         "renown": 3
+         "renown": 3,
+         "flags": [
+          "ho_good_tb_empty_grave_trapped_1"
+         ]
         },
         "next": "escape"
        },
@@ -393,14 +442,17 @@
         "effects": {
          "hp": -4,
          "flags": [
-          "tb_toste_hurt"
+          "tb_toste_hurt",
+          "ho_good_tb_empty_grave_trapped_1"
          ],
          "moral": {
           "courage": 3
          }
         },
         "next": "escape"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Remind Runolf that a guest is safe at a feast",
@@ -417,7 +469,8 @@
           "honor": 3
          },
          "flags": [
-          "tb_guest_law"
+          "tb_guest_law",
+          "ho_good_tb_empty_grave_trapped_2"
          ],
          "people": [
           {
@@ -439,11 +492,14 @@
           }
          ],
          "flags": [
-          "tb_drifa_seen"
+          "tb_drifa_seen",
+          "ho_good_tb_empty_grave_trapped_2"
          ]
         },
         "next": "escape"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Let Toste decide for himself",
@@ -465,7 +521,9 @@
         },
         "next": "escape"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ],
      "pic": "p2_1",
@@ -491,7 +549,8 @@
          "flags": [
           "tb_empty_grave_done",
           "tb_stayed",
-          "tb_bird"
+          "tb_bird",
+          "ho_good_tb_empty_grave_escape_1"
          ],
          "gear_add": [
           "Small carved bird"
@@ -513,14 +572,17 @@
          "flags": [
           "tb_empty_grave_done",
           "tb_suspect",
-          "tb_bird"
+          "tb_bird",
+          "ho_good_tb_empty_grave_escape_1"
          ],
          "gear_add": [
           "Small carved bird"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Go with him into the forest until dawn",
@@ -544,7 +606,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask him if he is a dead man",
@@ -567,7 +631,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ],
      "pic": "p1_3",
@@ -580,6 +645,11 @@
       }
      ]
     }
+   },
+   "ends": {
+    "good": "By the time you get back to the hall, the two old women have turned Toste's bench round to face the door. They make every soldier who comes in wipe his feet and say exactly what he wants. You sit down between them. When the youngest soldier comes in for the third time, he takes off his shoes outside.",
+    "okay": "Bergny has started gathering up the spoons. Half the guests have gone home with the wrong cloaks and the other half are trying to remember what they told Runolf. You find a soldier under the table. \"I lost a buckle,\" he says. Your aunt holds out a handful. \"Take your pick. I want to sweep.\"",
+    "bad": "When you get home, Drifa is standing outside with her drum in her arms. One of Runolf's men has cut the skin open to look inside. She shows you the split. \"You could have told them where I keep my silver too. It would have saved them a little time.\" She turns the drum upside down. A single piece of silver falls out."
    }
   },
   {
@@ -689,7 +759,8 @@
           }
          ],
          "flags": [
-          "tb_drifa_free"
+          "tb_drifa_free",
+          "ho_good_tb_nine_days_square_1"
          ]
         },
         "next": "plan"
@@ -703,10 +774,15 @@
            "id": "runolf",
            "bond": 3
           }
+         ],
+         "flags": [
+          "ho_good_tb_nine_days_square_1"
          ]
         },
         "next": "plan"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Look closely at the chest",
@@ -740,7 +816,8 @@
          ]
         },
         "next": "plan"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Walk towards the forest to find Toste",
@@ -756,7 +833,30 @@
         },
         "next": "forest"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Claim the blankets with a neighbour's mark for yourself",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "home",
+       "win": {
+        "text": "The men have thrown everything into the mud. There are two thick blankets still dry in the middle of the pile. You tell the guard they came from your house. A woman points out the blue wool she used to mend the edges. The guard waves her away.\n\nYou put the blankets under your roof and go out by the back way. At the edge of the forest a trail of fresh wood shavings leads you towards the sound of a fiddle.",
+        "effects": {
+         "gear_add": [
+          "Two wool blankets"
+         ],
+         "flags": [
+          "tb_followed",
+          "ho_bad_blankets"
+         ],
+         "log": "You took a neighbour's blankets after the search and followed the wood shavings into the forest."
+        },
+        "next": "forest"
+       }
       }
      ],
      "pic": "p1_2",
@@ -784,7 +884,8 @@
         "effects": {
          "xp": 25,
          "flags": [
-          "tb_ring_safe"
+          "tb_ring_safe",
+          "ho_good_tb_nine_days_plan_1"
          ],
          "gear_add": [
           "Wooden doll with the jarl's ring"
@@ -797,7 +898,8 @@
         "effects": {
          "flags": [
           "tb_ring_safe",
-          "tb_soldier_knows"
+          "tb_soldier_knows",
+          "ho_good_tb_nine_days_plan_1"
          ],
          "hp": -1,
          "gear_add": [
@@ -805,7 +907,9 @@
          ]
         },
         "next": "sunset"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Follow the sound of the fiddle",
@@ -817,7 +921,9 @@
         "effects": {},
         "next": "forest"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Think of a way to trick Runolf",
@@ -833,7 +939,8 @@
          "xp": 25,
          "flags": [
           "tb_ring_safe",
-          "tb_old_fish"
+          "tb_old_fish",
+          "ho_good_tb_nine_days_plan_3"
          ],
          "renown": 2,
          "gear_add": [
@@ -848,14 +955,17 @@
          "renown": -2,
          "flags": [
           "tb_ring_safe",
-          "tb_suspect"
+          "tb_suspect",
+          "ho_good_tb_nine_days_plan_3"
          ],
          "gear_add": [
           "Wooden doll with the jarl's ring"
          ]
         },
         "next": "sunset"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       }
      ],
      "pic": "p3_3"
@@ -882,7 +992,8 @@
          ],
          "flags": [
           "tb_we",
-          "tb_chest_secret"
+          "tb_chest_secret",
+          "ho_good_tb_nine_days_forest_1"
          ]
         },
         "next": "sunset"
@@ -898,11 +1009,14 @@
          ],
          "flags": [
           "tb_chest_secret",
-          "tb_he_waits"
+          "tb_he_waits",
+          "ho_good_tb_nine_days_forest_1"
          ]
         },
         "next": "sunset"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask how you wake up in a grave",
@@ -925,7 +1039,8 @@
         },
         "next": "sunset"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Give him your shoes, and hurry back",
@@ -943,7 +1058,8 @@
          ],
          "flags": [
           "tb_shoes",
-          "tb_chest_secret"
+          "tb_chest_secret",
+          "ho_good_tb_nine_days_forest_3"
          ],
          "moral": {
           "mercy": 2
@@ -951,7 +1067,9 @@
         },
         "next": "sunset"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ],
      "pic": "p5_1"
@@ -976,7 +1094,8 @@
          },
          "flags": [
           "tb_nine_days_done",
-          "tb_chest_saved"
+          "tb_chest_saved",
+          "ho_good_tb_nine_days_sunset_1"
          ],
          "people": [
           {
@@ -993,7 +1112,8 @@
          "hp": -3,
          "flags": [
           "tb_nine_days_done",
-          "tb_chest_lost"
+          "tb_chest_lost",
+          "ho_good_tb_nine_days_sunset_1"
          ],
          "people": [
           {
@@ -1003,7 +1123,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask Runolf whose side he is on",
@@ -1032,7 +1154,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Call the village together for a secret meeting",
@@ -1045,7 +1169,8 @@
          "renown": 4,
          "flags": [
           "tb_nine_days_done",
-          "tb_village_helps"
+          "tb_village_helps",
+          "ho_good_tb_nine_days_sunset_3"
          ],
          "people": [
           {
@@ -1056,7 +1181,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Press the loose board, and get the doll with the ring out before the fire takes it",
@@ -1076,7 +1203,8 @@
          "flags": [
           "tb_nine_days_done",
           "tb_ring_safe",
-          "tb_chest_lost"
+          "tb_chest_lost",
+          "ho_good_tb_nine_days_sunset_4"
          ],
          "gear_add": [
           "Wooden doll with the jarl's ring"
@@ -1095,12 +1223,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ],
      "pic": "p4_3",
      "fx": "fire"
     }
+   },
+   "ends": {
+    "good": "Eight days before the jarl is due, you find Toste helping a neighbour dig a narrow ditch behind the houses. He shows you where the children and the old people can walk out of sight of the road. \"It needs to be a little deeper,\" he says politely. Bergny walks past in the ditch. Only the top of her head shows. \"I heard that.\"",
+    "okay": "The morning after the fire, Runolf sends a man up the hill to count the boats. Drifa follows him with a pot and a spoon. You ask her what she means to do. \"He gets as far as seven and then I start beating six.\" From the hill comes a tired shout. Drifa tucks the pot under her arm and runs back up.",
+    "bad": "The woman with the blue wool spends the night beside a neighbour's hearth. \"Who will watch our things when the jarl comes?\" she asks. By morning six households have loaded their bedding and seed grain onto a boat. You offer to carry a sack. The woman takes it out of your arms and wipes her hands on her skirt. Up on the road Runolf's youngest man cuts six more marks into a stick."
    }
   }
  ]
