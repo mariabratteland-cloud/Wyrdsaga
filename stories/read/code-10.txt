@@ -1,4 +1,9 @@
 WYRDSAGA: STORIES. The game code, file 10 of 11
+19: const mate=g=>{const k=W.kin;return{id:'gs',name:k.name,gender:g.girl?'man':'woman',age:g.c.age>30?30:Math.max(20,g.c.age),being:'human',role:g.girl?'boat builder':'weaver',pic:g.girl?'a9_4':'a4_2',fixed:1}};
+20: const tsteps=(id,title,cast,steps)=>({id,title,adult:true,where:['farm'],needs:{},cast:[...cast,person('bergny')],start:Object.keys(steps)[0],steps});
+21: const to=(o,next)=>{o.win.next=next;return o};
+22: function trueLove(){if(W.spouse!=='toste')return null;if(!flags.has('ho_true_love'))return flags.has('ho_wind_declined')?null:HP.scenes.find(s=>s.id==='ho_true_love');if(flags.has('ho_tl_end'))return null;const g=grower();if(!g)return null;
+23:  if(!W.kin)W.kin={name:freeName(g.girl?['Sigurd','Ottar','Hallvard','Kjartan']:['Solveig','Asta','Ingrid','Thyra']),day:W.day,i:g.i};
 24:  if(g.own&&!flags.has('ho_tl_match'))return matchScene(g);if(W.kin.wed&&W.day<W.kin.wed+480)return null;return grandScene(g)}
 25: /* the child brings somebody home. Both of them are grown up */
 26: function matchScene(g){const t=person('toste'),kd=h=>({kid:{i:g.i,h}}),sc_=mate(g),wk=sc_.gender==='man'?'builds boats':'weaves sails';
@@ -181,9 +186,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 11
 77: /* once a day you can ask about the one they love, and about their child */
 78: function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk),o=c?mateOf(c,id):'',O=[];if(W.did['lf_'+id]===W.day)return O;
 79:  if(c)O.push(lsay('Ask about {o}',pick('lf_ask',LF.ask),{did:'lf_'+id,people:[{id,bond:2}]},id,o));
-80:  if(K.length){const k=K[W.day%K.length],a=(W.day-k.day)/YEAR,p=k.f===id?k.m:k.f;if(a<18)O.push(lsay('Ask about little {child}'.replace(a<6?'':'little ',''),pick('lf_kid'+(a<2?0:a<10?1:2),LF.kid[a<2?0:a<10?1:2]),{did:'lf_'+id,people:[{id,bond:2}]},id,p,k))}return O}
-81: /* a companion tells it by the fire in the evening */
-82: function compTells(){const id=comp();if(!id)return null;const z=snap(),t=lifeTalk(id);if(!t)return null;return[{id:'life_'+id,title:'By the Fire with '+first(id),at:'home',where:['farm'],needs:{},cast:[person(id),...(t.o?[person(t.o)]:[])],start:'a',steps:{a:{text:t.text,pic:'p1_1',day:W.part!==2,fx:'fire',choices:t.L.map(c=>({...c,win:{...c.win,next:undefined},...(c.lose?{lose:{...c.lose,next:undefined}}:{})}))}}},z]}
-83: /* only what the hero has been told, or has understood */
 
 === END OF FILE code-10.txt

@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file:///tmp/tcopy/index.html');await p.waitForTimeout(400);
+console.log(await p.evaluate(()=>{const D=[];for(const pk of P)for(const s of pk.scenes){S=s;try{pics()}catch(e){continue}const m={};for(const c of s.cast){const u=cur[c.id];if(!u||u.startsWith('data'))continue;if(m[u])D.push(pk.pack+':'+s.id+' '+m[u]+'='+c.id);m[u]=c.id}}return D.join('\n')||'no twins'}));await b.close()})()
