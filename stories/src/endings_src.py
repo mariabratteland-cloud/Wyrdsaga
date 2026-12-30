@@ -184,6 +184,13 @@ g('yusuf','bad_last_crossing','Yusuf counts your silver twice. Then he counts it
 g('thorolf','good_first_word','"I was at your neighbour\'s yesterday," says Thorolf. "He told me a story. It took until evening, and I didn\'t fall asleep once." He leans on his staff. "It was about a cow. I\'ve never heard a better one. You are in it, right at the end. You\'re the one who brings the water."')
 g('thorolf','bad_first_word','"I\'ve been thinking about that hayfield," says Thorolf. He shuts his eyes. You believe that he has fallen asleep, and are about to go. "He has stopped coming to the thing," he says, with his eyes still shut. "It has become very quick now. I don\'t like it."')
 GR={p:[{'text':t,'needs':{'flags':[f]}} for f,t in L] for p,L in G.items()}
+# ---- what people say about how it is going (slutt6): three each, for 24 people. Always last, so that old saves keep their numbers
+HOWWARM={('grelod','okay'),('hallgerd','good'),('groa','okay')}   # digging, roots, wading: not in winter
+for x in json.load(open(R+'slutt6_raw.json'))['says']:
+    n={'how':x['state']}
+    if (x['who'],x['state']) in HOWWARM:n['warm']=1
+    if x['who']=='leif' and x['state']!='okay':n['flags']=['ho_leif_home']   # he talks about living with the hero
+    GR.setdefault(x['who'],[]).append({'text':x['text'],'needs':n})
 json.dump({'pack':'hearth12','scenes':OUT,'extra_greet':GR},open(R+'hearth12.json','w'),ensure_ascii=False,indent=1)
 # ---- the signs: where and when each of them can be noticed. home = in the morning at home, * = on the way, anywhere in the village
 AT=['home','*','home','*','well','harbour','home','harbour', 'well','hall','harbour','home','*','*','home','*', 'home','well','harbour','*','home','hall','pasture','home']

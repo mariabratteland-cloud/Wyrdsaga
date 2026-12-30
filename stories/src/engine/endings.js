@@ -5,6 +5,8 @@ const OMEN=@@SIGNS@@,FEAST1=631,RANK={bad:0,okay:1,good:2};
 function standing(){if(!W)return'okay';const w=trick('feast');if(RANK[w]!=null)return w;const d=deeds(),B=Object.keys(W.bond).filter(k=>person(k)&&!isGod(k)),up=Math.min(4,Math.floor(B.filter(k=>W.bond[k]>=40).length/2)),dn=Math.min(4,B.filter(k=>W.bond[k]<=-10).length),n=d.n+up+dn,s=d.s+up-dn;return n<4?'okay':s/n>=.7?'good':s/n<=-.25?'bad':'okay'}
 /* how it is with people, word and home, each on its own */
 const thread=k=>{const v=deeds()[k]||0;return v>=2?'good':v<=-2?'bad':'okay'};
+/* what people say about it (slutt6): one of them every second day at most, so that not everybody talks about the same thing at once. At home only those who live there or come running */
+const howNow=()=>!W||W.adm&&!flags.has('ta_end')||W.day<8||deeds().n<3&&!trick('feast')?'':standing(),howTime=(id,at)=>W.day-(W.hw||-9)>=2&&(at!=='home'||['bergny','leif','toste','finn'].includes(id));
 /* the feast comes once. After a sad or a half-empty one there is another next winter, if things have become better by then */
 const feasts=()=>['bad','okay','good'].filter(k=>flags.has('ho_en_hearth_'+k+'_done'));
 function feastNow(){if(!W||!flags.has('ho_start_done')||W.adm&&!flags.has('ta_end'))return null;const st=standing(),L=feasts(),s=HP.scenes.find(s=>s.id==='en_hearth_'+st);if(W.did.feastcall===W.day)return s;

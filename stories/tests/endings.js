@@ -24,7 +24,14 @@ const r=await p.evaluate(()=>{const bad=[],base=JSON.stringify(W),F0=[...flags],
   reset(100,{deeds:{...D[st]}},need.concat('ho_'+s0.id+'_done'))}
  // what people say afterwards
  let gg=0;for(const id in HP.town.talks)for(const g of HP.town.talks[id].greet){const f=(g.needs.flags||[])[0]||'';if(!/^ho_(good|bad|en)_/.test(f)||/_q_/.test(f))continue;if(!HP.scenes.some(s=>JSON.stringify(s.steps).includes('"'+f+'"')))bad.push('nobody sets '+f);gg++}
- out.grow=gr;out.greets=gg;
+ // what 24 people say about how it is going: the right state, everybody gets to say it, and never two on one day
+ let hs=0;const HG=[];for(const id in HP.town.talks)for(const g of HP.town.talks[id].greet)if(g.needs.how)HG.push([id,g]);if(HG.length!==72)bad.push('says '+HG.length);
+ for(const [id,g] of HG){const at=id==='leif'?'home':(HP.town.places.find(p=>p[0]==='well')||[])[0],go=(st,d)=>{reset(d||100,{deeds:{...D[st]}},['ho_leif_home']);W.part=0;W.season='summer';W.bond[id]=5;HP.town.talks[id].greet.forEach((x,i)=>{if(x.once)W.heard.push('g_'+id+i)})};go(g.needs.how);talk(id,at);wait_('says '+id);const say=()=>S&&JSON.stringify(S.steps).includes(JSON.stringify(g.text).slice(1,-1));if(!say())bad.push('does not say '+id+g.needs.how);else hs++;const im=q('#m').innerText;if(W.hw!==W.day)bad.push('no day '+id);
+  const o2=HG.find(x=>x[0]!==id&&x[0]!=='leif'&&x[1].needs.how===g.needs.how);W.bond[o2[0]]=5;talk(o2[0],'well');if(JSON.stringify(S.steps).includes(JSON.stringify(o2[1].text).slice(1,-1)))bad.push('two on one day');
+  for(const st in D)if(st!==g.needs.how){go(st);if(ok(g.needs,at))bad.push('wrong state '+id)}go(g.needs.how,5);if(ok(g.needs,at))bad.push('too early '+id);if(g.needs.warm){go(g.needs.how);W.season='winter';if(ok(g.needs,at))bad.push('winter '+id)}}
+ // a wife or a husband says it as well
+ reset(100,{deeds:{...D.okay},spouse:'ylva',wed:20},['ho_with_ylva','ho_spouse_ylva','ho_married']);W.part=0;talk('ylva','harbour');if(!/length of frayed rope/.test(JSON.stringify(S.steps)))bad.push('the wife does not say it');
+ out.says=hs;out.grow=gr;out.greets=gg;
  // time goes by: the feast stops the clock
  for(const st in D){reset(600,{deeds:{...D[st]}});let s=pass(60),i=0,got=0;while(s.id==='timecard'&&i++<60){const c=s.steps.a.choices[0];if(c.t!=='Stay here today'){const e=c.go();if(e.id==='en_hearth_'+st){got=W.day;scene(e);if(W.part!==2)bad.push('not evening');wait_('t');flags.add('ho_en_hearth_'+st+'_done');W.did[e.id]=W.day}}s=goOn()}if(got!==631)bad.push('no stop '+st+got)}
  // cheats
@@ -34,5 +41,6 @@ const r=await p.evaluate(()=>{const bad=[],base=JSON.stringify(W),F0=[...flags],
  reset(20,{deeds:{n:1,s:-2,people:-2,word:0,home:0}});for(let i=0;i<40;i++){W.day++;if(sign('well'))bad.push('sign too early')}
  return{n,m,seen:seen.size,out,bad:[...new Set(bad)].slice(0,14)}}).catch(e=>({bad:[e.message.slice(0,500)]}));
 ok(!r.bad.length&&r.seen===24,w+' '+JSON.stringify(r));
+if(O)for(const[st,id]of[['bad','bergny'],['good','ubbe']]){await p.evaluate(([st,id])=>{W=null;openTown(HP);play(autoGet());W.day=100;W.part=0;W.cheats={feast:st};W.bond[id]=9;talk(id,'hall')},[st,id]);await p.waitForTimeout(500);await p.screenshot({path:`${O}says_${id}_${w}.png`})}
 if(O)for(const st of['good','okay','bad']){await p.evaluate(st=>{document.querySelector('#panel')?.remove?.();W=null;openTown(HP);play(autoGet());W.day=631;W.season='winter';W.part=2;W.cheats={feast:st};W.deeds={n:12,s:3,people:st==='bad'?-4:4,word:2,home:-3};W.log=[{d:40,t:'You helped Ylva.'}];scene(HP.scenes.find(s=>s.id==='en_hearth_'+st));for(let i=0;i<30&&document.querySelector('#n');i++)document.querySelector('#n').click()},st);await p.waitForTimeout(500);await p.screenshot({path:`${O}${st}_${w}.png`});await p.evaluate(st=>feastPage(st),st);await p.waitForTimeout(300);await p.screenshot({path:`${O}page_${st}_${w}.png`})}
 ok(!E.length,w+' no errors '+E.slice(0,3))}));await b.close();console.log(bad?bad+' BAD':'all ok');process.exit(bad?1:0)})();

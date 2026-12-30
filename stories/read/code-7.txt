@@ -1,4 +1,6 @@
 WYRDSAGA: STORIES. The game code, file 7 of 12
+18: const GROWP={3:'{n} eats pickled turnips with honey, and sees nothing strange about it.',4:'{n} has made a new hole in the belt.',6:'{n} says that somebody in there has hiccups.',7:'{n} is heavy and slow now, and everybody carries everything for {him}. {He} hates it.',8:'{n} has dropped a spoon on the floor, and has decided that it can live there from now on.'};
+19: /* a line in the morning. What the hero has not understood yet is only told as a feeling in the body */
 20: function pregTip(){for(const x of pregs()){const m=mon(x),d=W.day-x.day;if(d<12)continue;if(carrier(x)&&!x.know){if(d%4===0)return SIGN[(d/4)%SIGN.length];continue}if(m>0&&d%10===0&&(x.told||carrier(x)&&x.know)){const L=carrier(x)?GROW:GROWP,n=first(x.by);return`The child is in month ${m} of 9. `+(L[m]||'').replace(/\{n\}/g,n).replace('{him}','her').replace('{He}','She')}}return''}
 21: const mk=(id,title,cast,text,choices,o)=>({id,title,where:['farm'],needs:{},cast,start:'a',steps:{a:{pic:'p1_1',day:true,text,choices,...o}}}),
 22:  ch=(t,text,effects,k,roll,lose)=>({t,k:k||'talk',roll:roll||null,win:{text,effects:effects||{}},lose:lose?{text:lose,effects:{}}:null});
