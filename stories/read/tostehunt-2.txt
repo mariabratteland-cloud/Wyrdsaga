@@ -1,4 +1,94 @@
-WYRDSAGA: STORIES. The man no curse can touch, file 2 of 8
+WYRDSAGA: STORIES. The man no curse can touch, file 2 of 10
+
+======================================================================
+SCENE th_fiddle: The Voice Inside the Fiddle
+adult: False, where: [village; river], season: [any], time: [day], needs: flags: [th_started], not_flags: [th_fiddle_done; th_end], min_age: 0, start: bench
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
+
+[step bench] 
+At Reed Lake a man sits on the ground outside a shed. He has a plain knife in his hand and a pile of little wooden bridges on his knee. He gives each bridge a pair of feet, sets it standing on a board and blows on it. Most fall down.
+Inside, Embla holds a fiddle between her knees. A seam of pale wood runs from the neck to the foot. She hums through her teeth when you ask about the wanderer.
+"Toste Fjallsmed. Everybody wants a piece of him. I can sell you the whole fiddle."
+Bard the guide leans in through the door. "Buy quickly. He comes for it today."
+  * Study the man outside   (roll: stat: PER, dc: 12, mark: 0)
+    goes well: A few thin braids hang among loose waves of dark blond hair. The man's nose has an old bend in it. He looks up with green-grey eyes just as Bard swings the heavy door between you. A little wooden bridge slips under the door.
+      -> effects: flags: [th_glimpse], xp: 15, next: feet
+    goes wrong: You peer so hard at the man that Bard offers to sell you a closer look. Several heads turn. While you are trying to get round him Embla shuts the door and beckons you to the fiddle. A loose piece rattles under the strings.
+      -> effects: renown: -1, next: seam
+  * Ask why she sells a customer's fiddle   (roll: stat: WIS, dc: 12, mark: 1, th: word)
+    goes well: Her humming stops. She runs a finger along the pale wood. "My mother made this. I had to open it to hear her again." She pulls a small mirror of polished bronze out of a drawer. Bard goes very still beside the door.
+      -> effects: people: [id: embla, bond: 6], next: seam
+    goes wrong: She thinks you are calling her a thief and orders you out. By the time you open the door the man has gathered his work and gone round the shed. A little wooden bridge rocks on a plank beside a shaving of dark wood.
+      -> effects: people: [id: embla, bond: -4], next: feet
+  * Try the shoe block from the inn against the board   (req: flags: [th_shoe], mark: 0)
+    then: The little foot fits a hollow at the end of the plank. When you press it the standing bridges hop. A man laughs on the other side of the wall. "Tell Asgerda she has a very light step." The sound moves round the shed.
+      -> effects: xp: 15, next: feet
+  * Put your ear against the mended seam   (mark: 0)
+    then: You hear a thin rattle inside the body. Embla tips it gently. A curled strip of wood slides under the narrow opening and you see black cuts in it. "My mother put her name inside everything she made. Somebody has added to it."
+      -> effects: xp: 5, next: seam
+
+[step feet] 
+Embla comes out for the bridge and compares it with her own. "He swears a fiddle ought to stand the way a hungry man stands outside a kitchen. A little forward." The back door closes softly.
+  * Set the bridge beneath the strings   (roll: stat: DEX, dc: 12, mark: 1, th: home)
+    goes well: The feet settle flush against the belly. Embla draws the bow and a dry buzz answers the low note. She shakes the fiddle until a little curl of wood falls out. The cuts along its edge run in the shape of a river.
+      -> effects: xp: 15, next: lake
+    goes wrong: A string snaps and the loose end lashes the back of the bench. Embla snatches the instrument away. "Now I must have silver. Any buyer will do." She carries it to the open shutter. Somebody outside begins counting coins into a wooden bowl.
+      -> effects: people: [id: embla, bond: -4], next: buyer
+  * Ask who made the new feet   (mark: 0)
+    then: Embla turns to the back door. "Toste, come and tell this one what happened to the last pair." A cart rattles off down the road. A clean bridge stands on her palm. "Oh. He has done it again. Gone to fetch somebody else's fiddle."
+      -> effects: flags: [th_glimpse], next: buyer
+  * Look for a maker's mark on the soles   (mark: 0)
+    then: You find a tiny line of words under each foot. Embla reads them upside down. "Walk softly over my poor notes." Her laugh dies as a strip of wood slips out of the fiddle. Bard reaches for it and she slaps his hand away.
+      -> effects: xp: 10, next: lake
+
+[step seam] 
+Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. Below it she has added a line, many years later and not so deep. Bard offers to read it for you.
+  * Read it from the reflection   (roll: stat: INT, dc: 12, mark: 0)
+    goes well: You follow the marks from the wrong end. "Mended beside the place where Yngva sleeps awake." Bard takes his hand off the door. Embla hums and says, "That is my mother's writing. Yngva was scarcely tall enough to reach the latch then."
+      -> effects: xp: 15, next: lake
+    goes wrong: You pay Bard to read it. He gives you a fine account of a sword buried under the inn. Embla turns the fiddle over in her lap. "Read me the bit about the sword again." He takes your silver and steps smartly outside.
+      -> effects: silver: -3, next: buyer
+  * Ask Embla to sing her mother's ending   (mark: 1, th: people)
+    then: She sings, "Grey goes the water where his shoes have been. Look in the pool and the pool stays clean." A voice outside puts a low note under hers. Embla turns so fast the strip of wood drops out into her lap.
+      -> effects: people: [id: embla, bond: 6], next: lake
+  * Ask Bard who really owns the fiddle   (mark: 1, th: word)
+    then: He points to a name beside the mended seam. "My mother paid for it. That man borrowed it when her hands went stiff." Outside, a plain knife taps at the wall. A voice asks if there is any hope of borrowing it again.
+      -> effects: xp: 5, next: buyer
+
+[step lake] 
+The strip carries directions to Yngva's pool. Embla says her mother once led Toste there for a reading. A man passes the doorway with a stack of bowls. "Very short reading," he says.
+  * Call the man back before he reaches the lane   (roll: stat: CHA, dc: 12, mark: 0)
+    goes well: He turns. Behind you a shelf gives way. He slides the bowls across a bench and helps Embla catch a falling case. "Yngva keeps the pool above the ferry," he says. You turn to hand the case back. Only the bowls remain on the bench.
+      -> effects: flags: [th_seen_fiddle; th_glimpse; th_fiddle_done]
+    goes wrong: Bard drowns you out with an offer of horses. By the time you get past him a loaded cart blocks the lane. Embla reads the strip again over your shoulder. "You need the pool above the ferry. Tell Yngva I still have her spoon."
+      -> effects: flags: [th_late; th_fiddle_done], renown: -1
+  * Match the cut to the lake shore   (roll: stat: HIS, dc: 12, mark: 0)
+    goes well: The old sign for a sleeping woman stands where the river leaves Reed Lake. Embla follows your nail along the wood. "Mother was a girl when he sang for her. She always said he would still be singing when I went grey." She shows you a white hair.
+      -> effects: flags: [th_pool_map; th_fiddle_done], xp: 15
+    goes wrong: You take the mark for a peat cutter's hut and walk all afternoon on sinking ground. At dusk you come out with a shoe full of black water. An old woman waits above the ferry. "I am Yngva. I saw that shoe coming yesterday."
+      -> effects: flags: [th_peat; th_fiddle_done], hp: -2
+  * Let Embla keep the strip   (mark: 2, th: people)
+    then: She closes her hand round it and gives you the road to Yngva's pool. Behind you the fiddle sounds again, clear to the far side of the lake. The man at the bow is sitting on the ground among a row of standing bridges.
+      -> effects: flags: [th_embla; th_fiddle_done; ho_good_th_fiddle_lake_3], people: [id: embla, bond: 12]
+  * Tell Bard the directions are yours to sell and let him copy them   (bad: 1, mark: -2, th: word)
+    then: "These are mine now," you tell Bard. He offers a piece of silver for every turn of the river he can learn while Embla is looking for a case. You hold the strip still for three bends. He is very quick with a piece of charcoal.
+      "The pool above the ferry," he says, blowing the dust off his copy. "I can sell the short way and the dry way separately."
+      Embla takes the strip from your hand. She hums a few notes. "Mother took me the long way once. We went there to get a little time to ourselves."
+      -> effects: flags: [ho_bad_th_strip; th_fiddle_done], silver: 3, log: You claimed Embla's directions as your own and sold Bard a copy for three pieces of silver., qend: th_fiddle_done
+
+[step buyer] 
+Embla admits the sale would pay her winter rent. The owner lives up the pass. A stranger puts a bundle of silver on the sill and asks for the loan of the fiddle until sunset.
+  * Listen closely to the stranger's voice   (roll: stat: PER, dc: 12, mark: 0)
+    goes well: He hums while he waits, and you catch the rise of the last note. It is the tune your grandmother taught you. He gives Embla a little bow. "If Yngva asks, I went up the river. She will have to ask." He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.
+      -> effects: flags: [th_glimpse; th_seen_fiddle; th_fiddle_done]
+    goes wrong: Bard steps between you and the sill and offers his services as a singer. When you get outside the tune is coming from a boat far out on Reed Lake. Embla shuts the shutter against his voice. "Try Yngva's pool above the ferry. Go on foot."
+      -> effects: flags: [th_late; th_fiddle_done], people: [id: bard, bond: -3]
+  * Cover the rent and send the fiddle home   (mark: 2, th: word)
+    then: You count out enough for winter. The stranger takes the instrument on its last short loan and promises to carry it up the pass himself. Embla hums into her hands. "Try Yngva above the ferry. He went to her when my mother was young."
+      -> effects: flags: [th_embla; th_fiddle_done; ho_good_th_fiddle_buyer_2], silver: -10, people: [id: embla, bond: 12]
+  * Tell Bard to take you to the family witness   (mark: 1, th: people)
+    then: He names Yngva the seer and quotes a small fortune for the road. The stranger laughs from outside. "Keep the river on the left. That was the whole fortune." You walk up to the pool with Bard following behind at a much lower price.
+      -> effects: flags: [th_guide; th_fiddle_done], people: [id: bard, bond: 6]
 
 ======================================================================
 SCENE th_pool: What the Water Leaves Out
@@ -10,34 +100,39 @@ Yngva the seer has a shallow pool above the ferry. She keeps a bench under the w
 "It took it tomorrow," Yngva tells her. "I was sorry to see it go."
 Down at the landing a rope gives a sharp crack. Steinvor runs. Yngva looks at the wet place beside you.
 "Sit. You brought me the same question your grandmother brought me. Last time I put my head under to see that man, I came up with white hair."
-  * Run for the ferry line   (roll: stat: STR, dc: 12)
+  * Run for the ferry line   (roll: stat: STR, dc: 12, mark: 2, th: people)
     goes well: You catch the loose end in a bend of the path. Steinvor takes a turn round an alder. The boat swings back and slams against the landing. Across its empty boards a line of wet footprints starts at the stern and stops in the middle.
-      -> effects: people: [id: steinvor, bond: 8], next: ferry
+      -> effects: people: [id: steinvor, bond: 8], flags: [ho_good_th_pool_bowl_1], next: ferry
     goes wrong: The rope lashes your arm and pulls you off your feet. Steinvor takes the loose end and orders you back to Yngva for a cold cloth. The seer has it waiting on the bench. Your own face looks up from the pool with its eyes shut.
-      -> effects: hp: -2, next: dream
-  * Ask how she knows the question   (roll: stat: WIS, dc: 12)
+      -> effects: hp: -2, flags: [ho_good_th_pool_bowl_1], next: dream
+  * Ask how she knows the question   (roll: stat: WIS, dc: 12, mark: 0)
     goes well: She points to a strip of woven cloth round your wrist. "I saw your grandmother tie that. I saw you come up the hill. I have seen everybody in this tale except the man it belongs to."
       -> effects: xp: 15, next: dream
     goes wrong: She mistakes your question for a charge of lying. "You went down to the ferry and put your own head in the water." She folds her arms. The rope cracks again below. Steinvor calls for someone to reach the pole under the landing.
       -> effects: people: [id: yngva, bond: -4], next: ferry
-  * Take the seat under the water
+  * Take the seat under the water   (mark: 0)
     then: The water comes up to your waist. Your breath makes rings on the surface when you bend. In each ring a different person sits beside your grandmother at a hearth. Her mouth moves round the words you know. Opposite her a stool stands empty.
       -> effects: moral: courage: 1, next: dream
+  * Keep Yngva with you for a private reading while Steinvor wrestles with the ferry rope   (bad: 1, mark: -2, th: people)
+    then: You get your feet into the pool before Yngva can stand up. "Just tell me what you saw when my grandmother sat here. I've walked a long way to ask."
+      Another crack comes from the river. Yngva turns towards the sound. "She got up," she says. "She ran down there. She was very quick."
+      Below you Steinvor gets the rope round a tree by herself. A whole row of empty baskets tips off the ferry. Yngva puts a hand on your shoulder. "You saw the first face just about now," she says.
+      -> effects: flags: [ho_bad_th_reading], people: [id: steinvor, bond: -3], log: You kept Yngva at the pool while Steinvor fought the rope alone., next: dream
 
 [step ferry] 
 Steinvor gets the boat against the bank. "A drowned man keeps walking across it. Came aboard after the fiddler played here. I want him off." Water wells up through the footprints even on the dry boards.
-  * Use the old words for a drowned passenger   (roll: stat: HIS, dc: 12)
+  * Use the old words for a drowned passenger   (roll: stat: HIS, dc: 12, mark: 1, th: people)
     goes well: You ask what fare the water owes the dead. A voice under the planks names the price of a crossing home. Steinvor grips the rail. "My father charged him when he had nothing left but his shoes." A sodden boot rises under the seat.
       -> effects: xp: 15, next: wake
     goes wrong: The words you know call the dead to table. A hand bursts through the gap beside the rail and seizes your wrist. Steinvor catches your sleeve but the cloth tears under your weight. You hit the river with the hand still fastened to you.
       -> effects: hp: -2, next: deep
-  * Offer the dead a share as you did for Brim   (req: flags: [brim_paid])
+  * Offer the dead a share as you did for Brim   (req: flags: [brim_paid], mark: 2, th: people)
     then: You remember the share Brim owed his mother and lay out a fair part of the catch on the bank. The footsteps turn towards dry ground. Steinvor listens to a voice you can barely hear. "He wants the shoes my father took for his fare."
-      -> effects: moral: honor: 2, next: wake
-  * Ask what Toste did when he saw it
+      -> effects: moral: honor: 2, flags: [ho_good_th_pool_ferry_2], next: wake
+  * Ask what Toste did when he saw it   (mark: 0)
     then: Steinvor kneels by the rail. "He played a slow tune so the poor fellow could keep his feet. He had to keep slowing down." She points under the boards. A pale hand curls round the end of the pole and draws it into the river.
       -> effects: xp: 10, next: deep
-  * Put your own foot in the wet print
+  * Put your own foot in the wet print   (mark: 0)
     then: Cold water climbs your leg inside the wool. Steinvor grabs your arm. For a moment the boat rolls so far over you can see the bottom of the river beside you. A man down there is walking with his foot against yours.
       -> effects: xp: 10, next: deep
 
@@ -57,129 +152,34 @@ Yngva lays a dark cloth over her eyes. In the pool your grandmother reaches towa
 
 [step deep] 
 Water closes over you. A drowned man holds the ferry pole against your chest. Beyond him on the bottom lie a pair of shoes tied to a stone. Above you Steinvor beats the hull to guide you up.
-  * Work the knot open   (roll: stat: DEX, dc: 15)
+  * Work the knot open   (roll: stat: DEX, dc: 15, mark: 2, th: people)
     goes well: The shoes float up. He reaches for them with both hands and the pole springs free. You come up beside the boat where Yngva is shouting directions. "Hrolleif's temple! He saw the singer!" Steinvor pulls you aboard. "Tell us when we can breathe, woman."
-      -> effects: flags: [th_shoes; th_pool_done], moral: mercy: 3
+      -> effects: flags: [th_shoes; th_pool_done; ho_good_th_pool_deep_1], moral: mercy: 3
     goes wrong: The knot jams. You wrench a foot free of your own shoe and leave it in his hand. Steinvor pulls you out by the belt. A cold voice under the hull whispers the name Hrolleif. Yngva wraps your bare foot. "His temple stands above the ford."
-      -> effects: flags: [th_cold; th_pool_done], hp: -5
-  * Hold the pole until Steinvor can haul you up   (roll: stat: CON, dc: 12)
+      -> effects: flags: [th_cold; th_pool_done; ho_good_th_pool_deep_1], hp: -5
+  * Hold the pole until Steinvor can haul you up   (roll: stat: CON, dc: 12, mark: 0)
     goes well: You lock your arms round the wood and the boatwoman pulls. The dead man lets go at the surface. Steinvor leans over the side. "I will bring them back. I swear." As the rings widen she points upstream. "Try Hrolleif. His curse missed the singer and struck my boat."
       -> effects: flags: [th_ferry; th_pool_done], people: [id: steinvor, bond: 10]
     goes wrong: Your grip opens. The current spits you into a net downstream with a dead trout beside your cheek. Yngva finds you on the bank. "I saw you here. I brought a blanket." She shows you the path to Hrolleif's temple while you cough up water.
       -> effects: flags: [th_flood; th_pool_done], hp: -4
-  * Give him your own shoes
+  * Give him your own shoes   (mark: 2, th: people)
     then: You push them into his arms. He sits down on the bottom to try them on and you kick towards the light. Steinvor has a dry pair in the boat. "Toste left those for a traveller in need. He went on barefoot to Hrolleif's temple."
-      -> effects: flags: [th_bare; th_pool_done], moral: mercy: 2
+      -> effects: flags: [th_bare; th_pool_done; ho_good_th_pool_deep_3], moral: mercy: 2
 
 [step wake] 
 Steinvor shows you where her father sank the shoes beside the landing. "Hrolleif cursed that singer here. His words fell into the river. Ever since then the dead come up to collect old debts."
-  * Drag the stone ashore   (roll: stat: STR, dc: 12)
+  * Drag the stone ashore   (roll: stat: STR, dc: 12, mark: 2, th: home)
     goes well: The stone leaves a long furrow in the mud. When you turn away for a knife the shoes are gone. Wet prints walk out of the river and up the bank. Steinvor points the same way. "Hrolleif lives up there. Wear dry boots to his temple."
-      -> effects: flags: [th_shoes; th_pool_done], people: [id: steinvor, bond: 12]
+      -> effects: flags: [th_shoes; th_pool_done; ho_good_th_pool_wake_1], people: [id: steinvor, bond: 12]
     goes wrong: The line breaks and you hit the rail with your ribs. Steinvor dives for the end. When she surfaces she has a wet shoe in her teeth. Yngva presses a folded cloth against your side. "Hrolleif saw Toste at the ford. Take the upper road."
-      -> effects: flags: [th_scar; th_pool_done], hp: -3
-  * Persuade Steinvor to forgive every unpaid crossing   (roll: stat: CHA, dc: 15)
+      -> effects: flags: [th_scar; th_pool_done; ho_good_th_pool_wake_1], hp: -3
+  * Persuade Steinvor to forgive every unpaid crossing   (roll: stat: CHA, dc: 15, mark: 2, th: people)
     goes well: She opens the box of sticks that carry the debts. A moment later they drift downriver. So many feet cross the planks that the boat sinks to its rail. When it rises again Steinvor laughs. "Hrolleif's temple is next. I hope he likes company."
-      -> effects: flags: [th_free_ferry; th_pool_done], moral: honor: 3
+      -> effects: flags: [th_free_ferry; th_pool_done; ho_good_th_pool_wake_2], moral: honor: 3
     goes wrong: She slams the box shut on your offer to speak for the dead. "Buy their fares yourself." Your silver pays for the oldest cuts on the wood. A voice beneath the bench thanks you and asks for a ride up to Hrolleif's temple to speak about a curse.
-      -> effects: flags: [th_fee; th_pool_done], silver: -6
-  * Ask Yngva to close the pool for good
+      -> effects: flags: [th_fee; th_pool_done; ho_good_th_pool_wake_2], silver: -6
+  * Ask Yngva to close the pool for good   (mark: 0)
     then: She kicks the plug from a little ditch and lets the water drain. On the bare ground lies a bit of temple cloth. "Hrolleif. Even his hem comes through. Your man never left a ripple." She hangs the wet cloth on the path to his temple.
       -> effects: flags: [th_seer; th_pool_done], people: [id: yngva, bond: 8]
-
-======================================================================
-SCENE th_tongue: The Priest Who Swallowed Thunder
-adult: False, where: [village], season: [any], time: [day], needs: flags: [th_pool_done], not_flags: [th_tongue_done; th_end], min_age: 0, start: mouth
-People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: hrolleif, name: Hrolleif, gender: man, age: 56, role: Temple priest. His voice rises as his proof grows thin.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
-
-[step mouth] 
-A great wooden mouth hangs above the door of the temple at the ford. Every person entering must tell it a fault. A man ahead of you with a dark tunic under his fur cloak admits to putting too much onion in a stew.
-"How much?" the mouth asks.
-"All I had. I was trying to hide the taste of the stew."
-The mouth makes a choking sound. Behind it Hrolleif the priest swears at a boy for laughing. Bard comes up the steps and points to a stain across the priest's white robe.
-"Ask him where that came from. Ask him what happened to the curse he put on Toste Fjallsmed."
-  * Study the man who spoiled the stew   (roll: stat: PER, dc: 12)
-    goes well: A small hammer swings on a cord as he bends to let a stooped woman pass. Grey touches the chin of his short beard. You hear the woman ask for the song about the mouth. He whispers, "If I start it here he will charge admission."
-      -> effects: flags: [th_priest_seen], next: screen
-    goes wrong: Bard steps in front of you and calls out that you want to make a public confession. Before you can get round him the man in the cloak has gone inside. Hrolleif leads you straight into the court with a hand under your elbow.
-      -> effects: renown: -1, next: curse
-  * Give the mouth a fault of its own   (roll: stat: CHA, dc: 12)
-    goes well: You tell it that it listens at doors. A warm laugh comes from the man with the hammer. Hrolleif comes round the screen and orders you to see how well a voice carries from behind it. "Stand there. Try sounding like thunder. It is hard work."
-      -> effects: renown: 2, next: screen
-    goes wrong: Hrolleif hears your answer and announces that pride has come to worship itself. The people on the steps push you into the open court for a lesson. A man in a fur cloak lifts a fallen walking stick and passes it back through the crowd.
-      -> effects: renown: -2, next: curse
-  * Follow Bard into the court
-    then: Bard shows you a circle of blackened stones. At the centre a bowl of river water trembles on a post. Hrolleif comes out with his robe gathered in his fists. "The next person who asks about the stain can stand where he stood."
-      -> effects: xp: 5, next: curse
-
-[step screen] 
-Behind the wooden mouth hangs a robe scorched right through at the breast. A man beyond the screen says, "The priest told me to mend my ways. I offered to start with his shirt."
-  * Catch the screen as Hrolleif pulls it shut   (roll: stat: DEX, dc: 12)
-    goes well: You catch a strip of wool and hold the gap open. The speaker looks straight at you. His eyes are green-grey in the light from the door. The priest shouts, "Fjallsmed!" A crowd comes running through the gap and carries the man away towards the river.
-      -> effects: flags: [th_priest_seen], next: cloth
-    goes wrong: The screen falls off its hooks. A wooden tooth catches your cheek on the way down. Hrolleif sends you out to the court with a wet cloth and a warning to keep clear of the black stones. A man beyond the crowd calls for a cushion.
-      -> effects: hp: -2, flags: [th_from_screen], next: court
-  * Read the warning cut round the mouth   (roll: stat: HIS, dc: 12)
-    goes well: The old words warn a speaker that every curse needs a resting place. A newer hand has added a line below. "Mine landed in the washing." Hrolleif tears down the screen. "He added that while I was still wearing the thing."
-      -> effects: xp: 15, flags: [th_from_screen], next: court
-    goes wrong: The carving runs round a corner. You lean on the lip for a better look and the great jaw shuts on your sleeve. A man frees you from outside with a plain knife. By the time the priest brings a lamp only the scorched robe swings beside you.
-      -> effects: hp: -1, next: cloth
-  * Ask to handle the burned robe
-    then: Hrolleif drops the whole weight into your arms. The wool smells of wet ash. "I called fire into his clothes when he laughed at my sermon on proper living. He kept eating his onions. My chest was smoking before I reached the last word."
-      -> effects: xp: 10, next: cloth
-
-[step curse] 
-Hrolleif lifts a ring over the bowl. "I ordered him to kneel. Every man in the court went down. He brought me a cushion for my knees." A ripple climbs the side of the bowl against the pull of the earth.
-  * Hold the post still   (roll: stat: STR, dc: 12)
-    goes well: The post shudders in your hands. A sound like a whole company kneeling comes up through the earth. The man in the cloak walks calmly past the shaking bowl carrying a cushion. He leaves it on the step and goes out through the crowd.
-      -> effects: xp: 10, next: court
-    goes wrong: The post jerks loose and the bowl turns over your head. For a breath you see the river bottom high above the temple. Hrolleif drags you clear with his scorched robe round your shoulders. Something small and hard knocks against your neck.
-      -> effects: hp: -2, next: cloth
-  * Remind him about the unpaid ferry debts   (req: flags: [th_free_ferry])
-    then: You name Steinvor and the debts she let go. The people at the ford begin calling the names of their dead. Hrolleif sets the ring down hard on the wood. "I did not know the river kept them. I aimed at a singer."
-      -> effects: moral: honor: 2, next: court
-  * Step away and demand he put down the ring
-    then: The woman behind you takes up the cry. Soon the priest has a whole yard of people shouting at him. He puts the ring under his foot and raises his empty hands. A wet line runs up the front of his robe towards his throat.
-      -> effects: moral: courage: 1, next: court
-  * Turn the bowl so the priest can see the rising water
-    then: Hrolleif bends close to the rim. The water reaches up and touches his beard. He drops the ring and stamps on it to stop it rolling away. A wet patch spreads up his tunic from the place where his foot rests.
-      -> effects: xp: 10, next: court
-
-[step cloth] 
-Inside the robe a piece of green thread moves under your thumb. Bard calls it a hair from the singer's head. A tiny cowbell on the thread rings as you lift it.
-  * Identify the hill work in the knot   (roll: stat: INT, dc: 12)
-    goes well: The thread goes round a hollow loop that opens like a gate. You have seen that knot on cattle that winter inside the hills. Hrolleif lets you take it. "He helped Rota drive her herd up Hollow Ridge. I hope she kept him."
-      -> effects: flags: [th_bell; th_tongue_done], gear_add: [Tiny hill bell]
-    goes wrong: You pay Bard to follow the thread. He leads you to a green sheep tether and vanishes with the silver. At dusk a woman calls her cows above Hollow Ridge. The little bell answers from your hand and every sheep turns to stare.
-      -> effects: flags: [th_bard_lie; th_tongue_done], silver: -5
-  * Ask the priest why he kept it   (roll: stat: WIS, dc: 12)
-    goes well: He looks down. "I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it." He opens his hand. The little tongue inside the bell is tied down tight. You turn it over. It rings all the same. He takes a step back.
-      -> effects: flags: [th_rota; th_tongue_done], xp: 15
-    goes wrong: You ask if he keeps it to try another curse. The priest throws the robe into the water and bars the temple door. Bard points up to Hollow Ridge. "Rota gave him that. If she asks, I said you were good with cattle."
-      -> effects: flags: [th_priest_angry; th_tongue_done], renown: -2
-  * Return the robe and follow the sound
-    then: You lay the cloth across the step. A deeper bell answers from the high ground. Hrolleif calls after you to keep a hand on your belt knife if a woman on Hollow Ridge offers you milk. "Ask her why her song never caught him."
-      -> effects: flags: [th_call; th_tongue_done], xp: 10
-
-[step court] 
-The wet stain reaches Hrolleif's mouth. When he opens it a voice from the river says, "Send us the man you promised." The priest claws at the ring.
-(extra)
-  1:
-    flag: th_from_screen
-    first: 1
-    text: Out in the court Hrolleif has stopped inside a circle of black stones. A bowl of river water shakes on a post beside him. At his feet lies the ring he threw his curse with.
-  * Break the circle of stones   (roll: stat: STR, dc: 15)
-    goes well: You roll a heavy stone aside. Water pours through the gap and down the slope to the ford. Hrolleif spits a handful of sand into his palm. "Rota on Hollow Ridge tried her best song on him. Go there. Let me have the cushion."
-      -> effects: flags: [th_ring; th_tongue_done], moral: courage: 3
-    goes wrong: The stone pins your hand until the crowd heaves it clear. Water fills your sleeve and leaves a dark band of cold round your wrist. Hrolleif coughs up a name between mouthfuls of sand. "Rota. Hollow Ridge. She tried calling him too."
-      -> effects: flags: [th_frost; th_tongue_done], hp: -4
-  * Get Hrolleif to withdraw the curse   (roll: stat: CHA, dc: 15)
-    goes well: You make him face the crowd and say that the fault was his. At the last word the stain drops off him in a wet heap. He tells you where the singer went after the first curse. "Hollow Ridge. Please tell Rota I meant the apology."
-      -> effects: flags: [th_priest_friend; th_tongue_done], moral: honor: 2
-    goes wrong: He cannot get a word out. Bard shouts for silver to buy the dead a meal. Your coins disappear in the bowl and the priest falls on the stones breathing hard. A voice from the water says, "Look for the hill woman where Hollow Ridge opens."
-      -> effects: flags: [th_debt; th_tongue_done], silver: -6
-  * Tip the bowl back into the ford
-    then: The water hangs together all the way down to the ford. Something beneath the surface takes the bowl and the ring with it. Hrolleif wipes his mouth. "Your man went to Hollow Ridge with Rota and her cattle. He took the dry road. Sensible man."
-      -> effects: flags: [th_call; th_tongue_done], hp: -1
 
 === END OF FILE tostehunt-2.txt

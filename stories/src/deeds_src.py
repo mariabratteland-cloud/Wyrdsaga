@@ -246,6 +246,7 @@ for f in['hearth.json','hearth2.json','hearth3.json','hearth6.json','hearth8.jso
 OUT=[]
 for D in RAW:
     for e in D.get('echoes',[]):
+        if e['after'].startswith('bad_th_'):continue   # the hunt stands on its own: hunt_ends_src.py
         a=e['after'];title,label,ans=A[a];q=FROM.get(FL(a)) or ('ho_'+a.split('_',1)[1] if a!='ho_fire_home' else 'ho_q_fire');bad=a.startswith('bad_');f=FL(a);sid='ho_d_'+a.replace('ho_','');ch=[]
         for i,(t,k,mark,th,x,ef) in enumerate(ans):
             ef=dict(ef);E={k2:ef.pop(k2) for k2 in('silver','food','hp','log','gear_drop') if k2 in ef};E['people']=[{'id':p,'bond':n} for p,n in ef.items()];E['flags']=[sid+'_done']

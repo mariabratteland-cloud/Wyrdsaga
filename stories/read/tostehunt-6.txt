@@ -1,4 +1,106 @@
-WYRDSAGA: STORIES. The man no curse can touch, file 6 of 8
+WYRDSAGA: STORIES. The man no curse can touch, file 6 of 10
+
+======================================================================
+SCENE th_willow: The River Keeps the Bass
+adult: False, where: [river], season: [any], time: [day], needs: flags: [th_to_river], not_flags: [th_willow_done; th_end], min_age: 0, start: reed
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: steinvor, name: Steinvor, gender: woman, age: 29, role: Ferry keeper. She uses the fewest words possible.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.
+
+[step reed] 
+Under a willow on the island a man whistles into a reed. The river whistles back a little lower. He cuts a sliver off the reed, tries again and nods when the notes meet.
+"Toste Fjallsmed," he says without turning. "Unless you have spent all that time hunting someone else. In which case I can offer you a warm turnip."
+A round bronze brooch holds his heavy fur cloak clear of the mud. He has tucked his dark blond hair behind his ears to hear better. Across the water Embla stands in a boat beside Steinvor. Both women are waving their arms. Something under the boat waves back.
+(extra)
+  1:
+    flag: th_ferry_debt
+    not: th_steinvor_free
+    text: An empty red cowhide hangs over the rail of the boat. "Rota let me out!" Steinvor shouts across to you. "She got tired of hearing what I thought of her singing!"
+  * Count the hands in the water   (roll: stat: PER, dc: 12, mark: 1, th: people)
+    goes well: Every wave from a living hand brings an answer from a grey one below. You see a long net dragging under the hull. A pale wrist comes up tangled in the mesh. Steinvor points down and shouts over the water. "That is my father's ring."
+      -> effects: xp: 15, next: net
+    goes wrong: You wave back at what looks like a sailor swimming beside the hull. Steinvor calls you a fool and throws a reed towards the bank. Toste taps a note on his knee. "If you know a high one, now would be a very good time."
+      -> effects: renown: -1, next: song
+  * Ask Toste what tune he is trying   (mark: 0)
+    then: He hands you a reed of your own. "The river keeps the low part. I have to keep the high one or the dead come up for air." His next note goes thin. A head rises under the hanging leaves with its hair full of weed.
+      -> effects: xp: 5, next: song
+  * Haul the boat in by the mooring line   (roll: stat: STR, dc: 12, mark: 2, th: people)
+    goes well: You pull until the rope cuts a groove in the bank. Embla gets a foot on dry land and throws a boat hook towards you. The shape under the boat pulls back. The ferry swings sideways and a silver ring knocks hard on the hull.
+      -> effects: xp: 15, flags: [ho_good_th_willow_reed_3], next: net
+    goes wrong: A jerk takes you off your feet. You catch the willow trunk and come up with a mouthful of brown leaves. Toste keeps playing. When the notes meet the rope goes slack for a breath. A voice in the water starts asking for the next verse.
+      -> effects: hp: -3, flags: [ho_good_th_willow_reed_3], next: song
+
+[step net] 
+Steinvor says her father sank a net across the river to stop people stealing a crossing. The rope has held long after his death. His hand points to a knot under the stern.
+  * Ease the knot loose with the boat hook   (roll: stat: DEX, dc: 12, mark: 2, th: people)
+    goes well: The loop opens. A grey hand reaches through the mesh and drops a stone weight onto the bank. Steinvor looks at the marks on it. "I cut my name there before I could hold a knife properly." The hand beckons her towards the stern.
+      -> effects: moral: mercy: 2, flags: [ho_good_th_willow_net_1], next: father
+    goes wrong: The hook drives through the mesh and sticks under the planks. A grey hand closes on your wrist until your fingers let go. The pole sinks into deep water. A little rain of silver falls across the grass in front of your knees.
+      -> effects: hp: -2, flags: [ho_good_th_willow_net_1], next: price
+  * Ask Steinvor what her father wants her to do with the knot   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: You see her hand close round the knife at her belt. "I gave him the net. I thought it would keep the boat safe." She sets the knife on the rail and the dead hand opens below it. Toste plays a little lower.
+      -> effects: people: [id: steinvor, bond: 8], next: father
+    goes wrong: You ask if she helped him bind the dead. She lets go of the line and gives you a look colder than the water. Embla takes her place. A grey arm climbs over the rail and drops a fistful of coins into your lap.
+      -> effects: people: [id: steinvor, bond: -5], next: price
+  * Lay a ferry token in the hand   (req: flags: [th_cave_token], mark: 1, th: people)
+    then: The carved reed fits against a mark on the dead man's ring. His fingers curl round it and a long sigh lifts the hanging leaves. Steinvor says, "I made those when he could still teach me." She leans down to meet the open hand.
+      -> effects: xp: 15, next: father
+  * Give the dead man room to pull   (mark: 1, th: people)
+    then: You push the boat back against the current. The rope goes slack. A pale arm slides up the wet boards and the fingers close round the knot. Steinvor kneels at the edge. "He used to let me do that bit."
+      -> effects: xp: 10, next: father
+
+[step song] 
+The head in the water sings your grandmother's rhyme up to the word "skin". Where the last line should come, a mouthful of ferry money rattles out. Embla calls for something to hold the tune.
+  * Play until the boat reaches shore   (roll: stat: CON, dc: 12, mark: 2, th: people)
+    goes well: You take the high note while Toste catches his breath. The dead man turns his head towards your reed. His eyes are the same pale colour as Steinvor's. She jumps out beside you as the keel grounds. "Father. I kept the boat. Look at me."
+      -> effects: xp: 15, flags: [ho_good_th_willow_song_1], next: father
+    goes wrong: You hold the note until the whole bank turns black before your eyes. When you sit up a grey face is grinning inches from your nose. Silver pours over your knees. The last coin slips down the neck of your tunic.
+      -> effects: hp: -2, flags: [ho_good_th_willow_song_1], next: price
+  * Sing the verse from the inn   (req: flags: [th_bard_verse], mark: 1, th: people)
+    then: You sing of salt and a torn sleeve, working the words round the tune until they fit. A grey hand rises with a piece of torn cloth full of silver. Toste tilts his head. "That was a dearer tune than I expected."
+      -> effects: xp: 10, next: price
+  * Ask Embla to give the low note to her fiddle   (mark: 1, th: home)
+    then: Embla sets the instrument against her shoulder. At the first long stroke the whole boat trembles. A grey face turns towards Steinvor and she sits down on the wet boards. "I have been paying other people to sing for him. I could never get through it."
+      -> effects: people: [id: embla, bond: 8], next: father
+  * Beat the missing line out on the side of the boat   (mark: 1, th: people)
+    then: The coins bounce on the boards in time with your hand. The head goes under. In the sudden quiet you hear the soft sound of more coins sliding along the river bed. Steinvor lifts her feet clear of the rising water.
+      -> effects: xp: 10, next: price
+
+[step father] 
+Steinvor's father touches his daughter's cheek. The net rises behind him full of pale faces. "I kept the crossing," he says. "Who keeps it for them?" Toste lowers his reed and waits for your answer.
+  * Give the dead the old right of passage   (roll: stat: HIS, dc: 12, mark: 2, th: people)
+    goes well: You speak the welcome for a boat with empty seats. Grey hands loosen from the mesh. The old man steps up into the ferry and Steinvor takes the oar. At Vala's camp that evening you and Toste can still hear her singing on the far bank.
+      -> effects: flags: [th_passage; th_willow_done; th_met; ho_good_th_willow_father_1], moral: honor: 2
+    goes wrong: You give the words that bind a host to pay every guest's fare. The coins pull hard at your belt until you empty the pouch into the water. The net sinks. At Vala's camp Toste divides his supper with you down to the very last pea.
+      -> effects: flags: [th_passage_cost; th_willow_done; th_met; ho_good_th_willow_father_1], silver: -6
+  * Ask Steinvor to take her father home   (roll: stat: CHA, dc: 12, mark: 1, th: people)
+    goes well: She calls him by his old name. The crowd in the net lifts him into the boat. Steinvor puts the steering oar across his knees. On the walk to Vala's camp Toste whistles her father's tune. The river lets him keep the low part this time.
+      -> effects: flags: [th_passage; th_willow_done; th_met], people: [id: steinvor, bond: 12]
+    goes wrong: She shakes her head. "I have spent my life carrying what he left." She cuts the net and turns away as the faces go under. You walk beside her all the way to Vala's camp. Toste carries her oar without speaking until she asks for it back.
+      -> effects: flags: [th_silent; th_willow_done; th_met], people: [id: steinvor, bond: -6]
+  * Give the boat hook to the waiting hands   (mark: 2, th: people)
+    then: They pass it from hand to hand until the last grey figure catches a root and hauls the whole net to shore. By sundown only a long wet rope remains. Toste rolls it up to dry at Vala's camp. Every coil holds the shape of a hand.
+      -> effects: flags: [th_hook; th_willow_done; th_met; ho_good_th_willow_father_3], moral: mercy: 1
+  * Offer the dead the ferry every night without asking Steinvor   (bad: 1, mark: -2, th: word)
+    then: "You can have the boat from sunset until the birds begin to sing." The net comes apart with a sound like ice breaking. It's the simplest bargain you've ever made.
+      "When do I sleep?" asks Steinvor.
+      Her father has already taken the first passenger by the elbow. You start to explain that you thought the dead could row themselves. A grey hand comes up through the boards and holds out an oar to her.
+      On the way to Vala's camp Toste stops to listen. Behind you the oar dips, comes up and dips again.
+      -> effects: flags: [ho_bad_th_night_ferry; th_met; th_willow_done], people: [id: steinvor, bond: -5], log: You promised the dead a night ferry. Steinvor had to row the first crossing., qend: th_willow_done
+
+[step price] 
+Silver lies in the wet grass. You gather it into a piece of cloth. Each coin carries a tooth mark. Embla says the dead can be bought free with the money they once paid. The water climbs to your ankles as she speaks.
+  * Match the coins to the mouths   (roll: stat: INT, dc: 12, mark: 2, th: people)
+    goes well: You fit the coins into gaps in a row of teeth cut into the rail. The net parts at every knot. Steinvor picks up a loose coin with a milk tooth mark. Later at Vala's fire Toste carves a little box for her to keep it in.
+      -> effects: flags: [th_passage; th_willow_done; th_met; ho_good_th_willow_price_1], xp: 20
+    goes wrong: The last coin has no place. A cold hand closes on your ankle and holds until you kneel in the water and give it back. On the way to Vala's camp you lean on Toste at every bend. Blue finger marks stay through the night.
+      -> effects: flags: [th_silent; th_willow_done; th_met; ho_good_th_willow_price_1], hp: -3
+  * Drag the silver out beyond the net   (roll: stat: STR, dc: 12, mark: 2, th: people)
+    goes well: You haul the cloth of coins across the mud. The grey hands follow through the mesh and leave it hanging empty under the boat. Toste offers you the warm turnip on the path to Vala's camp. It has been in his belt pouch all afternoon.
+      -> effects: flags: [th_hook; th_willow_done; th_met; ho_good_th_willow_price_2], moral: courage: 2
+    goes wrong: The cloth tears. The current catches you among the falling coins and drags you under the stern. You climb out over the backs of the dead. At Vala's camp Toste brings you dry wool. A silver piece drops from your hair into the fire.
+      -> effects: flags: [th_fee; th_willow_done; th_met; ho_good_th_willow_price_2], hp: -2
+  * Leave the money for Steinvor to decide   (mark: 1, th: home)
+    then: She takes the cloth and drops it into the open mouths of the river. The arms fold away under the surface. Embla plays the walk home to Vala's camp. Toste follows a few steps behind you trying to get the tune right on his reed.
+      -> effects: flags: [th_river_gift; th_willow_done; th_met], people: [id: steinvor, bond: 10]
 
 ======================================================================
 SCENE th_road: A Mile in Borrowed Boots
@@ -9,20 +111,20 @@ People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wande
 A boot print on the road is longer than your arm. Beside it sits a man with a bit of leather between his teeth. He is sewing an enormous sole onto a boot with a hole through the toe.
 "If you are going to ask what made those tracks, I can save you some time." He points at the boot. "I did. The foot inside it belongs to somebody else."
 He takes the leather out of his mouth. The dark blond hair, the grey at his chin and the old break in his nose all fit. "Toste Fjallsmed. I thought you might catch up while I was doing the heel."
-  * Look through the hole in the boot   (roll: stat: PER, dc: 12)
+  * Look through the hole in the boot   (roll: stat: PER, dc: 12, mark: 0)
     goes well: Through the opening you see a man asleep on the hillside. It takes a moment to follow the whole length of him up from the foot beside the road. A small pine grows in his beard. A long black nail is buried under his great toe.
       -> effects: xp: 10, next: giant
     goes wrong: You see a row of white teeth. A wooden jaw snaps shut on your nose and a voice inside shouts an apology. Toste puts the boot down on its side. Leik looks out from behind a mask. "Please come in before he starts on the toe."
       -> effects: hp: -1, next: actor
-  * Ask what the giant gave for the mending
+  * Ask what the giant gave for the mending   (mark: 0)
     then: Toste shows you a little painted face on the side of the heel. "He offered me a whole company. I would rather have a good awl." From inside the boot comes Leik's muffled voice. "He only owns the masks. We have told him this."
       -> effects: xp: 5, next: actor
-  * Hold the leather while Toste draws the cord   (roll: stat: STR, dc: 12)
+  * Hold the leather while Toste draws the cord   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You plant both feet on the sole and lean back. The cord pulls tight with a sound like a bow. A great sigh rolls down the hill. The foot beside the road has begun to swell. Toste lays the needle across his knees and looks up.
       -> effects: people: [id: toste, bond: 8], next: giant
     goes wrong: The leather springs back and throws you headlong into the boot. You land on a pile of wet costumes. A hand lifts a fold of wool from your eyes. Leik whispers, "Mind my knees. I have told them to stop knocking but they are very young."
       -> effects: hp: -2, next: actor
-  * Knock on the sole with Hallveig's heel stone   (req: flags: [troll_road])
+  * Knock on the sole with Hallveig's heel stone   (req: flags: [troll_road], mark: 0)
     then: The stone gives a deep note. Up on the slope a sleeping giant stirs and a bare foot comes down beside the boot. A black nail sticks out of the great toe. "Hallveig sent a smith?" Toste shakes his head. "I mend what goes round the foot."
       -> effects: xp: 10, next: giant
 
@@ -58,139 +160,39 @@ The giant opens an eye. "A nail from the tree of the one-eyed god. Nobody living
 
 [step foot] 
 The nail turns. Under its head a mouth opens and calls you by your name. It promises you Toste's true story if you leave it in. Toste bends down to listen. "I should like to hear what it makes of me."
-  * Haul until the nail comes free   (roll: stat: STR, dc: 15)
+  * Haul until the nail comes free   (roll: stat: STR, dc: 15, mark: 2, th: people)
     goes well: You lean into the pull until the mouth shrieks. The nail flies clear and comes down cold as rain. The giant walks with you as far as Vala's camp. He lays a whole pine beside the wood pile and tells her it is for the little fire.
-      -> effects: flags: [th_nail; th_road_done; th_met], gear_add: [Silent iron nail]
+      -> effects: flags: [th_nail; th_road_done; th_met; ho_good_th_road_foot_1], gear_add: [Silent iron nail]
     goes wrong: The nail bites through the cord and a flying end catches your jaw. But with its teeth full of rope it cannot say a word. The giant pulls it out himself with a roar that shakes cones loose from the pines. Toste walks with you to Vala's fire. You hear the roar in one ear till morning.
-      -> effects: flags: [th_nail_cost; th_road_done; th_met], hp: -4
-  * Make it tell the story first   (roll: stat: CHA, dc: 15)
+      -> effects: flags: [th_nail_cost; th_road_done; th_met; ho_good_th_road_foot_1], hp: -4
+  * Make it tell the story first   (roll: stat: CHA, dc: 15, mark: 0)
     goes well: The nail gives Toste a palace under the sea and a mother made of frost. He asks for the name of his first dog. The mouth shuts in a fury and the nail slips out. At Vala's camp he admits he never had a dog.
       -> effects: flags: [th_lie; th_road_done; th_met], xp: 20
     goes wrong: The mouth tells your story instead. By the time Leik smothers it with a rag the whole company knows a private grief. Nobody sings on the road to Vala's camp. Toste hands you the cloth at the fire. "That tale stays with the people here."
       -> effects: flags: [th_lie; th_road_done; th_met], renown: -3
-  * Wrap its mouth and let the giant pull
+  * Wrap its mouth and let the giant pull   (mark: 2, th: people)
     then: You bind the mouth shut with a strip of leather. The giant takes a deep breath, pulls and drops the nail down a crack in the hill. He carries the players to Vala's camp in his hands. Toste walks beside you counting the places where the ground jumps.
-      -> effects: flags: [th_giant; th_road_done; th_met], moral: mercy: 2
+      -> effects: flags: [th_giant; th_road_done; th_met; ho_good_th_road_foot_3], moral: mercy: 2
 
 [step court] 
 Leik begins the story of a man no curse can touch. The giant puts an ear to the road. "I know that one. The man is always just behind you." Toste quietly moves in front of you.
-  * Sing the tale to the slow tune your grandmother taught you   (roll: stat: CHA, dc: 12)
+  * Sing the tale to the slow tune your grandmother taught you   (roll: stat: CHA, dc: 12, mark: 1, th: people)
     goes well: You give the rhyme the slow rise of an old song. The giant takes up the tune and the boot grows tight with the sound. He declares every fare paid. At Vala's camp even the water in the pails is still humming under the last note.
       -> effects: flags: [th_stage; th_road_done; th_met], renown: 3
     goes wrong: The giant asks you to go higher. Your voice fails and you pay the difference in silver. He sets Leik free and carries the masks to Vala's camp himself. At the fire Toste gives you a turnip hollowed out to hold honey for your throat.
       -> effects: flags: [th_stage_cost; th_road_done; th_met], silver: -5
-  * Keep the beat on the leather until Leik finds an ending   (roll: stat: CON, dc: 12)
+  * Keep the beat on the leather until Leik finds an ending   (roll: stat: CON, dc: 12, mark: 2, th: people)
     goes well: Leik makes the wanderer walk all the way round the world and catch himself by the coat. Toste laughs till the giant joins him and the boot shakes itself flat. The players go free. At Vala's fire Leik asks you to take the drum tomorrow.
-      -> effects: flags: [th_stage; th_road_done; th_met], people: [id: leik, bond: 10]
+      -> effects: flags: [th_stage; th_road_done; th_met; ho_good_th_road_court_2], people: [id: leik, bond: 10]
     goes wrong: Your hands swell and the beat slows. Leik finishes inside a sinking boot and the giant demands another ending. You spend the whole afternoon telling it backwards. Toste opens the gate of Vala's camp for you after dark. Your hands still beat against your sides.
-      -> effects: flags: [th_heel; th_road_done; th_met], hp: -2
-  * Let the road carry the last line
+      -> effects: flags: [th_heel; th_road_done; th_met; ho_good_th_road_court_2], hp: -2
+  * Let the road carry the last line   (mark: 0)
     then: You put your ear to the ground. From far below comes a crowd of footsteps and a voice singing the last line in a hundred different ways. The giant waves the company on in silence. At Vala's camp Toste lies flat to hear the road again.
       -> effects: flags: [th_road_song; th_road_done; th_met], xp: 10
-
-======================================================================
-SCENE th_basin: What You Came For
-adult: False, where: [farm; road], season: [any], time: [night], needs: flags: [th_met], not_flags: [th_basin_done; th_end], min_age: 0, start: camp
-People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She counts breaths under her voice.; id: leik, name: Leik, gender: man, age: 27, role: Travelling actor. He gives orders to his own knees.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.
-
-[step camp] 
-Vala's camp smells of boiled wool. Beside the hearth a jarl with a swollen jaw holds a basin while Toste washes the feet of a man who belongs to the jarl. Then they change places. Toste gives them both the same warning about the cold floor.
-Leik has found a dry place for the masks. Embla has hung the fiddle well above the steam. Through the smoke hole you can see a strip of clear night sky.
-When the last patient has gone back to bed Toste sits down opposite you with the empty basins at his feet. His beard looks almost black by the fire except at the chin.
-"I am flattered. I am also very curious. What did you come all that way to ask?"
-  * Ask what he is and why nothing finds him
-    then: He takes a good look into the empty basin. "At this hour I am mostly a backache. If you find a more useful answer I would be glad of a copy." He tips it towards you. "What would you do with the answer if I gave you one?"
-      -> effects: flags: [th_ask], next: secret
-  * Ask if he can help somebody who is ill
-    then: He puts the basin down. "I cannot give away what happens to me. I have tried." He calls Vala over before you can ask what he tried. She dries her hands and asks you to tell her exactly what the sick person needs at night.
-      -> effects: flags: [th_care], next: care
-  * Look for the man behind your grandmother's tale   (roll: stat: WIS, dc: 12)
-    goes well: He waits through the long silence and at last asks for her name. You give it. His finger runs down the old break in his nose. "She made me promise to remember something for her. I think it had better come from her if it can."
-      -> effects: flags: [th_story], people: [id: toste, bond: 10], next: secret
-    goes wrong: You ask him to repeat the old rhyme before he can finish a question of his own. He pushes the basin towards you. "I have had a long day being somebody in a song. Would you mind being here with me for a while?" Vala calls from the far bed.
-      -> effects: people: [id: toste, bond: -2], next: care
-  * Take the basin and ask for his company at work
-    then: He gives you the less leaky basin. "A friend who knows when to take a bowl away is worth a whole ship of cousins." You go down the benches together. At the far end Vala kneels beside a patient whose eyes shine with fever.
-      -> effects: flags: [th_companion], people: [id: toste, bond: 8], next: care
-
-[step secret] 
-Embla brings down a short length of wood from the fiddle case. "He has had me carrying this since winter." The end is hollow. A voice comes from it when the wind blows across the hole. Toste tells you to try your grandmother's tune.
-  * Find the finger holes hidden in the grain   (roll: stat: PER, dc: 12)
-    goes well: Your thumb finds a little plug level with the wood. A row of holes opens when you turn it. You play your grandmother's tune and a second tune runs under it. Toste closes his eyes. "She made that part for somebody who had trouble keeping up."
-      -> effects: xp: 15, next: song
-    goes wrong: You pull too hard on the end and a little wedge rolls under the hot stones. Embla takes the wood back before you can try again. Toste puts down the basin. "We may have to talk to each other without help from the dead."
-      -> effects: people: [id: embla, bond: -3], next: truth
-  * Ask why he left a trail of wooden tongues
-    then: He puts a finger to his lips. "A man goes looking for a tongue and ends up speaking to people. A man goes looking for a secret and ends up speaking to trees. You seem to have managed both." Embla puts a stool between you.
-      -> effects: people: [id: toste, bond: 6], next: truth
-  * Remind him of the day he opened a troll cave   (req: flags: [th_sun_done])
-    then: You describe the rock rolling out of the doorway. His face goes very still. "I heard a little sound in there. I took it for my own echo." He sets the wood aside. "I wish I had gone in. Were there others in the dark?"
-      -> effects: flags: [th_cave_told], next: echo
-  * Tell him what the raven took   (req: flags: [th_lost_voice])
-    then: You tell him you know every word your grandmother sang and have lost the sound of her singing. He asks whether you remember the length of her pauses. You tap them on the bowl. He starts again in the spaces you have left him.
-      -> effects: moral: mercy: 2, next: song
-  * Ask him to play the part he remembers
-    then: He covers the end with his palm and blows gently across the gap. The sound begins so softly you can hear the hiss of the fire through it. Embla joins him on the fiddle. The tune has room for your part between the notes.
-      -> effects: xp: 10, next: song
-
-[step care] 
-A man beside the hearth is shaking under wet wool. Vala asks Toste to hold the lamp. "Last person who promised a cure took his good boots and went downriver." Someone at the door offers to buy a piece of the singer's hair.
-  * Keep the fever watch with Vala   (roll: stat: CON, dc: 12)
-    goes well: You stay until the shaking eases and the man opens his eyes to ask for water. The fire has burned low when Toste takes the empty seat beside you. "If a story brings you here to do this, I can forgive it for getting my nose wrong."
-      -> effects: flags: [th_watch], people: [id: vala, bond: 12], next: truth
-    goes wrong: You fall asleep sitting upright. When you wake the fever has climbed and Vala has given your place to a stronger pair of hands. The man calls out for a song. Toste asks you to lead it while he holds the lamp.
-      -> effects: hp: -2, next: song
-  * Drive the buyer away without waking the sick   (roll: stat: CHA, dc: 12)
-    goes well: You stand in the doorway and ask how much the buyer wants for a whole head of his own hair. He goes red and leaves. Toste smooths his thin braids. "I am very attached to those. They have not always returned the feeling."
-      -> effects: flags: [th_watch], moral: honor: 2, next: truth
-    goes wrong: The buyer shouts that you mean to keep the cure to yourself. The sleepers wake and the room fills with pleading voices. Toste sets down the lamp and takes out the fiddle. "I can do this much. Tell me what you sang them when they were well."
-      -> effects: renown: -2, next: song
-  * Ask Embla to play while you change the wet wool
-    then: She brings the bow down softly. You ease the damp cloth out from under the man and tuck a warm fold over his shoulder. His fingers stop picking at the blanket. From the far side of the bed Toste begins a tune you know by heart.
-      -> effects: moral: mercy: 2, next: song
-
-[step truth] 
-Toste sits with you until the room grows quiet. "There was a time I would have traded anything for the right words to mend a hurt. I have none. I can offer a story or the use of my hands."
-  * Ask for a true story from the east   (roll: stat: HIS, dc: 12)
-    goes well: You ask about an old stone deep in the Swedish lands. He tells how a carver left space for his own name and forgot to put it in. "He did the best work on the stone." By morning you can draw every cut from the sound of his voice.
-      -> effects: flags: [th_east; th_basin_done], people: [id: toste, bond: 12]
-    goes wrong: You give the stone a king's name from a much later tale. Toste spends the night trying to fit the wrong king into the right story. At dawn he stops and rubs his eyes. "I have just made a liar of a very good stone."
-      -> effects: flags: [th_bad_story; th_basin_done], people: [id: toste, bond: -2]
-  * Put his hands to work on a shelter for travellers
-    then: You take him round the broken wall behind the camp. He offers to shape the roof pegs while you find sound beams. Vala marks the space for beds with a long wet cord. When the sun comes up she has marked a place for each of you too.
-      -> effects: flags: [th_shelter; th_basin_done], people: [id: vala, bond: 12]
-  * Tell him friendship would be enough
-    then: He looks across the hearth. "I was hoping you might say that. I have been telling everyone how little I mind being on my own. I was beginning to believe it." He gives you the warm end of the bench and takes the draught himself.
-      -> effects: flags: [th_companion; th_basin_done], people: [id: toste, bond: 12]
-
-[step song] 
-The tune ends where your grandmother used to draw breath. Toste says she never sang the last verse to him. "She said it belonged to whoever took the trouble to find me."
-  * Fit the pauses to the words you remember   (roll: stat: INT, dc: 12)
-    goes well: You fit a word to each pause and the hidden line comes clear. "Leave him a stool where a story can sit." Toste looks round at the crowded hearth. Then he turns a basin upside down and sits there until Embla brings him a cushion.
-      -> effects: flags: [th_last_line; th_basin_done], xp: 20
-    goes wrong: You force the words together and the line ends with a request to sit on a story. Leik tries it with a carved stick and regrets the decision loudly. Toste gives the tune back to you without words. "There is time. She was fond of leaving space."
-      -> effects: flags: [th_unfinished; th_basin_done], renown: -1
-  * Ask him to make a verse now
-    then: He takes a long while over it. "Little flame, lean out a bit. I have a tale to dry. It fell in water on the road and lost the reason why." Vala laughs in her sleep. He puts the bow across his knees and waits for your answer.
-      -> effects: flags: [th_new_verse; th_basin_done], people: [id: toste, bond: 10]
-  * Keep the last verse silent for the sleepers
-    then: You lift a hand when he reaches for the bow again. The fire settles with a small hiss. The man under the fresh blanket turns on his side and snores so loudly the lamp shakes. Toste mouths a solemn thank you to the singer in the bed.
-      -> effects: flags: [th_companion; th_basin_done], moral: mercy: 2
-
-[step echo] 
-Toste asks you to show him how far the cage stood from the cave mouth. You set a bowl at the far end of the hall. He goes to the door and hums. Even here the answer comes from a place where nobody stands.
-  * Follow the sound along the wall   (roll: stat: PER, dc: 12)
-    goes well: You find a loose board over a gap between the stones. When you press it flat the answering note falls silent. Toste gets down beside you on the floor. "I have spent half my life trying to do that with a piece of wood."
-      -> effects: xp: 15, next: song
-    goes wrong: You put your ear against a post just as Leik drops a bench on the other side. For a while the only sound in the world is a high thin cry. Toste sits beside you until you can hear him well enough to speak.
-      -> effects: hp: -1, next: truth
-  * Say how close you came to staying in that cage
-    then: He listens without trying to make it funny. "I have looked in a great many doors and walked away again." He gets up and goes to the far end of the hall. From beside the bowl he looks back towards the light for a long time.
-      -> effects: people: [id: toste, bond: 10], next: truth
-  * Sing into the bowl   (roll: stat: CON, dc: 12)
-    goes well: You hold the note until the bowl starts to hum against the bench. Leik comes running in with a fistful of spoons. He lays them round the rim. At the next breath they all begin to dance. Toste calls for a larger bowl.
-      -> effects: flags: [th_bowl_song], next: song
-    goes wrong: Your voice breaks and you cough until your eyes run. Toste carries the bowl to the water pail and brings it back full. "You must forgive me. I keep forgetting you have already done the hard part of this story." He waits until you can speak.
-      -> effects: flags: [th_hoarse], next: truth
+  * Offer Tung the players' best masks to save yourself a long performance   (bad: 1, mark: -1, th: people)
+    then: Tung stretches a finger across the road. You hang the finest masks on it. He takes so long to lift them to his face that you have time to pack the rest.
+      "I made the laughing one," says Leik. He reaches up after it. The giant is already fitting it over the end of his nose. "It just fits," says Tung, so slowly that Leik has time to take a bow between the words. "You may go."
+      At Vala's camp Leik stands in front of a polished bowl. He's trying to make his own mouth reach as far as the one he left behind.
+      -> effects: flags: [ho_bad_th_masks; th_met; th_road_done], people: [id: leik, bond: -4], log: You bought the company free with the masks Leik needed for his plays., qend: th_road_done
 
 === END OF FILE tostehunt-6.txt

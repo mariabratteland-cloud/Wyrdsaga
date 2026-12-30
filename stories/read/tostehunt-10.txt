@@ -1,0 +1,255 @@
+WYRDSAGA: STORIES. The man no curse can touch, file 10 of 10
+
+======================================================================
+SCENE en_th_okay: The Missing Arm's Length
+adult: False, where: [village; river], season: [any], time: [day], needs: flags: [th_end], not_flags: [en_th_done], min_age: 0, start: ends
+People: id: leik, name: Leik, gender: man, age: 27, role: Travelling actor. He gives orders to his own knees.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.
+
+[step ends] pic: p4_3
+Leik is standing on a fish barrel at Reed Lake with a piece of woven wool tied to his belt. Embla is trying to undo the knot. Every time she pulls, he has to take a little step.
+"Your grandmother wove the day she met Toste," Embla tells you. "Some of the people you met on the road helped me find these pieces. The others wouldn't let me in once I said who wanted them."
+She brings out a second strip. You put the cut edges together. A girl is lowering a boat into the water. In the next picture a man with a crooked nose is walking up the beach carrying a sail. Between them a whole arm's length is missing.
+(alt)
+  1:
+    flag: th_lamps_done
+    text: When the pass opens again you go down to Reed Lake to see what Embla has found. She has two ends of a band your grandmother wove about meeting Toste. One shows a girl launching a boat. The other shows a man with a crooked nose carrying a sail ashore.
+      "I tried to get the middle piece," says Embla. "Some people were glad to help when I said your name. One shut the door so hard I lost a tooth." She shows you a broken comb.
+      Leik stretches out an arm between the two pieces. "That's how much we're missing. I can tell you what happened if you can lend me a tub."
+  * Get Leik a tub and ask him to show you the crossing
+    then: He climbs in, tucks his tunic under him and points at the lake. "I am a man with a boat. I see a girl on the bank. She has a boat too. What do I do?"
+      Embla runs a finger along the torn edge. "You get out of her boat. There's only one."
+      Leik looks down between his knees. "Come along, you two. We're swimming."
+      -> effects: flags: [th_tub], log: Leik tried to show you the missing crossing in a tub., next: crossing
+  * Ask Embla what she had to give for the pieces
+    then: She hums until you start to recognise the tune. "A whole morning playing that at a wedding. And a whole afternoon trying to get paid. I came away with the piece that shows the girl."
+      She lets you feel the fine work round the little hands on the boat. "The man with the sail was cheaper. I had to listen to a long account of the catch on the lake. I only fell asleep once."
+      -> effects: flags: [th_cost], log: You learned what it cost Embla to get the ends of the weaving., next: crossing
+  * Look for the rest among the sail patches on the landing
+    then: You turn over every patch a sailmaker has in a basket. The last strip of cloth is the right width and the right green. It's holding the basket together.
+      The sailmaker lets you undo it if you put it back. You find three finely worked geese and the beginning of a fourth. By the time you've tied the basket up again Leik is practising a walk with his feet turned out.
+      -> effects: flags: [th_patches], log: You searched the sail maker's patches and tied the basket back together., next: crossing
+
+[step crossing] pic: p4_3
+A woman selling fish remembers the crossing. "The girl took him out to see a light on the lake. They got close enough to see it was a lamp hanging from a pair of antlers."
+A man beside her shakes his head. "She took him out to fetch a stag. He had to carry it home in the sail."
+Leik looks at his knees. "You heard them. There are four of you now."
+You ask whether either of them saw it happen. The woman points at the man. He points at her. Embla starts to hum.
+(alt)
+  1:
+    flag: th_stage_school
+    text: A woman selling fish says your grandmother took the fiddler out to see a lamp hanging from the antlers of a stag. A man beside her says the girl wanted help bringing the stag home in a sail.
+      Leik looks round for somebody from the school you started together. He finds two of your players. "I need a stag. Which of you has the better knees?"
+      You ask the fish sellers whether either of them saw it happen. They point at each other. Embla starts to hum.
+  * Ask where each of them first heard the tale
+    then: They remember the same long winter, the same leaky roof and a man who made antlers with his fingers when he told it. The woman was sitting near the door. The man was behind a pile of drying nets.
+      "He kept leaving the room," she says.
+      "He was getting the snow off the roof," says the man. "He told us a bit more every time he came down." They both look up at the roof of the shed.
+      -> effects: flags: [ho_good_th_source], log: You traced both versions to a teller who kept stopping to clear a roof., next: version
+  * Have Leik try to carry a stag in a sail
+    then: Four volunteers crawl under a sail. Leik gets the front end off the ground. The back end goes off in search of better grass. A fifth man joins in without being asked and puts his arms up for antlers.
+      "A fine beast," says the fish seller. "You'll have to make it smaller if you want that in a boat."
+      The antlers bend down. "How small is the boat?"
+      -> effects: flags: [th_stag], log: Leik and five volunteers tried to fit a stag into the story., next: version
+  * Ask the fish seller what became of the lamp
+    then: She reaches under her table. Out comes a little clay lamp with a piece missing from the lip. "I bought it from the fellow who used to tell us about it. It cost me a whole morning's catch."
+      The man beside her starts to feel about under his table too. After a moment he straightens up. "I've got one exactly like it. I think I'll leave it where it is."
+      -> effects: flags: [th_lamp_story], log: You heard how the same lamp turned up under two different tables., next: version
+
+[step version] pic: p4_3
+The ferry is leaving. The fish sellers pack up and Leik gives you the two pieces of wool. "I promised the people across the lake I'd tell them what happened when your grandmother met the man no curse could touch."
+Embla rolls the ends round two smooth sticks. "I asked Toste. He said he'd like to hear how the stag got home."
+The ferry keeper lifts the rope. Leik has one foot on the boat and one on the landing. "What do I tell them?"
+(alt)
+  1:
+    flag: th_lost_voice
+    text: The ferry is leaving. Leik asks if you can remember how your grandmother told the story. You know the words of the rhyme. But the sound of her voice is still under the iron ash, and there's nothing in the words about a stag.
+      "I asked the fiddler too," says Embla. "He wanted to know how the stag got home." She rolls the two pieces of wool round smooth sticks.
+      Leik puts one foot on the boat. "I promised the people over there a tale. Which bit can I tell them for certain?"
+  * Give him both accounts and the names of the tellers
+    then: You call the fish sellers back. They agree to let Leik use their names if he gives them each a turn at telling it. The man gets aboard with his basket. The woman sits down next to him.
+      By the time the boat pushes off they're already arguing over the weather on the night the girl went out. Leik stands in the stern holding up two fingers. Then somebody at the oars starts talking and he raises a third.
+      -> effects: flags: [th_both; en_th_done; en_th_okay_done], log: You gave both tellers a say in the story Leik took across the lake.
+  * Let the audience supply the missing piece
+    then: You unroll the two ends and show Leik where to stop. "Ask them how a girl with a boat comes home with a man carrying a sail."
+      From halfway across the water you hear somebody shout, "She sold him the boat!"
+      That answer is the first to come back to you. By the end of the summer there are nine more. Embla has woven the one she likes best into a strap for her fiddle case.
+      -> effects: flags: [th_audience; en_th_done; en_th_okay_done], log: You let Leik take the unfinished tale across the lake and ask for endings.
+  * Keep the weaving and give him only the rhyme
+    then: Leik steps aboard empty-handed. As the ferry pulls away he recites the first line to the people rowing. They know the second. He has to run the length of the boat to find somebody who'll let him finish.
+      You roll the wool into a single bundle. On the walk home you stop twice to let it out again. Each time the girl gets her boat into the water. Each time you turn the stick a little further.
+      -> effects: flags: [th_rhyme_only; en_th_done; en_th_okay_done], log: You kept the two pieces of weaving and sent the rhyme across the lake.
+
+======================================================================
+SCENE en_th_bad: A Finger's Width of Luck
+adult: False, where: [village; river], season: [any], time: [day], needs: flags: [th_end], not_flags: [en_th_done], min_age: 0, start: knife
+People: id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.; id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.
+
+[step knife] pic: p4_3
+Before sunrise at Reed Lake you see a trader cutting a band of woven wool into strips the width of a finger. Each buyer gets a strip to tie round a wrist. "No curse can touch the man in the song. Here's the very cloth that kept him safe."
+You know the pattern. Your grandmother taught you to count on those little boats.
+Embla comes running from the shed. "She wove the whole day she met him. There was only one. I left it with a family who'd promised to keep it safe."
+The trader greets you by name. "I told them how you went about your hunt. After that it was easy to get them to sell. What's your share?"
+(alt)
+  1:
+    flag: ho_bad_th_bow_hair
+    text: Before dawn you find a line of people at Reed Lake waiting for a trader to cut them a strip of wool. "I started with horsehair," he tells you. "Remember the fellow who bought those hairs off you at the sick beds? He came looking for more. I've sold him a bit of this instead."
+      Embla snatches up a handful of scraps. There's a boat woven into one. Your grandmother taught you to count on those boats.
+      "She wove the day she met Toste," Embla says. The knife comes down again.
+      "Everybody wants a piece of the man no curse can touch," the trader says. "I told them you'd approve."
+  2:
+    flag: ho_bad_th_strip
+    text: On the path above the ferry a board shows the three bends you let Bard copy. A painted hand points down to a trader's stall at Reed Lake. Even before dawn there's a crowd.
+      "They followed those marks to the house above the pool where I left it," says Embla. "Your grandmother wove the day she met Toste. I asked them to keep it safe."
+      The trader is cutting the band into little strips. You know the boats in the wool. She taught you to count on them.
+      "For luck against a curse," he tells the buyers. He sees you and smiles. "I told them whose idea it was to sell the way here."
+  * Get between the knife and the last of the wool
+    then: You lay your hand flat on the board. The trader lifts the knife. A man at the front of the line complains that he's already paid for the last boat. You give him the silver out of your own purse.
+      Under your palm there's just enough wool to cover the blade. When you lift it to the light, you can see the feet of a girl standing in the bow. The cut runs straight across her ankles.
+      -> effects: flags: [ho_good_th_knife], silver: -2, log: You bought back the last boat on your grandmother's weaving and stopped the knife., next: pieces
+  * Ask who gave the trader leave to use your name
+    then: "Those three said you'd sent them to make the bargain," he says. He points towards the boats. Three men who'd been leaning over the rail to watch suddenly find work to do with a sail.
+      "They wanted to know what a good tale would fetch. I told them what I'd pay for something I could hold in my hand."
+      Embla takes the knife off the board. He lets her.
+      -> effects: flags: [th_leave], log: You traced the sale to three men who claimed to speak for you., next: pieces
+  * Tell the buyers what a strip of wool can actually do
+    then: You climb onto the bench. "It'll keep a little bit of your wrist warm. If you paid for anything else, ask for your silver back."
+      The first woman to take hers off has been wearing it over a smaller strip of the same stuff. "I bought that one for the crossing," she says. "I thought I needed another for the road."
+      She holds the two pieces together. Between them you can just make out half a face.
+      -> effects: flags: [ho_good_th_buyers], log: You told the buyers the cloth could never protect them from a curse., next: pieces
+
+[step pieces] pic: p4_3
+A man in a fur cloak is going from boat to boat asking for the pieces. He comes back with both hands full. You and Toste fit the little boats together along the rail. One has no mast. Three have no crews. Every face has been cut through.
+"When they told me you'd sent them I said they were mistaken," he says. "Then they told me some of the things you'd done on the way here. I had to go and ask."
+He spreads out the last handful. "Nobody would sell me the bit where she took my hand."
+(alt)
+  1:
+    flag: th_lamps_done
+    text: A man in a fur cloak comes up from the boats with both hands full of scraps. "Toste Fjallsmed," he says with a small bow. "I wish we'd met when you first came looking for me."
+      He lays the pieces along the rail. Every face has been cut through. "They said you sent them. I went up the road asking people what they knew of you. I wanted somebody to tell me it couldn't be true."
+      He tries two edges together. "Your grandmother took my hand here. I'd forgotten how small hers was until I saw it on a man's wrist."
+  * Tell him which stories about you are true
+    then: He listens while you tell him what happened, including the parts that made life easier for you at somebody else's expense. Once he starts to speak. Then he closes his mouth and lets you finish.
+      "Thank you," he says. "I had a very fine speech ready in your defence. I was going to make it on the boat in front of everybody." He tries to fold a piece of wool that is already too small to fold.
+      -> effects: flags: [ho_good_th_account], log: You gave Toste an honest account of the harm you did on the hunt., next: dawn
+  * Run along the bank to ask the last boat to turn back
+    then: You keep up with the boat until the bank gives way to reeds. A man in the stern holds out his wrist. He has the little hand. You watch him struggle with the tight knot until somebody gives him a knife.
+      He ties the scrap round a stone and throws it. You hear it land in the reeds. Toste comes down to help you look. You're both wet to the waist when the first strip of grey appears above the ridge.
+      -> effects: flags: [th_last_boat], log: A passenger threw the last scrap towards you. You and Toste lost it in the reeds., next: dawn
+  * Ask Embla to sew the pieces together while you hold them
+    then: Embla threads a needle. You hold the edges tight together while she tries to get a stitch through a bit of blue. Each time she pulls, a little more of the sky comes away on the thread.
+      "I can put new wool behind it," she says. "I'll need to know what goes in the gaps."
+      Toste points to an empty space between two boats. "There was a line of something she said to me between those two. I can't remember the words."
+      -> effects: flags: [th_seams], log: You tried to save the weaving with Embla. The old wool came apart in her hands., next: dawn
+
+[step dawn] pic: p4_3
+At first light Toste shoulders his pack. "I care about you. That's why I went to ask them myself. Please give me a little time before you come looking for me."
+He walks up the road. Once, at the bend, he turns as if you've called him.
+Under the scraps you find what he left you. It's the short stick your grandmother wound the band around. On it he's cut a row of little boats with room between them for the missing pieces. There's a fresh line of runes on the handle. "When the lake freezes, I'll be at Embla's to help you fill in what we can."
+(alt)
+  1:
+    flag: th_wedding
+    text: At first light your husband lifts his pack. His sleeve catches in the buckle. You reach out to free it and he holds still until you're done.
+      "I love you," says Toste. "I need to go away for a while. I can't sit at our table tonight and hear you tell me how it all began."
+      He walks up the road. Under the scraps you find what he's left you. It's the stick your grandmother wound the band around. He's carved the little boats along it, and a message for you on the handle. "Meet me here when the lake freezes. I'll bring what I can remember."
+  2:
+    flag: th_home
+    text: At first light Toste lifts his pack. His sleeve catches in the buckle. You reach out to free it, and he holds still until you're done.
+      "I love you," he says. "I need to go away for a while. I can't sit down with you tonight and hear you tell me how it all began."
+      He walks up the road. Once, at the bend, he turns as if you've called him. Under the scraps you find what he has left you. It's the stick your grandmother wound the band around. He has carved the little boats along it, and a message for you on the handle. "Meet me here when the lake freezes. I'll bring what I can remember."
+  3:
+    flag: th_lovers
+    text: At first light Toste lifts his pack. His sleeve catches in the buckle. You reach out to free it, and he holds still until you're done.
+      "I love you," he says. "I need to go away for a while. I can't sit down with you tonight and hear you tell me how it all began."
+      He walks up the road. Once, at the bend, he turns as if you've called him. Under the scraps you find what he has left you. It's the stick your grandmother wound the band around. He has carved the little boats along it, and a message for you on the handle. "Meet me here when the lake freezes. I'll bring what I can remember."
+  4:
+    flag: th_open_home
+    text: At first light Toste lifts his pack. His sleeve catches in the buckle. You reach out to free it, and he holds still until you're done.
+      "I love you," he says. "I need to go away for a while. I can't sit down with you tonight and hear you tell me how it all began."
+      He walks up the road. Once, at the bend, he turns as if you've called him. Under the scraps you find what he has left you. It's the stick your grandmother wound the band around. He has carved the little boats along it, and a message for you on the handle. "Meet me here when the lake freezes. I'll bring what I can remember."
+  5:
+    flag: th_lamps_done
+    text: At first light Toste shoulders his pack. "I wish I'd come down to the lamps," he says. "We might have got to know each other before all this. I think I'd have liked that."
+      He heads up the road. Under the scraps you find the stick your grandmother wound the band around. He's cut a row of little boats along it and left a message on the handle. "If you'd like to try again, come to Embla's when the lake freezes. I'll tell you what I remember."
+      Embla puts one end of the stick in your hand. She tries to wind the first piece round it. It won't reach.
+  * Ask Embla to keep a place for you at the first ice
+    then: Embla takes you into the shed and clears a place at the long bench. "You can come early. I've got years of shavings under there."
+      You agree to sweep it out before the first ice. She hands you a length of clean linen to wrap round the stick. When you take it she keeps hold of the other end.
+      "When he comes," she says, "will you let him get all the way through it before you start asking questions?"
+      -> effects: flags: [th_find_toste; en_th_done; en_th_bad_done], log: Toste left at dawn. You arranged to meet him at Embla's when the lake freezes.
+  * Go after the money and give it back to the buyers
+    then: You catch the trader loading his cart. He gives up what is left of the silver when you offer to bring the buyers to his house. It takes everything he gives you and a good deal of your own to repay the people still on the landing.
+      The woman at the end of the line closes your fingers round the last coin. "I want the rest of her face," she says.
+      -> effects: flags: [ho_good_th_repay; en_th_done; en_th_bad_done], silver: -5, log: After Toste left you recovered part of the price and paid the buyers out of your own purse.
+  * Wind the scraps round the stick and take them home
+    then: You start with a blue piece and wind the next one over the loose end. It's slow work. On the way home you have to stop three times to pick up bits that slip out.
+      At the table you put your hand round the whole bundle. You remember how far you had to spread your arms when she asked you to hold it for her. Now when you close your fist you can touch your thumb to your little finger.
+      -> effects: flags: [th_bundle; en_th_done; en_th_bad_done], log: You carried home what was left of your grandmother's weaving.
+
+======================================================================
+SCENE en_th_ice: First Ice
+adult: False, where: [coast], season: [winter], time: [day], needs: flags: [en_th_bad_done], not_flags: [en_th_ice_done], min_age: 0, start: ice
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.
+
+[step ice] 
+The lake freezes on a night without wind. In the morning the ice is black and perfectly clear. There's a row of small round holes along the shore, where somebody has been out to test it with a stick, every single day.
+It's warm in Embla's shed. The scraps lie in rows on the long bench, with a fiddle peg on each of them so that they won't blow away. Toste is sitting with his back to you, trying to get a thread through a needle.
+"I said when it freezes," he says. "I've been here for nine days, to be on the safe side. It just wouldn't." He moves over. There's room for one more on the bench.
+(alt)
+  1:
+    flag: th_wedding
+    text: The lake freezes on a night without wind. In the morning the ice is black and perfectly clear. There's a row of small round holes along the shore, where somebody has been out to test it with a stick, every single day.
+      It's warm in Embla's shed. The scraps lie in rows on the long bench, with a fiddle peg on each of them so that they won't blow away. Toste gets up so fast that he knocks over the stool.
+      "I had thought of something to say," he says. "It was good. I've been practising it on Embla." He looks at you. "It's gone." He picks up the stool and puts it down again, a little closer to the next one.
+  2:
+    flag: th_home
+    text: The lake freezes on a night without wind. In the morning the ice is black and perfectly clear. There's a row of small round holes along the shore, where somebody has been out to test it with a stick, every single day.
+      It's warm in Embla's shed. The scraps lie in rows on the long bench, with a fiddle peg on each of them so that they won't blow away. Toste gets up so fast that he knocks over the stool.
+      "I had thought of something to say," he says. "It was good. I've been practising it on Embla." He looks at you. "It's gone." He picks up the stool and puts it down again, a little closer to the next one.
+  3:
+    flag: th_lovers
+    text: The lake freezes on a night without wind. In the morning the ice is black and perfectly clear. There's a row of small round holes along the shore, where somebody has been out to test it with a stick, every single day.
+      It's warm in Embla's shed. The scraps lie in rows on the long bench, with a fiddle peg on each of them so that they won't blow away. Toste gets up so fast that he knocks over the stool.
+      "I had thought of something to say," he says. "It was good. I've been practising it on Embla." He looks at you. "It's gone." He picks up the stool and puts it down again, a little closer to the next one.
+  4:
+    flag: th_open_home
+    text: The lake freezes on a night without wind. In the morning the ice is black and perfectly clear. There's a row of small round holes along the shore, where somebody has been out to test it with a stick, every single day.
+      It's warm in Embla's shed. The scraps lie in rows on the long bench, with a fiddle peg on each of them so that they won't blow away. Toste gets up so fast that he knocks over the stool.
+      "I had thought of something to say," he says. "It was good. I've been practising it on Embla." He looks at you. "It's gone." He picks up the stool and puts it down again, a little closer to the next one.
+  * Sit down, and let him tell it all the way through
+    then: He tells it. He gets the order wrong and has to go back for a boat that he had forgotten. You have eleven questions. You hold on to the edge of the bench. Embla looks at your knuckles, and hums.
+      When he has finished, it's quiet for a while. "You didn't ask me anything," says Toste.
+      "No," you say. "I noticed," he says. He takes the needle and tries again, and this time the thread goes through.
+      -> effects: log: You let Toste tell the whole story of the day he met your grandmother without asking him one question., next: gap
+  * Tell him whom you have been to see since he left
+    then: You don't tell him that you've become somebody else. You tell him about one door at a time. There was one where they let you in, and one where they didn't, and one where you had to chop wood first.
+      Toste listens with his head on one side. "What sort of wood?" he asks. Birch, you say. It was wet. He nods for quite a long time.
+      "I heard about that one," he says. "It was told to me rather differently. You were taller."
+      -> effects: log: You told Toste about the doors you had knocked on since he left., next: gap
+  * Give him back the stick with the little boats
+    then: He turns it round in his hand. The wood is dark and smooth where you've held it, all the way down to the handle. One of the boats is nearly gone.
+      "You've worn her out," says Toste. He rubs his thumb over it. "I made that one too thin. I was in a hurry to get away before you woke up properly. I'm not very brave in the mornings."
+      He puts the stick on the bench, between the two of you, and lays the first scrap along it.
+      -> effects: log: You gave Toste back the stick. You had worn one of the boats almost smooth., next: gap
+
+[step gap] 
+Embla weaves. Toste remembers, and you hold. New grey wool goes in where the old wool is missing, so that anybody can see which is which. Three boats get their crews back. The man in the door gets a nose. It's too big, and he says that it's quite right.
+There's only one hole left. It's between two boats, where your grandmother once said something to him. "I lay awake over that all autumn," says Toste. "It came to me when I dropped my supper."
+"She was about so high. I had lost one of her oars, and she was furious. She came up to me with the end of a rope and said: 'You can be sorry tomorrow. Hold this.'"
+He holds out the end of the thread to you.
+  * Hold it
+    then: You hold it. It takes all day. When you stretch out your fingers, he winds, and when he sighs, you let out a little more. Outside the ice sings, a long, low note from one shore to the other, and all three of you look up at the same time.
+      "That's my lowest string," says Embla. "It's a little out of tune," says Toste.
+      By evening the band is whole. It has more grey in it than blue. You measure it with your arms, the way your grandmother taught you, and he has to take the other end.
+      -> effects: flags: [en_th_ice_done; th_mended], log: The lake froze, and Toste came. Together you filled the holes in your grandmother's weaving.
+  * Ask if he wants to walk with you when it is finished
+    then: "I'd like that," says Toste. He thinks about it, and winds the thread twice round your thumb by mistake. "I ought to tell you that I walk rather slowly when I'm happy. It has annoyed people."
+      The next morning you go out on the ice. It creaks, and it holds. He walks very slowly indeed. Behind you Embla stands in the door with the band round her neck. She shouts that it's cold with the door open, and that you can turn round and wave as many times as you like, as long as it's the last time.
+      You turn round four times.
+      -> effects: flags: [en_th_ice_done; th_mended], log: When the weaving was finished, you and Toste walked out over the ice together, very slowly.
+  * Ask Embla to weave today's picture at the very end
+    then: Embla has got just enough blue left. It turns into a bench with three people on it. One of them has a crooked nose, and one of them has a ball of wool on their head, although that never happened.
+      "It did, a bit," says Toste.
+      He looks at it for a long time. Then he puts his finger on the one in the middle. "That's you, holding," he says. "She has got that exactly right." He takes a peg off the bench and puts it down on the corner of the wool, so that it won't blow away.
+      -> effects: flags: [en_th_ice_done; th_mended], log: Embla wove the day of the first ice into the end of your grandmother's band.
+
+=== END OF FILE tostehunt-10.txt

@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. The man no curse can touch, file 1 of 8
+WYRDSAGA: STORIES. The man no curse can touch, file 1 of 10
 
 ======================================================================
 SCENE th_ladle: Smoke Below the Pass
@@ -11,31 +11,31 @@ Your grandmother swore she met the wanderer as a girl. You sing her rhyme the wa
 "Green-grey eyes and a broken nose, through the throng the wanderer goes; curse nor charm can touch his skin, he's gone before you turn to him."
 A hand comes down beside your bowl. Asgerda, the old innkeeper, puts her head under the table.
 "He owes me a ladle. He sang here last winter. Same face as when my grandfather taught him that tune."
-  * Ask about the ladle   (roll: stat: WIS, dc: 12)
+  * Ask about the ladle   (roll: stat: WIS, dc: 12, mark: 0)
     goes well: She looks towards the only man still sitting upright. "Ask Bard. Ask him where he had his hand when the ladle came down." Bard slides both hands into his lap. Asgerda takes your bowl and crawls towards the hearth with it.
       -> effects: people: [id: asgerda, bond: 6], next: pot
     goes wrong: She hears you ask what the ladle was worth and shuts her mouth hard. Bard clears his throat above the table. "For the price of a good spoon I can take you to him." He lifts the door latch and cool air spills across your ankles.
       -> effects: people: [id: bard, bond: -3], next: guide
-  * Raise the wind shield over the smoke hole   (roll: stat: STR, dc: 12)
+  * Raise the wind shield over the smoke hole   (roll: stat: STR, dc: 12, mark: 2, th: home)
     goes well: You haul on a greasy cord. A board lifts above the roof and the smoke streams up through the opening. Asgerda stands and stretches until her bones crack. Behind the great pot you see the end of a ladle set deep in the wall.
-      -> effects: xp: 10, next: pot
+      -> effects: xp: 10, flags: [ho_good_th_ladle_smoke_2], next: pot
     goes wrong: The cord breaks and the smoke thickens. You stumble out coughing into the lee of a great stack of firewood. Bard comes out carrying your bowl. "I know the man. How far can you afford to follow him?" He sits on your pack.
-      -> effects: hp: -1, next: guide
-  * Ask who saw the singer leave
+      -> effects: hp: -1, flags: [ho_good_th_ladle_smoke_2], next: guide
+  * Ask who saw the singer leave   (mark: 0)
     then: Several knees point towards Bard. He pulls his legs under him and gets up. "I took his pack as far as the lake. Come outside. I charge less in clean air." A cough from the end of the bench sounds very like a warning.
       -> effects: xp: 5, next: guide
 
 [step pot] 
 Asgerda shows you a crack plugged with a broken ladle. "Bard had his hand in a sick man's purse. The singer tapped his knuckles. Bard took a swing. My ladle came off worst."
-  * Examine the cuts in the handle   (roll: stat: PER, dc: 12)
+  * Examine the cuts in the handle   (roll: stat: PER, dc: 12, mark: 0)
     goes well: Someone has scratched a row of dancing feet along the wood. The last pair wears great square shoes. Asgerda shows you the same shoes cut over the door. "He does that while he waits for soup. Mine takes a good deal of waiting."
       -> effects: xp: 10, next: wood
     goes wrong: Hot soup slops over your hand when you lean across the pot. Bard offers a clean cloth and sets down his scales to weigh out the price. His mother takes him by the ear. "Still got that bit of string on there?"
       -> effects: hp: -1, next: fare
-  * Ask why she keeps a thief here
+  * Ask why she keeps a thief here   (mark: 0)
     then: She looks towards the door. "My son. I have tried putting him out. He knows the way back." She takes a little iron weight from the pot shelf and drops it into your hand. "Have him weigh his silver in front of you."
       -> effects: people: [id: asgerda, bond: 6], next: fare
-  * Mend the crack for a name
+  * Mend the crack for a name   (mark: 1, th: home)
     then: You pack the gap with moss and a strip of birch bark. Asgerda rocks the handle free. "Toste Fjallsmed. From the Swedish lands in the east. He asked if my soup was ready while he was still outside." She points to the beam above the door.
       -> effects: moral: honor: 1, next: wood
 
@@ -57,35 +57,40 @@ Bard draws a road in soot on a log. It ends in a black lake. "There he is. Livin
 
 [step wood] 
 The beam shows a line of feet walking into a fiddle. Asgerda hands you a loose piece. A woman called Embla left it here on her way home to Reed Lake.
-  * Fit the loose piece to the beam   (roll: stat: DEX, dc: 12)
+  * Fit the loose piece to the beam   (roll: stat: DEX, dc: 12, mark: 0)
     goes well: The block slides home. A little wooden foot kicks the belly of the fiddle with a sharp knock. Asgerda gives you the loose piece. "Take that to Embla on Reed Lake. Tell her he still plays the low string as if it owes him money."
       -> effects: flags: [th_shoe; th_ladle_done; th_started], gear_add: [Carved shoe block]
     goes wrong: A dry tongue of wood snaps under your thumb. Asgerda charges for the damage and wraps the pieces in a rag. "Embla can fix that. West bank of Reed Lake. You can tell her I kept my hands well away from it."
       -> effects: flags: [th_split; th_ladle_done; th_started], silver: -3
-  * Work out where the feet lead   (roll: stat: INT, dc: 12)
+  * Work out where the feet lead   (roll: stat: INT, dc: 12, mark: 0)
     goes well: You follow the toes from the hearth to the door. Beyond it the moon has laid a pale road across Reed Lake. A hammer rings on the western shore. "Embla," Asgerda says. "She works at night so nobody hears her trying the new strings."
       -> effects: flags: [th_reed; th_ladle_done; th_started], xp: 15
     goes wrong: You follow the heels and walk east until the road ends in a sheep pen. At daybreak Asgerda finds you helping a farmer sort his flock. She points her stick across Reed Lake. "Embla lives on the other side. Even the sheep know that."
       -> effects: flags: [th_wrong; th_ladle_done; th_started], renown: -1
-  * Give the innkeeper a new ladle
+  * Give the innkeeper a new ladle   (mark: 2, th: people)
     then: You buy a sound ladle from a passing woodworker. Asgerda ties a strip of clean linen round the handle and hangs it over the pot. "He went to Embla on Reed Lake. Ask her what he put inside the fiddle when it split."
-      -> effects: flags: [th_kind_inn; th_ladle_done; th_started], silver: -3, people: [id: asgerda, bond: 12]
+      -> effects: flags: [th_kind_inn; th_ladle_done; th_started; ho_good_th_ladle_wood_3], silver: -3, people: [id: asgerda, bond: 12]
 
 [step fare] 
 Asgerda makes Bard set up his scales. A piece of horsehair trails from the pan to his knee. "The singer caught him doing this. Charged him for a lesson in playing the string. Then he went along with the poor sick man Bard was cheating, to see him safely down the mountain."
-  * Hold the pan level while Asgerda cuts the hair   (roll: stat: DEX, dc: 12)
+  * Hold the pan level while Asgerda cuts the hair   (roll: stat: DEX, dc: 12, mark: 2, th: word)
     goes well: The pan jumps as the hair parts. Bard curses and his mother takes the spare weights away. She presses the hair into your palm. "Embla mended his fiddle on Reed Lake. Give her this for the bow. My son has finished with it."
-      -> effects: flags: [th_hair; th_ladle_done; th_started], people: [id: bard, bond: -5; id: asgerda, bond: 8]
+      -> effects: flags: [th_hair; th_ladle_done; th_started; ho_good_th_ladle_fare_1], people: [id: bard, bond: -5; id: asgerda, bond: 8]
     goes wrong: Bard pulls the scales away and silver rolls through a gap in the floor. His mother sends him down after it. You hear him swearing beneath your boots. "Embla on Reed Lake," he shouts. "Go and trouble her for a change."
-      -> effects: flags: [th_bard_enemy; th_ladle_done; th_started], silver: -3
-  * Ask Bard to earn his fare honestly   (roll: stat: CHA, dc: 12)
+      -> effects: flags: [th_bard_enemy; th_ladle_done; th_started; ho_good_th_ladle_fare_1], silver: -3
+  * Ask Bard to earn his fare honestly   (roll: stat: CHA, dc: 12, mark: 1, th: people)
     goes well: You ask for a road he would put his mother on. He looks at her stick and names the dry path above Reed Lake. "I can take you to Embla's workshop before breakfast." His mother gives him a loaf for the walk. He breaks it with you.
       -> effects: flags: [th_bard_ally; th_ladle_done; th_started], people: [id: bard, bond: 12]
     goes wrong: He takes you out along a narrow ledge and leaves you there in the rain. Half the night passes on hands and knees. When you reach the lake a woman hammering by a shed looks up. "Bard again? I'm Embla. Sit down before you fall down."
       -> effects: flags: [th_bard_lie; th_ladle_done; th_started], hp: -2
-  * Ask for the sick man's road
+  * Ask for the sick man's road   (mark: 1, th: people)
     then: Asgerda wraps a warm stone for your hands. "He got as far as the fiddle maker on Reed Lake. Embla sent a healer for him. The singer stayed to carry water." She goes back to the pot and fishes a bent spoon out of the soup.
       -> effects: flags: [th_care; th_ladle_done; th_started], moral: mercy: 2
+  * Offer to call the scales fair if Bard takes you down for nothing   (bad: 1, mark: -2, th: word)
+    then: Bard tucks his knee under the bench. The pans hang level. You announce that you'd be happy to have your own silver weighed here. A man waiting to pay for a bed gets his purse out.
+      "I'll take you as far as Embla's fiddle shed on Reed Lake," says Bard. "At that price the view is extra."
+      Asgerda waits until he has your pack on his back. Then she hands the man back his silver and gives him his bed for the night. "My son has just gone out to earn it."
+      -> effects: flags: [ho_bad_th_scales; th_started; th_ladle_done], log: You vouched for Bard's crooked scales in return for a free walk down to Reed Lake., qend: th_ladle_done
 
 ======================================================================
 SCENE th_sun: A Little More Daylight
@@ -144,19 +149,24 @@ The water below the cage smells of pine. A loose strip of hide runs from the boa
 Free on the path, you remember the face in the light. Your grandmother swore she met him as a girl. You have gathered tales all your life and missed him by a shout.
 "Green-grey eyes and a broken nose, through the throng the wanderer goes; curse nor charm can touch his skin, he's gone before you turn to him."
 A ferry token lies in a boot print.
-  * Read the old shore marks   (roll: stat: HIS, dc: 12)
+  * Read the old shore marks   (roll: stat: HIS, dc: 12, mark: 0)
     goes well: The little boat has a reed for a mast. Embla's family uses that mark at the fiddle shed on Reed Lake. You follow the pass down to the western shore. The traveller's tune comes back to you in the creak of the landing ropes.
       -> effects: flags: [th_cave_token; th_sun_done; th_started], gear_add: [Reed Lake token]
     goes wrong: You take the reed for a spear and climb towards the old guard post. A whole day goes by before a hunter turns the token round. "Reed Lake. Ask Embla about that tune." Down the slope your own tracks have filled with sleet.
       -> effects: flags: [th_false_peak; th_sun_done; th_started], hp: -2
-  * Run after the fresh tracks   (roll: stat: CON, dc: 12)
+  * Run after the fresh tracks   (roll: stat: CON, dc: 12, mark: 0)
     goes well: You follow the square heels over the pass and reach Reed Lake in time to see a coat of dark fur vanish among the boats. A fisher points with a wet thumb. "Humming fellow? Asked me which shed belongs to Embla the fiddle maker."
       -> effects: flags: [th_quick; th_sun_done; th_started], xp: 15
     goes wrong: Your legs fail on the steep ground and the tracks disappear under a passing herd. A drover sells you a ride down to Reed Lake. When you hum the tune he reins in outside a shed. "Embla used to play that till my ears hurt."
       -> effects: flags: [th_late; th_sun_done; th_started], silver: -4
-  * Take the token to the ferryman
+  * Take the token to the ferryman   (mark: 0)
     then: He bites it and looks up towards the pass. "That fellow asked me if this would buy a meal. I told him only if he could eat it." He carries you over Reed Lake and points to Embla's shed on the far shore.
       -> effects: flags: [th_ferry; th_sun_done; th_started], xp: 10
+  * Cover the tracks so the next hunter has to start from the cave   (bad: 1, mark: -1, th: people)
+    then: You have been a few steps behind the man all your life. For once you can be a few steps ahead of everybody else. You sweep the soft mud with a pine branch all the way to the fork.
+      A hunter coming up the pass stops at the last clean print. "My brother asked me to find out which way that fellow went. He mended our gate. We still owe him for it."
+      You let the hunter take the long path to the cave. At the bottom of the short one a woman points out Embla's fiddle shed on Reed Lake.
+      -> effects: flags: [ho_bad_th_tracks; th_started; th_sun_done], log: You brushed out the traveller's tracks and let another hunter climb back to the cave., qend: th_sun_done
 
 [step pool] 
 You crawl out beneath the pines. Only now does the stranger's face come clear in your memory. Your grandmother met him as a girl. Her rhyme started your lifelong hunt for tales.
@@ -173,90 +183,5 @@ On a root beside you hangs a strip of fiddle string.
   * Tie the string to your belt and follow the stream
     then: The stream widens into Reed Lake. A boatman takes one look at the string and shows you the same tight twist on a bow he carries. He points to the western shore. "Embla's work. Tell her the big fellow paid for my crossing."
       -> effects: flags: [th_string; th_sun_done; th_started], gear_add: [Length of fiddle string]
-
-======================================================================
-SCENE th_fiddle: The Voice Inside the Fiddle
-adult: False, where: [village; river], season: [any], time: [day], needs: flags: [th_started], not_flags: [th_fiddle_done; th_end], min_age: 0, start: bench
-People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
-
-[step bench] 
-At Reed Lake a man sits on the ground outside a shed. He has a plain knife in his hand and a pile of little wooden bridges on his knee. He gives each bridge a pair of feet, sets it standing on a board and blows on it. Most fall down.
-Inside, Embla holds a fiddle between her knees. A seam of pale wood runs from the neck to the foot. She hums through her teeth when you ask about the wanderer.
-"Toste Fjallsmed. Everybody wants a piece of him. I can sell you the whole fiddle."
-Bard the guide leans in through the door. "Buy quickly. He comes for it today."
-  * Study the man outside   (roll: stat: PER, dc: 12)
-    goes well: A few thin braids hang among loose waves of dark blond hair. The man's nose has an old bend in it. He looks up with green-grey eyes just as Bard swings the heavy door between you. A little wooden bridge slips under the door.
-      -> effects: flags: [th_glimpse], xp: 15, next: feet
-    goes wrong: You peer so hard at the man that Bard offers to sell you a closer look. Several heads turn. While you are trying to get round him Embla shuts the door and beckons you to the fiddle. A loose piece rattles under the strings.
-      -> effects: renown: -1, next: seam
-  * Ask why she sells a customer's fiddle   (roll: stat: WIS, dc: 12)
-    goes well: Her humming stops. She runs a finger along the pale wood. "My mother made this. I had to open it to hear her again." She pulls a small mirror of polished bronze out of a drawer. Bard goes very still beside the door.
-      -> effects: people: [id: embla, bond: 6], next: seam
-    goes wrong: She thinks you are calling her a thief and orders you out. By the time you open the door the man has gathered his work and gone round the shed. A little wooden bridge rocks on a plank beside a shaving of dark wood.
-      -> effects: people: [id: embla, bond: -4], next: feet
-  * Try the shoe block from the inn against the board   (req: flags: [th_shoe])
-    then: The little foot fits a hollow at the end of the plank. When you press it the standing bridges hop. A man laughs on the other side of the wall. "Tell Asgerda she has a very light step." The sound moves round the shed.
-      -> effects: xp: 15, next: feet
-  * Put your ear against the mended seam
-    then: You hear a thin rattle inside the body. Embla tips it gently. A curled strip of wood slides under the narrow opening and you see black cuts in it. "My mother put her name inside everything she made. Somebody has added to it."
-      -> effects: xp: 5, next: seam
-
-[step feet] 
-Embla comes out for the bridge and compares it with her own. "He swears a fiddle ought to stand the way a hungry man stands outside a kitchen. A little forward." The back door closes softly.
-  * Set the bridge beneath the strings   (roll: stat: DEX, dc: 12)
-    goes well: The feet settle flush against the belly. Embla draws the bow and a dry buzz answers the low note. She shakes the fiddle until a little curl of wood falls out. The cuts along its edge run in the shape of a river.
-      -> effects: xp: 15, next: lake
-    goes wrong: A string snaps and the loose end lashes the back of the bench. Embla snatches the instrument away. "Now I must have silver. Any buyer will do." She carries it to the open shutter. Somebody outside begins counting coins into a wooden bowl.
-      -> effects: people: [id: embla, bond: -4], next: buyer
-  * Ask who made the new feet
-    then: Embla turns to the back door. "Toste, come and tell this one what happened to the last pair." A cart rattles off down the road. A clean bridge stands on her palm. "Oh. He has done it again. Gone to fetch somebody else's fiddle."
-      -> effects: flags: [th_glimpse], next: buyer
-  * Look for a maker's mark on the soles
-    then: You find a tiny line of words under each foot. Embla reads them upside down. "Walk softly over my poor notes." Her laugh dies as a strip of wood slips out of the fiddle. Bard reaches for it and she slaps his hand away.
-      -> effects: xp: 10, next: lake
-
-[step seam] 
-Through the bronze mirror you see words running backwards under the strings. Embla's mother has cut a name inside. Below it she has added a line, many years later and not so deep. Bard offers to read it for you.
-  * Read it from the reflection   (roll: stat: INT, dc: 12)
-    goes well: You follow the marks from the wrong end. "Mended beside the place where Yngva sleeps awake." Bard takes his hand off the door. Embla hums and says, "That is my mother's writing. Yngva was scarcely tall enough to reach the latch then."
-      -> effects: xp: 15, next: lake
-    goes wrong: You pay Bard to read it. He gives you a fine account of a sword buried under the inn. Embla turns the fiddle over in her lap. "Read me the bit about the sword again." He takes your silver and steps smartly outside.
-      -> effects: silver: -3, next: buyer
-  * Ask Embla to sing her mother's ending
-    then: She sings, "Grey goes the water where his shoes have been. Look in the pool and the pool stays clean." A voice outside puts a low note under hers. Embla turns so fast the strip of wood drops out into her lap.
-      -> effects: people: [id: embla, bond: 6], next: lake
-  * Ask Bard who really owns the fiddle
-    then: He points to a name beside the mended seam. "My mother paid for it. That man borrowed it when her hands went stiff." Outside, a plain knife taps at the wall. A voice asks if there is any hope of borrowing it again.
-      -> effects: xp: 5, next: buyer
-
-[step lake] 
-The strip carries directions to Yngva's pool. Embla says her mother once led Toste there for a reading. A man passes the doorway with a stack of bowls. "Very short reading," he says.
-  * Call the man back before he reaches the lane   (roll: stat: CHA, dc: 12)
-    goes well: He turns. Behind you a shelf gives way. He slides the bowls across a bench and helps Embla catch a falling case. "Yngva keeps the pool above the ferry," he says. You turn to hand the case back. Only the bowls remain on the bench.
-      -> effects: flags: [th_seen_fiddle; th_glimpse; th_fiddle_done]
-    goes wrong: Bard drowns you out with an offer of horses. By the time you get past him a loaded cart blocks the lane. Embla reads the strip again over your shoulder. "You need the pool above the ferry. Tell Yngva I still have her spoon."
-      -> effects: flags: [th_late; th_fiddle_done], renown: -1
-  * Match the cut to the lake shore   (roll: stat: HIS, dc: 12)
-    goes well: The old sign for a sleeping woman stands where the river leaves Reed Lake. Embla follows your nail along the wood. "Mother was a girl when he sang for her. She always said he would still be singing when I went grey." She shows you a white hair.
-      -> effects: flags: [th_pool_map; th_fiddle_done], xp: 15
-    goes wrong: You take the mark for a peat cutter's hut and walk all afternoon on sinking ground. At dusk you come out with a shoe full of black water. An old woman waits above the ferry. "I am Yngva. I saw that shoe coming yesterday."
-      -> effects: flags: [th_peat; th_fiddle_done], hp: -2
-  * Let Embla keep the strip
-    then: She closes her hand round it and gives you the road to Yngva's pool. Behind you the fiddle sounds again, clear to the far side of the lake. The man at the bow is sitting on the ground among a row of standing bridges.
-      -> effects: flags: [th_embla; th_fiddle_done], people: [id: embla, bond: 12]
-
-[step buyer] 
-Embla admits the sale would pay her winter rent. The owner lives up the pass. A stranger puts a bundle of silver on the sill and asks for the loan of the fiddle until sunset.
-  * Listen closely to the stranger's voice   (roll: stat: PER, dc: 12)
-    goes well: He hums while he waits, and you catch the rise of the last note. It is the tune your grandmother taught you. He gives Embla a little bow. "If Yngva asks, I went up the river. She will have to ask." He takes the fiddle out among the reeds. Embla points to the pool above the ferry and whistles the note back to you.
-      -> effects: flags: [th_glimpse; th_seen_fiddle; th_fiddle_done]
-    goes wrong: Bard steps between you and the sill and offers his services as a singer. When you get outside the tune is coming from a boat far out on Reed Lake. Embla shuts the shutter against his voice. "Try Yngva's pool above the ferry. Go on foot."
-      -> effects: flags: [th_late; th_fiddle_done], people: [id: bard, bond: -3]
-  * Cover the rent and send the fiddle home
-    then: You count out enough for winter. The stranger takes the instrument on its last short loan and promises to carry it up the pass himself. Embla hums into her hands. "Try Yngva above the ferry. He went to her when my mother was young."
-      -> effects: flags: [th_embla; th_fiddle_done], silver: -10, people: [id: embla, bond: 12]
-  * Tell Bard to take you to the family witness
-    then: He names Yngva the seer and quotes a small fortune for the road. The stranger laughs from outside. "Keep the river on the left. That was the whole fortune." You walk up to the pool with Bard following behind at a much lower price.
-      -> effects: flags: [th_guide; th_fiddle_done], people: [id: bard, bond: 6]
 
 === END OF FILE tostehunt-1.txt

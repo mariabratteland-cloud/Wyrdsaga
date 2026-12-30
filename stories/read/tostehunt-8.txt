@@ -1,4 +1,130 @@
-WYRDSAGA: STORIES. The man no curse can touch, file 8 of 8
+WYRDSAGA: STORIES. The man no curse can touch, file 8 of 10
+
+======================================================================
+SCENE th_love: The Tune After Supper
+adult: True, where: [farm; road], season: [any], time: [day], needs: flags: [th_basin_done], not_flags: [th_love_done; th_end], min_age: 18, hero: toste_love, start: bow
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: embla, name: Embla, gender: woman, age: 35, role: Fiddle maker. She hums before telling the truth.; id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She counts breaths under her voice.; id: leik, name: Leik, gender: man, age: 27, role: Travelling actor. He gives orders to his own knees.
+
+[step bow] 
+You have spent a season helping Vala. There is a new roof over the beds and a new room for travellers. Toste comes and goes with the players. Every time he comes back he asks you to walk with him after supper. Lately the walks have grown so long that Vala leaves a lamp on the landing.
+Tonight he gives you his bow to hold. His hands have started to shake.
+"I like you. I have liked you since you came looking for me. I like you so much I have begun making up errands just to come home. I have taken the same hinge to the smith all summer."
+He looks at you. "Would you let me court you?"
+  * Say yes and ask about the blacksmith   (roll: stat: CHA, dc: 12, mark: 0)
+    goes well: He gives you an account of a smith who has had to find a new fault in a sound hinge at every visit. "Today he told me to go and ask you or he would bend it round my neck." You take the path down to the shore together.
+      -> effects: people: [id: toste, bond: 10], next: walk
+    goes wrong: Your question comes out so loudly the smith answers from across the yard. "That hinge is sound. I wish I could say the same for you." Toste's ears turn bright red. You move out of hearing to talk about what your yes would mean.
+      -> effects: renown: -1, next: talk
+  * Ask what he means by home   (roll: stat: WIS, dc: 12, mark: 0)
+    goes well: His eyes go to the lamp Vala keeps on the landing. "It used to be the place where I kept things I could not carry. Then I started looking for your face in the doorway." He sits on a coil of rope and waits for you to answer.
+      -> effects: people: [id: toste, bond: 8], next: talk
+    goes wrong: You ask how long he means to stay and he starts explaining the length of his next journey. Halfway through a list of river crossings he stops. "That was a poor answer to a fine question. May we walk while I try again?"
+      -> effects: people: [id: toste, bond: -2], next: walk
+  * Decline the courtship and ask to keep his friendship   (mark: 0)
+    then: He takes the bow back with a little bow of his own. "Yes. Very much. Give me a moment to be disappointed and then I would like to hear how your day went." He sits down on the step and makes room beside him.
+      -> effects: moral: honor: 2, next: lesson
+  * Take the landing lamp somewhere private and leave the boats to find their way by moonlight   (bad: 1, mark: -1, th: home)
+    then: You'd like to hear the rest without the whole yard listening. You lift Vala's lamp off its post and take it behind the house. Toste follows, carrying the bow you've handed back.
+      A voice calls from the water. A boat scrapes along the posts and an oar cracks. Vala runs out with a burning stick.
+      "We could probably have managed with the moon ourselves," says Toste. He carries the lamp back and comes to sit beside you with the last of the light on his hands.
+      -> effects: flags: [ho_bad_th_light], people: [id: vala, bond: -2], log: You took the landing lamp for a private talk. A boat struck the posts., next: talk
+
+[step walk] 
+He walks on the water side of the path. The loose ends of his hair keep blowing across his eyes. "If you would rather turn back I can do the rest of this speech to a very patient rock."
+  * Take his offered hand and lead the way to the landing
+    then: His fingers close round yours. You tell him you want him to court you and he looks back at the rock. "Sorry. Another time." When you reach the lamp he asks if you would like him to stay in the valley through the first frost.
+      -> effects: people: [id: toste, bond: 10], next: light
+  * Ask for a song before you answer   (roll: stat: HIS, dc: 12)
+    goes well: You give him the opening of an old walking tune. He fits his words to it. "Long road, lie down. I know the door. My feet have found it out before." You tell him yes to the courtship. His smile stays all the way to the lamp.
+      -> effects: people: [id: toste, bond: 10], next: light
+    goes wrong: You pick the song people sing when a ship leaves for good. He knows the tune and stops walking before you reach the water. "I would like to hear you say it plainly if you mean goodbye." You sit down to talk it through.
+      -> effects: people: [id: toste, bond: -2], next: talk
+  * Tell him you want the friend who walked beside you
+    then: He listens until you finish and gives you the space you ask for. "That man can still sing. He might be a little flat for a day." He turns back with you. At the steps of the house he offers you the bow for another reason.
+      -> effects: moral: honor: 2, next: friends
+
+[step talk] 
+Toste sits looking down at his hands. "I cannot tell you what I am. I can tell you I want to wake in a house where I can hear you moving about. Is that enough to start with?"
+  * Say yes and speak honestly about your other ties   (mark: 1, th: word)
+    then: You tell him who else has a claim on your time and what you can offer him freely. He has some questions. By the time you finish the light outside is low and the path to the landing is bright with small lamps. He asks you to walk it beside him.
+      -> effects: people: [id: toste, bond: 12], next: light
+  * Ask what he is turning over in his hand   (roll: stat: PER, dc: 12, mark: 0)
+    goes well: A little iron hinge lies warm in his palm. He has worn a place in the leather wrapping with his thumb. You tell him yes to a courtship. At the landing he sets the hinge on the bench between you. "I think we have earned a rest."
+      -> effects: people: [id: toste, bond: 8], next: light
+    goes wrong: You ask if he has hidden something from you again. He opens his hand on the little hinge. "Let us stay friends. I want you to know me better before we try this." He puts the hinge away and you walk back to the steps side by side.
+      -> effects: people: [id: toste, bond: -3], next: friends
+  * Say friendship is what you want   (mark: 0)
+    then: He lets the idea settle before he answers. "Then you shall have it. I have needed a good friend for a long time." A string sounds from inside the house where Embla is tuning up. He offers you his bow to try when she has finished.
+      -> effects: moral: honor: 1, next: friends
+
+[step light] 
+Through the weeks that follow you meet at the lamp most evenings. He puts his arm round you when you invite him to. One night he asks quietly, "May I kiss you? I keep getting as far as may I and asking about your day."
+  * Say yes and give the lamp to the night watch
+    then: Vala takes the lamp and walks off singing loudly enough to cover the sound of her own laughter. His first kiss is gentle. You draw him back for a longer one and his hand comes up to the side of your face. The last boat passes in the dark.
+      -> effects: romance: toste, people: [id: toste, bond: 15], next: home
+  * Draw the shutter across the wind and say yes   (roll: stat: DEX, dc: 12)
+    goes well: You catch the shutter before it bangs against the post. He waits for your yes. When his mouth meets yours you can hear the little hammer on its cord tapping the wood between you. He puts it behind his neck without letting go of your hand.
+      -> effects: romance: toste, people: [id: toste, bond: 15], next: home
+    goes wrong: The shutter bangs so hard the night watch comes running. He asks again when the footsteps die away. You say yes and kiss in the light of a lamp that now leans badly sideways. By morning the whole landing knows why the watch came out.
+      -> effects: romance: toste, renown: -1, next: home
+  * Say no to a kiss and ask to go on courting
+    then: He nods and leaves his hands in his lap. "Then I shall ask about your day because I want to know." You tell him. By the time you reach the trouble with the roof he is lying back on the boards laughing at the stars.
+      -> next: home
+  * End the courtship and offer friendship
+    then: He draws his arm back. "I can do that. I shall need a little time." He walks the long way home alone. Some days later you meet him on the steps with his fiddle across his knees. He asks if you still want to try the bow.
+      -> effects: moral: honor: 2, next: friends
+
+[step friends] 
+He shows you the worn place where his thumb rests. "I can teach you the tune your grandmother kept. Or we can leave it here. There is no law that says a story has to follow you home."
+  * Learn the tune beside him   (roll: stat: CON, dc: 12)
+    goes well: You practise until your wrist aches and the tune comes through clean. You carry it from house to house without ever giving an answer about him. When you meet your old friend in a hall he takes the low part and leaves you all the good notes.
+      -> effects: flags: [th_end; th_singer; th_friend; th_love_done], people: [id: toste, bond: 12]
+    goes wrong: You put the bow down when the ache reaches your elbow. He offers you a small drum instead. That winter he forgets a whole verse at a feast and you play him out of trouble. You travel as friends for years and he never forgets to bring the drum.
+      -> effects: flags: [th_end; th_friend; th_drum; th_love_done], renown: -1
+  * Let him go with a good story about yourself
+    then: You give him the tale of your worst mistake on the hunt. His laugh carries out to the landing. He takes the tale east while you take the rhyme home. In the years that follow people come to your hearth to sing the last line with you.
+      -> effects: flags: [th_end; th_singer; th_love_done], moral: honor: 2
+  * Ask for a place beside him on the road
+    then: The first time somebody asks what you are to each other Toste says, "Friends. I carry the fiddle. My friend here carries the verses I lose." Soon the innkeepers know to set out both bowls. You come and go through the changing years as the closest of companions.
+      -> effects: flags: [th_end; th_friend; th_love_done], people: [id: toste, bond: 15]
+
+[step home] 
+By the spring thaw he has saved enough to buy a patch of land above the landing. He offers you the little hinge on his open palm. "I want a home with you. We can marry if you wish. I want your answer before I buy even a nail."
+  * Choose marriage and a home by the water   (mark: 0)
+    then: You both say yes. Your kin and his chosen friends agree on the bride price. At the wedding feast the ale goes round and you wear the keys at your belt. He kisses you by a door hung on the most thoroughly mended hinge in the North.
+      -> effects: flags: [th_end; th_wedding; th_love_done], romance: toste, people: [id: toste, bond: 15]
+  * Build a home together without vows   (roll: stat: STR, dc: 12, mark: 0)
+    goes well: He agrees to a shared home without a wedding. You lift the door together and he drives the last peg through the frame. For many years people who come to your house asking about a mystery find you singing together over a stubborn pot of porridge.
+      -> effects: flags: [th_end; th_home; th_love_done], romance: toste, people: [id: toste, bond: 15]
+    goes wrong: You agree to share a home as lovers. The door falls flat and takes the frame with it. You pay a carpenter from your winter savings. Years later when you kiss Toste on the step he still puts a hand out to check the wood behind you.
+      -> effects: flags: [th_end; th_home; th_love_done], romance: toste, silver: -8
+  * Keep the road and ask for a night together before leaving   (mark: 0)
+    then: You tell him you want to make love tonight and keep travelling together in the morning. He says yes to both. You kiss and the lamp goes out. In the years ahead you find a hundred roads home to the same warm place beside him.
+      -> effects: flags: [th_end; th_lovers; th_love_done], romance: toste, intimacy: toste, people: [id: toste, bond: 15]
+  * Ask him to share a shelter for the sick   (req: flags: [th_shelter], mark: 2, th: home)
+    then: He gives you a warm yes. The home you build together has a wide door and a bed beside the hearth for a stranger. Every evening when the lamps are lit he finds you for a quiet kiss before the last boat comes in.
+      -> effects: flags: [th_end; th_home; th_healers; th_love_done; ho_good_th_love_home_4], romance: toste, people: [id: toste, bond: 15]
+  * Build a house for travellers and settle the debt at the inn   (req: flags: [th_ladle_done], mark: 2, th: home)
+    then: You ask him for a home where mountain folk can sleep for free. He kisses your palm. "Yes. And I owe somebody a ladle." At the first snow Asgerda comes to inspect your new hall. She takes the ladle and leaves you a cook.
+      -> effects: flags: [th_end; th_love_done; th_open_home; ho_good_th_love_home_5], xp: 25, romance: toste
+
+[step lesson] 
+Vala opens the door behind you. "How did the talk go?"
+"We are friends," Toste says.
+"Good. Then you can help me. The man in the end bed has heard every story I know and he keeps asking for his boots." The boots hang above the hearth with the soles burnt clean through.
+  * Turn the burnt boots into a tale   (roll: stat: CHA, dc: 12, mark: 1, th: people)
+    goes well: By the time the boots have walked to the far end of the sky the man in the bed has fallen asleep. Vala leans in close to hear how they get home. Toste comes out to the step with you and offers you his fiddle.
+      -> effects: renown: 2, next: friends
+    goes wrong: You lose the thread halfway to the moon. The man sits up and finishes the tale himself. Vala gives you a look that sends you outside with the washing. Toste joins you there. He sets the fiddle across your knees and takes the wet sheets.
+      -> effects: people: [id: toste, bond: 5], next: friends
+  * Lend the man your own boots   (mark: 2, th: people)
+    then: Vala lets him walk to the door between you. He stands in the wind for a long time looking out at the water. "There. I told you I could do it." He goes back to bed smiling. Toste lays his fiddle on the step beside you.
+      -> effects: moral: mercy: 2, flags: [ho_good_th_love_lesson_2], next: friends
+  * Look for the cause of the fire   (roll: stat: PER, dc: 12, mark: 2, th: home)
+    goes well: You find a little nest of hot ash under the drying rack and put it out with a scoop of sand. Toste lifts the fiddle case down from the rack. He looks at the scorch on the bottom and takes the fiddle out to check it.
+      -> effects: xp: 10, flags: [ho_good_th_love_lesson_3], next: friends
+    goes wrong: You lift the wrong pair off the rack. Vala's good boots come down into the broth. She puts you both outside and shuts the door hard enough to shake the lamp. Toste opens his case. "I know a song about a much worse cook."
+      -> effects: people: [id: vala, bond: -4], flags: [ho_good_th_love_lesson_3], next: friends
 
 ======================================================================
 SCENE th_lamps: The Lamps Under the Peat
@@ -9,65 +135,65 @@ People: id: vala, name: Vala, gender: woman, age: 46, role: Herb healer. She cou
 Vala lies flat on the bog with her ear to the ground. The last wheel tracks on the high road are full of rain. Somewhere beyond the pass Toste is walking away with his fiddle. Here beneath your feet a crowd of people sing the tune he whistled for the hunt.
 "They keep singing so I can hear where they are," Vala says. "There used to be a house down there. The hill fell on it while I was out looking for herbs."
 A small flame shows through the brown water. Then another. The ground sinks under your knees. A hand comes up through the moss holding a burning lamp.
-  * Pull the lamp bearer up   (roll: stat: STR, dc: 12)
+  * Pull the lamp bearer up   (roll: stat: STR, dc: 12, mark: 2, th: people)
     goes well: You get both hands round a wet wrist. An old woman comes up shouting that you have left her good shoe behind. She spits peat out of her mouth and points to a line of stones. "That's the roof. Get the smoke hole open!"
-      -> effects: moral: courage: 2, next: roof
+      -> effects: moral: courage: 2, flags: [ho_good_th_lamps_bog_1], next: roof
     goes wrong: The bank gives way under your weight. You fall hard onto a stone lip and the hand slips away. Vala catches your belt before you go under. The burning lamp spins down a narrow ditch and stops against a wall of sticks.
-      -> effects: hp: -4, next: drain
-  * Listen for the deep notes   (roll: stat: PER, dc: 12)
+      -> effects: hp: -4, flags: [ho_good_th_lamps_bog_1], next: drain
+  * Listen for the deep notes   (roll: stat: PER, dc: 12, mark: 1, th: people)
     goes well: Under the high sweet tune you hear a low note that breaks each time the water rises. You follow it along the ditch. At the foot of the bank somebody is blowing through a hollow reed. A dam of sticks holds the water above the reed.
       -> effects: xp: 15, next: drain
     goes wrong: You follow a sound out over the moss until Vala screams at you to stop. Your foot goes through a roof of thin poles. Below you a sick man cries out in pain. "Off his hand!" Vala shouts. "Go round by the smoke hole!"
       -> effects: people: [id: vala, bond: -5], next: roof
-  * Ask Vala where the hearth stands
+  * Ask Vala where the hearth stands   (mark: 1, th: home)
     then: Vala measures the old hall in long strides. "Bed. Bed. Bed. Here I used to burn the broth." She drives her staff into a patch of black earth. Soot comes up on the wood. You scrape the moss away from the smoke hole.
       -> effects: people: [id: vala, bond: 5], next: roof
 
 [step roof] 
 The smoke hole is wide enough for a strong back. Below it the sick lie on beds that float a little higher each time the roof bends. A woman at the hearth holds a painted board above her head. "Take the singers first!"
-  * Brace the roof with Vala's staff   (roll: stat: STR, dc: 15)
+  * Brace the roof with Vala's staff   (roll: stat: STR, dc: 15, mark: 2, th: people)
     goes well: The wood bows against your shoulder. Vala slides down and gets the staff upright between the hearth stones. Now the beds can pass beneath the beam. As the sick come up they carry strips of painted wood under their arms. The woman comes last.
-      -> effects: xp: 20, next: hall
+      -> effects: xp: 20, flags: [ho_good_th_lamps_roof_1], next: hall
     goes wrong: The staff splits. You go down with the beam and cold water closes over your head. Vala pulls you up by the hair. Out of the broken roof come beds and people and a great deal of shouting. The current takes you all downhill.
-      -> effects: hp: -3, next: bank
-  * Ask who the singers are
+      -> effects: hp: -3, flags: [ho_good_th_lamps_roof_1], next: bank
+  * Ask who the singers are   (mark: 1, th: home)
     then: The woman lifts the board higher. On it you see a line of open mouths. "My sisters. All gone now. I promised to keep them singing." Vala takes the board and passes down a rope. You haul the last bed out into the rain.
       -> effects: xp: 10, next: hall
-  * Slip a rope round the bed posts   (roll: stat: DEX, dc: 12)
+  * Slip a rope round the bed posts   (roll: stat: DEX, dc: 12, mark: 2, th: people)
     goes well: You make a chain of beds with a little rope between them. At Vala's shout the people below kick out the loose wall at the end of the hall. Water pours out. You run beside the ditch with the rope tight in your hands.
-      -> effects: moral: courage: 2, next: bank
+      -> effects: moral: courage: 2, flags: [ho_good_th_lamps_roof_3], next: bank
     goes wrong: Your knot slides down the smooth post and the bed turns over. Vala goes in after the sick man. When she comes up she has him by the neck of his tunic. She takes the rope from you without a word. You carry the wet boards uphill.
-      -> effects: people: [id: vala, bond: -6], next: hall
+      -> effects: people: [id: vala, bond: -6], flags: [ho_good_th_lamps_roof_3], next: hall
 
 [step drain] 
 Behind the dam a man breathes through a reed. His fingers work at the sticks from below. The water has almost reached the tip. Vala points down the slope at her cart. "Break that dam and we lose the winter stores."
   * Find a way round the cart   (roll: stat: INT, dc: 15)
     goes well: You cut a shallow line through the turf with a sharp stone. The water does the rest. A stream runs past the cart and widens into a dark pool. The man spits out his reed. Behind him the beds come sailing out of the hill.
-      -> effects: xp: 20, next: bank
+      -> effects: xp: 20, flags: [ho_good_th_lamps_drain_1], next: bank
     goes wrong: The water cuts back across your ditch. Vala's cart turns slowly on its side. Little bags of meal burst on the rocks below. When the water falls you help the sick out through the open drain. Vala picks up an empty sack and folds it carefully.
-      -> effects: flags: [th_stores_lost], next: hall
+      -> effects: flags: [th_stores_lost; ho_good_th_lamps_drain_1], next: hall
   * Break the dam now
     then: The man gets his mouth clear as the sticks give way. Down the slope the cart breaks apart against a rock. Vala watches her winter meal go past in a long white cloud. Then she wades in to guide the floating beds ashore.
-      -> effects: flags: [th_stores_lost], moral: mercy: 3, next: bank
+      -> effects: flags: [th_stores_lost; ho_good_th_lamps_drain_2], moral: mercy: 3, next: bank
   * Hold the reed above water while Vala digs   (roll: stat: CON, dc: 12)
     goes well: Cold eats into your arms. The man keeps breathing. At last you can see his face beneath the water. Vala opens a gap beside his head and the pool drains away. He crawls out dragging a bundle of painted boards tied together with hair.
-      -> effects: people: [id: vala, bond: 10], next: hall
+      -> effects: people: [id: vala, bond: 10], flags: [ho_good_th_lamps_drain_3], next: hall
     goes wrong: Your hands go stiff. The reed tips and the man begins to choke. Vala breaks the dam with her heel. The water carries you down among the beds. By the time you can stand again the man is coughing up mud on the bank.
-      -> effects: hp: -5, next: bank
+      -> effects: hp: -5, flags: [ho_good_th_lamps_drain_3], next: bank
 
 [step hall] 
 On high ground Vala lights a fire. The old woman sets the boards in a ring. Each has a face and a few words in runes. You know the crooked mouth on the last board. Your grandmother used to pull that face before she sang. "She left us the rest of the song," the woman says.
-  * Ask to hear the part your grandmother kept here
+  * Ask to hear the part your grandmother kept here   (mark: 1, th: people)
     then: The old woman sings of a girl who follows a fiddler and comes back leading a whole village out of the snow. Your grandmother gave the girl your name. By dawn the pass is shut for winter. You sit among her friends and sing your part.
       -> effects: flags: [th_end; th_lost_choir; th_lamps_done], moral: honor: 2
-  * Read the order of the faces   (roll: stat: HIS, dc: 12)
+  * Read the order of the faces   (roll: stat: HIS, dc: 12, mark: 1, th: people)
     goes well: The little cuts under the mouths tell you when each singer comes in. You lead them through the whole song. In spring you carry the boards home and set them above the hearth. Every winter the survivors come to sing with you under your grandmother's eye.
       -> effects: flags: [th_end; th_sisters; th_lamps_done], xp: 30
     goes wrong: You set the eldest face first. The woman snatches the boards away. "That's the order they died in." She will not let you touch them again. But when you sing the lines your grandmother taught you, a dozen voices answer in words you have never heard.
       -> effects: flags: [th_end; th_boards; th_lamps_done]
-  * Give the singers your winter labour
+  * Give the singers your winter labour   (mark: 2, th: home)
     then: You stay to build on the dry ground. Toste's tracks vanish under the snow. In the spring a traveller asks the price of a bed. Vala points to the painted mouths above the door. "A song if you have one. A snore if you haven't."
-      -> effects: flags: [th_end; th_new_hall; th_lamps_done], people: [id: vala, bond: 15]
+      -> effects: flags: [th_end; th_new_hall; th_lamps_done; ho_good_th_lamps_hall_3], people: [id: vala, bond: 15]
 
 [step bank] 
 The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. "All here. So who in the wide world is carrying those?" From the gravel comes your grandmother's voice calling you home.
@@ -75,18 +201,23 @@ The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a
   1:
     flag: th_lost_voice
     text: The sick sit wrapped in wet wool. Across the pool a row of lamps moves towards a low bank of gravel. Vala counts the heads beside you again. "All here. So who in the wide world is carrying those?" From the gravel a woman calls you home, by the name that only your grandmother used. You gave away the sound of her voice under the iron ash. You cannot tell if this is it.
-  * Pick out the voice beneath the echo   (roll: stat: WIS, dc: 12)
+  * Pick out the voice beneath the echo   (roll: stat: WIS, dc: 12, mark: 0)
     goes well: You hear a catch in the high notes that your grandmother never had. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. "You've got her ears," she says. She takes you home to meet the rest.
       -> effects: flags: [th_end; th_living_voice; th_lamps_done], xp: 25, alt: flag: th_lost_voice, from: You hear a catch, text: You cannot remember how your grandmother sounded. But you remember where she stopped for breath, and this woman sings straight through every pause. Across the water you find her youngest sister, long believed lost at sea. She puts down her lamp. "You've got her ears," she says. She sings you the first verse again, slowly, in the way your grandmother used to. Then she takes you home to meet the rest.
     goes wrong: The voice draws you waist deep before Vala hauls you back. The lights go under. All winter you hear that voice in your sleep. Each morning you teach Vala a little more of the song your grandmother never lived to finish.
       -> effects: flags: [th_end; th_bog_song; th_lamps_done], hp: -3
-  * Call back with the rhyme about Toste
+  * Call back with the rhyme about Toste   (mark: 1, th: home)
     then: At the last word the lamps rise high enough to show a line of boats. Your grandmother's people have come in from the islands to take the sick away. There is room for you. A grey head bends over the side. "We thought her song had died with her."
       -> effects: flags: [th_end; th_lamps_reply; th_lamps_done], renown: 5
-  * Keep the sick warm until dawn   (roll: stat: CON, dc: 15)
+  * Keep the sick warm until dawn   (roll: stat: CON, dc: 15, mark: 2, th: people)
     goes well: You walk the bank all night rubbing cold hands between yours. At dawn the lamps are gone. Vala shows you how to listen for water in a sick chest. You spend the next winter beside her. By spring people come over the pass asking for you by name.
-      -> effects: flags: [th_end; th_warm_bank; th_lamps_done], people: [id: vala, bond: 15]
+      -> effects: flags: [th_end; th_warm_bank; th_lamps_done; ho_good_th_lamps_bank_3], people: [id: vala, bond: 15]
     goes wrong: Your legs fold under you before the sky grows light. When you wake the sick have spread their cloaks over you. A familiar tune comes from the far bank. You let it go by. The man beside you is teaching you how to make a lamp burn under water.
-      -> effects: flags: [th_end; th_saved; th_lamps_done], hp: -5
+      -> effects: flags: [th_end; th_saved; th_lamps_done; ho_good_th_lamps_bank_3], hp: -5
+  * Take the only dry blanket for yourself before Vala starts handing things out   (bad: 1, mark: -1, th: people)
+    then: You see the roll of wool in a bundle beside you. You pull it round your shoulders while Vala is counting heads. Inside the folds your hands begin to feel like your own again.
+      "I kept that dry for two people," she says. You look down. There's a loop sewn at each end so two people can hold it round themselves.
+      Vala sits between the two coldest travellers and pulls them in under her cloak. You listen together until the last lamp goes out. At dawn you shake a hand's breadth of snow off the wool.
+      -> effects: flags: [ho_bad_th_blanket; th_end; th_lamps_done], log: You kept the dry blanket. Vala shared her cloak with two travellers as the pass closed., qend: th_lamps_done
 
 === END OF FILE tostehunt-8.txt

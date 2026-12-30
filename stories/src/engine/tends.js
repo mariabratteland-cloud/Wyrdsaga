@@ -1,9 +1,9 @@
 /* How it ends between the hero and Toste (Mawk 29.12, idea J): six endings, love or friendship, good, okay or bad. It comes from what the hero chose in his story, and after it, never from the dice.
    W.td = {n, s, hi, lo}: what was chosen against the best and the worst that could have been chosen. A no to love never counts against anybody. Data: toste_ends_src.py */
 const isTend=s=>/^ho_tend_/.test(s.id),isBack=s=>/^ho_tback_/.test(s.id);
-function weighToste(c,C){if(!/^ta_|^ho_d_bad_ta_/.test(S.id)&&!(W.td&&flags.has('ta_end')))return;const M=(C||[]).filter(x=>x.mark!=null).map(x=>x.mark),t=W.td||(W.td={n:0,s:0,hi:0,lo:0}),hi=Math.max(c.mark,...M),lo=Math.min(c.mark,...M);if(hi===lo)return;t.n++;t.s+=c.mark;t.hi+=hi;t.lo+=lo}
+function weighToste(c,C){if(!/^ta_|^ho_d_bad_ta_/.test(S.id)&&!(W.td&&flags.has('ta_end')))return;const M=(C||[]).filter(x=>x.mark!=null).map(x=>x.mark),t=W.td||(W.td={n:0,s:0,hi:0,lo:0}),hi=Math.max(c.mark,...M),lo=Math.min(c.mark,...M);if(hi===lo)return;t.n++;t.s+=c.mark;t.bad=(t.bad||0)+(c.mark<0);t.hi+=hi;t.lo+=lo}
 /* saves from before this was counted: how fond he is of the hero says it. Those never get the sad ending out of nothing */
-function tstand(){const w=trick('tend');if(RANK[w]!=null)return w;const t=W.td;if(!t||t.n<4)return(W.bond.toste||0)>=40?'good':'okay';const r=(t.s-t.lo)/Math.max(1,t.hi-t.lo);return r>=.55?'good':r<=.2?'bad':'okay'}
+function tstand(){const w=trick('tend');if(RANK[w]!=null)return w;const t=W.td;if(!t||t.n<4)return(W.bond.toste||0)>=40?'good':'okay';const r=(t.s-t.lo)/Math.max(1,t.hi-t.lo);return r>=.55?'good':r<=.2&&(t.bad==null||t.bad>2)?'bad':'okay'}
 const tlove=()=>W.spouse==='toste'||flags.has('ta_lovers')&&!apart('toste'),tkids=()=>(W.kids||[]).filter(k=>k.by==='toste'&&!gone(k)&&kage(k)<15);
 /* which of them is waiting, or null. Twelve days after his story at the earliest, so that there is time to put things right. Later only a better one can come */
 function tendNow(){if(!W||!W.adm||!flags.has('ta_end')||flags.has('ta_undecided')||tosteAway())return null;const lv=tlove();if(!lv&&flags.has('ta_spring'))return null;const w=trick('tend');let st=tstand();

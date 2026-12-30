@@ -1,4 +1,104 @@
-WYRDSAGA: STORIES. The man no curse can touch, file 3 of 8
+WYRDSAGA: STORIES. The man no curse can touch, file 3 of 10
+
+======================================================================
+SCENE th_tongue: The Priest Who Swallowed Thunder
+adult: False, where: [village], season: [any], time: [day], needs: flags: [th_pool_done], not_flags: [th_tongue_done; th_end], min_age: 0, start: mouth
+People: id: toste, name: Toste Fjallsmed, gender: man, age: ancient, role: Wanderer from the old Swedish lands in the east. He speaks softly and makes fun of his own faults.; id: hrolleif, name: Hrolleif, gender: man, age: 56, role: Temple priest. His voice rises as his proof grows thin.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
+
+[step mouth] 
+A great wooden mouth hangs above the door of the temple at the ford. Every person entering must tell it a fault. A man ahead of you with a dark tunic under his fur cloak admits to putting too much onion in a stew.
+"How much?" the mouth asks.
+"All I had. I was trying to hide the taste of the stew."
+The mouth makes a choking sound. Behind it Hrolleif the priest swears at a boy for laughing. Bard comes up the steps and points to a stain across the priest's white robe.
+"Ask him where that came from. Ask him what happened to the curse he put on Toste Fjallsmed."
+  * Study the man who spoiled the stew   (roll: stat: PER, dc: 12)
+    goes well: A small hammer swings on a cord as he bends to let a stooped woman pass. Grey touches the chin of his short beard. You hear the woman ask for the song about the mouth. He whispers, "If I start it here he will charge admission."
+      -> effects: flags: [th_priest_seen], next: screen
+    goes wrong: Bard steps in front of you and calls out that you want to make a public confession. Before you can get round him the man in the cloak has gone inside. Hrolleif leads you straight into the court with a hand under your elbow.
+      -> effects: renown: -1, next: curse
+  * Give the mouth a fault of its own   (roll: stat: CHA, dc: 12)
+    goes well: You tell it that it listens at doors. A warm laugh comes from the man with the hammer. Hrolleif comes round the screen and orders you to see how well a voice carries from behind it. "Stand there. Try sounding like thunder. It is hard work."
+      -> effects: renown: 2, next: screen
+    goes wrong: Hrolleif hears your answer and announces that pride has come to worship itself. The people on the steps push you into the open court for a lesson. A man in a fur cloak lifts a fallen walking stick and passes it back through the crowd.
+      -> effects: renown: -2, next: curse
+  * Follow Bard into the court
+    then: Bard shows you a circle of blackened stones. At the centre a bowl of river water trembles on a post. Hrolleif comes out with his robe gathered in his fists. "The next person who asks about the stain can stand where he stood."
+      -> effects: xp: 5, next: curse
+
+[step screen] 
+Behind the wooden mouth hangs a robe scorched right through at the breast. A man beyond the screen says, "The priest told me to mend my ways. I offered to start with his shirt."
+  * Catch the screen as Hrolleif pulls it shut   (roll: stat: DEX, dc: 12)
+    goes well: You catch a strip of wool and hold the gap open. The speaker looks straight at you. His eyes are green-grey in the light from the door. The priest shouts, "Fjallsmed!" A crowd comes running through the gap and carries the man away towards the river.
+      -> effects: flags: [th_priest_seen], next: cloth
+    goes wrong: The screen falls off its hooks. A wooden tooth catches your cheek on the way down. Hrolleif sends you out to the court with a wet cloth and a warning to keep clear of the black stones. A man beyond the crowd calls for a cushion.
+      -> effects: hp: -2, flags: [th_from_screen], next: court
+  * Read the warning cut round the mouth   (roll: stat: HIS, dc: 12)
+    goes well: The old words warn a speaker that every curse needs a resting place. A newer hand has added a line below. "Mine landed in the washing." Hrolleif tears down the screen. "He added that while I was still wearing the thing."
+      -> effects: xp: 15, flags: [th_from_screen], next: court
+    goes wrong: The carving runs round a corner. You lean on the lip for a better look and the great jaw shuts on your sleeve. A man frees you from outside with a plain knife. By the time the priest brings a lamp only the scorched robe swings beside you.
+      -> effects: hp: -1, next: cloth
+  * Ask to handle the burned robe
+    then: Hrolleif drops the whole weight into your arms. The wool smells of wet ash. "I called fire into his clothes when he laughed at my sermon on proper living. He kept eating his onions. My chest was smoking before I reached the last word."
+      -> effects: xp: 10, next: cloth
+
+[step curse] 
+Hrolleif lifts a ring over the bowl. "I ordered him to kneel. Every man in the court went down. He brought me a cushion for my knees." A ripple climbs the side of the bowl against the pull of the earth.
+  * Hold the post still   (roll: stat: STR, dc: 12, mark: 1, th: home)
+    goes well: The post shudders in your hands. A sound like a whole company kneeling comes up through the earth. The man in the cloak walks calmly past the shaking bowl carrying a cushion. He leaves it on the step and goes out through the crowd.
+      -> effects: xp: 10, next: court
+    goes wrong: The post jerks loose and the bowl turns over your head. For a breath you see the river bottom high above the temple. Hrolleif drags you clear with his scorched robe round your shoulders. Something small and hard knocks against your neck.
+      -> effects: hp: -2, next: cloth
+  * Remind him about the unpaid ferry debts   (req: flags: [th_free_ferry], mark: 2, th: word)
+    then: You name Steinvor and the debts she let go. The people at the ford begin calling the names of their dead. Hrolleif sets the ring down hard on the wood. "I did not know the river kept them. I aimed at a singer."
+      -> effects: moral: honor: 2, flags: [ho_good_th_tongue_curse_2], next: court
+  * Step away and demand he put down the ring   (mark: 2, th: people)
+    then: The woman behind you takes up the cry. Soon the priest has a whole yard of people shouting at him. He puts the ring under his foot and raises his empty hands. A wet line runs up the front of his robe towards his throat.
+      -> effects: moral: courage: 1, flags: [ho_good_th_tongue_curse_3], next: court
+  * Turn the bowl so the priest can see the rising water   (mark: 1, th: home)
+    then: Hrolleif bends close to the rim. The water reaches up and touches his beard. He drops the ring and stamps on it to stop it rolling away. A wet patch spreads up his tunic from the place where his foot rests.
+      -> effects: xp: 10, next: court
+
+[step cloth] 
+Inside the robe a piece of green thread moves under your thumb. Bard calls it a hair from the singer's head. A tiny cowbell on the thread rings as you lift it.
+  * Identify the hill work in the knot   (roll: stat: INT, dc: 12, mark: 0)
+    goes well: The thread goes round a hollow loop that opens like a gate. You have seen that knot on cattle that winter inside the hills. Hrolleif lets you take it. "He helped Rota drive her herd up Hollow Ridge. I hope she kept him."
+      -> effects: flags: [th_bell; th_tongue_done], gear_add: [Tiny hill bell]
+    goes wrong: You pay Bard to follow the thread. He leads you to a green sheep tether and vanishes with the silver. At dusk a woman calls her cows above Hollow Ridge. The little bell answers from your hand and every sheep turns to stare.
+      -> effects: flags: [th_bard_lie; th_tongue_done], silver: -5
+  * Ask the priest why he kept it   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: He looks down. "I wanted to find him and say I was sorry. The singing woman at Hollow Ridge gave me that bell. She said to ring it when I meant it." He opens his hand. The little tongue inside the bell is tied down tight. You turn it over. It rings all the same. He takes a step back.
+      -> effects: flags: [th_rota; th_tongue_done], xp: 15
+    goes wrong: You ask if he keeps it to try another curse. The priest throws the robe into the water and bars the temple door. Bard points up to Hollow Ridge. "Rota gave him that. If she asks, I said you were good with cattle."
+      -> effects: flags: [th_priest_angry; th_tongue_done], renown: -2
+  * Return the robe and follow the sound   (mark: 0)
+    then: You lay the cloth across the step. A deeper bell answers from the high ground. Hrolleif calls after you to keep a hand on your belt knife if a woman on Hollow Ridge offers you milk. "Ask her why her song never caught him."
+      -> effects: flags: [th_call; th_tongue_done], xp: 10
+
+[step court] 
+The wet stain reaches Hrolleif's mouth. When he opens it a voice from the river says, "Send us the man you promised." The priest claws at the ring.
+(extra)
+  1:
+    flag: th_from_screen
+    first: 1
+    text: Out in the court Hrolleif has stopped inside a circle of black stones. A bowl of river water shakes on a post beside him. At his feet lies the ring he threw his curse with.
+  * Break the circle of stones   (roll: stat: STR, dc: 15, mark: 2, th: people)
+    goes well: You roll a heavy stone aside. Water pours through the gap and down the slope to the ford. Hrolleif spits a handful of sand into his palm. "Rota on Hollow Ridge tried her best song on him. Go there. Let me have the cushion."
+      -> effects: flags: [th_ring; th_tongue_done; ho_good_th_tongue_court_1], moral: courage: 3
+    goes wrong: The stone pins your hand until the crowd heaves it clear. Water fills your sleeve and leaves a dark band of cold round your wrist. Hrolleif coughs up a name between mouthfuls of sand. "Rota. Hollow Ridge. She tried calling him too."
+      -> effects: flags: [th_frost; th_tongue_done; ho_good_th_tongue_court_1], hp: -4
+  * Get Hrolleif to withdraw the curse   (roll: stat: CHA, dc: 15, mark: 2, th: word)
+    goes well: You make him face the crowd and say that the fault was his. At the last word the stain drops off him in a wet heap. He tells you where the singer went after the first curse. "Hollow Ridge. Please tell Rota I meant the apology."
+      -> effects: flags: [th_priest_friend; th_tongue_done; ho_good_th_tongue_court_2], moral: honor: 2
+    goes wrong: He cannot get a word out. Bard shouts for silver to buy the dead a meal. Your coins disappear in the bowl and the priest falls on the stones breathing hard. A voice from the water says, "Look for the hill woman where Hollow Ridge opens."
+      -> effects: flags: [th_debt; th_tongue_done; ho_good_th_tongue_court_2], silver: -6
+  * Tip the bowl back into the ford   (mark: 1, th: people)
+    then: The water hangs together all the way down to the ford. Something beneath the surface takes the bowl and the ring with it. Hrolleif wipes his mouth. "Your man went to Hollow Ridge with Rota and her cattle. He took the dry road. Sensible man."
+      -> effects: flags: [th_call; th_tongue_done], hp: -1
+  * Make Hrolleif kneel for the crowd before you help him   (bad: 1, mark: -2, th: people)
+    then: Somebody calls for the cushion. The people at the back climb the wall to see the man who once made them all kneel do it himself. "Down a little further," you say, holding your hand just below his reach.
+      He goes down on one knee. For a moment the whole yard is yours. Then you hear the water in his throat.
+      You kick the bowl off its post. Hrolleif coughs up a little black stone. "Your singer went to Rota on Hollow Ridge," he says. He crawls across the yard to pick up his ring.
+      -> effects: flags: [ho_bad_th_knees; th_tongue_done], log: You made Hrolleif kneel for the crowd before you knocked the bowl away., qend: th_tongue_done
 
 ======================================================================
 SCENE th_hollow: The Cow That Cast a Shadow
@@ -32,15 +132,15 @@ The crack opens wider. Your next step lands on air.
 
 [step root] 
 The hand in Rota's hollow back throws down a rope. Bard leans out behind it. "She said the road was shorter this way. I can see my own breakfast from here."
-  * Climb with Bard holding the rope   (roll: stat: STR, dc: 12)
+  * Climb with Bard holding the rope   (roll: stat: STR, dc: 12, mark: 1, th: people)
     goes well: You reach the rim and pull Bard out after you. Rota gives a little shake and a shower of pebbles falls out of her back. "I put him there for stealing my cow. He put the ferryman's daughter in her hide." Bard stops smiling.
       -> effects: people: [id: bard, bond: 8], next: bargain
     goes wrong: Bard lets go as soon as the rope begins to hurt his hands. You drop into the dark and strike a grassy bank. A red cow comes walking down the sky towards you. The shadow beside it has a woman's face.
       -> effects: hp: -3, next: dark
-  * Ask Rota what the singer left her
+  * Ask Rota what the singer left her   (mark: 0)
     then: She winds her tail round the rope and hauls you up without spilling another drop of milk. "He left me a question. Why does that cow stare at the river every time a boat goes by?" She points to the shadow. "Now I am asking you."
       -> effects: xp: 10, next: bargain
-  * Drop onto the shelf under the root
+  * Drop onto the shelf under the root   (mark: 0)
     then: You let go and land in soft grass under a sky full of stars. Above you the root runs across the moon. A red cow stands in the meadow with a woman's shadow beside it. The shadow lifts an oar to its shoulder.
       -> effects: moral: courage: 2, next: dark
 
@@ -64,129 +164,37 @@ The last cow lowers its head beside your ear. "Steinvor. Ferry keeper. Cut the r
 The shadow mouths the name Steinvor. She lays a ferry oar in the grass between you. Above the meadow a strip of daylight grows thin. From outside comes Rota's voice. "Your fiddler walked straight out of here. I should have asked how he did it."
   * Hold the opening with the oar   (roll: stat: CON, dc: 15)
     goes well: You wedge the blade into daylight and lean back until the shaft bends. Steinvor drags her shadow through the gap. Outside she stands on bare feet with a cowhide in her hands. "He went to the ash with iron roots. Take me home past it."
-      -> effects: flags: [th_ferry_saved; th_hollow_done], hp: -1, people: [id: steinvor, bond: 12]
+      -> effects: flags: [th_ferry_saved; th_hollow_done; ho_good_th_hollow_dark_1], hp: -1, people: [id: steinvor, bond: 12]
     goes wrong: The oar cracks across your shoulder. You roll through into daylight and the hill slams shut behind your heels. Steinvor's voice comes up through the earth. "The man under the iron ash takes bargains. Tell him Bard owes me a spring on the river."
-      -> effects: flags: [th_ferry_debt; th_hollow_done], hp: -5
+      -> effects: flags: [th_ferry_debt; th_hollow_done; ho_good_th_hollow_dark_1], hp: -5
   * Untie the shadow instead of the cow   (roll: stat: INT, dc: 12)
     goes well: You put a pebble in the loop of shade and pull it through the knot. The cow shakes off the hide and Steinvor takes your hand. She runs beside you out of the hill. "That fiddler was right. Everything here works backwards. Even the river under the iron ash."
-      -> effects: flags: [th_ferry_saved; th_hollow_done], xp: 20
+      -> effects: flags: [th_ferry_saved; th_hollow_done; ho_good_th_hollow_dark_2], xp: 20
     goes wrong: You draw the knot tight. Steinvor falls to her knees. You offer silver to the hill for another breath and the soil spits you out alone. Your coins go rolling down a narrow track towards a great ash with roots of black iron.
-      -> effects: flags: [th_ferry_debt; th_hollow_done], silver: -8
+      -> effects: flags: [th_ferry_debt; th_hollow_done; ho_good_th_hollow_dark_2], silver: -8
   * Trade your shadow for hers until sunset
     then: The woman steps out of the grass and pulls you after her through the closing hill. In the sunlight she has her own dark shape again. Your boots stand in a patch of perfect light. "Come to the iron ash," she says. "Somebody there will want to see this."
-      -> effects: flags: [th_ferry_saved; th_shadow; th_hollow_done], moral: courage: 3
+      -> effects: flags: [th_ferry_saved; th_shadow; th_hollow_done; ho_good_th_hollow_dark_3], moral: courage: 3
 
 [step bargain] 
 Bard admits asking Rota to keep Steinvor off the river until he could claim the ferry. Rota points to a knot in the shadow. "I can take back my hide. I cannot untie a lie he still earns silver from."
-  * Make Bard give up the ferry in front of witnesses   (roll: stat: CHA, dc: 15)
+  * Make Bard give up the ferry in front of witnesses   (roll: stat: CHA, dc: 15, mark: 2, th: word)
     goes well: You call the herders from below. Bard gives up his claim in a voice so small Rota makes him repeat it to the cows. Steinvor steps out of the fallen hide. "Your man went on to the iron ash," Rota says. "He left me the tune about the baker."
-      -> effects: flags: [th_ferry_saved; th_bard_oath; th_hollow_done], moral: honor: 3
+      -> effects: flags: [th_ferry_saved; th_bard_oath; th_hollow_done; ho_good_th_hollow_bargain_1], moral: honor: 3
     goes wrong: Bard agrees loudly with his fingers crossed inside his sleeve. The red hide stays tight. Rota catches his fingers in her hand and turns towards the iron ash below. "There is a fellow there who collects bad promises. Your singer stopped to argue with him."
-      -> effects: flags: [th_ferry_debt; th_hollow_done], people: [id: bard, bond: -10]
-  * Cut the purse from Bard's belt   (roll: stat: DEX, dc: 12)
+      -> effects: flags: [th_ferry_debt; th_hollow_done; ho_good_th_hollow_bargain_1], people: [id: bard, bond: -10]
+  * Cut the purse from Bard's belt   (roll: stat: DEX, dc: 12, mark: 1, th: people)
     goes well: You empty his ferry money into Rota's pail. The last coin rings against the bottom and a woman in wet wool drops to the grass. Steinvor kicks Bard into the milk. Rota laughs and points her dripping tail towards the iron ash. "The fiddler went that way."
       -> effects: flags: [th_ferry_saved; th_hollow_done], people: [id: bard, bond: -12]
     goes wrong: He catches your arm and bites hard enough to draw blood. The purse goes into the crack and the cow sinks slowly after it. Rota puts a ring of grass round the wound. "Take the road to the iron ash. The singer did. Ask there about debts."
       -> effects: flags: [th_ferry_debt; th_hollow_done], hp: -3
-  * Pay back the stolen fares yourself
+  * Pay back the stolen fares yourself   (mark: 2, th: people)
     then: You pay the fares into the pail. Steinvor comes out of the hide coughing up grass. She makes Bard give her his good shoes for the walk. Rota sets the cowhide over her arm. "Follow the fiddle down to the iron ash. Mind what you promise under it."
-      -> effects: flags: [th_ferry_saved; th_hollow_done], silver: -12, moral: mercy: 3
-
-======================================================================
-SCENE th_price: What the Raven Forgot
-adult: False, where: [forest; road], season: [any], time: [day], needs: flags: [th_hollow_done], not_flags: [th_price_done; th_end], min_age: 0, start: ash
-People: id: odin, name: Odin, gender: man, age: ancient, role: One-eyed traveller. Answers in questions.; id: steinvor, name: Steinvor, gender: woman, age: 29, role: Ferry keeper. She uses the fewest words possible.; id: bard, name: Bard, gender: man, age: 52, role: Guide. He gives directions in prices.
-
-[step ash] 
-Iron runs down the trunk of the great ash and into the ground. A man in a broad hat sits under it feeding a raven little pieces of his supper. Where his left eye ought to be, the skin lies smooth.
-"I ordered a man to stand still this morning," he tells you. "He went on walking. I asked him nicely. He came back and sat with me till my food got cold."
-The raven opens its beak. Your grandmother's voice comes out, singing the line about the broken nose.
-"I have looked in every dream of him," says the man. "There is nobody there. What have you seen with your own eyes?"
-  * Tell him what the pool left out   (roll: stat: WIS, dc: 12)
-    goes well: You tell him that Yngva looked for the singer in her pool and came up with white hair. When you say your grandmother's name the man puts down his food. "She gave me a story once. She kept the last word." The raven begins to tug a thread from his sleeve.
-      -> effects: xp: 15, next: price
-    goes wrong: You say you saw nothing. The man asks you to lean closer and the ground opens between his boots. You drop among roots hard as iron. A hand catches your sleeve before you slide deeper. Bard calls for help from the other end of the hand.
-      -> effects: hp: -2, flags: [th_roots], next: roots
-  * Look at the ground beneath the raven   (roll: stat: PER, dc: 12)
-    goes well: Every crumb that drops turns to a little iron nail. A root has grown round a ferry pole and a dark purse. A man's voice under the soil offers to sell you a path out. Even through the ground Bard sounds expensive.
-      -> effects: xp: 10, flags: [th_roots], next: roots
-    goes wrong: The raven comes down on your shoulder and puts its claws through your tunic. You miss the moment when the food becomes a heap of iron. The man offers you a nail. "For a tale. You may fasten a single memory wherever you wish."
-      -> effects: hp: -1, next: price
-  * Ask why he wants a man he cannot command
-    then: The traveller puts a hand to the smooth place under his hat. "Have you ever tried to remember the name of a song while somebody beside you knows all the words?" He shows you a little iron nail. Your grandmother's voice hums behind your ear.
-      -> effects: moral: courage: 1, next: price
-
-[step price] 
-"Tell me a memory and I will fix it to this tree. Everyone who sleeps here will dream it. You alone will lose it." Something in the bark knocks from inside. A voice cries out for the river.
-  * Remember the price Odin paid for knowledge   (roll: stat: HIS, dc: 12)
-    goes well: You name the well where Odin left an eye. The old man gives you the first full smile you have seen beneath the hat. "The keeper of that well still wants the other. He says the pair would look better." He offers you a contest instead.
-      -> effects: xp: 15, next: wit
-    goes wrong: You call him by a name he has never used and he gives it to the raven. The bird repeats it in your voice until even the roots begin to laugh. The man pushes the nail into your palm. A black river opens under the tree.
-      -> effects: renown: -2, next: iron
-  * Offer him the joke about the wooden mouth and the stew
-    then: You tell him about the man who confessed to a temple door that he had put all his onions into a stew, to hide the taste of the stew. The raven falls off his shoulder laughing in a voice like an old door hinge. "A joke will do," Odin says. "But I should like to make you work for it."
-      -> effects: xp: 10, next: wit
-  * Ask to hear the voice under the tree first
-    then: He draws his cloak aside and the iron opens just far enough for a human mouth to show. "I was owed a crossing," the mouth says. Odin looks down at the lips. "I keep every oath that people drop. They wake when somebody is willing to pay."
-      -> effects: moral: mercy: 1, next: iron
-
-[step roots] 
-Bard crawls out between the roots with an iron ring round his ankle. "I promised my father I would keep a ferry open to the sick. I have never put that in the price." The old man lifts a finger and the ring shrinks.
-  * Hold the ring open   (roll: stat: STR, dc: 15)
-    goes well: You wedge a piece of fallen branch into the ring and pull until Bard gets his heel free. A strip of iron coils round your wrist instead. Odin bends close to look. "I wondered who would take hold. That is the troublesome end of a promise."
-      -> effects: hp: -1, people: [id: bard, bond: 8], next: iron
-    goes wrong: The branch snaps and the ring closes on Bard's boot. He screams. You wrench the leather off his foot and leave the sole in the iron. Odin draws a nail across his knee. "Perhaps you should try your wits before you break the other one."
-      -> effects: hp: -3, next: wit
-  * Call Steinvor as witness   (req: flags: [th_ferry_saved])
-    then: Steinvor comes up the slope and sets her bare palm on the hot ring. "I can carry them. He can row." Bard looks at her hand and stops trying to pull away. The stranger under the hat says, "A witness with a better offer. Good."
-      -> effects: people: [id: steinvor, bond: 10], next: iron
-  * Ask the raven to repeat the promise
-    then: In Bard's voice the raven swears to carry the sick without taking silver. Then it adds a little word that Bard left out. "Gladly." The old man laughs into his beard. "Which part would you like to see him try first?" The iron goes quiet.
-      -> effects: xp: 10, next: wit
-  * Ask Bard to name a sick passenger he carried
-    then: Bard opens his mouth. The old man leans forward. Even the leaves above you stop moving. "I never asked their names," Bard says at last. "I know what they carried. I know how much a bed weighs with a dying man in it."
-      -> effects: xp: 10, next: wit
-
-[step wit] 
-Odin lays a nail across his knee. "The fiddler asked me this. What can walk home long after its feet are dust? Give me a better answer than mine and I will let the river have its due."
-(extra)
-  1:
-    not: th_roots
-    first: 1
-    text: A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. "I promised my father I would carry the sick without taking silver," he says. "I had hoped everybody had forgotten."
-  * Answer with your grandmother's song   (roll: stat: CHA, dc: 12)
-    goes well: You sing her tune with the last line missing. The raven supplies it in her own voice. Iron uncoils and a wet ferry pole rolls down the slope. Odin points to a tent of red sailcloth in the valley. "Tell the players you beat me by a nose."
-      -> effects: flags: [th_rhyme; th_release; th_price_done], moral: honor: 2
-    goes wrong: The raven sings louder and faster until your words come out tangled. Odin takes the sound of your voice until sundown. When you try to swear, the raven does it for you. It flies down to a red tent and shouts your grandmother's rhyme over the players.
-      -> effects: flags: [th_verse_cost; th_price_done], renown: -2
-  * Show him how a promise travels   (roll: stat: INT, dc: 12)
-    goes well: You put Bard's hand on the ferry pole. "I carried his promise up here. Let him carry it home." Bard looks furious for a moment. Then the ring drops open. Odin nods towards the red sailcloth below. "Tell the fiddler I answered a pair of good boots."
-      -> effects: flags: [th_release; th_price_done], people: [id: bard, bond: 10]
-    goes wrong: You argue that the promise should pass with the pole. "Then take it," says Odin. The weight of the river presses you to your knees. Only when Bard begs to share it can you stand. You carry the pole together down towards the players under the red sail.
-      -> effects: flags: [th_iron; th_price_done], hp: -3
-  * Give him Toste's likely answer instead
-    then: You point at the road worn deep by the feet of the dead. "A rut," you say. Odin scratches his chin with the nail. "He said a very slow funeral." The raven flaps towards a red tent below, laughing harder with every beat of its wings.
-      -> effects: flags: [th_plain; th_price_done], xp: 10
-
-[step iron] 
-Through the roots you see Steinvor standing knee deep in a black river. The iron holds every crossing Bard owes. Odin offers you a hammer. "Whose name goes on the head of the nail?"
-(extra)
-  1:
-    not: th_roots
-    first: 1
-    text: A root lifts out of the ground. Bard hangs on to it with an iron ring round his ankle, and a ferry pole lies beside him. "I promised my father I would carry the sick without taking silver," he says. "I had hoped everybody had forgotten."
-  * Strike Bard's mark beside the ferry mark   (roll: stat: DEX, dc: 12)
-    goes well: You cut the marks together and drive the nail into the wood. The black river clears. Steinvor steps onto the bank and throws Bard a coil of rope. "Tomorrow. Before dawn." Odin waves you downhill. A red tent has opened its sides to the sound of a fiddle.
-      -> effects: flags: [th_steinvor_free; th_release; th_ferry_due; th_price_done], moral: honor: 2
-    goes wrong: The nail twists under the hammer. You catch a whole winter of river cold in your fingers. Steinvor steps out of the dark and wraps your hands under her cloak. Odin gives her the pole. "Take this one to the red tent. The singer owes me a warm tune."
-      -> effects: flags: [th_steinvor_free; th_iron; th_price_done], hp: -3
-  * Hold the hammer until Bard speaks for himself   (roll: stat: CON, dc: 12)
-    goes well: Your arm goes dead with the weight. Bard cracks before you do. "Put mine. I will row." The ferryman's daughter takes a long step out of the roots and names the landing. The old man points towards red sailcloth below. "Ask there for the man who refused my orders."
-      -> effects: flags: [th_steinvor_free; th_release; th_price_done], people: [id: bard, bond: 12]
-    goes wrong: You drop the hammer. The nail goes through the hem of your cloak and holds you there till night. When you tear free the old man is gone. Steinvor sits by the path with a lamp, pointing at a red glow below. "Players. He went there."
-      -> effects: flags: [th_steinvor_free; th_oath; th_price_done], hp: -4
-  * Pin your first memory of the hunt to the tree
-    then: You give up the sound of your grandmother singing. The words stay. When you try to put her voice to them a raven coughs in the leaves. Steinvor walks free of the tree. She leads you down to the red tent where somebody is playing your tune.
-      -> effects: flags: [th_steinvor_free; th_lost_voice; th_price_done], moral: mercy: 3
+      -> effects: flags: [th_ferry_saved; th_hollow_done; ho_good_th_hollow_bargain_3], silver: -12, moral: mercy: 3
+  * Let Bard keep the ferry until spring if he shows you a shorter road   (bad: 1, mark: -2, th: word)
+    then: "Only till the ice goes," Bard promises. "That gets you the road to the iron ash and the name of the man who sits under it."
+      You shake on it. The cow with the shadow takes a step towards you and sets a hoof down on your boot. "Spring," says Steinvor in your ear. "I'll remember."
+      Rota gets your foot free. "Straight down there, little fern. Your fiddler went that way." She flicks her tail at Bard. "Do tell the nettle the name of the man under it. I'd like to hear you say it."
+      -> effects: flags: [ho_bad_th_spring; th_ferry_debt; th_hollow_done], log: You agreed to leave Bard in charge of Steinvor's ferry until spring for a shortcut., qend: th_hollow_done
 
 === END OF FILE tostehunt-3.txt
