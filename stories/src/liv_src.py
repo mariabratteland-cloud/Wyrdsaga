@@ -5,7 +5,7 @@ FIX=[('"Is my kitchen going somewhere?"','"Is my house going somewhere?"'),('The
 ('Your monthly bleeding is late, woke hungry and went straight to the chest','Your monthly bleeding is late. You woke up hungry this morning, and went straight to the chest'),
 ('a second hungry visitor in a nightshirt','a second hungry visitor in a very long shirt'),
 ('Say you are still working it out','Say you think so, but are not quite sure'),
-('The minute that hand comes off','The moment that hand comes off'),('Suggest a family meeting','Suggest calling everybody together'),('some dried berries and the end of a candle.','some dried berries and a bit of string.'),("You point to the way she's lying.",'You point to the way those fingers are folded.')]
+('The minute that hand comes off','The moment that hand comes off'),('People down by the shore are bringing the chairs.','People down by the shore are bringing the benches.'),('a long row of chairs rises into the air','a long row of benches rises into the air'),('Suggest a family meeting','Suggest calling everybody together'),('some dried berries and the end of a candle.','some dried berries and a bit of string.'),("You point to the way she's lying.",'You point to the way those fingers are folded.')]
 # needs children at home who are old enough to run about and talk
 KIDS='''hero.sign.3.1 hero.sign.5.0 hero.sign.5.1 hero.sign.5.2 hero.sign.5.3 hero.sign.5.4 toste.tell.3.1 toste.tell.4.0 toste.tell.4.1 toste.tell.5.0 toste.tell.5.1 toste.tell.5.3 toste.guesses.5.0
 toste.belly.4.0 toste.belly.5.0 toste.belly.5.1 toste.kick.2.1 toste.kick.3.0 toste.kick.3.1 toste.kick.4.0 toste.kick.4.1 toste.kick.5.0 toste.kick.5.1 toste.heavy.3.0 toste.heavy.3.1 toste.heavy.4.0 toste.heavy.5.0 toste.heavy.5.1
@@ -38,12 +38,17 @@ NATURE={'men':{'warm':'thorolf eyvind kolbein bodvar vestein netmaker_m huldreka
 NEAR={'warm':'merry','merry':'warm','gruff':'proud','proud':'gruff','shy':'warm','odd':'merry'}
 MORE={'toste':['men.merry','men.warm'],'rurik':['men.shy','men.gruff'],'yusuf':['men.warm','men.merry'],'aslak':['men.merry','men.proud'],'ylva':['women.proud','women.gruff'],'vigdis':['women.gruff','women.proud'],'alva':['women.merry','women.warm']}
 
-TOK={'n','child','nth','num','had','p.he','p.him','p.his','p.He','p.Him','p.His','k.he','k.him','k.his','k.He','k.Him','k.His'}
+TOK={'o','age','o.he','o.him','o.his','o.He','o.Him','o.His','n','child','nth','num','had','p.he','p.him','p.his','p.He','p.Him','p.His','k.he','k.him','k.his','k.He','k.Him','k.His'}
 def check(id,L):
     for t in L:
         assert t not in seen or len(t)<40,(id,t);seen.add(t)
         bad=[p for p in re.findall(r'\{([^}]*)\}',t) if p not in TOK]+re.findall(r'(?i)hooked up|\b(?:kitchen|knitting|coffee|potato|tomato|paper|book|clock|minute|button|angel|devil|bless\w*|hell)\b',t)
         assert not bad,(id,bad)
+# part 6: the seasons a look fits (p spring, s summer, a autumn, w winter; '' = all year), a star when {o} is not there, and the picture for a feast
+WHEN={'glance':['psa','','psa','psa','',''],'in_love':['psa*','*','psa*','psa','','psa*'],'courting':['psa','psa','','ps','paw',''],'wed':['']*6,'quarrel':['s','','','','','psa'],'over':['','psa','','psa','','w'],
+'made_up':['','','pa','psa','','psa'],'belly':['*','psa*','psa*','*','psa*','*'],'newborn':['psa','','','','paw',''],'grown':['','','','','sa','']}
+INVS=['','psa','psa','','psa',''];FEASTS=[['','p2_1',0],['psa','p3_2',1],['','p2_1',0],['','p3_4',0],['psa','p4_3',1],['','p2_1',0]]
+LOOKS={};INV=[];FST=[]
 SIB={'small':[],'child':[],'teen':[]};VIL={}
 out={};cnt=0;used=set();seen=set();ids=set()
 for f in sorted(glob.glob('liv*_raw.json')):
@@ -52,6 +57,14 @@ for f in sorted(glob.glob('liv*_raw.json')):
         a,b=json.dumps(a,ensure_ascii=False)[1:-1],json.dumps(b,ensure_ascii=False)[1:-1]
         if a in raw: raw=raw.replace(a,b);used.add(a)
     raw=raw.replace('kitchen','cookhouse')  # a Norse farm has no kitchen
+    for k,L in json.loads(raw).get('looks',{}).items():
+        assert len(L)==len(WHEN[k]);check(('look',k),L);cnt+=len(L)
+        LOOKS[k]=[{'t':t,**({'s':w.strip('*')} if w.strip('*') else {}),**({'x':1} if '*' in w else {})} for t,w in zip(L,WHEN[k])]
+    if 'weddings' in json.loads(raw):
+        X=json.loads(raw)['weddings'];check('invite',X['invite']);cnt+=len(X['invite'])+len(X['feast'])
+        INV=[{'t':t,'s':w} for t,w in zip(X['invite'],INVS)]
+        for e,(s,p,d) in zip(X['feast'],FEASTS):
+            R=[[r['t'],r['text']] for r in e['replies']];assert len(R)==3;check('feast',[e['text']]+sum(R,[]));FST.append({'t':e['text'],'r':R,'s':s,'p':p,'d':d})
     A={}
     for who,K in json.loads(raw).get('again',{}).items():
         if who in('men','women'):A.update({who+'.'+z:v for z,v in K.items()})
@@ -81,6 +94,6 @@ assert set(KIDS)<=ids,set(KIDS)-ids
 assert len(used)==len(FIX),'a correction was not used'
 MORE.update({i:[f'{g}.{z}',f'{g}.{NEAR[z]}'] for g,Z in NATURE.items() for z,v in Z.items() for i in v.split()})
 assert all(w in out for v in MORE.values() for w in v)
-out['_near']=MORE;out['_sib']=SIB;out['_vil']=VIL
+out['_near']=MORE;out['_sib']=SIB;out['_vil']=VIL;out['_look']=LOOKS;out['_inv']=INV;out['_feast']=FST
 json.dump(out,open('tester/liv.json','w'),ensure_ascii=False,separators=(',',':'))
 print('liv ok',cnt)

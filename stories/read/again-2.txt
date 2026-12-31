@@ -1,4 +1,60 @@
 WYRDSAGA: STORIES. The second, third and later child, what the hero sees of the others, and bridal ales, file 2 of 2
+"Again?" you say. "Again," says {n} with her mouth full. She holds it out to you. "Do you want some? No? More for us two."`],
+ 4:[`{n} is moving the beds around. You count them, and then you count the children, and there is one bed too many. "Is somebody coming to stay?" you ask.
+
+"Yes," says {n}. "For about twenty years." She pushes the last bed into place with her hip and looks at you. "Close your mouth, love. You look just like {child}."`],
+ 5:[`"Guess what," says {n}. "Again?" you say. "Again," she says.
+
+You take each other's hands and look out over the yard, where somebody is chasing a hen, and somebody is being chased by one. "Do you think that they will notice one more?" asks {n}. "The hen will," you say.`,
+ `{n} is lying flat on her back in the grass. "Is something wrong?" you ask. "No," she says. "I'm enjoying it. In a few months I won't be able to get up again."
+
+You lie down beside her. There's a cloud that looks like a sheep, and a lot of small clouds behind it. "How many do you count?" asks {n}. You count. "One more than yesterday," you say. She takes your hand and puts it on her belly. "Exactly," she says.`,
+ `"I have told everybody else already," says {n}. "I'm sorry. The little ones guessed it, and then it was too late." You look round. There's a whole row of faces in the doorway, and all of them are holding their breath.
+
+"Told me what?" you ask, as slowly as you can. "THAT WE'RE GETTING ANOTHER ONE!" they roar. {n} laughs until she has to hold on to you.`]}},
+toste:{tell:{
+ 2:[`~Toste is sitting on the floor with {child} on his lap, and he is teaching {k.him} to be a boat. You sit down beside them. "She could use a crew," you say. "The boat."
+
+He goes on rocking for a while. Then he stops. "A crew," he says slowly. He looks at your hands, which are lying on your belly. The boat has begun to pull his beard, and he doesn't notice. "I had got used to being this happy," he says. "I'd only just learned to walk with it. And now you come and put more on top."`,
+ `~"Toste," you say, "I'm not eating fish today, either."
+
+He puts down the knife. The last time it took him a long evening to find his voice again. This time it takes three breaths. "Two," he says. He holds {child} up in front of him, so that they are nose to nose. "Did you hear that? You're going to be somebody's big one. You'll have to teach them everything. Start with where I hide the honey."`,
+ `Toste is sharpening the scythe. You wait until he has put it down. You learned that the last time. "There is going to be one more of us," you say.
+
+He looks at his hands for a long time. "I thought that it was a thing that happened once," he says. "Like a star falling. You see it, and you're grateful, and you don't stand there and wait for another one." He looks up, and his eyes are shining. "And here you come with your apron full of them."`],
+ 3:[`You find Toste in the workshop. You don't say anything. You only stand there in the doorway, with a pickled turnip in one hand and the honey jar in the other.
+
+Toste looks at the turnip. He looks at the honey. "At it again, are we?" he says.
+
+"It seems so," you say. He laughs so much that he has to hold on to the bench, and then he has to dry his eyes, and it isn't only from laughing. "Three," he says. "For a man who was only going to stay until the ice broke up."`,
+ `Toste has carved a third little animal on the edge of the cradle. You run your finger over it. "Who is this one for?" you ask. "I haven't told you anything yet."
+
+"No," he says, and his ears turn red. "But you've cried over a duck twice this week. I'm slow, but I'm not THAT slow." He takes your hand and kisses it on the inside. "At it again, then?" he whispers. "At it again," you say.`],
+ 4:[`"I have to tell you something," you say. Toste lifts one finger. He goes to the door and calls the children in. They line up. He looks along the row, and moves everybody one step to the left. There is an open space at the end now, just wide enough.
+
+"Is that about right?" he asks you, quite seriously. You nod. You can't get a word out. "Good," he says. His voice isn't quite steady. "Then nobody will have to stand in the draught."`],
+ 5:[`Toste has never been able to keep count of anything but verses. "Is it the {nth}?" he asks. "The {nth}," you say.
+
+He sits quite still. "I had a long time when I didn't count anything," he says. "Winters. Roads. There wasn't any point in it. And now I lie awake at night and count feet, to see if everybody is at home." He leans his forehead against yours. "Two more, then. I'll have to begin a little earlier in the evening."`,
+ `You put the last little hat on Toste's head while he is tuning the fiddle. It's far too small. It sits on the top like an egg cup.
+
+He goes on playing. Then he feels with one hand, and finds the hat, and turns completely quiet. The children look at him. They look at you. "AGAIN?" they all say in one voice. "Again," says Toste happily. "Your mother and I have only one song, but we know it very well."`,
+ `It's late. Toste believes that everybody is asleep. He is sitting by the cradle, which is empty, and he is rocking it with one foot while he mends a shoe. An old habit.
+
+"You can go on with that," you say from the bed. The foot stops. "Can I?" he asks into the dark. "You can," you say. It's quiet for a long time. Then the cradle begins to creak again, slowly, and you hear him humming, out of tune, because he is smiling too much to do it properly.`,
+ `"I had a dream about a flock of geese," says Toste at breakfast. "They landed on the roof, one after the other. And there was one more every time I looked." He stirs his porridge. "Do you think it means anything?"
+
+You take his hand and put it on your belly. He sits there with his spoon in the air. "One more goose," he says, very quietly. "It was only the porridge that I'd been wondering about."`]}}};
+const agBand=n=>Math.min(5,n);
+/* written for one person (livN.json): text and three answers. Never the same twice before all of them have been used */
+const LIV=@@LIVDATA@@,LIVN=LIV._near,SIBL=LIV._sib,VILL=LIV._vil,LOOKN=LIV._look,INVN=LIV._inv,FSTN=LIV._feast;for(const k of['_near','_sib','_vil','_look','_inv','_feast'])delete LIV[k];
+/* whose words: the person's own, or those for the nature; the latter only for somebody who shares the hero's home */
+const livHome=id=>W.spouse===id||taken()===id||flags.has('ho_with_'+id),livOf=(id,m)=>{const own=LIV[id]?[id]:[],N=livHome(id)?LIVN[id]||[]:[];return m>=5?[...own,...N]:own.length?own:N.slice(0,1)},livHas=(id,key)=>livOf(id,2).some(w=>LIV[w][key]);
+const AGT={guesses:{2:'He Has Noticed Something',3:'He Has Noticed Something Again',4:'He Knows the Signs',5:'He Knows the Signs by Now'},belly:{2:'It Shows Again',3:'Again?',4:'Room for One More',5:'Everybody Knows Already'},kick:{2:'Hello in There',3:'Taking Turns',4:'Somebody Is Awake',5:'Everybody Wants a Turn'},heavy:{2:'Not Long Now, Again',3:'The Last Stretch',4:'Nearly There',5:'Slowly Does It'},after:{2:'Two of Them',3:'Three of Them',4:'Four of Them',5:'A Full House'}};
+const kidsHome=not=>(W.kids||[]).filter(k=>own_(k)&&k!==not&&!gone(k)&&kage(k)>=2&&kage(k)<16).length;
+/* key for the child that is on its way (x), or that has just come (born) */
+function agLiv(key,x,born,elder){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=elder||(key==='sign'?'hero':x.by),any=!!elder||key==='sign',m=any?all:n;if(m<2||!any&&m<5&&m!==all)return null;
+ const b=agBand(m),S=any?[who]:livOf(who,m),L=S.flatMap(w=>((LIV[w][key]||{})[b]||[]).map((e,i)=>({...e,w,i}))),y=K.filter(k=>any||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[L[i].w,key,b,L[i].i].join('.'),fit=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home),fresh=S.map(w=>fit.filter(i=>L[i].w===w&&!U[id(i)])).find(a=>a.length),I=fresh||fit;
  if(!I.length)return null;const low=Math.min(...I.map(i=>U[id(i)]||0));if(low&&I.length<3&&/^(tell|she|sign|birth|heavy)$/.test(key)&&low%2)return null;const J=I.filter(i=>(U[id(i)]||0)===low),i=J[Math.floor(Math.random()*J.length)],e=L[i],w=t=>lwords(t,x.by,null,y).replace(/\{nth\}/g,ORD[m]||'next').replace(/\{num\}/g,NUMW[m]||'many').replace(/\{had\}/g,NUMW[m-1]||'many');U[id(i)]=low+1;
  return{n:m,t:w(e.t),r:e.r.map(([a,c])=>[w(a),w(c)]),title:(AGT[key]||{})[b]}}
 const agAns=(e,eff)=>e.r.map(([a,b],j)=>ch(a,b,{xp:15,...eff},/^(Ask|Tell|Say|Promise|Explain|Admit|Thank|Whisper|Suggest|Agree|Confess|Answer|Announce|Remind|Break the news|Call|Tease|Offer to (?!help))/.test(a)?'talk':'do'));

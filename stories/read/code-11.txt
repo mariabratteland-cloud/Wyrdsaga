@@ -162,10 +162,10 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
 29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
 30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'glance');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
-31:  for(const c of [...L.c]){if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
+31:  for(const c of [...L.c]){/* a quarrel that the hero has heard about, is made up again after a while */if(c.mu&&d>=c.mu){delete c.mu;if(!(L.n[c.a]||[]).length&&!(L.n[c.b]||[]).length)bothTell(c.a,c.b,'made_up')}if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
 32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
 33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
-34:   if(R()<(c.s===3?1/400:1/140)&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
+34:   if(R()<(c.s===3?1/400:1/140)&&!c.mu&&!(L.n[c.a]||[]).length)bothTell(c.a,c.b,'quarrel');
 35:   else if(c.s===2&&!c.arc&&!kids&&!carries(c.a)&&!carries(c.b)&&R()<1/420){part(c);continue}
 36:   if(kids<3&&R()<(c.s===3?.07:.035)/30)begin(c.a,c.b,1)}
 37:  for(const x of [...L.p]){const n=d-x.day,sees=id=>{const B=BLOOD[SENSE_[person(id).being]];return B&&n>=(B[0]===1?12:40)};
@@ -195,7 +195,7 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 61:   if(x.f===id){const o=x.m;
 62:    if(!x.hk){
 63:     if(x.kf&&(confides(id)||b>=40&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
-64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
+64:     if(mo>=5&&!confides(id))return peek?'':(x.hk=W.day,s.belly=1,seenAt(id,'belly',o));if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
 65:     /* the blood of the hero's folk needs no dice */
 
 === END OF FILE code-11.txt
