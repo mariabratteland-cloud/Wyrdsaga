@@ -1,172 +1,163 @@
-WYRDSAGA: STORIES. Love, file 4 of 5
+WYRDSAGA: STORIES. Love, file 4 of 6
 
 ======================================================================
-SCENE keys_at_the_belt: Keys at the Belt
-adult: True, where: [hall], season: [any], time: [day], needs: flags: [ask_betrothed], not_flags: [keys_at_the_belt_done; birk_only], state: [lover], min_age: 18, start: feast
-People: id: netmaker, gender: match, age: 44, role: Net maker. Speaks in short, careful promises.; id: vigla, name: Vigla, gender: woman, age: 58, role: Elder cousin. Counts the gifts aloud.; id: ketil, name: Ketil, gender: man, age: 52, role: Speaker for your kin. Quotes an old family saying.
+SCENE a_kind_no: A Kind No
+adult: True, where: [coast], season: [autumn], time: [day], needs: flags: [before_the_boats_go_done], not_flags: [a_kind_no_done; birk_only], min_age: 18, start: steps, ends: good: When you pass the landing in spring, a dozen travellers are playing at ships on the steps. A woman has made a little sail out of her sleeve. {skar.name} watches her steer straight between two rocks. "I taught her everything I know," the pilot tells you. The woman turns the sail round and takes the pilot's last ship., okay: You and {skar.name} have taken to exchanging news across the water. Most days there is time for one question before the boat moves on. Today you ask how the sea was. The pilot thinks for so long that you have to walk the length of the landing to hear the answer. "Wet," says {skar.name}., bad: The old friend comes down to the steps with a bag of carved ships. A sailor calls out a line from the story you told. The friend puts the bag into the pilot's hands and walks away without a word. You stay until the tide comes in. {skar.name} sets out two fleets and makes the first move for both sides.
+People: id: skar, gender: match, age: 55, role: Boat pilot. Gives plain answers after long silences.
 
-[step feast] 
-The wedding ale stands ready in the hall. Nobody has touched it yet. Vigla has counted the silver for the bride price in front of both families. Ketil has thanked the cooks for their work and himself for choosing such fine cooks.
-You wait by the high seat in your best clothes. A set of iron keys rests on a length of red wool. Across the room {netmaker.name} bends to speak to Vigla. The old cousin shakes her head so hard that a pin falls out.
-Your promised love comes across the floor with the pin in {netmaker.his} palm.
-"Before we give our answers I need you to hear something about the house."
-  * Notice what Vigla hides   (roll: stat: PER, dc: 12)
-    goes well: A corner of carved wood sticks out of Vigla's sleeve. It bears the house mark and a long fresh cut. You ask to see it beside the wedding gifts. {netmaker.name} calls Ketil over. You can look at the claim in front of both families.
-      -> effects: xp: 10, next: gifts
-    goes wrong: You look too long at the wrong sleeve. Vigla tips a handful of onion skins onto the table and asks if you want to count those too. {netmaker.name} takes you outside. You have lost the chance to hear the cousin's account first.
-      -> effects: renown: -1, next: walk
-  * Hold the heavy hall door against the wind   (roll: stat: STR, dc: 12)
-    goes well: You brace your shoulder against the door until {netmaker.name} slips through with the pin still safe in {netmaker.his} palm. Outside the wind carries every sound away from the hall. You can hear the truth about the house before anyone else joins you.
-      -> effects: people: [id: netmaker, bond: 6], next: walk
-    goes wrong: The door blows open and sweeps Ketil's fine speech stick under a bench. Everyone turns to see why the wedding pair is leaving. {netmaker.name} turns back to face the room. You have to hear the news with both families listening.
-      -> effects: renown: -2, next: gifts
-  * Bring the broken band to Vigla   (req: flags: [split_band])
-    then: Vigla takes the scrap of wool saved from your betrothal and puts it beside the piece your family kept. "I knew something would break." {netmaker.name} asks for the carved wood as well. The cousin agrees to lay out the whole matter before the witnesses.
-      -> effects: people: [id: netmaker, bond: 6], next: gifts
-  * Call both speakers over to hear the news
-    then: Ketil comes at once with a speech ready. Vigla takes the pin back and fixes the loose hair without looking up. {netmaker.name} asks them to bring the carving out into the light. You will hear the terms of the house bargain together.
-      -> next: gifts, effects: xp: 5
+[step steps] 
+A pilot sits on the landing steps waiting for a ship to come in. {skar.name} has a piece of sailcloth over {skar.his} knees and a bag of little wooden ships at {skar.his} side. From the top step you can see a white line of foam on the outer rocks.
+"Somebody told me you might want more from me than a seat on the steps," {skar.he} says. "I would rather hear it from you."
+{skar.He} puts the sewing away. The bag tips over. Tiny ships slide down the wet steps towards the sea. The pilot watches them go with a look of deep regret.
+  * Catch the ships before they fall   (roll: stat: DEX, dc: 12, mark: 2, th: people)
+    goes well: You spread the sailcloth across the bottom step. The little fleet comes to rest in a fold. {skar.name} picks out a boat with a green nose and gives it to you. "I can offer friendship," says {skar.name}. "Nothing more." The pilot invites you to play as friends.
+      -> effects: people: [id: skar, bond: 6], flags: [ho_good_a_kind_no_steps_1], next: game
+    goes wrong: The boats slide through the gap under your hands. You ask if there could be a life together as you watch them float away. {skar.name} shakes {skar.his} head. "No. I know that much." You have a clear answer and a fleet drifting out to sea.
+      -> effects: flags: [ho_good_a_kind_no_steps_1], next: water
+  * Ask if {skar.he} has room for a lasting love   (roll: stat: CHA, dc: 12, mark: 0)
+    goes well: You ask without a speech. {skar.name} takes the question seriously enough to sit in silence until a gull lands beside you. "With you? No. I want to be clear because I like you." The pilot gives you a kind and final answer.
+      -> next: water
+    goes wrong: You start with a fine speech about safe harbours and run out of words at the first reef. {skar.name} picks up a wet little boat. "I know what you mean. I cannot be your lover." The pilot offers a game as friends instead.
+      -> effects: renown: -1, next: game
+  * Speak of your night together and ask what remains   (req: flags: [skar_night], mark: 0)
+    then: {skar.name} touches the scar beside {skar.his} mouth. "I remember saying goodbye into your hair. I meant the goodbye too. There will be no more nights like that for us." {skar.He} offers you a seat by the water. The night you shared will stand alone.
+      -> next: water
+  * Say you came to ask for friendship
+    then: {skar.name} gives a little nod. "Good. I could never offer you a life together. I can offer you a very poor fleet." {skar.He} picks up the boats that caught against the posts. You both agree to leave love out of the meeting.
+      -> effects: flags: [skar_friend], next: game
 
-[step walk] 
-In the lee of the hall {netmaker.name} speaks quickly. "Vigla rents our back room to a sail maker. The rent paid for the feast. I found out this morning. I want to marry you. I am ashamed of how we paid for it."
-  * Ask whose shame {netmaker.he} is carrying   (roll: stat: WIS, dc: 12)
-    goes well: {netmaker.name} opens {netmaker.his} hand. The pin has left a mark in the skin. "I should have counted the cost. I liked seeing the whole village come." You let the silence settle. Your promised love is ready to tell the room the truth alongside you.
-      -> effects: people: [id: netmaker, bond: 10], next: promise
-    goes wrong: You ask whether Vigla planned to keep the rent. {netmaker.name} stiffens. "I wanted to tell you what I did. You keep asking about Vigla." The cook sends word that the food is cooling. The wedding must wait while you work out whether to go on.
-      -> effects: people: [id: netmaker, bond: -3], next: promise
-  * Count the weeks of rent against the feast   (roll: stat: INT, dc: 12)
-    goes well: You count the meat, bread and ale against what a sail maker pays for dry work space. By the time the first frost comes the debt will be clear. {netmaker.name} goes back in beside you. You can give the guests an end to the bargain.
-      -> effects: xp: 15, next: promise
-    goes wrong: You forget the cost of the roof over the cooking fire. Ketil calls out the missing sum from the doorway and {netmaker.name} turns away. The rent may run through another winter. You have to decide whether to wait for a clear price.
-      -> effects: people: [id: netmaker, bond: -4], next: promise
-  * Put the ceremony on hold
-    then: You send word inside that the food can come out while the family talks. Ketil carries the word down the benches and the cooks bring out steaming bowls. After the meal you return to the high seat together. You have had time to consider your answer.
-      -> effects: moral: honor: 1, next: promise
+[step game] 
+{skar.name} draws islands on the cloth. "I used to play this with someone who wanted me to stay. I kept saying perhaps. That little word cost us years."
+  * Find the harbour with room for both fleets   (roll: stat: INT, dc: 12, mark: 0)
+    goes well: You turn the cloth sideways and bring both fleets in behind the same island. {skar.name} looks at the safe harbour and shakes {skar.his} head. "All these years I have been sinking perfectly good boats." The pilot gives you the game to teach other travellers.
+      -> effects: flags: [skar_port; a_kind_no_done], people: [id: skar, bond: 12]
+    goes wrong: Your ships block the narrow entrance. The tide takes the last boat off the step while you try to make room. {skar.name} calls it a proper sea burial and packs up the pieces. You lose the game and gain an invitation to play again next autumn.
+      -> effects: flags: [skar_loss; a_kind_no_done], people: [id: skar, bond: 4]
+  * Ask which boat belonged to the old friend   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: The pilot touches a plain boat with a crooked mast. "We still play when I come home. Sometimes we even finish." {skar.He} asks if you will join them next time. You gain a place at a table where an old love became a friendship.
+      -> effects: flags: [skar_memory; a_kind_no_done], people: [id: skar, bond: 12]
+    goes wrong: You point to the finest boat. {skar.name} folds the cloth over it and puts the whole fleet away. "I would like to keep something of that time for myself." You change the subject. The pilot keeps the old friend's name and story private.
+      -> effects: flags: [skar_private; a_kind_no_done], people: [id: skar, bond: -3]
+  * Give back the boats and leave quietly
+    then: You gather the wet boats in the bag and pull the cord tight. {skar.name} accepts it with both hands. "Thank you for hearing me the first time." The ship outside turns towards the landing. You part in peace before the crew arrives.
+      -> effects: flags: [skar_part; a_kind_no_done], moral: honor: 2
+  * Pass the pilot's private story off as your own   (bad: 1, mark: -2, th: word)
+    then: The crew coming ashore asks you for a tale while they wait for the carts. You tell them how you kept someone hoping for years with one little word. You use a little ship with a crooked mast to show them how often you sailed away. A sailor brings you a hot meal for the telling.
+      From the steps you hear the bag being pulled shut. "Did you have to use that particular ship?" asks {skar.name}. One of the sailors knows the boat.
+      -> effects: people: [id: skar, bond: -8], flags: [ho_bad_pilot_story; a_kind_no_done], log: You traded the pilot's private memory for a hot meal., qend: a_kind_no_done
 
-[step gifts] 
-The carving gives a sail maker the back room in return for paying for the feast. Vigla points out that the front room is large. {netmaker.name} says, "You promised us the whole house."
-  * Ask Ketil to speak for both of you   (roll: stat: CHA, dc: 12)
-    goes well: Ketil stands and quotes a grandmother who once made a whole farm pay for a broken promise. Vigla offers a room above the net shed to the sail maker instead. Both families agree to stand behind the offer. Your house will be yours alone.
-      -> effects: moral: honor: 2, next: promise
-    goes wrong: Ketil tells a story about a grandmother who rented out a whole field twice. The workers start shouting before the tale ends. Vigla pushes the carved wood towards them. Your speaker has lost the room and the net makers take over the talk.
-      -> effects: renown: -2, next: claim
-  * Read the old house mark under the cut   (roll: stat: HIS, dc: 12)
-    goes well: The mark below the cut belongs to the whole fishing household. You show the speakers the small line that means common use. Vigla has promised a room that belongs to many hands. The workers have a right to speak before the wedding.
-      -> effects: xp: 15, next: claim
-    goes wrong: Ketil turns the carving the right way up. The mark you read as a boundary means a shelf for drying shoes. A laugh goes round the benches and Vigla keeps the rent. The facts are out and the choice to marry is still yours.
-      -> effects: renown: -2, next: promise
-  * Return the house keys to the family
-    then: You set the keys in Vigla's open hand. {netmaker.name} lays the red wool on top of them. "We asked for a home. You gave us a quarrel." The workers rise from the lower benches. The fate of the house now belongs to the whole gathering.
-      -> effects: moral: courage: 2, next: claim
-
-[step claim] 
-A row of net makers stands before Vigla. They offer you a small empty loft above the shore if the house goes back to the workers. {netmaker.name} says yes to the loft and asks if you still want a wedding.
-  * Say yes and carry the wedding chest to the loft   (roll: stat: STR, dc: 12)
-    goes well: You say yes and {netmaker.name} gives a clear yes in return. Both families hear the vows before you kiss. You lift the chest and lead the wedding guests down to the shore. You are married and the net makers have their house back.
-      -> effects: flags: [ask_vows], romance: netmaker, people: [id: netmaker, bond: 10], next: loft
-    goes wrong: You and {netmaker.name} both say yes before the witnesses. The chest proves heavier than pride allows. Half the bench has to help you move it and the cook gets the best view. You reach the loft as a married pair with a very public weakness.
-      -> effects: flags: [ask_vows], renown: -2, next: loft
-  * Ask the workers for a season to think   (roll: stat: CHA, dc: 12)
-    goes well: You ask for time to learn what life in the loft would mean. {netmaker.name} nods before the workers can answer. They offer you the space until the fishing season ends. You keep your betrothal and agree to try the loft before marrying.
-      -> effects: flags: [ask_put_off; ask_postponed; keys_at_the_belt_done], moral: honor: 2, drop: [six_at_the_table_done]
-    goes wrong: The workers hear doubt in your voice and offer the loft to the sail maker instead. {netmaker.name} refuses to give a wedding answer in the middle of the shouting. The guests carry the chest back inside. You postpone the wedding without securing a home.
-      -> effects: flags: [ask_put_off; ask_no_house; keys_at_the_belt_done], people: [id: netmaker, bond: -5], drop: [six_at_the_table_done]
-  * Say no to marriage today
-    then: {netmaker.name} takes the answer in silence and then turns to the benches. "You heard us. Eat while the bread is warm." Vigla sits down slowly with the keys in both hands. The workers keep their house and you leave the gathering unmarried.
-      -> effects: flags: [ask_wedding_no; keys_at_the_belt_done]
-
-[step promise] 
-{netmaker.name} faces you across the red wool. "I want this marriage. Nobody here can answer for you. Do you want it too?" Vigla puts the keys down and steps away.
-  * Say yes and tie the wedding knot   (roll: stat: DEX, dc: 12)
-    goes well: You say yes before the witnesses and {netmaker.name} repeats a clear yes of {netmaker.his} own. Your fingers tie the red wool neatly round the ring of keys. You share a kiss to loud cheers. The wedding ale goes round the hall to mark your marriage.
-      -> effects: flags: [ask_vows], romance: netmaker, people: [id: netmaker, bond: 12], next: keys
-    goes wrong: You give your free yes and {netmaker.name} answers yes again. The knot slips and the keys land in the butter. Vigla fishes them out while Ketil calls for the wedding ale. You are married and the keys bear the marks of the feast.
-      -> effects: flags: [ask_vows], renown: -1, next: keys
-  * Say yes and speak the old words for a shared hearth   (roll: stat: HIS, dc: 12)
-    goes well: You both say yes and name the people who gave you shelter before you had a hearth to share. Vigla quietly adds the cook. Ketil calls for the wedding ale and the guests lift their cups. The families welcome you as a married pair.
-      -> effects: flags: [ask_vows], moral: honor: 2, next: keys
-    goes wrong: You both say yes before the families. Then you ask the hearth to grant a fine crop of onions. The cook answers with a deep bow and brings out the wedding ale. Your marriage begins with a blessing meant for a kitchen garden.
-      -> effects: flags: [ask_vows], renown: -1, next: keys
-  * Say you cannot give a free yes today
-    then: {netmaker.name} lays the wool beside the keys. "Then we stop here." Ketil sends the guests towards the food and leaves the high seat empty. Nobody asks you to explain yourself in front of the hall. The ceremony ends without a marriage.
-      -> effects: flags: [ask_wedding_no; keys_at_the_belt_done], moral: honor: 3
-  * Give a final no and return the gifts
-    then: {netmaker.name} asks to speak the answer to the families with you. The words come slowly but nobody interrupts. Vigla counts the gifts back into their owners' hands and leaves the food on the tables. Your betrothal ends without a marriage or a debt between you.
-      -> effects: flags: [ask_wedding_no; ask_ended; keys_at_the_belt_done], drop: [ask_lovers; ask_betrothed]
-  * Keep the betrothal and wait for a smaller wedding
-    then: You ask for time to settle the matter of the house. {netmaker.name} nods. "Next time, let us invite only the people who can fit round our table." Vigla starts counting places under her breath. You keep your betrothal and agree to a smaller wedding later.
-      -> effects: flags: [ask_put_off; ask_postponed; keys_at_the_belt_done], xp: 15, drop: [six_at_the_table_done]
-
-[step keys] 
-Vigla lifts the keys. "By custom the bride wears these at the belt." {netmaker.name} tests their weight and looks at you. "We could give the heaviest one to whoever gets up first to feed the fire."
-  * Find which key opens the back room   (roll: stat: PER, dc: 12)
-    goes well: You find a thread of sailcloth in the teeth of a small key. {netmaker.name} ties it to your belt with your leave and keeps the hearth key. You lean together as the music starts. You begin married life with a key for each of you.
-      -> effects: flags: [ask_married; back_key; keys_at_the_belt_done], romance: netmaker, people: [id: netmaker, bond: 12]
-    goes wrong: You choose a key that opens the hen house. By the time the mistake comes to light the hens are halfway up the wedding table. Your spouse catches the fattest against a fine coat. You spend your first married evening rounding up the family birds.
-      -> effects: flags: [ask_married; wrong_key; keys_at_the_belt_done], renown: -2
-  * Lead your spouse through the crowded benches   (roll: stat: DEX, dc: 12)
-    goes well: You take the hand {netmaker.name} offers and turn between the benches. The keys ring against your belts as you dance. {netmaker.He} asks for a kiss in the middle of a turn and you agree. You open your wedding feast with a dance of your own.
-      -> effects: flags: [ask_married; dancing_keys; keys_at_the_belt_done], romance: netmaker
-    goes wrong: The ring catches on a bench and the biggest key falls through a gap in the floor. {netmaker.name} looks down at the boards. "I suppose we sleep here." You spend your wedding evening together on the high seat while the family takes up the floor.
-      -> effects: flags: [ask_married; lost_key; keys_at_the_belt_done], people: [id: netmaker, bond: 6]
-  * Hang the keys beside the hearth for both to use
-    then: You carry the ring home together after the feast and hang it on the hook that waited through your betrothal. {netmaker.name} tests its weight and grins. Vigla counts the keys from the doorway for the last time. You begin your marriage with equal use of the household stores.
-      -> effects: flags: [ask_married; shared_keys; keys_at_the_belt_done], people: [id: netmaker, bond: 12]
-
-[step loft] 
-The loft has a low roof and a fine view of the bay. The guests send up a jug of wedding ale and a ring of keys. Vigla calls up the custom of wearing the bride's keys at the belt.
-  * Carry the guests' benches upstairs   (roll: stat: CON, dc: 12)
-    goes well: You climb until the last bench stands under the rafters. {netmaker.name} opens the shutters and the sound of singing carries out over the bay. The wedding ale goes round in wooden bowls. You hold the first gathering of your married life in your own home.
-      -> effects: flags: [ask_married; loft_feast; keys_at_the_belt_done], renown: 3
-    goes wrong: Your legs give out halfway up the narrow stair. Ketil brings the bench back down and calls everyone to the sand. {netmaker.name} sits beside you on the lowest step. Your wedding feast moves to the shore where the whole fishing crew can join in.
-      -> effects: flags: [ask_married; shore_feast; keys_at_the_belt_done], renown: -1
-  * Ask {netmaker.him} what to do with the keys   (roll: stat: WIS, dc: 12)
-    goes well: You see {netmaker.his} fingers close over the smallest key. "The net shed. I want to go on working there." You tie it to {netmaker.his} belt with permission and share a kiss by the shutter. Your spouse keeps a place among the net makers.
-      -> effects: flags: [ask_married; loft_keys; keys_at_the_belt_done], romance: netmaker, people: [id: netmaker, bond: 12]
-    goes wrong: You offer the whole ring before {netmaker.name} has time to answer. "I hoped we might share the work as well." The guests below start another song. You spend the end of your wedding feast working out who will carry water up those stairs.
-      -> effects: flags: [ask_married; loft_doubt; keys_at_the_belt_done], people: [id: netmaker, bond: -4]
-  * Give the old keys back and keep the loft key
-    then: Vigla receives the old ring with a solemn nod. {netmaker.name} hangs the little loft key from a nail low enough for both of you. Downstairs Ketil starts a speech about the fine house you have given up. You begin your marriage in a home of your choosing.
-      -> effects: flags: [ask_married; loft_home; keys_at_the_belt_done], moral: honor: 2
+[step water] 
+{skar.name} points to a line of white birds beyond the rocks. "When I am away I miss this place so badly I taste the mud. When I am here I count the days until I leave."
+  * Stay against the spray to watch the ship come in   (roll: stat: CON, dc: 12, mark: 1, th: people)
+    goes well: You sit beside the pilot through the spray until the sail comes down. Neither of you has to say anything useful. As the crew throws the line {skar.name} hands you the dry end of the cloth. You find you can share a comfortable silence as friends.
+      -> effects: flags: [skar_watch; a_kind_no_done], people: [id: skar, bond: 10]
+    goes wrong: A wave climbs the steps and leaves you soaked to the waist. You have to get up before the ship comes in. {skar.name} calls after you that the upper path is dry. The cold cuts short your chance to talk about staying friends.
+      -> effects: flags: [skar_early; a_kind_no_done], people: [id: skar, bond: -2]
+  * Help bring the heavy boat alongside   (roll: stat: STR, dc: 12, mark: 2, th: people)
+    goes well: The wet rope strains against your shoulder. {skar.name} calls the pull and you bring the hull in close enough for the crew to step ashore. The pilot tells them exactly who took the weight. The crew offers you paid work on the next crossing.
+      -> effects: flags: [skar_crew; a_kind_no_done; ho_good_a_kind_no_water_2], renown: 3
+    goes wrong: The rope slips and the hull knocks a basket of fish into the water. The crew calls out a price for every fish that swims away. {skar.name} hands you a lighter line. You lose the heavy work but find a place helping passengers ashore.
+      -> effects: renown: -2, flags: [skar_second; a_kind_no_done; ho_good_a_kind_no_water_2]
+  * Thank {skar.him} for a clear answer and go
+    then: {skar.name} gets up when you do. "I was afraid I would say perhaps again." You wish the pilot a safe voyage and walk up the landing steps. Behind you the first rope hits the boards. You leave knowing neither of you owes the other a promise.
+      -> effects: flags: [skar_closed; a_kind_no_done], moral: honor: 2
 
 ======================================================================
-SCENE six_at_the_table: Six at the Table
-adult: True, where: [farm], season: [any], time: [day], needs: flags: [ask_put_off], not_flags: [six_at_the_table_done; ask_married; birk_only], state: [lover], min_age: 18, start: stool
-People: id: netmaker, gender: match, age: 44, role: Net maker. Speaks in short, careful promises.; id: vigla, name: Vigla, gender: woman, age: 58, role: Elder cousin. Counts the gifts aloud.; id: ketil, name: Ketil, gender: man, age: 52, role: Speaker for your kin. Quotes an old family saying.
+SCENE the_empty_hook: The Empty Hook
+adult: True, where: [farm], season: [spring], time: [day], needs: flags: [ask_lovers], not_flags: [the_empty_hook_done; birk_only], state: [lover], min_age: 18, start: hook, ends: good: The next time you see Ketil and Vigla together they are helping a young couple speak to their families. Ketil opens his mouth to quote the family saying. Vigla gives him a little push. The two of them go out to the yard and shut the door. You hear Vigla begin to count how long Ketil can keep quiet., okay: The next time you pass the shed, {netmaker.name} is at work on a net with a hole as big as a cow. Vigla blames the animal. Ketil blames the person who left the door open. You ask the net maker. "I can tell you who did it. I will need a promise of silence from the cow.", bad: The other owners of the meadow come at haymaking with witnesses. They make Ketil repeat your claim that every one of them agreed. He gets halfway through the names before his voice goes. You offer him water. He hands the cup to a woman who has walked all night to find out who gave away her share.
+People: id: netmaker, gender: match, age: 44, role: Net maker. Speaks in short, careful promises.; id: vigla, name: Vigla, gender: woman, age: 58, role: Elder cousin. Counts everything aloud.; id: ketil, name: Ketil, gender: man, age: 52, role: Speaker for your kin. Quotes an old family saying.
 
-[step stool] 
-You and {netmaker.name} agreed to wait, and now the waiting is over. This morning {netmaker.he} carries the old stool with your mark on it across the yard and puts it down beside {netmaker.his} own.
-"I have counted the days," says {netmaker.name}. "Vigla has counted them too, and she came to the same number. We said that we would speak about marriage again. I still want to marry you. But I would like to hear what you want now, and not what you wanted then."
-Behind the corner of the house somebody is breathing. It is Vigla. She is trying to do it quietly.
-  * Say yes, and ask for a small wedding at your own table   (req: flags: [keys_at_the_belt_done])
-    then: "Yes," you say. "But only the people who can sit round our table." {netmaker.name} looks at the table through the door and counts under {netmaker.his} breath. "Six," {netmaker.he} says. "If nobody eats with their elbows." From behind the house comes the sound of a cousin running to fetch her good shawl.
-      -> effects: people: [id: netmaker, bond: 10], next: table
-  * Say yes, and let the families set the day   (req: flags: [ask_put_off], not_flags: [keys_at_the_belt_done])
-    then: "Yes," you say. {netmaker.name} sits down on the stool, and it is the wrong one, and {netmaker.he} does not notice. Vigla comes round the corner with the day already chosen. Ketil hears the news by evening and begins to practise his speech on the hens.
-      -> effects: flags: [ask_betrothed; six_at_the_table_done], drop: [ask_put_off], romance: netmaker, people: [id: netmaker, bond: 12]
-  * Say you want to stay lovers without a wedding
-    then: "I want you," you say. "I do not want a wedding." {netmaker.name} thinks about it for as long as it takes to mend a small hole. "Then the stools can stand here all the same," {netmaker.he} says. "It was the sitting I wanted most." Behind the corner Vigla lets out a very long breath and goes home to put the silver away.
-      -> effects: flags: [ask_still_lovers; six_at_the_table_done], drop: [ask_put_off; ask_betrothed], romance: netmaker
-  * Say no, and that it is over between you
-    then: You tell {netmaker.him} as kindly as you can. {netmaker.name} looks out at the bay, and then at the two stools. "Thank you for saying it while we were sitting down," {netmaker.he} says. {netmaker.He} asks if you want to keep yours. It is a good stool. You carry it home by the long way.
-      -> effects: flags: [ask_ended; six_at_the_table_done], drop: [ask_put_off; ask_betrothed; ask_lovers]
+[step hook] 
+Your lover has taken the old nets down from the kitchen wall. A new iron hook stands empty between the door and the hearth. {netmaker.name} looks at it every time someone moves.
+Vigla has come to speak for the family from the bay. Ketil sits beside you to speak for your kin. They have brought silver, cloth and a remarkable number of opinions about cows.
+{netmaker.name} leans close enough to whisper. "I asked them here to talk about marriage. I meant to ask you first. Then Vigla arrived early. In spring, apparently, early means yesterday."
+Outside a cow puts a long wet nose through the open door.
+  * Ask the families to give you room   (roll: stat: CHA, dc: 12, mark: 1, th: people)
+    goes well: You tell both speakers that the cow has a better claim to a seat than anyone who arrived before the invitation. Ketil laughs and leads Vigla outside to inspect the animal. You can talk to your lover alone before any terms are set.
+      -> effects: people: [id: netmaker, bond: 8], next: private
+    goes wrong: Ketil thinks the joke means it is time to discuss the cow. Vigla gives its age and the value of the milk before you can speak again. {netmaker.name} reaches across to quiet the table. The proposal will have to happen in front of your kin.
+      -> effects: renown: -1, next: table
+  * Identify the gift on the table   (roll: stat: HIS, dc: 12, mark: 1, th: word)
+    goes well: The silver lies on folded cloth in the old way of offering a bride price. You name the gift before Vigla can count it into the household goods as well. Ketil puts a hand over the pile. The families must discuss each gift separately.
+      -> effects: xp: 15, next: table
+    goes wrong: You mistake the silver for a wedding morning gift. Vigla starts a long account of the difference and Ketil follows the cow outside for relief. {netmaker.name} opens the back door for you. You escape the lesson together before the proposal begins.
+      -> effects: renown: -2, next: private
+  * Ask {netmaker.him} to walk out to the old net rail   (mark: 0)
+    then: {netmaker.name} takes a coat off the peg and drops it twice before getting the sleeve right. Outside the old stools stand side by side at the rail. You have a place to hear the question away from both families and the cow.
+      -> effects: people: [id: netmaker, bond: 5], next: private
+
+[step private] 
+{netmaker.name} sits on the old stool. "I want to marry you. I also want to stay near the bay. If those wishes ever fight, I cannot tell you which will win. Will you marry me knowing that?"
+  * Say yes and lift the old stools onto the rail   (roll: stat: STR, dc: 12, mark: 0)
+    goes well: You say yes and lift the stools high enough for the whole yard to see your marks together. {netmaker.name} gives a shout of joy and asks for a kiss. You meet {netmaker.him} halfway. Both families know you freely want to marry each other.
+      -> effects: flags: [ask_yes], romance: netmaker, people: [id: netmaker, bond: 12], next: vows
+    goes wrong: You say yes. A leg catches in the rail and the stools come down on the dry nets with a crack. Vigla runs out expecting a fight. {netmaker.name} announces the good news from the wreckage. You have agreed to marry and broken the family drying rail.
+      -> effects: flags: [ask_yes], renown: -1, next: vows
+  * Ask what {netmaker.he} fears losing   (roll: stat: WIS, dc: 12, mark: 2, th: people)
+    goes well: You wait long enough for the first easy answer to pass. "My work. I saw my mother give up the boat. By the end nobody asked what the weather meant." {netmaker.He} holds your gaze. You know what must stay free in any marriage bargain.
+      -> effects: people: [id: netmaker, bond: 8], flags: [ho_good_the_empty_hook_private_2], next: terms
+    goes wrong: You guess the trouble is Vigla. {netmaker.name} turns the stool round to face the sea. "It worries me that you think I need someone to tell me where to live." You both go inside to hear the terms before giving an answer.
+      -> effects: people: [id: netmaker, bond: -4], flags: [ho_good_the_empty_hook_private_2], next: terms
+  * Say no and ask to stay lovers
+    then: {netmaker.name} wipes {netmaker.his} eyes with a rough sleeve. "Yes to that. Please tell them with me." You hold hands at the door and give both families the answer together. The silver goes back into the bags. You stay lovers without a wedding date.
+      -> effects: flags: [ask_refused; ask_still_lovers; the_empty_hook_done], romance: netmaker
+  * Say no and end the courtship
+    then: {netmaker.name} looks out over the empty rail for a long time. "I will tell Vigla. Will you tell Ketil?" You take the front way back and {netmaker.he} stays by the water. You leave the bay with the courtship and the marriage talks both over.
+      -> effects: flags: [ask_refused; ask_ended; the_empty_hook_done], drop: [ask_lovers]
 
 [step table] 
-Six people fit round the table, but the door has to stay open so that Ketil can have his back outside. Vigla has one end, and the sail maker has the other. The cook from the big wedding has come too, because nobody had the heart to tell her that she was not a relative. There is one jug of ale, one loaf, and a fish that {netmaker.name} caught this morning.
-The key of the house lies on a piece of red wool beside the butter.
-{netmaker.name} stands up and bumps {netmaker.his} head on the lamp. "I want to marry you," {netmaker.he} says, with one hand on the sore place. "Do you want to marry me? There are only four people to run away from, and one of them is stuck in the door."
-  * Say yes and tie the wedding knot round the key   (roll: stat: DEX, dc: 12)
-    goes well: You say yes. Your fingers tie the red wool round the key and round both your wrists, and it holds. {netmaker.name} kisses you across the butter. The ale goes round the table three times before anybody remembers the fish. You are married, and every single guest could hear it.
-      -> effects: flags: [ask_vows; ask_married; six_at_the_table_done], drop: [ask_put_off], romance: netmaker, people: [id: netmaker, bond: 15]
-    goes wrong: You say yes. The knot slides off, and the key falls into the fish. {netmaker.name} fishes it out again. "Now it will always find its way back to the sea," says Vigla, and for once she calls it a good sign. You are married, and the key smells of cod until autumn.
-      -> effects: flags: [ask_vows; ask_married; six_at_the_table_done], drop: [ask_put_off], romance: netmaker, people: [id: netmaker, bond: 10]
-  * Say yes and ask each guest for one short wish   (roll: stat: CHA, dc: 12)
-    goes well: You say yes. The cook wishes you dry wood. Vigla wishes you a full count. Ketil stands up, opens his mouth, looks at you, and says, "Be kind." Then he sits down again, and his eyes are wet. It is the best speech he has ever made. You are married before the bread is cold.
-      -> effects: flags: [ask_vows; ask_married; six_at_the_table_done], drop: [ask_put_off], moral: honor: 2, people: [id: netmaker, bond: 12]
-    goes wrong: You say yes. The cook wishes you dry wood. Vigla wishes you a full count. Ketil wishes you eleven things, and the fifth has a story in it. By the end the fish is cold, and {netmaker.name} is asleep with {netmaker.his} head on your shoulder. But you are married. Ketil says so himself, somewhere in the ninth wish.
-      -> effects: flags: [ask_vows; ask_married; six_at_the_table_done], drop: [ask_put_off], people: [id: netmaker, bond: 8]
-  * Say no, not today
-    then: You look at the key, and you cannot say it. {netmaker.name} sees it before you have found the words. "Then it is a dinner," {netmaker.he} says, and sits down beside you. "It is a good fish. It would be a shame to waste it." Nobody asks you anything. Vigla cuts the bread, and she gives you the end piece, which is the best one.
-      -> effects: flags: [ask_wedding_no; six_at_the_table_done], drop: [ask_put_off]
+Ketil offers a meadow that belongs to your kin together. Vigla demands a cow as well. {netmaker.name} puts a palm flat on the table. "Before anyone gives away a meadow, will you marry me? My answer is yes."
+  * Count what the meadow can feed   (roll: stat: INT, dc: 12, mark: 2, th: home)
+    goes well: You lay stalks of straw beside the cloth for the animals already fed on that ground. There is barely room for a hungry goose. Ketil withdraws the offer before the other owners hear. You can discuss marriage without promising someone else's hay.
+      -> effects: xp: 15, flags: [ho_good_the_empty_hook_table_1], next: terms
+    goes wrong: You leave out the winter feed. Vigla points to the barn and asks how long the cow can live on a speech. Ketil refuses to speak again until you answer for the land. Your family must settle an angry claim before any meadow changes hands.
+      -> effects: renown: -3, flags: [ho_good_the_empty_hook_table_1], next: terms
+  * Say yes and hold your ground through the long speeches   (roll: stat: CON, dc: 12, mark: 0)
+    goes well: You say yes to {netmaker.name} and stay beside {netmaker.him} until both speakers run out of breath. "You heard us," {netmaker.he} says into the quiet. "Start with that." The cow starts chewing the table cloth. Both families accept your choice before setting a price.
+      -> effects: flags: [ask_yes], people: [id: netmaker, bond: 10], next: vows
+    goes wrong: You say yes. Halfway through Ketil's long reply you have to step outside for air. By the time you return Vigla has told the neighbours you fainted from joy. Your agreement to marry is public and so is an embarrassing story about you.
+      -> effects: flags: [ask_yes], renown: -2, next: vows
+  * Refuse the proposal kindly before anyone offers more
+    then: You give your answer to {netmaker.name} across the table. {netmaker.He} nods and asks Vigla to pack the cloth. Ketil quietly takes the cow back out into the yard. The families go home without an agreement. Your lover asks for time apart after the refusal.
+      -> effects: flags: [ask_refused; the_empty_hook_done], moral: honor: 2
+  * Pledge the meadow in your kin's name without asking   (bad: 1, mark: -2, th: word)
+    then: Ketil offers to leave your own silver out of the bargain if the meadow will do. You say the other owners have all agreed. You have spoken to none of them.
+      Vigla cuts the meadow mark into the staff. The cow stretches in to lick the fresh wood. "One mouth here," Vigla says. "How many more at home?" Ketil puts a foot on yours under the table. You keep your silver in your purse.
+      -> effects: flags: [ho_bad_meadow_word], log: You claimed your kin had agreed to give the meadow so you could keep your silver., next: terms
+
+[step terms] 
+{netmaker.name} sets the net needle on the cloth. "I want us to keep our trades and have equal use of the house. I still want to marry you. Is your answer yes?"
+  * Say yes and put the terms into a short verse   (roll: stat: HIS, dc: 12, mark: 1, th: word)
+    goes well: You give each trade a line and end the verse with a door that opens from both sides. {netmaker.name} repeats the words and says yes again. You kiss before the assembled kin. Both families witness your betrothal and the promise to keep your trades.
+      -> effects: flags: [ask_betrothed; free_trades; the_empty_hook_done], romance: netmaker, people: [id: netmaker, bond: 15]
+    goes wrong: You say yes but your verse gives the house to a fishing net. Ketil repeats it with delight. {netmaker.name} states the terms again in plain words and both families agree. You are betrothed and the bay has a new verse to sing at your expense.
+      -> effects: flags: [ask_betrothed; muddled_verse; the_empty_hook_done], renown: -2
+  * Say yes and check the boundaries on the carved staff   (roll: stat: PER, dc: 12, mark: 1, th: home)
+    goes well: You answer yes and find the little mark for the landing cut beside the house. Vigla confirms you may both land boats there. {netmaker.name} repeats the promise before the speakers. You are betrothed with a right to use the shore together.
+      -> effects: flags: [ask_betrothed; shared_shore; the_empty_hook_done], moral: honor: 2
+    goes wrong: You say yes and accept the house mark without noticing where the landing ends. Vigla points out the fee for bringing boats ashore after the witnesses speak. {netmaker.name} stands by the promise to marry. You are betrothed but owe rent for the landing.
+      -> effects: flags: [ask_betrothed; shore_debt; the_empty_hook_done], people: [id: netmaker, bond: -3]
+  * Ask to wait until next spring
+    then: {netmaker.name} puts the needle back into a leather pouch. "I can wait. I would like a whole spring without counting cows." Vigla packs up the silver and Ketil shuts the door on the wet nose. You remain lovers and put off the decision for a year.
+      -> effects: flags: [ask_put_off; ask_wait; the_empty_hook_done], people: [id: netmaker, bond: 5], drop: [six_at_the_table_done]
+  * Say no to marriage
+    then: {netmaker.name} puts the needle away. "Then we have our answer." Vigla gathers up the silver without counting it, which has never happened before. Ketil opens the door, and the families go home without a marriage bargain.
+      -> effects: flags: [ask_refused; the_empty_hook_done]
+
+[step vows] 
+The hook is for the household keys. Vigla lays out the bride price and Ketil names the goods your kin will bring. {netmaker.name} asks you to choose how to mark your promise before the witnesses.
+  * Weave a band from both families' wool   (roll: stat: DEX, dc: 12, mark: 1, th: people)
+    goes well: The colours cross in a firm narrow band. {netmaker.name} holds the ends while you hang it from the empty hook. You both repeat your yes and share a kiss beside the hearth. The families accept the gifts and witness your betrothal under the woven band.
+      -> effects: flags: [ask_betrothed; woven_band; the_empty_hook_done], romance: netmaker, people: [id: netmaker, bond: 12]
+    goes wrong: The wool parts in your hands. Vigla goes pale until {netmaker.name} puts a piece into each speaker's palm. "Now both houses have a witness who can remember the colour." You both confirm your yes. The betrothal stands despite a bad sign that troubles Vigla.
+      -> effects: flags: [ask_betrothed; split_band; the_empty_hook_done], renown: -1
+  * Ask each speaker to repeat your promise exactly   (roll: stat: CHA, dc: 12, mark: 2, th: word)
+    goes well: Ketil tries to add a meadow that belongs to your whole family. You ask Ketil to start again. At last both voices give the words you and {netmaker.name} chose together. Vigla counts the silver into the waiting hands. Your families witness the betrothal on your own terms.
+      -> effects: flags: [ask_betrothed; exact_vows; the_empty_hook_done; ho_good_the_empty_hook_vows_2], moral: honor: 3
+    goes wrong: The speakers start together and argue about who goes first. You and {netmaker.name} repeat your own promise over the noise. The neighbours at the open door hear every word. You are betrothed with half the village as witnesses to a family quarrel.
+      -> effects: flags: [ask_betrothed; loud_kin; the_empty_hook_done; ho_good_the_empty_hook_vows_2], renown: -2
+  * Hang both stool marks on the hook   (mark: 0)
+    then: You cut the old marks into scraps of wood and hang them side by side. {netmaker.name} asks to kiss you before Vigla starts counting again. You say yes just in time. Both families accept the gifts and set the day for your wedding.
+      -> effects: flags: [ask_betrothed; stool_marks; the_empty_hook_done], romance: netmaker, people: [id: netmaker, bond: 10]
 
 === END OF FILE love-4.txt

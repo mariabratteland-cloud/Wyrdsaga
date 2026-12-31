@@ -42,7 +42,7 @@ Arn puts a small purse on the table and taps it. "I cut the tow rope. The little
   * Turn the cup towards Thorhalla   (mark: 1, th: word)
     then: Thorhalla speaks into the cup for the first time tonight. "I was the one who told them about the knot." Arn puts his hand over hers. He asks her to bring Koll a seat. Father and daughter will answer the rower together.
       -> effects: people: [id: thorhalla, bond: 12; id: arn, bond: -5], flags: [the_quiet_end_done]
-  * Give Arn the pleasant story Thorhalla asked for   (mark: -2, th: word)
+  * Give Arn the pleasant story Thorhalla asked for   (mark: -2, th: word, bad: 1)
     then: You tell Arn about a seal that follows a boat all the way home for a fish head. Arn laughs into the cup. Across the room Koll puts his coat on and leaves. The old lie about his brother stands for another night.
       -> effects: people: [id: thorhalla, bond: 8], moral: honor: -2, flags: [the_quiet_end_done; ho_bad_the_quiet_end_seat_4]
 
@@ -58,7 +58,7 @@ Koll hands you the rope. "The boat drops behind. I see a blade. My brother waves
       -> effects: people: [id: koll, bond: 12], flags: [koll_truth; the_quiet_end_done]
     goes wrong: Koll tips his supper into the fire. "Ask the man up front. He sees the whole thing." A burst of smoke drives you off the stool. A guest gives you the name of the lookout. You have another witness to seek out.
       -> effects: people: [id: koll, bond: -10], quests_add: [Find the ship's old lookout], flags: [the_quiet_end_done]
-  * Call Arn a coward   (mark: -1, th: people)
+  * Call Arn a coward   (mark: -1, th: people, bad: 1)
     then: You speak the word loudly enough for Thorhalla to hear. She has it repeated into the cup. Arn takes his hand off the table and points to the door. Koll walks out beside you. Neither of you is welcome in this hall again.
       -> effects: renown: -4, people: [id: koll, bond: 10; id: thorhalla, bond: -15], flags: [the_quiet_end_done; ho_bad_the_quiet_end_fire_3]
   * Lay a place for the lost rower   (mark: 2, th: people)
@@ -127,7 +127,7 @@ Yrla draws an oven in the dirt. She knows where to put the air pipe and how hot 
   * Smash the bad beads under a stone   (mark: 0)
     then: Yrla tips the beads onto a flat stone and watches you crush them. She gathers every red chip in the grey cloth. "He weighs the bits," she tells you. She has all the broken glass to return and nothing left to sell.
       -> effects: people: [id: yrla, bond: -8], moral: honor: 1, flags: [six_red_beads_done], alt: flag: six_bought, text: You tip the beads you paid for onto a flat stone and crush them. Yrla watches every one of them go. Then she gathers the red chips in the grey cloth. "He weighs the bits," she tells you. She can give back all the broken glass, and nobody will cut themselves on it. But she had hoped you would wear them.
-  * Help her sell them as good beads   (mark: -2, th: word)
+  * Help her sell them as good beads   (mark: -2, th: word, bad: 1)
     then: You hold the cloth high enough to hide the holes in the beads. A trader buys the lot for a necklace and gives you silver to share. Yrla takes her part and runs. A customer leaves the market with glass that may cut the wearer.
       -> effects: silver: 5, moral: honor: -3, flags: [red_fraud; six_red_beads_done; ho_bad_six_red_beads_girl_4], alt: flag: six_bought, text: You hold up the cloth you bought, high enough to hide the holes in the beads. A trader buys the lot for a necklace. You give Yrla a part of the silver, because she asks for it, and she runs. A customer leaves the market with glass that may cut the wearer.
 

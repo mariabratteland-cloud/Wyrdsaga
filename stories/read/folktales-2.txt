@@ -37,7 +37,7 @@ Floki points to a small iron hook in the clay. "Iron against its hide. That shou
   * Press the hook to the rope in its mouth   (mark: 1, th: people)
     then: The horse spits the rope out so hard it strips bark from the alder. Its back turns to foam. Floki wades in for the dog. You keep the hook as a white shape passes under the ferry towards deeper water.
       -> effects: gear_add: [Iron ferry hook], next: pool
-  * Help Floki climb onto the empty space   (mark: -2, th: people)
+  * Help Floki climb onto the empty space   (mark: -2, th: people, bad: 1)
     then: Floki reaches down for the rope. His fingers stick to the white neck. "That's dear," he says very quietly. The long back bends under the surface. For a while you can still see the dog sitting upright below the ripples.
       -> effects: flags: [floki_drowned; the_long_back_done; ho_bad_the_long_back_bank_4], moral: honor: -4
 
@@ -78,7 +78,7 @@ Every bell in the trees falls silent. A drop of warm milk lands on your wrist.
   * Pull the moss from the bell   (mark: 0)
     then: The bell gives a dull clank. The red cow turns towards Hrafna so fast that Oddrun loses her grip. Up in the pine a calf answers. The cow plants her feet halfway between the women and calls back. Milk drips freely from her udder.
       -> effects: people: [id: oddrun, bond: -6], next: pine
-  * Lead Oddrun out by the cattle tracks   (mark: -1, th: people)
+  * Lead Oddrun out by the cattle tracks   (mark: -1, th: people, bad: 1)
     then: The tracks take you out to the summer sheds. Oddrun bars the red cow inside. At milking time the empty stalls fill with the sound of chewing. Pine needles fall into every pail she sets beneath the sound. Oddrun carries the empty pails inside.
       -> effects: flags: [lost_herd; the_red_cow_done; ho_bad_the_red_cow_bells_4], people: [id: oddrun, bond: 8]
 
@@ -95,7 +95,7 @@ A calf hangs by its forelegs over a branch. Its ear bears Oddrun's mark. The red
   * Show both women the milk on your sleeve   (mark: 1, th: people)
     then: Oddrun smells the cloth. "She's been feeding it up there." Hrafna looks away. Her tail winds round the trunk and lowers the branch. The calf tumbles off into the moss and gets up looking for milk. The red cow is already on her knees.
       -> effects: xp: 10, next: milk
-  * Take the red cow while they look up   (mark: -2, th: people)
+  * Take the red cow while they look up   (mark: -2, th: people, bad: 1)
     then: The cow follows you beyond the last pine. Behind you wood cracks and Oddrun screams at somebody to keep still. Every time the cow stops to graze, a small patch of ground under her feet rings hollow. A distant bell answers each step.
       -> effects: gear_add: [Red hill cow], people: [id: hrafna, bond: -18], flags: [the_red_cow_done; ho_bad_the_red_cow_pine_4]
 
@@ -104,13 +104,13 @@ The calf drinks. High above you the rest of the herd shifts its weight. "I can b
   * Give Hrafna the cow and calf for the herd   (mark: 1, th: people)
     then: Hrafna leads them into a crack in the hill. The trees bow down to let the herd walk off. Before the rock shuts she calls back, "Wear a sprig of pine at my door. I'll know you by that." A sprig falls from the closing seam.
       -> effects: flags: [hill_pass; the_red_cow_done], people: [id: hrafna, bond: 14]
-  * Hold the calf back for Oddrun   (mark: -1, th: people)
+  * Hold the calf back for Oddrun   (mark: -1, th: people, bad: 1)
     then: The red cow goes into the hill alone. Hrafna lets the herd down at a run. By dusk the calf has worn a path along the stone. Its mother walks the same path on the other side. You can hear the bell.
       -> effects: people: [id: oddrun, bond: 10; id: hrafna, bond: -12], flags: [the_red_cow_done; ho_bad_the_red_cow_milk_2]
   * Divide the grazing by season   (mark: 2, th: home)
     then: "Summer here. Winter inside." Hrafna ties a blue thread to your sleeve for the journey back. Oddrun nods against the cow's neck. The pines straighten slowly. A smell of deep snow stays in the clearing long after the herd comes down.
       -> effects: quests_add: [Guide the red cow home at first frost], moral: honor: 2, flags: [the_red_cow_done; ho_good_the_red_cow_milk_3]
-  * Break the bell and scatter the herd   (mark: -2, th: home)
+  * Break the bell and scatter the herd   (mark: -2, th: home, bad: 1)
     then: The bell splits against a root. Cattle hit the ground running. A horn catches your side. Oddrun runs after the calf while Hrafna stands very still. Behind her the hillside opens wide and cattle pour out into the woods. Their bells have no clappers.
       -> effects: hp: -3, flags: [hill_cattle_loose; the_red_cow_done; ho_bad_the_red_cow_milk_4]
 
@@ -136,7 +136,7 @@ Valka covers her mouth to keep from laughing. Through a gap in the door you see 
   * Check the barn latch   (mark: 1, th: home)
     then: A heavy bench blocks the door. Through the gap above it you see a red cap moving along the stall rail. The cow pulls against a rope round her neck. The loose end winds itself tight round a wooden pin. The pin turns with a dry squeal.
       -> effects: xp: 10, next: barn
-  * Stay at the table for the joke   (mark: -2, th: people)
+  * Stay at the table for the joke   (mark: -2, th: people, bad: 1)
     then: Valka laughs until the cow gives a low cough. Then she runs. By the time you reach the barn Grim is licking butter from the bottom of the bowl. He looks at the still cow. "Hide to scrape," he says.
       -> effects: flags: [empty_byre; butter_underneath_done; ho_bad_butter_underneath_bowl_4], moral: mercy: -3
 
@@ -153,7 +153,7 @@ The cow lies against the stall with her neck rope tight. Grim stands on her shou
   * Slip a sailor's hitch over the pin   (req: flags: [brim_paid], mark: 2, th: people)
     then: The knot Brim taught you takes the strain. You ease the rope out slowly until the cow can breathe. Grim studies your work. "Fine knot. Good for sacks." He tries it on the end of Valka's skirt. Valka pulls the cloth away.
       -> effects: xp: 20, flags: [ho_good_butter_underneath_barn_3], next: reckoning
-  * Let Valka drive the fork home   (mark: -1, th: people)
+  * Let Valka drive the fork home   (mark: -1, th: people, bad: 1)
     then: The fork pins a red cap to the stall. A thin cry goes up into the hay. The cow staggers to her feet. Valka carries the cap indoors in triumph. By morning every tool on the farm has lost its handle.
       -> effects: flags: [grim_wounded; butter_underneath_done; ho_bad_butter_underneath_barn_4], people: [id: valka, bond: 12]
 
@@ -162,13 +162,13 @@ Valka lowers the fork and bars the way out. "He owes me a cow for the fright." G
   * Demand a winter of extra work instead   (mark: 0)
     then: Grim counts the chores on his fingers. Before you leave he has begun to thresh in the dark. Valka adds your name to a beam beside the door. "In case he needs reminding who set him to it." The beam already bears many names.
       -> effects: flags: [grim_labor; butter_underneath_done], people: [id: valka, bond: 8]
-  * Go with Grim to steal the neighbour's cow   (mark: -2, th: people)
+  * Go with Grim to steal the neighbour's cow   (mark: -2, th: people, bad: 1)
     then: Grim carries the cow over his head. Its hooves brush snow from the eaves. Valka pays you for keeping watch. At dawn a little man in a brown cap comes up the lane measuring your tracks with a stick. He puts the stick against your door.
       -> effects: silver: 12, moral: honor: -4, flags: [stolen_cow; butter_underneath_done; ho_bad_butter_underneath_reckoning_2]
   * Give Grim fresh porridge with butter on top   (mark: 2, th: people)
     then: Valka watches you take the last lump from the tub. Grim eats slowly. He leaves a spoonful for the cow and pats a place beside him on the bench. "Long road tomorrow. Boots to mend." He holds out his hand.
       -> effects: flags: [grim_guest; butter_underneath_done; ho_good_butter_underneath_reckoning_3], people: [id: grim, bond: 15]
-  * Turn his cap inside out and drive him away   (mark: -1, th: home)
+  * Turn his cap inside out and drive him away   (mark: -1, th: home, bad: 1)
     then: Grim walks backwards out of the yard, naming every task he leaves undone. Valka bolts the gate behind him. A corner of the barn roof lifts in the wind. From the road comes a small, sharp whistle of approval. Valka reaches for a ladder.
       -> effects: flags: [grim_exiled; butter_underneath_done; ho_bad_butter_underneath_reckoning_4], renown: -2
 

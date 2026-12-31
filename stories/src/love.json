@@ -69,7 +69,8 @@
          "renown": -1
         },
         "next": "lane"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Answer with a riddle",
@@ -102,7 +103,8 @@
          ]
         },
         "next": "awning"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say you have time until the next shower",
@@ -116,7 +118,9 @@
         },
         "next": "awning"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask whether the blue wool weighs what the trader claims",
@@ -139,7 +143,9 @@
         },
         "next": "awning"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -186,7 +192,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Braid matching wrist ties as a courting gift",
@@ -228,7 +236,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say you only want friendship",
@@ -246,6 +255,30 @@
         "next": null
        },
        "lose": null
+      },
+      {
+       "t": "Make up a sweetheart for each shade of blue",
+       "k": "talk",
+       "bad": 1,
+       "mark": -1,
+       "th": "word",
+       "win": {
+        "text": "The trader opposite has been trying to make you laugh all morning. Now it is your turn. You lift the basket and tell the traders that the dyer keeps a scrap from every sweetheart. You make up a name for each shade of blue.\n\nBy the fifth name the traders are stamping their feet. {rim.name} waits until the noise dies down. \"Would you mind putting the lid on when you have finished?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "rim",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_bad_blue_tales",
+          "blue_ears_done"
+         ],
+         "log": "You got a laugh by making up stories about the dyer's gifts.",
+         "qend": "blue_ears_done"
+        }
+       }
       }
      ]
     },
@@ -287,7 +320,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Keep a straight face through the boasting",
@@ -323,7 +358,8 @@
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Invite {rim.him} to share a meal instead",
@@ -335,7 +371,8 @@
         "effects": {
          "flags": [
           "rim_invited",
-          "blue_ears_done"
+          "blue_ears_done",
+          "ho_good_blue_ears_lane_3"
          ],
          "people": [
           {
@@ -346,12 +383,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "dye"
+   "start": "dye",
+   "ends": {
+    "good": "At the next market a line of people stretches past the dyer's stall. You get to the front and find {rim.name} teaching a shepherd how to tell good blue from wool that will turn his sheepdog blue in the rain. \"Would you hold this end?\" A long pause follows. \"How fast can you run?\" The dog makes off with the other end.",
+    "okay": "The next time it rains you find two traders already sheltering under the awning. {rim.name} moves a bale to make room for you. Nobody speaks for a while. Then the dyer leans over the wool. \"Would you say it was clearing up?\" All three of you stick out a hand. Only yours comes back blue.",
+    "bad": "Someone has tied scraps of blue to the doors of the people you named at the market. You help a furious woman pull hers down. By the time you reach the stall, the basket is empty. {rim.name} is cutting the last long strip into pieces too small to tie. \"How many more doors are there?\""
+   }
   },
   {
    "id": "room_for_a_chair",
@@ -430,7 +474,8 @@
          "renown": -1
         },
         "next": "tide"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Speak clearly enough for Vigla to hear",
@@ -463,7 +508,9 @@
          ]
         },
         "next": "tide"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Take the stool down to the tide pools",
@@ -482,7 +529,9 @@
         },
         "next": "tide"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask about the safe channel you found for Gro",
@@ -501,11 +550,16 @@
            "id": "netmaker",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_room_for_a_chair_nets_4"
          ]
         },
         "next": "shed"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       }
      ]
     },
@@ -528,6 +582,9 @@
            "id": "netmaker",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_room_for_a_chair_shed_1"
          ]
         },
         "next": "yard"
@@ -540,10 +597,15 @@
            "id": "netmaker",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_room_for_a_chair_shed_1"
          ]
         },
         "next": "work"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Show what you can do with a loaded net",
@@ -566,7 +628,9 @@
          "renown": -2
         },
         "next": "yard"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Tell Vigla your answer belongs to {netmaker.name}",
@@ -582,7 +646,29 @@
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Offer Vigla ten mornings already promised elsewhere",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "Vigla will give you a net today for ten mornings of work when the frost comes. You already know those mornings belong to someone else. It would take you a whole season to make a net this fine.\n\nYou give your word. Vigla cuts ten marks in the doorpost. {netmaker.name} runs a hand down the new mesh. \"I made this one. I will be here to show you how to mend it.\"",
+        "effects": {
+         "gear_add": [
+          "Fine fishing net"
+         ],
+         "flags": [
+          "ho_bad_net_wages"
+         ],
+         "log": "You took a net for ten mornings you had already promised elsewhere."
+        },
+        "next": "yard"
+       }
       }
      ]
     },
@@ -615,7 +701,8 @@
          ]
         },
         "next": "work"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Mend a row of holes together",
@@ -648,7 +735,9 @@
          ]
         },
         "next": "point"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Decline the courtship and finish the work",
@@ -1017,7 +1106,12 @@
      ]
     }
    },
-   "start": "nets"
+   "start": "nets",
+   "ends": {
+    "good": "By late summer a whole row of little seats stands along the shore. Anyone who wants to learn can sit down. You watch Vigla count nine beginners and eight needles. \"I can wait,\" says {netmaker.name}. A moment later the ninth pupil passes back a perfectly mended net. Vigla sits down to learn how it was done.",
+    "okay": "The little guest stool spends most days under a pile of floats. When you pass the shed, Vigla always finds a reason to clear it. Today {netmaker.name} gets there first. \"You can sit for as long as you like.\" Vigla sets a basket beside you. \"I have only seventeen more to count.\"",
+    "bad": "The first ice comes and the shed is short of hands. For ten mornings {netmaker.name} works by lamplight before anyone else gets there. On the eleventh you find Vigla cutting your mark off the tool rack. \"One needle left,\" she says. {netmaker.name} tries to close swollen fingers round it. \"I cannot hold it today.\""
+   }
   },
   {
    "id": "a_missing_beat",
@@ -1086,7 +1180,8 @@
          "renown": -1
         },
         "next": "bench"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Find the beat hidden in the steps",
@@ -1114,7 +1209,9 @@
          ]
         },
         "next": "ringdance"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask for a slow dance away from the crowd",
@@ -1133,7 +1230,8 @@
         },
         "next": "door"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1171,7 +1269,8 @@
          "renown": -2
         },
         "next": "door"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Lift {lind.him} through the last turn with permission",
@@ -1209,7 +1308,9 @@
          ]
         },
         "next": "door"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Bow and let another partner take your place",
@@ -1274,7 +1375,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Recall a dance done sitting down",
@@ -1316,7 +1419,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Play while {lind.he} dances with the others",
@@ -1328,7 +1433,8 @@
         "effects": {
          "flags": [
           "lind_free",
-          "a_missing_beat_done"
+          "a_missing_beat_done",
+          "ho_good_a_missing_beat_bench_3"
          ],
          "people": [
           {
@@ -1339,7 +1445,27 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Promise to keep the beat and slip out for supper",
+       "k": "do",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "The cook carries a dish of hot meat past the open door. You promise to play a full round so {lind.name} can dance. The moment the dancers turn their backs, you lay the sticks down and follow the dish.\n\nYou get the crisp end all to yourself. Through the wall you hear the stamping stop, then a voice calling the steps. By the time you finish eating, the voice has gone quite hoarse.",
+        "effects": {
+         "flags": [
+          "ho_bad_drum_supper",
+          "a_missing_beat_done"
+         ],
+         "log": "You left the dancers without music after promising to play a full round.",
+         "qend": "a_missing_beat_done"
+        }
+       }
       }
      ]
     },
@@ -1386,7 +1512,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask why tonight matters so much, and offer to wait for {lind.him}",
@@ -1428,7 +1555,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say yes to a dance and nothing more",
@@ -1450,7 +1579,12 @@
      ]
     }
    },
-   "start": "ring"
+   "start": "ring",
+   "ends": {
+    "good": "The dancers have learnt to keep a tune going with their heels while the drummer takes a turn. One evening you hear the beat slow down to a walk. {lind.name} has coaxed two old women off the bench for their first dance in years. \"Step to the left and let me catch my breath,\" the drummer calls. One of the old women takes the lead and doubles the pace.",
+    "okay": "The next dance starts with a long argument over who sets the pace. You find {lind.name} sitting on the drum until the dancers settle it. At last they agree to let the slowest pair decide. \"That will be those two,\" the drummer says, pointing under the table. A pair of boots lies there with nobody in them.",
+    "bad": "By the next feast the hall has hired another drummer. You hear the old beat coming from outside and find {lind.name} tapping two sticks against the doorpost. \"They said I walked away in the middle of a dance.\" The new drummer starts a tune too fast. One stick lifts to correct it, then drops into the snow."
+   }
   },
   {
    "id": "before_the_boats_go",
@@ -1524,7 +1658,9 @@
          ]
         },
         "next": "shore"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Stay for the cold watch by the sea",
@@ -1552,7 +1688,9 @@
          "renown": -1
         },
         "next": "loft"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Accept the invitation for tonight",
@@ -1571,7 +1709,8 @@
         },
         "next": "loft"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Decline and offer company by the water",
@@ -1759,7 +1898,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Trade a true story for the name of the rock",
@@ -1774,7 +1914,8 @@
         "effects": {
          "flags": [
           "skar_confidant",
-          "before_the_boats_go_done"
+          "before_the_boats_go_done",
+          "ho_good_before_the_boats_go_shore_2"
          ],
          "people": [
           {
@@ -1791,11 +1932,14 @@
          "renown": -2,
          "flags": [
           "skar_tale",
-          "before_the_boats_go_done"
+          "before_the_boats_go_done",
+          "ho_good_before_the_boats_go_shore_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Pack away the game and see {skar.him} off",
@@ -1818,12 +1962,38 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Take silver to tell the pilot the watch has been extended",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "A sailor offers you silver to get his crew out of the cold watch before dawn. You tell the pilot the captain has ordered a second watch and set the little ships out again.\n\nWhen {skar.name} goes to wake the next pair, both are already asleep under dry cloaks. The pilot takes off a dripping cloak and sits down on the stairs to wait for daylight.",
+        "effects": {
+         "silver": 3,
+         "flags": [
+          "ho_bad_pilot_watch",
+          "before_the_boats_go_done"
+         ],
+         "log": "You took silver to trick the pilot into keeping an extra watch.",
+         "qend": "before_the_boats_go_done"
+        }
+       }
       }
      ]
     }
    },
-   "start": "quay"
+   "start": "quay",
+   "ends": {
+    "good": "When the boats come back, you hear a voice from the bow calling out the names of the rocks. A young sailor repeats them, one by one. At the last rock {skar.name} waits for you to call the depth from the landing. You do. The pilot steps ashore and hands the steering oar to the grinning sailor.",
+    "okay": "A bundle comes ashore for you on a boat from the north. Inside is a little wooden ship with a stone tied to the mast. The sailor who brings it says {skar.name} spent most of a calm afternoon trying to make a ship that could sail upside down. You drop it in the water. It nearly does.",
+    "bad": "The pilot falls asleep on the stairs after the extra watch and misses the call to board at dawn. The captain hires someone else before the tide turns. Days later you see {skar.name} on the steps, sewing soles onto other people's shoes for food. A sailor drops a piece of silver on the step. The pilot pushes it back with the needle."
+   }
   },
   {
    "id": "no_blue_today",
@@ -1899,7 +2069,8 @@
          "renown": -2
         },
         "next": "yard"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Recall why dyers tie white wool to a gate",
@@ -1927,7 +2098,9 @@
          "renown": -2
         },
         "next": "brother"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Take the bundle and walk away together",
@@ -1946,7 +2119,9 @@
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask if the hidden neighbours need warning too",
@@ -1969,7 +2144,8 @@
         },
         "next": "brother"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2002,7 +2178,9 @@
          ]
         },
         "next": "sale"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask for the private hour back",
@@ -2030,7 +2208,9 @@
          "renown": -2
         },
         "next": "sale"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give Asger the gate sign and send the buyer away",
@@ -2042,7 +2222,8 @@
         "effects": {
          "flags": [
           "rim_delay",
-          "no_blue_today_done"
+          "no_blue_today_done",
+          "ho_bad_no_blue_today_brother_3"
          ],
          "people": [
           {
@@ -2053,7 +2234,10 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -1,
+       "th": "people",
+       "bad": 1
       }
      ]
     },
@@ -2076,6 +2260,9 @@
            "id": "rim",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_no_blue_today_yard_1"
          ]
         },
         "next": "road"
@@ -2088,10 +2275,15 @@
            "id": "rim",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_no_blue_today_yard_1"
          ]
         },
         "next": "vat"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Help {rim.him} carry the pots over the wall",
@@ -2119,7 +2311,9 @@
          ]
         },
         "next": "vat"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Stay to see the last batch of blue",
@@ -2138,7 +2332,8 @@
         },
         "next": "vat"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2185,7 +2380,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Check the terms before {rim.he} sells",
@@ -2200,7 +2397,8 @@
         "effects": {
          "flags": [
           "rim_shop",
-          "no_blue_today_done"
+          "no_blue_today_done",
+          "ho_good_no_blue_today_sale_2"
          ],
          "people": [
           {
@@ -2216,7 +2414,8 @@
         "effects": {
          "flags": [
           "rim_loss",
-          "no_blue_today_done"
+          "no_blue_today_done",
+          "ho_good_no_blue_today_sale_2"
          ],
          "people": [
           {
@@ -2226,7 +2425,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Step away and let {rim.him} decide",
@@ -2249,7 +2450,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -2296,7 +2499,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give the old farewell for a returning traveller",
@@ -2338,7 +2543,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say goodbye as friends in private",
@@ -2402,7 +2608,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Watch for a sign of doubt",
@@ -2417,7 +2624,8 @@
         "effects": {
          "flags": [
           "rim_slow",
-          "no_blue_today_done"
+          "no_blue_today_done",
+          "ho_good_no_blue_today_vat_2"
          ],
          "people": [
           {
@@ -2433,7 +2641,8 @@
         "effects": {
          "flags": [
           "rim_secret",
-          "no_blue_today_done"
+          "no_blue_today_done",
+          "ho_good_no_blue_today_vat_2"
          ],
          "people": [
           {
@@ -2443,7 +2652,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Leave the cloth plain and end the courtship",
@@ -2468,7 +2679,12 @@
      ]
     }
    },
-   "start": "gate"
+   "start": "gate",
+   "ends": {
+    "good": "At the autumn market Asger is carrying a bolt of cloth the colour of deep water. He opens his mouth to name a price and shuts it again. Behind him {rim.name} takes a good long look at the buyer. \"Would you like to know how I made it?\" Asger puts the bolt down. \"I would,\" he whispers across three stalls.",
+    "okay": "Asger has learnt to wait outside while the dyer talks to buyers. He stands on the other side of a wall and gives his views to a passing goat. You hear {rim.name} ask a woman how much blue she wants. \"Four lengths,\" the goat's keeper shouts back. Asger looks quite hurt at the interruption.",
+    "bad": "The buyer goes elsewhere. Asger sells two vats to cover what he owes for the wool. You see the dyer standing in the empty circles they left on the ground. \"When you sent the buyer away, did you think I wanted to stay?\" You wait for another question. {rim.name} picks up the bundle and walks past you."
+   }
   },
   {
    "id": "the_second_coat",
@@ -2551,7 +2767,8 @@
          ]
         },
         "next": "lane"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask {lind.name} for a quiet word",
@@ -2584,7 +2801,9 @@
          ]
         },
         "next": "shop"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask Vedis to finish the story",
@@ -2598,7 +2817,8 @@
         },
         "next": "shop"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Take the drum and walk down the lane",
@@ -2617,7 +2837,8 @@
         },
         "next": "lane"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -2664,7 +2885,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Vedis what the old pattern means",
@@ -2705,7 +2927,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Refuse the coat but invite Vedis to supper",
@@ -2729,6 +2953,30 @@
         "next": null
        },
        "lose": null
+      },
+      {
+       "t": "Tell the customers you heard Vedis promise free work",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "Vedis says there is still a little silver owing. You see two customers in the doorway and say loudly that you heard Vedis promise to work for nothing. You point to the spot in the street where you claim to have heard it.\n\n\"You said you knew how little we had,\" you add.\n\n\"And I offered to feed you both all winter too, I suppose,\" says Vedis. Both customers are watching now. The tailor cuts the debt mark off the stick, then lays the knife down between you and {lind.name}.",
+        "effects": {
+         "people": [
+          {
+           "id": "vedis",
+           "bond": -12
+          }
+         ],
+         "flags": [
+          "ho_bad_coat_debt",
+          "the_second_coat_done"
+         ],
+         "log": "You invented an offer of free work and Vedis gave up the last payment.",
+         "qend": "the_second_coat_done"
+        }
+       }
       }
      ]
     },
@@ -2766,7 +3014,9 @@
          ]
         },
         "next": "walk"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Tell the old tale of the jealous seal hunter",
@@ -2803,7 +3053,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say you will not stay with someone who distrusts you",
@@ -2870,7 +3121,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Walk until you can speak without shouting over the wind",
@@ -2886,7 +3139,8 @@
          "romance": "lind",
          "flags": [
           "lind_trust",
-          "the_second_coat_done"
+          "the_second_coat_done",
+          "ho_good_the_second_coat_walk_2"
          ],
          "people": [
           {
@@ -2902,7 +3156,8 @@
         "effects": {
          "flags": [
           "lind_silence",
-          "the_second_coat_done"
+          "the_second_coat_done",
+          "ho_good_the_second_coat_walk_2"
          ],
          "people": [
           {
@@ -2912,7 +3167,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Promise honesty and ask for the same",
@@ -2924,7 +3181,8 @@
         "effects": {
          "flags": [
           "lind_trust",
-          "the_second_coat_done"
+          "the_second_coat_done",
+          "ho_good_the_second_coat_walk_3"
          ],
          "people": [
           {
@@ -2935,12 +3193,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     }
    },
-   "start": "snow"
+   "start": "snow",
+   "ends": {
+    "good": "By spring Vedis has a fine trade making coats for musicians. You ask where the idea came from. \"A drummer who needed room to lift both arms,\" Vedis says. Outside, {lind.name} has started playing. A customer tries a turn and sends a whole basket of pins flying. \"And rather less room to turn round,\" the tailor adds.",
+    "okay": "There is a new rule at the tailor's shop. A customer ordering a gift has to bring the person who will wear it. You find a man at the door trying to hide a very large parcel behind his back. \"It was meant to be a surprise,\" he says. Vedis nods. \"It still will be when you hear the price.\"",
+    "bad": "People come to Vedis asking for the same free work you described. By spring the tailor has sold the good shears to pay for cloth. You hear a familiar beat in the lane. {lind.name} has brought the shears back. Vedis opens the door just wide enough to take them and slides the bolt home again."
+   }
   },
   {
    "id": "a_kind_no",
@@ -3001,15 +3266,24 @@
            "id": "skar",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_a_kind_no_steps_1"
          ]
         },
         "next": "game"
        },
        "lose": {
         "text": "The boats slide through the gap under your hands. You ask if there could be a life together as you watch them float away. {skar.name} shakes {skar.his} head. \"No. I know that much.\" You have a clear answer and a fleet drifting out to sea.",
-        "effects": {},
+        "effects": {
+         "flags": [
+          "ho_good_a_kind_no_steps_1"
+         ]
+        },
         "next": "water"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask if {skar.he} has room for a lasting love",
@@ -3030,7 +3304,8 @@
          "renown": -1
         },
         "next": "game"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Speak of your night together and ask what remains",
@@ -3046,7 +3321,8 @@
         "effects": {},
         "next": "water"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say you came to ask for friendship",
@@ -3108,7 +3384,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask which boat belonged to the old friend",
@@ -3149,7 +3426,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Give back the boats and leave quietly",
@@ -3170,6 +3449,30 @@
         "next": null
        },
        "lose": null
+      },
+      {
+       "t": "Pass the pilot's private story off as your own",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "The crew coming ashore asks you for a tale while they wait for the carts. You tell them how you kept someone hoping for years with one little word. You use a little ship with a crooked mast to show them how often you sailed away. A sailor brings you a hot meal for the telling.\n\nFrom the steps you hear the bag being pulled shut. \"Did you have to use that particular ship?\" asks {skar.name}. One of the sailors knows the boat.",
+        "effects": {
+         "people": [
+          {
+           "id": "skar",
+           "bond": -8
+          }
+         ],
+         "flags": [
+          "ho_bad_pilot_story",
+          "a_kind_no_done"
+         ],
+         "log": "You traded the pilot's private memory for a hot meal.",
+         "qend": "a_kind_no_done"
+        }
+       }
       }
      ]
     },
@@ -3215,7 +3518,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Help bring the heavy boat alongside",
@@ -3230,7 +3535,8 @@
         "effects": {
          "flags": [
           "skar_crew",
-          "a_kind_no_done"
+          "a_kind_no_done",
+          "ho_good_a_kind_no_water_2"
          ],
          "renown": 3
         },
@@ -3242,11 +3548,14 @@
          "renown": -2,
          "flags": [
           "skar_second",
-          "a_kind_no_done"
+          "a_kind_no_done",
+          "ho_good_a_kind_no_water_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Thank {skar.him} for a clear answer and go",
@@ -3271,7 +3580,12 @@
      ]
     }
    },
-   "start": "steps"
+   "start": "steps",
+   "ends": {
+    "good": "When you pass the landing in spring, a dozen travellers are playing at ships on the steps. A woman has made a little sail out of her sleeve. {skar.name} watches her steer straight between two rocks. \"I taught her everything I know,\" the pilot tells you. The woman turns the sail round and takes the pilot's last ship.",
+    "okay": "You and {skar.name} have taken to exchanging news across the water. Most days there is time for one question before the boat moves on. Today you ask how the sea was. The pilot thinks for so long that you have to walk the length of the landing to hear the answer. \"Wet,\" says {skar.name}.",
+    "bad": "The old friend comes down to the steps with a bag of carved ships. A sailor calls out a line from the story you told. The friend puts the bag into the pilot's hands and walks away without a word. You stay until the tide comes in. {skar.name} sets out two fleets and makes the first move for both sides."
+   }
   },
   {
    "id": "the_empty_hook",
@@ -3364,7 +3678,9 @@
          "renown": -1
         },
         "next": "table"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Identify the gift on the table",
@@ -3387,7 +3703,9 @@
          "renown": -2
         },
         "next": "private"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask {netmaker.him} to walk out to the old net rail",
@@ -3406,7 +3724,8 @@
         },
         "next": "private"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -3446,7 +3765,8 @@
          "renown": -1
         },
         "next": "vows"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask what {netmaker.he} fears losing",
@@ -3464,6 +3784,9 @@
            "id": "netmaker",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_empty_hook_private_2"
          ]
         },
         "next": "terms"
@@ -3476,10 +3799,15 @@
            "id": "netmaker",
            "bond": -4
           }
+         ],
+         "flags": [
+          "ho_good_the_empty_hook_private_2"
          ]
         },
         "next": "terms"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Say no and ask to stay lovers",
@@ -3537,17 +3865,25 @@
        "win": {
         "text": "You lay stalks of straw beside the cloth for the animals already fed on that ground. There is barely room for a hungry goose. Ketil withdraws the offer before the other owners hear. You can discuss marriage without promising someone else's hay.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_the_empty_hook_table_1"
+         ]
         },
         "next": "terms"
        },
        "lose": {
         "text": "You leave out the winter feed. Vigla points to the barn and asks how long the cow can live on a speech. Ketil refuses to speak again until you answer for the land. Your family must settle an angry claim before any meadow changes hands.",
         "effects": {
-         "renown": -3
+         "renown": -3,
+         "flags": [
+          "ho_good_the_empty_hook_table_1"
+         ]
         },
         "next": "terms"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Say yes and hold your ground through the long speeches",
@@ -3581,7 +3917,8 @@
          "renown": -2
         },
         "next": "vows"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Refuse the proposal kindly before anyone offers more",
@@ -3602,6 +3939,23 @@
         "next": null
        },
        "lose": null
+      },
+      {
+       "t": "Pledge the meadow in your kin's name without asking",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "Ketil offers to leave your own silver out of the bargain if the meadow will do. You say the other owners have all agreed. You have spoken to none of them.\n\nVigla cuts the meadow mark into the staff. The cow stretches in to lick the fresh wood. \"One mouth here,\" Vigla says. \"How many more at home?\" Ketil puts a foot on yours under the table. You keep your silver in your purse.",
+        "effects": {
+         "flags": [
+          "ho_bad_meadow_word"
+         ],
+         "log": "You claimed your kin had agreed to give the meadow so you could keep your silver."
+        },
+        "next": "terms"
+       }
       }
      ]
     },
@@ -3645,7 +3999,9 @@
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Say yes and check the boundaries on the carved staff",
@@ -3685,7 +4041,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask to wait until next spring",
@@ -3773,7 +4131,9 @@
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask each speaker to repeat your promise exactly",
@@ -3789,7 +4149,8 @@
          "flags": [
           "ask_betrothed",
           "exact_vows",
-          "the_empty_hook_done"
+          "the_empty_hook_done",
+          "ho_good_the_empty_hook_vows_2"
          ],
          "moral": {
           "honor": 3
@@ -3803,12 +4164,15 @@
          "flags": [
           "ask_betrothed",
           "loud_kin",
-          "the_empty_hook_done"
+          "the_empty_hook_done",
+          "ho_good_the_empty_hook_vows_2"
          ],
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Hang both stool marks on the hook",
@@ -3833,12 +4197,18 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     }
    },
-   "start": "hook"
+   "start": "hook",
+   "ends": {
+    "good": "The next time you see Ketil and Vigla together they are helping a young couple speak to their families. Ketil opens his mouth to quote the family saying. Vigla gives him a little push. The two of them go out to the yard and shut the door. You hear Vigla begin to count how long Ketil can keep quiet.",
+    "okay": "The next time you pass the shed, {netmaker.name} is at work on a net with a hole as big as a cow. Vigla blames the animal. Ketil blames the person who left the door open. You ask the net maker. \"I can tell you who did it. I will need a promise of silence from the cow.\"",
+    "bad": "The other owners of the meadow come at haymaking with witnesses. They make Ketil repeat your claim that every one of them agreed. He gets halfway through the names before his voice goes. You offer him water. He hands the cup to a woman who has walked all night to find out who gave away her share."
+   }
   },
   {
    "id": "keys_at_the_belt",
@@ -3926,7 +4296,8 @@
          "renown": -1
         },
         "next": "walk"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Hold the heavy hall door against the wind",
@@ -3954,7 +4325,9 @@
          "renown": -2
         },
         "next": "gifts"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Bring the broken band to Vigla",
@@ -3977,7 +4350,9 @@
         },
         "next": "gifts"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Call both speakers over to hear the news",
@@ -3991,7 +4366,9 @@
          "xp": 5
         }
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -4014,6 +4391,9 @@
            "id": "netmaker",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_keys_at_the_belt_walk_1"
          ]
         },
         "next": "promise"
@@ -4026,10 +4406,15 @@
            "id": "netmaker",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_keys_at_the_belt_walk_1"
          ]
         },
         "next": "promise"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Count the weeks of rent against the feast",
@@ -4057,7 +4442,9 @@
          ]
         },
         "next": "promise"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Put the ceremony on hold",
@@ -4103,7 +4490,9 @@
          "renown": -2
         },
         "next": "claim"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Read the old house mark under the cut",
@@ -4116,17 +4505,25 @@
        "win": {
         "text": "The mark below the cut belongs to the whole fishing household. You show the speakers the small line that means common use. Vigla has promised a room that belongs to many hands. The workers have a right to speak before the wedding.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_keys_at_the_belt_gifts_2"
+         ]
         },
         "next": "claim"
        },
        "lose": {
         "text": "Ketil turns the carving the right way up. The mark you read as a boundary means a shelf for drying shoes. A laugh goes round the benches and Vigla keeps the rent. The facts are out and the choice to marry is still yours.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_keys_at_the_belt_gifts_2"
+         ]
         },
         "next": "promise"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Return the house keys to the family",
@@ -4142,7 +4539,27 @@
         },
         "next": "claim"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Collect a second season's rent without asking the workers",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "The sail maker comes forward with an offer. A second season in the back room would bring in enough silver for a warm cloak apiece. You say everyone with a right to the room has agreed and take the payment before the workers can get through the crowd.\n\nA voice behind you asks Vigla where the crew will lay out the long nets in winter. Vigla points to the back room.",
+        "effects": {
+         "silver": 10,
+         "flags": [
+          "ho_bad_second_rent"
+         ],
+         "log": "You sold another season in the back room without asking the people who use it."
+        },
+        "next": "claim"
+       }
       }
      ]
     },
@@ -4424,7 +4841,9 @@
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Lead your spouse through the crowded benches",
@@ -4462,7 +4881,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Hang the keys beside the hearth for both to use",
@@ -4475,7 +4895,8 @@
          "flags": [
           "ask_married",
           "shared_keys",
-          "keys_at_the_belt_done"
+          "keys_at_the_belt_done",
+          "ho_good_keys_at_the_belt_keys_3"
          ],
          "people": [
           {
@@ -4486,7 +4907,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       }
      ]
     },
@@ -4524,7 +4947,9 @@
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask {netmaker.him} what to do with the keys",
@@ -4540,7 +4965,8 @@
          "flags": [
           "ask_married",
           "loft_keys",
-          "keys_at_the_belt_done"
+          "keys_at_the_belt_done",
+          "ho_good_keys_at_the_belt_loft_2"
          ],
          "romance": "netmaker",
          "people": [
@@ -4558,7 +4984,8 @@
          "flags": [
           "ask_married",
           "loft_doubt",
-          "keys_at_the_belt_done"
+          "keys_at_the_belt_done",
+          "ho_good_keys_at_the_belt_loft_2"
          ],
          "people": [
           {
@@ -4568,7 +4995,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give the old keys back and keep the loft key",
@@ -4589,12 +5018,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     }
    },
-   "start": "feast"
+   "start": "feast",
+   "ends": {
+    "good": "When the first great sail is finished, the net makers help carry it out to the shore. A sudden wind fills it. You grab one corner and find Vigla hanging on to the other with both feet off the ground. \"How many hands did we promise you?\" she calls to the sail maker. \"I should like another two.\"",
+    "okay": "The sail maker and the net makers have agreed to divide the drying space with a length of cord. You come down one morning to find Ketil measuring the shadow of the cord. The sail maker insists it marks the line. Vigla is willing to agree if everyone will wait until the sun moves a little farther round.",
+    "bad": "Two crews come to claim the back room in winter. The sail maker brings witnesses to say who took the silver. The net makers bring their wet nets. By the time you find dry space for the nets, the new sail is streaked with tar. The sail maker cuts out the only clean strip and rolls it up under one arm."
+   }
   },
   {
    "id": "six_at_the_table",
@@ -4684,7 +5120,9 @@
         },
         "next": "table"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Say yes, and let the families set the day",
@@ -4718,7 +5156,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Say you want to stay lovers without a wedding",
@@ -4818,7 +5257,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say yes and ask each guest for one short wish",
@@ -4870,7 +5310,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say no, not today",
@@ -4891,9 +5333,42 @@
         "next": null
        },
        "lose": null
+      },
+      {
+       "t": "Blame Vigla for the extra guests you invited",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You wanted your own friends at the meal, so you asked four more people to come and kept quiet about it. Now they are at the door. It is easier to say Vigla made a mistake in her count.\n\n\"Ten,\" she says. \"I can count to ten.\" She takes her shawl and goes outside. {netmaker.name} lays the key down. \"We can feed them. We will leave the key where it is today.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "vigla",
+           "bond": -10
+          }
+         ],
+         "drop": [
+          "ask_put_off"
+         ],
+         "flags": [
+          "ask_wedding_no",
+          "ho_bad_extra_guests",
+          "six_at_the_table_done"
+         ],
+         "log": "You blamed Vigla for the extra guests. You had a meal instead of a wedding.",
+         "qend": "six_at_the_table_done"
+        }
+       }
       }
      ]
     }
+   },
+   "ends": {
+    "good": "The next time the six of you share a meal, Ketil brings a bench made to fit the short end of the table. You slide it into place and everyone sits down at once. For the first time there is room to shut the door. \"We can fit another one in,\" says Vigla. The cook puts her feet up on the bench.",
+    "okay": "On market days you sometimes see two old stools outside the net shed. One is always a little higher than the other. You ask Vigla how that happened. \"I took a little off one leg. Then I had to do the others.\" She turns the shorter stool upside down. \"Would you hold that still for me?\"",
+    "bad": "Vigla pays the cook for four extra meals out of her winter silver. You go to return it and find her sitting in the yard with four little piles of stones. \"I was beginning to think I could no longer do this.\" She mixes the stones together and starts again. You hear her lose count when she gets to six."
    }
   },
   {
@@ -4958,6 +5433,9 @@
            "id": "netmaker",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_warm_side_bed_1"
          ]
         },
         "next": "lamp"
@@ -4970,10 +5448,15 @@
            "id": "netmaker",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_the_warm_side_bed_1"
          ]
         },
         "next": "snow"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Get up and clear a path to the old net rail",
@@ -5001,7 +5484,9 @@
          ]
         },
         "next": "lamp"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Take the keys from the hook you chose together",
@@ -5024,7 +5509,9 @@
         },
         "next": "lamp"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask for the blanket and a walk in the snow",
@@ -5043,7 +5530,9 @@
         },
         "next": "snow"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Offer a second wedding dance without the noise",
@@ -5066,7 +5555,9 @@
         },
         "next": "snow"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -5103,7 +5594,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Notice what is folded in the wool",
@@ -5145,7 +5638,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say you want a different kind of closeness now",
@@ -5184,9 +5679,35 @@
           "the_warm_side_done"
          ]
         },
-        "next": null
+        "next": null,
+        "quiet": 1
        },
        "lose": null
+      },
+      {
+       "t": "Promise a morning together and take the early boat instead",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You know a crew will pay well for an extra pair of hands at first light. Still, a promise to spend the morning together would let you both get some sleep. You make it.\n\nBefore dawn you hear the crew calling softly outside. You put your shoes on in the yard and go. At noon you come home with a full purse. Two bowls of porridge stand on the bench. The frost has split one of them.",
+        "effects": {
+         "silver": 8,
+         "people": [
+          {
+           "id": "netmaker",
+           "bond": -9
+          }
+         ],
+         "flags": [
+          "ho_bad_empty_morning",
+          "the_warm_side_done"
+         ],
+         "log": "You took paid work on the morning you had promised to spend with your spouse.",
+         "qend": "the_warm_side_done"
+        }
+       }
       }
      ]
     },
@@ -5233,7 +5754,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Make a riddle whose answer is the old stool",
@@ -5275,7 +5798,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask for a new courting stool",
@@ -5299,7 +5824,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -5374,7 +5900,12 @@
      ]
     }
    },
-   "start": "bed"
+   "start": "bed",
+   "ends": {
+    "good": "On the first warm day of spring you find {netmaker.name} at the old rail with two lengths of line. \"I have an hour. Have you?\" You take one end and follow the line down to a little baited pot. The lid comes up. A very large crab hangs on to a very small fish. Neither of you will put a hand in.",
+    "okay": "Later that spring you find time to sit down together. It takes a while to get past the price of rope and the state of the roof. Today {netmaker.name} has brought a small bag of hazelnuts. \"We can talk about work until these are gone.\" You reach into the bag. There is one nut in it.",
+    "bad": "All spring the crews offer you work at dawn. Nobody at home asks which mornings you will be free. One day you turn down a good wage and carry breakfast to the rail yourself. Both stools are gone. Far out in the bay you see {netmaker.name} setting a net with somebody else taking the weight at the other end."
+   }
   }
  ]
 }

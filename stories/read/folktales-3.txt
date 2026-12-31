@@ -22,7 +22,7 @@ Brand puts the flame out against his coat.
   * Call up that the sun is rising   (mark: 0)
     then: A great foot comes down beside the arch. The stream spills over its toes. Brand grabs the thick hair on the ankle and holds out a hand to you. The foot lifts you both to the ledge above. Brand drops beside his brother.
       -> effects: people: [id: brand, bond: 8], next: ledge
-  * Cross under the arch while it holds   (mark: -1, th: people)
+  * Cross under the arch while it holds   (mark: -1, th: people, bad: 1)
     then: You reach the far slope before the humming stops. From here you can see the missing stone beside the stream. A troll lifts it high. A rope runs from its underside to a man who has just seen you too.
       -> effects: flags: [brand_abandoned; the_shadow_bridge_done; ho_bad_the_shadow_bridge_arch_4]
 
@@ -39,7 +39,7 @@ Hallveig has tied Egil to the stone. "He promised to set it. Then I give him the
   * Cut the rope while Brand distracts her   (mark: 1, th: people)
     then: Brand strikes the rock beside her foot. Hallveig turns and you cut Egil free. He gives the stone a shove as he goes. It rolls into the gap with a grinding sound that carries across the valley. Dust spills out beneath your boots.
       -> effects: people: [id: brand, bond: 10], next: light
-  * Trade Brand for his brother   (mark: -2, th: people)
+  * Trade Brand for his brother   (mark: -2, th: people, bad: 1)
     then: Hallveig winds the rope round Brand before he can lift the axe. "Another bridge upstream. A small one. Smaaall." Egil walks down the mountain beside you. He hums until you reach the trees. Then he asks for your name. He asks it again at the ford.
       -> effects: flags: [brand_bound; the_shadow_bridge_done; ho_bad_the_shadow_bridge_ledge_4], people: [id: egil, bond: -14]
 
@@ -48,10 +48,10 @@ Sunlight moves down the cliff. Egil stands free beside Brand. Hallveig needs to 
   * Pull the axe out   (mark: 2, th: people)
     then: Hallveig strides across. Light catches the tip of her heel and a lump of granite breaks off. From the shade she rolls it to your feet. "Show that on the high road. My sisters know my stooone." The granite is warm against your palm.
       -> effects: flags: [troll_road; the_shadow_bridge_done; ho_good_the_shadow_bridge_light_1], people: [id: hallveig, bond: 15]
-  * Stand aside for the sun   (mark: -1, th: people)
+  * Stand aside for the sun   (mark: -1, th: people, bad: 1)
     then: The light touches her cheek. Hallveig brings a hand up to shield her eyes. Small birds settle along the fingers before the arm stops moving. Brand takes his axe back. Egil puts an ear to the stone and listens. A faint tune comes through the rock.
       -> effects: flags: [stone_troll; the_shadow_bridge_done; ho_bad_the_shadow_bridge_light_2], people: [id: brand, bond: 12]
-  * Sell her the shadow of your cloak   (mark: -1, th: people)
+  * Sell her the shadow of your cloak   (mark: -1, th: people, bad: 1)
     then: Silver rattles at your feet. You hold the cloak above her head as she crawls past the axe. The sun takes a strip of her back. In the shade she asks how much you charge for a strip of yours.
       -> effects: silver: 18, people: [id: hallveig, bond: -8], flags: [the_shadow_bridge_done; ho_bad_the_shadow_bridge_light_3]
   * Break the bank to raise a curtain of spray   (mark: 2, th: people)
@@ -79,7 +79,7 @@ Svanhild turns the bucket gently until the water runs down the wall instead. The
   * Lay a pine sprig at the opening   (req: flags: [hill_pass], mark: 1, th: people)
     then: "Ah. You have been at the cattle door." A woman steps out of the floor and takes the sprig. She tucks it behind her ear. For a moment you see a whole valley of lit houses through the opening. Smoke drifts out at your feet.
       -> effects: people: [id: duna, bond: 12], next: way
-  * Tip the bucket through and help lay the hearth   (mark: -1, th: people)
+  * Tip the bucket through and help lay the hearth   (mark: -1, th: people, bad: 1)
     then: Svanhild pays you before the stones are cold. On your way out you hear a woman below asking for a dry cloth. A little farther down the lane you hear her again. This time the voice comes from inside your boots.
       -> effects: silver: 7, people: [id: duna, bond: -18], flags: [leave_room_for_the_door_done; ho_bad_leave_room_for_the_door_floor_4]
 
@@ -96,7 +96,7 @@ Duna stands level with your knees. She wears a black wool cloak. "We carry our d
   * Scrape the earth away from the post   (mark: 0)
     then: The post ends in a spreading mass of roots. Svanhild has built her house round a living tree. "Saved me a long haul. Please leave those alone." Duna lays a black cord along the largest root and waits. The cord begins to sink into the bark.
       -> effects: people: [id: svanhild, bond: -5], next: beam
-  * Bar the opening until the roof is done   (mark: -1, th: home)
+  * Bar the opening until the roof is done   (mark: -1, th: home, bad: 1)
     then: Svanhild gives you a day's wages and a dry place by the fire. At dusk the bearers start to turn below. Each time they strike the post a little more earth falls into the dark gap under your bed. Dust settles on your lips.
       -> effects: flags: [lower_house_shut; leave_room_for_the_door_done; ho_bad_leave_room_for_the_door_way_4], silver: 9
 
@@ -111,7 +111,7 @@ Duna stretches the cord from the post to the outer wall. "We can go round if you
   * Ask Duna to carry the house aside   (mark: 2, th: home)
     then: "In return you will roof a house for us." Duna stamps on the earth. The whole house moves sideways a little at a time. When it stops, the tree stands outside. Small shoulders have left deep marks under the beams.
       -> effects: quests_add: [Raise a roof for Duna], people: [id: duna, bond: 5], flags: [leave_room_for_the_door_done; ho_good_leave_room_for_the_door_beam_3]
-  * Take the cord away and deny them passage   (mark: -2, th: people)
+  * Take the cord away and deny them passage   (mark: -2, th: people, bad: 1)
     then: The opening closes. Svanhild sets the hearth while you wind the cord round your hand. At dusk it draws tight. Far under the floor a woman gives careful orders for measuring a new way out through the house next door.
       -> effects: gear_add: [Black measuring cord], people: [id: svanhild, bond: 8], flags: [leave_room_for_the_door_done; ho_bad_leave_room_for_the_door_beam_4]
 
@@ -154,7 +154,7 @@ Your feet sink through the moss. The child grows heavier with every step. Katla 
   * Trace the edge of the grave with the spade   (mark: 1, th: word)
     then: Wood strikes wood under the moss. You find a broken bowl and a ridge of roots firm enough to kneel on. Katla wipes peat from the rim with her sleeve. There is a house mark cut into the grain. She knows the mark by touch.
       -> effects: xp: 10, next: name
-  * Send the child back to the hall on Katla's shoulders   (mark: -2, th: people)
+  * Send the child back to the hall on Katla's shoulders   (mark: -2, th: people, bad: 1)
     then: Katla bends low to take the child. You point out the lights across the bog. She gets as far as the road before she has to crawl. The singing grows clear and strong as the hall dogs begin to bark.
       -> effects: flags: [katla_rider; carry_me_a_little_done; ho_bad_carry_me_a_little_bog_4], moral: honor: -2
 

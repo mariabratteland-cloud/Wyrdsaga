@@ -1,119 +1,105 @@
-WYRDSAGA: STORIES. Many lovers, file 5 of 6
+WYRDSAGA: STORIES. Many lovers, file 5 of 8
 
 ======================================================================
-SCENE the_whole_morning: The Whole Morning
-adult: True, where: [farm], season: [spring], time: [day], needs: flags: [pear_and_saddle_done], not_flags: [the_whole_morning_done], state: [lover], min_age: 18, start: blossom
-People: id: birk, gender: match, age: 48, role: Pear grower. Speaks softly until the shouting starts.; id: eld, gender: match, age: 26, role: Horse trader. Makes outrageous offers with a straight face.; id: netmaker, gender: match, age: 44, role: Net maker and spouse. Speaks in careful promises.
+SCENE a_longer_table: A Longer Table
+adult: True, where: [farm], season: [summer], time: [day], needs: not_flags: [a_longer_table_done; birk_only], min_age: 18, start: table, ends: good: When the first hay comes in, {hald.name} sets the long table across the yard. Every household that helped has a place. The goat keeper walks you down the row, naming who cut, who turned and who carried. At the very end a goat is eating the flowers. "That one opened the gate. I had meant to keep it shut.", okay: The long boards come out for drying winter apples. You help {hald.name} spread the slices, leaving a space at one end for supper. "We shall need another pair of hands, two more baskets and a good high fence." You ask about the fence. A neat line of little teeth appears over the edge of the table., bad: When the first snow comes, the neighbour brings back the wool {hald.name} sent as payment. She has a flock of her own and never agreed to mind another. You find the goat keeper at the winter market selling the best milk goats one by one. "I can manage six alone," {hald.he} says. A little brown goat pulls hard towards home.
+People: id: hald, gender: match, age: 38, role: Goat keeper. Plans aloud in great detail.; id: netmaker, gender: match, age: 44, role: Net maker and spouse. Chooses words with care.
 
-[step blossom] 
-A hat hangs from every branch along the orchard fence. You know some of them. One belongs to the horse trader {eld.name}. Another is yours. A very fine hat near the end belongs to a man who died before you came to this valley.
-"My old loves," says {birk.name}. "Some of yours too. I had to borrow a few hats from the neighbours."
-{birk.He} takes yours down and holds it against {birk.his} chest. The white flowers have started to fall.
-"I tried sharing you. I hate it. I want a lover who chooses only me. I am asking while I can still bear to hear either answer."
-  * Ask why the dead man's hat is here   (roll: stat: WIS, dc: 12)
-    goes well: {birk.name} strokes the worn brim. "He waited for me while I ran up and down this valley collecting hats. I thought he liked waiting." {birk.He} opens the little shed where the hats spend winter. You can hear what made your lover change course.
-      -> effects: people: [id: birk, bond: 8], next: past
-    goes wrong: You ask if the dead man was easier to love. {birk.name} flings your hat over the gate. "He was easier to find." A horse stops on the other side of the fence. Your private talk has reached the ears of a passing rider.
-      -> effects: people: [id: birk, bond: -4], next: road
-  * Take down the hats before the wind rises   (roll: stat: DEX, dc: 12)
-    goes well: You catch each hat by the brim and stack them along your arm. A rider slows outside the gate. {eld.name} recognises the feathers on top and dismounts. The horse trader can hear the choice directly if you wish to speak in company.
-      -> effects: xp: 10, next: road
-    goes wrong: A gust sends a borrowed hat into the stream. You leave silver for the owner and follow {birk.name} into the shed with the rest. The fine old hat sits alone on a peg above the door. You have a place to talk away from curious riders.
-      -> effects: silver: -2, next: past
-  * Ask about the morning you once promised   (req: flags: [winter_truth])
-    then: {birk.name} gives a short laugh. "You kept it. That was the trouble. I wanted the next morning too." {birk.He} carries the hats inside the little shed and sets yours on a stool. Your lover remembers the good parts of sharing and still wants a change.
-      -> effects: moral: honor: 1, next: past
-  * Name the vows you made to {netmaker.name}   (req: flags: [ask_married])
-    then: You say your spouse's name and repeat your promises aloud. {birk.name} stops you before the end. "Then go home and speak to {netmaker.him} first. I will take no oath over somebody else's head." You take the hats to the road to face the people involved.
-      -> effects: moral: honor: 2, next: road
+[step table] 
+You tell {hald.name} you want so many children that a guest will have to walk round the house to reach the far end of the table. The goat keeper sets down a saw. Sawdust hangs from {hald.his} thick eyebrows.
+"You had better mean that. I have been waiting years to hear somebody say it without laughing."
+{hald.He} opens the barn door. Inside stands a table so long that the far end goes through a gap in the wall.
+"I started before I met you. Saves time."
+{hald.name} takes your hand after you offer it. "Now tell me how many houses will need a place at this table."
+  * Name all your family and everybody else you love   (roll: stat: CHA, dc: 12, mark: 2, th: word)
+    goes well: You give each name its own little story. {hald.name} laughs at some and asks you to repeat others. "Good. I want their names before I need their help." {hald.He} puts a row of bowls on the long board. You can plan for the households you already have.
+      -> effects: moral: honor: 2, flags: [ho_good_a_longer_table_table_1], next: kin
+    goes wrong: You lose your place among the names and tell the same story twice. {hald.name} puts the saw between you. "I want to know people, not hear your favourite song again." {hald.He} points under the table. You must look at the past before making plans.
+      -> effects: people: [id: hald, bond: -3], flags: [ho_good_a_longer_table_table_1], next: wood
+  * Slide the long table clear of the wall   (roll: stat: STR, dc: 12, mark: 0)
+    goes well: You put a shoulder against the end while {hald.name} takes the other side. The table moves far enough to show a loose joint hidden in the wall. "There goes my great secret." The table comes apart into boards fit for several different homes.
+      -> effects: xp: 10, next: wood
+    goes wrong: The table sticks. From outside comes the sound of a goat falling into a tub. {hald.name} runs round to let it out and comes back carrying a stack of bowls. Your grand show of strength ends with a lesson in counting mouths instead.
+      -> effects: renown: -1, next: kin
+  * Put the promise you made to {netmaker.name} on the table   (req: flags: [ask_married], mark: 2, th: word)
+    then: You tell {hald.him} about your marriage. {hald.name} sets a bowl at the head of the board for {netmaker.name}. "Then {netmaker.he} hears this before we agree to anything that touches the house." You send word to your spouse and leave the place open for an answer.
+      -> effects: moral: honor: 3, flags: [ho_good_a_longer_table_table_3], next: kin
+  * Ask to see where a family could live   (mark: 1, th: home)
+    then: {hald.name} ducks under the table and knocks out a peg with the heel of the saw. "Come and look. Mind your head. I have lost good thoughts under here." You find a set of boards made to travel between homes as the family grows.
+      -> effects: people: [id: hald, bond: 5], next: wood
 
-[step past] 
-Inside the shed {birk.name} shows you a little heap of unsent gifts. "Every time you went away I made something to give you next time. Then I got angry and kept it." There are enough wooden spoons for a ship.
-  * Match the spoons to your absences   (roll: stat: INT, dc: 12)
-    goes well: You sort them by the wood that came down in each storm. Some short visits lie between long rows of ash and birch. You name the worst gap and {birk.name} nods. You both know what a promise to stay would have to change.
-      -> effects: xp: 15, next: last
-    goes wrong: You count a season twice and lose another entirely. {birk.name} gathers up the spoons. "You were gone so long even you forget it." The shed door bangs against the wall. Your lover takes the talk outside to discuss what each of you will keep.
-      -> effects: people: [id: birk, bond: -3], flags: [birk_no_answer], next: free
-  * Listen through the whole bitter list   (roll: stat: CON, dc: 12)
-    goes well: You sit through the missed births of lambs and the harvest carried in alone. At last {birk.name} shouts about a cold pie until the tears start. You stay through the quiet too. Your lover can hear your answer without another grievance waiting behind it.
-      -> effects: people: [id: birk, bond: 10], next: last
-    goes wrong: You get up to stretch halfway through the account of a ruined crop. {birk.name} sweeps the spoons off the bench. "There you go again." {birk.He} goes out into the orchard. The talk has turned to how you will live apart if nothing changes.
-      -> effects: people: [id: birk, bond: -6], flags: [birk_no_answer], next: free
-  * Admit you want to keep your other lovers
-    then: {birk.name} nods without a word. Then a whole handful of spoons hits the wall. "I made the good ones out of pear wood. I hope you noticed." You step outside to give {birk.him} room. Your lover understands you will keep the other relationships.
-      -> effects: moral: honor: 2, drop: [birk_no_answer], next: free
+[step kin] 
+{hald.name} sets an empty cup by each bowl. "If we make a child and you die at sea, who speaks for our child? I want names. I have buried a good talker already."
+  * Find a place under your family's old custom   (roll: stat: HIS, dc: 12, mark: 2, th: people)
+    goes well: You describe how your kin take a child on a knee and give water with the name. You name the people willing to speak if you never come home. {hald.name} sets a bright cup beside yours. The child you hope for will have witnesses in both families.
+      -> effects: xp: 15, flags: [ho_good_a_longer_table_kin_1], next: pledge
+    goes wrong: You give the words used to welcome a visiting crew. {hald.name} takes the cup away. "Will the child need an oar to get breakfast?" The joke wears thin in a hurry. You agree to wait until your kin can speak for themselves.
+      -> effects: renown: -2, flags: [ho_good_a_longer_table_kin_1], next: wait
+  * Divide the winter stores fairly   (roll: stat: INT, dc: 12, mark: 2, th: home)
+    goes well: You mark a full winter share for every household before setting aside anything for a new one. The grain lasts if both farms keep a field for barley. {hald.name} turns a cup upright. You have a way to feed another child without taking from the others.
+      -> effects: xp: 15, flags: [ho_good_a_longer_table_kin_2], next: pledge
+    goes wrong: The last bowls stand empty when the grain runs out. {hald.name} tips your share into them. "That helps until you fall over in the field." {hald.He} puts the empty sack on the table. You need a better plan before the family grows.
+      -> effects: people: [id: hald, bond: -5], flags: [ho_good_a_longer_table_kin_2], next: wait
+  * Admit that some of your family may refuse   (mark: 2, th: word)
+    then: {hald.name} stops counting. "Good. I had a whole speech ready about people who promise their sisters will do the work." {hald.He} puts the spare cups away. You agree to ask the other households before counting on their land or labour.
+      -> effects: moral: honor: 2, flags: [ho_good_a_longer_table_kin_3], next: wait
+  * Put a neighbour down for winter help before you ask   (bad: 1, mark: -2, th: word)
+    then: You want to keep your winters free to travel. You name a neighbour who once helped you bring in a stray goat and say she has agreed to take your turn with the herd whenever you are away.
+      "All winter?" asks {hald.name}. You nod. The goat keeper sets out a bowl for her, a smaller one for the dog that follows her everywhere and a third for the person who will have to mind her own flock. "And who have you asked for that?"
+      -> effects: flags: [ho_bad_winter_help], log: You claimed a neighbour had agreed to do your winter work so you could travel., next: wait
 
-[step road] 
-{eld.name} has come to collect the feathered hat. {birk.name} gives the horse trader the plain news. "I want every morning. I will leave if I cannot have that." {eld.name} looks at you. "Do I get a say in my own ending?"
-  * Give the trader an honest hearing   (roll: stat: CHA, dc: 12)
-    goes well: You hand over the hat and ask what {eld.he} wants. "An answer before I buy winter feed here. Even a broken heart can save on hay." {birk.name} gives you both room to speak. You have a chance to settle your promises openly.
-      -> effects: people: [id: eld, bond: 8], next: word
-    goes wrong: You begin with an apology meant for the grower. {eld.name} jams the feathered hat down over {eld.his} ears. "I should have sent the horse." The rider turns away. You must discuss parting with {birk.name} without help from anyone else. The horse stamps on the road.
-      -> effects: people: [id: eld, bond: -5], flags: [birk_no_answer], next: free
-  * Look for the pack under the saddle   (roll: stat: PER, dc: 12)
-    goes well: A heavy roll hangs behind the saddle. {eld.name} sees you looking. "I have my own road. You could have asked about it." The horse trader is leaving for the coast at noon. {birk.name} has heard it too, and begins to put your things in a heap of their own.
-      -> effects: xp: 10, flags: [birk_no_answer], next: free
-    goes wrong: You miss a bright fold of cloth and ask if the rider has come to stay. {eld.name} throws the travel blanket at your feet. "I came to get my hat." The horse trader wants a straight answer about your future before riding on.
-      -> effects: people: [id: eld, bond: -4], next: word
-  * Gather everyone with a promise at stake
-    then: You send word along the road to every household where you have made a promise. {birk.name} waits at the orchard gate while {eld.name} lets the horse graze. By evening the people who wish to speak have come. You can give your answer before witnesses.
-      -> effects: moral: honor: 2, next: word
+[step wood] 
+Under the boards you find dates cut for winters long past. {hald.name} rubs a mark almost smooth. "I made this with someone who died before we could fill a bench. I still want every seat full."
+  * Give the silence time to change   (roll: stat: WIS, dc: 12, mark: 2, th: people)
+    goes well: You wait beside the old marks. At last {hald.name} takes your offered hand again. "I want a family with you. I want to keep these names too." You tell {hald.him} about every other household in your life. You both know who else belongs in the story.
+      -> effects: people: [id: hald, bond: 10], flags: [ho_good_a_longer_table_wood_1], next: pledge
+    goes wrong: You try to fill the quiet with a list of names for children. {hald.name} kicks a loose peg across the dirt. "I was still speaking about the dead." The saw goes back on the wall. You put the plan aside for the evening.
+      -> effects: people: [id: hald, bond: -5], flags: [ho_good_a_longer_table_wood_1], next: wait
+  * Fit the loose joints together   (roll: stat: DEX, dc: 12, mark: 1, th: home)
+    goes well: You fit a wedge into the loose end and the boards hold. {hald.name} raps hard on the wood and gives you a delighted look. You sit underneath a little longer and trade the names of the people you love. Neither of you expects an empty past.
+      -> effects: people: [id: hald, bond: 6], next: pledge
+    goes wrong: The wedge comes loose in your hand and an old carved date splits down the middle. {hald.name} snatches the wood back. "Give me a moment. Give me several." You climb out separately. The talk of a new household must wait until the hurt passes.
+      -> effects: people: [id: hald, bond: -3], next: wait
+  * Tell {hald.him} you need to slow down
+    then: {hald.name} sits up too fast and bangs the underside of the board. "There. Another good thought gone." You carry the spare boards out into the sun and speak of the other people in your life. You agree to put family plans aside for today.
+      -> effects: moral: honor: 1, next: wait
 
-[step word] 
-{birk.name} puts your hat back in your hands. "If the answer is me alone, settle every other promise first. I will wait for an honest ending. I will not spend another winter guessing."
-  * Choose {birk.him} and speak the old words for ending a bond   (roll: stat: HIS, dc: 12)
-    goes well: You speak to each partner before witnesses and settle every claim, including any marriage bond. Some leave angry and some wish you well. Only when the last farewell is over does {birk.name} ask again. You both choose a life with each other alone.
-      -> effects: flags: [birk_only; other_bonds_closed; the_whole_morning_done], people: [id: birk, bond: 15], drop: [ask_lovers; ask_betrothed; ask_married; ask_put_off; eld_lovers; vig_lovers; mild_lovers; ravn_lovers; lind_lovers; rim_invited]
-    goes wrong: You give your answer but use words that leave a claim on your household goods. A witness calls you back before the farewells end. {birk.name} goes home to wait for a clean settlement. You choose the grower but cannot begin your life together yet.
-      -> effects: flags: [birk_pending; the_whole_morning_done], renown: -3
-  * Choose the grower and carry the farewell gifts yourself   (roll: stat: STR, dc: 12)
-    goes well: You shoulder the heavy bundles and make every farewell in person. You settle old vows before witnesses and return with nothing owed in secret. {birk.name} asks if you still choose this. You say yes and kiss beneath the trees. The grower becomes your only lover.
-      -> effects: flags: [birk_only; other_bonds_closed; the_whole_morning_done], romance: birk, people: [id: birk, bond: 15], drop: [ask_lovers; ask_betrothed; ask_married; ask_put_off; eld_lovers; vig_lovers; mild_lovers; ravn_lovers; lind_lovers; rim_invited]
-    goes wrong: You cannot carry every chest over the ridge before the last boat goes. A partner leaves without hearing your farewell and a promise remains open. {birk.name} refuses to hurry the choice. You spend the spring alone while the last claim waits for a hearing.
-      -> effects: flags: [birk_pending; the_whole_morning_done], people: [id: eld, bond: -5]
-  * Choose your many loves and release {birk.him}
-    then: {birk.name} grips your hat until the brim folds in half. "I wanted you to say the other thing. I wanted it badly." {birk.He} returns the hat and shuts the orchard gate. You keep your other loves and the grower ends the affair on clear terms.
-      -> effects: flags: [birk_ended; the_whole_morning_done], moral: honor: 3, drop: [birk_lovers]
-  * Leave all courtship behind for a season
-    then: You tell every lover you need a spring without courtship and keep every duty to the households. {birk.name} says there is no promise of a welcome at summer's end. You put the hat on and go. You spend the season without a lover at your side.
-      -> effects: flags: [birk_pause; spring_alone; the_whole_morning_done]
+[step pledge] 
+You both name any promises you have already made. Everybody who needs to hear about your plans receives word. {hald.name} draws near. "I want many children with you. I want you tonight too. Say yes to either, both or neither."
+  * Say yes to a night together and to planning a family   (roll: stat: CON, dc: 12)
+    goes well: {hald.name} says yes again against your lips. The barn lamp goes dark. Before dawn you get up together and tend the goats while the farm sleeps. Over warm bread you set the terms for work and visits. You begin a love affair with a shared hope for children.
+      -> effects: romance: hald, intimacy: hald, flags: [hald_house; early_watch; a_longer_table_done; new_love_reported], people: [id: hald, bond: 15]
+    goes wrong: You both say yes and kiss until the light goes out. After a night of making love you sleep through the morning call. The goats eat a strip of drying linen. You agree to pay for it together. Your new household plan begins with a shared debt.
+      -> effects: romance: hald, intimacy: hald, flags: [hald_house; late_watch; a_longer_table_done; new_love_reported], renown: -2
+  * Say yes to a night together without making a family promise
+    then: "I want tonight, {hald.name}," you say. "I am not ready to promise a household." {hald.name} nods. "Then tonight is what we have agreed to." You make love and leave the question of a family open. In the morning {hald.he} lets you win the crust.
+      -> effects: flags: [hald_night; a_longer_table_done; new_love_reported], romance: hald, intimacy: hald, people: [id: hald, bond: 10]
+  * Accept the family plan and test the terms for hidden gaps   (roll: stat: PER, dc: 12)
+    goes well: You spot the empty place where a name should stand for each household that may need care. {hald.name} fills it with your names together. You leave the night for another time. You agree that every child will have a home and a share wherever you travel.
+      -> effects: flags: [hald_house; a_longer_table_done], people: [id: hald, bond: 12]
+    goes wrong: You overlook a cut that puts all the winter care on the goat farm. {hald.name} sees it when you read the terms aloud and shouts loud enough to wake the dogs. You put the plan aside. The work must be shared before either of you agrees.
+      -> effects: flags: [hald_wait; a_longer_table_done], people: [id: hald, bond: -3]
+  * Say yes to children someday and ask for a kiss now
+    then: {hald.name} answers yes and draws you in by the ends of your offered hands. The kiss goes on until a goat puts its head between your elbows. You pull apart laughing. You agree to court openly and plan for children without promising when.
+      -> effects: romance: hald, flags: [hald_house; a_longer_table_done], people: [id: hald, bond: 12]
+  * Decline both and leave as friends
+    then: {hald.name} runs a hand over the long table. "I am going to sulk until supper. Come back after that." You leave the saw where you found it and go out through the gate. You part as friends with no promise of love or children.
+      -> effects: flags: [hald_friend; a_longer_table_done], moral: honor: 2
 
-[step free] 
-The last flowers drift down onto the road. {birk.name} has stopped shouting. "I will miss you. I meant what I said. How do we give each other back a whole life of little things?"
-  * Sort the gifts by the marks of their makers   (roll: stat: HIS, dc: 12)
-    goes well: You recognise the old maker's cuts and return what came from each house. {birk.name} keeps a chipped cup you both reach for at once. "You may visit it on feast days." The affair ends and the orchard stays open to you as a friend.
-      -> effects: flags: [birk_ended; pear_friends; the_whole_morning_done], moral: honor: 2, drop: [birk_lovers]
-    goes wrong: You give away a spoon cut from the last branch of a dead tree. {birk.name} sees it leave in a neighbour's basket and turns away from you. The rest of the gifts go out in silence. You lose both the affair and your welcome in the orchard.
-      -> effects: flags: [birk_ended; lost_gift; the_whole_morning_done], people: [id: birk, bond: -6], drop: [birk_lovers]
-  * Pack the fragile bowls for the road   (roll: stat: DEX, dc: 12)
-    goes well: You wrap each bowl in a worn piece of wool. At the bottom of the pile {birk.name} has placed a little carving of your first shared meal. "Keep that. It was good." You part for good with a memory neither of you wants to spoil.
-      -> effects: flags: [birk_ended; pear_gifts; the_whole_morning_done], people: [id: birk, bond: 6], drop: [birk_lovers]
-    goes wrong: The bottom of the basket opens and a bowl breaks on the road. {birk.name} laughs suddenly and sits down among the pieces. "I hated that bowl. Your choice of gifts was awful." The last thing you share as lovers is a laugh over the wreckage.
-      -> effects: flags: [birk_ended; broken_bowl; the_whole_morning_done], renown: -1, drop: [birk_lovers]
-  * Leave every gift where it stands
-    then: You take only your hat. {birk.name} stays beside the door with a spoon in each hand. Behind you the gate clicks shut and the bar drops heavily into place. The grower keeps the gifts and asks you to stay away from the orchard.
-      -> effects: flags: [birk_ended; pear_closed; the_whole_morning_done], drop: [birk_lovers]
-  * Ask to give your answer before you divide the gifts   (req: flags: [birk_no_answer])
-    then: You set the gifts down. "I have not answered you yet," you say. {birk.name} looks at the spoons for a long time, and at last {birk.he} nods. "No," {birk.he} says. "I answered for you. Then answer me."
-      -> effects: drop: [birk_no_answer], next: word
-
-[step last] 
-{birk.name} takes down the finest hat. "There is something I have to give you before you answer." Inside the lining lies a key to the orchard house. A smaller key hangs beside it.
-  * Work out what the little key fits   (roll: stat: INT, dc: 12)
-    goes well: The narrow teeth match the lock on the seed chest. You name it and {birk.name} nods. "I was going to trust you with next year's crop. I still might." You know how much work and trust would come with a life together here.
-      -> effects: xp: 10, next: word
-    goes wrong: You ask whether the small key belongs to a chest of wedding silver. {birk.name} shakes the hat hard enough to make the keys jump. "Do you think I am buying you?" The offer of a home gives way to a talk about parting.
-      -> effects: people: [id: birk, bond: -4], flags: [birk_no_answer], next: free
-  * Keep the key ring from falling through the floor   (roll: stat: DEX, dc: 12)
-    goes well: The ring slips as {birk.name} turns the hat over. You catch it against your boot and return it to {birk.his} hand. "Good. I want you to look at it before you say anything." You can make your choice knowing the grower means to share a home.
-      -> effects: people: [id: birk, bond: 6], next: word
-    goes wrong: Both keys slide between the floorboards. {birk.name} stares into the crack. "I suppose the mice own the house now." A little laugh gets out and then stops. The talk turns to how you might part without losing everything you once gave each other.
-      -> effects: people: [id: birk, bond: -3], flags: [birk_no_answer], next: free
-  * Say you cannot accept a key
-    then: {birk.name} puts the keys back behind the lining and hangs the hat on its peg. You hear the iron touch the wood long after the hat stops moving. {birk.He} opens the door onto the orchard. You both know it is time to discuss a farewell.
-      -> effects: moral: honor: 1, drop: [birk_no_answer], next: free
-  * Leave the keys in the hat and talk about your vows
-    then: You leave the iron where it lies. "I want to hear the answer before I put a roof into the bargain," {birk.name} says. {birk.He} tucks the lining back into place and sits down. You can choose a lover without taking a house as part of the deal.
-      -> effects: moral: honor: 1, next: word
+[step wait] 
+Outside, {hald.name} sets a short board across a pair of barrels. "Perhaps we should try supper before we try a lifetime." A goat promptly climbs onto the board.
+  * Guard the supper through a long evening   (roll: stat: CON, dc: 12, mark: 1, th: people)
+    goes well: You keep the goats away with a switch of leaves while {hald.name} brings fresh bread. By moonrise you have heard the names of every animal on the farm and most of the neighbours. You agree to meet again for supper before making any promises.
+      -> effects: flags: [hald_slow; a_longer_table_done], people: [id: hald, bond: 10]
+    goes wrong: Your eyes turn towards the sunset for a little too long. A goat takes the loaf down the lane with half the farm in pursuit. {hald.name} comes back out of breath and cross. You leave hungry and the next supper is yours to provide.
+      -> effects: flags: [hald_goat; a_longer_table_done], renown: -1
+  * Suggest a meal with all the households   (roll: stat: CHA, dc: 12, mark: 2, th: people)
+    goes well: {hald.name} looks from the board to the barn and laughs. "I knew I had the right length after all." You agree that every household will speak for itself and anyone can stay away. The plan for a larger family goes before the people it would affect.
+      -> effects: flags: [hald_council; a_longer_table_done; ho_good_a_longer_table_wait_2], moral: honor: 2
+    goes wrong: You start naming guests before {hald.name} can answer. The board lands on the ground with a crack. "I offered you supper. I am done feeding a dream tonight." You help put the barrels away. The goat keeper asks you to leave the question alone until winter.
+      -> effects: flags: [hald_quiet; a_longer_table_done; ho_good_a_longer_table_wait_2], people: [id: hald, bond: -5]
+  * Share the bread and leave the future open
+    then: You divide the bread into pieces small enough to defend. {hald.name} steals the crust you saved for last and gives you half back with a grin. No family plans come up again before sunset. You keep a friend who understands why you want a long table.
+      -> effects: flags: [hald_friend; a_longer_table_done], people: [id: hald, bond: 6]
 
 === END OF FILE manylovers-5.txt

@@ -1,0 +1,124 @@
+WYRDSAGA: STORIES. Many lovers, file 7 of 8
+
+======================================================================
+SCENE the_whole_morning: The Whole Morning
+adult: True, where: [farm], season: [spring], time: [day], needs: flags: [pear_and_saddle_done], not_flags: [the_whole_morning_done], state: [lover], min_age: 18, start: blossom, ends: good: At harvest you meet {birk.name} at a stall piled high with pears. A rider is trying to bargain for the whole morning's picking. "How much for the afternoon as well?" the rider asks. The grower shuts the gate and slips the key into a pocket. "I have plans." On the far bank a boat waits with two fishing lines out., okay: The next time you put a hat on, you find a little seam of white thread where someone has mended the lining. At market you see {birk.name} wearing a hat with the very same repair. You both lift your hats. A gust sends them rolling together down the road and you have to run., bad: You take the last of the borrowed hats round to the neighbours. At every door someone tells you how long {birk.name} and {eld.name} stood at the gate. You find your own hat at the bottom of the pile. Someone has filled it with the white petals that fell while they waited. They have all turned brown. You shake them out into the ditch.
+People: id: birk, gender: match, age: 48, role: Pear grower. Speaks softly until the shouting starts.; id: eld, gender: match, age: 26, role: Horse trader. Makes outrageous offers with a straight face.; id: netmaker, gender: match, age: 44, role: Net maker and spouse. Speaks in careful promises.
+
+[step blossom] 
+A hat hangs from every branch along the orchard fence. You know some of them. One belongs to the horse trader {eld.name}. Another is yours. A very fine hat near the end belongs to a man who died before you came to this valley.
+"My old loves," says {birk.name}. "Some of yours too. I had to borrow a few hats from the neighbours."
+{birk.He} takes yours down and holds it against {birk.his} chest. The white flowers have started to fall.
+"I tried sharing you. I hate it. I want a lover who chooses only me. I am asking while I can still bear to hear either answer."
+  * Ask why the dead man's hat is here   (roll: stat: WIS, dc: 12, mark: 0)
+    goes well: {birk.name} strokes the worn brim. "He waited for me while I ran up and down this valley collecting hats. I thought he liked waiting." {birk.He} opens the little shed where the hats spend winter. You can hear what made your lover change course.
+      -> effects: people: [id: birk, bond: 8], next: past
+    goes wrong: You ask if the dead man was easier to love. {birk.name} flings your hat over the gate. "He was easier to find." A horse stops on the other side of the fence. Your private talk has reached the ears of a passing rider.
+      -> effects: people: [id: birk, bond: -4], next: road
+  * Take down the hats before the wind rises   (roll: stat: DEX, dc: 12, mark: 1, th: people)
+    goes well: You catch each hat by the brim and stack them along your arm. A rider slows outside the gate. {eld.name} recognises the feathers on top and dismounts. The horse trader can hear the choice directly if you wish to speak in company.
+      -> effects: xp: 10, next: road
+    goes wrong: A gust sends a borrowed hat into the stream. You leave silver for the owner and follow {birk.name} into the shed with the rest. The fine old hat sits alone on a peg above the door. You have a place to talk away from curious riders.
+      -> effects: silver: -2, next: past
+  * Ask about the morning you once promised   (req: flags: [winter_truth], mark: 1, th: word)
+    then: {birk.name} gives a short laugh. "You kept it. That was the trouble. I wanted the next morning too." {birk.He} carries the hats inside the little shed and sets yours on a stool. Your lover remembers the good parts of sharing and still wants a change.
+      -> effects: moral: honor: 1, next: past
+  * Name the vows you made to {netmaker.name}   (req: flags: [ask_married], mark: 2, th: word)
+    then: You say your spouse's name and repeat your promises aloud. {birk.name} stops you before the end. "Then go home and speak to {netmaker.him} first. I will take no oath over somebody else's head." You take the hats to the road to face the people involved.
+      -> effects: moral: honor: 2, flags: [ho_good_the_whole_morning_blossom_4], next: road
+
+[step past] 
+Inside the shed {birk.name} shows you a little heap of unsent gifts. "Every time you went away I made something to give you next time. Then I got angry and kept it." There are enough wooden spoons for a ship.
+  * Match the spoons to your absences   (roll: stat: INT, dc: 12, mark: 1, th: word)
+    goes well: You sort them by the wood that came down in each storm. Some short visits lie between long rows of ash and birch. You name the worst gap and {birk.name} nods. You both know what a promise to stay would have to change.
+      -> effects: xp: 15, next: last
+    goes wrong: You count a season twice and lose another entirely. {birk.name} gathers up the spoons. "You were gone so long even you forget it." The shed door bangs against the wall. Your lover takes the talk outside to discuss what each of you will keep.
+      -> effects: people: [id: birk, bond: -3], flags: [birk_no_answer], next: free
+  * Listen through the whole bitter list   (roll: stat: CON, dc: 12, mark: 2, th: people)
+    goes well: You sit through the missed births of lambs and the harvest carried in alone. At last {birk.name} shouts about a cold pie until the tears start. You stay through the quiet too. Your lover can hear your answer without another grievance waiting behind it.
+      -> effects: people: [id: birk, bond: 10], flags: [ho_good_the_whole_morning_past_2], next: last
+    goes wrong: You get up to stretch halfway through the account of a ruined crop. {birk.name} sweeps the spoons off the bench. "There you go again." {birk.He} goes out into the orchard. The talk has turned to how you will live apart if nothing changes.
+      -> effects: people: [id: birk, bond: -6], flags: [birk_no_answer; ho_good_the_whole_morning_past_2], next: free
+  * Admit you want to keep your other lovers   (mark: 0)
+    then: {birk.name} nods without a word. Then a whole handful of spoons hits the wall. "I made the good ones out of pear wood. I hope you noticed." You step outside to give {birk.him} room. Your lover understands you will keep the other relationships.
+      -> effects: moral: honor: 2, drop: [birk_no_answer], next: free
+
+[step road] 
+{eld.name} has come to collect the feathered hat. {birk.name} gives the horse trader the plain news. "I want every morning. I will leave if I cannot have that." {eld.name} looks at you. "Do I get a say in my own ending?"
+  * Give the trader an honest hearing   (roll: stat: CHA, dc: 12, mark: 2, th: people)
+    goes well: You hand over the hat and ask what {eld.he} wants. "An answer before I buy winter feed here. Even a broken heart can save on hay." {birk.name} gives you both room to speak. You have a chance to settle your promises openly.
+      -> effects: people: [id: eld, bond: 8], flags: [ho_good_the_whole_morning_road_1], next: word
+    goes wrong: You begin with an apology meant for the grower. {eld.name} jams the feathered hat down over {eld.his} ears. "I should have sent the horse." The rider turns away. You must discuss parting with {birk.name} without help from anyone else. The horse stamps on the road.
+      -> effects: people: [id: eld, bond: -5], flags: [birk_no_answer; ho_good_the_whole_morning_road_1], next: free
+  * Look for the pack under the saddle   (roll: stat: PER, dc: 12, mark: 0)
+    goes well: A heavy roll hangs behind the saddle. {eld.name} sees you looking. "I have my own road. You could have asked about it." The horse trader is leaving for the coast at noon. {birk.name} has heard it too, and begins to put your things in a heap of their own.
+      -> effects: xp: 10, flags: [birk_no_answer], next: free
+    goes wrong: You miss a bright fold of cloth and ask if the rider has come to stay. {eld.name} throws the travel blanket at your feet. "I came to get my hat." The horse trader wants a straight answer about your future before riding on.
+      -> effects: people: [id: eld, bond: -4], next: word
+  * Gather everyone with a promise at stake   (mark: 2, th: word)
+    then: You send word along the road to every household where you have made a promise. {birk.name} waits at the orchard gate while {eld.name} lets the horse graze. By evening the people who wish to speak have come. You can give your answer before witnesses.
+      -> effects: moral: honor: 2, flags: [ho_good_the_whole_morning_road_3], next: word
+  * Promise to fetch a witness and spend the day at the fair   (bad: 1, mark: -2, th: word)
+    then: You ask them to wait at the gate while you fetch someone to hear your answer. There is a fair over the hill. You spend the day there enjoying the music and the rare pleasure of nobody asking what you mean to do next.
+      At dusk {eld.name} rides past you on the road. "The grower waited until the last cart went by. I waited for you to come walking back with your witness." The trader keeps riding.
+      The next morning the grower sends word. "You need not wait for a witness. I am ending this."
+      -> effects: people: [id: birk, bond: -10; id: eld, bond: -8], drop: [birk_lovers; birk_no_answer], flags: [birk_ended; ho_bad_orchard_wait; the_whole_morning_done], log: You left both waiting while you went to the fair. The grower ended the courtship., qend: the_whole_morning_done
+
+[step word] 
+{birk.name} puts your hat back in your hands. "If the answer is me alone, settle every other promise first. I will wait for an honest ending. I will not spend another winter guessing."
+  * Choose {birk.him} and speak the old words for ending a bond   (roll: stat: HIS, dc: 12)
+    goes well: You speak to each partner before witnesses and settle every claim, including any marriage bond. Some leave angry and some wish you well. Only when the last farewell is over does {birk.name} ask again. You both choose a life with each other alone.
+      -> effects: flags: [birk_only; other_bonds_closed; the_whole_morning_done], people: [id: birk, bond: 15], drop: [ask_lovers; ask_betrothed; ask_married; ask_put_off; eld_lovers; vig_lovers; mild_lovers; ravn_lovers; lind_lovers; rim_invited]
+    goes wrong: You give your answer but use words that leave a claim on your household goods. A witness calls you back before the farewells end. {birk.name} goes home to wait for a clean settlement. You choose the grower but cannot begin your life together yet.
+      -> effects: flags: [birk_pending; the_whole_morning_done], renown: -3
+  * Choose the grower and carry the farewell gifts yourself   (roll: stat: STR, dc: 12)
+    goes well: You shoulder the heavy bundles and make every farewell in person. You settle old vows before witnesses and return with nothing owed in secret. {birk.name} asks if you still choose this. You say yes and kiss beneath the trees. The grower becomes your only lover.
+      -> effects: flags: [birk_only; other_bonds_closed; the_whole_morning_done], romance: birk, people: [id: birk, bond: 15], drop: [ask_lovers; ask_betrothed; ask_married; ask_put_off; eld_lovers; vig_lovers; mild_lovers; ravn_lovers; lind_lovers; rim_invited]
+    goes wrong: You cannot carry every chest over the ridge before the last boat goes. A partner leaves without hearing your farewell and a promise remains open. {birk.name} refuses to hurry the choice. You spend the spring alone while the last claim waits for a hearing.
+      -> effects: flags: [birk_pending; the_whole_morning_done], people: [id: eld, bond: -5]
+  * Choose your many loves and release {birk.him}
+    then: {birk.name} grips your hat until the brim folds in half. "I wanted you to say the other thing. I wanted it badly." {birk.He} returns the hat and shuts the orchard gate. You keep your other loves and the grower ends the affair on clear terms.
+      -> effects: flags: [birk_ended; the_whole_morning_done], moral: honor: 3, drop: [birk_lovers]
+  * Leave all courtship behind for a season
+    then: You tell every lover you need a spring without courtship and keep every duty to the households. {birk.name} says there is no promise of a welcome at summer's end. You put the hat on and go. You spend the season without a lover at your side.
+      -> effects: flags: [birk_pause; spring_alone; the_whole_morning_done]
+
+[step free] 
+The last flowers drift down onto the road. {birk.name} has stopped shouting. "I will miss you. I meant what I said. How do we give each other back a whole life of little things?"
+  * Sort the gifts by the marks of their makers   (roll: stat: HIS, dc: 12, mark: 0)
+    goes well: You recognise the old maker's cuts and return what came from each house. {birk.name} keeps a chipped cup you both reach for at once. "You may visit it on feast days." The affair ends and the orchard stays open to you as a friend.
+      -> effects: flags: [birk_ended; pear_friends; the_whole_morning_done], moral: honor: 2, drop: [birk_lovers]
+    goes wrong: You give away a spoon cut from the last branch of a dead tree. {birk.name} sees it leave in a neighbour's basket and turns away from you. The rest of the gifts go out in silence. You lose both the affair and your welcome in the orchard.
+      -> effects: flags: [birk_ended; lost_gift; the_whole_morning_done], people: [id: birk, bond: -6], drop: [birk_lovers]
+  * Pack the fragile bowls for the road   (roll: stat: DEX, dc: 12, mark: 0)
+    goes well: You wrap each bowl in a worn piece of wool. At the bottom of the pile {birk.name} has placed a little carving of your first shared meal. "Keep that. It was good." You part for good with a memory neither of you wants to spoil.
+      -> effects: flags: [birk_ended; pear_gifts; the_whole_morning_done], people: [id: birk, bond: 6], drop: [birk_lovers]
+    goes wrong: The bottom of the basket opens and a bowl breaks on the road. {birk.name} laughs suddenly and sits down among the pieces. "I hated that bowl. Your choice of gifts was awful." The last thing you share as lovers is a laugh over the wreckage.
+      -> effects: flags: [birk_ended; broken_bowl; the_whole_morning_done], renown: -1, drop: [birk_lovers]
+  * Leave every gift where it stands   (mark: 0)
+    then: You take only your hat. {birk.name} stays beside the door with a spoon in each hand. Behind you the gate clicks shut and the bar drops heavily into place. The grower keeps the gifts and asks you to stay away from the orchard.
+      -> effects: flags: [birk_ended; pear_closed; the_whole_morning_done], drop: [birk_lovers]
+  * Ask to give your answer before you divide the gifts   (req: flags: [birk_no_answer], mark: 1, th: word)
+    then: You set the gifts down. "I have not answered you yet," you say. {birk.name} looks at the spoons for a long time, and at last {birk.he} nods. "No," {birk.he} says. "I answered for you. Then answer me."
+      -> effects: drop: [birk_no_answer], next: word
+
+[step last] 
+{birk.name} takes down the finest hat. "There is something I have to give you before you answer." Inside the lining lies a key to the orchard house. A smaller key hangs beside it.
+  * Work out what the little key fits   (roll: stat: INT, dc: 12, mark: 0)
+    goes well: The narrow teeth match the lock on the seed chest. You name it and {birk.name} nods. "I was going to trust you with next year's crop. I still might." You know how much work and trust would come with a life together here.
+      -> effects: xp: 10, next: word
+    goes wrong: You ask whether the small key belongs to a chest of wedding silver. {birk.name} shakes the hat hard enough to make the keys jump. "Do you think I am buying you?" The offer of a home gives way to a talk about parting.
+      -> effects: people: [id: birk, bond: -4], flags: [birk_no_answer], next: free
+  * Keep the key ring from falling through the floor   (roll: stat: DEX, dc: 12, mark: 1, th: people)
+    goes well: The ring slips as {birk.name} turns the hat over. You catch it against your boot and return it to {birk.his} hand. "Good. I want you to look at it before you say anything." You can make your choice knowing the grower means to share a home.
+      -> effects: people: [id: birk, bond: 6], next: word
+    goes wrong: Both keys slide between the floorboards. {birk.name} stares into the crack. "I suppose the mice own the house now." A little laugh gets out and then stops. The talk turns to how you might part without losing everything you once gave each other.
+      -> effects: people: [id: birk, bond: -3], flags: [birk_no_answer], next: free
+  * Say you cannot accept a key
+    then: {birk.name} puts the keys back behind the lining and hangs the hat on its peg. You hear the iron touch the wood long after the hat stops moving. {birk.He} opens the door onto the orchard. You both know it is time to discuss a farewell.
+      -> effects: moral: honor: 1, drop: [birk_no_answer], next: free
+  * Leave the keys in the hat and talk about your vows   (mark: 1, th: word)
+    then: You leave the iron where it lies. "I want to hear the answer before I put a roof into the bargain," {birk.name} says. {birk.He} tucks the lining back into place and sits down. You can choose a lover without taking a house as part of the deal.
+      -> effects: moral: honor: 1, next: word
+
+=== END OF FILE manylovers-7.txt

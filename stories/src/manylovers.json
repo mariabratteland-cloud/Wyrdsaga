@@ -84,7 +84,9 @@
          "renown": -2
         },
         "next": "yard"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Watch what {birk.name} does with the thread",
@@ -112,7 +114,9 @@
          ]
         },
         "next": "table"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Set the pear between their plates",
@@ -131,7 +135,8 @@
         },
         "next": "table"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask the drummer for the fastest tune in the hall",
@@ -149,7 +154,8 @@
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -167,17 +173,25 @@
        "win": {
         "text": "You mark the days when the horses need moving and the old trees need cutting back. The marks barely touch. {eld.name} draws a little horse in the gap. You can do both jobs if the snow holds off until the herd moves.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_pear_and_saddle_table_1"
+         ]
         },
         "next": "deal"
        },
        "lose": {
         "text": "You count the same stretch of dark days twice. A singer behind you puts the mistake to music before you can rub it out. The nearest bench supplies a drum with a pair of spoons. Your winter has become the evening entertainment.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_pear_and_saddle_table_1"
+         ]
         },
         "next": "song"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Catch the falling bowl",
@@ -205,7 +219,9 @@
          "renown": -2
         },
         "next": "song"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Claim each invitation was only for work",
@@ -217,11 +233,17 @@
         "effects": {
          "moral": {
           "honor": -2
-         }
+         },
+         "flags": [
+          "ho_bad_pear_and_saddle_table_3"
+         ]
         },
         "next": "song"
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "word",
+       "bad": 1
       }
      ]
     },
@@ -259,7 +281,9 @@
          ]
         },
         "next": "deal"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Hold the gate against a loose horse",
@@ -274,7 +298,10 @@
         "effects": {
          "moral": {
           "courage": 2
-         }
+         },
+         "flags": [
+          "ho_good_pear_and_saddle_yard_2"
+         ]
         },
         "next": "trees"
        },
@@ -286,10 +313,15 @@
            "id": "birk",
            "bond": -6
           }
+         ],
+         "flags": [
+          "ho_good_pear_and_saddle_yard_2"
          ]
         },
         "next": "deal"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Admit you wanted the kiss more than the work",
@@ -305,7 +337,9 @@
         },
         "next": "trees"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -325,7 +359,8 @@
         "effects": {
          "flags": [
           "winter_team",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_deal_1"
          ],
          "people": [
           {
@@ -345,7 +380,8 @@
         "effects": {
          "flags": [
           "winter_short",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_deal_1"
          ],
          "people": [
           {
@@ -355,7 +391,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask what each of them wants beyond work",
@@ -370,7 +408,8 @@
         "effects": {
          "flags": [
           "winter_truth",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_deal_2"
          ],
          "people": [
           {
@@ -390,7 +429,8 @@
         "effects": {
          "flags": [
           "winter_sore",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_deal_2"
          ],
          "people": [
           {
@@ -400,7 +440,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Refuse to promise any more work",
@@ -438,7 +480,8 @@
         "effects": {
          "flags": [
           "pear_song",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_song_1"
          ],
          "renown": 4
         },
@@ -449,12 +492,15 @@
         "effects": {
          "flags": [
           "pear_names",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_song_1"
          ],
          "renown": -4
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Pick out the singer's borrowed verse",
@@ -490,7 +536,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Pay him to sing the names of your virtues",
@@ -508,7 +556,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -535,7 +584,8 @@
          ],
          "flags": [
           "pear_row",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_trees_1"
          ]
         },
         "next": null
@@ -551,11 +601,14 @@
          ],
          "flags": [
           "frost_row",
-          "pear_and_saddle_done"
+          "pear_and_saddle_done",
+          "ho_good_pear_and_saddle_trees_1"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Notice which trees still bear good fruit",
@@ -596,7 +649,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Say you cannot promise a whole winter",
@@ -624,7 +679,12 @@
      ]
     }
    },
-   "start": "pear"
+   "start": "pear",
+   "ends": {
+    "good": "At the first thaw {eld.name} brings a mare to help drag the winter cuttings uphill. {birk.name} has saved a sack of small pears for the work. You ask how many the trader wants. \"Two for me and the rest for my partner.\" The mare puts her head into the sack. \"We disagree on the first part.\"",
+    "okay": "The horse trader and the grower have worked out a winter bargain of their own. You get the task of carrying messages between them. Halfway up the hill you hear two voices behind a hedge. They have been walking together for most of the way. \"We wanted to see how far you got,\" says {birk.name}.",
+    "bad": "Your words about work reach the harbour before the first hard frost. When {birk.name} comes to hire help, a man asks what else a morning in the orchard buys. The grower leaves the silver on the bench and walks out. You follow with the purse. \"Keep it,\" says {birk.name}. \"You can pay him to stop saying it.\""
+   }
   },
   {
    "id": "a_fair_question",
@@ -711,7 +771,9 @@
          ]
         },
         "next": "work"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Roll the great sail off the bench",
@@ -734,7 +796,8 @@
          "renown": -1
         },
         "next": "truth"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Tell {frek.him} about your marriage to {netmaker.name}",
@@ -750,11 +813,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_a_fair_question_sail_3"
+         ]
         },
         "next": "truth"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Say no and offer to help finish the sail",
@@ -799,7 +867,9 @@
          ]
         },
         "next": "crew"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Free the tangled cord from your clothes",
@@ -827,7 +897,8 @@
          "renown": -2
         },
         "next": "crew"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Say you would rather keep the teasing on the bench",
@@ -859,17 +930,25 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_a_fair_question_truth_1"
+         ]
         },
         "next": "loft"
        },
        "lose": {
         "text": "You both say yes, then disagree loudly about which of you should speak first in the morning. A voice outside suggests taking turns. {frek.name} shuts the shutter and leads you upstairs. Someone on the quay has heard enough to start a rumour.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_a_fair_question_truth_1"
+         ]
         },
         "next": "loft"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Work out whose boat carries news fastest",
@@ -892,7 +971,9 @@
          "renown": -2
         },
         "next": "loft"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Say no to the night and stay for the work",
@@ -1033,7 +1114,8 @@
         "effects": {
          "flags": [
           "frek_crew",
-          "a_fair_question_done"
+          "a_fair_question_done",
+          "ho_good_a_fair_question_crew_1"
          ],
          "people": [
           {
@@ -1049,12 +1131,15 @@
         "effects": {
          "flags": [
           "frek_sleep",
-          "a_fair_question_done"
+          "a_fair_question_done",
+          "ho_good_a_fair_question_crew_1"
          ],
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Find the old sign of a wrong seam",
@@ -1069,7 +1154,8 @@
         "effects": {
          "flags": [
           "frek_bread",
-          "a_fair_question_done"
+          "a_fair_question_done",
+          "ho_good_a_fair_question_crew_2"
          ],
          "xp": 15
         },
@@ -1081,11 +1167,14 @@
          "silver": -3,
          "flags": [
           "frek_fine",
-          "a_fair_question_done"
+          "a_fair_question_done",
+          "ho_good_a_fair_question_crew_2"
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Hide a crust in the fold as the mistake",
@@ -1108,7 +1197,29 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
+      },
+      {
+       "t": "Claim you found the loose stitch a sailor showed you",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "A sailor at the far end of the bench puts a finger through a loose stitch and whispers for you to pass the word along. The bread smells wonderful. You call out that you found the gap yourself.\n\n\"Where?\" asks {frek.name}. You point. \"Who showed you?\" You shake your head and take the basket. The sailor draws the loose thread out a little farther and ties it round one finger.",
+        "effects": {
+         "gear_add": [
+          "Basket of fresh bread"
+         ],
+         "flags": [
+          "ho_bad_bread_credit",
+          "a_fair_question_done"
+         ],
+         "log": "You took the bread and the credit for another worker's find.",
+         "qend": "a_fair_question_done"
+        }
+       }
       }
      ]
     },
@@ -1126,17 +1237,25 @@
        "win": {
         "text": "You find the same thread wound round a little peg in the seam box. {frek.name} digs deeper and brings out a piece of red cloth with a price mark still on it. The rival crew bought the border from the owner of this very shed.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_a_fair_question_race_1"
+         ]
         },
         "next": "crew"
        },
        "lose": {
         "text": "You hold up a scrap of wool that turns out to come from a red sock. A sailor in the rival crew asks for the rest of the pair. You lose the argument over the thread but the sailor offers another way to settle it.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_a_fair_question_race_1"
+         ]
         },
         "next": "seam"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Raise your sail so the whole quay can see",
@@ -1164,7 +1283,9 @@
          ]
         },
         "next": "crew"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask if the edge matters more than the voyage",
@@ -1183,7 +1304,9 @@
         },
         "next": "crew"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     },
@@ -1211,7 +1334,8 @@
          "renown": -2
         },
         "next": "crew"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask the sailor how his crew got the red border",
@@ -1224,7 +1348,10 @@
        "win": {
         "text": "He keeps looking at the shed while he answers. The owner of the shed sold them the border, he says at last, and paid him to keep quiet about it. He shows you the silver and agrees to speak after the voyage. You return to the crew with a witness to the sale.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_a_fair_question_seam_2"
+         ]
         },
         "next": "crew"
        },
@@ -1236,10 +1363,15 @@
            "id": "frek",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_a_fair_question_seam_2"
          ]
         },
         "next": "crew"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Let him keep the strip and demand a public thanks",
@@ -1258,12 +1390,19 @@
         },
         "next": "crew"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "sail"
+   "start": "sail",
+   "ends": {
+    "good": "The next long sail laid out on the quay has a row of little marks along the foot. {frek.name} makes the captain name the person who sewed each stretch before the crew may take it aboard. You ask what happens if the captain forgets one. \"Can you swim?\" the sail cutter asks him. He starts again from the top.",
+    "okay": "The crew gets away at last, though one corner of the sail keeps flapping. All the way down the shore you can hear it slap. On the return voyage the captain asks {frek.name} to leave it alone. \"Why?\" asks the sail cutter. Three sailors demonstrate how they use it to keep time at the oars.",
+    "bad": "By the time the crew comes home, the sailor who found the gap has left for another ship. The others want payment before they will tell the sail cutter where a seam is weak. You find {frek.name} working alone on the quay, feeling every stitch in a wet sail. \"How much bread did you get?\""
+   }
   },
   {
    "id": "the_dry_bowl",
@@ -1337,7 +1476,8 @@
          "renown": -1
         },
         "next": "sister"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask Tinna why she turned your daughter away",
@@ -1370,7 +1510,9 @@
          ]
         },
         "next": "hearth"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Invite Yrsael in and leave the money outside",
@@ -1385,11 +1527,16 @@
            "id": "yrsael",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_door_3"
          ]
         },
         "next": "hearth"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Tell Tinna what a name meant to Eydis",
@@ -1405,11 +1552,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_dry_bowl_door_4"
+         ]
         },
         "next": "sister"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -1442,7 +1594,9 @@
          ]
         },
         "next": "names"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Stay outside through Tinna's full account",
@@ -1475,7 +1629,9 @@
          ]
         },
         "next": "harbour"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Admit you knew and chose the voyage",
@@ -1487,11 +1643,16 @@
         "effects": {
          "moral": {
           "honor": 3
-         }
+         },
+         "flags": [
+          "ho_good_the_dry_bowl_sister_3"
+         ]
         },
         "next": "harbour"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -1529,7 +1690,8 @@
          ]
         },
         "next": "harbour"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Give her the hard answer without excuses",
@@ -1547,6 +1709,9 @@
            "id": "yrsael",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_hearth_2"
          ]
         },
         "next": "harbour"
@@ -1559,10 +1724,15 @@
            "id": "yrsael",
            "bond": -4
           }
+         ],
+         "flags": [
+          "ho_good_the_dry_bowl_hearth_2"
          ]
         },
         "next": "names"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Pour fresh water into the bowl",
@@ -1578,7 +1748,8 @@
         },
         "next": "names"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -1624,7 +1795,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Put your choice into the family account",
@@ -1640,7 +1813,8 @@
          "flags": [
           "yrsael_truth",
           "public_kin",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_harbour_2"
          ],
          "moral": {
           "honor": 3
@@ -1653,12 +1827,15 @@
         "effects": {
          "flags": [
           "yrsael_public",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_harbour_2"
          ],
          "renown": -3
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Tell her you cannot give back those years",
@@ -1678,7 +1855,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -1698,7 +1877,8 @@
         "effects": {
          "flags": [
           "yrsael_claim",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_names_1"
          ],
          "people": [
           {
@@ -1714,7 +1894,8 @@
         "effects": {
          "flags": [
           "yrsael_mark",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_names_1"
          ],
          "people": [
           {
@@ -1724,7 +1905,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Call the household together and speak plainly",
@@ -1739,7 +1922,8 @@
         "effects": {
          "flags": [
           "yrsael_claim",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_names_2"
          ],
          "people": [
           {
@@ -1755,12 +1939,15 @@
         "effects": {
          "flags": [
           "yrsael_public",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_good_the_dry_bowl_names_2"
          ],
          "renown": -3
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Admit the truth to her but refuse a public claim",
@@ -1772,7 +1959,8 @@
         "effects": {
          "flags": [
           "yrsael_denied",
-          "the_dry_bowl_done"
+          "the_dry_bowl_done",
+          "ho_bad_the_dry_bowl_names_3"
          ],
          "moral": {
           "honor": -4
@@ -1780,12 +1968,20 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people",
+       "bad": 1
       }
      ]
     }
    },
-   "start": "door"
+   "start": "door",
+   "ends": {
+    "good": "Yrsael comes back with a question about the tide on the day she was named. You go down to the harbour together. Half the morning goes by while she asks where the boat lay and who stood on the pier. At last she points across the water. \"Will you show me where you went?\" She takes the first oar.",
+    "okay": "Tinna has put the names of the people who stood for Yrsael into a song. Your daughter visits often enough to correct a name here and there. You come in one day to hear them arguing over the last line. \"It needs another word,\" Tinna says. Yrsael moves a stool towards you. \"Let us hear what you have.\"",
+    "bad": "At the assembly Yrsael calls the neighbour who held her on naming day. The old hands shake until your daughter takes them in her own. Then the neighbour speaks clearly, giving your place on the pier and the name of the ship. When you rise to answer, Yrsael asks the crowd to leave a path for her to get out."
+   }
   },
   {
    "id": "the_red_shields",
@@ -1866,7 +2062,8 @@
          "renown": -2
         },
         "next": "flock"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Turn the flock away from the cook",
@@ -1881,7 +2078,10 @@
         "effects": {
          "moral": {
           "courage": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_red_shields_wall_2"
+         ]
         },
         "next": "flock"
        },
@@ -1890,11 +2090,14 @@
         "effects": {
          "renown": -2,
          "flags": [
-          "vig_told"
+          "vig_told",
+          "ho_good_the_red_shields_wall_2"
          ]
         },
         "next": "paint"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Demand to hear what {vig.name} actually promised",
@@ -1913,7 +2116,9 @@
         },
         "next": "paint"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -1946,7 +2151,9 @@
          ]
         },
         "next": "kin"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask if {vig.he} meant to marry you",
@@ -1979,7 +2186,9 @@
          ]
         },
         "next": "debt"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Carry the board outside for all to see",
@@ -1991,11 +2200,34 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_red_shields_paint_3"
+         ]
         },
         "next": "kin"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Say a famous painter made the wedding picture and take a deposit",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "One of the islanders likes the wedding picture. He says he would pay twice as much if it were by the painter who did the great hall on his island. You tell him it is an early piece by that very hand. He gives you five pieces of silver to hold it for him.\n\n{vig.name} waits until he is out of earshot. \"I had better find out what colour the sea is on that island.\"",
+        "effects": {
+         "silver": 5,
+         "flags": [
+          "ho_bad_painted_pair"
+         ],
+         "log": "You took an advance by claiming a famous painter had made the wedding picture."
+        },
+        "next": "debt"
+       }
       }
      ]
     },
@@ -2023,7 +2255,9 @@
          "renown": -2
         },
         "next": "kin"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Lift the gate latch from the far side",
@@ -2048,7 +2282,8 @@
          "silver": -2
         },
         "next": "debt"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Offer to buy only what is already cooked",
@@ -2062,7 +2297,9 @@
         },
         "next": "debt"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     },
@@ -2109,7 +2346,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Sit through the full family account",
@@ -2142,7 +2380,9 @@
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "End the affair over the lie",
@@ -2192,7 +2432,8 @@
         "effects": {
          "flags": [
           "vig_trade",
-          "the_red_shields_done"
+          "the_red_shields_done",
+          "ho_good_the_red_shields_debt_1"
          ],
          "people": [
           {
@@ -2208,12 +2449,15 @@
         "effects": {
          "flags": [
           "vig_lien",
-          "the_red_shields_done"
+          "the_red_shields_done",
+          "ho_good_the_red_shields_debt_1"
          ],
          "silver": -5
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Get the cook to name a fair price",
@@ -2244,7 +2488,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Leave the debt to the painter",
@@ -2267,12 +2513,18 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     }
    },
-   "start": "wall"
+   "start": "wall",
+   "ends": {
+    "good": "A boat from the islands brings three buyers to the workshop. All three want a shield showing Arnfinn in full cry. You ask {vig.name} which red will do for his face. The painter holds a brush beside Arnfinn's ear. \"How much?\" Arnfinn shouts. \"There,\" says the painter, reaching for the darker pot. \"That is the colour.\"",
+    "okay": "Arnfinn has taken to asking for a little picture of whatever he has paid for. You see a row of painted jars above the workshop door, each with a price below it. A sheep has been added at the end. \"That one is mine,\" says {vig.name}. \"I am still trying to get him to tell me what it cost.\"",
+    "bad": "The islander returns with the painter who did the great hall. You watch the stranger turn the board over and find the mark on the back. \"Who taught you to make that red?\" the painter asks. {vig.name} starts to answer. The islander holds out a hand. \"I want my silver back. Then we can talk about the price of two crossings.\""
+   }
   },
   {
    "id": "two_smoke_holes",
@@ -2372,7 +2624,8 @@
          ]
         },
         "next": "farm"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask {jor.name} what the other families expect",
@@ -2405,7 +2658,9 @@
          ]
         },
         "next": "yard"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Eydun for a tour of both homes",
@@ -2417,11 +2672,16 @@
         "effects": {
          "moral": {
           "mercy": 1
-         }
+         },
+         "flags": [
+          "ho_good_two_smoke_holes_boots_3"
+         ]
         },
         "next": "farm"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Offer the high road past Hallveig's sisters",
@@ -2439,7 +2699,9 @@
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     },
@@ -2474,7 +2736,9 @@
          ]
         },
         "next": "hearth"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Check the sleeping space under the roof",
@@ -2487,17 +2751,25 @@
        "win": {
         "text": "Beyond the hanging sail you find a dry bed and a shelf low enough for a girl to reach. Eydun's name is already cut into it. Salka admits she hoped for this long before today. The boat builder has made a place for your daughter.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_two_smoke_holes_yard_2"
+         ]
         },
         "next": "boat"
        },
        "lose": {
         "text": "You mistake a stack of folded sails for bedding and ask where a child can sleep in such damp. Salka flings back a curtain to show a clean bed. She sends for Brandulv. Both possible foster families will hear your doubts together.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_two_smoke_holes_yard_2"
+         ]
         },
         "next": "hearth"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Refuse a place tied to a full day's labour",
@@ -2513,7 +2785,9 @@
         },
         "next": "hearth"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -2546,7 +2820,9 @@
          ]
         },
         "next": "boat"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Stay through the evening round of chores",
@@ -2564,6 +2840,9 @@
            "id": "brandulv",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_two_smoke_holes_farm_2"
          ]
         },
         "next": "hearth"
@@ -2576,10 +2855,15 @@
            "id": "jor",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_two_smoke_holes_farm_2"
          ]
         },
         "next": "boat"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Take Eydun to ask about learning a trade",
@@ -2593,7 +2877,28 @@
         },
         "next": "boat"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Promise Brandulv grain from a barn you know is empty",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "Brandulv wants grain in autumn. You know there is nothing in the old barn, but saying yes will get everyone under cover before the rain starts. You tell him you have a full sack there with his name on it.\n\nBrandulv offers Eydun a bed for a few days. Your daughter has been listening from the gate. \"Show me,\" she says. You say it is too late to go today. She puts her boots on the chest beside {jor.name}. \"Then wake me first.\"",
+        "effects": {
+         "flags": [
+          "eydun_near",
+          "ho_bad_foster_grain",
+          "two_smoke_holes_done"
+         ],
+         "log": "You secured a short stay at the farm by promising grain you did not have.",
+         "qend": "two_smoke_holes_done"
+        }
+       }
       }
      ]
     },
@@ -2613,7 +2918,8 @@
         "effects": {
          "flags": [
           "eydun_ship",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_boat_1"
          ],
          "people": [
           {
@@ -2633,7 +2939,8 @@
         "effects": {
          "flags": [
           "eydun_visits",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_boat_1"
          ],
          "people": [
           {
@@ -2658,7 +2965,8 @@
         "effects": {
          "flags": [
           "eydun_ship",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_boat_2"
          ],
          "people": [
           {
@@ -2678,7 +2986,8 @@
         "effects": {
          "flags": [
           "eydun_short",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_boat_2"
          ],
          "people": [
           {
@@ -2700,7 +3009,8 @@
         "effects": {
          "flags": [
           "eydun_home",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_boat_3"
          ],
          "moral": {
           "loyalty": 3
@@ -2758,7 +3068,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Build a smaller table for her boat work",
@@ -2773,7 +3085,8 @@
         "effects": {
          "flags": [
           "eydun_farm",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_hearth_2"
          ],
          "people": [
           {
@@ -2793,12 +3106,15 @@
         "effects": {
          "flags": [
           "eydun_split",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_hearth_2"
          ],
          "silver": -4
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Let Eydun say no to both houses",
@@ -2810,7 +3126,8 @@
         "effects": {
          "flags": [
           "eydun_home",
-          "two_smoke_holes_done"
+          "two_smoke_holes_done",
+          "ho_good_two_smoke_holes_hearth_3"
          ],
          "moral": {
           "mercy": 3
@@ -2818,12 +3135,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "boots"
+   "start": "boots",
+   "ends": {
+    "good": "Eydun has built a little boat wide enough to hold two handfuls of stones. She sends it across the shallows with a twist of wool for a sail. You reach to catch it. \"Leave it. This is the hard part.\" From the other bank {jor.name} pulls a thin line. The boat comes about and sails straight back into her hands.",
+    "okay": "You meet Eydun halfway between the farm and the boat yard with a bundle of wood under one arm. She wants you to carry it. \"Where to?\" you ask. She considers both tracks. \"Stand there until I decide.\" By the time she comes back from talking to Salka, you have a piglet asleep on one foot.",
+    "bad": "Brandulv opens the barn himself. Eydun goes in after him and searches every corner for the sack you promised. By evening {jor.name} has found work to pay for the missing grain. It will take most of the time set aside for the roof. You offer to carry the little chest. Eydun sits down on it. \"Tell me what else is missing.\""
+   }
   },
   {
    "id": "the_same_song_twice",
@@ -2897,17 +3221,25 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_same_song_twice_clay_1"
+         ]
         },
         "next": "pots"
        },
        "lose": {
         "text": "You sing the opening line and a passing drover whistles the rest before you get to the love words. {mild.name} puts a fist through a soft pot. {ravn.name} calls for witnesses. The traders gather to hear what else you borrowed from the pig yard.",
         "effects": {
-         "renown": -1
+         "renown": -1,
+         "flags": [
+          "ho_good_the_same_song_twice_clay_1"
+         ]
         },
         "next": "law"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Shape a better target for their throws",
@@ -2930,7 +3262,8 @@
          "renown": -2
         },
         "next": "law"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask them to tell you what they have found",
@@ -2946,7 +3279,9 @@
         },
         "next": "law"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -2979,7 +3314,8 @@
          ]
         },
         "next": "verse"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Tread clay until the last hard lump is gone",
@@ -3001,6 +3337,9 @@
            "id": "ravn",
            "bond": 6
           }
+         ],
+         "flags": [
+          "ho_good_the_same_song_twice_pots_2"
          ]
         },
         "next": "allies"
@@ -3008,10 +3347,15 @@
        "lose": {
         "text": "You step out of the clay too soon. A hard lump tears a strip out of a bowl and {mild.name} hurls it back into the pit. {ravn.name} suggests a task better suited to your mouth. They want a new verse before they let you near the work again.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_the_same_song_twice_pots_2"
+         ]
         },
         "next": "verse"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Ask whether either of them wants you to go",
@@ -3027,7 +3371,9 @@
         },
         "next": "verse"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -3055,7 +3401,8 @@
          "renown": -2
         },
         "next": "allies"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Count the claims against the days you were in town",
@@ -3078,7 +3425,9 @@
          "renown": -3
         },
         "next": "verse"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Admit you enjoyed letting them think they were alone",
@@ -3090,11 +3439,33 @@
         "effects": {
          "moral": {
           "honor": -2
-         }
+         },
+         "flags": [
+          "ho_good_the_same_song_twice_law_3"
+         ]
         },
         "next": "allies"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Blame the potter for selling you the same verse twice",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You see a way to get the laughter on your side. You tell the market that you paid {mild.name} for two different songs and were given the same one twice. Even the onion seller laughs.\n\n\"You paid me?\" The potter can hardly get the words out. \"You paid me?\"\n\n\"How much?\" asks {ravn.name}. You name the price of a good bowl. The old law speaker takes you both behind the stall before the crowd can ask for more.",
+        "effects": {
+         "flags": [
+          "ho_bad_clay_blame"
+         ],
+         "log": "You blamed the potter for the repeated verses and invented a price for them."
+        },
+        "next": "allies"
+       }
       }
      ]
     },
@@ -3114,7 +3485,8 @@
         "effects": {
          "flags": [
           "clay_friends",
-          "the_same_song_twice_done"
+          "the_same_song_twice_done",
+          "ho_good_the_same_song_twice_allies_1"
          ],
          "people": [
           {
@@ -3134,7 +3506,8 @@
         "effects": {
          "flags": [
           "clay_against",
-          "the_same_song_twice_done"
+          "the_same_song_twice_done",
+          "ho_good_the_same_song_twice_allies_1"
          ],
          "people": [
           {
@@ -3148,7 +3521,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Help lift their new stall into place",
@@ -3179,7 +3554,9 @@
          "silver": -6
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Say you want no part of their bargain",
@@ -3220,7 +3597,8 @@
         "effects": {
          "flags": [
           "clay_friends",
-          "the_same_song_twice_done"
+          "the_same_song_twice_done",
+          "ho_good_the_same_song_twice_verse_1"
          ],
          "renown": 4
         },
@@ -3231,12 +3609,15 @@
         "effects": {
          "flags": [
           "clay_against",
-          "the_same_song_twice_done"
+          "the_same_song_twice_done",
+          "ho_good_the_same_song_twice_verse_1"
          ],
          "renown": -4
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Keep the high note longer than the onion seller",
@@ -3276,7 +3657,8 @@
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Give them the tune and keep no claim on it",
@@ -3296,12 +3678,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "clay"
+   "start": "clay",
+   "ends": {
+    "good": "At the spring market you find the potter shaping a row of singing mouths around a jug. {ravn.name} pours water into a finished one and asks you to tip it. Each mouth gives a different whistle as the water runs out. \"Who made the tune?\" asks the old law speaker. {mild.name} points to the puddle at your feet.",
+    "okay": "The two have taken a stall near the gate. You stop to admire a bowl with a little line of writing round the rim. \"Read it aloud,\" says {mild.name}. You get as far as the word for pig before the onion seller starts singing. \"Does that happen every time?\" you ask. The old law speaker turns the bowl upside down. \"Every time.\"",
+    "bad": "A singer comes to the stall demanding payment for a tune the potter has never sold. Two more turn up before noon. You hear {mild.name} asking them to name one person who paid for a song here. \"Just one. One.\" All three point at you. The potter lets a whole tray of cups slide into the clay pit."
+   }
   },
   {
    "id": "a_longer_table",
@@ -3370,7 +3759,10 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_a_longer_table_table_1"
+         ]
         },
         "next": "kin"
        },
@@ -3382,10 +3774,15 @@
            "id": "hald",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_a_longer_table_table_1"
          ]
         },
         "next": "wood"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Slide the long table clear of the wall",
@@ -3408,7 +3805,8 @@
          "renown": -1
         },
         "next": "kin"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Put the promise you made to {netmaker.name} on the table",
@@ -3424,11 +3822,16 @@
         "effects": {
          "moral": {
           "honor": 3
-         }
+         },
+         "flags": [
+          "ho_good_a_longer_table_table_3"
+         ]
         },
         "next": "kin"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Ask to see where a family could live",
@@ -3447,7 +3850,9 @@
         },
         "next": "wood"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       }
      ]
     },
@@ -3465,17 +3870,25 @@
        "win": {
         "text": "You describe how your kin take a child on a knee and give water with the name. You name the people willing to speak if you never come home. {hald.name} sets a bright cup beside yours. The child you hope for will have witnesses in both families.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_a_longer_table_kin_1"
+         ]
         },
         "next": "pledge"
        },
        "lose": {
         "text": "You give the words used to welcome a visiting crew. {hald.name} takes the cup away. \"Will the child need an oar to get breakfast?\" The joke wears thin in a hurry. You agree to wait until your kin can speak for themselves.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_a_longer_table_kin_1"
+         ]
         },
         "next": "wait"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Divide the winter stores fairly",
@@ -3488,7 +3901,10 @@
        "win": {
         "text": "You mark a full winter share for every household before setting aside anything for a new one. The grain lasts if both farms keep a field for barley. {hald.name} turns a cup upright. You have a way to feed another child without taking from the others.",
         "effects": {
-         "xp": 15
+         "xp": 15,
+         "flags": [
+          "ho_good_a_longer_table_kin_2"
+         ]
         },
         "next": "pledge"
        },
@@ -3500,10 +3916,15 @@
            "id": "hald",
            "bond": -5
           }
+         ],
+         "flags": [
+          "ho_good_a_longer_table_kin_2"
          ]
         },
         "next": "wait"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Admit that some of your family may refuse",
@@ -3515,11 +3936,33 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_a_longer_table_kin_3"
+         ]
         },
         "next": "wait"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Put a neighbour down for winter help before you ask",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You want to keep your winters free to travel. You name a neighbour who once helped you bring in a stray goat and say she has agreed to take your turn with the herd whenever you are away.\n\n\"All winter?\" asks {hald.name}. You nod. The goat keeper sets out a bowl for her, a smaller one for the dog that follows her everywhere and a third for the person who will have to mind her own flock. \"And who have you asked for that?\"",
+        "effects": {
+         "flags": [
+          "ho_bad_winter_help"
+         ],
+         "log": "You claimed a neighbour had agreed to do your winter work so you could travel."
+        },
+        "next": "wait"
+       }
       }
      ]
     },
@@ -3542,6 +3985,9 @@
            "id": "hald",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_a_longer_table_wood_1"
          ]
         },
         "next": "pledge"
@@ -3554,10 +4000,15 @@
            "id": "hald",
            "bond": -5
           }
+         ],
+         "flags": [
+          "ho_good_a_longer_table_wood_1"
          ]
         },
         "next": "wait"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Fit the loose joints together",
@@ -3590,7 +4041,9 @@
          ]
         },
         "next": "wait"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Tell {hald.him} you need to slow down",
@@ -3807,7 +4260,9 @@
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Suggest a meal with all the households",
@@ -3822,7 +4277,8 @@
         "effects": {
          "flags": [
           "hald_council",
-          "a_longer_table_done"
+          "a_longer_table_done",
+          "ho_good_a_longer_table_wait_2"
          ],
          "moral": {
           "honor": 2
@@ -3835,7 +4291,8 @@
         "effects": {
          "flags": [
           "hald_quiet",
-          "a_longer_table_done"
+          "a_longer_table_done",
+          "ho_good_a_longer_table_wait_2"
          ],
          "people": [
           {
@@ -3845,7 +4302,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Share the bread and leave the future open",
@@ -3873,7 +4332,12 @@
      ]
     }
    },
-   "start": "table"
+   "start": "table",
+   "ends": {
+    "good": "When the first hay comes in, {hald.name} sets the long table across the yard. Every household that helped has a place. The goat keeper walks you down the row, naming who cut, who turned and who carried. At the very end a goat is eating the flowers. \"That one opened the gate. I had meant to keep it shut.\"",
+    "okay": "The long boards come out for drying winter apples. You help {hald.name} spread the slices, leaving a space at one end for supper. \"We shall need another pair of hands, two more baskets and a good high fence.\" You ask about the fence. A neat line of little teeth appears over the edge of the table.",
+    "bad": "When the first snow comes, the neighbour brings back the wool {hald.name} sent as payment. She has a flock of her own and never agreed to mind another. You find the goat keeper at the winter market selling the best milk goats one by one. \"I can manage six alone,\" {hald.he} says. A little brown goat pulls hard towards home."
+   }
   },
   {
    "id": "half_a_keel",
@@ -3959,7 +4423,9 @@
          "renown": -2
         },
         "next": "kin"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Recall how the family accepts an heir",
@@ -3984,7 +4450,9 @@
          "renown": -2
         },
         "next": "yard"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Remind Ulv how you recognised Yrsael before witnesses",
@@ -4003,11 +4471,16 @@
            "id": "yrsael",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_half_a_keel_cut_3"
          ]
         },
         "next": "kin"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Let Yrsael bring the claim you refused",
@@ -4023,11 +4496,16 @@
         "effects": {
          "moral": {
           "honor": -2
-         }
+         },
+         "flags": [
+          "ho_good_half_a_keel_cut_4"
+         ]
         },
         "next": "kin"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -4055,7 +4533,9 @@
          "renown": -2
         },
         "next": "shares"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Rub soot into the faint marks",
@@ -4083,7 +4563,8 @@
          ]
         },
         "next": "shares"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Honour their work separately from the inheritance",
@@ -4095,11 +4576,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_half_a_keel_yard_3"
+         ]
         },
         "next": "shares"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -4137,7 +4623,9 @@
          ]
         },
         "next": "shares"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Watch Yrsael while he speaks",
@@ -4170,7 +4658,8 @@
          ]
         },
         "next": "shares"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Promise her a share outright",
@@ -4189,11 +4678,16 @@
            "id": "ulv",
            "bond": -3
           }
+         ],
+         "flags": [
+          "ho_good_half_a_keel_kin_3"
          ]
         },
         "next": "shares"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Ask who paid for the keel by the door",
@@ -4207,7 +4701,9 @@
         },
         "next": "yard"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -4227,7 +4723,8 @@
         "effects": {
          "flags": [
           "oak_won",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_ship_1"
          ],
          "renown": 4,
          "people": [
@@ -4248,12 +4745,15 @@
         "effects": {
          "flags": [
           "oak_dispute",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_ship_1"
          ],
          "renown": -3
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Keep watch on the timber through the loading",
@@ -4268,7 +4768,8 @@
         "effects": {
          "flags": [
           "oak_proof",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_ship_2"
          ],
          "moral": {
           "courage": 2
@@ -4281,12 +4782,15 @@
         "effects": {
          "flags": [
           "oak_lost",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_ship_2"
          ],
          "hp": -2
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Let them take the mast and answer for it",
@@ -4298,7 +4802,8 @@
         "effects": {
          "flags": [
           "mast_claim",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_bad_half_a_keel_ship_3"
          ],
          "moral": {
           "honor": -3
@@ -4306,7 +4811,10 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people",
+       "bad": 1
       },
       {
        "t": "Leave the trader to his crew and settle the family shares first",
@@ -4320,7 +4828,9 @@
         },
         "next": "shares"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -4340,7 +4850,8 @@
         "effects": {
          "flags": [
           "fair_yard",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_shares_1"
          ],
          "moral": {
           "honor": 3
@@ -4363,7 +4874,8 @@
         "effects": {
          "flags": [
           "yard_short",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_shares_1"
          ],
          "people": [
           {
@@ -4373,7 +4885,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Ask them to choose shares in front of Tinna",
@@ -4388,7 +4902,8 @@
         "effects": {
          "flags": [
           "yard_chosen",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_shares_2"
          ],
          "moral": {
           "honor": 2
@@ -4401,12 +4916,15 @@
         "effects": {
          "flags": [
           "yard_fight",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_shares_2"
          ],
          "renown": -3
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give Yrsael your own share now",
@@ -4433,7 +4951,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -4453,7 +4973,8 @@
         "effects": {
          "flags": [
           "north_pair",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_sea_1"
          ],
          "moral": {
           "loyalty": 3
@@ -4466,12 +4987,15 @@
         "effects": {
          "flags": [
           "north_delayed",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_sea_1"
          ],
          "hp": -1
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Check the rigging before you give your blessing",
@@ -4486,7 +5010,8 @@
         "effects": {
          "flags": [
           "north_safe",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_sea_2"
          ],
          "xp": 15
         },
@@ -4497,12 +5022,15 @@
         "effects": {
          "flags": [
           "north_return",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_good_half_a_keel_sea_2"
          ],
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give them the yard and take the voyage yourself",
@@ -4514,7 +5042,8 @@
         "effects": {
          "flags": [
           "north_alone",
-          "half_a_keel_done"
+          "half_a_keel_done",
+          "ho_bad_half_a_keel_sea_3"
          ],
          "people": [
           {
@@ -4529,12 +5058,20 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": -2,
+       "th": "people",
+       "bad": 1
       }
      ]
     }
    },
-   "start": "cut"
+   "start": "cut",
+   "ends": {
+    "good": "When you next see Ulv and Yrsael together, they are bent over a strip of wood with a little ship cut into it. They want a mark for work they do together. Yrsael asks which end looks more like the bow. You point. \"I told you!\" Ulv shouts, going red to the ears. His sister quietly turns the wood round.",
+    "okay": "Tinna has found a way to settle the little quarrels that still bring your children to her door. She sings both accounts as loudly as she can with the shutters open. You hear the opening words of a dispute over a coil of rope. Ulv comes running up the path. Yrsael gets to the shutters first.",
+    "bad": "You find Ulv and Yrsael taking the roof off the shed. They need sound timber to put a boat of their own in the water, and neither of them will wait another year for you to help them get it. You reach for one end of a beam. \"Let go,\" Ulv shouts. His sister waits until you do."
+   }
   },
   {
    "id": "the_whole_morning",
@@ -4637,7 +5174,8 @@
          ]
         },
         "next": "road"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Take down the hats before the wind rises",
@@ -4660,7 +5198,9 @@
          "silver": -2
         },
         "next": "past"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Ask about the morning you once promised",
@@ -4680,7 +5220,9 @@
         },
         "next": "past"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Name the vows you made to {netmaker.name}",
@@ -4696,11 +5238,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_whole_morning_blossom_4"
+         ]
         },
         "next": "road"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       }
      ]
     },
@@ -4736,7 +5283,9 @@
          ]
         },
         "next": "free"
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Listen through the whole bitter list",
@@ -4754,6 +5303,9 @@
            "id": "birk",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_the_whole_morning_past_2"
          ]
         },
         "next": "last"
@@ -4768,11 +5320,14 @@
           }
          ],
          "flags": [
-          "birk_no_answer"
+          "birk_no_answer",
+          "ho_good_the_whole_morning_past_2"
          ]
         },
         "next": "free"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Admit you want to keep your other lovers",
@@ -4791,7 +5346,8 @@
         },
         "next": "free"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       }
      ]
     },
@@ -4814,6 +5370,9 @@
            "id": "eld",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_the_whole_morning_road_1"
          ]
         },
         "next": "word"
@@ -4828,11 +5387,14 @@
           }
          ],
          "flags": [
-          "birk_no_answer"
+          "birk_no_answer",
+          "ho_good_the_whole_morning_road_1"
          ]
         },
         "next": "free"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Look for the pack under the saddle",
@@ -4863,7 +5425,8 @@
          ]
         },
         "next": "word"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Gather everyone with a promise at stake",
@@ -4875,11 +5438,49 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_the_whole_morning_road_3"
+         ]
         },
         "next": "word"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Promise to fetch a witness and spend the day at the fair",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You ask them to wait at the gate while you fetch someone to hear your answer. There is a fair over the hill. You spend the day there enjoying the music and the rare pleasure of nobody asking what you mean to do next.\n\nAt dusk {eld.name} rides past you on the road. \"The grower waited until the last cart went by. I waited for you to come walking back with your witness.\" The trader keeps riding.\n\nThe next morning the grower sends word. \"You need not wait for a witness. I am ending this.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "birk",
+           "bond": -10
+          },
+          {
+           "id": "eld",
+           "bond": -8
+          }
+         ],
+         "drop": [
+          "birk_lovers",
+          "birk_no_answer"
+         ],
+         "flags": [
+          "birk_ended",
+          "ho_bad_orchard_wait",
+          "the_whole_morning_done"
+         ],
+         "log": "You left both waiting while you went to the fair. The grower ended the courtship.",
+         "qend": "the_whole_morning_done"
+        }
+       }
       }
      ]
     },
@@ -5080,7 +5681,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Pack the fragile bowls for the road",
@@ -5124,7 +5726,8 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Leave every gift where it stands",
@@ -5145,7 +5748,8 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Ask to give your answer before you divide the gifts",
@@ -5165,7 +5769,9 @@
         },
         "next": "word"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     },
@@ -5201,7 +5807,8 @@
          ]
         },
         "next": "free"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Keep the key ring from falling through the floor",
@@ -5237,7 +5844,9 @@
          ]
         },
         "next": "free"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Say you cannot accept a key",
@@ -5272,12 +5881,19 @@
         },
         "next": "word"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       }
      ]
     }
    },
-   "start": "blossom"
+   "start": "blossom",
+   "ends": {
+    "good": "At harvest you meet {birk.name} at a stall piled high with pears. A rider is trying to bargain for the whole morning's picking. \"How much for the afternoon as well?\" the rider asks. The grower shuts the gate and slips the key into a pocket. \"I have plans.\" On the far bank a boat waits with two fishing lines out.",
+    "okay": "The next time you put a hat on, you find a little seam of white thread where someone has mended the lining. At market you see {birk.name} wearing a hat with the very same repair. You both lift your hats. A gust sends them rolling together down the road and you have to run.",
+    "bad": "You take the last of the borrowed hats round to the neighbours. At every door someone tells you how long {birk.name} and {eld.name} stood at the gate. You find your own hat at the bottom of the pile. Someone has filled it with the white petals that fell while they waited. They have all turned brown. You shake them out into the ditch."
+   }
   },
   {
    "id": "kin_by_the_yard",
@@ -5432,17 +6048,25 @@
        "win": {
         "text": "You push a spare beam under the floor while Ulv lifts a board. The groaning stops. Yrsael gives a sharp whistle and calls the family round to see what she and Ulv carried in. Your children get a hearing before Tinna can start dividing your goods.",
         "effects": {
-         "xp": 10
+         "xp": 10,
+         "flags": [
+          "ho_good_kin_by_the_yard_bench_1"
+         ]
         },
         "next": "heirs"
        },
        "lose": {
         "text": "The beam slips sideways and tips every guest on the left towards the guests on the right. A lively quarrel starts over a lap full of hot fish. Tinna sends you to settle the guests. The workers get the floor and you get the blame.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_kin_by_the_yard_bench_1"
+         ]
         },
         "next": "guest"
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask Tinna who told her you were dying",
@@ -5465,7 +6089,8 @@
          "renown": -2
         },
         "next": "heirs"
-       }
+       },
+       "mark": 0
       },
       {
        "t": "Ask {netmaker.name} to speak about your wedding vows",
@@ -5485,7 +6110,9 @@
         },
         "next": "guest"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Ask Yrsael to speak as a recognised heir",
@@ -5504,11 +6131,16 @@
            "id": "yrsael",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_kin_by_the_yard_bench_4"
          ]
         },
         "next": "heirs"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give Ulv and Yrsael the floor as owners together",
@@ -5531,11 +6163,16 @@
            "id": "yrsael",
            "bond": 8
           }
+         ],
+         "flags": [
+          "ho_good_kin_by_the_yard_bench_5"
          ]
         },
         "next": "heirs"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -5563,7 +6200,9 @@
          "renown": -1
         },
         "next": "song"
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Stand through every claim without walking out",
@@ -5578,17 +6217,25 @@
         "effects": {
          "moral": {
           "courage": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_guest_2"
+         ]
         },
         "next": "oaths"
        },
        "lose": {
         "text": "You slip out for air halfway through a loud account of a blanket lost in summer. When you come back Tinna is singing about the speed of your departures. The two benches have joined the chorus. You must answer your sister in front of a laughing hall.",
         "effects": {
-         "renown": -3
+         "renown": -3,
+         "flags": [
+          "ho_good_kin_by_the_yard_guest_2"
+         ]
         },
         "next": "song"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Let the sail cutter tell the truth about your night",
@@ -5604,11 +6251,16 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_guest_3"
+         ]
         },
         "next": "oaths"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Set a place for the grower as your only lover",
@@ -5631,7 +6283,8 @@
         },
         "next": "oaths"
        },
-       "lose": null
+       "lose": null,
+       "mark": 0
       },
       {
        "t": "Hear what reached {netmaker.name} about your night with {frek.name}",
@@ -5658,7 +6311,27 @@
         },
         "next": "oaths"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Keep your saddle by naming a distant trader as its owner",
+       "k": "talk",
+       "bad": 1,
+       "mark": -2,
+       "th": "word",
+       "win": {
+        "text": "You need the saddle for a long ride and you know how quickly the guests can divide up a thing they can see. You say a trader across the sea owns it now and has lent it back to you.\n\n\"How very generous,\" says {eld.name}. \"Does this trader need a horse? I have one I could lend back before it was even paid for.\"\n\nYou get the saddle out to the stable. When you return, the guests are collecting what they can from the people still in the room.",
+        "effects": {
+         "flags": [
+          "ho_bad_saddle_loan",
+          "kin_by_the_yard_done"
+         ],
+         "log": "You invented a claim on your saddle to keep it out of the family reckoning.",
+         "qend": "kin_by_the_yard_done"
+        }
+       }
       }
      ]
     },
@@ -5678,7 +6351,10 @@
         "effects": {
          "moral": {
           "mercy": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_1"
+         ]
         },
         "next": "home"
        },
@@ -5690,10 +6366,15 @@
            "id": "yrsael",
            "bond": -4
           }
+         ],
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_1"
          ]
         },
         "next": "court"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Recall the duties that come with a foster tie",
@@ -5708,17 +6389,25 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_2"
+         ]
         },
         "next": "home"
        },
        "lose": {
         "text": "You forget the return of help when a foster household falls on hard times. The man at the back puts his bench down with a crash. \"We fed a family. Now we ask for a bed.\" The hall demands a hearing before any keys change hands.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_2"
+         ]
         },
         "next": "court"
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Give the boat yard key to Eydun's foster house",
@@ -5737,11 +6426,16 @@
            "id": "jor",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_3"
          ]
         },
         "next": "home"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Add the farmer's mark to the ring",
@@ -5760,11 +6454,16 @@
            "id": "jor",
            "bond": 10
           }
+         ],
+         "flags": [
+          "ho_good_kin_by_the_yard_heirs_4"
          ]
         },
         "next": "home"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Leave the gifts to the children",
@@ -5780,7 +6479,9 @@
         },
         "next": "home"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -5808,7 +6509,9 @@
          "renown": -2
         },
         "next": "home"
-       }
+       },
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Ask the smallest household to speak first",
@@ -5823,17 +6526,25 @@
         "effects": {
          "moral": {
           "honor": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_oaths_2"
+         ]
         },
         "next": "home"
        },
        "lose": {
         "text": "The whole right bench stands up to claim the honour of being smallest. Tinna starts counting noses and several guests duck behind the table. Ulv calls for witnesses to each claim. The family talk has become a small assembly with your sister in charge.",
         "effects": {
-         "renown": -2
+         "renown": -2,
+         "flags": [
+          "ho_good_kin_by_the_yard_oaths_2"
+         ]
         },
         "next": "court"
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Bring out the long table promised to {hald.name}",
@@ -5856,7 +6567,9 @@
         },
         "next": "home"
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "home"
       },
       {
        "t": "Offer your own share of the stores first",
@@ -5868,11 +6581,16 @@
         "effects": {
          "moral": {
           "mercy": 2
-         }
+         },
+         "flags": [
+          "ho_good_kin_by_the_yard_oaths_4"
+         ]
         },
         "next": "court"
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -5892,7 +6610,8 @@
         "effects": {
          "flags": [
           "kin_song",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_song_1"
          ],
          "moral": {
           "honor": 3
@@ -5906,7 +6625,8 @@
         "effects": {
          "flags": [
           "kin_gap",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_song_1"
          ],
          "people": [
           {
@@ -5916,7 +6636,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "word"
       },
       {
        "t": "Keep up with the chorus until every guest has sung",
@@ -5947,7 +6669,9 @@
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "people"
       },
       {
        "t": "Keep the children's names out of the joke",
@@ -5959,7 +6683,8 @@
         "effects": {
          "flags": [
           "kin_quiet",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_song_3"
          ],
          "moral": {
           "mercy": 3
@@ -5967,7 +6692,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     },
@@ -5987,7 +6714,8 @@
         "effects": {
          "flags": [
           "kin_hall",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_home_1"
          ],
          "moral": {
           "loyalty": 3
@@ -6001,12 +6729,15 @@
         "effects": {
          "flags": [
           "kin_bench",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_home_1"
          ],
          "renown": -1
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Notice who still stands outside the circle",
@@ -6021,7 +6752,8 @@
         "effects": {
          "flags": [
           "kin_welcome",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_home_2"
          ],
          "moral": {
           "mercy": 3
@@ -6034,7 +6766,8 @@
         "effects": {
          "flags": [
           "kin_empty",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_home_2"
          ],
          "people": [
           {
@@ -6044,7 +6777,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "people"
       },
       {
        "t": "Give your place to Yrsael and keep to the road",
@@ -6067,7 +6802,9 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 1,
+       "th": "people"
       }
      ]
     },
@@ -6087,7 +6824,8 @@
         "effects": {
          "flags": [
           "kin_silver",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_court_1"
          ],
          "moral": {
           "honor": 2
@@ -6100,12 +6838,15 @@
         "effects": {
          "flags": [
           "kin_saddle",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_court_1"
          ],
          "renown": -2
         },
         "next": null
-       }
+       },
+       "mark": 2,
+       "th": "home"
       },
       {
        "t": "Ask Tinna what she promised in your name",
@@ -6143,7 +6884,9 @@
          ]
         },
         "next": null
-       }
+       },
+       "mark": 1,
+       "th": "word"
       },
       {
        "t": "Accept the judgment and give up the saddle",
@@ -6155,7 +6898,8 @@
         "effects": {
          "flags": [
           "kin_gift",
-          "kin_by_the_yard_done"
+          "kin_by_the_yard_done",
+          "ho_good_kin_by_the_yard_court_3"
          ],
          "moral": {
           "mercy": 3
@@ -6163,12 +6907,19 @@
         },
         "next": null
        },
-       "lose": null
+       "lose": null,
+       "mark": 2,
+       "th": "people"
       }
      ]
     }
    },
-   "start": "bench"
+   "start": "bench",
+   "ends": {
+    "good": "The first storm sends three households up the hill with wet bundles and a very angry goose. You find Yrsael directing people to dry beds while Ulv takes the roof ladder outside. Tinna has already put the goose in charge of waking the early watch. It takes one look at the sleeping benches and starts at once.",
+    "okay": "When the thaw comes there are still two gatherings for every family matter. Tinna goes to both. You meet her in the yard with a bowl in each hand and ask what the two sides have agreed on. She lifts the bowls. \"The fish needs salt.\" Ulv opens the door behind her and shouts that he said the opposite.",
+    "bad": "A woman sells her last cloak to make up the price of the grain. At the spring gathering she recognises the silver fittings on your saddle. She asks for the name of the trader who owns it. You hear the scrape of a bench. Yrsael has got up to wrap her own cloak round the woman's shoulders."
+   }
   }
  ]
 }

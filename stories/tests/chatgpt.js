@@ -104,7 +104,7 @@ T(!t.length,'report 9: '+t);
 t=await ev(()=>{const r=[],F=f=>flags.add(f),X=f=>flags.delete(f),L=P.filter(p=>['love','manylovers','firstmeetings'].includes(p.pack)).flatMap(p=>p.scenes),sc=i=>L.find(s=>s.id===i),ch=(i,k,t)=>{const c=sc(i).steps[k].choices.find(c=>c.t.startsWith(t));if(!c)r.push('missing '+t);return c||{win:{effects:{}}}},keep=[...flags];flags.clear();
  for(const s of L)for(const [k,x] of Object.entries(s.steps))for(const c of x.choices)for(const w of['win','lose']){const o=c[w];if(!o)continue;const e=o.effects||{},at=s.id+'.'+k+': '+c.t;if(o.next&&!s.steps[o.next])r.push('no step '+at);
   if(e.intimacy&&!/^Say yes to a night together/.test(c.t))r.push('night '+at);
-  if((e.flags||[]).some(f=>/_(refused|ended|declined|wedding_no|not_tonight)$/.test(f))&&s.id!=='the_whole_morning'&&(e.people||[]).length)r.push('no costs '+at);
+  if((e.flags||[]).some(f=>/_(refused|ended|declined|wedding_no|not_tonight)$/.test(f))&&s.id!=='the_whole_morning'&&!c.bad&&(e.people||[]).length)r.push('no costs '+at);
   if(/^Say (no|you only)|^Decline|^Change your|^Say you have changed/.test(c.t)&&(e.people||[]).length)r.push('no costs '+at)}
  for(const s of L)if(Object.values(s.steps).some(x=>x.choices.some(c=>(c.win.effects||{}).intimacy))&&!Object.values(s.steps).every(x=>!x.choices.some(c=>(c.win.effects||{}).intimacy)||x.choices.some(c=>!(c.win.effects||{}).intimacy)))r.push('no way out '+s.id);
  const q=P.flatMap(p=>p.scenes).flatMap(s=>s.cast||[]).filter(c=>c.id==='ask');if(q.some(c=>c.age===44))r.push('ask twice');

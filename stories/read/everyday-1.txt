@@ -82,7 +82,7 @@ Geirstein holds out his empty seed bag. Arnbjorg has brought a small pot of barl
   * Divide the barley between them   (mark: 1, th: people)
     then: You pour until the little pot stands half empty. Geirstein shakes the bag beside his ear. Arnbjorg shakes the pot beside hers. The goose comes running at the sound and both pull their hands away. Each keeps a share of the grain.
       -> effects: moral: mercy: 1, flags: [goose_in_court_done]
-  * Give Geirstein both pots   (mark: -2, th: people)
+  * Give Geirstein both pots   (mark: -2, th: people, bad: 1)
     then: Geirstein ties the pots together and slings them over his shoulder. Arnbjorg picks up the empty bowl by the stool. "For your trouble, dear." She turns it upside down over your boots. Geirstein gets more than he lost and Arnbjorg has no feed left.
       -> effects: people: [id: geirstein, bond: 12; id: arnbjorg, bond: -15], flags: [goose_in_court_done; ho_bad_goose_in_court_price_4]
 
@@ -144,7 +144,7 @@ Kjar opens the tool chest. A short saw lies on a pile of wooden pegs. "Bench acr
       -> effects: people: [id: brynja, bond: 12], gear_add: [Strip of fine wool], flags: [the_dry_seat_done; ho_good_the_dry_seat_deck_2]
     goes wrong: Your arms give way near the far bank. The bottom of the roll dips into muddy water. Brynja unrolls it on the stones and shows you a hearth smoking up the hill. You can still dry the cloth before the burial.
       -> effects: hp: -2, people: [id: brynja, bond: -6], quests_add: [Dry the cloth at the smithy], flags: [the_dry_seat_done; ho_good_the_dry_seat_deck_2]
-  * Give the seat to the cloth   (mark: -1, th: people)
+  * Give the seat to the cloth   (mark: -1, th: people, bad: 1)
     then: Kjar moves down without a word. By the far bank the wood round his leg has swollen tight. He hands you the saw and points to the strips. You cut them away on the landing. Kjar needs fresh support before he can walk.
       -> effects: people: [id: kjar, bond: -12; id: brynja, bond: 8], flags: [the_dry_seat_done; ho_bad_the_dry_seat_deck_3]
   * Empty the tool chest and turn it into a seat   (mark: 1, th: people)
@@ -163,7 +163,7 @@ At the ford Brynja opens the roll. A brown mark runs along the inside. "I spille
       -> effects: people: [id: brynja, bond: 12], xp: 15, flags: [the_dry_seat_done]
     goes wrong: A sharp shell cuts the wet edge open. Brynja takes silver from you for the damage and folds the cut under her thumb. She knows how to hide it with a coloured band. You can help her finish the cloth by finding blue wool.
       -> effects: silver: -5, quests_add: [Find blue wool for a border], flags: [the_dry_seat_done]
-  * Let her throw it in   (mark: -2, th: word)
+  * Let her throw it in   (mark: -2, th: word, bad: 1)
     then: Brynja waits for a cart to pass on the high road. Then she cries out and lets the roll go. The driver sees the whole loss from above. Brynja has a witness who will swear the river took the cloth by accident.
       -> effects: people: [id: brynja, bond: 6], moral: honor: -3, flags: [the_dry_seat_done; ho_bad_the_dry_seat_ford_3]
   * Buy the stained roll yourself   (mark: 1, th: people)
@@ -182,10 +182,10 @@ Floki pushes the little boat into quiet water. He points at a dry ledge under th
       -> effects: hp: -1, renown: 5, flags: [the_dry_seat_done; ho_good_the_dry_seat_boat_2]
     goes wrong: The current turns the boat sideways. You catch a branch and pull yourself ashore as the boat fills. A coil of rope sticks out above a bed of reeds downstream. You can still get the ropes back when the water falls.
       -> effects: hp: -3, quests_add: [Recover the ropes from the reeds], flags: [the_dry_seat_done; ho_good_the_dry_seat_boat_2]
-  * Take payment for silence   (mark: -2, th: word)
+  * Take payment for silence   (mark: -2, th: word, bad: 1)
     then: Floki slips silver into your wet hand. He takes the ropes ashore under his coat and lends the boat to Brynja for the crossing. She sits up front with her roll. Floki keeps the stolen ropes and you keep his secret.
       -> effects: silver: 12, moral: honor: -3, people: [id: floki, bond: 8], flags: [the_dry_seat_done; ho_bad_the_dry_seat_boat_3]
-  * Cut the ropes into short lines for the passengers   (mark: -1, th: home)
+  * Cut the ropes into short lines for the passengers   (mark: -1, th: home, bad: 1)
     then: You pass out lengths of good hemp along the landing. Kjar ties a carrying loop round his shoulders. Brynja binds her roll against the spray. Floki stares at the little heap of cut ends. He has lost his chance to sell the ropes.
       -> effects: people: [id: floki, bond: -10], gear_add: [Short hemp line], flags: [the_dry_seat_done; ho_bad_the_dry_seat_boat_4]
 

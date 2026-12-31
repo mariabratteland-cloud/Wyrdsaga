@@ -39,7 +39,7 @@ The hull rises on a pair of swollen shoulders. Brim looks from Yrsa to you. "Pul
   * Show Brim the cut of Yrsa's tally stick   (mark: 2, th: word)
     then: You hold the stick where the moon can reach it. The shallow cuts for his mother's fish are fresh. Old cuts lie under them, rubbed nearly smooth. "Pull," Brim says. He waits a long time before he says the rest.
       -> effects: people: [id: yrsa, bond: -6], flags: [ho_good_the_spare_oar_hold_3], next: shore
-  * Push Yrsa under the hull   (mark: -2, th: people)
+  * Push Yrsa under the hull   (mark: -2, th: people, bad: 1)
     then: The boat settles. Yrsa orders you to lift it. She keeps giving the order as the tide comes in over the keel. At last the boat floats free. It goes out stern first with the spare oar working hard. Her knife washes up at your feet.
       -> effects: moral: mercy: -4, flags: [yrsa_taken; the_spare_oar_done; ho_bad_the_spare_oar_hold_4]
 
@@ -51,7 +51,7 @@ Yrsa steps back from the catch. Under the lifted boat there is an empty place on
   * Make Yrsa swear before the dead   (mark: 2, th: word)
     then: Yrsa lays the flat of her knife against the keel and swears the share by her own breath. Brim spits seawater on the blade. When she tries to leave out the winter catch, her mouth fills with salt water too.
       -> effects: flags: [yrsa_oath; the_spare_oar_done; ho_good_the_spare_oar_shore_2], people: [id: yrsa, bond: -10]
-  * Split the oar against the bow   (mark: -1, th: home)
+  * Split the oar against the bow   (mark: -1, th: home, bad: 1)
     then: You bring the shaft down hard. Brim folds up under the hull. Yrsa gets the fish away while the pieces still jump on the stones. You keep the blade. Come morning it has worn a wet patch through your pack.
       -> effects: gear_add: [Broken sea oar], people: [id: brim, bond: -15], flags: [the_spare_oar_done; ho_bad_the_spare_oar_shore_3]
   * Take the empty bench for a crossing   (mark: 1, th: people)
@@ -96,7 +96,7 @@ Geirlaug raises her head above the furrow. A silver spoon pins her cloak shut. "
   * Follow the brown grass   (mark: 1, th: people)
     then: Under the dead grass you find flat stones worn hollow by bare feet. They end at a low dam. Skarn comes after you dragging a mat of roots. Each little hollow fills with water as soon as he passes it.
       -> effects: xp: 15, next: spring
-  * Uphold her claim to everything rooted here   (mark: -2, th: people)
+  * Uphold her claim to everything rooted here   (mark: -2, th: people, bad: 1)
     then: "So judged." The soil rises to Skarn's chin. He keeps asking whether you know what grows on a man's head. Geirlaug smooths his hair down with her spoon. Soon the field lies ready for the plough again. A lark lands where his mouth was.
       -> effects: flags: [skarn_buried; the_weight_of_land_done; ho_bad_the_weight_of_land_court_4], people: [id: geirlaug, bond: 10], moral: honor: -3
 
@@ -111,7 +111,7 @@ The dam feeds a ditch to Skarn's seedlings. Below it the old spring bed lies dry
   * Offer your service as water bearer   (mark: 2, th: word)
     then: Geirlaug sets the cold spoon against your tongue. "At the thaw. Until you lie down." She takes a mouthful from your cupped hands. A line of wet footprints leads home across the field and ends against the steep side of the mound.
       -> effects: quests_add: [Bring water to Geirlaug each spring], people: [id: geirlaug, bond: 12], flags: [the_weight_of_land_done; ho_good_the_weight_of_land_spring_3]
-  * Buy the crop and leave the path dry   (mark: -1, th: home)
+  * Buy the crop and leave the path dry   (mark: -1, th: home, bad: 1)
     then: Skarn takes your silver and cuts your mark into the ditch post. Geirlaug withdraws her hand. Small green shoots rise along the dry bed. Each bears a folded ear of grain. From inside the folds comes the sound of grinding teeth.
       -> effects: silver: -12, people: [id: geirlaug, bond: -16], flags: [cursed_grain; the_weight_of_land_done; ho_bad_the_weight_of_land_spring_4]
 
@@ -136,7 +136,7 @@ Across the hall Torhild's chin sinks to her breast. The hair at the foot of your
   * Call Torhild by her name   (mark: 1, th: people)
     then: She wakes just long enough to whisper a warning. "Mirka comes through wood. Keep her way open till she's off me." Her back bends over the stool. The sound of hooves goes round the hall at a walk. The stool legs scrape the boards.
       -> effects: people: [id: torhild, bond: 5], next: ride
-  * Slip outside and peg the hole behind you   (mark: -2, th: people)
+  * Slip outside and peg the hole behind you   (mark: -2, th: people, bad: 1)
     then: The door shakes in its frame. Torhild whispers through the boards until the frost melts under your ear. At daybreak you pull the peg. A long grey braid spills out through the hole and lies steaming in the snow. The end is still warm.
       -> effects: flags: [ragna_lost; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_bed_4], moral: honor: -3
 
@@ -153,7 +153,7 @@ Mirka sits astride Torhild's chest. Her knees press deep into the wool. "A guest
   * Whisper a promise of warm bedding in the stable   (mark: 0)
     then: Mirka climbs down and tests the floor with a toe. "Warm enough to run?" Through the wall a horse kicks the boards. Torhild grips your sleeve. Her own voice is barely loud enough to reach you under the pounding. A nail works loose above her head.
       -> effects: people: [id: torhild, bond: 8], next: wake
-  * Let Torhild pay for the bed she promised   (mark: -2, th: people)
+  * Let Torhild pay for the bed she promised   (mark: -2, th: people, bad: 1)
     then: At cockcrow Mirka slips away through the door. Torhild lives. She has to sit up to breathe. When the next guest comes in from the cold she points to your bed and whispers the old words about the wool cover.
       -> effects: flags: [ragna_broken; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_ride_4], moral: mercy: -3
 
@@ -165,10 +165,10 @@ Torhild slips the peg into the hole. Mirka stands trapped in the hall, small eno
   * Demand Torhild's voice before opening the way   (mark: 2, th: people)
     then: Mirka puts her lips to Torhild's ear. A whisper passes between them. You pull the peg and the grey shape thins away. "I knew what would happen to you," Torhild says aloud. Her voice carries to every bed in the hall.
       -> effects: flags: [ragna_voice; the_hole_in_the_door_done; ho_good_the_hole_in_the_door_wake_2], people: [id: torhild, bond: 12]
-  * Keep the peg in until sunrise   (mark: -1, th: people)
+  * Keep the peg in until sunrise   (mark: -1, th: people, bad: 1)
     then: Sunlight creeps under the door. Mirka unravels from the feet up. A braid remains on the floor. You can hear Torhild whisper inside it when you hold it close. Across the hall she scratches words in the cold ash. The braid twists towards her fingers.
       -> effects: gear_add: [Grey mare braid], people: [id: mirka, bond: -15], flags: [the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_wake_3]
-  * Open the way into the stable   (mark: -1, th: people)
+  * Open the way into the stable   (mark: -1, th: people, bad: 1)
     then: Torhild pays you from a purse under her stool. The stable wall takes a beating until dawn. When the yard wakes, the best horse stands with its legs wide apart. It sinks to its knees under an empty saddle. Torhild shuts the stable door herself.
       -> effects: flags: [stable_ridden; the_hole_in_the_door_done; ho_bad_the_hole_in_the_door_wake_4], silver: 8
 

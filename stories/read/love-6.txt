@@ -1,0 +1,83 @@
+WYRDSAGA: STORIES. Love, file 6 of 6
+
+======================================================================
+SCENE the_warm_side: The Warm Side
+adult: True, where: [farm; village], season: [winter], time: [night], needs: flags: [ask_married], not_flags: [the_warm_side_done; birk_only], state: [married], min_age: 27, start: bed, ends: good: On the first warm day of spring you find {netmaker.name} at the old rail with two lengths of line. "I have an hour. Have you?" You take one end and follow the line down to a little baited pot. The lid comes up. A very large crab hangs on to a very small fish. Neither of you will put a hand in., okay: Later that spring you find time to sit down together. It takes a while to get past the price of rope and the state of the roof. Today {netmaker.name} has brought a small bag of hazelnuts. "We can talk about work until these are gone." You reach into the bag. There is one nut in it., bad: All spring the crews offer you work at dawn. Nobody at home asks which mornings you will be free. One day you turn down a good wage and carry breakfast to the rail yourself. Both stools are gone. Far out in the bay you see {netmaker.name} setting a net with somebody else taking the weight at the other end.
+People: id: netmaker, gender: match, age: 53, role: Spouse and net maker. Speaks in short, careful promises.
+
+[step bed] 
+Snow lies deep against the door. Your spouse has already warmed the bed with a stone wrapped in wool. You know this because the stone is on your side and {netmaker.name} is sitting up on the cold side wearing a hat.
+Nine winters have passed since your wedding. The grey streak you used to see above {netmaker.his} ear has spread across most of {netmaker.his} head. Tonight there is a fresh cut in the brim of the hat where a needle has gone wrong.
+"Do you remember when we used to sit up talking because morning came too soon?" {netmaker.he} asks. "I have been awake beside you for weeks. I miss you."
+  * Ask what happens while you sleep   (roll: stat: WIS, dc: 12, mark: 2, th: people)
+    goes well: You leave a little room after the question. {netmaker.name} twists the hat round until the cut sits above {netmaker.his} nose. "I practise telling you I am lonely. By morning I can only ask where the bucket is." You hear what the long nights have cost your spouse.
+      -> effects: people: [id: netmaker, bond: 8], flags: [ho_good_the_warm_side_bed_1], next: lamp
+    goes wrong: You ask whether the roof creaks again. {netmaker.name} pulls the hat lower and gets out of bed. "I am going out to sit where you first looked at me." You follow with a blanket. Your spouse needs a change of place before the talk can continue.
+      -> effects: people: [id: netmaker, bond: -3], flags: [ho_good_the_warm_side_bed_1], next: snow
+  * Get up and clear a path to the old net rail   (roll: stat: STR, dc: 12, mark: 1, th: home)
+    goes well: You push the door open against the drift and clear a narrow way to the rail. {netmaker.name} follows with a blanket and the old stools. Snow fills the marks on the seats. You have made a place to sit together where the courtship began.
+      -> effects: xp: 15, next: snow
+    goes wrong: The snow lets the door open just far enough to put out the nearest flame. {netmaker.name} pulls it shut. "There you go. A job to do before you answer." The only light left falls on the bed. You have to talk here in the quiet room.
+      -> effects: people: [id: netmaker, bond: -3], next: lamp
+  * Take the keys from the hook you chose together   (req: flags: [shared_keys], mark: 1, th: people)
+    then: You bring the ring to the bed and lay it on the blanket. The hook has worn a deep groove into the iron. {netmaker.name} fits a thumb into it. "We shared every job. When did we stop sharing the good hours?" You have found where to begin.
+      -> effects: people: [id: netmaker, bond: 8], next: lamp
+  * Ask for the blanket and a walk in the snow   (mark: 1, th: people)
+    then: {netmaker.name} gets up in the hat and finds a pair of dry socks for each of you. Outside the wind has dropped. You follow the old track towards the drying rail. For the first time in weeks you are both awake under the same sky.
+      -> effects: people: [id: netmaker, bond: 6], next: snow
+  * Offer a second wedding dance without the noise   (req: flags: [dancing_keys], mark: 1, th: people)
+    then: You shake the ring of keys to the old beat. {netmaker.name} laughs for the first time tonight. "Outside, then. The floor in here has had enough." You dance down the snowy path together. By the time you reach the old rail you remember every step.
+      -> effects: people: [id: netmaker, bond: 6], next: snow
+
+[step lamp] 
+{netmaker.name} pulls a small bag out from under the bed. Inside are the first courting gifts, a broken needle and a folded piece of wool. "I thought we could begin again. I am a little frightened you might say no."
+  * Remember the order of the old courting gifts   (roll: stat: HIS, dc: 12, mark: 1, th: people)
+    goes well: You offer each gift back in the order it came to you. {netmaker.name} holds the last one for a long time and then takes your hand.
+      -> effects: xp: 10, next: gifts
+    goes wrong: You put the broken needle first. {netmaker.name} tells you it broke on the day you had your worst quarrel. The gifts go back into the bag. You spend the night talking across the blanket about a hurt that neither of you had put to rest.
+      -> effects: flags: [ask_old_hurt; the_warm_side_done], people: [id: netmaker, bond: -4]
+  * Notice what is folded in the wool   (roll: stat: PER, dc: 12, mark: 1, th: people)
+    goes well: Inside lies a little strip of wood covered in tiny marks for the days you spent apart last summer. You ask to hold {netmaker.him} and hear a quiet yes. {netmaker.name} rests against you until dawn. You agree to spend the next fishing season together.
+      -> effects: romance: netmaker, flags: [ask_letter; the_warm_side_done], people: [id: netmaker, bond: 12]
+    goes wrong: You smooth the wool and set it aside without opening it. {netmaker.name} puts it back in the bag and asks to sleep alone tonight. You make a bed by the fire. Your spouse keeps a private sorrow and you give {netmaker.him} the space to carry it.
+      -> effects: flags: [ask_space; the_warm_side_done], people: [id: netmaker, bond: -3]
+  * Say you want a different kind of closeness now
+    then: {netmaker.name} takes off the hat. "I would like you to brush my hair. I miss that more than I can say." You work the comb gently through the long grey strands. Your spouse falls asleep against your shoulder. You find a way to be close without making love.
+      -> effects: romance: netmaker, flags: [ask_quiet; the_warm_side_done], people: [id: netmaker, bond: 10]
+  * Say the marriage no longer feels right
+    then: {netmaker.name} puts the gifts beside you. The hat comes off at last and the tears come with it. You both stay at the table until the morning fire catches. You agree to live apart through spring before speaking to your kin about ending the marriage.
+      -> effects: flags: [ask_apart; the_warm_side_done], quiet: 1
+  * Promise a morning together and take the early boat instead   (bad: 1, mark: -2, th: word)
+    then: You know a crew will pay well for an extra pair of hands at first light. Still, a promise to spend the morning together would let you both get some sleep. You make it.
+      Before dawn you hear the crew calling softly outside. You put your shoes on in the yard and go. At noon you come home with a full purse. Two bowls of porridge stand on the bench. The frost has split one of them.
+      -> effects: silver: 8, people: [id: netmaker, bond: -9], flags: [ho_bad_empty_morning; the_warm_side_done], log: You took paid work on the morning you had promised to spend with your spouse., qend: the_warm_side_done
+
+[step snow] 
+At the old rail {netmaker.name} sits with both feet on a stool. "I used to come out here to think of something clever to say to you. All I ever came up with was a chair."
+  * Stay wrapped together until the stars fade   (roll: stat: CON, dc: 12, mark: 1, th: people)
+    goes well: You offer the warm end of the blanket. {netmaker.name} moves close with a happy sigh. You ask for a kiss and the answer comes softly against your cheek. Dawn finds you sharing the same stool. You have spent a whole night together without speaking of work.
+      -> effects: romance: netmaker, flags: [ask_stars; the_warm_side_done], people: [id: netmaker, bond: 15]
+    goes wrong: The cold gets through the blanket before the talk can start. {netmaker.name} marches you both home and puts the stone back by the fire. "Next time, summer." You spend the rest of the night on separate benches waiting for your clothes to dry.
+      -> effects: flags: [ask_cold; the_warm_side_done], people: [id: netmaker, bond: -2]
+  * Make a riddle whose answer is the old stool   (roll: stat: INT, dc: 12, mark: 1, th: people)
+    goes well: You ask what has more legs than a lover and stays where you leave it. "A very faithful flea," says {netmaker.name} at once. You both laugh until {netmaker.he} asks to kiss you. You say yes. Your old game of foolish riddles begins again tonight.
+      -> effects: romance: netmaker, flags: [ask_laugh; the_warm_side_done], people: [id: netmaker, bond: 12]
+    goes wrong: The answer sounds too much like a joke about growing old alone. {netmaker.name} tries to laugh and starts crying instead. You put the riddle aside and listen until the snow begins again. Your spouse finally tells you how much the long silences hurt.
+      -> effects: flags: [ask_tears; the_warm_side_done], people: [id: netmaker, bond: -3]
+  * Ask for a new courting stool   (mark: 0)
+    then: {netmaker.name} taps the empty place beside {netmaker.him}. "I have a better idea." You sit together and {netmaker.he} asks before slipping an arm round your shoulders. In the morning you carry a wide plank out to the rail. You start building a bench made for both of you.
+      -> effects: flags: [ask_new_stool; the_warm_side_done], romance: netmaker, people: [id: netmaker, bond: 14]
+
+[step gifts] 
+"I had forgotten that you noticed such things," says {netmaker.name}. {netmaker.He} moves the lamp down to the floor and takes off the hat. "Would you like to spend the night with me? Not only next to me. You may say no. I will be just as glad that you remembered the needle."
+  * Say yes to a night together
+    then: You say yes and kiss until the light goes out, and you make love. In the morning the warm stone lies cold on the floor. You have begun courting your spouse again.
+      -> effects: flags: [ask_renewed; the_warm_side_done], romance: netmaker, intimacy: netmaker, people: [id: netmaker, bond: 15]
+  * Say no, not tonight
+    then: "Not tonight," you say. {netmaker.name} nods and puts the hat back on. "Then I will ask you again when the snow has gone." {netmaker.He} moves over so that you can both lie on the warm side. It is the first night in weeks that you fall asleep at the same time.
+      -> effects: flags: [ask_not_tonight; the_warm_side_done]
+  * Ask to stay awake and talk a little longer
+    then: You talk until the stone is cold. You talk about the nets, and about Vigla, and what you both thought the first time you saw each other. {netmaker.name} thought that you walked like somebody who had lost a goat. "Had I?" you ask. "Yes," says {netmaker.name}. "It was in our shed."
+      -> effects: flags: [ask_talked; the_warm_side_done], people: [id: netmaker, bond: 8]
+
+=== END OF FILE love-6.txt

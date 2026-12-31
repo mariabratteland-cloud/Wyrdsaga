@@ -1,187 +1,130 @@
-WYRDSAGA: STORIES. Many lovers, file 2 of 6
+WYRDSAGA: STORIES. Many lovers, file 2 of 8
 
 ======================================================================
-SCENE the_dry_bowl: The Dry Bowl
-adult: False, where: [farm; hall], season: [any], time: [night], needs: not_flags: [the_dry_bowl_done], state: [grown_child], min_age: 42, hero: father, start: door
-People: id: yrsael, name: Yrsael, gender: woman, age: 24, role: Your grown daughter. Asks a question and waits.; id: tinna, name: Tinna, gender: woman, age: 40, role: Your sister. Sings bad news to make it bearable.
+SCENE a_fair_question: A Fair Question
+adult: True, where: [coast], season: [summer], time: [night], needs: not_flags: [a_fair_question_done; birk_only], min_age: 18, start: sail, ends: good: The next long sail laid out on the quay has a row of little marks along the foot. {frek.name} makes the captain name the person who sewed each stretch before the crew may take it aboard. You ask what happens if the captain forgets one. "Can you swim?" the sail cutter asks him. He starts again from the top., okay: The crew gets away at last, though one corner of the sail keeps flapping. All the way down the shore you can hear it slap. On the return voyage the captain asks {frek.name} to leave it alone. "Why?" asks the sail cutter. Three sailors demonstrate how they use it to keep time at the oars., bad: By the time the crew comes home, the sailor who found the gap has left for another ship. The others want payment before they will tell the sail cutter where a seam is weak. You find {frek.name} working alone on the quay, feeling every stitch in a wet sail. "How much bread did you get?"
+People: id: frek, gender: match, age: 36, role: Sail cutter. Asks direct questions and expects the same.; id: netmaker, gender: match, age: 44, role: Net maker. Speaks in careful promises.
 
-[step door] 
-A woman with a travelling pack stands at your door. She has your way of putting her head on one side when somebody lies. Your sister Tinna is telling her you are away until spring. You stand close enough behind Tinna to hear her swallow.
-"I am Yrsael," the woman says. "I am your daughter. I have come a long way for a short answer."
-She takes a wooden bowl from her pack. The inside is clean and dry. Tinna reaches for a belt pouch.
-"Put that away," Yrsael says. "I want to know why you stayed away on the day they gave me my name."
-  * Read the marks under the bowl   (roll: stat: HIS, dc: 12)
-    goes well: You recognise the family cut beside the place where the bowl split years ago. It shows that your kin accepted her when they gave her water and a name. Tinna stops reaching for silver. Yrsael brings the proof of her place inside.
-      -> effects: xp: 10, next: hearth
-    goes wrong: You read the first mark as a price. Yrsael laughs so sharply that Tinna flinches. "You really do see silver everywhere." She puts the bowl under her arm and looks to your sister. Tinna must explain the family marks you have forgotten.
-      -> effects: renown: -1, next: sister
-  * Ask Tinna why she turned your daughter away   (roll: stat: WIS, dc: 12)
-    goes well: Tinna looks past the young woman at the road. "I thought she would bring the others." She has rehearsed that answer often enough to sing it. Yrsael sets her pack down. Your sister is ready to tell you what she feared.
-      -> effects: people: [id: tinna, bond: 5], next: sister
-    goes wrong: You guess Tinna wants to keep the silver for herself. She hurls the pouch through the door. "Count it yourself." Yrsael steps over the scattered pieces and takes a seat by the fire. Your daughter gets the first word and your sister leaves you to it.
-      -> effects: people: [id: tinna, bond: -6], next: hearth
-  * Invite Yrsael in and leave the money outside
-    then: She walks in with her wet clothes still on. You clear a place for the bowl among the dishes. Tinna gathers the silver and disappears into the yard. Yrsael takes the chair opposite yours. You can hear her question without your sister answering for you.
-      -> effects: people: [id: yrsael, bond: 6], next: hearth
-  * Tell Tinna what a name meant to Eydis   (req: flags: [eydis_named])
-    then: You tell your sister about the little voice at the bog and the weight that lifted when a name was spoken. She looks at the bowl and steps aside. "I held that over her head," she says. Tinna agrees to speak as a witness.
-      -> effects: moral: honor: 2, next: sister
+[step sail] 
+You hold the edge of a sail while {frek.name} cuts away a strip of rotten cloth. The boat shed is hot even with both doors open. A curl of dark hair sticks to {frek.his} cheek. Every time you pull the sail tight {frek.he} has to lean across you to reach the seam.
+"I could move the bench," {frek.he} says. "I decided against it some time ago."
+The knife goes into its sheath. {frek.name} looks you straight in the eye.
+"Will you come upstairs and make love with me tonight? If you want to finish the seam first I will take it as a very deep insult to my skill."
+  * Ask what {frek.he} expects to hear tomorrow   (roll: stat: WIS, dc: 12, mark: 1, th: people)
+    goes well: The grin goes away for a moment. "My name. In daylight. I once spent a whole summer being called the sail cutter in public." {frek.He} lets the cloth fall between you. You know why a night kept secret would hurt {frek.him}.
+      -> effects: people: [id: frek, bond: 6], next: truth
+    goes wrong: You mistake the silence for a wish to keep things quiet. "Try saying my name in daylight first," {frek.name} snaps. {frek.He} drags the heavy roll off the bench to make room. You must clear up what you meant before anything goes further.
+      -> effects: people: [id: frek, bond: -3], next: work
+  * Roll the great sail off the bench   (roll: stat: STR, dc: 12, mark: 0)
+    goes well: You lift the roll to your shoulder and {frek.name} guides it through the narrow space between the posts. "Oh, do that again." {frek.He} lays the measuring cord along your arm and whistles. You have cleared a whole bench to sit and talk together.
+      -> effects: xp: 10, next: work
+    goes wrong: The sail unfolds over the open door. A passing crew helps pull it back and asks who is working so hard after dark. {frek.name} calls your name loudly enough for the next bay. You lose any hope of keeping this meeting quiet.
+      -> effects: renown: -1, next: truth
+  * Tell {frek.him} about your marriage to {netmaker.name}   (req: flags: [ask_married], mark: 2, th: word)
+    then: You give your spouse's name and the promises you have made. {frek.name} sets the knife belt down. "Good. I know {netmaker.him}. I will tell {netmaker.him} myself before I let somebody else do it badly." You know your spouse will hear what happens here.
+      -> effects: moral: honor: 2, flags: [ho_good_a_fair_question_sail_3], next: truth
+  * Say no and offer to help finish the sail
+    then: {frek.name} accepts your answer with a short nod. "Then prepare to see the finest seam on this coast." {frek.He} throws open the rear shutter and calls the waiting crew inside. Your evening becomes a race to finish the sail before the tide turns.
+      -> next: race
 
-[step sister] 
-Tinna grips the doorpost. "A message came to the boats. I told you there was time for another trip. I wanted the freight money." Yrsael turns to you. "Did you know about me before you sailed?"
-  * Put the sailings in order   (roll: stat: INT, dc: 12)
-    goes well: You count back from the day the old pier broke. The messenger reached the boats before the spring cargo went aboard. You remember hearing that the family had a child to name. Yrsael can now place you at the harbour when the call came.
-      -> effects: xp: 15, next: harbour
-    goes wrong: You place the voyage after the first frost. Tinna points out that the harbour froze shut that year. Yrsael picks up the bowl and turns her back on you. She wants to hear from the people who can still remember the day properly.
-      -> effects: people: [id: yrsael, bond: -4], next: names
-  * Stay outside through Tinna's full account   (roll: stat: CON, dc: 12)
-    goes well: Rain works down the back of your neck as Tinna sings the names of everyone around the bowl. At the end she adds a name she left out at first. Yrsael recognises it. Your daughter learns that her oldest neighbour stood for you that day.
-      -> effects: people: [id: tinna, bond: 8], next: names
-    goes wrong: The cold drives you inside before Tinna reaches the end. She slams the door and carries the rest of her song away down the road. Yrsael spreads an old sail on the floor. Your daughter has brought her own proof from the harbour.
-      -> effects: people: [id: tinna, bond: -4], next: harbour
-  * Admit you knew and chose the voyage
-    then: Tinna starts to explain the price of flour that spring. Yrsael holds up a hand and your sister falls silent. "Good. I can hate a choice. I have had enough of hating fog." Your daughter finally has a plain answer about the voyage.
-      -> effects: moral: honor: 3, next: harbour
+[step work] 
+{frek.name} sits close enough for your knees to touch. "Take your time answering. I have enough courage left for about the length of a sneeze." From upstairs comes a loud sneeze.
+  * Find the owner of the sneeze   (roll: stat: PER, dc: 12, mark: 1, th: people)
+    goes well: You spot a grey muzzle between the boards. {frek.name} calls down a sheepdog with an old blanket in its mouth. "There goes my best cover." {frek.He} opens the stairs to show you the empty loft. You have privacy to discuss the offer.
+      -> effects: xp: 10, next: truth
+    goes wrong: You call out to an empty stair and wake a whole crew sleeping behind the shed. They come in carrying tools and looking for trouble. {frek.name} waves them towards the sail. The private moment passes and the workers take over the room.
+      -> effects: people: [id: frek, bond: -2], next: crew
+  * Free the tangled cord from your clothes   (roll: stat: DEX, dc: 12, mark: 0)
+    goes well: You unwind the cord without moving away. {frek.name} watches your hands and whispers the length of your sleeve into your ear. "I could find you in the dark by that alone." You have the bench to yourselves for a plain answer.
+      -> effects: people: [id: frek, bond: 6], next: truth
+    goes wrong: You pull the cord that holds the shutter up. It slams against the wall and the waiting sailors rush inside to see what broke. {frek.name} puts the measuring cord away. You both turn to the work with a crowd at your elbows.
+      -> effects: renown: -2, next: crew
+  * Say you would rather keep the teasing on the bench
+    then: {frek.name} tips an imaginary cap. "My skill with a needle will have to carry me through." {frek.He} shifts over and calls the crew in to spread the sail. Your answer closes the invitation and opens a noisy evening among friends.
+      -> next: race
 
-[step hearth] 
-Yrsael turns the dry bowl over. "I was told you came at night and washed me yourself. Then I heard you were already at sea. I have been carrying both stories since I could talk."
-  * Find what she holds back   (roll: stat: PER, dc: 12)
-    goes well: Her thumb hides a tiny cut shaped like a boat. You ask who made it. "The neighbour who held me. I told you the washing story to see if you would take it." She admits the test and shows you the witness mark.
-      -> effects: people: [id: yrsael, bond: 8], next: names
-    goes wrong: You repeat the part about the washing while you search her face. She pushes the bowl away. "I made that up. You were gone." She pulls a piece of sailcloth from her pack. You have lost her trust and must answer the evidence she brought.
-      -> effects: people: [id: yrsael, bond: -5], next: harbour
-  * Give her the hard answer without excuses   (roll: stat: CHA, dc: 12)
-    goes well: You say you chose a paying voyage after the message came. The words carry to the last bench. Yrsael stares at the flames until her eyes run. "I thought you never heard." Your daughter knows you made a choice and understands why the others lied.
-      -> effects: people: [id: yrsael, bond: 10], next: harbour
-    goes wrong: You start with the price of a berth and end up explaining a debt nobody asked about. She strikes the bowl against the bench. "Who gave me my name while you earned all that silver?" Your daughter demands the names of the people who stayed.
-      -> effects: people: [id: yrsael, bond: -4], next: names
-  * Pour fresh water into the bowl
-    then: Yrsael stops you before the water reaches the rim. "I have a name. You need to learn who gave it to me." She draws a circle of wet marks around the bowl. You can give credit to the family who brought her up.
-      -> effects: moral: mercy: 2, next: names
+[step truth] 
+You tell {frek.name} plainly whether you have other lovers, and what you have promised them. "I want you," {frek.he} says. "I will speak the truth to every hearth we touch. Do you still want me?"
+  * Say yes and agree how to tell the news   (roll: stat: CHA, dc: 12, mark: 2, th: word)
+    goes well: You agree to speak together to anyone who has a claim on your word. {frek.name} asks for a kiss. You say yes and {frek.he} kisses you hard enough to leave you both laughing for breath. You go upstairs together with no secret bargain.
+      -> effects: moral: honor: 2, flags: [ho_good_a_fair_question_truth_1], next: loft
+    goes wrong: You both say yes, then disagree loudly about which of you should speak first in the morning. A voice outside suggests taking turns. {frek.name} shuts the shutter and leads you upstairs. Someone on the quay has heard enough to start a rumour.
+      -> effects: renown: -2, flags: [ho_good_a_fair_question_truth_1], next: loft
+  * Work out whose boat carries news fastest   (roll: stat: INT, dc: 12, mark: 1, th: word)
+    goes well: You name the early boat and the mouths most likely to be on it. {frek.name} sends a plain invitation to meet on the quay at dawn to everybody who ought to hear the news first. You both say yes. If anybody shares your life, you can tell them yourselves at dawn.
+      -> effects: xp: 10, next: loft
+    goes wrong: You name the wrong landing. A sailor outside helpfully shouts the right one and asks what news to carry. {frek.name} laughs against your shoulder. You both give a clear yes before climbing the stairs. A rumour may be out on the water before your own words are.
+      -> effects: renown: -2, next: loft
+  * Say no to the night and stay for the work
+    then: {frek.name} lets out a breath and slides the needle case across the boards. "Take the fat one. The thin one bites." {frek.He} calls the waiting sailors to their places. The offer ends here and you join the crew as a friend.
+      -> effects: moral: honor: 1, next: crew
 
-[step harbour] 
-Yrsael shows you the edge of a sail with your mark on it. "I bought this off the boat you chose. I wanted to see how much cloth it took to carry you away." Her voice breaks on the last word.
-  * Ask if she wants your mark torn from the sail   (roll: stat: STR, dc: 12)
-    goes well: You ask whether she wants the whole strip gone. She nods. The thick seam gives under your hands and she throws the mark into the fire. "Now I can use the rest." Your daughter stays until morning to hear about the life you led after leaving.
-      -> effects: flags: [yrsael_truth; the_dry_bowl_done], people: [id: yrsael, bond: 12]
-    goes wrong: The wet cloth stretches and holds. Yrsael takes it back before you try again. "Even now you have to wrestle with a sail when I am talking." She leaves the cloth hanging from your door. Your daughter goes home without asking for another meeting.
-      -> effects: flags: [yrsael_rift; the_dry_bowl_done], people: [id: yrsael, bond: -6]
-  * Put your choice into the family account   (roll: stat: HIS, dc: 12)
-    goes well: You speak her name with the family names and add where you were when the water touched her. Yrsael makes you repeat the part about choosing to sail in front of the household. Your family hears the truth from you and accepts her as your daughter.
-      -> effects: flags: [yrsael_truth; public_kin; the_dry_bowl_done], moral: honor: 3
-    goes wrong: You stumble over the name of the farm where she grew up. Yrsael finishes the account herself and gives every name in full. Tinna comes to the doorway in time to hear the last name, and she starts crying. The house accepts your daughter on her own word and doubts yours.
-      -> effects: flags: [yrsael_public; the_dry_bowl_done], renown: -3
-  * Tell her you cannot give back those years
-    then: You tell her that the message reached you before the ship sailed, and that you chose the voyage anyway. "I cannot give you those years back," you say. She rolls the sail tight and ties it with a piece of old rope. "I know. I came for the truth. I have it." She lets you walk with her to the gate. Yrsael keeps her own home and leaves the door open for a visit.
-      -> effects: flags: [yrsael_distance; the_dry_bowl_done], moral: honor: 1
+[step loft] 
+{frek.name} shuts the door and leans back against it. "Still yes for me." {frek.He} turns the lamp down a little. "You can still walk out. I would very much like you to stay."
+  * Say yes to a night together and meet the crews at dawn   (roll: stat: CON, dc: 12)
+    goes well: You say yes. {frek.name} draws you close and the lamp goes dark. At dawn you both manage to get down the stairs before the first boats leave. Nobody who shares your life has to hear about the night from somebody else. They hear it from the two of you.
+      -> effects: romance: frek, intimacy: frek, flags: [frek_night; open_dawn; a_fair_question_done; new_love_reported], people: [id: frek, bond: 12]
+    goes wrong: You say yes and kiss {frek.him} beside the bed. The lamp goes out. You sleep through the morning calls after your night together. By the time you reach the quay a rude song has sailed ahead of you. If anybody shares your life, they have heard the song before they hear you.
+      -> effects: romance: frek, intimacy: frek, flags: [frek_night; late_dawn; a_fair_question_done; new_love_reported], renown: -3
+  * Say yes to a night together and make a verse in the morning   (roll: stat: HIS, dc: 12)
+    goes well: You say yes. The verse gets as far as a word for lips before the light goes out. At sunrise you finish it together in the old way, taking turns to sing. You tell the truth to everybody who has a right to it. The coast learns a love song both of you own.
+      -> effects: romance: frek, intimacy: frek, flags: [frek_night; dawn_verse; a_fair_question_done; new_love_reported], renown: 3
+    goes wrong: You say yes and draw the curtain. Morning finds you searching for a line to finish the song you started before making love. Your best rhyme insults the harbour master by name. You tell the truth to everybody who has a right to it, and the harbour master bans you from the best berth.
+      -> effects: romance: frek, intimacy: frek, flags: [frek_night; bad_verse; a_fair_question_done; new_love_reported], renown: -2
+  * Change your answer and go back down
+    then: {frek.name} opens the door at once. "I will miss what I imagined. That part belongs to me." You walk down together and say good night by the boats. You leave with no new affair to answer for.
+      -> effects: flags: [frek_refused; a_fair_question_done]
 
-[step names] 
-Yrsael runs a finger round the rim. "They took me on a knee and gave me water. They called me family. Can you name me as yours where your other children can hear?"
-  * Carve her name beside yours   (roll: stat: DEX, dc: 12)
-    goes well: You tell her you knew and chose the voyage. Then you follow her slow spelling with the knife. She stops you once to get the last cut right and calls the household over to read the names together. Yrsael gains a public claim to a place among your children.
-      -> effects: flags: [yrsael_claim; the_dry_bowl_done], people: [id: yrsael, bond: 14]
-    goes wrong: You admit you chose the voyage. The dry wood splits along the old repair under your knife. Yrsael snatches the pieces away and wraps them in her good cloak. You name her aloud before the household instead. She gets her place but loses the bowl she carried here.
-      -> effects: flags: [yrsael_mark; the_dry_bowl_done], people: [id: yrsael, bond: -3]
-  * Call the household together and speak plainly   (roll: stat: CHA, dc: 12)
-    goes well: You name her as your daughter and tell everyone you chose the ship after hearing the news. Tinna starts to sing an excuse. You ask her to sing Yrsael's name instead. The household welcomes your daughter with a song she can take home.
-      -> effects: flags: [yrsael_claim; the_dry_bowl_done], people: [id: yrsael, bond: 15]
-    goes wrong: You call for witnesses and your voice gives out halfway through the story. Tinna finishes it, including the freight money and your choice to go. Yrsael thanks her by name. The family hears the truth from your sister and trusts her to speak for your daughter.
-      -> effects: flags: [yrsael_public; the_dry_bowl_done], renown: -3
-  * Admit the truth to her but refuse a public claim
-    then: You tell her you heard the message before you sailed and went anyway. When you refuse to say it in company she strikes the bowl against the wall. "Then listen at the next assembly." Your daughter leaves to make her own claim before the whole district.
-      -> effects: flags: [yrsael_denied; the_dry_bowl_done], moral: honor: -4
+[step crew] 
+The sailors stretch the cloth across the floor. {frek.name} slaps the seam. "A basket of hot bread to whoever finds my mistake." A dozen hands come down. The mast outside begins to move with the tide.
+  * Hold the cloth steady through the long night   (roll: stat: CON, dc: 12, mark: 2, th: people)
+    goes well: You keep the seam straight until the last stitch goes in. {frek.name} breaks the first loaf over your hands and passes you the bigger piece. A sailor asks how long you have worked together. You earn a standing place on the sail crew.
+      -> effects: flags: [frek_crew; a_fair_question_done; ho_good_a_fair_question_crew_1], people: [id: frek, bond: 10]
+    goes wrong: Your head drops onto the warm cloth. When you wake the sailors have stitched a neat outline of your ear into the corner of the sail. {frek.name} points it out from the quay. The crew takes your likeness to sea without you.
+      -> effects: flags: [frek_sleep; a_fair_question_done; ho_good_a_fair_question_crew_1], renown: -1
+  * Find the old sign of a wrong seam   (roll: stat: HIS, dc: 12, mark: 2, th: home)
+    goes well: You hold the cloth to the light and find the little cross that marks where an old cutter changed direction. The new seam runs straight past it. {frek.name} swears loudly and gives you the bread. Your eye for old work saves the crew a torn sail.
+      -> effects: flags: [frek_bread; a_fair_question_done; ho_good_a_fair_question_crew_2], xp: 15
+    goes wrong: You call a family mark a sign of bad work. The oldest sailor informs you that his grandmother made that mark and taught everyone here to sew. You buy the crew bread to settle the insult. The old man keeps a loaf for his grandmother.
+      -> effects: silver: -3, flags: [frek_fine; a_fair_question_done; ho_good_a_fair_question_crew_2]
+  * Hide a crust in the fold as the mistake   (mark: 0)
+    then: {frek.name} unrolls the cloth and holds up the crust. "I know this hand. Very poor work. Look at the holes." The crew demands a second loaf for a closer look. You leave with a friend who will tell that joke at every landing.
+      -> effects: flags: [frek_friend; a_fair_question_done], people: [id: frek, bond: 8]
+  * Claim you found the loose stitch a sailor showed you   (bad: 1, mark: -2, th: word)
+    then: A sailor at the far end of the bench puts a finger through a loose stitch and whispers for you to pass the word along. The bread smells wonderful. You call out that you found the gap yourself.
+      "Where?" asks {frek.name}. You point. "Who showed you?" You shake your head and take the basket. The sailor draws the loose thread out a little farther and ties it round one finger.
+      -> effects: gear_add: [Basket of fresh bread], flags: [ho_bad_bread_credit; a_fair_question_done], log: You took the bread and the credit for another worker's find., qend: a_fair_question_done
 
-======================================================================
-SCENE the_red_shields: The Red Shields
-adult: True, where: [village], season: [any], time: [day], needs: flags: [vig_lovers], not_flags: [the_red_shields_done; birk_only], state: [lover], min_age: 18, start: wall
-People: id: vig, gender: match, age: 31, role: Shield painter. Names colours even in a fight.; id: arnfinn, name: Arnfinn, gender: man, age: 56, role: Uncle of the painter. Barks out sums.
+[step race] 
+The crew hauls the sail out into the yard. A rival crew across the way holds up a finished sail with a bright red border. {frek.name} swears into the cloth. "They stole my edge. That is my work on their boat."
+  * Compare the red thread with the scraps here   (roll: stat: PER, dc: 12, mark: 2, th: word)
+    goes well: You find the same thread wound round a little peg in the seam box. {frek.name} digs deeper and brings out a piece of red cloth with a price mark still on it. The rival crew bought the border from the owner of this very shed.
+      -> effects: xp: 10, flags: [ho_good_a_fair_question_race_1], next: crew
+    goes wrong: You hold up a scrap of wool that turns out to come from a red sock. A sailor in the rival crew asks for the rest of the pair. You lose the argument over the thread but the sailor offers another way to settle it.
+      -> effects: renown: -1, flags: [ho_good_a_fair_question_race_1], next: seam
+  * Raise your sail so the whole quay can see   (roll: stat: STR, dc: 12, mark: 1, th: word)
+    goes well: You take the strain while the crew runs a rope through the block. The plain sail rises high enough to show a row of tiny holes along the edge. The other crew stops cheering. Everyone can see where the missing border came from.
+      -> effects: renown: 2, next: seam
+    goes wrong: The sail goes up crooked and catches on the roof. {frek.name} calls everyone back inside to pull it free. The rival crew gives a cheer so loud that a gull drops its fish. Your crew must repair a fresh tear before the tide turns.
+      -> effects: people: [id: frek, bond: -3], next: crew
+  * Ask if the edge matters more than the voyage   (mark: 1, th: home)
+    then: {frek.name} looks at the dark water under the landing. "The first boat out gets the best fishing. I can fight over a strip of wool when I come home." {frek.He} waves everyone inside. The crew chooses to race the tide and settle the loss later.
+      -> effects: people: [id: frek, bond: 6], next: crew
 
-[step wall] 
-Red shields cover the front of the house where your lover {vig.name} works. Each bears your mark beside {vig.his} own. In the lane a very large uncle counts sheep as they come through the gate. At the sight of you he stops counting and starts shouting.
-"There is the missing half of my wedding! Get inside or pay for every beast I have sent to the cook."
-{vig.name} leans out through the open door. Red paint runs down {vig.his} arms. "Uncle Arnfinn ordered the shields before either of us spoke a vow. I may have let him pay for the paint."
-A sheep eats the end of his belt.
-  * Look for a promise in the painted marks   (roll: stat: HIS, dc: 12)
-    goes well: The marks sit inside the old sign for work done together. You point it out to Arnfinn. He shouts that nobody buys a whole flock to celebrate a business deal. You can challenge the supposed wedding promise by showing the painter's original design.
-      -> effects: xp: 10, flags: [vig_told], next: paint
-    goes wrong: You call the painted sign a trader's mark used inland. Arnfinn names a dozen local couples who have it over their beds. The cook waves at you from behind the sheep. Your best hope of cutting the bill lies in counting the flock.
-      -> effects: renown: -2, next: flock
-  * Turn the flock away from the cook   (roll: stat: STR, dc: 12)
-    goes well: You swing a hurdle across the lane and shoulder it upright against a wall of wool. The cook waves a grateful spoon. He has only just got the fire going. You can still save the sheep and most of the money spent on the feast.
-      -> effects: moral: courage: 2, next: flock
-    goes wrong: A heavy ram pushes the hurdle over. You stumble through the workshop door in a rush of sheep. {vig.name} slams it behind you and counts the new hoof marks in the paint. The flock has ruined the floor but left the shields within reach.
-      -> effects: renown: -2, flags: [vig_told], next: paint
-  * Demand to hear what {vig.name} actually promised
-    then: Arnfinn opens his mouth. You wait until he shuts it. {vig.name} wipes a hand on the door and points to a board behind the shields. "I have the bargain here." Your lover will show you the terms away from the uncle's shouting.
-      -> effects: moral: honor: 1, flags: [vig_told], next: paint
-
-[step paint] 
-A row of cuts on the board records a loan for paint. Below it {vig.name} has drawn a wedding party. "He gave me twice as much when I added that bit. I thought we might want it someday."
-  * Match the cuts to the jars   (roll: stat: INT, dc: 12)
-    goes well: The jars account for less than half the loan. Behind them lies a little bag of untouched silver. {vig.name} pulls it out and sets it before you. "I was saving that for a roof." You can return the spare silver and settle the real debt.
-      -> effects: xp: 15, next: debt
-    goes wrong: You count the same jar twice and the painter knocks it over in a rage. Red runs all the way out into the lane. Arnfinn calls his brothers in to see the waste. The argument goes before the whole family.
-      -> effects: people: [id: vig, bond: -3], next: kin
-  * Ask if {vig.he} meant to marry you   (roll: stat: WIS, dc: 12)
-    goes well: {vig.name} looks at the painted pair for a long time. "I wanted you to ask me when I had enough to give you a good house. I made a fine mess of that." You know there is a wish behind the lie and no binding vow.
-      -> effects: people: [id: vig, bond: 8], next: kin
-    goes wrong: You ask if the price was high enough to make you worth marrying. A wet brush hits the wall beside your head. "I wanted a roof, you fool." {vig.name} calls the uncle in to count the jars. The talk turns from love to money.
-      -> effects: people: [id: vig, bond: -5], next: debt
-  * Carry the board outside for all to see
-    then: Arnfinn reads the cuts and stops shouting halfway along the row. He looks at the painted wedding and rubs his face. "I told my brothers. They came all the way from the islands." His kin now know the picture was never a promise.
-      -> effects: moral: honor: 2, next: kin
-
-[step flock] 
-The cook counts live sheep. Arnfinn counts the ones already in the pot. The sums agree until a muffled sound comes from his own storehouse. He plants his back against the door.
-  * Listen for the size of the hidden flock   (roll: stat: PER, dc: 12)
-    goes well: A deep bleat gets an answer from the loft. You call the cook over and he opens the side shutter. More sheep stare out at him than he has seen all day. Arnfinn has charged you for animals he means to keep.
-      -> effects: xp: 15, next: debt
-    goes wrong: You put your ear to the wall just as the ram inside hits it. You jump back into a tub of cold water. The island kin laugh until Arnfinn tells them to go home. You get a hearing with his brothers at his expense.
-      -> effects: renown: -2, next: kin
-  * Lift the gate latch from the far side   (roll: stat: DEX, dc: 12)
-    goes well: You reach through a gap and flick the latch up. Sheep burst into the yard between the waiting relatives. Arnfinn shouts for someone to catch his winter flock. His brothers hear him claim the very animals he wants you to pay for.
-      -> effects: moral: courage: 1, next: kin
-    goes wrong: The latch catches the cord of your belt pouch. Silver drops into the straw and the cook puts his boot over it for his wages. Arnfinn opens the door to collect the rest. You can finally count the sheep he kept back.
-      -> effects: silver: -2, next: debt
-  * Offer to buy only what is already cooked
-    then: The cook lifts the lid. A remarkably small piece of meat floats in a great deal of broth. Arnfinn peers over his shoulder and swears at him for being careful. You have proof that the feast itself cost far less than the uncle claims.
-      -> effects: xp: 5, next: debt
-
-[step kin] 
-Arnfinn's brothers order him to withdraw his demand. He does, red to the ears. They take the debt away to settle among themselves. {vig.name} sits beside you on the step. "I still want you. What do you want?"
-(extra)
-  1:
-    not: vig_told
-    first: 1
-    text: {vig.name} rubs at the red paint. "I drew a wedding party on the board, because my uncle gave me twice the silver for it," {vig.he} says. "I should have told you."
-  * Ask for a fresh courtship without a wedding day   (roll: stat: CHA, dc: 12)
-    goes well: {vig.name} says yes and asks if the first visit can start now. You agree. A kiss on the step leaves red paint across your cheek and the brothers cheer too early. You start courting again with no promise to marry and no debt between you.
-      -> effects: romance: vig, flags: [vig_again; the_red_shields_done], people: [id: vig, bond: 12]
-    goes wrong: You start explaining how to keep a courtship quiet. {vig.name} stands up and slams the door. A breath later it opens again. "I am sorry about the door. I still need time." Your lover asks for a season apart before answering.
-      -> effects: flags: [vig_pause; the_red_shields_done], people: [id: vig, bond: -4]
-  * Sit through the full family account   (roll: stat: CON, dc: 12)
-    goes well: You hear the price of every jar and the history of every sheep until even Arnfinn starts yawning. At last he tells the painter he is sorry. {vig.name} leans back against the step. You keep your lover and the kin give up planning your wedding.
-      -> effects: flags: [vig_clear; the_red_shields_done], moral: honor: 2
-    goes wrong: Your eyes close during the account of the oldest ewe. Arnfinn wakes you by finishing his speech into your ear. His brothers have voted to put him in charge of family feasts again. You escape the wedding but lose your welcome at their table.
-      -> effects: flags: [vig_family; the_red_shields_done], renown: -2
-  * End the affair over the lie
-    then: {vig.name} stares at the wet red marks on both arms. "I should have told you before I bought the paint." {vig.He} brings out your cloak and gives you time to pin it. You leave the house with your word free and the affair over.
-      -> effects: flags: [vig_ended; the_red_shields_done], moral: honor: 2, drop: [vig_lovers]
-
-[step debt] 
-Arnfinn drops the wedding demand in front of the cook. "The silver for the paint is still mine." {vig.name} sets out a stack of finished shields. There are buyers down at the landing.
-  * Carry the shields to the last boat   (roll: stat: CON, dc: 12)
-    goes well: The straps dig into your shoulders all the way to the landing. A captain buys the stack before the sail goes up. {vig.name} counts the silver into the uncle's hands and keeps the empty bag. The debt is paid from the painter's work alone.
-      -> effects: flags: [vig_trade; the_red_shields_done], people: [id: vig, bond: 10]
-    goes wrong: You stop for breath on the hill and the last boat pulls away below you. Arnfinn takes a small payment now and keeps the shields until market day. {vig.name} kicks a post in fury. Your lover loses the use of the winter stock.
-      -> effects: flags: [vig_lien; the_red_shields_done], silver: -5
-  * Get the cook to name a fair price   (roll: stat: CHA, dc: 12)
-    goes well: The cook names the price of the meat and adds a fee for listening to Arnfinn. His laugh gets the brothers on his side. You pay for supper while the painter returns the loan in shields. Both families accept the settlement without a wedding.
-      -> effects: silver: -4, flags: [vig_settled; the_red_shields_done]
-    goes wrong: The cook remembers who pays him and names enough meat to feed an army. Arnfinn takes your silver and gives you the entire pot. {vig.name} pours a bowl and finds a turnip. You buy peace with the uncle at a price neither lover forgets.
-      -> effects: silver: -9, flags: [vig_bitter; the_red_shields_done]
-  * Leave the debt to the painter
-    then: You push the tally back. {vig.name} swears at you, then takes a slow look down the cuts. "I drew the wedding. I can paint my way out." The uncle accepts a winter of work. The painter owes him a season and you owe him nothing.
-      -> effects: flags: [vig_alone; the_red_shields_done], people: [id: vig, bond: -8]
+[step seam] 
+A sailor from the other crew offers to race you to the end of the landing. "Winner keeps the red strip." {frek.name} folds both arms. "I should like to see him run in those boots."
+  * Take the race and keep your footing   (roll: stat: DEX, dc: 12, mark: 0)
+    goes well: You cut across the dry boards where the fishing lines hang. The sailor follows through a tub of bait. His crew gives back the strip with a cheer for the smell. You bring the border indoors to be sewn back before the tide turns.
+      -> effects: renown: 2, next: crew
+    goes wrong: The sailor knows every loose board and you find them all by stepping on them. He reaches the post dry and smiling. {frek.name} tosses you a cloth for the mud. Your crew has to finish the sail without its fine red edge.
+      -> effects: renown: -2, next: crew
+  * Ask the sailor how his crew got the red border   (roll: stat: WIS, dc: 12, mark: 2, th: word)
+    goes well: He keeps looking at the shed while he answers. The owner of the shed sold them the border, he says at last, and paid him to keep quiet about it. He shows you the silver and agrees to speak after the voyage. You return to the crew with a witness to the sale.
+      -> effects: xp: 15, flags: [ho_good_a_fair_question_seam_2], next: crew
+    goes wrong: You ask if the sailor took the red wool himself. He spits in the water and calls his whole crew back aboard. They carry off the border and your chance to learn who sold it. Your crew has only the plain seam left to finish.
+      -> effects: people: [id: frek, bond: -3], flags: [ho_good_a_fair_question_seam_2], next: crew
+  * Let him keep the strip and demand a public thanks   (mark: 1, th: people)
+    then: The sailor puts his hands to his mouth and calls the maker's name to every boat on the quay. {frek.name} bows low and blows a kiss to the whole crew across the water. Your friend gets public credit and everyone returns to work.
+      -> effects: people: [id: frek, bond: 8], next: crew
 
 === END OF FILE manylovers-2.txt
