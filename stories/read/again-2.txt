@@ -1,0 +1,24 @@
+WYRDSAGA: STORIES. The second, third and later child, what the hero sees of the others, and bridal ales, file 2 of 2
+ return mk('tell_'+id,n===2?'One More':n===3?'At It Again':n===4?'Number Four':'The Usual News',[p,person('bergny')],t,L.map(([a,b],j)=>ch(a,agWords(b,x,n),{people:[{id,bond:8}],xp:15},j?'do':'talk')),{})}
+/* the hero knows it at once now */
+function signMore(x,cast){const n=nthAll(x),t=agText('sign',x,n);if(!t)return null;const a=first(x.by);return mk('sign_self',n===2?'Not the Fish, This Time':'You Know This Feeling',cast,t,[
+ ch('Put a hand on your belly and say good morning',`"Good morning," you say. "It's a bit crowded here, but the people are nice." Nobody answers yet. That will come.`,{knows:x.by,flags:['ho_exp'],xp:10}),
+ ch(`Decide to let ${a} work it out alone`,`You wonder how long it will take. Your aunt says four days. Oddveig says that he will see it when somebody puts the child in his arms. They bet a cabbage on it.`,{knows:x.by,flags:['ho_exp'],xp:10}),
+ ch('Ask your aunt how many she thinks there will be in the end',`Bergny looks out of the window for a while. "Your grandmother stopped when she ran out of names," she says. "She had given two of them the same one before she noticed."`,{knows:x.by,flags:['ho_exp'],people:[{id:'bergny',bond:4}],xp:10})])}
+/* from the third child there is only one small scene between the news and the birth, a different one each time */
+function calmPreg(x){const n=nthAll(x),s=x.s||(x.s={});if(n<3||!x.told||s.calm)return;s.calm=1;let keep=['belly','kick','fd2','fb','fd'][n%5];if(keep==='fb'&&!carrier(x))keep='kick';for(const k of['belly','kick','fd','fd2','fb','fk','fh'])if(k!==keep&&!s[k])s[k]=W.day}
+const BIRTHOPEN={1:`Nine months have gone by, and now it is time. Oddveig is the first one through the door, with her sleeves rolled up.`,
+2:`Nine months have gone by, and now it is time. Everybody knows what to do this time. That is why four people run to fetch the same bucket. Oddveig waits in the doorway until they have finished. "Good," she says, and rolls up her sleeves.`,
+3:`It is time. Oddveig hasn't been sent for. She is already sitting by the fire with her sleeves rolled up, and she has eaten half of the cheese. "The third one never waits for anybody," she says. "So I came yesterday."`,
+4:`It is time. Your aunt puts the water on without looking up from her sewing. The goat walks out into the barn on its own. It knows how this goes. "Are we ready?" asks Oddveig. The whole house answers yes.`,
+5:[`It is time again. Oddveig has got her own hook by the door now, for her apron. She hangs up her shawl, washes her hands, and says good day to all the children by name. She only gets two of the names wrong. "Well, then," she says. "Who have we got today?"`,
+`It is time. The older ones know what to do. One of them fetches water, one of them fetches Oddveig, and one of them stands on a stool by the door and tells everybody who comes that they must wipe their feet. Nobody has asked for that. Oddveig wipes her feet.`,
+`It is time, in the middle of supper, of course. Your aunt lifts the pot off the fire with one hand and hangs up the kettle with the other. "Eat up," she says to the rest of them. "When you have finished, there will be one more of us." Oddveig comes in and takes a dumpling on her way past the table.`]};
+const BIRTHEND={2:`\n\nYour aunt counts the chairs, and then she counts the children. "We are going to need a longer table," she says.`,
+3:`\n\n"The table is long enough," says your aunt. "It's the bench that is too short." She has already sent somebody for a plank.`,
+4:`\n\nYour aunt takes down the little spoons. There is one too few. She looks at it for a moment, and then she goes and gets her own from when she was small.`,
+5:`\n\n"One more," says your aunt to the wall, where she cuts a notch for each of them. There is hardly any wall left. "We can start on the door," says Bergny.`};
+const bornOpen=n=>{const o=BIRTHOPEN[agBand(n)];return typeof o==="string"?o:pick("bo5",o)};
+
+
+=== END OF FILE again-2.txt

@@ -1,4 +1,7 @@
 WYRDSAGA: STORIES. The game code, file 11 of 12
+2: /* gold dust in the picture. 'glitter' drifts through the room, 'swirl' goes around the two of them */
+3: let glitOn='';
+4: function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx==='swirl'?fx:'';let c=st.querySelector('canvas');if(c&&glitOn===mode)return;if(c)c.remove();glitOn=mode;if(!mode)return;
 5:  c=document.createElement('canvas');c.setAttribute('aria-hidden','true');st.querySelector('.fxl').append(c);const w=st.clientWidth,h=st.clientHeight,d=Math.min(2,devicePixelRatio||1),g=c.getContext('2d'),R=Math.random,sw=mode==='swirl';c.width=w*d;c.height=h*d;g.scale(d,d);
 6:  const s=document.createElement('canvas');s.width=s.height=32;const q=s.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.18,'#ffe08a');gr.addColorStop(.5,'#f0a83055');gr.addColorStop(1,'#f0a83000');q.fillStyle=gr;q.fillRect(0,0,32,32);
 7:  const P_=Array.from({length:sw?280:130},()=>({a:R()*6.28,r:.55+R()*.6,y:R(),x:R(),v:.5+R(),p:R()*6.28,z:3+R()*R()*13})),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0;
@@ -150,7 +153,7 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 27: /* one day in the lives of the others */
 28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();
 29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
-30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'hooked');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
+30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'glance');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
 31:  for(const c of [...L.c]){if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
 32:   if(c.s===1){if(n>12&&R()<1/35){if(R()<.8){c.s=2;c.d=d;bothTell(c.a,c.b,'courting')}else part(c,1)}continue}
 33:   if(c.s===2&&n>90&&![c.a,c.b].includes('alva')&&R()<1/(carries(c.a)||carries(c.b)?40:150)){c.s=3;c.d=d;bothTell(c.a,c.b,'wed');continue}
@@ -183,11 +186,9 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
 61:   if(x.f===id){const o=x.m;
 62:    if(!x.hk){
-63:     if(x.kf&&(b>=30||along_||b>=15&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
+63:     if(x.kf&&(confides(id)||b>=40&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
 64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
 65:     /* the blood of the hero's folk needs no dice */
 66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
-67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
-68:    }else{
 
 === END OF FILE code-11.txt

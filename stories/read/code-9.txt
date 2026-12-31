@@ -1,4 +1,6 @@
 WYRDSAGA: STORIES. The game code, file 9 of 12
+96: [18,'A Chair of Your Own','p1_1',`{k.name} is eighteen, and there is hardly any room for {k.him} under the beam in the kitchen any more. {k.He} has eaten breakfast, carried in the water and washed {k.his} bowl. Now {k.he} is standing there with {k.his} hands behind {k.his} back, as {k.he} did when {k.he} was small and had broken something.
+97: 
 98: "I have made something," says {k.name}.
 99: 
 100: It is a chair. It is not a beautiful chair, but it is strong, and it stands steadily on all its legs. On the back of it somebody has carved your name, with great care. "You have always given your own to somebody else when it was crowded," says {k.name}. "I have seen it. I have seen it the whole time."`,[
@@ -106,6 +108,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 202:  if(!st)return goEnd();const gone=W.day-(g.card||g.d0),s0=g.sea||g.s0;g.card=W.day;g.sea=W.season;if(st.nx)g.last=W.day;saveW();
 203:  const more=g.i<g.n,line=`${dur(gone).replace(/^./,x=>x.toUpperCase())} went by.`+(s0!==W.season?' '+{spring:'The snow has gone, and it is spring.',summer:'The nights are light, and it is summer.',autumn:'The leaves are yellow, and it is autumn.',winter:'There is ice in the bucket, and it is winter.'}[W.season]:'');
 204:  const show_=()=>{goId=st.nx.id;goTitle=st.nx.title||'';if(st.part!=null)W.part=st.part;return st.nx},home_={t:'Stay here today',k:'adv',go:()=>{g.stop=1;return goOn()}};
-205:  return{id:'timecard',title:`Day ${yday()%90+1} of ${cap(W.season)}`,where:['farm'],needs:{},cast:[],time_:1,start:'a',steps:{a:{pic:{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[W.season]||'p1_2',day:true,text:line+(st.tip?'\n\n'+st.tip:''),choices:st.nx?[{t:st.nx.title||st.l,k:'adv',go:show_},...(more&&!g.f?[{t:'See this, and then stop the clock',k:'exp',go:()=>{W.go.stop=1;return show_()}}]:[])]:[...(g.f?[]:[home_]),{t:more?'Let time go on':'Go on',k:'adv',go:()=>goOn()}]}}}}
 
 === END OF FILE code-9.txt

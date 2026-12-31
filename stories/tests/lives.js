@@ -23,8 +23,8 @@ const preg=(o={})=>{start(o.f||'wa',400,o.folk);const L=lives();L.p=[{f:'una',m:
 let x=preg();let t=lifeTalk('una');T(!x.hk&&t&&t.L[0].roll&&!t.o,'sign');T(!lifeTie('una')&&!lifeHint('una'),'sign leaks');T(!lifeTalk('una'),'sign twice');T(!lifeTalk('kolbein'),'he does not know, and neither do you');lifeDo(t.L[0].win.effects.life);T(x.hk===400&&/expecting/.test(lifeTie('una')),'understood');
 W.day++;t=lifeTalk('kolbein');T(t&&t.L.length===2&&!x.km,'blind');lifeDo(t.L[1].win.effects.life);T(x.km,'told him');
 x=preg({folk:'Wolf-kin',n:14});t=lifeTalk('una');T(x.hk&&/scent/.test(t.text)&&!/partner/.test(t.text),'wolf nose '+(t&&t.text));x=preg({n:14});T(!lifeTalk('una'),'human too early');
-x=preg({x:{kf:380},b:40});t=lifeTalk('una');T(x.hk&&t.o==='kolbein','tells a friend');W.day++;t=lifeTalk('una');T(t&&t.L[0].win.effects.life.k==='km','not told');
-x=preg({x:{kf:380,km:390}});W.bond.kolbein=20;t=lifeTalk('kolbein');T(x.hk&&t.o==='una','father tells');T(!lifeTalk('kolbein'),'father twice');
+x=preg({x:{kf:380},b:70});t=lifeTalk('una');T(x.hk&&t.o==='kolbein','tells a friend');W.day++;t=lifeTalk('una');T(t&&t.L[0].win.effects.life.k==='km','not told');
+x=preg({x:{kf:380,km:390}});W.bond.kolbein=70;t=lifeTalk('kolbein');T(x.hk&&t.o==='una','father tells');T(!lifeTalk('kolbein'),'father twice');
 x=preg({n:155});t=lifeTalk('una');T(x.hk&&x.s.belly,'belly');
 /* fathers: Rurik sees it, a changeling senses it, the belly tells the rest */
 start('wa',100);lives().p=[{f:'una',m:'rurik',day:41,near:0,r:50,w:90,kf:91,km:0,hk:0,s:{}},{f:'jorunn',m:'finn',day:60,near:1,r:50,w:90,kf:0,km:0,hk:0,s:{}},{f:'dis',m:'geir',day:-49,near:0,r:50,w:90,kf:60,km:0,hk:0,s:{}},{f:'aud',m:'geir',day:59,near:0,r:75,w:90,kf:0,km:0,hk:0,s:{}}];const P_=[...lives().p];W.day++;liveDay();T(P_[0].km,'rurik sees');T(P_[1].km,'changeling senses');T(P_[2].km,'late');T(P_[3].kf&&!P_[3].km,'sea-born senses it herself');

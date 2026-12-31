@@ -109,5 +109,7 @@ own={}
 # texts written for one person (from ChatGPT, checked): life/*.json = {id:{key:[texts]}}
 for f in sorted(glob.glob('life/*.json')):
     for k,v in json.load(open(f)).items(): own.setdefault(k,{}).update(v)
+# nobody tells the hero about a night any more (Mawk 31.12): the hero sees a warm look instead, tester/looks.js
+T.pop('hooked',None);[v.pop('hooked',None) for v in own.values()]
 json.dump({"T":T,"B":B,"say":SAY,"ask":ASK,"kid":KID,"held":HELD,"au":AU,"own":own},open('tester/lives.json','w'),ensure_ascii=False,indent=0)
 print('lives ok')

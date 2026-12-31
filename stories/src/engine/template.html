@@ -175,7 +175,7 @@ function nightScene(){const L=W.night!=null&&W.day-W.night<2?[]:HP.scenes.filter
 /* love by the fire: they ask in their own way, the player says yes or no. A no changes nothing. It is only ever mentioned, and everybody is an adult who wants it. */
 const pregs=()=>W.preg||(W.preg=[]),real=id=>{const c=S&&S.cast.find(c=>c.id===id);return c&&c.real||(id==='partner'&&W.spouse)||id},heroW=()=>H.f[0]==='w',first=id=>person(id).name.split(' ')[0];
 const loved=id=>!apart(id)&&(W.spouse===id||flags.has('ho_with_'+id)||flags.has('ho_'+id+'_love')||id==='toste'||(W.bond[id]||0)>=45);
-const nightLine=id=>{id=real(id);return`${called()||'You'} and ${first(id)} ${loved(id)?'made love':'hooked up'}.`};
+const nightLine=id=>{id=real(id);return`${called()||'You'} and ${first(id)} ${loved(id)?'made love':'spent the night together'}.`};
 function nightOf(id,L){id=real(id);const lv=loved(id);if(lv&&!flags.has('ho_lover_'+id)){flags.add('ho_lover_'+id);if(W.spouse!==id)L.push(['rot/i_family','You are lovers now'])}flags.add('ho_night_'+id);
  /* the same chance as in the real game: 17 or more on a hidden d20, only between a woman and a man, and only she can carry. A married couple who are trying for a child need 11 */
  if((person(id).gender==='woman')!==heroW()&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(person(id).gender!=='woman'||person(id).age==='ancient'||person(id).age<46)&&canBear()&&Math.floor(Math.random()*20)+1>=(fert()?fert()[1]:W.spouse===id&&flags.has('ho_want_child')&&!flags.has('ho_child_done')?11:17))pregs().push({by:id,w:heroW()?'hero':id,day:W.day,know:0,told:0,s:{}})}

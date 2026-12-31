@@ -28,7 +28,7 @@ You read, check, or write drafts. Do not change any files here, and do not open 
 
 ## Love
 - Everybody in romance is 18 or older, and nothing happens against anyone's will. The hero is 18 to 45 years old when the story begins, and can grow older and take part in later family stories. If you find any place where this can fail, put it first in the report.
-- What happens at night is only mentioned, never described: "X and Y made love" or "X and Y hooked up". Never while a child is in the house.
+- What happens at night is only mentioned, never described: "X and Y made love" or "X and Y spent the night together" (never "hooked up", which is not a word from that time). Never while a child is in the house.
 - Only women can become pregnant, by a man. There is always a chance.
 - How somebody asks fits who they are: a shy person is unsure, a bold one is not. A no may disappoint, but it never changes the bond.
 

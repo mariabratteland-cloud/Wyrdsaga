@@ -1,4 +1,5 @@
 WYRDSAGA: STORIES. The game code, file 10 of 12
+205:  return{id:'timecard',title:`Day ${yday()%90+1} of ${cap(W.season)}`,where:['farm'],needs:{},cast:[],time_:1,start:'a',steps:{a:{pic:{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[W.season]||'p1_2',day:true,text:line+(st.tip?'\n\n'+st.tip:''),choices:st.nx?[{t:st.nx.title||st.l,k:'adv',go:show_},...(more&&!g.f?[{t:'See this, and then stop the clock',k:'exp',go:()=>{W.go.stop=1;return show_()}}]:[])]:[...(g.f?[]:[home_]),{t:more?'Let time go on':'Go on',k:'adv',go:()=>goOn()}]}}}}
 206: /* the player walked away from it: the rest of the days wait by the fire */
 207: function goOff(){const g=W.go;W.go=null;goId=goTitle='';W.left=!g.f&&g.n-g.i>=7?g.n-g.i:0}
 208: /* things that happen in the village meanwhile: scenes that are ready, dreams about the gods, and small everyday things (meanwhile.js) */
@@ -147,8 +148,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 12
 
 ##### truelove.js
 1: /* ---- TRUE LOVE (Mawk): the golden wind, two who never grow old, and how their story ends ---- */
-2: /* gold dust in the picture. 'glitter' drifts through the room, 'swirl' goes around the two of them */
-3: let glitOn='';
-4: function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx==='swirl'?fx:'';let c=st.querySelector('canvas');if(c&&glitOn===mode)return;if(c)c.remove();glitOn=mode;if(!mode)return;
 
 === END OF FILE code-10.txt

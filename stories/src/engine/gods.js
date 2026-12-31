@@ -20,7 +20,7 @@ function godDream(){W.dreamt=W.dreamt||{};if(W.day-(W.dreamt.last||-99)<9)return
 function godLife(){const L=lives(),R=Math.random,d=W.day;if(!flags.has('ho_start_done'))return;
  for(const c of L.c.filter(c=>c.god))if(d-c.d>60&&R()<1/40)part(c);
  if(d>20&&R()<1/60&&!L.c.some(c=>c.god)){const G=GODS.filter(id=>CR[id]&&W.bond[id]&&!heroTie(id)&&!courted(id)&&!carries(id)),g=anyOf(G),V=g?Object.keys(HP.town.talks).filter(id=>!isGod(id)&&single(id)&&lasting(id)&&suits(g,id)):[];if(!V.length)return;const v=anyOf(V);
-  if(R()<.5){bothTell(g,v,'hooked');if(R()<.2)begin(g,v,0)}else{L.c.push({a:g,b:v,s:2,d,god:1});tellLater(g,'in_love',v);tellLater(v,'courting',g)}}}
+  if(R()<.5){bothTell(g,v,'glance');if(R()<.2)begin(g,v,0)}else{L.c.push({a:g,b:v,s:2,d,god:1});tellLater(g,'in_love',v);tellLater(v,'courting',g)}}}
 /* those who help a hero who is giving birth: Frigg, Eir, and now and then the dís of the family, the nisse or the seeress. A new one every time */
 const HELPER=[['frigg',0],['eir',0],['guardian',1],['frigg',1],['eir',1],['nisse',1],['frigg',2],['eir',2],['volva',2],['frigg',3],['eir',3],['guardian',3]],
  birthHelp=x=>{if(!carrier(x))return null;const[id,k]=HELPER[pfNo(x)%HELPER.length],h=(LF.own[id]||{}).helps;return h&&h[k]?{id,text:h[k].text}:null};
