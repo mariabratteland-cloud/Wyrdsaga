@@ -27,7 +27,8 @@ women.gruff.kick.2.0 women.gruff.after.2.0 women.gruff.kick.3.0 women.gruff.kick
 women.shy.kick.2.0 women.shy.after.2.0 women.shy.kick.3.0 women.shy.she.4.0 women.shy.belly.4.0 women.shy.kick.4.0 women.shy.after.4.0 women.shy.she.5.0 women.shy.belly.5.0 women.shy.kick.5.0 women.shy.birth.5.0 women.shy.after.5.0
 women.proud.kick.2.0 women.proud.after.2.0 women.proud.kick.3.0 women.proud.after.3.0 women.proud.belly.4.0 women.proud.kick.4.0 women.proud.she.5.0 women.proud.belly.5.0 women.proud.kick.5.0 women.proud.birth.5.0 women.proud.after.5.0
 women.merry.kick.2.0 women.merry.kick.3.0 women.merry.after.3.0 women.merry.belly.4.0 women.merry.kick.4.0 women.merry.after.4.0 women.merry.belly.5.0 women.merry.kick.5.0 women.merry.birth.5.0 women.merry.after.5.0
-women.odd.kick.2.0 women.odd.kick.3.0 women.odd.after.3.0 women.odd.belly.4.0 women.odd.kick.4.0 women.odd.after.4.0 women.odd.she.5.0 women.odd.belly.5.0 women.odd.kick.5.0 women.odd.birth.5.0 women.odd.after.5.0'''.split()
+women.odd.kick.2.0 women.odd.kick.3.0 women.odd.after.3.0 women.odd.belly.4.0 women.odd.kick.4.0 women.odd.after.4.0 women.odd.she.5.0 women.odd.belly.5.0 women.odd.kick.5.0 women.odd.birth.5.0 women.odd.after.5.0
+bergny.news.4.0 bergny.news.5.0 bergny.news.5.1 bergny.birth.3.0 bergny.birth.4.1 bergny.birth.5.0 bergny.birth.5.1 oddveig.news.3.0 oddveig.news.5.0 oddveig.news.5.1 oddveig.birth.5.0 oddveig.birth.5.1'''.split()
 # everybody without words of their own: which nature they have (part 4)
 NATURE={'men':{'warm':'thorolf eyvind kolbein bodvar vestein netmaker_m huldrekall jotun_man wolf_man','gruff':'hroar torgrim ulfar hrolf eilif isolf eld_m ravn_m troll_man',
 'shy':'ubbe sindri yngvi rannulf birk_m mild_m nokk dark_elf','proud':'ragnvald omund leidolf hrolleif ketil','merry':'njal skorri finn torfi arnkel torkel bard leik selkie_man','odd':'hjalmar geir myrk ask vig_m fossegrim'},
@@ -38,6 +39,12 @@ NEAR={'warm':'merry','merry':'warm','gruff':'proud','proud':'gruff','shy':'warm'
 MORE={'toste':['men.merry','men.warm'],'rurik':['men.shy','men.gruff'],'yusuf':['men.warm','men.merry'],'aslak':['men.merry','men.proud'],'ylva':['women.proud','women.gruff'],'vigdis':['women.gruff','women.proud'],'alva':['women.merry','women.warm']}
 
 TOK={'n','child','nth','num','had','p.he','p.him','p.his','p.He','p.Him','p.His','k.he','k.him','k.his','k.He','k.Him','k.His'}
+def check(id,L):
+    for t in L:
+        assert t not in seen or len(t)<40,(id,t);seen.add(t)
+        bad=[p for p in re.findall(r'\{([^}]*)\}',t) if p not in TOK]+re.findall(r'(?i)hooked up|\b(?:kitchen|knitting|coffee|potato|tomato|paper|book|clock|minute|button|angel|devil|bless\w*|hell)\b',t)
+        assert not bad,(id,bad)
+SIB={'small':[],'child':[],'teen':[]};VIL={}
 out={};cnt=0;used=set();seen=set();ids=set()
 for f in sorted(glob.glob('liv*_raw.json')):
     raw=open(f).read()
@@ -48,10 +55,15 @@ for f in sorted(glob.glob('liv*_raw.json')):
     A={}
     for who,K in json.loads(raw).get('again',{}).items():
         if who in('men','women'):A.update({who+'.'+z:v for z,v in K.items()})
+        elif who=='siblings':
+            for i,e in enumerate(K):
+                R=[[r['t'],r['text']] for r in e['replies']];assert len(R)==3;check(('sib',i),[e['text']]+sum(R,[]));SIB[e['age']].append({'t':e['text'],'r':R});cnt+=1
+        elif who=='village':
+            for e in K:check(('vil',e['who']),[e['text']]);assert e['who'] not in VIL;VIL[e['who']]=e['text'];cnt+=1
         else:A[who]=K
     for who,K in A.items():
         for key,N in K.items():
-            assert key in('sign','tell','she','guesses','belly','kick','heavy','birth','after'),(who,key)
+            assert key in('news','sign','tell','she','guesses','belly','kick','heavy','birth','after'),(who,key)
             for n,L in N.items():
                 assert n in'2345',n
                 for i,e in enumerate(L):
@@ -69,6 +81,6 @@ assert set(KIDS)<=ids,set(KIDS)-ids
 assert len(used)==len(FIX),'a correction was not used'
 MORE.update({i:[f'{g}.{z}',f'{g}.{NEAR[z]}'] for g,Z in NATURE.items() for z,v in Z.items() for i in v.split()})
 assert all(w in out for v in MORE.values() for w in v)
-out['_near']=MORE
+out['_near']=MORE;out['_sib']=SIB;out['_vil']=VIL
 json.dump(out,open('tester/liv.json','w'),ensure_ascii=False,separators=(',',':'))
 print('liv ok',cnt)

@@ -48,7 +48,7 @@ for(const x of [...PT.folk]){start();H.folk=x.f[0];const s=HP.scenes.find(s=>s.i
 /* 30 */
 start();W.spouse='toste';W.wed=1;W.day=26*360;flags.add('ho_true_love');flags.add('ho_au1');W.arc={[ARC.findIndex(a=>a[4].includes('ho_au3'))]:3*360};T(!!grower()&&grower().id==='thorir','thorir');{const g=trueLove();T(/son of Alva and Ubbe/.test(g.steps.a.text),'grand text')}W.day=22*360;T(!grower(),'too young');
 /* 31 */
-start();H.name='Bjorn the Red';for(let i=0;i<8;i++){W.kids=(W.kids||[]).concat({name:NG[i],gender:'girl',day:1,by:'rurik',t:{},m:{1:1},h:50})}W.preg=[{by:'rurik',w:'hero',day:W.day-275,know:1,told:1,s:{belly:1,kick:1}}];const bi=news0(),nm=bi.steps.a.choices.map(c=>c.win.effects.child.name);T(nm.length===3&&!nm.some(n=>/\d|Bjorn/.test(n)||used().has(n)),'names '+nm);
+start();H.name='Bjorn the Red';for(let i=0;i<8;i++){W.kids=(W.kids||[]).concat({name:NG[i],gender:'girl',day:1,by:'rurik',t:{},m:{1:1},h:50})}W.preg=[{by:'rurik',w:'hero',day:W.day-275,know:1,told:1,s:{belly:1,kick:1}}];const bi=news0(),nm=(bi.steps.name||bi.steps.a).choices.map(c=>c.win.effects.child.name);T(nm.length===3&&!nm.some(n=>/\d|Bjorn/.test(n)||used().has(n)),'names '+nm);
 /* 32, 33 */
 start();flags.add('ho_boy');flags.add('ho_leif_home');saveW();W.day+=720;T(yrs('leif')===2,'leif '+yrs('leif'));T(ageWord(112)==='a hundred and twelve'&&ageWord(79)==='seventy-nine'&&ageWord(100)==='a hundred','words '+ageWord(112));
 /* 35 */

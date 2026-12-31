@@ -10,6 +10,19 @@ function agGuess(x){const e=agLiv('guesses',x);if(!e)return null;x.told=W.day;x.
 /* the first weeks with one more */
 function agAfter(){const d=k=>W.day-k.day,i=(W.kids||[]).findIndex(k=>own_(k)&&!k.fa&&!k.fs&&k.day!=null&&d(k)>=8&&d(k)<60&&!gone(k)&&livHas(k.by,'after'));if(i<0)return null;const k=W.kids[i],e=agLiv('after',{by:k.by},k);if(!e)return null;
  return{...mk('fafter_'+i,e.title,[agPart(k),person('bergny')],e.t,agAns(e,{people:[{id:k.by,bond:7}]}),{pic:'p1_1',fx:'fire'}),now:()=>{for(const z of W.kids)if(z.day===k.day){z.fa=W.day;if(e.n>2)z.fs=W.day}}}}
+/* the aunt or the old midwife hears that there is one more, and a brother or sister does */
+const ELD={bergny:{2:'Telling Your Aunt',3:'Your Aunt Hears It Again',4:'Your Aunt Is Ready',5:'Your Aunt Has Lost Count'},oddveig:{2:'Oddveig Is Needed Again',3:'Oddveig Is Not Surprised',4:'Oddveig Knows the Way',5:'Oddveig Comes Straight to the Point'}};
+function agElder(x,id){const e=agLiv('news',x,null,id);return e&&mk('news_'+id,ELD[id][agBand(e.n)],[person(id)],e.t,agAns(e,{people:[{id,bond:6}]}),{pic:id==='oddveig'&&e.n<4?'p1_2':'p1_1'})}
+function agSib(){const U=W.agu||(W.agu={}),A=[];(W.kids||[]).forEach((k,i)=>{const a=kage(k);if(gone(k)||a<2||a>17)return;const b=a<6?'small':a<12?'child':'teen';SIBL[b].forEach((e,j)=>A.push({k,i,e,id:'sib.'+b+j,u:(U['sib.'+b+j]||0)*10+(k.sn||0)}))});if(!A.length)return null;
+ const low=Math.min(...A.map(a=>a.u)),J=A.filter(a=>a.u===low),{k,i,e,id}=J[Math.floor(Math.random()*J.length)];U[id]=(U[id]||0)+1;k.sn=(k.sn||0)+1;
+ return mk('sib_'+i,k.name+' Hears the News',[kidCast(k,i)],e.t,agAns(e,{}))}
+function agFamily(x){if(PASSING||!x.told||nthAll(x)<2||mon(x)>7)return null;const s=x.s,d=W.day-x.told;
+ if(d>=3&&!s.eld){s.eld=W.day;const e=agElder(x,livHome(x.by)&&(x.day+nthAll(x))%2?'oddveig':'bergny');if(e)return e}
+ if(d>=10&&!s.sib){s.sib=W.day;return agSib()}return null}
+/* whose words at the birth: the partner's, the aunt's or Oddveig's, in turn */
+function agBirth(x){const L=carrier(x)&&livHome(x.by)?['','bergny','oddveig']:[''],r=(x.day+nthAll(x))%L.length;for(const w of[...L.slice(r),...L.slice(0,r)]){const e=w?agLiv('birth',x,null,w):agLiv('birth',x);if(e)return{...e,elder:w}}return null}
+/* people in the village see it, and have one thing to say about it */
+function villageSay(id){const x=pregs().find(x=>x.told&&mon(x)>=5&&x.by!==id);if(!x||!VILL[id]||nthAll(x)<2||comp()===id)return'';const V=W.vil||(W.vil={});if(V[id]!=null&&W.day-V[id]<900)return'';V[id]=W.day;return VILL[id]}
 /* the words for this child, from the person's own, or from those that fit anybody */
 function agText(key,x,n){if(n<2)return'';const b=agBand(n),L=[...((AGAIN[x.by]||{})[key]||{})[b]||[]],G=(AGAIN.any[key]||{})[b]||[],k0=lastKid(x)||lastKid(),sm=k0&&!gone(k0)&&kage(k0)>=1&&kage(k0)<5,ok=A=>A.filter(t=>t[0]!=='~'||sm).map(t=>t.replace(/^~/,'')),M=ok(L).length?ok(L):ok(G);return M.length?agWords(pick('ag_'+(ok(L).length?x.by:'any')+key+b,M),x,n):''}
 const AGSAY=[

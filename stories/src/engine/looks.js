@@ -232,14 +232,14 @@ He goes on playing. Then he feels with one hand, and finds the hat, and turns co
 You take his hand and put it on your belly. He sits there with his spoon in the air. "One more goose," he says, very quietly. "It was only the porridge that I'd been wondering about."`]}}};
 const agBand=n=>Math.min(5,n);
 /* written for one person (livN.json): text and three answers. Never the same twice before all of them have been used */
-const LIV=@@LIVDATA@@,LIVN=LIV._near;delete LIV._near;
+const LIV=@@LIVDATA@@,LIVN=LIV._near,SIBL=LIV._sib,VILL=LIV._vil;for(const k of['_near','_sib','_vil'])delete LIV[k];
 /* whose words: the person's own, or those for the nature; the latter only for somebody who shares the hero's home */
 const livHome=id=>W.spouse===id||taken()===id||flags.has('ho_with_'+id),livOf=(id,m)=>{const own=LIV[id]?[id]:[],N=livHome(id)?LIVN[id]||[]:[];return m>=5?[...own,...N]:own.length?own:N.slice(0,1)},livHas=(id,key)=>livOf(id,2).some(w=>LIV[w][key]);
 const AGT={guesses:{2:'He Has Noticed Something',3:'He Has Noticed Something Again',4:'He Knows the Signs',5:'He Knows the Signs by Now'},belly:{2:'It Shows Again',3:'Again?',4:'Room for One More',5:'Everybody Knows Already'},kick:{2:'Hello in There',3:'Taking Turns',4:'Somebody Is Awake',5:'Everybody Wants a Turn'},heavy:{2:'Not Long Now, Again',3:'The Last Stretch',4:'Nearly There',5:'Slowly Does It'},after:{2:'Two of Them',3:'Three of Them',4:'Four of Them',5:'A Full House'}};
 const kidsHome=not=>(W.kids||[]).filter(k=>own_(k)&&k!==not&&!gone(k)&&kage(k)>=2&&kage(k)<16).length;
 /* key for the child that is on its way (x), or that has just come (born) */
-function agLiv(key,x,born){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=key==='sign'?'hero':x.by,m=key==='sign'?all:n;if(m<2||key!=='sign'&&m<5&&m!==all)return null;
- const b=agBand(m),S=who==='hero'?['hero']:livOf(who,m),L=S.flatMap(w=>((LIV[w][key]||{})[b]||[]).map((e,i)=>({...e,w,i}))),y=K.filter(k=>who==='hero'||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[L[i].w,key,b,L[i].i].join('.'),fit=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home),fresh=S.map(w=>fit.filter(i=>L[i].w===w&&!U[id(i)])).find(a=>a.length),I=fresh||fit;
+function agLiv(key,x,born,elder){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=elder||(key==='sign'?'hero':x.by),any=!!elder||key==='sign',m=any?all:n;if(m<2||!any&&m<5&&m!==all)return null;
+ const b=agBand(m),S=any?[who]:livOf(who,m),L=S.flatMap(w=>((LIV[w][key]||{})[b]||[]).map((e,i)=>({...e,w,i}))),y=K.filter(k=>any||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[L[i].w,key,b,L[i].i].join('.'),fit=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home),fresh=S.map(w=>fit.filter(i=>L[i].w===w&&!U[id(i)])).find(a=>a.length),I=fresh||fit;
  if(!I.length)return null;const low=Math.min(...I.map(i=>U[id(i)]||0));if(low&&I.length<3&&/^(tell|she|sign|birth|heavy)$/.test(key)&&low%2)return null;const J=I.filter(i=>(U[id(i)]||0)===low),i=J[Math.floor(Math.random()*J.length)],e=L[i],w=t=>lwords(t,x.by,null,y).replace(/\{nth\}/g,ORD[m]||'next').replace(/\{num\}/g,NUMW[m]||'many').replace(/\{had\}/g,NUMW[m-1]||'many');U[id(i)]=low+1;
  return{n:m,t:w(e.t),r:e.r.map(([a,c])=>[w(a),w(c)]),title:(AGT[key]||{})[b]}}
 const agAns=(e,eff)=>e.r.map(([a,b],j)=>ch(a,b,{xp:15,...eff},/^(Ask|Tell|Say|Promise|Explain|Admit|Thank|Whisper|Suggest|Agree|Confess|Answer|Announce|Remind|Break the news|Call|Tease|Offer to (?!help))/.test(a)?'talk':'do'));
@@ -251,6 +251,19 @@ function agGuess(x){const e=agLiv('guesses',x);if(!e)return null;x.told=W.day;x.
 /* the first weeks with one more */
 function agAfter(){const d=k=>W.day-k.day,i=(W.kids||[]).findIndex(k=>own_(k)&&!k.fa&&!k.fs&&k.day!=null&&d(k)>=8&&d(k)<60&&!gone(k)&&livHas(k.by,'after'));if(i<0)return null;const k=W.kids[i],e=agLiv('after',{by:k.by},k);if(!e)return null;
  return{...mk('fafter_'+i,e.title,[agPart(k),person('bergny')],e.t,agAns(e,{people:[{id:k.by,bond:7}]}),{pic:'p1_1',fx:'fire'}),now:()=>{for(const z of W.kids)if(z.day===k.day){z.fa=W.day;if(e.n>2)z.fs=W.day}}}}
+/* the aunt or the old midwife hears that there is one more, and a brother or sister does */
+const ELD={bergny:{2:'Telling Your Aunt',3:'Your Aunt Hears It Again',4:'Your Aunt Is Ready',5:'Your Aunt Has Lost Count'},oddveig:{2:'Oddveig Is Needed Again',3:'Oddveig Is Not Surprised',4:'Oddveig Knows the Way',5:'Oddveig Comes Straight to the Point'}};
+function agElder(x,id){const e=agLiv('news',x,null,id);return e&&mk('news_'+id,ELD[id][agBand(e.n)],[person(id)],e.t,agAns(e,{people:[{id,bond:6}]}),{pic:id==='oddveig'&&e.n<4?'p1_2':'p1_1'})}
+function agSib(){const U=W.agu||(W.agu={}),A=[];(W.kids||[]).forEach((k,i)=>{const a=kage(k);if(gone(k)||a<2||a>17)return;const b=a<6?'small':a<12?'child':'teen';SIBL[b].forEach((e,j)=>A.push({k,i,e,id:'sib.'+b+j,u:(U['sib.'+b+j]||0)*10+(k.sn||0)}))});if(!A.length)return null;
+ const low=Math.min(...A.map(a=>a.u)),J=A.filter(a=>a.u===low),{k,i,e,id}=J[Math.floor(Math.random()*J.length)];U[id]=(U[id]||0)+1;k.sn=(k.sn||0)+1;
+ return mk('sib_'+i,k.name+' Hears the News',[kidCast(k,i)],e.t,agAns(e,{}))}
+function agFamily(x){if(PASSING||!x.told||nthAll(x)<2||mon(x)>7)return null;const s=x.s,d=W.day-x.told;
+ if(d>=3&&!s.eld){s.eld=W.day;const e=agElder(x,livHome(x.by)&&(x.day+nthAll(x))%2?'oddveig':'bergny');if(e)return e}
+ if(d>=10&&!s.sib){s.sib=W.day;return agSib()}return null}
+/* whose words at the birth: the partner's, the aunt's or Oddveig's, in turn */
+function agBirth(x){const L=carrier(x)&&livHome(x.by)?['','bergny','oddveig']:[''],r=(x.day+nthAll(x))%L.length;for(const w of[...L.slice(r),...L.slice(0,r)]){const e=w?agLiv('birth',x,null,w):agLiv('birth',x);if(e)return{...e,elder:w}}return null}
+/* people in the village see it, and have one thing to say about it */
+function villageSay(id){const x=pregs().find(x=>x.told&&mon(x)>=5&&x.by!==id);if(!x||!VILL[id]||nthAll(x)<2||comp()===id)return'';const V=W.vil||(W.vil={});if(V[id]!=null&&W.day-V[id]<900)return'';V[id]=W.day;return VILL[id]}
 /* the words for this child, from the person's own, or from those that fit anybody */
 function agText(key,x,n){if(n<2)return'';const b=agBand(n),L=[...((AGAIN[x.by]||{})[key]||{})[b]||[]],G=(AGAIN.any[key]||{})[b]||[],k0=lastKid(x)||lastKid(),sm=k0&&!gone(k0)&&kage(k0)>=1&&kage(k0)<5,ok=A=>A.filter(t=>t[0]!=='~'||sm).map(t=>t.replace(/^~/,'')),M=ok(L).length?ok(L):ok(G);return M.length?agWords(pick('ag_'+(ok(L).length?x.by:'any')+key+b,M),x,n):''}
 const AGSAY=[

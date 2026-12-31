@@ -233,13 +233,13 @@ He goes on playing. Then he feels with one hand, and finds the hat, and turns co
 You take his hand and put it on your belly. He sits there with his spoon in the air. "One more goose," he says, very quietly. "It was only the porridge that I'd been wondering about."`]}}};
 const agBand=n=>Math.min(5,n);
 /* written for one person (livN.json): text and three answers. Never the same twice before all of them have been used */
-const LIV=@@LIVDATA@@,LIVN=LIV._near;delete LIV._near;
+const LIV=@@LIVDATA@@,LIVN=LIV._near,SIBL=LIV._sib,VILL=LIV._vil;for(const k of['_near','_sib','_vil'])delete LIV[k];
 /* whose words: the person's own, or those for the nature; the latter only for somebody who shares the hero's home */
 const livHome=id=>W.spouse===id||taken()===id||flags.has('ho_with_'+id),livOf=(id,m)=>{const own=LIV[id]?[id]:[],N=livHome(id)?LIVN[id]||[]:[];return m>=5?[...own,...N]:own.length?own:N.slice(0,1)},livHas=(id,key)=>livOf(id,2).some(w=>LIV[w][key]);
 const AGT={guesses:{2:'He Has Noticed Something',3:'He Has Noticed Something Again',4:'He Knows the Signs',5:'He Knows the Signs by Now'},belly:{2:'It Shows Again',3:'Again?',4:'Room for One More',5:'Everybody Knows Already'},kick:{2:'Hello in There',3:'Taking Turns',4:'Somebody Is Awake',5:'Everybody Wants a Turn'},heavy:{2:'Not Long Now, Again',3:'The Last Stretch',4:'Nearly There',5:'Slowly Does It'},after:{2:'Two of Them',3:'Three of Them',4:'Four of Them',5:'A Full House'}};
 const kidsHome=not=>(W.kids||[]).filter(k=>own_(k)&&k!==not&&!gone(k)&&kage(k)>=2&&kage(k)<16).length;
 /* key for the child that is on its way (x), or that has just come (born) */
-function agLiv(key,x,born){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=key==='sign'?'hero':x.by,m=key==='sign'?all:n;if(m<2||key!=='sign'&&m<5&&m!==all)return null;
- const b=agBand(m),S=who==='hero'?['hero']:livOf(who,m),L=S.flatMap(w=>((LIV[w][key]||{})[b]||[]).map((e,i)=>({...e,w,i}))),y=K.filter(k=>who==='hero'||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[L[i].w,key,b,L[i].i].join('.'),fit=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home),fresh=S.map(w=>fit.filter(i=>L[i].w===w&&!U[id(i)])).find(a=>a.length),I=fresh||fit;
+function agLiv(key,x,born,elder){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=elder||(key==='sign'?'hero':x.by),any=!!elder||key==='sign',m=any?all:n;if(m<2||!any&&m<5&&m!==all)return null;
+ const b=agBand(m),S=any?[who]:livOf(who,m),L=S.flatMap(w=>((LIV[w][key]||{})[b]||[]).map((e,i)=>({...e,w,i}))),y=K.filter(k=>any||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[L[i].w,key,b,L[i].i].join('.'),fit=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home),fresh=S.map(w=>fit.filter(i=>L[i].w===w&&!U[id(i)])).find(a=>a.length),I=fresh||fit;
 
 === END OF FILE again-1.txt
