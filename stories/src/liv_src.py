@@ -4,7 +4,8 @@ import json,glob,re
 FIX=[('"Is my kitchen going somewhere?"','"Is my house going somewhere?"'),('There is a little snort from the kitchen.','There is a little snort from inside the house.'),
 ('Your monthly bleeding is late, woke hungry and went straight to the chest','Your monthly bleeding is late. You woke up hungry this morning, and went straight to the chest'),
 ('a second hungry visitor in a nightshirt','a second hungry visitor in a very long shirt'),
-('Say you are still working it out','Say you think so, but are not quite sure')]
+('Say you are still working it out','Say you think so, but are not quite sure'),
+('The minute that hand comes off','The moment that hand comes off'),('Suggest a family meeting','Suggest calling everybody together'),('some dried berries and the end of a candle.','some dried berries and a bit of string.'),("You point to the way she's lying.",'You point to the way those fingers are folded.')]
 # needs children at home who are old enough to run about and talk
 KIDS='''hero.sign.3.1 hero.sign.5.0 hero.sign.5.1 hero.sign.5.2 hero.sign.5.3 hero.sign.5.4 toste.tell.3.1 toste.tell.4.0 toste.tell.4.1 toste.tell.5.0 toste.tell.5.1 toste.tell.5.3 toste.guesses.5.0
 toste.belly.4.0 toste.belly.5.0 toste.belly.5.1 toste.kick.2.1 toste.kick.3.0 toste.kick.3.1 toste.kick.4.0 toste.kick.4.1 toste.kick.5.0 toste.kick.5.1 toste.heavy.3.0 toste.heavy.3.1 toste.heavy.4.0 toste.heavy.5.0 toste.heavy.5.1
@@ -14,7 +15,28 @@ yusuf.tell.4.0 yusuf.tell.5.0 yusuf.guesses.5.0 yusuf.belly.4.0 yusuf.belly.5.0 
 aslak.tell.5.0 aslak.guesses.5.0 aslak.belly.3.0 aslak.belly.5.0 aslak.kick.2.0 aslak.kick.3.0 aslak.kick.3.1 aslak.kick.4.0 aslak.kick.5.0 aslak.heavy.5.0 aslak.birth.4.0 aslak.birth.5.0 aslak.after.2.0 aslak.after.3.0 aslak.after.3.1 aslak.after.4.0 aslak.after.5.0
 ylva.she.5.0 ylva.belly.4.0 ylva.belly.5.0 ylva.kick.2.0 ylva.kick.3.0 ylva.kick.3.1 ylva.kick.4.0 ylva.kick.5.0 ylva.heavy.5.0 ylva.birth.5.0 ylva.after.2.0 ylva.after.3.1 ylva.after.5.0
 vigdis.she.5.0 vigdis.belly.3.1 vigdis.belly.4.0 vigdis.belly.5.0 vigdis.kick.2.0 vigdis.kick.3.0 vigdis.kick.3.1 vigdis.kick.4.0 vigdis.kick.5.0 vigdis.heavy.4.0 vigdis.heavy.5.0 vigdis.after.2.0 vigdis.after.3.1 vigdis.after.4.0 vigdis.after.5.0
-alva.she.5.0 alva.belly.3.1 alva.belly.5.0 alva.kick.2.0 alva.kick.3.0 alva.kick.3.1 alva.kick.4.0 alva.kick.5.0 alva.heavy.5.0 alva.after.2.0 alva.after.3.0 alva.after.3.1 alva.after.4.0 alva.after.5.0'''.split()
+alva.she.5.0 alva.belly.3.1 alva.belly.5.0 alva.kick.2.0 alva.kick.3.0 alva.kick.3.1 alva.kick.4.0 alva.kick.5.0 alva.heavy.5.0 alva.after.2.0 alva.after.3.0 alva.after.3.1 alva.after.4.0 alva.after.5.0
+men.warm.kick.2.0 men.warm.after.2.0 men.warm.belly.3.0 men.warm.kick.3.0 men.warm.belly.4.0 men.warm.kick.4.0 men.warm.tell.5.0 men.warm.belly.5.0 men.warm.kick.5.0 men.warm.birth.5.0 men.warm.after.5.0
+men.gruff.kick.2.0 men.gruff.after.2.0 men.gruff.kick.3.0 men.gruff.after.3.0 men.gruff.belly.4.0 men.gruff.kick.4.0 men.gruff.after.4.0 men.gruff.tell.5.0 men.gruff.belly.5.0 men.gruff.kick.5.0 men.gruff.birth.5.0 men.gruff.after.5.0
+men.shy.kick.2.0 men.shy.after.2.0 men.shy.kick.3.0 men.shy.after.3.0 men.shy.kick.4.0 men.shy.tell.5.0 men.shy.belly.5.0 men.shy.kick.5.0 men.shy.birth.5.0 men.shy.after.5.0
+men.proud.kick.2.0 men.proud.kick.3.0 men.proud.kick.4.0 men.proud.after.4.0 men.proud.tell.5.0 men.proud.belly.5.0 men.proud.kick.5.0 men.proud.birth.5.0 men.proud.after.5.0
+men.merry.kick.2.0 men.merry.after.2.0 men.merry.kick.3.0 men.merry.belly.4.0 men.merry.kick.4.0 men.merry.after.4.0 men.merry.tell.5.0 men.merry.belly.5.0 men.merry.kick.5.0 men.merry.birth.5.0 men.merry.after.5.0
+men.odd.kick.2.0 men.odd.after.2.0 men.odd.kick.3.0 men.odd.after.3.0 men.odd.kick.4.0 men.odd.after.4.0 men.odd.tell.5.0 men.odd.belly.5.0 men.odd.kick.5.0 men.odd.birth.5.0 men.odd.after.5.0
+women.warm.belly.2.0 women.warm.kick.2.0 women.warm.after.2.0 women.warm.kick.3.0 women.warm.after.3.0 women.warm.belly.4.0 women.warm.kick.4.0 women.warm.after.4.0 women.warm.she.5.0 women.warm.belly.5.0 women.warm.kick.5.0 women.warm.birth.5.0 women.warm.after.5.0
+women.gruff.kick.2.0 women.gruff.after.2.0 women.gruff.kick.3.0 women.gruff.kick.4.0 women.gruff.she.5.0 women.gruff.belly.5.0 women.gruff.kick.5.0 women.gruff.birth.5.0 women.gruff.after.5.0
+women.shy.kick.2.0 women.shy.after.2.0 women.shy.kick.3.0 women.shy.she.4.0 women.shy.belly.4.0 women.shy.kick.4.0 women.shy.after.4.0 women.shy.she.5.0 women.shy.belly.5.0 women.shy.kick.5.0 women.shy.birth.5.0 women.shy.after.5.0
+women.proud.kick.2.0 women.proud.after.2.0 women.proud.kick.3.0 women.proud.after.3.0 women.proud.belly.4.0 women.proud.kick.4.0 women.proud.she.5.0 women.proud.belly.5.0 women.proud.kick.5.0 women.proud.birth.5.0 women.proud.after.5.0
+women.merry.kick.2.0 women.merry.kick.3.0 women.merry.after.3.0 women.merry.belly.4.0 women.merry.kick.4.0 women.merry.after.4.0 women.merry.belly.5.0 women.merry.kick.5.0 women.merry.birth.5.0 women.merry.after.5.0
+women.odd.kick.2.0 women.odd.kick.3.0 women.odd.after.3.0 women.odd.belly.4.0 women.odd.kick.4.0 women.odd.after.4.0 women.odd.she.5.0 women.odd.belly.5.0 women.odd.kick.5.0 women.odd.birth.5.0 women.odd.after.5.0'''.split()
+# everybody without words of their own: which nature they have (part 4)
+NATURE={'men':{'warm':'thorolf eyvind kolbein bodvar vestein netmaker_m huldrekall jotun_man wolf_man','gruff':'hroar torgrim ulfar hrolf eilif isolf eld_m ravn_m troll_man',
+'shy':'ubbe sindri yngvi rannulf birk_m mild_m nokk dark_elf','proud':'ragnvald omund leidolf hrolleif ketil','merry':'njal skorri finn torfi arnkel torkel bard leik selkie_man','odd':'hjalmar geir myrk ask vig_m fossegrim'},
+'women':{'warm':'una dis groa vala netmaker_w jotun_woman wolf_woman','gruff':'oddveig hallgerd ormhild halla brenna steinvor vigla eld_w ravn_w troll_woman','shy':'jorunn birk_w mild_w',
+'proud':'sigrun gunnvor eldrid solva valkyrie','merry':'grelod drifa thyra svala liv gudny hulder','odd':'aud alfdis tuva frida embla vig_w light_elf sea_woman'}}
+# from the sixth child on, when their own words have been used, those of a nature close to theirs
+NEAR={'warm':'merry','merry':'warm','gruff':'proud','proud':'gruff','shy':'warm','odd':'merry'}
+MORE={'toste':['men.merry','men.warm'],'rurik':['men.shy','men.gruff'],'yusuf':['men.warm','men.merry'],'aslak':['men.merry','men.proud'],'ylva':['women.proud','women.gruff'],'vigdis':['women.gruff','women.proud'],'alva':['women.merry','women.warm']}
+
 TOK={'n','child','nth','num','had','p.he','p.him','p.his','p.He','p.Him','p.His','k.he','k.him','k.his','k.He','k.Him','k.His'}
 out={};cnt=0;used=set();seen=set();ids=set()
 for f in sorted(glob.glob('liv*_raw.json')):
@@ -23,7 +45,11 @@ for f in sorted(glob.glob('liv*_raw.json')):
         a,b=json.dumps(a,ensure_ascii=False)[1:-1],json.dumps(b,ensure_ascii=False)[1:-1]
         if a in raw: raw=raw.replace(a,b);used.add(a)
     raw=raw.replace('kitchen','cookhouse')  # a Norse farm has no kitchen
+    A={}
     for who,K in json.loads(raw).get('again',{}).items():
+        if who in('men','women'):A.update({who+'.'+z:v for z,v in K.items()})
+        else:A[who]=K
+    for who,K in A.items():
         for key,N in K.items():
             assert key in('sign','tell','she','guesses','belly','kick','heavy','birth','after'),(who,key)
             for n,L in N.items():
@@ -41,5 +67,8 @@ for f in sorted(glob.glob('liv*_raw.json')):
                     out.setdefault(who,{}).setdefault(key,{}).setdefault(n,[]).append(x);cnt+=1
 assert set(KIDS)<=ids,set(KIDS)-ids
 assert len(used)==len(FIX),'a correction was not used'
+MORE.update({i:[f'{g}.{z}',f'{g}.{NEAR[z]}'] for g,Z in NATURE.items() for z,v in Z.items() for i in v.split()})
+assert all(w in out for v in MORE.values() for w in v)
+out['_near']=MORE
 json.dump(out,open('tester/liv.json','w'),ensure_ascii=False,separators=(',',':'))
 print('liv ok',cnt)
