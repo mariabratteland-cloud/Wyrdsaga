@@ -1,4 +1,156 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 28 of 30
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 28 of 31
+
+--- talks / an_owl
+p:
+  id: an_owl
+  name: Kveldrun
+  gender: woman
+  age: ancient
+  being: owl
+  role: A very old owl with marks like runes
+  fixed: 1
+  aka: [great eagle owl=Kveldrun; owl=Kveldrun]
+where:
+  1: at: forest, part: evening, needs: flags: [ho_an_owl_meet_done]
+  2: at: grove, part: evening, needs: flags: [ho_an_owl_meet_done]
+  3: at: pasture, part: evening, needs: flags: [ho_an_owl_meet_done]
+  4: at: home, needs: flags: [ho_an_owl_meet_done]
+greet:
+  1: text: "Are you awake?" you ask the great eagle owl. "It will clear before you get home," says Kveldrun. A cold drop of rain lands on the back of your neck.
+  2: text: You ask how long she's been sitting there. "The one on the left is sound," says Kveldrun. At the stream ahead you find two logs laid across the water.
+  3:
+    text: "Where are you?" you call. "You may put your foot down now," says Kveldrun. You look down. A hedgehog has just finished crossing the path between your feet.
+  4:
+    text: You greet Kveldrun and ask how the hunting went. "In your other sleeve," she says. You find a burr there. "That's what kept scratching you. I did quite well, thank you."
+    needs: bond: an_owl: 15
+  5:
+    text: "Did you hear me coming?" you ask. "I particularly liked the second verse," says Kveldrun. You were singing that on the far side of the hill.
+    needs: bond: an_owl: 15
+  6:
+    text: "May I sit here?" you ask. "The sky above that gap in the trees," says Kveldrun. You sit down to look. A streak of silver shoots straight across the gap.
+    needs: bond: an_owl: 30
+  7:
+    text: Kveldrun opens one great eye. "I saved it for you." You ask what she saved. "Listen." From the reeds comes the deep booming call of a bittern. "He has been practising all evening."
+    needs: bond: an_owl: 30
+  8:
+    text: You need only look up. Kveldrun moves along the branch until you're both under the thickest part of the tree. "No," she says softly. "You don't have to talk about it yet."
+    needs: bond: an_owl: 60
+topics:
+  1:
+    id: an_owl_1
+    t: Ask why her wings make no sound
+    text: "It was a vole," says Kveldrun. "A very old one, with one ear."
+      You ask what the vole has to do with it. She spreads a wing. The edge of each long feather looks like the teeth of a fine comb. "You wanted to know who first heard me coming. I still wonder how she did it."
+    repeat: False
+    effects: people: [id: an_owl, bond: 5], xp: 5
+  2:
+    id: an_owl_2
+    t: Ask if those marks are runes
+    text: "The woman who cut them had very cold hands." Kveldrun lowers her head. The pale marks above her eyes look so much like runes that you start sounding them out.
+      "On the stone, I mean," she says. "She copied them from my brow. It stands just up the path. Take a little moss off the top and you'll see."
+    repeat: False
+    effects: people: [id: an_owl, bond: 5], xp: 5
+  3:
+    id: an_owl_3
+    t: Ask how old Alder Bay is
+    text: "They were red," says Kveldrun. "The first doors. You could see them from the islands."
+      You ask how many winters ago that was. She looks down at the little lights along the shore. "I remember the first evening they shut those doors. I flew all the way round the houses looking for the people."
+    repeat: False
+    needs: bond: an_owl: 15
+    effects: people: [id: an_owl, bond: 5], xp: 5
+  4:
+    id: an_owl_4
+    t: Ask if she can see your dreams
+    text: "You can leave the oars behind," says Kveldrun. You stare at her. You have spent the last three nights in a dream trying to row a boat uphill.
+      "Can you see them or can't you?"
+      "I can hear you asking for a little more help on the left. Try sleeping on the other side."
+    repeat: False
+    needs: bond: an_owl: 15
+    effects: people: [id: an_owl, bond: 5], xp: 5
+  5:
+    id: an_owl_5
+    t: Ask which sound she likes best
+    text: "Just before dawn," says Kveldrun. You sit with her until the stars begin to fade. A blackbird sings a few notes and stops. Nothing answers. The bird tries again, a little louder. This time another blackbird takes up the tune far down the slope.
+      "There," she says. "Did you hear how much braver the first one got?"
+    repeat: False
+    needs: bond: an_owl: 30
+    effects: people: [id: an_owl, bond: 5], xp: 5
+  6:
+    id: an_owl_6
+    t: Ask whose question she could never answer
+    text: "I sat on a bare hill for a hundred winters," says Kveldrun. "One evening a woman climbed up to ask if I was lonely. I told her where to find her missing cow."
+      The owl turns away. "She came back with the cow. The three of us sat there till dawn."
+      You ask if she'd like you to stay. "Yes," she says at once.
+    repeat: False
+    needs: bond: an_owl: 60
+    effects: people: [id: an_owl, bond: 5], xp: 5
+more: "Is there anything else?" asks Kveldrun.
+
+--- quests / 1
+title: The Short End of the Stick
+start: ho_an_raven_trust_done
+end: ho_an_raven_quest_done
+steps:
+  1: [ho_an_raven_trust_done; Skrafa has found out something about a cloth seller. Go to the village in the daytime.]
+  2: [ho_an_raven_quest_done; You and Skrafa have dealt with the cloth seller.]
+
+--- quests / 2
+title: The Road That Walks at Night
+start: ho_an_owl_trust_done
+end: ho_an_owl_quest_done
+steps:
+  1: [ho_an_owl_trust_done; Something is wrong with the old road. Go to the forest path in the evening.]
+  2: [ho_an_owl_quest_done; You and Kveldrun have followed the road to the sea.]
+
+--- who / ylva
+stats: [STR; DEX]
+good: strong and quick
+yes: Ylva puts down the hammer before you have finished speaking. "Yes," she says. "Father!" she shouts over her shoulder. "I am ill!" "You are not," says Torgrim. "I will be back this evening," she shouts, and she has already gone past you.
+bye: "Already?" says Ylva. She looks at the sun, and swears. "Then I may just manage to get that plank in before it is dark." She hits you on the shoulder, hard. It means that she has had a nice day.
+road:
+  1: "If this takes a long time, I want something to hit," says Ylva.
+  2: Ylva has found a stick, and she is making it into a small boat while she walks. She does not notice it herself.
+  3: "You walk as if you had a load on board," says Ylva. "Straighten your back. There. Now you will get there faster."
+kinds:
+  old: Ylva stands with her weight on her heels, ready to run. "I am not afraid of what I can hit," she whispers. "But this you cannot hit."
+  danger: Ylva already has the axe in her hand. Her eyes are shining. "You take the left side," she says. "I take the rest."
+  people: Ylva leans against the wall with her arms crossed. "People," she says quietly. "Ships only creak when something is wrong."
+  water: Ylva looks at the wind, the ropes and the water, one after another. "It will hold," she says. "For a while. So let us be quick."
+  work: Ylva has rolled up her sleeves before anybody has asked her. "Who has tied THIS knot?" she says, deeply shaken.
+  kin: Ylva stops a little way off. "This is yours," she says. "I will stand here and look at something." She looks very hard at a stone.
+win:
+  1: "HA!" shouts Ylva, and hits you on the back so that you lose your breath.
+  2: Ylva nods slowly, the way she does when a plank fits. From her that is a long speech.
+  3: "I would have done it in the same way," says Ylva. She thinks about it. "Almost as well."
+lose:
+  1: "I have sunk better boats than that," says Ylva, and pulls you to your feet. "You build a new one. Come on."
+  2: Ylva presses her lips together. It takes a while before you understand that she is trying not to laugh.
+  3: "That was a bad plan," says Ylva. "I liked it."
+
+--- who / rurik
+stats: [CON; WIS]
+good: calm and tough
+yes: Rurik looks at you, at the sheep, and at you again. "Tora can be with Oddveig," he says. He fetches his staff. A little further down the path he adds: "Nobody usually asks me."
+bye: "The sheep," says Rurik. He stays standing there for a moment, as if there was more. "It was a good day," he says at last, and he goes red under his beard. Then he walks up the hill with long steps.
+road:
+  1: Rurik walks half a step behind you. It is an old habit. That is where one stands if one wants to look after somebody.
+  2: "It is going to rain," says Rurik. There is not a cloud in the sky. Ten minutes later you are both wet.
+  3: Rurik hands you half a cheese without a word. He has carried it inside his shirt, so it is warm.
+kinds:
+  old: Rurik takes off his cap and lowers his head a little. "The sheep never graze here," he says. "They know why."
+  danger: Rurik places himself in front of you. He does not seem to think about it. "Breathe slowly," he says. "They notice it if you do not."
+  people: Rurik stops by the door. People look at his scars and then at the floor. He stays there anyway, because you are here.
+  water: Rurik puts his staff down in the mud to feel how deep it is. "Slowly," he says. "One foot at a time."
+  work: Rurik takes the heaviest end without saying anything, and looks surprised when somebody thanks him.
+  kin: Rurik puts a big hand on your shoulder, only for a moment. "I will wait by the path," he says. "Take the time you need."
+win:
+  1: Rurik says nothing, but he smiles, slowly, and it makes him look ten years younger.
+  2: "Well done," says Rurik. He uses words as if he had to pay for them, so you keep these two.
+  3: Rurik breathes out. You had not seen that he was holding his breath.
+lose:
+  1: Rurik lifts you up, brushes the dirt off you, and turns you in the right direction, as he does with the lambs.
+  2: "It happens," says Rurik. He shows you a long scar on his arm. "That was a goose," he says.
+  3: Rurik does not say that it was stupid. He only gives you his cloak.
 
 --- who / vigdis
 stats: [CHA; INT]
@@ -257,236 +409,5 @@ as_: 1
 t: Ask Aslak, who has sold goods for all the traders
 x: Aslak turns the scrap of leather over in his hand. The laughter goes out of his face. "Red stitches," he says. "I know that cord. I held that purse while he counted out my pay for the bear." He looks through the gap in the hanging, straight at Grani.
   "I have sung about that man for silver," says Aslak. "The next song he gets for nothing."
-
---- with / 13
-s: ho_barrel
-k: tell
-w: njal
-as_: 0
-t: Let Njal go in with Ubbe
-x: "Come, my boy," says Njal, and puts an arm round Ubbe as far up as he can reach. You all go in together. "It was me," says Ubbe. It comes out as a squeak. "It was leaking, and I wanted to mend it."
-  "And I saw it roll past and thought that it was the ale I had drunk," says Njal. "So we are two who should have said something." Yusuf looks from one to the other. Then he begins to laugh. Alva has gone very quiet. "So it was YOU who came with the flowers," she says.
-
---- with / 14
-s: ho_vigdis1
-k: pole
-w: rurik
-as_: 0
-t: Ask Rurik to take hold
-x: Rurik reaches down with one arm, takes Vigdis by the belt, and lifts her up as he lifts sheep out of ditches: calmly, with a small "so, so, so". He puts her on her feet, turns her around and checks that she has all her legs.
-  "Did you just say so, so, so to me?" asks Vigdis, with water running out of her ears. Rurik turns the same red as her best yarn.
-
---- with / 15
-s: ho_aslak1
-k: sale
-w: ylva
-as_: 2
-t: Shout to Ylva that the rope is about to go
-x: Ylva sees the rope, the foot and the boat, and does not waste one word. The axe flies past your ear and cuts the rope off at the post. The end whips past the young man's ankle and tears off the hem of his green coat.
-  It is quiet for a moment. "Sold!" he calls weakly, "to the lady with the axe." You help him down before his knees give way.
-
---- folk / 1
-s: ho_mound
-k: knock
-f: [Changeling; Hidden-folk-born]
-as_: 2
-t: Knock the way your family knocks
-x: Three short ones and one long. Nobody has taught you, your hand knows it. It becomes completely silent. Then a whole room full of people begins to laugh and shout down there, all at once.
-  "It is one of OURS!" somebody calls. When you turn around, a woman in a blue skirt is standing there. She pinches your cheek. "You have grown," she says. "They feed you well, those up there."
-
---- folk / 2
-s: ho_rurik2
-k: wolves
-f: [Wolf-kin]
-as_: 2
-t: Answer the wolves in their own language
-x: You walk out of the firelight, put your head back and howl. It starts down in your feet. *These are mine,* it says. *The hill is mine. Go in peace.* Behind you Rurik drops his spear.
-  For a while there is no answer. Then it comes, from five throats, long and respectful, and the green eyes go out. The oldest of them comes a little closer first. She puts something down in the grass. It is the lamb, wet and angry, without a scratch.
-
---- folk / 3
-s: ho_rurik2
-k: wolves
-f: [Fossegrim-born]
-as_: 2
-t: Play the wolves to sleep
-x: You play the way the water runs at night, over and over. The sheep lie down first. Then Tora. The green eyes become narrow, and blink, and there is a thud in the dark, and one more. Six wolves are lying in a row in the grass, snoring.
-  The lamb is asleep on top of the biggest one. Rurik fetches it on tiptoe. "How long will they sleep?" he whispers. "Until I am hungry," you whisper back.
-
---- folk / 4
-s: ho_rurik2
-k: wolves
-f: [Valkyrie-born]
-as_: 1
-t: Look the biggest wolf in the eyes and tell it that nobody dies tonight
-x: You walk straight up to it. The wolf looks at you, and it sees what the dying see. You shake your head. "Nobody here," you say. "Not tonight. Not one." It is not a threat. It is only the way it is.
-  The wolf bows its head and turns away, and the others follow. When Rurik comes back up from the stream with the lamb under his arm, there is snow on your shoulders. He brushes it off without asking.
-
---- folk / 5
-s: ho_low_water
-k: shore
-f: [Sea-born]
-as_: 1
-t: Let the water tell you what is inside the wall
-x: You put your hand in the pool and listen. The water has been in there. It tells you about cut stones, a wooden board, and a big, wet man who is swearing. You go up to the field, find a flat stone and lift it.
-  Grani is sitting there with seaweed in his hair. "How did you know that I was here?" he asks. "You splash," you say.
-
---- folk / 6
-s: ho_birches
-k: wood
-f: [Hidden-folk-born; Hulder; Huldrekall-born]
-as_: 2
-t: Greet the woman whom nobody else can see
-x: You can see her quite clearly. She is standing with a pail in one hand and a cow's tail in her face. "Good day, cousin," you say.
-  She jumps, and spills milk on her shoes. "Do not DO that," she says. "I have been invisible all day. One gets used to it." Then she sees who you are, and she begins to smile. "Come in, come in. Mind the root. That root is what I wanted to talk to somebody about."
-
---- folk / 7
-s: ho_stone
-k: moss
-f: [Dwarf]
-as_: 0
-t: Read the stone with your thumbs
-x: Time has eaten half the letters, but the stone remembers where the chisel stood. You close your eyes and let your thumbs walk. "Bergny's father raised this stone for his sister Asa," you say. "She filled the house by the bay with children that were not her own. Nine she fed. Nine she loved."
-  You stop. "He cried when he cut the last word," you say. "It is deeper on the one side." When you tell your aunt that, she has to go out and look at the hens for a while.
-
---- folk / 8
-s: ho_ylva1
-k: launch
-f: [Jötunn-blooded; Troll-born]
-as_: 1
-t: Hold the ship
-x: You walk out in front of it, put your hands on the bow and push back. Your feet dig two long ditches in the beach. Then the ship stops, with a crack. It becomes very quiet. There are two hand marks in the oak, and a long white scratch where it scraped against a stone.
-  Ylva gets her sleeve loose, gets up and looks at you, and at the ship, and at you. "Can you come tomorrow as well?" she asks.
-
---- folk / 9
-s: ho_rurik1
-k: bog
-f: [Light elf]
-as_: 0
-t: Walk out over the bog without sinking
-x: You do as you did when you were little and nobody was looking: you do not think about your own weight. The moss hardly bends. You walk out to the girl, take her under the arms and lift her up, with the lamb and everything.
-  "You are walking on it," says Tora with big eyes. "Do not say it aloud," you say. "Then it will notice." Rurik has pulled himself out by a fence post. He is standing on the edge with his mouth open. He closes it, and wraps you both in his cloak.
-
---- folk / 10
-s: ho_two_secrets
-k: stall
-f: [Dark elf]
-as_: 0
-t: Look into the dark under the stall
-x: For everybody else it is black under there. For you it is as bright as day. On the underside of the seat there is a whole village of small marks: a fish with a crooked tail, an onion, a cup with a line through it.
-  You tell her what you see. "Oh, THERE it is!" says Grelod. "I have not been able to read that since my eyes went." She gives you an onion. "How many goats?" she asks. You count. There are nineteen. All of them are the same goat.
-
---- folk / 11
-s: ho_drum_silver
-k: hole
-f: [Changeling]
-as_: 1
-t: Pretend to be Grani's best friend, and borrow his purse
-x: You sit down beside Grani, laugh at the right places, and forget to give him back his purse after you have admired it. He does not notice it. People never notice you when you do not want them to.
-  Behind the hanging you hold the cord up against the scrap from the hole. The red stitches fit together like two halves of a word. "I am very glad that you are on my side," says Drifa.
-
---- folk / 12
-s: ho_leeks
-k: thing
-f: [God-blooded]
-as_: 2
-t: Ask them all to put their hand on the stone and tell the truth
-x: You lay your own hand on the old stone. It is only a stone. But there is thunder somewhere far away, and the hair stands up on everybody's arms.
-  "I stole a turnip in the spring," says a man at the back. "I have told everybody that I am forty," says a woman. "Three," says Thorolf. "I have slept through three offerings. This year." And Ubbe comes forward with his bucket. "I think that it was me," he says. "Almost."
-
---- folk / 13
-s: ho_barrel
-k: tell
-f: [Mortal human]
-as_: 0
-t: Tell him about the worst thing you ever broke
-x: You tell him about your aunt's big soup pot, the goat and the roof. You were eleven. You hid in the barn for two days. "And then?" asks Ubbe. "Then I went in and said it," you say. "She had known all the time. She had put food outside the barn."
-  Ubbe gets up. He goes in, with you beside him. "It was me," he says. It comes out as a squeak, and then as something stronger. Yusuf looks at the half barrel, and at the boy. "You wanted to MEND it?" he says. Alva has stopped with nine cups in her hands.
-
---- folk / 14
-s: ho_vigdis1
-k: pole
-f: [Sea-born]
-as_: 1
-t: Jump into the well
-x: You hop over the edge and land in the water with hardly a splash. It is dark and cold, and very nice. You come up right under Vigdis, take her on your shoulders and push. She goes up like a cork.
-  "There is somebody IN there!" shouts Vigdis. "Yes," you call from below. "Do you want your bucket?" You also find four spoons, a shoe and a rather confused frog.
-
---- folk / 15
-s: ho_two_secrets
-k: stall
-f: [Huldrekall-born]
-as_: 2
-t: Smell your way to the silver
-x: Silver smells of cold and rain. You close your eyes, turn around once, and point at the box under the stall. Inside lies a little twist of silver, wrapped in a piece of blue cloth.
-  Grelod looks at your nose with new interest. "Could you come by on Saturdays?" she asks. "I lose things."
-
---- kind / ho_mound
-old
-
---- kind / ho_stone
-old
-
---- kind / ho_birches
-old
-
---- kind / ho_ylva1
-water
-
---- kind / ho_rurik1
-water
-
---- kind / ho_rurik2
-danger
-
---- kind / ho_work
-work
-
---- kind / ho_barrel
-people
-
---- kind / ho_vigdis1
-water
-
---- kind / ho_aslak1
-water
-
---- kind / ho_two_secrets
-people
-
---- kind / ho_low_water
-water
-
---- kind / ho_leeks
-people
-
---- kind / ho_drum_silver
-people
-
---- kind / ho_reed_market
-people
-
---- kind / ho_f2_hum
-people
-
---- kind / ho_f2_dwarf
-work
-
---- kind / ho_f2_valk
-people
-
---- kind / ho_f2_wolf
-danger
-
---- kind / ho_f2_hid
-people
-
---- kind / ho_f2_sea
-danger
-
---- kind / ho_f2_jot
-danger
-
---- kind / ho_f2_lelf
-kin
 
 === END OF FILE hearth-people-28.txt

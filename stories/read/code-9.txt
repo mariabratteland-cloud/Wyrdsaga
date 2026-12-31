@@ -1,4 +1,11 @@
 WYRDSAGA: STORIES. The game code, file 9 of 12
+87: ['Say that it is {k.his} life, and that {k.he} must choose','"It is not my choice," you say. "It is yours." {k.name} walks around the village for a whole day. {k.He} asks Njal, and Hroar, and the goat. In the evening {k.he} comes in and sits down. "I will learn a trade," {k.he} says, "but here. I have made an agreement with the smith, the shipbuilder and Yusuf. One winter each." {k.He} holds out {k.his} hand to you, like a grown trader. You shake it.','stubborn',8,'made an agreement with three masters at the age of twelve, all alone.']]],
+88: [16,'The Light in the Boat Shed','p4_3',`It is the middle of the night, and {k.name}'s bed is empty. {k.He} is sixteen, and you tell yourself that it is nothing to worry about. Then you put on your cloak and go out to worry properly.
+89: 
+90: There is a light in the boat shed. {k.name} is sitting on the floor with a map, a bundle of dried fish and your old travelling cloak. {k.He} starts when {k.he} sees you, but {k.he} does not try to hide any of it.
+91: 
+92: "I was going to tell you," says {k.name}. "There is a ship that needs one more pair of hands. It will be back before the winter." {k.He} looks at the map. "I am not unhappy here. It is only that I know every stone in this bay. And I lie awake, and wonder what the stones are like in other places."`,[
+93: ['Give {k.him} your blessing, and better food than that','"You cannot live on that fish," you say. "It is older than you are." You go home together and wake up the house, and by sunrise there is so much food on the table that the ship will lie deeper in the water. {k.name} hugs you hard on the pier. {k.He} is back before the first snow, with brown arms, a scar, and a stone from another bay in {k.his} pocket. It is for you.','bold',10,'sailed out at sixteen, and came home before the snow with a stone from another bay.'],
 94: ['Ask {k.him} to wait two years','"Two years," you say. "Then you will be a grown {man}, and I will row you out to the ship myself." {k.name} is angry for eleven days. On the twelfth {k.he} comes and asks you to teach {k.him} how to steer by the stars, since {k.he} is going to need it. You sit on the roof together every clear night that whole winter. The goat comes, too.','clever',5,'waited with going to sea, and learned to steer by the stars on your roof.'],
 95: ['Say that you have lain awake like that, too','You sit down on the floor. You tell {k.him} about the places you have thought of in the dark, and the ships that you did not go on board. {k.name} has never heard it before. {k.He} looks at you as if you were somebody {k.he} had just met. "Then come with me," {k.he} says. "For one week. We say that it is about fish." You do. It is the best week you can remember, and you do not catch a single fish.','funny',10,'took you along on a week at sea that had nothing to do with fish.']]],
 96: [18,'A Chair of Your Own','p1_1',`{k.name} is eighteen, and there is hardly any room for {k.him} under the beam in the kitchen any more. {k.He} has eaten breakfast, carried in the water and washed {k.his} bowl. Now {k.he} is standing there with {k.his} hands behind {k.his} back, as {k.he} did when {k.he} was small and had broken something.
@@ -89,21 +96,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 181:  return L.filter(id=>{const p=id&&person(id);return p&&grown(p)&&!isGod(id)&&!held(id)&&!apart(id)&&!(id==='toste'&&(tosteAway()||flags.has('ta_kiss_waits')))&&!(W.hurt&&W.hurt.id===id)&&(id===W.spouse||flags.has('ho_night_'+id)||id===tk&&W.hope&&W.hopeFor===id)})}
 182: /* nights together are counted (W.nc), not told. Each one can lead to a child */
 183: function nightsOn(){const N=W.nc||(W.nc={}),main=other();for(const id of mates()){if(heavyNow()||pregs().some(x=>x.by===id&&!carrier(x)&&mon(x)>=8)||W.born&&W.day<W.born+40||Math.random()>=(id===main?.29:.08))continue;N[id]=(N[id]||0)+1;
-184:  if(canHave(id)&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&Math.random()<(fert()?{always:1,high:.2,low:.001,never:0}[trick('fert')]:HOPE[hope()][1]))conceive(id)}}
-185: /* one day goes by. Returns something when the clock has to stop */
-186: function dayOn(c){W.day++;W.season=seasonOf();liveDay();
-187:  nightsOn();
-188:  const hd=heardOf();if(hd)return{nx:hd,l:'Somebody wants to talk'};
-189:  PASSING=c.q;const nw=news();PASSING=false;if(nw&&c.q&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
-190:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
-191:  if(yday()===270){const fe=feastNow();if(fe){W.part=2;W.late=0;return{nx:fe,l:'It is Winter Nights'}}}
-192:  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
-193:  const late=tooLate();if(late)return{tip:late};
-194:  if(moonIn()===0&&!(W.did.moonstop>W.day-85)&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end))&&(W.did.moonstop=W.day))/* once in a season is enough */return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
-195:  return null}
-196: function pass(n,f){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.left=0;goId='';W.go={n,i:0,d0:W.day,s0:W.season,f:f||'',seen:[],ev:[],last:W.day-6,q:n>360};return goOn()}
-197: /* time goes by one day at a time (Mawk 30.12): something happens, you live it, and the clock goes on by itself until all the days have gone. Then one summary of everything.
-198:    W.go = {n: how many days, i: gone, ev: what happened, seen: scenes already shown, last: the day of the last one, q: more than a year, only the big things, stop: the player wants to stay} */
-199: let goId='',goTitle='';
 
 === END OF FILE code-9.txt

@@ -1,0 +1,2945 @@
+{
+ "pack": "hearth",
+ "version": 1,
+ "scenes": [
+  {
+   "id": "an_raven_meet",
+   "title": "A Voice for Sale",
+   "label": "Find out who is selling your voice",
+   "k": "exp",
+   "at": "well",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "start": "voice",
+   "who": "an_raven",
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_an_raven_meet_done"
+    ],
+    "day": 3
+   },
+   "cast": [
+    {
+     "id": "an_raven",
+     "name": "Skrafa",
+     "gender": "woman",
+     "being": "raven",
+     "role": "An adult raven who trades secrets.",
+     "age": "ancient",
+     "fixed": 1,
+     "aka": [
+      "raven=A raven"
+     ]
+    }
+   ],
+   "steps": {
+    "voice": {
+     "text": "\"Who will give me a secret for the voice of the next person to come round that corner?\"\n\nYou stop just short of the well. \"I wouldn't give you a rotten egg for it,\" you mutter.\n\n\"I wouldn't give you a rotten egg for it,\" says your own voice, loud enough to carry to the harbour.\n\nOn the well beam sits a raven with a scar across her beak and one silver-white feather on her breast. \"I'm Skrafa. Nobody's made me an offer yet. Would you like to buy it yourself? Or have you heard a better voice for sale?\"",
+     "choices": [
+      {
+       "t": "Offer a secret that belongs to you",
+       "k": "talk",
+       "win": {
+        "text": "You whisper that sometimes, when the road is empty, you practise giving orders to a great army. \"How many men?\" she whispers back. \"About six thousand.\"\n\nSkrafa takes a good look round. \"Very well. You may keep your voice. But I'd dearly like to hear you get that lot across the little bridge.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 8
+          }
+         ],
+         "xp": 10,
+         "log": "You traded a private ambition for Skrafa's promise to leave your voice alone.",
+         "flags": [
+          "ho_an_raven_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Offer Skrafa the onion seller's voice for silver",
+       "k": "do",
+       "win": {
+        "text": "You point to a man selling onions and repeat his cry. Skrafa gives you a piece of silver from under her foot. \"Half price!\" she cries in his voice. In a moment he's up to his elbows in customers.\n\nHe looks across at you. \"I could do with some help here.\" Skrafa looks at the crowd. \"So could I. Who's that with the splendid cough?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 2
+          }
+         ],
+         "silver": 1,
+         "log": "You earned silver by letting Skrafa play a trick on an onion seller.",
+         "flags": [
+          "ho_an_raven_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": -1,
+       "th": "people",
+       "bad": 1
+      },
+      {
+       "t": "Ask to hear the goods first",
+       "k": "talk",
+       "win": {
+        "text": "In your voice Skrafa says, \"I have a very fine tail.\"\n\n\"I have a very fine tail?\" you repeat, astonished. \"I've never said that in my life.\"\n\n\"You have now,\" she says. She hops along the beam, waiting. \"Would you like another try?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 6
+          }
+         ],
+         "log": "You found out how Skrafa collects voices at the well.",
+         "flags": [
+          "ho_an_raven_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    }
+   }
+  },
+  {
+   "id": "an_raven_trust",
+   "title": "The Secret Under Her Tongue",
+   "label": "See why Skrafa will not open her beak",
+   "k": "talk",
+   "at": "harbour",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "start": "tongue",
+   "who": "an_raven",
+   "needs": {
+    "flags": [
+     "ho_an_raven_meet_done"
+    ],
+    "not_flags": [
+     "ho_an_raven_trust_done"
+    ],
+    "after": {
+     "an_raven_meet": 3
+    }
+   },
+   "cast": [
+    {
+     "id": "an_raven",
+     "name": "Skrafa",
+     "gender": "woman",
+     "being": "raven",
+     "role": "An adult raven who trades secrets.",
+     "age": "ancient",
+     "fixed": 1,
+     "aka": [
+      "raven=Skrafa"
+     ]
+    }
+   ],
+   "steps": {
+    "tongue": {
+     "text": "Skrafa has been walking up and down the pier with her beak shut tight. At last she spits a little blue flame into an empty shell.\n\n\"Somebody paid me a secret and then asked for it back. It's a beauty. If it gets out, people will be laughing all the way to Iceland.\"\n\nThe flame leans towards your ear. You hear the first word. Skrafa covers it with a foot. \"I want to give it back. I can't fly and keep my foot on it. Can you help?\"",
+     "choices": [
+      {
+       "t": "Carry the shell with both hands over it",
+       "k": "do",
+       "win": {
+        "text": "The little flame tickles your palms. It offers to tell you the ending first. You sing loudly enough to drown it out until Skrafa lights on a windowsill.\n\nA woman takes the shell. The flame goes out. \"Did you hear much?\" she asks.\n\n\"Six verses about a very ugly horse,\" says Skrafa. \"That's my friend singing.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 19
+          }
+         ],
+         "xp": 15,
+         "log": "You carried a secret back to its owner without listening.",
+         "flags": [
+          "ho_an_raven_trust_done",
+          "ho_an_raven_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Bring the owner to the pier",
+       "k": "talk",
+       "win": {
+        "text": "Skrafa scratches a picture of a door in the sand. You recognise the row of carved seals above it. The woman who answers your knock comes running.\n\nWhen the flame is safely back under her tongue she asks how much she owes. \"My friend did the running,\" says Skrafa. \"You can pay us by telling me how you ran so fast in those shoes.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 16
+          }
+         ],
+         "xp": 10,
+         "log": "You brought a woman to the pier to take back her secret.",
+         "flags": [
+          "ho_an_raven_trust_done",
+          "ho_an_raven_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Let Skrafa borrow your empty purse",
+       "k": "do",
+       "win": {
+        "text": "You tip out the crumbs and Skrafa coaxes the little flame inside. She flies off with the strings in her beak. You have just begun to wonder if that was wise when the purse lands at your feet.\n\n\"You lent me a place to keep a secret,\" she says. \"I'll do the same for you, friend. Whenever you like.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 13
+          }
+         ],
+         "xp": 5,
+         "log": "Skrafa trusted you with a secret and brought your purse back empty.",
+         "flags": [
+          "ho_an_raven_trust_done",
+          "ho_an_raven_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p4_3",
+     "day": true
+    }
+   }
+  },
+  {
+   "id": "an_raven_quest",
+   "title": "The Short End of the Stick",
+   "label": "See what Skrafa has measured at the market",
+   "k": "adv",
+   "at": "well",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "start": "start",
+   "who": "an_raven",
+   "needs": {
+    "flags": [
+     "ho_an_raven_trust_done"
+    ],
+    "not_flags": [
+     "ho_an_raven_quest_done"
+    ],
+    "after": {
+     "an_raven_trust": 4
+    }
+   },
+   "cast": [
+    {
+     "id": "an_raven",
+     "name": "Skrafa",
+     "gender": "woman",
+     "being": "raven",
+     "role": "An adult raven who trades secrets.",
+     "age": "ancient",
+     "fixed": 1,
+     "aka": [
+      "raven=Skrafa"
+     ]
+    }
+   ],
+   "steps": {
+    "start": {
+     "text": "Skrafa lands beside you with a stick as long as your forearm. \"Tell me where you hide from visitors and I'll tell you who owes half the village a strip of cloth.\"\n\nYou name a spot behind the hay. She drops the stick. \"The cloth seller measures with that. It's two fingers shorter than the village measure. His helper showed me. She's afraid of losing her place.\"\n\nA cart is waiting to take the trader to the harbour. His customers are heading home with cloth for new cloaks.",
+     "choices": [
+      {
+       "t": "Bring the customers back without naming the helper",
+       "k": "do",
+       "win": {
+        "text": "You run down both paths from the well. By the time you're back your throat hurts and a dozen customers have laid their lengths of cloth out on the grass. The helper slips into the crowd. Skrafa flies over them counting the cloaks. \"Eleven, twelve, and one excellent place to hide from visitors.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_an_raven_ahead"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Give the nearest rival the story for silver",
+       "k": "talk",
+       "win": {
+        "text": "You tell the rival how you got the stick. He pays two pieces of silver and shouts that the cloth seller's own helper has caught him cheating. The helper turns away. \"I never said who it was,\" you tell Skrafa. \"How many helpers did you see?\" she asks. The trader begins loading the cloth in a hurry.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": -2
+          }
+         ],
+         "silver": 2,
+         "flags": [
+          "ho_an_raven_behind"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": -1,
+       "th": "word",
+       "bad": 1
+      },
+      {
+       "t": "Check the stick yourself before raising a fuss",
+       "k": "do",
+       "win": {
+        "text": "You carry it to the measuring marks cut into a post beside the well. Two fingers short, exactly as Skrafa said. By the time you've checked both ends for a split, the helper has noticed you. She points urgently to the cloth seller's cart. The driver has taken up the reins.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 1
+          }
+         ],
+         "flags": [
+          "ho_an_raven_even"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    },
+    "work": {
+     "text": "The helper gets the driver to wait. When you show the seller his short stick he pulls a second one from under the seat. It fits the marks on the post exactly.\n\n\"That first one's for winding thread,\" he says. \"Show me one length I sold you with it.\"\n\n\"I know where the first buyer lives,\" says Skrafa. \"How fast can you run?\"",
+     "choices": [
+      {
+       "t": "Fetch the first buyer and her uncut cloth",
+       "k": "do",
+       "win": {
+        "text": "You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 4
+          }
+         ],
+         "drop": [
+          "ho_an_raven_ahead",
+          "ho_an_raven_behind",
+          "ho_an_raven_even"
+         ]
+        },
+        "next": "strong"
+       },
+       "mark": 1,
+       "th": "word"
+      },
+      {
+       "t": "Take a fee to send the driver ahead",
+       "k": "talk",
+       "win": {
+        "text": "You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. \"There goes most of what he owes them.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": -2
+          }
+         ],
+         "silver": 1,
+         "drop": [
+          "ho_an_raven_ahead",
+          "ho_an_raven_behind",
+          "ho_an_raven_even"
+         ]
+        },
+        "next": "weak"
+       },
+       "mark": -1,
+       "th": "people",
+       "bad": 1
+      },
+      {
+       "t": "Ask to see the thread wound on it",
+       "k": "talk",
+       "win": {
+        "text": "The seller rummages through a basket of thread. Every bundle is much smaller than the stick. \"It was a very large order,\" he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. \"Shall I wind that back up for you?\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 1
+          }
+         ],
+         "drop": [
+          "ho_an_raven_ahead",
+          "ho_an_raven_behind",
+          "ho_an_raven_even"
+         ]
+        },
+        "next": "even"
+       },
+       "mark": 0
+      }
+     ],
+     "alt": [
+      {
+       "flag": "ho_an_raven_ahead",
+       "text": "With twelve lengths of cloth spread in his way the driver can't move. The seller produces a second stick, a perfect fit for the marks on the post. \"That short one's for winding thread,\" he says. \"For all I know, you've cut your cloth already. Who can prove how long it was?\"\n\n\"His first buyer went home for her shears,\" says Skrafa. \"She won't have cut hers yet.\"",
+       "choices": [
+        {
+         "t": "Fetch the first buyer and her uncut cloth",
+         "k": "do",
+         "win": {
+          "text": "You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 4
+            }
+           ],
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "strong"
+         },
+         "mark": 1,
+         "th": "word"
+        },
+        {
+         "t": "Take a fee to send the driver ahead",
+         "k": "talk",
+         "win": {
+          "text": "You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. \"There goes most of what he owes them.\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": -2
+            }
+           ],
+           "silver": 1,
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "even"
+         },
+         "mark": -1,
+         "th": "people",
+         "bad": 1
+        },
+        {
+         "t": "Ask to see the thread wound on it",
+         "k": "talk",
+         "win": {
+          "text": "The seller rummages through a basket of thread. Every bundle is much smaller than the stick. \"It was a very large order,\" he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. \"Shall I wind that back up for you?\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 1
+            }
+           ],
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "strong"
+         },
+         "mark": 0
+        }
+       ],
+       "pic": "p1_2",
+       "day": true
+      },
+      {
+       "flag": "ho_an_raven_behind",
+       "text": "The helper has gone. Skrafa flies down in front of the cart and cries out in the driver's voice. His horse stops. The seller waves a second stick at the crowd. \"This is the one I measure with. The short one's for winding thread. Has anyone got a piece I sold them still uncut?\"\n\nSkrafa points her beak up the lane. \"I saw the first buyer go that way.\"",
+       "choices": [
+        {
+         "t": "Fetch the first buyer and her uncut cloth",
+         "k": "do",
+         "win": {
+          "text": "You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 4
+            }
+           ],
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "even"
+         },
+         "mark": 1,
+         "th": "word"
+        },
+        {
+         "t": "Take a fee to send the driver ahead",
+         "k": "talk",
+         "win": {
+          "text": "You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. \"There goes most of what he owes them.\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": -2
+            }
+           ],
+           "silver": 1,
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "weak"
+         },
+         "mark": -1,
+         "th": "people",
+         "bad": 1
+        },
+        {
+         "t": "Ask to see the thread wound on it",
+         "k": "talk",
+         "win": {
+          "text": "The seller rummages through a basket of thread. Every bundle is much smaller than the stick. \"It was a very large order,\" he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. \"Shall I wind that back up for you?\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 1
+            }
+           ],
+           "drop": [
+            "ho_an_raven_ahead",
+            "ho_an_raven_behind",
+            "ho_an_raven_even"
+           ]
+          },
+          "next": "weak"
+         },
+         "mark": 0
+        }
+       ],
+       "pic": "p1_2",
+       "day": true
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    },
+    "strong": {
+     "text": "You have enough people willing to stand up before the law speaker that the cloth seller starts making offers. \"You can have what you're owed in cloth or silver. I want to catch my ship.\"\n\nHis helper is watching from the edge of the crowd. Skrafa whispers, \"She's owed a whole season's pay. He's been keeping it till the end of the market.\"",
+     "choices": [
+      {
+       "t": "Stay until everyone is paid, including the helper",
+       "k": "do",
+       "win": {
+        "text": "You spend the afternoon counting out silver and measuring strips for the people who prefer cloth. The helper takes the last payment. \"For you,\" she says, handing Skrafa the short stick. \"You earned it.\"\n\nSkrafa takes it up to the roof. \"Who wants to hear how long a lie is? I have the exact measure.\"",
+        "effects": {
+         "flags": [
+          "ho_good_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 10
+          }
+         ],
+         "xp": 25,
+         "log": "You saw the buyers repaid and the helper got her wages.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "people"
+      },
+      {
+       "t": "Take a quick settlement for those still here",
+       "k": "talk",
+       "win": {
+        "text": "The seller puts a little extra in your hand for settling things so quickly. The buyers still at the well get their share and the helper gets her wages. Then a woman comes up from the shore with a half-made cloak across her arms. \"Which way did he go?\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": -2
+          }
+         ],
+         "silver": 2,
+         "xp": 5,
+         "log": "You took a fee for a quick settlement. Latecomers went short.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": -1,
+       "th": "people",
+       "bad": 1
+      },
+      {
+       "t": "Hand the settlement over to the law speaker",
+       "k": "do",
+       "win": {
+        "text": "The law speaker makes the seller leave silver for the claims. Everybody is paid, though the helper has to stay to answer questions and misses the cart. You walk down to the harbour with her baggage. \"That's a very short stick,\" she says, shifting a heavy bag. \"It's been a very long day.\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 3
+          }
+         ],
+         "xp": 10,
+         "log": "The law speaker settled the claims. The helper missed her ride.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    },
+    "even": {
+     "text": "The seller admits there may have been a mistake. He offers a small roll of blue cloth, enough to make up most of the missing cloth. He wants the short stick back in exchange.\n\n\"There's a mark under the handle,\" Skrafa tells you. \"His own mark. He's hoping you'll take the cloth before you look.\"",
+     "choices": [
+      {
+       "t": "Show the mark and call for witnesses",
+       "k": "do",
+       "win": {
+        "text": "You turn the stick over in front of the traders. One recognises the mark and produces another short stick from the seller's old stall. The seller adds enough silver to the roll to pay every claim. Skrafa leans over your shoulder. \"Shall I measure the road to the harbour for him? It'll take him a week to get there.\"",
+        "effects": {
+         "flags": [
+          "ho_good_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 9
+          }
+         ],
+         "xp": 20,
+         "log": "You proved who owned the short measure and recovered the buyers' full share.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Offer to clear his name for four silver",
+       "k": "talk",
+       "win": {
+        "text": "You claim you saw a rival switch the seller's good stick for a short one. The seller hands you four pieces of silver and takes back the roll. The crowd melts away. One woman sits down on the step with her cloth. \"I measured that twice,\" she says. \"I thought I could still trust my hands.\" Skrafa lands beside her without a word.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": -5
+          }
+         ],
+         "silver": 4,
+         "log": "You let the cloth seller leave without repaying the buyers.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": -2,
+       "th": "word",
+       "bad": 1
+      },
+      {
+       "t": "Divide the blue cloth among the buyers",
+       "k": "do",
+       "win": {
+        "text": "You give back the stick and cut the roll into strips. A few people have to make do with pieces barely wide enough to cover a seam. A man wraps one round his head. \"How do I look?\" he asks. \"A good deal warmer round the ears,\" says Skrafa.",
+        "effects": {
+         "flags": [
+          "ho_okay_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 2
+          }
+         ],
+         "xp": 10,
+         "log": "The buyers received blue cloth for part of what they were owed.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    },
+    "weak": {
+     "text": "The seller has his foot on the ship's plank before you catch up. The buyers have received nothing. \"A place on this ship costs silver,\" he says. \"I have four pieces left for the person who gets these people off my back.\"\n\nSkrafa glances at the sail going up. \"His piece of land here won't sail away. The law speaker can still hear a claim against it.\"",
+     "choices": [
+      {
+       "t": "Stay ashore and speak for the buyers",
+       "k": "talk",
+       "win": {
+        "text": "You spend the rest of the day gathering witnesses. By evening the seller's share of a hayfield has been pledged to cover part of the loss. A buyer feels the thin edge of her cloak. \"How soon can we cut that hay?\" she asks. \"I'm thinking of stuffing the lining.\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": 6
+          }
+         ],
+         "xp": 15,
+         "log": "You won the buyers a share of the hay to cover part of their loss.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "word"
+      },
+      {
+       "t": "Accept four silver to announce a settlement",
+       "k": "talk",
+       "win": {
+        "text": "You tell the people on the pier that the matter has been settled at the well. They hurry uphill. It takes them just long enough to get back that the ship has cleared the point. A man folds up his short piece of cloth and puts away the little shears he brought for cutting his share.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_raven",
+           "bond": -6
+          }
+         ],
+         "silver": 4,
+         "log": "You took silver to let the trader escape without paying the buyers.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": -2,
+       "th": "word",
+       "bad": 1
+      },
+      {
+       "t": "Let the ship go and find the helper",
+       "k": "do",
+       "win": {
+        "text": "You find her on a coil of rope, mending a split in her bag. She has her pay. The people she tried to help are walking away empty-handed. \"I hoped it would be enough to tell somebody,\" she says. Skrafa picks up a loose thread and holds it steady for her.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_raven",
+          "ho_an_raven_quest_done"
+         ],
+         "log": "You checked on the helper. The cloth seller left the buyers unpaid.",
+         "qend": "ho_an_raven_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p4_3",
+     "day": true
+    }
+   }
+  },
+  {
+   "id": "an_raven_farm",
+   "title": "Room for a Listener",
+   "label": "See who is asking Bergny for a place to live",
+   "k": "talk",
+   "at": "home",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "start": "yard",
+   "who": "an_raven",
+   "needs": {
+    "flags": [
+     "ho_an_raven_quest_done"
+    ],
+    "not_flags": [
+     "ho_an_raven_farm_done"
+    ],
+    "after": {
+     "an_raven_quest": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "an_raven",
+     "name": "Skrafa",
+     "gender": "woman",
+     "being": "raven",
+     "role": "An adult raven who trades secrets.",
+     "age": "ancient",
+     "fixed": 1,
+     "aka": [
+      "raven=Skrafa"
+     ]
+    },
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "steps": {
+    "yard": {
+     "text": "Skrafa has drawn a plan of your farm in the dust. \"I'm looking for a place to live. This beam is dry, that post has a view of the road, and here is where your aunt talks to herself.\"\n\nBergny rubs out the last mark with her shoe. \"My own business stays mine.\"\n\n\"Agreed,\" says Skrafa. \"And mine stays mine. Will you have me here? I can pay in news of the weather and the occasional very good secret.\"",
+     "choices": [
+      {
+       "t": "Offer her the dry beam under the eaves",
+       "k": "talk",
+       "win": {
+        "text": "Skrafa flies up to the beam, turns round once and looks down at you. \"I can hear everything you say from here.\"\n\nBergny looks straight up. \"I can hear everything you say too.\"\n\nThe raven tries a quieter voice. \"How about now?\" Your aunt gives you a very small wink.",
+        "effects": {
+         "log": "Skrafa chose to live under the eaves at your farm.",
+         "flags": [
+          "ho_an_raven_home",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Raise a lookout post beside the gate",
+       "k": "do",
+       "win": {
+        "text": "You and Bergny raise a tall post with a fork at the top. Skrafa brings three sticks from the woods and sets them carefully in the fork. \"That's me moved in,\" she says. A fourth stick arrives. \"I like to keep a spare.\"",
+        "effects": {
+         "log": "Skrafa moved to a lookout post by your gate.",
+         "flags": [
+          "ho_an_raven_home",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Say no and invite her to visit",
+       "k": "talk",
+       "win": {
+        "text": "Skrafa rubs out the plan with one sweep of her tail. \"When would be convenient?\" Bergny suggests the next time there's something worth hearing. Skrafa flies over the fence, wheels round and comes straight back. \"Your neighbour has just bought a bull. Would you like to know what for?\"",
+        "effects": {
+         "log": "Skrafa will visit the farm and keep her own place.",
+         "flags": [
+          "ho_an_raven_visits",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "alt": [
+      {
+       "flag": "ho_bad_an_raven",
+       "text": "Skrafa is sitting on the gate with a strip of cloth at her feet. Bergny holds up the rest of a cloak. The edges don't meet.\n\n\"It's for a neighbour,\" says your aunt. \"The trader sailed away with the silver for a full length. There's more than one like this.\"\n\nSkrafa picks a burr off the cloth. \"I can find all the buyers. What shall I tell them you're going to do?\"",
+       "choices": [
+        {
+         "t": "Make up the shortage with your own wool",
+         "k": "do",
+         "win": {
+          "text": "You fetch the roll you meant to use for a warm new cloak. Bergny cuts the first strip. The neighbours bring their cloth, one length at a time. When you put the shears away there's just enough wool left for a collar. Skrafa inspects the last finished cloak. \"Both arms warm. Good.\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 10
+            }
+           ],
+           "log": "You made up the missing cloth from your own store.",
+           "flags": [
+            "ho_an_raven_repaired",
+            "ho_okay_an_raven"
+           ],
+           "drop": [
+            "ho_bad_an_raven"
+           ],
+           "qend": "ho_an_raven_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 2,
+         "th": "people"
+        },
+        {
+         "t": "Give evidence against the seller at the Thing",
+         "k": "talk",
+         "win": {
+          "text": "You tell the whole story before the Thing, including your part in it. Two other traders recognise the short measure. The seller has land in the bay and the law speaker awards the buyers its rent until they're paid. The first rent comes in cloth. Bergny brings out her shears.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 9
+            }
+           ],
+           "log": "Your testimony won the buyers compensation from the seller's land.",
+           "flags": [
+            "ho_an_raven_repaired",
+            "ho_okay_an_raven"
+           ],
+           "drop": [
+            "ho_bad_an_raven"
+           ],
+           "qend": "ho_an_raven_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 2,
+         "th": "word"
+        },
+        {
+         "t": "Work for a weaver to pay the difference",
+         "k": "do",
+         "win": {
+          "text": "You spend your spare mornings carrying water and beating dust out of fleeces. The weaver pays you in lengths of cloth. When the last neighbour comes to collect, Skrafa stands on one end while you measure. \"Again,\" she says. \"I want to see those last two fingers.\"",
+          "effects": {
+           "people": [
+            {
+             "id": "an_raven",
+             "bond": 7
+            }
+           ],
+           "log": "You worked for cloth to give the buyers their missing shares.",
+           "flags": [
+            "ho_an_raven_repaired",
+            "ho_okay_an_raven"
+           ],
+           "drop": [
+            "ho_bad_an_raven"
+           ],
+           "qend": "ho_an_raven_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 1,
+         "th": "home"
+        }
+       ],
+       "pic": "p1_2",
+       "day": true
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    },
+    "roost": {
+     "text": "The next time Skrafa visits the farm, she has a question of her own. \"I've been up and down this road so often, I'm thinking of living at your end of it. Would that suit you?\"\n\nBergny points at the roof. \"There's a beam under the eaves. You can have that if you leave our private affairs alone.\"\n\n\"Very well. What about the hens?\"",
+     "choices": [
+      {
+       "t": "Welcome her and let the hens speak",
+       "k": "talk",
+       "win": {
+        "text": "You take her to the henhouse. After a loud debate Skrafa returns to the beam. \"I can live here,\" she reports. \"I may repeat whatever I hear, provided I leave out the part about the rooster.\" From inside comes a furious cock-a-doodle-doo.",
+        "effects": {
+         "log": "Skrafa moved in under your eaves on terms agreed with the hens.",
+         "flags": [
+          "ho_an_raven_home",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Offer a quieter spot in the alder",
+       "k": "do",
+       "win": {
+        "text": "You climb up and show Skrafa the high fork and the view across the fields. She moves in before you reach the ground. A twig lands beside your foot. \"Would you mind passing that up? It takes ages to get anything done when I have to fly downstairs.\"",
+        "effects": {
+         "log": "Skrafa chose the alder at your farm for her home.",
+         "flags": [
+          "ho_an_raven_home",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Say no and meet at the gate instead",
+       "k": "talk",
+       "win": {
+        "text": "You explain that you'd rather meet at the gate and go out together. \"Excellent,\" she says. \"My first piece of news is that you've got a visitor.\" You look both ways down the empty road. \"It's me. Are we going anywhere interesting?\"",
+        "effects": {
+         "log": "You and Skrafa agreed to meet at the gate for walks.",
+         "flags": [
+          "ho_an_raven_visits",
+          "ho_an_raven_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": true
+    }
+   }
+  },
+  {
+   "id": "an_owl_meet",
+   "title": "The Moon Under the Roots",
+   "label": "Look for the moon beneath the trees",
+   "k": "exp",
+   "at": "forest",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "moon",
+   "who": "an_owl",
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ],
+    "not_flags": [
+     "ho_an_owl_meet_done"
+    ],
+    "day": 6
+   },
+   "cast": [
+    {
+     "id": "an_owl",
+     "name": "Kveldrun",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "owl",
+     "role": "An ancient eagle owl who hears more than you ask.",
+     "fixed": 1,
+     "aka": [
+      "great eagle owl=A great eagle owl",
+      "owl=A great eagle owl"
+     ]
+    }
+   ],
+   "steps": {
+    "moon": {
+     "text": "There's a full moon shining up through the roots of a fallen pine. You look up. The sky is thick with clouds.\n\n\"How did the moon get down there?\" you ask.\n\n\"You still have time to get out of the way,\" says a great eagle owl. Pale marks like runes cross her brow. \"I'm Kveldrun. I was here when that tree was a seed. I'd move now.\"\n\nThe moon blinks. A second round yellow eye opens beside it. The hill takes a breath and begins to sit up. Three sheep roll down its shoulder.",
+     "choices": [
+      {
+       "t": "Guide the sheep off the moving hill",
+       "k": "do",
+       "win": {
+        "text": "You wave the sheep off the broad slope of a shoulder. One ewe won't budge. A hand the size of a boat lifts her gently and sets her beside you.\n\n\"Was that a giant?\" you ask as the hill settles back to sleep.\n\n\"She likes the warmth,\" says Kveldrun. The ewe is already climbing back.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 8
+          }
+         ],
+         "xp": 10,
+         "log": "You met Kveldrun and helped a flock off a sleeping giant.",
+         "flags": [
+          "ho_an_owl_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Step back and say good evening",
+       "k": "talk",
+       "win": {
+        "text": "A vast voice wishes you a good evening too. The gust of warm breath sends a shower of pine needles down your neck. \"Is it morning yet?\" the giant asks.\n\n\"You'll find your other shoe in the lake,\" says Kveldrun. The giant lies down again. From under the hill comes a sleepy \"Thank you.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 6
+          }
+         ],
+         "log": "You and Kveldrun wished a waking giant good evening.",
+         "flags": [
+          "ho_an_owl_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Pull the loose root away from the eye",
+       "k": "do",
+       "win": {
+        "text": "You step to the side and pull. A finger rises through the moss to help. Together you lift a whole tree clear of the great yellow eye.\n\n\"How long has that been bothering you?\" you ask. The giant yawns. \"Since it was a seed,\" says Kveldrun. You look up at her. \"You knew what I was going to ask this time.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 8
+          }
+         ],
+         "xp": 10,
+         "log": "With Kveldrun nearby, you cleared a root from a giant's eye.",
+         "flags": [
+          "ho_an_owl_meet_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "people"
+      }
+     ],
+     "pic": "p5_1",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "an_owl_trust",
+   "title": "Somebody to Keep Watch",
+   "label": "Find out what keeps Kveldrun awake",
+   "k": "talk",
+   "at": "grove",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "watch",
+   "who": "an_owl",
+   "needs": {
+    "flags": [
+     "ho_an_owl_meet_done"
+    ],
+    "not_flags": [
+     "ho_an_owl_trust_done"
+    ],
+    "after": {
+     "an_owl_meet": 3
+    }
+   },
+   "cast": [
+    {
+     "id": "an_owl",
+     "name": "Kveldrun",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "owl",
+     "role": "An ancient eagle owl who hears more than you ask.",
+     "fixed": 1,
+     "aka": [
+      "great eagle owl=Kveldrun",
+      "owl=Kveldrun"
+     ]
+    }
+   ],
+   "steps": {
+    "watch": {
+     "text": "Kveldrun is perched low in the grove, her eyes closing and opening again. \"Are you tired?\" you ask.\n\n\"The lower branch will hold you.\"\n\nYou climb up. In a fork above you lies a little patch of darkness, thinner than smoke. \"That's my shadow,\" she says. \"Once in a hundred years it slips off to sleep. If I fall asleep too, it may wake up alone and go looking for another owl. Will you stay until it stirs?\"",
+     "choices": [
+      {
+       "t": "Take the watch and let her sleep",
+       "k": "do",
+       "win": {
+        "text": "Kveldrun tucks her head under a wing. After a long quiet wait you see two pointed ears rise out of the dark. \"She's awake,\" you whisper.\n\nThe shadow spreads itself under the sleeping owl. One great eye opens. \"Yes,\" says Kveldrun. \"I'd be glad to watch over you when it's your turn, my friend.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 17
+          }
+         ],
+         "xp": 10,
+         "log": "You watched over Kveldrun and her sleeping shadow.",
+         "flags": [
+          "ho_an_owl_trust_done",
+          "ho_an_owl_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Keep her company with a long tale",
+       "k": "talk",
+       "win": {
+        "text": "You tell her a story about a voyage east. Halfway there you lose your way among the islands. Kveldrun supplies the names of the islands and a very good reason for turning back.\n\nAt the end her shadow sits up and stretches. \"May I tell you one now?\" she asks. \"I haven't had a friend to tell it to in years.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 16
+          }
+         ],
+         "xp": 10,
+         "log": "You kept Kveldrun awake with a tale and stayed for one of hers.",
+         "flags": [
+          "ho_an_owl_trust_done",
+          "ho_an_owl_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Show the shadow where to find her",
+       "k": "do",
+       "win": {
+        "text": "You hold your cloak in front of your lamp so that your shadow makes a dark bridge between the fork and Kveldrun's feet. When the little shape stirs it walks across, stepping high over the folds.\n\n\"Did that help?\" you ask.\n\n\"Friends may use this branch any time,\" she says, making room for you to sit more comfortably.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 14
+          }
+         ],
+         "xp": 5,
+         "log": "Your shadow helped Kveldrun's find its way back.",
+         "flags": [
+          "ho_an_owl_trust_done",
+          "ho_an_owl_friend"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p2_2",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "an_owl_quest",
+   "title": "The Road That Walks at Night",
+   "label": "Follow a trail of moving stones with Kveldrun",
+   "k": "adv",
+   "at": "forest",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "start",
+   "who": "an_owl",
+   "needs": {
+    "flags": [
+     "ho_an_owl_trust_done"
+    ],
+    "not_flags": [
+     "ho_an_owl_quest_done"
+    ],
+    "after": {
+     "an_owl_trust": 4
+    }
+   },
+   "cast": [
+    {
+     "id": "an_owl",
+     "name": "Kveldrun",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "owl",
+     "role": "An ancient eagle owl who hears more than you ask.",
+     "fixed": 1,
+     "aka": [
+      "great eagle owl=Kveldrun",
+      "owl=Kveldrun"
+     ]
+    }
+   ],
+   "steps": {
+    "start": {
+     "text": "One by one, the flat stones of the old forest road lift themselves out of the earth and take a step downhill. A cartload of pots rolls with them. The driver jumps clear. You catch the horse while he frees it and wedges a log under the wheels.\n\n\"Where's the road going?\" you ask Kveldrun.\n\n\"The sea used to be much further out,\" she says. \"That road still goes looking for the old landing. The workers coming home from the fields will follow it straight into the bay.\"\n\nThe driver offers you two pieces of silver to stay and save his pots.",
+     "choices": [
+      {
+       "t": "Light the safe path for the returning workers",
+       "k": "do",
+       "win": {
+        "text": "You run from farm to farm asking for lamps. Soon there is a chain of little lights along the upper path. The workers turn aside to follow it. From above, Kveldrun calls out, \"You missed a turn.\" You look back. One lamp is travelling downhill on a stone.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_an_owl_ahead"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": 1,
+       "th": "home"
+      },
+      {
+       "t": "Save the driver's pots first for two silver",
+       "k": "talk",
+       "win": {
+        "text": "You and the driver unload the cart while the log holds. He pays you gladly. Down the slope you hear people calling out to one another. The stones have carried them so far into the trees that they can't see the way back to the fields.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": -2
+          }
+         ],
+         "silver": 2,
+         "flags": [
+          "ho_an_owl_behind"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": -1,
+       "th": "people",
+       "bad": 1
+      },
+      {
+       "t": "Follow the road to see where it turns",
+       "k": "do",
+       "win": {
+        "text": "You walk along the edge, keeping one foot on firm ground. At the fork the stones hesitate, then file downhill two by two. You cut across the bend to get ahead. A voice behind you asks if this is the short way home. The workers have caught up.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 1
+          }
+         ],
+         "flags": [
+          "ho_an_owl_even"
+         ]
+        },
+        "next": "work"
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p5_1",
+     "day": false
+    },
+    "work": {
+     "text": "You lead the workers off the moving stones onto a grassy bank. Below you, the road has begun pulling the stones out of a little bridge. Several people are still on the far side of the stream.\n\n\"Can you stop it?\" you ask.\n\n\"Alder roots grow sideways,\" says Kveldrun. In the moonlight you see a thick tangle of roots stretching from the bank almost to the far shore.",
+     "choices": [
+      {
+       "t": "Make a crossing from the roots and rails",
+       "k": "do",
+       "win": {
+        "text": "You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 4
+          }
+         ],
+         "drop": [
+          "ho_an_owl_ahead",
+          "ho_an_owl_behind",
+          "ho_an_owl_even"
+         ]
+        },
+        "next": "strong"
+       },
+       "mark": 1,
+       "th": "people"
+      },
+      {
+       "t": "Keep the bridge timbers for your shed",
+       "k": "do",
+       "win": {
+        "text": "Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": -2
+          }
+         ],
+         "drop": [
+          "ho_an_owl_ahead",
+          "ho_an_owl_behind",
+          "ho_an_owl_even"
+         ],
+         "gear_add": [
+          "Two old bridge beams"
+         ]
+        },
+        "next": "weak"
+       },
+       "mark": -1,
+       "th": "home",
+       "bad": 1
+      },
+      {
+       "t": "Ask the workers to wade across together",
+       "k": "talk",
+       "win": {
+        "text": "They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. \"Is that all of us?\" you ask the owl. \"One of you has four feet,\" she says. A wet dog shakes itself over you.",
+        "effects": {
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 1
+          }
+         ],
+         "drop": [
+          "ho_an_owl_ahead",
+          "ho_an_owl_behind",
+          "ho_an_owl_even"
+         ]
+        },
+        "next": "even"
+       },
+       "mark": 0
+      }
+     ],
+     "alt": [
+      {
+       "flag": "ho_an_owl_ahead",
+       "text": "From the high path the workers spot trouble below. The moving road is carrying away the stone ends of the bridge. Across the stream a few late walkers are stranded on the far bank.\n\n\"How deep is it?\" you ask Kveldrun.\n\n\"The alder on this side is older than the bridge.\" Her wings brush a thick tangle of roots stretching most of the way across.",
+       "choices": [
+        {
+         "t": "Make a crossing from the roots and rails",
+         "k": "do",
+         "win": {
+          "text": "You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 4
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ]
+          },
+          "next": "strong"
+         },
+         "mark": 1,
+         "th": "people"
+        },
+        {
+         "t": "Keep the bridge timbers for your shed",
+         "k": "do",
+         "win": {
+          "text": "Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": -2
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ],
+           "gear_add": [
+            "Two old bridge beams"
+           ]
+          },
+          "next": "even"
+         },
+         "mark": -1,
+         "th": "home",
+         "bad": 1
+        },
+        {
+         "t": "Ask the workers to wade across together",
+         "k": "talk",
+         "win": {
+          "text": "They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. \"Is that all of us?\" you ask the owl. \"One of you has four feet,\" she says. A wet dog shakes itself over you.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 1
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ]
+          },
+          "next": "strong"
+         },
+         "mark": 0
+        }
+       ],
+       "pic": "p5_1",
+       "day": false
+      },
+      {
+       "flag": "ho_an_owl_behind",
+       "text": "You find the stragglers by following Kveldrun's low calls. They scramble off the road onto the far bank of a stream just as the stones begin to march out from under the bridge.\n\n\"Where can they cross?\" you ask.\n\n\"That alder has been drinking from both banks for years.\" She lands on the roots. They reach almost to the workers' feet.",
+       "choices": [
+        {
+         "t": "Make a crossing from the roots and rails",
+         "k": "do",
+         "win": {
+          "text": "You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 4
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ]
+          },
+          "next": "even"
+         },
+         "mark": 1,
+         "th": "people"
+        },
+        {
+         "t": "Keep the bridge timbers for your shed",
+         "k": "do",
+         "win": {
+          "text": "Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": -2
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ],
+           "gear_add": [
+            "Two old bridge beams"
+           ]
+          },
+          "next": "weak"
+         },
+         "mark": -1,
+         "th": "home",
+         "bad": 1
+        },
+        {
+         "t": "Ask the workers to wade across together",
+         "k": "talk",
+         "win": {
+          "text": "They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. \"Is that all of us?\" you ask the owl. \"One of you has four feet,\" she says. A wet dog shakes itself over you.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 1
+            }
+           ],
+           "drop": [
+            "ho_an_owl_ahead",
+            "ho_an_owl_behind",
+            "ho_an_owl_even"
+           ]
+          },
+          "next": "weak"
+         },
+         "mark": 0
+        }
+       ],
+       "pic": "p5_1",
+       "day": false
+      }
+     ],
+     "pic": "p5_1",
+     "day": false
+    },
+    "strong": {
+     "text": "You reach the shore with enough hands to turn the road. The first stones are already ankle deep in water.\n\n\"What will make it stay?\" you ask.\n\n\"Boats used to tie up to a great oak post,\" says Kveldrun. \"It remembers the sound of a rope being pulled tight.\"\n\nThe workers point out an old post lying on the beach. Beside it stands a new one holding a neighbour's biggest fishing boat.",
+     "choices": [
+      {
+       "t": "Set the old post above the tide line",
+       "k": "do",
+       "win": {
+        "text": "You dig until the others can stand the post upright and pack stones round its foot. A worker pulls a rope tight. The post creaks. The whole road turns with a sound like teeth grinding and settles at your feet. \"Will it stay?\" you ask. Kveldrun closes her eyes. \"You can take the long way home if you like.\"",
+        "effects": {
+         "flags": [
+          "ho_good_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 10
+          }
+         ],
+         "xp": 25,
+         "log": "You gave the wandering road a safe landing above the tide.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Borrow the fishing boat's post to save digging",
+       "k": "do",
+       "win": {
+        "text": "You haul the rope tight round the new post. The stones rush to meet it and pile up between the boat and the open water. The road is safe. The boat will have to be dragged across it. You hear the owner coming down the beach. \"How many of you can stay till morning?\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": -3
+          }
+         ],
+         "xp": 5,
+         "log": "You stopped the road but left a fishing boat behind a bank of stones.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": -1,
+       "th": "home",
+       "bad": 1
+      },
+      {
+       "t": "Ask everyone to hold the post till dawn",
+       "k": "talk",
+       "win": {
+        "text": "The workers take turns holding the post upright while you keep the rope tight. At dawn the stones settle on dry sand. There's no time to bury the post before everyone heads back to work. Kveldrun looks at the long line of yawning people. \"You'll want a deeper hole before the next full moon.\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 3
+          }
+         ],
+         "xp": 10,
+         "log": "You held the road on dry sand for the night. The post still needs setting.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p4_3",
+     "day": false
+    },
+    "even": {
+     "text": "The road is breaking into two lines on the beach. One turns towards the boats. The other marches out into the waves. You have a handful of helpers and very little time.\n\n\"Which way was the old landing?\" you ask.\n\n\"The boatmen always hauled together,\" says Kveldrun. \"They sang to keep time.\" At the first note she sings, both lines of stones hesitate.",
+     "choices": [
+      {
+       "t": "Lead the hauling song up the beach",
+       "k": "talk",
+       "win": {
+        "text": "You remember enough of the song to get everyone started. Each time the chorus comes round you step further up the beach. Both lines follow. The road settles on dry ground beside the old boat shed. A single stone comes hurrying up out of the water. You nudge the others apart with your foot to make room.",
+        "effects": {
+         "flags": [
+          "ho_good_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 9
+          }
+         ],
+         "xp": 20,
+         "log": "You led both halves of the road to safety with a hauling song.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Sell the best stones to a passing builder",
+       "k": "do",
+       "win": {
+        "text": "You earn three pieces of silver carrying smooth stones to a builder's cart. With great gaps in both lines the road loses its way and slips beneath the sea. At dawn you see a row of wet baskets on the shore. The workers have had to put down their loads and carry each other across the mud.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": -4
+          }
+         ],
+         "silver": 3,
+         "log": "You sold some stones and the rest of the road vanished under the tide.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": -2,
+       "th": "home",
+       "bad": 1
+      },
+      {
+       "t": "Guide one line back with a steady beat",
+       "k": "do",
+       "win": {
+        "text": "You beat the rhythm on a stranded log. The nearer stones turn towards you. The others vanish under the surf. By dawn a narrow strip of road runs up the beach, just wide enough for one person. Two neighbours meet halfway along it. One sighs and starts walking backwards.",
+        "effects": {
+         "flags": [
+          "ho_okay_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 2
+          }
+         ],
+         "xp": 10,
+         "log": "You saved a narrow footpath. Carts must still take the long way.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p4_3",
+     "day": false
+    },
+    "weak": {
+     "text": "Kveldrun has guided the last workers to the shore. The road is nearly under water. Only the last few stones are still on the sand. A boat owner offers three pieces of silver for help moving his empty boat to a quieter beach.\n\n\"How do we get those stones back?\" you ask the owl.\n\n\"People used to carry their catch home in baskets,\" she says. \"The stones followed the dripping water all the way up the hill.\"",
+     "choices": [
+      {
+       "t": "Carry seawater uphill in a leaking basket",
+       "k": "do",
+       "win": {
+        "text": "You fill a basket with wet seaweed and run. Before the last drop falls you hear a scrape behind you. A thin line of stones twists up the hill after you. At sunrise the workers have a footpath again. Kveldrun looks downhill. \"The carts will need another basket.\"",
+        "effects": {
+         "flags": [
+          "ho_okay_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 6
+          }
+         ],
+         "xp": 15,
+         "log": "You brought enough stones back for a footpath.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 2,
+       "th": "home"
+      },
+      {
+       "t": "Earn the silver before the tide turns",
+       "k": "do",
+       "win": {
+        "text": "You help shift the empty boat and take your pay. By the time you return the sand is smooth. The road has gone. At first light the workers try the old route across the mud. You see one of them pull a boot free with both hands and carry it the rest of the way.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": -3
+          }
+         ],
+         "silver": 3,
+         "log": "You earned silver while the road sank beneath the bay.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": -1,
+       "th": "home",
+       "bad": 1
+      },
+      {
+       "t": "Lead the tired workers home over the hill",
+       "k": "talk",
+       "win": {
+        "text": "You take the long path, stopping whenever someone falls behind. Everybody reaches home safely. When you look back, the last stone sinks beneath a wave. At dawn a line of laden carts stands at the edge of the mud. One driver begins unloading a whole winter's worth of peat by hand.",
+        "effects": {
+         "flags": [
+          "ho_bad_an_owl",
+          "ho_an_owl_quest_done"
+         ],
+         "people": [
+          {
+           "id": "an_owl",
+           "bond": 1
+          }
+         ],
+         "log": "You brought everyone home. The road disappeared under the tide.",
+         "qend": "ho_an_owl_quest_done"
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p4_3",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "an_owl_farm",
+   "title": "A Branch Facing East",
+   "label": "Ask why Kveldrun is studying the farm",
+   "k": "talk",
+   "at": "home",
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "yard",
+   "who": "an_owl",
+   "needs": {
+    "flags": [
+     "ho_an_owl_quest_done"
+    ],
+    "not_flags": [
+     "ho_an_owl_farm_done"
+    ],
+    "after": {
+     "an_owl_quest": 5
+    }
+   },
+   "cast": [
+    {
+     "id": "an_owl",
+     "name": "Kveldrun",
+     "gender": "woman",
+     "age": "ancient",
+     "being": "owl",
+     "role": "An ancient eagle owl who hears more than you ask.",
+     "fixed": 1,
+     "aka": [
+      "great eagle owl=Kveldrun",
+      "owl=Kveldrun"
+     ]
+    },
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "steps": {
+    "yard": {
+     "text": "Kveldrun has flown from the oak to the barn and back again three times. Bergny watches her over the rim of a bowl. \"Have you lost something?\"\n\n\"The oak gets the first sun,\" says the owl. \"The barn gets the last. I've slept on the same cliff for longer than there's been a village here. I'd like to hear a door open in the morning.\"\n\nYour aunt looks at you. \"Shall we ask her to live here?\"",
+     "choices": [
+      {
+       "t": "Invite her to live in the oak",
+       "k": "talk",
+       "win": {
+        "text": "You offer Kveldrun the eastern branch. \"How early do you like to get up?\" you ask.\n\n\"The hinges are quite dry,\" she says. In the morning you open the door very slowly. At the first long creak two great eyes open in the oak. \"Good morning,\" she says.",
+        "effects": {
+         "log": "Kveldrun chose the oak at your farm.",
+         "flags": [
+          "ho_an_owl_home",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Clear a place for her in the barn",
+       "k": "do",
+       "win": {
+        "text": "Bergny helps you move the hay away from a high opening. Kveldrun sails through without touching either side. \"Will that do?\" you ask.\n\n\"There are seven stars in that little square of sky.\" She turns twice on the beam, settles down and shuts her eyes.",
+        "effects": {
+         "log": "Kveldrun made her home in the barn.",
+         "flags": [
+          "ho_an_owl_home",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Say no and offer occasional shelter",
+       "k": "talk",
+       "win": {
+        "text": "You tell Kveldrun she'd be welcome to shelter here when the wind comes off the sea, though you'd rather keep the farm as it is. \"From the west tomorrow,\" she says. \"I'll see you on the cliff.\" She flies off, taking the long way over the fields.",
+        "effects": {
+         "log": "Kveldrun kept her cliff and will visit in rough weather.",
+         "flags": [
+          "ho_an_owl_visits",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "alt": [
+      {
+       "flag": "ho_bad_an_owl",
+       "text": "A line of carts is cutting deep ruts across the edge of your farm. Since the old road went into the sea, this is the shortest way to the fields. Bergny has moved the fence twice.\n\n\"Will the road ever come back?\" you ask Kveldrun.\n\n\"The tide is out at dawn. A great many people will be awake early if you ask them.\" She looks at the wheels sinking into the mud.",
+       "choices": [
+        {
+         "t": "Gather the neighbours to fetch the stones",
+         "k": "do",
+         "win": {
+          "text": "At dawn you lead a long line of people down the beach. Kveldrun shows you where the stones are sleeping under the wet sand. You carry them back two at a time. At the top of the hill they wriggle out of your hands and settle into the old track.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 10
+            }
+           ],
+           "log": "You and the neighbours brought the road back from the sea.",
+           "flags": [
+            "ho_an_owl_repaired",
+            "ho_okay_an_owl"
+           ],
+           "drop": [
+            "ho_bad_an_owl"
+           ],
+           "qend": "ho_an_owl_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 2,
+         "th": "home"
+        },
+        {
+         "t": "Offer the drivers a strip of your pasture",
+         "k": "talk",
+         "win": {
+          "text": "You walk the edge of the pasture with the drivers. By giving up the best strip of grazing you can take them round the mud. They bring gravel to lay over it and help you move the fence one last time. Bergny stands at the gate to wave the carts through.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 7
+            }
+           ],
+           "log": "You gave up pasture for a dry road to the fields.",
+           "flags": [
+            "ho_an_owl_repaired",
+            "ho_okay_an_owl"
+           ],
+           "drop": [
+            "ho_bad_an_owl"
+           ],
+           "qend": "ho_an_owl_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 1,
+         "th": "people"
+        },
+        {
+         "t": "Lay a timber road across the mud",
+         "k": "do",
+         "win": {
+          "text": "You use the wood put aside for a new shed. The drivers lend their axes and you lay the split logs flat side up across the wettest ground. Kveldrun glides along the finished track. \"Is it wide enough?\" you ask. A loaded cart rolls past without a splash.",
+          "effects": {
+           "people": [
+            {
+             "id": "an_owl",
+             "bond": 9
+            }
+           ],
+           "log": "You built a timber crossing for the carts with wood from the farm.",
+           "flags": [
+            "ho_an_owl_repaired",
+            "ho_okay_an_owl"
+           ],
+           "drop": [
+            "ho_bad_an_owl"
+           ],
+           "qend": "ho_an_owl_quest_done"
+          },
+          "next": "roost"
+         },
+         "mark": 2,
+         "th": "home"
+        }
+       ],
+       "pic": "p1_2",
+       "day": false
+      }
+     ],
+     "pic": "p1_2",
+     "day": false
+    },
+    "roost": {
+     "text": "At dusk the last cart rattles away. Kveldrun watches from the oak as you and Bergny close the gate. \"Did you come to look at the road?\" you ask.\n\n\"I'd like to hear that sound again tomorrow.\"\n\nYou swing the gate. \"That one?\"\n\n\"Both of you saying good night. Would there be room for an old owl on this farm?\"",
+     "choices": [
+      {
+       "t": "Offer her the tree above the gate",
+       "k": "talk",
+       "win": {
+        "text": "Kveldrun chooses a branch from which she can see both the road and the yard. You tell her she's welcome to stay as long as she likes. \"How long does an oak live?\" she asks. Bergny looks up. \"We can plant another.\"",
+        "effects": {
+         "log": "Kveldrun moved into the oak above the gate.",
+         "flags": [
+          "ho_an_owl_home",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Open the hayloft for her",
+       "k": "do",
+       "win": {
+        "text": "You lift the wooden shutter. Behind it is a beam as wide as your hand, with a clear view of the house. Kveldrun steps onto it. \"Good night,\" you and Bergny call from the yard. A soft voice comes back. \"Once more, please.\"",
+        "effects": {
+         "log": "Kveldrun chose a beam in the hayloft for her home.",
+         "flags": [
+          "ho_an_owl_home",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      },
+      {
+       "t": "Say no and walk with her instead",
+       "k": "talk",
+       "win": {
+        "text": "You explain that you'd rather leave things as they are. \"Will you come as far as the bend with me?\" she asks. You take the path together, one on foot and one on silent wings. At the bend you say good night twice.",
+        "effects": {
+         "log": "Kveldrun will meet you for evening walks and sleep elsewhere.",
+         "flags": [
+          "ho_an_owl_visits",
+          "ho_an_owl_farm_done"
+         ]
+        },
+        "next": null
+       },
+       "mark": 0
+      }
+     ],
+     "pic": "p1_2",
+     "day": false
+    }
+   }
+  },
+  {
+   "id": "an_road_forest",
+   "title": "The Toll Road",
+   "label": "There is a tree across the path that was not there yesterday",
+   "k": "adv",
+   "at": "forest",
+   "repeat": true,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "a",
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ]
+   },
+   "cast": [],
+   "steps": {
+    "a": {
+     "pic": "p5_1",
+     "day": false,
+     "text": "There is a birch across the path. It wasn't there yesterday. When you bend down to look at it, two men step out from behind the spruces. One of them has an axe.\n\n\"Good evening,\" he says. \"This is a toll road.\"\n\n\"Since when?\" you ask.\n\nHe looks at the birch. \"Since we got that thing down. It took us all day, so it isn't going to be cheap.\"",
+     "choices": [
+      {
+       "t": "Lift the birch, and swing it round",
+       "k": "do",
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You get your shoulder under the top end and push. The whole tree turns, slowly and with great dignity, and sweeps both men into a ditch. \"It took us all DAY,\" says a voice from down there. They pay you two pieces of silver to go away.",
+        "effects": {
+         "xp": 15,
+         "silver": 2
+        }
+       },
+       "lose": {
+        "text": "You get the tree halfway up. It comes down again on your own foot. The two men wait politely until you have finished saying what you have to say, and then they take your toll.",
+        "effects": {
+         "hp": -2,
+         "silver": -2,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Ask what the jarl gets of the toll",
+       "k": "talk",
+       "roll": {
+        "stat": "CHA",
+        "dc": 12
+       },
+       "win": {
+        "text": "\"The jarl?\" says the man with the axe. You ask who keeps the tally for him, and what he said when he gave them leave. They look at each other for a long time. \"We were only resting,\" says the other one. When you walk on, they are trying to put the birch back up.",
+        "effects": {
+         "xp": 15
+        }
+       },
+       "lose": {
+        "text": "\"Half,\" says the man at once. You hadn't thought that he would have an answer. He holds out his hand. \"And the other half is for the tree.\"",
+        "effects": {
+         "silver": -3,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Pay two silver, and climb over",
+       "k": "do",
+       "win": {
+        "text": "They help you across, and one of them holds your cloak so that it won't get caught. \"Mind the branch,\" he says. As robberies go, it is very well done.",
+        "effects": {
+         "silver": -2
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "an_road_harbour",
+   "title": "The Wrong Boat",
+   "label": "Somebody is loading a boat without a proper light",
+   "k": "adv",
+   "at": "harbour",
+   "repeat": true,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "evening"
+   ],
+   "start": "a",
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ]
+   },
+   "cast": [],
+   "steps": {
+    "a": {
+     "pic": "p4_3",
+     "day": false,
+     "text": "Somebody is loading a boat by the light of a very small lamp. You know the sacks. They belong to your neighbours.\n\nA man with a spear comes towards you along the pier. \"You haven't seen anything,\" he says.\n\n\"Yes, I have,\" you say. You hadn't planned to say it aloud. Behind him a second man puts down a sack, and picks up an axe.",
+     "choices": [
+      {
+       "t": "Cut the rope, and let the boat drift",
+       "k": "do",
+       "roll": {
+        "stat": "DEX",
+        "dc": 12
+       },
+       "win": {
+        "text": "You are past the spear before he has turned it round. One cut, one good push with your foot, and the boat slides out without anybody in it. The two men look at you. Then they look at the boat, and jump in after it. The sacks are still on the pier. Your neighbours pay you with a ham and two pieces of silver.",
+        "effects": {
+         "xp": 15,
+         "silver": 2,
+         "food": 1
+        }
+       },
+       "lose": {
+        "text": "The rope is thicker than it looked. You are still sawing when the shaft of the spear finds your ribs, and you sit down in cold water with a splash that wakes the harbour. The men get away with half the sacks. The other half they drop.",
+        "effects": {
+         "hp": -3,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Wake the whole harbour",
+       "k": "talk",
+       "roll": {
+        "stat": "CHA",
+        "dc": 11
+       },
+       "win": {
+        "text": "\"FREE ALE!\" you shout. It is the one thing that always works. Doors open all along the shore. Twenty people in their shirts come out onto the pier, and the two men suddenly find that they are holding somebody else's barley.",
+        "effects": {
+         "xp": 15,
+         "renown": 1
+        }
+       },
+       "lose": {
+        "text": "You shout, and one single window opens. \"Do you know how late it is?\" says a voice, and shuts it again. When you turn round, the boat is already rowing, and your purse is lighter.",
+        "effects": {
+         "silver": -2,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Step aside, and remember their faces",
+       "k": "exp",
+       "win": {
+        "text": "You step aside. You also count the oars, the patches on the sail and the teeth of the man with the spear. The law speaker is very pleased with you in the morning. Three days later the grain comes home in the same boat, rowed by two men who don't want to talk about it.",
+        "effects": {
+         "xp": 10
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "an_road_pasture",
+   "title": "Three Sheep Too Many",
+   "label": "Two strangers are driving sheep over the hill",
+   "k": "adv",
+   "at": "pasture",
+   "repeat": true,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "start": "a",
+   "needs": {
+    "flags": [
+     "ho_start_done"
+    ]
+   },
+   "cast": [],
+   "steps": {
+    "a": {
+     "pic": "p1_4",
+     "day": true,
+     "text": "Two strangers are driving three sheep over the hill. They are in a hurry. The sheep aren't. One of them stops when she sees you, and you know her by the notch in her ear.\n\n\"Those are ours,\" you say.\n\n\"Prove it,\" says the bigger man, and lifts his shield. The other one draws a long knife. The ewe looks from him to you, and goes on chewing.",
+     "choices": [
+      {
+       "t": "Run straight at the shield",
+       "k": "do",
+       "roll": {
+        "stat": "STR",
+        "dc": 12
+       },
+       "win": {
+        "text": "You run. He had expected talk. The shield hits him on his own nose, and he rolls a good way down the hill inside it, like a cheese. The man with the knife goes after him to see how it ends. He has dropped two pieces of silver.",
+        "effects": {
+         "xp": 15,
+         "silver": 2
+        }
+       },
+       "lose": {
+        "text": "You run, and the shield is made of oak. You lie on your back for a while and look at a cloud. When you get up, the men are gone. So is one of the sheep, but she comes home by herself in the evening, very pleased with her day.",
+        "effects": {
+         "hp": -3,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Call the sheep by name",
+       "k": "talk",
+       "roll": {
+        "stat": "WIS",
+        "dc": 12
+       },
+       "win": {
+        "text": "\"Come, Butter,\" you say. \"Come, Cloud. Come, Trouble.\" All three of them walk over to you and stand behind your legs. The big man lets his shield sink. \"She's really called Trouble?\" he asks. You tell him to come closer and find out.",
+        "effects": {
+         "xp": 15
+        }
+       },
+       "lose": {
+        "text": "You call them by the names of the wrong three sheep. They are deeply offended. By the time you have remembered, the men have driven them over the ridge, and you spend the whole day getting them back.",
+        "effects": {
+         "hp": -1,
+         "xp": 5
+        }
+       }
+      },
+      {
+       "t": "Offer them bread to leave the sheep",
+       "k": "talk",
+       "win": {
+        "text": "They haven't eaten since yesterday. It turns out that this is the whole story. They sit down in the heather with your bread, and the smaller one cries a little. \"We'd never have known how to cook one,\" he says.",
+        "effects": {
+         "food": -1,
+         "xp": 10
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "talks": {
+  "an_raven": {
+   "p": {
+    "id": "an_raven",
+    "name": "Skrafa",
+    "gender": "woman",
+    "being": "raven",
+    "role": "A raven who trades in secrets",
+    "age": "ancient",
+    "fixed": 1,
+    "aka": [
+     "raven=Skrafa"
+    ]
+   },
+   "where": [
+    {
+     "at": "well",
+     "part": "day",
+     "needs": {
+      "flags": [
+       "ho_an_raven_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "harbour",
+     "part": "day",
+     "needs": {
+      "flags": [
+       "ho_an_raven_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "pasture",
+     "part": "day",
+     "needs": {
+      "flags": [
+       "ho_an_raven_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "needs": {
+      "flags": [
+       "ho_an_raven_meet_done"
+      ]
+     }
+    }
+   ],
+   "greet": [
+    {
+     "text": "\"Are you alone?\" Skrafa asks. You look round and say you are. She leans sideways to look behind you. \"Then who just whispered, 'Say yes'?\"",
+     "needs": {}
+    },
+    {
+     "text": "Skrafa lands on a fence post with a hazelnut in her beak. \"I know what's inside this.\" You guess a nut. She cracks it neatly in two. A tiny gold bead rolls out. \"Now you tell me something.\"",
+     "needs": {}
+    },
+    {
+     "text": "\"Quick, look miserable,\" says Skrafa. A second raven sails overhead. You do your best. \"Thank you. He follows me whenever he thinks I've found something good.\"",
+     "needs": {}
+    },
+    {
+     "text": "You hear a perfect copy of your own laugh from the branches. \"Too long at the end?\" asks Skrafa. You laugh again. She listens closely. \"Ah. You draw breath twice.\"",
+     "needs": {
+      "bond": {
+       "an_raven": 15
+      }
+     }
+    },
+    {
+     "text": "\"I've got news from the next bay,\" says Skrafa. \"Some of it's even true.\" She hops closer. \"I'll give you the true part for the name of whoever taught you that whistle.\"",
+     "needs": {
+      "bond": {
+       "an_raven": 15
+      }
+     }
+    },
+    {
+     "text": "Skrafa has scratched a little circle in the dirt. \"Anything you say inside this stays between us.\" You step in. She hastily scratches another circle round herself. \"Nearly forgot my end.\"",
+     "needs": {
+      "bond": {
+       "an_raven": 30
+      }
+     }
+    },
+    {
+     "text": "You find Skrafa staring into a pool. \"I told her something dreadful,\" she says of her reflection. \"She said exactly the same thing back. Would you like to try? She's free.\"",
+     "needs": {
+      "bond": {
+       "an_raven": 30
+      }
+     }
+    },
+    {
+     "text": "Skrafa lands well out of earshot of the path. \"I was halfway here before I remembered I had nothing to sell you.\" She settles on a stone. \"I came the rest of the way anyway. How did it go today?\"",
+     "needs": {
+      "bond": {
+       "an_raven": 60
+      }
+     }
+    }
+   ],
+   "topics": [
+    {
+     "id": "an_raven_1",
+     "t": "Ask what makes a secret worth keeping",
+     "text": "Skrafa picks up a mussel shell. \"Tell me where you found this and I'll forget by supper. Tell me why you've carried it all the way up a hill and I'll remember for years.\"\n\nYou point out that she carried it up here herself. She drops it. \"Who saw me?\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_raven_2",
+     "t": "Ask about the scar on her beak",
+     "text": "\"I used to listen at keyholes,\" says Skrafa. \"One day somebody put the key in from the other side.\"\n\nYou bend to look at the little white line. She snaps her beak shut with a crack. \"That cost me a piece of my beak. What did it cost you to learn to knock?\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_raven_3",
+     "t": "Ask how she remembers so many voices",
+     "text": "She makes the sound of an oar rubbing against wood. Then she does it again, a little higher. \"Hear the difference? The second boat belongs to a man who oils his oars.\"\n\nYou ask about voices again. \"You don't think I keep the whole voice, do you? I keep the bit that squeaks.\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_raven": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_raven_4",
+     "t": "Ask who is allowed to buy your secrets",
+     "text": "\"You are,\" says Skrafa. \"If you forget one, you can have it back for a fresh one. Anyone else has to ask you first.\"\n\nA man on the road calls to ask what the two of you are up to. \"We're discussing your trousers,\" she calls back. He looks down so fast that his cap falls off.",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_raven": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_raven_5",
+     "t": "Offer her a secret with no price",
+     "text": "You whisper something you've wanted to say aloud for a long time. Skrafa listens without moving. Then she begins turning over bits of bark, faster and faster.\n\n\"What have you lost?\" you ask.\n\n\"I'm looking for something worth giving you.\" You remind her of your offer. \"Yes, I heard you. It's a very difficult way to do business.\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_raven": 30
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_raven_6",
+     "t": "Ask why she has one silver feather",
+     "text": "\"I promised a woman I'd carry her last secret as far as I could fly. I flew till I couldn't see land. When I turned for home this feather had gone white.\"\n\nSkrafa parts the black feathers on her breast. The silver one shines right down to the root.\n\n\"What was the secret?\" you ask.\n\nShe folds her wings over the feather. \"Ask me something else.\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_raven": 60
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_raven",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    }
+   ],
+   "more": "\"Is there anything else?\" asks Skrafa."
+  },
+  "an_owl": {
+   "p": {
+    "id": "an_owl",
+    "name": "Kveldrun",
+    "gender": "woman",
+    "age": "ancient",
+    "being": "owl",
+    "role": "A very old owl with marks like runes",
+    "fixed": 1,
+    "aka": [
+     "great eagle owl=Kveldrun",
+     "owl=Kveldrun"
+    ]
+   },
+   "where": [
+    {
+     "at": "forest",
+     "part": "evening",
+     "needs": {
+      "flags": [
+       "ho_an_owl_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "grove",
+     "part": "evening",
+     "needs": {
+      "flags": [
+       "ho_an_owl_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "pasture",
+     "part": "evening",
+     "needs": {
+      "flags": [
+       "ho_an_owl_meet_done"
+      ]
+     }
+    },
+    {
+     "at": "home",
+     "needs": {
+      "flags": [
+       "ho_an_owl_meet_done"
+      ]
+     }
+    }
+   ],
+   "greet": [
+    {
+     "text": "\"Are you awake?\" you ask the great eagle owl. \"It will clear before you get home,\" says Kveldrun. A cold drop of rain lands on the back of your neck.",
+     "needs": {}
+    },
+    {
+     "text": "You ask how long she's been sitting there. \"The one on the left is sound,\" says Kveldrun. At the stream ahead you find two logs laid across the water.",
+     "needs": {}
+    },
+    {
+     "text": "\"Where are you?\" you call. \"You may put your foot down now,\" says Kveldrun. You look down. A hedgehog has just finished crossing the path between your feet.",
+     "needs": {}
+    },
+    {
+     "text": "You greet Kveldrun and ask how the hunting went. \"In your other sleeve,\" she says. You find a burr there. \"That's what kept scratching you. I did quite well, thank you.\"",
+     "needs": {
+      "bond": {
+       "an_owl": 15
+      }
+     }
+    },
+    {
+     "text": "\"Did you hear me coming?\" you ask. \"I particularly liked the second verse,\" says Kveldrun. You were singing that on the far side of the hill.",
+     "needs": {
+      "bond": {
+       "an_owl": 15
+      }
+     }
+    },
+    {
+     "text": "\"May I sit here?\" you ask. \"The sky above that gap in the trees,\" says Kveldrun. You sit down to look. A streak of silver shoots straight across the gap.",
+     "needs": {
+      "bond": {
+       "an_owl": 30
+      }
+     }
+    },
+    {
+     "text": "Kveldrun opens one great eye. \"I saved it for you.\" You ask what she saved. \"Listen.\" From the reeds comes the deep booming call of a bittern. \"He has been practising all evening.\"",
+     "needs": {
+      "bond": {
+       "an_owl": 30
+      }
+     }
+    },
+    {
+     "text": "You need only look up. Kveldrun moves along the branch until you're both under the thickest part of the tree. \"No,\" she says softly. \"You don't have to talk about it yet.\"",
+     "needs": {
+      "bond": {
+       "an_owl": 60
+      }
+     }
+    }
+   ],
+   "topics": [
+    {
+     "id": "an_owl_1",
+     "t": "Ask why her wings make no sound",
+     "text": "\"It was a vole,\" says Kveldrun. \"A very old one, with one ear.\"\n\nYou ask what the vole has to do with it. She spreads a wing. The edge of each long feather looks like the teeth of a fine comb. \"You wanted to know who first heard me coming. I still wonder how she did it.\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_owl_2",
+     "t": "Ask if those marks are runes",
+     "text": "\"The woman who cut them had very cold hands.\" Kveldrun lowers her head. The pale marks above her eyes look so much like runes that you start sounding them out.\n\n\"On the stone, I mean,\" she says. \"She copied them from my brow. It stands just up the path. Take a little moss off the top and you'll see.\"",
+     "repeat": false,
+     "needs": {},
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_owl_3",
+     "t": "Ask how old Alder Bay is",
+     "text": "\"They were red,\" says Kveldrun. \"The first doors. You could see them from the islands.\"\n\nYou ask how many winters ago that was. She looks down at the little lights along the shore. \"I remember the first evening they shut those doors. I flew all the way round the houses looking for the people.\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_owl": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_owl_4",
+     "t": "Ask if she can see your dreams",
+     "text": "\"You can leave the oars behind,\" says Kveldrun. You stare at her. You have spent the last three nights in a dream trying to row a boat uphill.\n\n\"Can you see them or can't you?\"\n\n\"I can hear you asking for a little more help on the left. Try sleeping on the other side.\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_owl": 15
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_owl_5",
+     "t": "Ask which sound she likes best",
+     "text": "\"Just before dawn,\" says Kveldrun. You sit with her until the stars begin to fade. A blackbird sings a few notes and stops. Nothing answers. The bird tries again, a little louder. This time another blackbird takes up the tune far down the slope.\n\n\"There,\" she says. \"Did you hear how much braver the first one got?\"",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_owl": 30
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    },
+    {
+     "id": "an_owl_6",
+     "t": "Ask whose question she could never answer",
+     "text": "\"I sat on a bare hill for a hundred winters,\" says Kveldrun. \"One evening a woman climbed up to ask if I was lonely. I told her where to find her missing cow.\"\n\nThe owl turns away. \"She came back with the cow. The three of us sat there till dawn.\"\n\nYou ask if she'd like you to stay. \"Yes,\" she says at once.",
+     "repeat": false,
+     "needs": {
+      "bond": {
+       "an_owl": 60
+      }
+     },
+     "effects": {
+      "people": [
+       {
+        "id": "an_owl",
+        "bond": 5
+       }
+      ],
+      "xp": 5
+     }
+    }
+   ],
+   "more": "\"Is there anything else?\" asks Kveldrun."
+  }
+ },
+ "quests": [
+  {
+   "title": "The Short End of the Stick",
+   "start": "ho_an_raven_trust_done",
+   "end": "ho_an_raven_quest_done",
+   "steps": [
+    [
+     "ho_an_raven_trust_done",
+     "Skrafa has found out something about a cloth seller. Go to the village in the daytime."
+    ],
+    [
+     "ho_an_raven_quest_done",
+     "You and Skrafa have dealt with the cloth seller."
+    ]
+   ]
+  },
+  {
+   "title": "The Road That Walks at Night",
+   "start": "ho_an_owl_trust_done",
+   "end": "ho_an_owl_quest_done",
+   "steps": [
+    [
+     "ho_an_owl_trust_done",
+     "Something is wrong with the old road. Go to the forest path in the evening."
+    ],
+    [
+     "ho_an_owl_quest_done",
+     "You and Kveldrun have followed the road to the sea."
+    ]
+   ]
+  }
+ ]
+}

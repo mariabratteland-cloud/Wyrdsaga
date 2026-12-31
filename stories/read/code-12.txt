@@ -1,4 +1,23 @@
 WYRDSAGA: STORIES. The game code, file 12 of 12
+47: function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
+48: /* ---- words ---- */
+49: const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
+50:  return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
+51: const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
+52: function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
+53: /* ---- what the hero gets to know ---- */
+54: const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
+55: const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
+56: /* the hero has understood it, or somebody hears it from the hero */
+57: function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
+58: const lmon=x=>(W.day-x.day)/30;
+59: function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
+60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
+61:   if(x.f===id){const o=x.m;
+62:    if(!x.hk){
+63:     if(x.kf&&(confides(id)||b>=40&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
+64:     if(mo>=5&&!confides(id))return peek?'':(x.hk=W.day,s.belly=1,seenAt(id,'belly',o));if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
+65:     /* the blood of the hero's folk needs no dice */
 66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
 67:     if(n>=40&&(!s.sign||W.day-s.sign>=15))return peek?'':(s.sign=W.day,{o:null,text:lifeText(id,'sign',o),L:[{...lsay('Think about what you are seeing','Sick, tired, and hungry for strange things. You have seen this before. You do not say it out loud, because it is hers to tell. But you move the bench closer, so that {n} can sit down.',{xp:10,life:{f:id,k:'hk'}},id,o),k:'exp',roll:{stat:'WIS',dc:11},lose:{text:lwords('You think as hard as you can. "You ought to eat less onion," you say. {n} looks at you as if you had said something in Greek.',id,o),effects:{},next:'more'}},lsay('Fetch {p.him} some water','{n} drinks it all without stopping, and gives you back the cup. "You are kind," {p.he} says. "Do not tell anybody that I was tired."',{people:[{id,bond:5}]},id,o,null,{k:'do'}),...askDenies(id).map(c=>({...c,win:{...c.win,next:'more'}}))]})
 68:    }else{

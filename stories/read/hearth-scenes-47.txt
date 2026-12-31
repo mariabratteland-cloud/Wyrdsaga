@@ -1,0 +1,302 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 47 of 48
+
+======================================================================
+SCENE an_raven_meet: A Voice for Sale
+label: Find out who is selling your voice, k: exp, at: well, repeat: False, adult: False, where: [village], time: [morning; midday], start: voice, who: an_raven, needs: flags: [ho_start_done], not_flags: [ho_an_raven_meet_done], day: 3
+People: id: an_raven, name: Skrafa, gender: woman, age: ancient, role: An adult raven who trades secrets.
+
+[step voice] pic: p1_2, day: True
+"Who will give me a secret for the voice of the next person to come round that corner?"
+You stop just short of the well. "I wouldn't give you a rotten egg for it," you mutter.
+"I wouldn't give you a rotten egg for it," says your own voice, loud enough to carry to the harbour.
+On the well beam sits a raven with a scar across her beak and one silver-white feather on her breast. "I'm Skrafa. Nobody's made me an offer yet. Would you like to buy it yourself? Or have you heard a better voice for sale?"
+  * Offer a secret that belongs to you   (mark: 1, th: word)
+    then: You whisper that sometimes, when the road is empty, you practise giving orders to a great army. "How many men?" she whispers back. "About six thousand."
+      Skrafa takes a good look round. "Very well. You may keep your voice. But I'd dearly like to hear you get that lot across the little bridge."
+      -> effects: people: [id: an_raven, bond: 8], xp: 10, log: You traded a private ambition for Skrafa's promise to leave your voice alone., flags: [ho_an_raven_meet_done]
+  * Offer Skrafa the onion seller's voice for silver   (mark: -1, th: people, bad: 1)
+    then: You point to a man selling onions and repeat his cry. Skrafa gives you a piece of silver from under her foot. "Half price!" she cries in his voice. In a moment he's up to his elbows in customers.
+      He looks across at you. "I could do with some help here." Skrafa looks at the crowd. "So could I. Who's that with the splendid cough?"
+      -> effects: people: [id: an_raven, bond: 2], silver: 1, log: You earned silver by letting Skrafa play a trick on an onion seller., flags: [ho_an_raven_meet_done]
+  * Ask to hear the goods first   (mark: 0)
+    then: In your voice Skrafa says, "I have a very fine tail."
+      "I have a very fine tail?" you repeat, astonished. "I've never said that in my life."
+      "You have now," she says. She hops along the beam, waiting. "Would you like another try?"
+      -> effects: people: [id: an_raven, bond: 6], log: You found out how Skrafa collects voices at the well., flags: [ho_an_raven_meet_done]
+
+======================================================================
+SCENE an_raven_trust: The Secret Under Her Tongue
+label: See why Skrafa will not open her beak, k: talk, at: harbour, repeat: False, adult: False, where: [village], time: [morning; midday], start: tongue, who: an_raven, needs: flags: [ho_an_raven_meet_done], not_flags: [ho_an_raven_trust_done], after: an_raven_meet: 3
+People: id: an_raven, name: Skrafa, gender: woman, age: ancient, role: An adult raven who trades secrets.
+
+[step tongue] pic: p4_3, day: True
+Skrafa has been walking up and down the pier with her beak shut tight. At last she spits a little blue flame into an empty shell.
+"Somebody paid me a secret and then asked for it back. It's a beauty. If it gets out, people will be laughing all the way to Iceland."
+The flame leans towards your ear. You hear the first word. Skrafa covers it with a foot. "I want to give it back. I can't fly and keep my foot on it. Can you help?"
+  * Carry the shell with both hands over it   (mark: 2, th: word)
+    then: The little flame tickles your palms. It offers to tell you the ending first. You sing loudly enough to drown it out until Skrafa lights on a windowsill.
+      A woman takes the shell. The flame goes out. "Did you hear much?" she asks.
+      "Six verses about a very ugly horse," says Skrafa. "That's my friend singing."
+      -> effects: people: [id: an_raven, bond: 19], xp: 15, log: You carried a secret back to its owner without listening., flags: [ho_an_raven_trust_done; ho_an_raven_friend]
+  * Bring the owner to the pier   (mark: 1, th: people)
+    then: Skrafa scratches a picture of a door in the sand. You recognise the row of carved seals above it. The woman who answers your knock comes running.
+      When the flame is safely back under her tongue she asks how much she owes. "My friend did the running," says Skrafa. "You can pay us by telling me how you ran so fast in those shoes."
+      -> effects: people: [id: an_raven, bond: 16], xp: 10, log: You brought a woman to the pier to take back her secret., flags: [ho_an_raven_trust_done; ho_an_raven_friend]
+  * Let Skrafa borrow your empty purse   (mark: 0)
+    then: You tip out the crumbs and Skrafa coaxes the little flame inside. She flies off with the strings in her beak. You have just begun to wonder if that was wise when the purse lands at your feet.
+      "You lent me a place to keep a secret," she says. "I'll do the same for you, friend. Whenever you like."
+      -> effects: people: [id: an_raven, bond: 13], xp: 5, log: Skrafa trusted you with a secret and brought your purse back empty., flags: [ho_an_raven_trust_done; ho_an_raven_friend]
+
+======================================================================
+SCENE an_raven_quest: The Short End of the Stick
+label: See what Skrafa has measured at the market, k: adv, at: well, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_raven, needs: flags: [ho_an_raven_trust_done], not_flags: [ho_an_raven_quest_done], after: an_raven_trust: 4
+People: id: an_raven, name: Skrafa, gender: woman, age: ancient, role: An adult raven who trades secrets.
+
+[step start] pic: p1_2, day: True
+Skrafa lands beside you with a stick as long as your forearm. "Tell me where you hide from visitors and I'll tell you who owes half the village a strip of cloth."
+You name a spot behind the hay. She drops the stick. "The cloth seller measures with that. It's two fingers shorter than the village measure. His helper showed me. She's afraid of losing her place."
+A cart is waiting to take the trader to the harbour. His customers are heading home with cloth for new cloaks.
+  * Bring the customers back without naming the helper   (mark: 1, th: people)
+    then: You run down both paths from the well. By the time you're back your throat hurts and a dozen customers have laid their lengths of cloth out on the grass. The helper slips into the crowd. Skrafa flies over them counting the cloaks. "Eleven, twelve, and one excellent place to hide from visitors."
+      -> effects: people: [id: an_raven, bond: 4], flags: [ho_an_raven_ahead], next: work
+  * Give the nearest rival the story for silver   (mark: -1, th: word, bad: 1)
+    then: You tell the rival how you got the stick. He pays two pieces of silver and shouts that the cloth seller's own helper has caught him cheating. The helper turns away. "I never said who it was," you tell Skrafa. "How many helpers did you see?" she asks. The trader begins loading the cloth in a hurry.
+      -> effects: people: [id: an_raven, bond: -2], silver: 2, flags: [ho_an_raven_behind], next: work
+  * Check the stick yourself before raising a fuss   (mark: 0)
+    then: You carry it to the measuring marks cut into a post beside the well. Two fingers short, exactly as Skrafa said. By the time you've checked both ends for a split, the helper has noticed you. She points urgently to the cloth seller's cart. The driver has taken up the reins.
+      -> effects: people: [id: an_raven, bond: 1], flags: [ho_an_raven_even], next: work
+
+[step work] pic: p1_2, day: True
+The helper gets the driver to wait. When you show the seller his short stick he pulls a second one from under the seat. It fits the marks on the post exactly.
+"That first one's for winding thread," he says. "Show me one length I sold you with it."
+"I know where the first buyer lives," says Skrafa. "How fast can you run?"
+(alt)
+  1:
+    flag: ho_an_raven_ahead
+    text: With twelve lengths of cloth spread in his way the driver can't move. The seller produces a second stick, a perfect fit for the marks on the post. "That short one's for winding thread," he says. "For all I know, you've cut your cloth already. Who can prove how long it was?"
+      "His first buyer went home for her shears," says Skrafa. "She won't have cut hers yet."
+    choices:
+      1:
+        t: Fetch the first buyer and her uncut cloth
+        k: do
+        win:
+          text: You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.
+          effects: people: [id: an_raven, bond: 4], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: strong
+        mark: 1
+        th: word
+      2:
+        t: Take a fee to send the driver ahead
+        k: talk
+        win:
+          text: You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. "There goes most of what he owes them."
+          effects: people: [id: an_raven, bond: -2], silver: 1, drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: even
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Ask to see the thread wound on it
+        k: talk
+        win:
+          text: The seller rummages through a basket of thread. Every bundle is much smaller than the stick. "It was a very large order," he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. "Shall I wind that back up for you?"
+          effects: people: [id: an_raven, bond: 1], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: strong
+        mark: 0
+    pic: p1_2
+    day: True
+  2:
+    flag: ho_an_raven_behind
+    text: The helper has gone. Skrafa flies down in front of the cart and cries out in the driver's voice. His horse stops. The seller waves a second stick at the crowd. "This is the one I measure with. The short one's for winding thread. Has anyone got a piece I sold them still uncut?"
+      Skrafa points her beak up the lane. "I saw the first buyer go that way."
+    choices:
+      1:
+        t: Fetch the first buyer and her uncut cloth
+        k: do
+        win:
+          text: You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.
+          effects: people: [id: an_raven, bond: 4], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: even
+        mark: 1
+        th: word
+      2:
+        t: Take a fee to send the driver ahead
+        k: talk
+        win:
+          text: You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. "There goes most of what he owes them."
+          effects: people: [id: an_raven, bond: -2], silver: 1, drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: weak
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Ask to see the thread wound on it
+        k: talk
+        win:
+          text: The seller rummages through a basket of thread. Every bundle is much smaller than the stick. "It was a very large order," he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. "Shall I wind that back up for you?"
+          effects: people: [id: an_raven, bond: 1], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even]
+          next: weak
+        mark: 0
+    pic: p1_2
+    day: True
+  * Fetch the first buyer and her uncut cloth   (mark: 1, th: word)
+    then: You run after Skrafa. The first buyer still has her cloth rolled up with the price scratched on a wooden tag. She comes straight back with you and counts out the lengths against the post. At the end, even the driver can see the gap.
+      -> effects: people: [id: an_raven, bond: 4], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even], next: strong
+  * Take a fee to send the driver ahead   (mark: -1, th: people, bad: 1)
+    then: You offer to clear the way for the cart if the driver gives you a piece of silver. He pays. The seller stays behind with one small roll of blue cloth while the cart rolls downhill. Skrafa watches the wheels. "There goes most of what he owes them."
+      -> effects: people: [id: an_raven, bond: -2], silver: 1, drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even], next: weak
+  * Ask to see the thread wound on it   (mark: 0)
+    then: The seller rummages through a basket of thread. Every bundle is much smaller than the stick. "It was a very large order," he says. Skrafa pulls a strand loose. It goes on coming until the cuff of his tunic begins to fall apart. "Shall I wind that back up for you?"
+      -> effects: people: [id: an_raven, bond: 1], drop: [ho_an_raven_ahead; ho_an_raven_behind; ho_an_raven_even], next: even
+
+[step strong] pic: p1_2, day: True
+You have enough people willing to stand up before the law speaker that the cloth seller starts making offers. "You can have what you're owed in cloth or silver. I want to catch my ship."
+His helper is watching from the edge of the crowd. Skrafa whispers, "She's owed a whole season's pay. He's been keeping it till the end of the market."
+  * Stay until everyone is paid, including the helper   (mark: 2, th: people)
+    then: You spend the afternoon counting out silver and measuring strips for the people who prefer cloth. The helper takes the last payment. "For you," she says, handing Skrafa the short stick. "You earned it."
+      Skrafa takes it up to the roof. "Who wants to hear how long a lie is? I have the exact measure."
+      -> effects: flags: [ho_good_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: 10], xp: 25, log: You saw the buyers repaid and the helper got her wages., qend: ho_an_raven_quest_done
+  * Take a quick settlement for those still here   (mark: -1, th: people, bad: 1)
+    then: The seller puts a little extra in your hand for settling things so quickly. The buyers still at the well get their share and the helper gets her wages. Then a woman comes up from the shore with a half-made cloak across her arms. "Which way did he go?"
+      -> effects: flags: [ho_okay_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: -2], silver: 2, xp: 5, log: You took a fee for a quick settlement. Latecomers went short., qend: ho_an_raven_quest_done
+  * Hand the settlement over to the law speaker   (mark: 0)
+    then: The law speaker makes the seller leave silver for the claims. Everybody is paid, though the helper has to stay to answer questions and misses the cart. You walk down to the harbour with her baggage. "That's a very short stick," she says, shifting a heavy bag. "It's been a very long day."
+      -> effects: flags: [ho_okay_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: 3], xp: 10, log: The law speaker settled the claims. The helper missed her ride., qend: ho_an_raven_quest_done
+
+[step even] pic: p1_2, day: True
+The seller admits there may have been a mistake. He offers a small roll of blue cloth, enough to make up most of the missing cloth. He wants the short stick back in exchange.
+"There's a mark under the handle," Skrafa tells you. "His own mark. He's hoping you'll take the cloth before you look."
+  * Show the mark and call for witnesses   (mark: 2, th: word)
+    then: You turn the stick over in front of the traders. One recognises the mark and produces another short stick from the seller's old stall. The seller adds enough silver to the roll to pay every claim. Skrafa leans over your shoulder. "Shall I measure the road to the harbour for him? It'll take him a week to get there."
+      -> effects: flags: [ho_good_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: 9], xp: 20, log: You proved who owned the short measure and recovered the buyers' full share., qend: ho_an_raven_quest_done
+  * Offer to clear his name for four silver   (mark: -2, th: word, bad: 1)
+    then: You claim you saw a rival switch the seller's good stick for a short one. The seller hands you four pieces of silver and takes back the roll. The crowd melts away. One woman sits down on the step with her cloth. "I measured that twice," she says. "I thought I could still trust my hands." Skrafa lands beside her without a word.
+      -> effects: flags: [ho_bad_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: -5], silver: 4, log: You let the cloth seller leave without repaying the buyers., qend: ho_an_raven_quest_done
+  * Divide the blue cloth among the buyers   (mark: 0)
+    then: You give back the stick and cut the roll into strips. A few people have to make do with pieces barely wide enough to cover a seam. A man wraps one round his head. "How do I look?" he asks. "A good deal warmer round the ears," says Skrafa.
+      -> effects: flags: [ho_okay_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: 2], xp: 10, log: The buyers received blue cloth for part of what they were owed., qend: ho_an_raven_quest_done
+
+[step weak] pic: p4_3, day: True
+The seller has his foot on the ship's plank before you catch up. The buyers have received nothing. "A place on this ship costs silver," he says. "I have four pieces left for the person who gets these people off my back."
+Skrafa glances at the sail going up. "His piece of land here won't sail away. The law speaker can still hear a claim against it."
+  * Stay ashore and speak for the buyers   (mark: 2, th: word)
+    then: You spend the rest of the day gathering witnesses. By evening the seller's share of a hayfield has been pledged to cover part of the loss. A buyer feels the thin edge of her cloak. "How soon can we cut that hay?" she asks. "I'm thinking of stuffing the lining."
+      -> effects: flags: [ho_okay_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: 6], xp: 15, log: You won the buyers a share of the hay to cover part of their loss., qend: ho_an_raven_quest_done
+  * Accept four silver to announce a settlement   (mark: -2, th: word, bad: 1)
+    then: You tell the people on the pier that the matter has been settled at the well. They hurry uphill. It takes them just long enough to get back that the ship has cleared the point. A man folds up his short piece of cloth and puts away the little shears he brought for cutting his share.
+      -> effects: flags: [ho_bad_an_raven; ho_an_raven_quest_done], people: [id: an_raven, bond: -6], silver: 4, log: You took silver to let the trader escape without paying the buyers., qend: ho_an_raven_quest_done
+  * Let the ship go and find the helper   (mark: 0)
+    then: You find her on a coil of rope, mending a split in her bag. She has her pay. The people she tried to help are walking away empty-handed. "I hoped it would be enough to tell somebody," she says. Skrafa picks up a loose thread and holds it steady for her.
+      -> effects: flags: [ho_bad_an_raven; ho_an_raven_quest_done], log: You checked on the helper. The cloth seller left the buyers unpaid., qend: ho_an_raven_quest_done
+
+======================================================================
+SCENE an_raven_farm: Room for a Listener
+label: See who is asking Bergny for a place to live, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_raven, needs: flags: [ho_an_raven_quest_done], not_flags: [ho_an_raven_farm_done], after: an_raven_quest: 5
+People: id: an_raven, name: Skrafa, gender: woman, age: ancient, role: An adult raven who trades secrets.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+Skrafa has drawn a plan of your farm in the dust. "I'm looking for a place to live. This beam is dry, that post has a view of the road, and here is where your aunt talks to herself."
+Bergny rubs out the last mark with her shoe. "My own business stays mine."
+"Agreed," says Skrafa. "And mine stays mine. Will you have me here? I can pay in news of the weather and the occasional very good secret."
+(alt)
+  1:
+    flag: ho_bad_an_raven
+    text: Skrafa is sitting on the gate with a strip of cloth at her feet. Bergny holds up the rest of a cloak. The edges don't meet.
+      "It's for a neighbour," says your aunt. "The trader sailed away with the silver for a full length. There's more than one like this."
+      Skrafa picks a burr off the cloth. "I can find all the buyers. What shall I tell them you're going to do?"
+    choices:
+      1:
+        t: Make up the shortage with your own wool
+        k: do
+        win:
+          text: You fetch the roll you meant to use for a warm new cloak. Bergny cuts the first strip. The neighbours bring their cloth, one length at a time. When you put the shears away there's just enough wool left for a collar. Skrafa inspects the last finished cloak. "Both arms warm. Good."
+          effects:
+            people: [id: an_raven, bond: 10]
+            log: You made up the missing cloth from your own store.
+            flags: [ho_an_raven_repaired; ho_okay_an_raven]
+            drop: [ho_bad_an_raven]
+            qend: ho_an_raven_quest_done
+          next: roost
+        mark: 2
+        th: people
+      2:
+        t: Give evidence against the seller at the Thing
+        k: talk
+        win:
+          text: You tell the whole story before the Thing, including your part in it. Two other traders recognise the short measure. The seller has land in the bay and the law speaker awards the buyers its rent until they're paid. The first rent comes in cloth. Bergny brings out her shears.
+          effects:
+            people: [id: an_raven, bond: 9]
+            log: Your testimony won the buyers compensation from the seller's land.
+            flags: [ho_an_raven_repaired; ho_okay_an_raven]
+            drop: [ho_bad_an_raven]
+            qend: ho_an_raven_quest_done
+          next: roost
+        mark: 2
+        th: word
+      3:
+        t: Work for a weaver to pay the difference
+        k: do
+        win:
+          text: You spend your spare mornings carrying water and beating dust out of fleeces. The weaver pays you in lengths of cloth. When the last neighbour comes to collect, Skrafa stands on one end while you measure. "Again," she says. "I want to see those last two fingers."
+          effects:
+            people: [id: an_raven, bond: 7]
+            log: You worked for cloth to give the buyers their missing shares.
+            flags: [ho_an_raven_repaired; ho_okay_an_raven]
+            drop: [ho_bad_an_raven]
+            qend: ho_an_raven_quest_done
+          next: roost
+        mark: 1
+        th: home
+    pic: p1_2
+    day: True
+  * Offer her the dry beam under the eaves   (mark: 0)
+    then: Skrafa flies up to the beam, turns round once and looks down at you. "I can hear everything you say from here."
+      Bergny looks straight up. "I can hear everything you say too."
+      The raven tries a quieter voice. "How about now?" Your aunt gives you a very small wink.
+      -> effects: log: Skrafa chose to live under the eaves at your farm., flags: [ho_an_raven_home; ho_an_raven_farm_done]
+  * Raise a lookout post beside the gate   (mark: 0)
+    then: You and Bergny raise a tall post with a fork at the top. Skrafa brings three sticks from the woods and sets them carefully in the fork. "That's me moved in," she says. A fourth stick arrives. "I like to keep a spare."
+      -> effects: log: Skrafa moved to a lookout post by your gate., flags: [ho_an_raven_home; ho_an_raven_farm_done]
+  * Say no and invite her to visit   (mark: 0)
+    then: Skrafa rubs out the plan with one sweep of her tail. "When would be convenient?" Bergny suggests the next time there's something worth hearing. Skrafa flies over the fence, wheels round and comes straight back. "Your neighbour has just bought a bull. Would you like to know what for?"
+      -> effects: log: Skrafa will visit the farm and keep her own place., flags: [ho_an_raven_visits; ho_an_raven_farm_done]
+
+[step roost] pic: p1_2, day: True
+The next time Skrafa visits the farm, she has a question of her own. "I've been up and down this road so often, I'm thinking of living at your end of it. Would that suit you?"
+Bergny points at the roof. "There's a beam under the eaves. You can have that if you leave our private affairs alone."
+"Very well. What about the hens?"
+  * Welcome her and let the hens speak   (mark: 0)
+    then: You take her to the henhouse. After a loud debate Skrafa returns to the beam. "I can live here," she reports. "I may repeat whatever I hear, provided I leave out the part about the rooster." From inside comes a furious cock-a-doodle-doo.
+      -> effects: log: Skrafa moved in under your eaves on terms agreed with the hens., flags: [ho_an_raven_home; ho_an_raven_farm_done]
+  * Offer a quieter spot in the alder   (mark: 0)
+    then: You climb up and show Skrafa the high fork and the view across the fields. She moves in before you reach the ground. A twig lands beside your foot. "Would you mind passing that up? It takes ages to get anything done when I have to fly downstairs."
+      -> effects: log: Skrafa chose the alder at your farm for her home., flags: [ho_an_raven_home; ho_an_raven_farm_done]
+  * Say no and meet at the gate instead   (mark: 0)
+    then: You explain that you'd rather meet at the gate and go out together. "Excellent," she says. "My first piece of news is that you've got a visitor." You look both ways down the empty road. "It's me. Are we going anywhere interesting?"
+      -> effects: log: You and Skrafa agreed to meet at the gate for walks., flags: [ho_an_raven_visits; ho_an_raven_farm_done]
+
+======================================================================
+SCENE an_owl_meet: The Moon Under the Roots
+label: Look for the moon beneath the trees, k: exp, at: forest, repeat: False, adult: False, where: [village], time: [evening], start: moon, who: an_owl, needs: flags: [ho_start_done], not_flags: [ho_an_owl_meet_done], day: 6
+People: id: an_owl, name: Kveldrun, gender: woman, age: ancient, role: An ancient eagle owl who hears more than you ask.
+
+[step moon] pic: p5_1, day: False
+There's a full moon shining up through the roots of a fallen pine. You look up. The sky is thick with clouds.
+"How did the moon get down there?" you ask.
+"You still have time to get out of the way," says a great eagle owl. Pale marks like runes cross her brow. "I'm Kveldrun. I was here when that tree was a seed. I'd move now."
+The moon blinks. A second round yellow eye opens beside it. The hill takes a breath and begins to sit up. Three sheep roll down its shoulder.
+  * Guide the sheep off the moving hill   (mark: 1, th: home)
+    then: You wave the sheep off the broad slope of a shoulder. One ewe won't budge. A hand the size of a boat lifts her gently and sets her beside you.
+      "Was that a giant?" you ask as the hill settles back to sleep.
+      "She likes the warmth," says Kveldrun. The ewe is already climbing back.
+      -> effects: people: [id: an_owl, bond: 8], xp: 10, log: You met Kveldrun and helped a flock off a sleeping giant., flags: [ho_an_owl_meet_done]
+  * Step back and say good evening   (mark: 0)
+    then: A vast voice wishes you a good evening too. The gust of warm breath sends a shower of pine needles down your neck. "Is it morning yet?" the giant asks.
+      "You'll find your other shoe in the lake," says Kveldrun. The giant lies down again. From under the hill comes a sleepy "Thank you."
+      -> effects: people: [id: an_owl, bond: 6], log: You and Kveldrun wished a waking giant good evening., flags: [ho_an_owl_meet_done]
+  * Pull the loose root away from the eye   (mark: 1, th: people)
+    then: You step to the side and pull. A finger rises through the moss to help. Together you lift a whole tree clear of the great yellow eye.
+      "How long has that been bothering you?" you ask. The giant yawns. "Since it was a seed," says Kveldrun. You look up at her. "You knew what I was going to ask this time."
+      -> effects: people: [id: an_owl, bond: 8], xp: 10, log: With Kveldrun nearby, you cleared a root from a giant's eye., flags: [ho_an_owl_meet_done]
+
+=== END OF FILE hearth-scenes-47.txt

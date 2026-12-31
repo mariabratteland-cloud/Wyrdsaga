@@ -1,4 +1,13 @@
 WYRDSAGA: STORIES. The game code, file 11 of 12
+72:  ['Play a board game, and cheat a little','You move a piece while {partner.he} is putting wood on the fire. {partner.He} moves two while you fetch the ale. Neither of you says anything. In the end there are four kings on the board, and you both insist that it has always been like that.',{people:[{id:'partner',bond:7}],xp:10},'do'],
+73:  ['Ask about something you have never asked before','"What were you afraid of when you were little?" you ask. {partner.name} has to think. Then {partner.he} tells you, and it is something that you would never have guessed. You tell {partner.him} yours. The fire burns down, and you do not notice.',{people:[{id:'partner',bond:9}],xp:10}],
+74:  ['Do nothing at all, together','You lean against each other. Somebody\'s stomach rumbles. The rain begins to fall on the roof, softly, and it is outside, and you are inside. That is all that happens. It is one of the best evenings of the whole year.',{people:[{id:'partner',bond:7}],xp:10},'exp']],'p1_1',0,'love'],
+75: ['present','Something Behind the Back','',['partner','bergny'],`{partner.name} has been strange for three days. {partner.He} goes quiet when you come in. {partner.He} has shut the door to the shed. Your aunt smiles whenever you ask, and that is the most suspicious thing of all.
+76: 
+77: Now {partner.he} is standing in front of you with both hands behind {partner.his} back. "It is not a special day," says {partner.name}. "That is why."`,[
+78:  ['Guess, as wildly as you can','"A horse," you say. "A sword. An island." {partner.name} shakes {partner.his} head and laughs more and more. It is a spoon. {partner.He} has carved it {partner.himself}, and it is a little crooked, and it fits your hand as if it had grown there.',{people:[{id:'partner',bond:9}],gear_add:['A crooked spoon, carved just for you'],xp:10}],
+79:  ['Say that you have something as well','You do not. You go out, and come back with the finest stone from the whole yard. {partner.name} receives it with both hands, very seriously. It has been lying beside the bed ever since, and nobody is allowed to move it.',{people:[{id:'partner',bond:8}],xp:15},'do']],'p1_1',1,'love']];
+80: /* one of them that fits the season and has not been seen for a year, or null */
 81: function meanwhile(){const id=other(),lv=id&&(W.spouse===id||loved(id))&&!apart(id)&&!(id==='toste'&&tosteAway())&&!isGod(id)?id:'',here=id2=>!(id2===lv&&lv);
 82:  const L=MW.filter(x=>(!x[2]||x[2]===W.season)&&!(W.did['mw_'+x[0]]>W.day-YEAR)&&(x[8]!=='love'||lv)&&!(x[0]==='pedlar'&&H.silver<4));if(!L.length)return null;const x=L[Math.floor(Math.random()*L.length)];
 83:  const cast=x[3].filter(k=>k!=='partner'?here(k)||!x[3].includes('partner'):lv).map(k=>k==='partner'?{...person(lv),id:'partner',real:lv,name:first(lv),img:pimg(lv),fixed:1}:person(k));
@@ -178,24 +187,5 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
 45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
 46: const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
-47: function arcLife(f){const L=lives(),t={ho_au1:'courting',ho_au2:'wed',ho_au3:'newborn'}[f];if(f==='ho_au1'){L.au=1;for(const id of['alva','ubbe']){const c=pairOf(id);if(c)part(c,1)}L.c.push({a:'alva',b:'ubbe',s:2,d:W.day,arc:1})}const c=pairOf('alva');if(f==='ho_au2'&&c){c.s=3;c.d=W.day}if(f==='ho_au3')L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day,hk:0});bothTell('alva','ubbe',t,f==='ho_au3'?{k:'Thorir'}:{})}
-48: /* ---- words ---- */
-49: const lwords=(t,id,o,k)=>{const f=(w,l)=>({he:w?'she':'he',him:w?'her':'him',his:w?'her':'his'})[l],C=x=>x[0].toUpperCase()+x.slice(1),a=k?Math.floor((W.day-k.day)/YEAR):0;
-50:  return t.replace(/\{(p|o|k)\.(\w+)\}/g,(z,w,y)=>{const l=y.toLowerCase(),r=f(w==='k'?k&&k.gender==='girl':isW(w==='p'?id:o),l);return y===l?r:C(r)}).replace(/\{n\}/g,first(id)).replace(/\{o\}/g,o?first(o):'').replace(/\{child\}/g,k?k.name:'').replace(/\{kid\}/g,k&&k.gender==='girl'?'daughter':'son').replace(/\{age\}/g,ageWord(Math.max(1,a)))};
-51: const G3={warm:'soft',shy:'soft',gruff:'hard',proud:'hard',merry:'light',odd:'light'},natural=id=>RE.who[id]&&LF.T.in_love[RE.who[id][0]]?RE.who[id][0]:'warm';
-52: function lifeText(id,key,o,k){const au=/^(alva|ubbe)$/.test(id)&&/^(alva|ubbe)$/.test(o)&&LF.au[key];if(au&&!(k&&k.name!=='Thorir'))return au[id==='ubbe'?0:1];const my=(LF.own[id]||{})[key],P_=my&&my.length?my:LF.T[key]?LF.T[key][natural(id)]:LF.B[key][G3[natural(id)]];return lwords(pick('lf_'+(my?id:natural(id))+key,P_),id,o,k)}
-53: /* ---- what the hero gets to know ---- */
-54: const lsay=(t,x,e,id,o,k,c)=>({t:lwords(t,id,o,k),k:'talk',...c,win:{text:lwords(x,id,o,k),effects:e||{},next:'more'}});
-55: const reactTo=(kind,id,o,k)=>LF.say[kind].map(([t,x],i)=>lsay(t,x,{people:[{id,bond:4+i}]},id,o,k));
-56: /* the hero has understood it, or somebody hears it from the hero */
-57: function lifeDo(e){const x=lives().p.find(x=>x.f===e.f);if(x)x[e.k]=W.day}
-58: const lmon=x=>(W.day-x.day)/30;
-59: function lifeTalk(id,peek){const L=lives(),b=W.bond[id]||0,along_=comp()===id,B=BLOOD[H.folk];
-60:  for(const x of L.p){const n=W.day-x.day,mo=lmon(x),s=x.s,set=f=>{if(!peek)f()};
-61:   if(x.f===id){const o=x.m;
-62:    if(!x.hk){
-63:     if(x.kf&&(confides(id)||b>=40&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
-64:     if(mo>=5&&!confides(id))return peek?'':(x.hk=W.day,s.belly=1,seenAt(id,'belly',o));if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
-65:     /* the blood of the hero's folk needs no dice */
 
 === END OF FILE code-11.txt

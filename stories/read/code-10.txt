@@ -1,4 +1,20 @@
 WYRDSAGA: STORIES. The game code, file 10 of 12
+184:  if(canHave(id)&&!pregs().some(x=>carrier(x)||x.by===id)&&!carries(id)&&(trick('fert')==='always'||!(W.born&&W.day<W.born+90))&&(W.kids||[]).length<8&&Math.random()<(fert()?{always:1,high:.2,low:.001,never:0}[trick('fert')]:HOPE[hope()][1]))conceive(id)}}
+185: /* one day goes by. Returns something when the clock has to stop */
+186: function dayOn(c){W.day++;W.season=seasonOf();liveDay();
+187:  nightsOn();
+188:  const hd=heardOf();if(hd)return{nx:hd,l:'Somebody wants to talk'};
+189:  PASSING=c.q;const nw=news();PASSING=false;if(nw&&c.q&&/^(belly|kick|sign_ylva|sign_alva)$/.test(nw.id))nw.now();else if(nw)return{nx:nw,l:/^birth|^ho_child/.test(nw.id)?'It is time. Somebody is on the way':'Something has happened'};
+190:  if(W.spouse&&!flags.has('ho_winter_done')&&!flags.has('ho_child_done')&&yday()===LONGEST){W.part=2;W.late=0;return{nx:HP.scenes.find(s=>s.id==='ho_winter'),l:'It is the longest night of the year'}}
+191:  if(yday()===270){const fe=feastNow();if(fe){W.part=2;W.late=0;return{nx:fe,l:'It is Winter Nights'}}}
+192:  const ke=kidEvent();if(ke)return{nx:ke,l:'Something about '+ke.kid_};
+193:  const late=tooLate();if(late)return{tip:late};
+194:  if(moonIn()===0&&!(W.did.moonstop>W.day-85)&&HP.town.quests.some(q=>q.moon&&flags.has(q.start)&&!flags.has(q.end))&&(W.did.moonstop=W.day))/* once in a season is enough */return{tip:'It is the day of the full moon. You have promised to meet somebody tonight.'};
+195:  return null}
+196: function pass(n,f){if(W&&!S)saveW();point('Before time passed',1,autoGet());W.left=0;goId='';W.go={n,i:0,d0:W.day,s0:W.season,f:f||'',seen:[],ev:[],last:W.day-6,q:n>360};return goOn()}
+197: /* time goes by one day at a time (Mawk 30.12): something happens, you live it, and the clock goes on by itself until all the days have gone. Then one summary of everything.
+198:    W.go = {n: how many days, i: gone, ev: what happened, seen: scenes already shown, last: the day of the last one, q: more than a year, only the big things, stop: the player wants to stay} */
+199: let goId='',goTitle='';
 200: function goOn(){const g=W.go;S=null;if(goId){g.seen.push(goId);if(goTitle)g.ev.push(goTitle);goId=goTitle=''}W.part=W.late=0;W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';
 201:  let st=null;while(!g.stop&&g.i<g.n&&!st){g.i++;st=dayOn(g)||villageDay(g)}
 202:  if(!st)return goEnd();const gone=W.day-(g.card||g.d0),s0=g.sea||g.s0;g.card=W.day;g.sea=W.season;if(st.nx)g.last=W.day;saveW();
@@ -136,14 +152,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 12
 69: ['quiet','An Evening with Nothing to Do','',['partner'],`The work is done. The wood is in, the bread is baked, and nobody is ill, angry or missing. You and {partner.name} are sitting by the fire, and you look at each other.
 70: 
 71: "What do we do now?" asks {partner.name}. It has been so long since the last time that neither of you can remember.`,[
-72:  ['Play a board game, and cheat a little','You move a piece while {partner.he} is putting wood on the fire. {partner.He} moves two while you fetch the ale. Neither of you says anything. In the end there are four kings on the board, and you both insist that it has always been like that.',{people:[{id:'partner',bond:7}],xp:10},'do'],
-73:  ['Ask about something you have never asked before','"What were you afraid of when you were little?" you ask. {partner.name} has to think. Then {partner.he} tells you, and it is something that you would never have guessed. You tell {partner.him} yours. The fire burns down, and you do not notice.',{people:[{id:'partner',bond:9}],xp:10}],
-74:  ['Do nothing at all, together','You lean against each other. Somebody\'s stomach rumbles. The rain begins to fall on the roof, softly, and it is outside, and you are inside. That is all that happens. It is one of the best evenings of the whole year.',{people:[{id:'partner',bond:7}],xp:10},'exp']],'p1_1',0,'love'],
-75: ['present','Something Behind the Back','',['partner','bergny'],`{partner.name} has been strange for three days. {partner.He} goes quiet when you come in. {partner.He} has shut the door to the shed. Your aunt smiles whenever you ask, and that is the most suspicious thing of all.
-76: 
-77: Now {partner.he} is standing in front of you with both hands behind {partner.his} back. "It is not a special day," says {partner.name}. "That is why."`,[
-78:  ['Guess, as wildly as you can','"A horse," you say. "A sword. An island." {partner.name} shakes {partner.his} head and laughs more and more. It is a spoon. {partner.He} has carved it {partner.himself}, and it is a little crooked, and it fits your hand as if it had grown there.',{people:[{id:'partner',bond:9}],gear_add:['A crooked spoon, carved just for you'],xp:10}],
-79:  ['Say that you have something as well','You do not. You go out, and come back with the finest stone from the whole yard. {partner.name} receives it with both hands, very seriously. It has been lying beside the bed ever since, and nobody is allowed to move it.',{people:[{id:'partner',bond:8}],xp:15},'do']],'p1_1',1,'love']];
-80: /* one of them that fits the season and has not been seen for a year, or null */
 
 === END OF FILE code-10.txt

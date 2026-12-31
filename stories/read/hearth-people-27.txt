@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 27 of 30
+WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk and companions, file 27 of 31
 
 --- extra_greet / oddveig
 1:
@@ -340,54 +340,84 @@ WYRDSAGA: STORIES. A Hearth of Your Own, talks, places, quests, secrets, folk an
     He puts on his helmet. "There is a line of people outside. They have brought stools."
   needs: how: bad
 
---- who / ylva
-stats: [STR; DEX]
-good: strong and quick
-yes: Ylva puts down the hammer before you have finished speaking. "Yes," she says. "Father!" she shouts over her shoulder. "I am ill!" "You are not," says Torgrim. "I will be back this evening," she shouts, and she has already gone past you.
-bye: "Already?" says Ylva. She looks at the sun, and swears. "Then I may just manage to get that plank in before it is dark." She hits you on the shoulder, hard. It means that she has had a nice day.
-road:
-  1: "If this takes a long time, I want something to hit," says Ylva.
-  2: Ylva has found a stick, and she is making it into a small boat while she walks. She does not notice it herself.
-  3: "You walk as if you had a load on board," says Ylva. "Straighten your back. There. Now you will get there faster."
-kinds:
-  old: Ylva stands with her weight on her heels, ready to run. "I am not afraid of what I can hit," she whispers. "But this you cannot hit."
-  danger: Ylva already has the axe in her hand. Her eyes are shining. "You take the left side," she says. "I take the rest."
-  people: Ylva leans against the wall with her arms crossed. "People," she says quietly. "Ships only creak when something is wrong."
-  water: Ylva looks at the wind, the ropes and the water, one after another. "It will hold," she says. "For a while. So let us be quick."
-  work: Ylva has rolled up her sleeves before anybody has asked her. "Who has tied THIS knot?" she says, deeply shaken.
-  kin: Ylva stops a little way off. "This is yours," she says. "I will stand here and look at something." She looks very hard at a stone.
-win:
-  1: "HA!" shouts Ylva, and hits you on the back so that you lose your breath.
-  2: Ylva nods slowly, the way she does when a plank fits. From her that is a long speech.
-  3: "I would have done it in the same way," says Ylva. She thinks about it. "Almost as well."
-lose:
-  1: "I have sunk better boats than that," says Ylva, and pulls you to your feet. "You build a new one. Come on."
-  2: Ylva presses her lips together. It takes a while before you understand that she is trying not to laugh.
-  3: "That was a bad plan," says Ylva. "I liked it."
-
---- who / rurik
-stats: [CON; WIS]
-good: calm and tough
-yes: Rurik looks at you, at the sheep, and at you again. "Tora can be with Oddveig," he says. He fetches his staff. A little further down the path he adds: "Nobody usually asks me."
-bye: "The sheep," says Rurik. He stays standing there for a moment, as if there was more. "It was a good day," he says at last, and he goes red under his beard. Then he walks up the hill with long steps.
-road:
-  1: Rurik walks half a step behind you. It is an old habit. That is where one stands if one wants to look after somebody.
-  2: "It is going to rain," says Rurik. There is not a cloud in the sky. Ten minutes later you are both wet.
-  3: Rurik hands you half a cheese without a word. He has carried it inside his shirt, so it is warm.
-kinds:
-  old: Rurik takes off his cap and lowers his head a little. "The sheep never graze here," he says. "They know why."
-  danger: Rurik places himself in front of you. He does not seem to think about it. "Breathe slowly," he says. "They notice it if you do not."
-  people: Rurik stops by the door. People look at his scars and then at the floor. He stays there anyway, because you are here.
-  water: Rurik puts his staff down in the mud to feel how deep it is. "Slowly," he says. "One foot at a time."
-  work: Rurik takes the heaviest end without saying anything, and looks surprised when somebody thanks him.
-  kin: Rurik puts a big hand on your shoulder, only for a moment. "I will wait by the path," he says. "Take the time you need."
-win:
-  1: Rurik says nothing, but he smiles, slowly, and it makes him look ten years younger.
-  2: "Well done," says Rurik. He uses words as if he had to pay for them, so you keep these two.
-  3: Rurik breathes out. You had not seen that he was holding his breath.
-lose:
-  1: Rurik lifts you up, brushes the dirt off you, and turns you in the right direction, as he does with the lambs.
-  2: "It happens," says Rurik. He shows you a long scar on his arm. "That was a goose," he says.
-  3: Rurik does not say that it was stupid. He only gives you his cloak.
+--- talks / an_raven
+p: id: an_raven, name: Skrafa, gender: woman, being: raven, role: A raven who trades in secrets, age: ancient, fixed: 1, aka: [raven=Skrafa]
+where:
+  1: at: well, part: day, needs: flags: [ho_an_raven_meet_done]
+  2: at: harbour, part: day, needs: flags: [ho_an_raven_meet_done]
+  3: at: pasture, part: day, needs: flags: [ho_an_raven_meet_done]
+  4: at: home, needs: flags: [ho_an_raven_meet_done]
+greet:
+  1: text: "Are you alone?" Skrafa asks. You look round and say you are. She leans sideways to look behind you. "Then who just whispered, 'Say yes'?"
+  2:
+    text: Skrafa lands on a fence post with a hazelnut in her beak. "I know what's inside this." You guess a nut. She cracks it neatly in two. A tiny gold bead rolls out. "Now you tell me something."
+  3:
+    text: "Quick, look miserable," says Skrafa. A second raven sails overhead. You do your best. "Thank you. He follows me whenever he thinks I've found something good."
+  4:
+    text: You hear a perfect copy of your own laugh from the branches. "Too long at the end?" asks Skrafa. You laugh again. She listens closely. "Ah. You draw breath twice."
+    needs: bond: an_raven: 15
+  5:
+    text: "I've got news from the next bay," says Skrafa. "Some of it's even true." She hops closer. "I'll give you the true part for the name of whoever taught you that whistle."
+    needs: bond: an_raven: 15
+  6:
+    text: Skrafa has scratched a little circle in the dirt. "Anything you say inside this stays between us." You step in. She hastily scratches another circle round herself. "Nearly forgot my end."
+    needs: bond: an_raven: 30
+  7:
+    text: You find Skrafa staring into a pool. "I told her something dreadful," she says of her reflection. "She said exactly the same thing back. Would you like to try? She's free."
+    needs: bond: an_raven: 30
+  8:
+    text: Skrafa lands well out of earshot of the path. "I was halfway here before I remembered I had nothing to sell you." She settles on a stone. "I came the rest of the way anyway. How did it go today?"
+    needs: bond: an_raven: 60
+topics:
+  1:
+    id: an_raven_1
+    t: Ask what makes a secret worth keeping
+    text: Skrafa picks up a mussel shell. "Tell me where you found this and I'll forget by supper. Tell me why you've carried it all the way up a hill and I'll remember for years."
+      You point out that she carried it up here herself. She drops it. "Who saw me?"
+    repeat: False
+    effects: people: [id: an_raven, bond: 5], xp: 5
+  2:
+    id: an_raven_2
+    t: Ask about the scar on her beak
+    text: "I used to listen at keyholes," says Skrafa. "One day somebody put the key in from the other side."
+      You bend to look at the little white line. She snaps her beak shut with a crack. "That cost me a piece of my beak. What did it cost you to learn to knock?"
+    repeat: False
+    effects: people: [id: an_raven, bond: 5], xp: 5
+  3:
+    id: an_raven_3
+    t: Ask how she remembers so many voices
+    text: She makes the sound of an oar rubbing against wood. Then she does it again, a little higher. "Hear the difference? The second boat belongs to a man who oils his oars."
+      You ask about voices again. "You don't think I keep the whole voice, do you? I keep the bit that squeaks."
+    repeat: False
+    needs: bond: an_raven: 15
+    effects: people: [id: an_raven, bond: 5], xp: 5
+  4:
+    id: an_raven_4
+    t: Ask who is allowed to buy your secrets
+    text: "You are," says Skrafa. "If you forget one, you can have it back for a fresh one. Anyone else has to ask you first."
+      A man on the road calls to ask what the two of you are up to. "We're discussing your trousers," she calls back. He looks down so fast that his cap falls off.
+    repeat: False
+    needs: bond: an_raven: 15
+    effects: people: [id: an_raven, bond: 5], xp: 5
+  5:
+    id: an_raven_5
+    t: Offer her a secret with no price
+    text: You whisper something you've wanted to say aloud for a long time. Skrafa listens without moving. Then she begins turning over bits of bark, faster and faster.
+      "What have you lost?" you ask.
+      "I'm looking for something worth giving you." You remind her of your offer. "Yes, I heard you. It's a very difficult way to do business."
+    repeat: False
+    needs: bond: an_raven: 30
+    effects: people: [id: an_raven, bond: 5], xp: 5
+  6:
+    id: an_raven_6
+    t: Ask why she has one silver feather
+    text: "I promised a woman I'd carry her last secret as far as I could fly. I flew till I couldn't see land. When I turned for home this feather had gone white."
+      Skrafa parts the black feathers on her breast. The silver one shines right down to the root.
+      "What was the secret?" you ask.
+      She folds her wings over the feather. "Ask me something else."
+    repeat: False
+    needs: bond: an_raven: 60
+    effects: people: [id: an_raven, bond: 5], xp: 5
+more: "Is there anything else?" asks Skrafa.
 
 === END OF FILE hearth-people-27.txt

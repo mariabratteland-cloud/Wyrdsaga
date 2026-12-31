@@ -1,0 +1,331 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 48 of 48
+
+======================================================================
+SCENE an_owl_trust: Somebody to Keep Watch
+label: Find out what keeps Kveldrun awake, k: talk, at: grove, repeat: False, adult: False, where: [village], time: [evening], start: watch, who: an_owl, needs: flags: [ho_an_owl_meet_done], not_flags: [ho_an_owl_trust_done], after: an_owl_meet: 3
+People: id: an_owl, name: Kveldrun, gender: woman, age: ancient, role: An ancient eagle owl who hears more than you ask.
+
+[step watch] pic: p2_2, day: False
+Kveldrun is perched low in the grove, her eyes closing and opening again. "Are you tired?" you ask.
+"The lower branch will hold you."
+You climb up. In a fork above you lies a little patch of darkness, thinner than smoke. "That's my shadow," she says. "Once in a hundred years it slips off to sleep. If I fall asleep too, it may wake up alone and go looking for another owl. Will you stay until it stirs?"
+  * Take the watch and let her sleep   (mark: 1, th: people)
+    then: Kveldrun tucks her head under a wing. After a long quiet wait you see two pointed ears rise out of the dark. "She's awake," you whisper.
+      The shadow spreads itself under the sleeping owl. One great eye opens. "Yes," says Kveldrun. "I'd be glad to watch over you when it's your turn, my friend."
+      -> effects: people: [id: an_owl, bond: 17], xp: 10, log: You watched over Kveldrun and her sleeping shadow., flags: [ho_an_owl_trust_done; ho_an_owl_friend]
+  * Keep her company with a long tale   (mark: 1, th: people)
+    then: You tell her a story about a voyage east. Halfway there you lose your way among the islands. Kveldrun supplies the names of the islands and a very good reason for turning back.
+      At the end her shadow sits up and stretches. "May I tell you one now?" she asks. "I haven't had a friend to tell it to in years."
+      -> effects: people: [id: an_owl, bond: 16], xp: 10, log: You kept Kveldrun awake with a tale and stayed for one of hers., flags: [ho_an_owl_trust_done; ho_an_owl_friend]
+  * Show the shadow where to find her   (mark: 0)
+    then: You hold your cloak in front of your lamp so that your shadow makes a dark bridge between the fork and Kveldrun's feet. When the little shape stirs it walks across, stepping high over the folds.
+      "Did that help?" you ask.
+      "Friends may use this branch any time," she says, making room for you to sit more comfortably.
+      -> effects: people: [id: an_owl, bond: 14], xp: 5, log: Your shadow helped Kveldrun's find its way back., flags: [ho_an_owl_trust_done; ho_an_owl_friend]
+
+======================================================================
+SCENE an_owl_quest: The Road That Walks at Night
+label: Follow a trail of moving stones with Kveldrun, k: adv, at: forest, repeat: False, adult: False, where: [village], time: [evening], start: start, who: an_owl, needs: flags: [ho_an_owl_trust_done], not_flags: [ho_an_owl_quest_done], after: an_owl_trust: 4
+People: id: an_owl, name: Kveldrun, gender: woman, age: ancient, role: An ancient eagle owl who hears more than you ask.
+
+[step start] pic: p5_1, day: False
+One by one, the flat stones of the old forest road lift themselves out of the earth and take a step downhill. A cartload of pots rolls with them. The driver jumps clear. You catch the horse while he frees it and wedges a log under the wheels.
+"Where's the road going?" you ask Kveldrun.
+"The sea used to be much further out," she says. "That road still goes looking for the old landing. The workers coming home from the fields will follow it straight into the bay."
+The driver offers you two pieces of silver to stay and save his pots.
+  * Light the safe path for the returning workers   (mark: 1, th: home)
+    then: You run from farm to farm asking for lamps. Soon there is a chain of little lights along the upper path. The workers turn aside to follow it. From above, Kveldrun calls out, "You missed a turn." You look back. One lamp is travelling downhill on a stone.
+      -> effects: people: [id: an_owl, bond: 4], flags: [ho_an_owl_ahead], next: work
+  * Save the driver's pots first for two silver   (mark: -1, th: people, bad: 1)
+    then: You and the driver unload the cart while the log holds. He pays you gladly. Down the slope you hear people calling out to one another. The stones have carried them so far into the trees that they can't see the way back to the fields.
+      -> effects: people: [id: an_owl, bond: -2], silver: 2, flags: [ho_an_owl_behind], next: work
+  * Follow the road to see where it turns   (mark: 0)
+    then: You walk along the edge, keeping one foot on firm ground. At the fork the stones hesitate, then file downhill two by two. You cut across the bend to get ahead. A voice behind you asks if this is the short way home. The workers have caught up.
+      -> effects: people: [id: an_owl, bond: 1], flags: [ho_an_owl_even], next: work
+
+[step work] pic: p5_1, day: False
+You lead the workers off the moving stones onto a grassy bank. Below you, the road has begun pulling the stones out of a little bridge. Several people are still on the far side of the stream.
+"Can you stop it?" you ask.
+"Alder roots grow sideways," says Kveldrun. In the moonlight you see a thick tangle of roots stretching from the bank almost to the far shore.
+(alt)
+  1:
+    flag: ho_an_owl_ahead
+    text: From the high path the workers spot trouble below. The moving road is carrying away the stone ends of the bridge. Across the stream a few late walkers are stranded on the far bank.
+      "How deep is it?" you ask Kveldrun.
+      "The alder on this side is older than the bridge." Her wings brush a thick tangle of roots stretching most of the way across.
+    choices:
+      1:
+        t: Make a crossing from the roots and rails
+        k: do
+        win:
+          text: You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.
+          effects: people: [id: an_owl, bond: 4], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even]
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Keep the bridge timbers for your shed
+        k: do
+        win:
+          text: Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.
+          effects: people: [id: an_owl, bond: -2], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even], gear_add: [Two old bridge beams]
+          next: even
+        mark: -1
+        th: home
+        bad: 1
+      3:
+        t: Ask the workers to wade across together
+        k: talk
+        win:
+          text: They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. "Is that all of us?" you ask the owl. "One of you has four feet," she says. A wet dog shakes itself over you.
+          effects: people: [id: an_owl, bond: 1], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even]
+          next: strong
+        mark: 0
+    pic: p5_1
+    day: False
+  2:
+    flag: ho_an_owl_behind
+    text: You find the stragglers by following Kveldrun's low calls. They scramble off the road onto the far bank of a stream just as the stones begin to march out from under the bridge.
+      "Where can they cross?" you ask.
+      "That alder has been drinking from both banks for years." She lands on the roots. They reach almost to the workers' feet.
+    choices:
+      1:
+        t: Make a crossing from the roots and rails
+        k: do
+        win:
+          text: You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.
+          effects: people: [id: an_owl, bond: 4], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even]
+          next: even
+        mark: 1
+        th: people
+      2:
+        t: Keep the bridge timbers for your shed
+        k: do
+        win:
+          text: Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.
+          effects: people: [id: an_owl, bond: -2], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even], gear_add: [Two old bridge beams]
+          next: weak
+        mark: -1
+        th: home
+        bad: 1
+      3:
+        t: Ask the workers to wade across together
+        k: talk
+        win:
+          text: They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. "Is that all of us?" you ask the owl. "One of you has four feet," she says. A wet dog shakes itself over you.
+          effects: people: [id: an_owl, bond: 1], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even]
+          next: weak
+        mark: 0
+    pic: p5_1
+    day: False
+  * Make a crossing from the roots and rails   (mark: 1, th: people)
+    then: You pull two loose rails from the broken bridge and lay them over the roots. Kveldrun flies the length of the crossing, dipping low wherever a foot might slip. One by one the workers cross. The last one crosses with a basket of eggs balanced on one palm.
+      -> effects: people: [id: an_owl, bond: 4], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even], next: strong
+  * Keep the bridge timbers for your shed   (mark: -1, th: home, bad: 1)
+    then: Good seasoned wood is hard to come by. You set aside the long beams before the road can take them. There is enough to mend your shed. On the far bank, the workers see the gap widen. They turn upstream to find another crossing in the dark.
+      -> effects: people: [id: an_owl, bond: -2], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even], gear_add: [Two old bridge beams], next: weak
+  * Ask the workers to wade across together   (mark: 0)
+    then: They find a shallow stretch and link arms. You take the first wet hand that reaches your bank. Everybody gets across, though several people have to empty their shoes. "Is that all of us?" you ask the owl. "One of you has four feet," she says. A wet dog shakes itself over you.
+      -> effects: people: [id: an_owl, bond: 1], drop: [ho_an_owl_ahead; ho_an_owl_behind; ho_an_owl_even], next: even
+
+[step strong] pic: p4_3, day: False
+You reach the shore with enough hands to turn the road. The first stones are already ankle deep in water.
+"What will make it stay?" you ask.
+"Boats used to tie up to a great oak post," says Kveldrun. "It remembers the sound of a rope being pulled tight."
+The workers point out an old post lying on the beach. Beside it stands a new one holding a neighbour's biggest fishing boat.
+  * Set the old post above the tide line   (mark: 2, th: home)
+    then: You dig until the others can stand the post upright and pack stones round its foot. A worker pulls a rope tight. The post creaks. The whole road turns with a sound like teeth grinding and settles at your feet. "Will it stay?" you ask. Kveldrun closes her eyes. "You can take the long way home if you like."
+      -> effects: flags: [ho_good_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 10], xp: 25, log: You gave the wandering road a safe landing above the tide., qend: ho_an_owl_quest_done
+  * Borrow the fishing boat's post to save digging   (mark: -1, th: home, bad: 1)
+    then: You haul the rope tight round the new post. The stones rush to meet it and pile up between the boat and the open water. The road is safe. The boat will have to be dragged across it. You hear the owner coming down the beach. "How many of you can stay till morning?"
+      -> effects: flags: [ho_okay_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: -3], xp: 5, log: You stopped the road but left a fishing boat behind a bank of stones., qend: ho_an_owl_quest_done
+  * Ask everyone to hold the post till dawn   (mark: 0)
+    then: The workers take turns holding the post upright while you keep the rope tight. At dawn the stones settle on dry sand. There's no time to bury the post before everyone heads back to work. Kveldrun looks at the long line of yawning people. "You'll want a deeper hole before the next full moon."
+      -> effects: flags: [ho_okay_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 3], xp: 10, log: You held the road on dry sand for the night. The post still needs setting., qend: ho_an_owl_quest_done
+
+[step even] pic: p4_3, day: False
+The road is breaking into two lines on the beach. One turns towards the boats. The other marches out into the waves. You have a handful of helpers and very little time.
+"Which way was the old landing?" you ask.
+"The boatmen always hauled together," says Kveldrun. "They sang to keep time." At the first note she sings, both lines of stones hesitate.
+  * Lead the hauling song up the beach   (mark: 2, th: home)
+    then: You remember enough of the song to get everyone started. Each time the chorus comes round you step further up the beach. Both lines follow. The road settles on dry ground beside the old boat shed. A single stone comes hurrying up out of the water. You nudge the others apart with your foot to make room.
+      -> effects: flags: [ho_good_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 9], xp: 20, log: You led both halves of the road to safety with a hauling song., qend: ho_an_owl_quest_done
+  * Sell the best stones to a passing builder   (mark: -2, th: home, bad: 1)
+    then: You earn three pieces of silver carrying smooth stones to a builder's cart. With great gaps in both lines the road loses its way and slips beneath the sea. At dawn you see a row of wet baskets on the shore. The workers have had to put down their loads and carry each other across the mud.
+      -> effects: flags: [ho_bad_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: -4], silver: 3, log: You sold some stones and the rest of the road vanished under the tide., qend: ho_an_owl_quest_done
+  * Guide one line back with a steady beat   (mark: 0)
+    then: You beat the rhythm on a stranded log. The nearer stones turn towards you. The others vanish under the surf. By dawn a narrow strip of road runs up the beach, just wide enough for one person. Two neighbours meet halfway along it. One sighs and starts walking backwards.
+      -> effects: flags: [ho_okay_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 2], xp: 10, log: You saved a narrow footpath. Carts must still take the long way., qend: ho_an_owl_quest_done
+
+[step weak] pic: p4_3, day: False
+Kveldrun has guided the last workers to the shore. The road is nearly under water. Only the last few stones are still on the sand. A boat owner offers three pieces of silver for help moving his empty boat to a quieter beach.
+"How do we get those stones back?" you ask the owl.
+"People used to carry their catch home in baskets," she says. "The stones followed the dripping water all the way up the hill."
+  * Carry seawater uphill in a leaking basket   (mark: 2, th: home)
+    then: You fill a basket with wet seaweed and run. Before the last drop falls you hear a scrape behind you. A thin line of stones twists up the hill after you. At sunrise the workers have a footpath again. Kveldrun looks downhill. "The carts will need another basket."
+      -> effects: flags: [ho_okay_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 6], xp: 15, log: You brought enough stones back for a footpath., qend: ho_an_owl_quest_done
+  * Earn the silver before the tide turns   (mark: -1, th: home, bad: 1)
+    then: You help shift the empty boat and take your pay. By the time you return the sand is smooth. The road has gone. At first light the workers try the old route across the mud. You see one of them pull a boot free with both hands and carry it the rest of the way.
+      -> effects: flags: [ho_bad_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: -3], silver: 3, log: You earned silver while the road sank beneath the bay., qend: ho_an_owl_quest_done
+  * Lead the tired workers home over the hill   (mark: 0)
+    then: You take the long path, stopping whenever someone falls behind. Everybody reaches home safely. When you look back, the last stone sinks beneath a wave. At dawn a line of laden carts stands at the edge of the mud. One driver begins unloading a whole winter's worth of peat by hand.
+      -> effects: flags: [ho_bad_an_owl; ho_an_owl_quest_done], people: [id: an_owl, bond: 1], log: You brought everyone home. The road disappeared under the tide., qend: ho_an_owl_quest_done
+
+======================================================================
+SCENE an_owl_farm: A Branch Facing East
+label: Ask why Kveldrun is studying the farm, k: talk, at: home, repeat: False, adult: False, where: [village], time: [evening], start: yard, who: an_owl, needs: flags: [ho_an_owl_quest_done], not_flags: [ho_an_owl_farm_done], after: an_owl_quest: 5
+People: id: an_owl, name: Kveldrun, gender: woman, age: ancient, role: An ancient eagle owl who hears more than you ask.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: False
+Kveldrun has flown from the oak to the barn and back again three times. Bergny watches her over the rim of a bowl. "Have you lost something?"
+"The oak gets the first sun," says the owl. "The barn gets the last. I've slept on the same cliff for longer than there's been a village here. I'd like to hear a door open in the morning."
+Your aunt looks at you. "Shall we ask her to live here?"
+(alt)
+  1:
+    flag: ho_bad_an_owl
+    text: A line of carts is cutting deep ruts across the edge of your farm. Since the old road went into the sea, this is the shortest way to the fields. Bergny has moved the fence twice.
+      "Will the road ever come back?" you ask Kveldrun.
+      "The tide is out at dawn. A great many people will be awake early if you ask them." She looks at the wheels sinking into the mud.
+    choices:
+      1:
+        t: Gather the neighbours to fetch the stones
+        k: do
+        win:
+          text: At dawn you lead a long line of people down the beach. Kveldrun shows you where the stones are sleeping under the wet sand. You carry them back two at a time. At the top of the hill they wriggle out of your hands and settle into the old track.
+          effects:
+            people: [id: an_owl, bond: 10]
+            log: You and the neighbours brought the road back from the sea.
+            flags: [ho_an_owl_repaired; ho_okay_an_owl]
+            drop: [ho_bad_an_owl]
+            qend: ho_an_owl_quest_done
+          next: roost
+        mark: 2
+        th: home
+      2:
+        t: Offer the drivers a strip of your pasture
+        k: talk
+        win:
+          text: You walk the edge of the pasture with the drivers. By giving up the best strip of grazing you can take them round the mud. They bring gravel to lay over it and help you move the fence one last time. Bergny stands at the gate to wave the carts through.
+          effects:
+            people: [id: an_owl, bond: 7]
+            log: You gave up pasture for a dry road to the fields.
+            flags: [ho_an_owl_repaired; ho_okay_an_owl]
+            drop: [ho_bad_an_owl]
+            qend: ho_an_owl_quest_done
+          next: roost
+        mark: 1
+        th: people
+      3:
+        t: Lay a timber road across the mud
+        k: do
+        win:
+          text: You use the wood put aside for a new shed. The drivers lend their axes and you lay the split logs flat side up across the wettest ground. Kveldrun glides along the finished track. "Is it wide enough?" you ask. A loaded cart rolls past without a splash.
+          effects:
+            people: [id: an_owl, bond: 9]
+            log: You built a timber crossing for the carts with wood from the farm.
+            flags: [ho_an_owl_repaired; ho_okay_an_owl]
+            drop: [ho_bad_an_owl]
+            qend: ho_an_owl_quest_done
+          next: roost
+        mark: 2
+        th: home
+    pic: p1_2
+    day: False
+  * Invite her to live in the oak   (mark: 0)
+    then: You offer Kveldrun the eastern branch. "How early do you like to get up?" you ask.
+      "The hinges are quite dry," she says. In the morning you open the door very slowly. At the first long creak two great eyes open in the oak. "Good morning," she says.
+      -> effects: log: Kveldrun chose the oak at your farm., flags: [ho_an_owl_home; ho_an_owl_farm_done]
+  * Clear a place for her in the barn   (mark: 0)
+    then: Bergny helps you move the hay away from a high opening. Kveldrun sails through without touching either side. "Will that do?" you ask.
+      "There are seven stars in that little square of sky." She turns twice on the beam, settles down and shuts her eyes.
+      -> effects: log: Kveldrun made her home in the barn., flags: [ho_an_owl_home; ho_an_owl_farm_done]
+  * Say no and offer occasional shelter   (mark: 0)
+    then: You tell Kveldrun she'd be welcome to shelter here when the wind comes off the sea, though you'd rather keep the farm as it is. "From the west tomorrow," she says. "I'll see you on the cliff." She flies off, taking the long way over the fields.
+      -> effects: log: Kveldrun kept her cliff and will visit in rough weather., flags: [ho_an_owl_visits; ho_an_owl_farm_done]
+
+[step roost] pic: p1_2, day: False
+At dusk the last cart rattles away. Kveldrun watches from the oak as you and Bergny close the gate. "Did you come to look at the road?" you ask.
+"I'd like to hear that sound again tomorrow."
+You swing the gate. "That one?"
+"Both of you saying good night. Would there be room for an old owl on this farm?"
+  * Offer her the tree above the gate   (mark: 0)
+    then: Kveldrun chooses a branch from which she can see both the road and the yard. You tell her she's welcome to stay as long as she likes. "How long does an oak live?" she asks. Bergny looks up. "We can plant another."
+      -> effects: log: Kveldrun moved into the oak above the gate., flags: [ho_an_owl_home; ho_an_owl_farm_done]
+  * Open the hayloft for her   (mark: 0)
+    then: You lift the wooden shutter. Behind it is a beam as wide as your hand, with a clear view of the house. Kveldrun steps onto it. "Good night," you and Bergny call from the yard. A soft voice comes back. "Once more, please."
+      -> effects: log: Kveldrun chose a beam in the hayloft for her home., flags: [ho_an_owl_home; ho_an_owl_farm_done]
+  * Say no and walk with her instead   (mark: 0)
+    then: You explain that you'd rather leave things as they are. "Will you come as far as the bend with me?" she asks. You take the path together, one on foot and one on silent wings. At the bend you say good night twice.
+      -> effects: log: Kveldrun will meet you for evening walks and sleep elsewhere., flags: [ho_an_owl_visits; ho_an_owl_farm_done]
+
+======================================================================
+SCENE an_road_forest: The Toll Road
+label: There is a tree across the path that was not there yesterday, k: adv, at: forest, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p5_1, day: False
+There is a birch across the path. It wasn't there yesterday. When you bend down to look at it, two men step out from behind the spruces. One of them has an axe.
+"Good evening," he says. "This is a toll road."
+"Since when?" you ask.
+He looks at the birch. "Since we got that thing down. It took us all day, so it isn't going to be cheap."
+  * Lift the birch, and swing it round   (roll: stat: STR, dc: 12)
+    goes well: You get your shoulder under the top end and push. The whole tree turns, slowly and with great dignity, and sweeps both men into a ditch. "It took us all DAY," says a voice from down there. They pay you two pieces of silver to go away.
+      -> effects: xp: 15, silver: 2
+    goes wrong: You get the tree halfway up. It comes down again on your own foot. The two men wait politely until you have finished saying what you have to say, and then they take your toll.
+      -> effects: hp: -2, silver: -2, xp: 5
+  * Ask what the jarl gets of the toll   (roll: stat: CHA, dc: 12)
+    goes well: "The jarl?" says the man with the axe. You ask who keeps the tally for him, and what he said when he gave them leave. They look at each other for a long time. "We were only resting," says the other one. When you walk on, they are trying to put the birch back up.
+      -> effects: xp: 15
+    goes wrong: "Half," says the man at once. You hadn't thought that he would have an answer. He holds out his hand. "And the other half is for the tree."
+      -> effects: silver: -3, xp: 5
+  * Pay two silver, and climb over
+    then: They help you across, and one of them holds your cloak so that it won't get caught. "Mind the branch," he says. As robberies go, it is very well done.
+      -> effects: silver: -2
+
+======================================================================
+SCENE an_road_harbour: The Wrong Boat
+label: Somebody is loading a boat without a proper light, k: adv, at: harbour, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p4_3, day: False
+Somebody is loading a boat by the light of a very small lamp. You know the sacks. They belong to your neighbours.
+A man with a spear comes towards you along the pier. "You haven't seen anything," he says.
+"Yes, I have," you say. You hadn't planned to say it aloud. Behind him a second man puts down a sack, and picks up an axe.
+  * Cut the rope, and let the boat drift   (roll: stat: DEX, dc: 12)
+    goes well: You are past the spear before he has turned it round. One cut, one good push with your foot, and the boat slides out without anybody in it. The two men look at you. Then they look at the boat, and jump in after it. The sacks are still on the pier. Your neighbours pay you with a ham and two pieces of silver.
+      -> effects: xp: 15, silver: 2, food: 1
+    goes wrong: The rope is thicker than it looked. You are still sawing when the shaft of the spear finds your ribs, and you sit down in cold water with a splash that wakes the harbour. The men get away with half the sacks. The other half they drop.
+      -> effects: hp: -3, xp: 5
+  * Wake the whole harbour   (roll: stat: CHA, dc: 11)
+    goes well: "FREE ALE!" you shout. It is the one thing that always works. Doors open all along the shore. Twenty people in their shirts come out onto the pier, and the two men suddenly find that they are holding somebody else's barley.
+      -> effects: xp: 15, renown: 1
+    goes wrong: You shout, and one single window opens. "Do you know how late it is?" says a voice, and shuts it again. When you turn round, the boat is already rowing, and your purse is lighter.
+      -> effects: silver: -2, xp: 5
+  * Step aside, and remember their faces
+    then: You step aside. You also count the oars, the patches on the sail and the teeth of the man with the spear. The law speaker is very pleased with you in the morning. Three days later the grain comes home in the same boat, rowed by two men who don't want to talk about it.
+      -> effects: xp: 10
+
+======================================================================
+SCENE an_road_pasture: Three Sheep Too Many
+label: Two strangers are driving sheep over the hill, k: adv, at: pasture, repeat: True, adult: False, where: [village], time: [morning; midday], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p1_4, day: True
+Two strangers are driving three sheep over the hill. They are in a hurry. The sheep aren't. One of them stops when she sees you, and you know her by the notch in her ear.
+"Those are ours," you say.
+"Prove it," says the bigger man, and lifts his shield. The other one draws a long knife. The ewe looks from him to you, and goes on chewing.
+  * Run straight at the shield   (roll: stat: STR, dc: 12)
+    goes well: You run. He had expected talk. The shield hits him on his own nose, and he rolls a good way down the hill inside it, like a cheese. The man with the knife goes after him to see how it ends. He has dropped two pieces of silver.
+      -> effects: xp: 15, silver: 2
+    goes wrong: You run, and the shield is made of oak. You lie on your back for a while and look at a cloud. When you get up, the men are gone. So is one of the sheep, but she comes home by herself in the evening, very pleased with her day.
+      -> effects: hp: -3, xp: 5
+  * Call the sheep by name   (roll: stat: WIS, dc: 12)
+    goes well: "Come, Butter," you say. "Come, Cloud. Come, Trouble." All three of them walk over to you and stand behind your legs. The big man lets his shield sink. "She's really called Trouble?" he asks. You tell him to come closer and find out.
+      -> effects: xp: 15
+    goes wrong: You call them by the names of the wrong three sheep. They are deeply offended. By the time you have remembered, the men have driven them over the ridge, and you spend the whole day getting them back.
+      -> effects: hp: -1, xp: 5
+  * Offer them bread to leave the sheep
+    then: They haven't eaten since yesterday. It turns out that this is the whole story. They sit down in the heather with your bread, and the smaller one cries a little. "We'd never have known how to cook one," he says.
+      -> effects: food: -1, xp: 10
+
+=== END OF FILE hearth-scenes-48.txt
