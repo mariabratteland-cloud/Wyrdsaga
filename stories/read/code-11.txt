@@ -1,4 +1,12 @@
 WYRDSAGA: STORIES. The game code, file 11 of 12
+81: function meanwhile(){const id=other(),lv=id&&(W.spouse===id||loved(id))&&!apart(id)&&!(id==='toste'&&tosteAway())&&!isGod(id)?id:'',here=id2=>!(id2===lv&&lv);
+82:  const L=MW.filter(x=>(!x[2]||x[2]===W.season)&&!(W.did['mw_'+x[0]]>W.day-YEAR)&&(x[8]!=='love'||lv)&&!(x[0]==='pedlar'&&H.silver<4));if(!L.length)return null;const x=L[Math.floor(Math.random()*L.length)];
+83:  const cast=x[3].filter(k=>k!=='partner'?here(k)||!x[3].includes('partner'):lv).map(k=>k==='partner'?{...person(lv),id:'partner',real:lv,name:first(lv),img:pimg(lv),fixed:1}:person(k));
+84:  return mk('mw_'+x[0],x[1],cast,x[4].replace(/\{partner\.name\}/g,lv?first(lv):''),x[5].map(c=>{const f=t=>t&&t.replace(/\{partner\.name\}/g,lv?first(lv):'');const r=ch(f(c[0]),f(c[1]),c[2],c[3],c[4],f(c[5]));return r}),{pic:x[6],...(x[7]===0?{day:false,fx:x[6]==='p6_3'?undefined:'fire'}:{})})}
+85: 
+
+##### truelove.js
+1: /* ---- TRUE LOVE (Mawk): the golden wind, two who never grow old, and how their story ends ---- */
 2: /* gold dust in the picture. 'glitter' drifts through the room, 'swirl' goes around the two of them */
 3: let glitOn='';
 4: function glit(fx){const st=$('#st');if(!st)return;const mode=fx==='glitter'||fx==='swirl'?fx:'';let c=st.querySelector('canvas');if(c&&glitOn===mode)return;if(c)c.remove();glitOn=mode;if(!mode)return;
@@ -189,6 +197,5 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 63:     if(x.kf&&(confides(id)||b>=40&&mo>=3))return peek?'tell':(x.hk=W.day,{o,text:lifeText(id,'tells_friend',o),L:reactTo('good',id,o)});
 64:     if(mo>=5)return peek?'':(x.hk=W.day,s.belly=1,{o,text:lifeText(id,mo>=8?'heavy':'belly',o),L:reactTo('good',id,o)});
 65:     /* the blood of the hero's folk needs no dice */
-66:     if(B&&n>=(B[0]===1?12:40))return peek?'':(x.hk=W.day,{o:null,text:lwords(B[2].replace(/\{partner\./g,'{p.'),id,o)+`\n\nYou know what it means. ${first(id)} has not said a word about it, and it is not your news to tell.`,L:[lsay('Ask {p.him} gently how {p.he} is feeling','"Tired,\" says {n}. \"And hungry. And I got angry with a door.\" {p.He} looks at you for a while. "Why are you smiling like that?" "I am not smiling," you say.',{people:[{id,bond:4}],xp:10},id,o),lsay('Carry something heavy for {p.him}, and say nothing','You take the heaviest thing that {n} is carrying, and talk about the weather. {p.He} looks surprised, and then grateful.',{people:[{id,bond:5}]},id,o,null,{k:'do'})]});
 
 === END OF FILE code-11.txt

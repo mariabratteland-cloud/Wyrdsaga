@@ -1,4 +1,6 @@
 WYRDSAGA: STORIES. The game code, file 9 of 12
+94: ['Ask {k.him} to wait two years','"Two years," you say. "Then you will be a grown {man}, and I will row you out to the ship myself." {k.name} is angry for eleven days. On the twelfth {k.he} comes and asks you to teach {k.him} how to steer by the stars, since {k.he} is going to need it. You sit on the roof together every clear night that whole winter. The goat comes, too.','clever',5,'waited with going to sea, and learned to steer by the stars on your roof.'],
+95: ['Say that you have lain awake like that, too','You sit down on the floor. You tell {k.him} about the places you have thought of in the dark, and the ships that you did not go on board. {k.name} has never heard it before. {k.He} looks at you as if you were somebody {k.he} had just met. "Then come with me," {k.he} says. "For one week. We say that it is about fish." You do. It is the best week you can remember, and you do not catch a single fish.','funny',10,'took you along on a week at sea that had nothing to do with fish.']]],
 96: [18,'A Chair of Your Own','p1_1',`{k.name} is eighteen, and there is hardly any room for {k.him} under the beam in the kitchen any more. {k.He} has eaten breakfast, carried in the water and washed {k.his} bowl. Now {k.he} is standing there with {k.his} hands behind {k.his} back, as {k.he} did when {k.he} was small and had broken something.
 97: 
 98: "I have made something," says {k.name}.
@@ -103,10 +105,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 197: /* time goes by one day at a time (Mawk 30.12): something happens, you live it, and the clock goes on by itself until all the days have gone. Then one summary of everything.
 198:    W.go = {n: how many days, i: gone, ev: what happened, seen: scenes already shown, last: the day of the last one, q: more than a year, only the big things, stop: the player wants to stay} */
 199: let goId='',goTitle='';
-200: function goOn(){const g=W.go;S=null;if(goId){g.seen.push(goId);if(goTitle)g.ev.push(goTitle);goId=goTitle=''}W.part=W.late=0;W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';
-201:  let st=null;while(!g.stop&&g.i<g.n&&!st){g.i++;st=dayOn(g)||villageDay(g)}
-202:  if(!st)return goEnd();const gone=W.day-(g.card||g.d0),s0=g.sea||g.s0;g.card=W.day;g.sea=W.season;if(st.nx)g.last=W.day;saveW();
-203:  const more=g.i<g.n,line=`${dur(gone).replace(/^./,x=>x.toUpperCase())} went by.`+(s0!==W.season?' '+{spring:'The snow has gone, and it is spring.',summer:'The nights are light, and it is summer.',autumn:'The leaves are yellow, and it is autumn.',winter:'There is ice in the bucket, and it is winter.'}[W.season]:'');
-204:  const show_=()=>{goId=st.nx.id;goTitle=st.nx.title||'';if(st.part!=null)W.part=st.part;return st.nx},home_={t:'Stay here today',k:'adv',go:()=>{g.stop=1;return goOn()}};
 
 === END OF FILE code-9.txt

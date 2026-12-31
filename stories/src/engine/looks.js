@@ -231,6 +231,24 @@ He goes on playing. Then he feels with one hand, and finds the hat, and turns co
 
 You take his hand and put it on your belly. He sits there with his spoon in the air. "One more goose," he says, very quietly. "It was only the porridge that I'd been wondering about."`]}}};
 const agBand=n=>Math.min(5,n);
+/* written for one person (livN.json): text and three answers. Never the same twice before all of them have been used */
+const LIV=@@LIVDATA@@;
+const AGT={guesses:{2:'He Has Noticed Something',3:'He Has Noticed Something Again',4:'He Knows the Signs',5:'He Knows the Signs by Now'},belly:{2:'It Shows Again',3:'Again?',4:'Room for One More',5:'Everybody Knows Already'},kick:{2:'Hello in There',3:'Taking Turns',4:'Somebody Is Awake',5:'Everybody Wants a Turn'},heavy:{2:'Not Long Now, Again',3:'The Last Stretch',4:'Nearly There',5:'Slowly Does It'},after:{2:'Two of Them',3:'Three of Them',4:'Four of Them',5:'A Full House'}};
+const kidsHome=not=>(W.kids||[]).filter(k=>own_(k)&&k!==not&&!gone(k)&&kage(k)>=2&&kage(k)<16).length;
+/* key for the child that is on its way (x), or that has just come (born) */
+function agLiv(key,x,born){const K=(W.kids||[]).filter(k=>own_(k)&&!(born&&k.day===born.day)),all=K.length+1,n=K.filter(k=>k.by===x.by).length+1,who=key==='sign'?'hero':x.by,m=key==='sign'?all:n;if(m<2||key!=='sign'&&m<5&&m!==all)return null;
+ const b=agBand(m),L=((LIV[who]||{})[key]||{})[b]||[],y=K.filter(k=>who==='hero'||k.by===x.by).pop(),sm=y&&!gone(y)&&kage(y)>=1&&kage(y)<5,home=kidsHome(born),U=W.agu||(W.agu={}),id=i=>[who,key,b,i].join('.'),I=L.map((e,i)=>i).filter(i=>(!L[i].s||sm)&&(L[i].k||0)<=home);
+ if(!I.length)return null;const low=Math.min(...I.map(i=>U[id(i)]||0));if(low&&I.length<3&&/^(tell|she|sign)$/.test(key)&&low%2)return null;const J=I.filter(i=>(U[id(i)]||0)===low),i=J[Math.floor(Math.random()*J.length)],e=L[i],w=t=>lwords(t,x.by,null,y).replace(/\{nth\}/g,ORD[m]||'next').replace(/\{num\}/g,NUMW[m]||'many').replace(/\{had\}/g,NUMW[m-1]||'many');U[id(i)]=low+1;
+ return{n:m,t:w(e.t),r:e.r.map(([a,c])=>[w(a),w(c)]),title:(AGT[key]||{})[b]}}
+const agAns=(e,eff)=>e.r.map(([a,b],j)=>ch(a,b,{xp:15,...eff},/^(Ask|Tell|Say|Promise|Explain|Admit|Thank|Whisper|Suggest|Agree|Confess|Answer|Announce|Remind|Break the news|Call|Tease|Offer to (?!help))/.test(a)?'talk':'do'));
+const agPart=x=>({...person(x.by),id:'partner',real:x.by,name:first(x.by),img:pimg(x.by),fixed:1});
+/* belly, kick, heavy: one small scene each */
+function agMid(key,x,o){const e=agLiv(key,x);return e&&mk(key==='heavy'?'fheavy_'+x.by:key,e.title,[agPart(x),person('bergny')],e.t,agAns(e,{people:[{id:x.by,bond:7}]}),o)}
+/* he understands it before anybody has said a word */
+function agGuess(x){const e=agLiv('guesses',x);if(!e)return null;x.told=W.day;x.know=x.know||W.day;if(x.by===W.spouse)flags.add('ho_expecting');return mk('dad_sees',e.title,[agPart(x),person('bergny')],e.t,agAns(e,{people:[{id:x.by,bond:8}]}))}
+/* the first weeks with one more */
+function agAfter(){const d=k=>W.day-k.day,i=(W.kids||[]).findIndex(k=>own_(k)&&!k.fa&&!k.fs&&k.day!=null&&d(k)>=8&&d(k)<60&&!gone(k)&&LIV[k.by]&&LIV[k.by].after);if(i<0)return null;const k=W.kids[i],e=agLiv('after',{by:k.by},k);if(!e)return null;
+ return{...mk('fafter_'+i,e.title,[agPart(k),person('bergny')],e.t,agAns(e,{people:[{id:k.by,bond:7}]}),{pic:'p1_1',fx:'fire'}),now:()=>{for(const z of W.kids)if(z.day===k.day){z.fa=W.day;if(e.n>2)z.fs=W.day}}}}
 /* the words for this child, from the person's own, or from those that fit anybody */
 function agText(key,x,n){if(n<2)return'';const b=agBand(n),L=[...((AGAIN[x.by]||{})[key]||{})[b]||[]],G=(AGAIN.any[key]||{})[b]||[],k0=lastKid(x)||lastKid(),sm=k0&&!gone(k0)&&kage(k0)>=1&&kage(k0)<5,ok=A=>A.filter(t=>t[0]!=='~'||sm).map(t=>t.replace(/^~/,'')),M=ok(L).length?ok(L):ok(G);return M.length?agWords(pick('ag_'+(ok(L).length?x.by:'any')+key+b,M),x,n):''}
 const AGSAY=[
@@ -239,16 +257,16 @@ const AGSAY=[
  ['Say that you are tired, and glad, and tired',`"In that order?" asks {n}. "Tired first and last," you say. "Glad in the middle." {n} gets you to sit down, and puts a cloak around you, and then the children are led out of the house on tiptoe. You sleep until dark. There is porridge on the ceiling when you wake up, but it was well meant.`],
  ['Call the children, and let them hear it, too',`They take it very differently. One of them cheers. One of them wants to know if it is possible to get a dog instead. {n} promises that it is not a question of either or, and sees too late what has just been promised.`],
  ['Hold each other for a moment before anybody comes in',`You get as far as four breaths. Then the door flies open, and somebody needs help with a frog. "We'll go on with this later," {n} whispers in your ear.`]];
-function agScene(x,t,n){const id=x.by,nm=first(id),p={...person(id),id:'partner',real:id,name:nm,img:pimg(id),fixed:1},i=n%AGSAY.length,many=(W.kids||[]).filter(k=>own_(k)&&kage(k)>=2).length;x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
+function agScene(x,t,n){const e=agLiv(x.w==='hero'?'tell':'she',x), id=x.by,nm=first(id),p={...person(id),id:'partner',real:id,name:nm,img:pimg(id),fixed:1},i=n%AGSAY.length,many=(W.kids||[]).filter(k=>own_(k)&&kage(k)>=2).length;x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
  const L=[0,1,2,3,4].map(j=>AGSAY[(i+j)%5]).filter(a=>many>1||!/children/.test(a[0]+a[1])).slice(0,3);
- return mk('tell_'+id,n===2?'One More':n===3?'At It Again':n===4?'Number Four':'The Usual News',[p,person('bergny')],t,L.map(([a,b],j)=>ch(a,agWords(b,x,n),{people:[{id,bond:8}],xp:15},j?'do':'talk')),{})}
+ return mk('tell_'+id,n===2?'One More':n===3?'At It Again':n===4?'Number Four':'The Usual News',[p,person('bergny')],e?e.t:t,e?agAns(e,{people:[{id,bond:8}]}):L.map(([a,b],j)=>ch(a,agWords(b,x,n),{people:[{id,bond:8}],xp:15},j?'do':'talk')),{})}
 /* the hero knows it at once now */
-function signMore(x,cast){const n=nthAll(x),t=agText('sign',x,n);if(!t)return null;const a=first(x.by);return mk('sign_self',n===2?'Not the Fish, This Time':'You Know This Feeling',cast,t,[
+function signMore(x,cast){const n=nthAll(x),e=agLiv('sign',x),t=e?e.t:agText('sign',x,n);if(!t)return null;const a=first(x.by);return mk('sign_self',n===2?'Not the Fish, This Time':n===3?'You Know This Feeling':n===4?'Number Four':'The Usual Signs',cast,t,e?agAns(e,{knows:x.by,flags:['ho_exp'],xp:10}):[
  ch('Put a hand on your belly and say good morning',`"Good morning," you say. "It's a bit crowded here, but the people are nice." Nobody answers yet. That will come.`,{knows:x.by,flags:['ho_exp'],xp:10}),
  ch(`Decide to let ${a} work it out alone`,`You wonder how long it will take. Your aunt says four days. Oddveig says that he will see it when somebody puts the child in his arms. They bet a cabbage on it.`,{knows:x.by,flags:['ho_exp'],xp:10}),
  ch('Ask your aunt how many she thinks there will be in the end',`Bergny looks out of the window for a while. "Your grandmother stopped when she ran out of names," she says. "She had given two of them the same one before she noticed."`,{knows:x.by,flags:['ho_exp'],people:[{id:'bergny',bond:4}],xp:10})])}
 /* from the third child there is only one small scene between the news and the birth, a different one each time */
-function calmPreg(x){const n=nthAll(x),s=x.s||(x.s={});if(n<3||!x.told||s.calm)return;s.calm=1;let keep=['belly','kick','fd2','fb','fd'][n%5];if(keep==='fb'&&!carrier(x))keep='kick';for(const k of['belly','kick','fd','fd2','fb','fk','fh'])if(k!==keep&&!s[k])s[k]=W.day}
+function calmPreg(x){const n=nthAll(x),s=x.s||(x.s={});if(n<3||!x.told||s.calm)return;s.calm=1;if(LIV[x.by]&&LIV[x.by].kick&&carrier(x)){const no=['belly','kick','fh'][n%3];for(const k of['fd','fd2','fb','fk',no])if(!s[k])s[k]=W.day;return}let keep=['belly','kick','fd2','fb','fd'][n%5];if(keep==='fb'&&!carrier(x))keep='kick';for(const k of['belly','kick','fd','fd2','fb','fk','fh'])if(k!==keep&&!s[k])s[k]=W.day}
 const BIRTHOPEN={1:`Nine months have gone by, and now it is time. Oddveig is the first one through the door, with her sleeves rolled up.`,
 2:`Nine months have gone by, and now it is time. Everybody knows what to do this time. That is why four people run to fetch the same bucket. Oddveig waits in the doorway until they have finished. "Good," she says, and rolls up her sleeves.`,
 3:`It is time. Oddveig hasn't been sent for. She is already sitting by the fire with her sleeves rolled up, and she has eaten half of the cheese. "The third one never waits for anybody," she says. "So I came yesterday."`,

@@ -61,7 +61,7 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 75: 
 76: "FINALLY," says your aunt from the other side of the wall.`,[ch('Laugh until you cry',`You laugh, and then you cry, and then you laugh again, and your aunt comes in with a lamp and a dish of pickled turnips. "How long have you known?" you ask. "Since before you did," says Bergny. "I have made four hats."`,{...kn,people:[{id:'bergny',bond:10}],xp:15}),ch('Put your hand there and say hello',`"Hello," you whisper. "I am sorry that I called you a fish." It is quiet for a moment. Then you get a kick right in the palm of your hand.`,{...kn,xp:15})],{fx:'fire',day:false})}
 77:   /* the father: some see it, some do not */
-78:   if(x.know&&!x.told&&m>=2&&m<5&&W.day>x.know&&once('dad')){if(nthWith(x)>1&&(!freeTo(id)||CR[id]))return tellHim(x);const gs=heGuesses(x,p);if(gs)return gs;
+78:   if(x.know&&!x.told&&m>=2&&m<5&&W.day>x.know&&once('dad')){if(nthWith(x)>1&&(!freeTo(id)||CR[id]))return(x.day+nthWith(x))%2&&agGuess(x)||tellHim(x);const gs=heGuesses(x,p);if(gs)return gs;
 79:    if(id==='toste')return mk('dad_sees','He Has Seen It',[p],`Toste has moved the bench closer to the fire. He has put a cushion on it. He has taken away the bucket that you always carry, and hidden it badly.
 80: 
 81: "Is something the matter?" you ask.
@@ -109,12 +109,12 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 123: "I am probably only tired," says Alva. But she is thinking about something. You can see it.`),[...askDenies(id),ch('Think about what you are seeing',`Sick in the morning. Tired. Strange food. You have seen this before, on the farm next door, and that time there were twins. You say nothing. It is hers to say. But you start to look at cradles, in secret, and you think that nobody notices. Your aunt notices.`,{knows:id,xp:10},'exp',{stat:'WIS',dc:11},`You think hard. Sick in the morning. Tired. Strange food. "I know what it is," you say. "You have worms." You get an onion in the head.`),ch('Bring her some water, and carry what she was carrying',`She drinks it all, and then she leans her head against your shoulder for a moment. "Do not tell anybody that I was tired," says ${n}.`,{people:[{id,bond:8}]},'do'),ch('Ask old Oddveig what is wrong with her',`Oddveig does not even look up from her fish. "Sick in the morning, and wants strange food?" she says. "And you have been warming her bed?" She cuts the head off a herring. "Then I know what is wrong with her. It is you." You need to sit down. "Say nothing," says Oddveig. "Let her tell you herself."`,{knows:id,people:[{id:'oddveig',bond:4}],xp:10})],{pic:id==='ylva'?'p4_3':id==='vigdis'?'p1_2':'p2_1'});
 124:   if(!x.told&&m>=(id==='ylva'?4:3))return sheTells(x)}
 125:  /* everybody can see it now */
-126:  if(x.told&&m===5&&once('belly'))return mk('belly','Everybody Can See It',[p,au,od,person('grelod')],(ownT(id,'belly',pfNo(x))?ownT(id,'belly',pfNo(x))+'\n\n':'')+(me?'The belly cannot be hidden any more.':`${n} cannot hide the belly any more.`)+` It takes one single walk to the well before the whole of Alder Bay knows about it.
+126:  if(x.told&&m===5&&once('belly'))return agMid('belly',x,{pic:'p1_2'})||mk('belly','Everybody Can See It',[p,au,od,person('grelod')],(ownT(id,'belly',pfNo(x))?ownT(id,'belly',pfNo(x))+'\n\n':'')+(me?'The belly cannot be hidden any more.':`${n} cannot hide the belly any more.`)+` It takes one single walk to the well before the whole of Alder Bay knows about it.
 127: 
 128: ${sp?`"Finally!" shouts Grelod across the square. She puts the biggest cabbage she has into your arms, and pats it. "For practice," she says.`:`Two women stop talking when you walk past. "And no wedding," one of them says, just loud enough. In Alder Bay a child whose parents are not married can lose its right to inherit, and people like to have opinions about that.`}
 129: 
 130: Old Oddveig gets up from her bench. It takes some time. She holds a ring on a thread in front of the belly. It swings back and forth, and then it goes round in a circle. "Hm," she says. "It is either a boy or a girl."`,[ch(sp?'Thank Grelod for the cabbage':'Look them straight in the eye',sp?`You carry the cabbage home. It weighs as much as a child, and it is much better behaved. ${n} makes a small hat for it. Your aunt cooks it the next day, and both of you feel a little strange about it.`:`"Yes," you say. "There is going to be a child. It will have a mother and a father, and it will have both our names in front of witnesses. And it will have an aunt with a frying pan." It becomes very quiet by the well. "Congratulations," says one of the women at last. She even seems to mean it.`,{people:[{id,bond:6}],renown:1,xp:15}),ch('Ask Oddveig what one has to be careful about',`"Do not step over a rope," says Oddveig, "or the cord will get tangled. Do not look at a hare. And have somebody untie all the knots in the house when the time comes." She thinks about it. "The first two are only something people say," she adds. "But the knots are true. And eat leeks."`,{people:[{id:'oddveig',bond:6}],xp:15})],{pic:'p1_2'});
-131:  if(x.told&&m===6&&once('kick'))return mk('kick','Somebody Is Dancing',[p,au],ownT(id,'kick',pfNo(x))||(me?`You are sitting by the fire with ${n} beside you, when you jump. "Give me your hand," you say. "Quick!"
+131:  if(x.told&&m===6&&once('kick'))return agMid('kick',x,{fx:'fire',day:false})||mk('kick','Somebody Is Dancing',[p,au],ownT(id,'kick',pfNo(x))||(me?`You are sitting by the fire with ${n} beside you, when you jump. "Give me your hand," you say. "Quick!"
 132: 
 133: You lay his hand on your belly, and hold it there. Nothing happens. "I cannot feel anything," he whispers. "Wait," you say.
 134: 
@@ -128,13 +128,13 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 142:  if(m<9||!x.told)continue;
 143:  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
 144:  const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
-145:  const bh=birthHelp(x);return mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],bornOpen(nthAll(x))+`
+145:  const bh=birthHelp(x),lv=agLiv('birth',x),bs=mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],bornOpen(nthAll(x))+`
 146: 
 147: ${bh?bh.text+'\n\n':''}${folkBirth(x)}
 148: 
 149: "A ${girl?'girl':'boy'}," says Oddveig. Your aunt has already started to cry.${oth}`,N3.map(k=>ch(`"Your name is ${k}"`,`You sprinkle a little water on the child's forehead and say the name aloud, as the custom is. "${k}," you say. The child sneezes.
 150: 
-151: "${k}," says ${n}, and tries it out. "${k}." {partner.He} strokes the tiny forehead with one finger. "Hello, ${k}. I have been looking forward to you."${sib?BIRTHEND[agBand(nthAll(x))]||BIRTHEND[2]:''}`,{child:{name:k,gender:girl?'girl':'boy'},by:id,flags:['ho_has_child'],people:[{id:'partner',bond:15},{id:'bergny',bond:10}],xp:40})),{fx:'fire',day:false})}
+151: "${k}," says ${n}, and tries it out. "${k}." {partner.He} strokes the tiny forehead with one finger. "Hello, ${k}. I have been looking forward to you."${sib?BIRTHEND[agBand(nthAll(x))]||BIRTHEND[2]:''}`,{child:{name:k,gender:girl?'girl':'boy'},by:id,flags:['ho_has_child'],people:[{id:'partner',bond:15},{id:'bergny',bond:10}],xp:40})),{fx:'fire',day:false});if(lv){const nm=bs.steps.a;bs.steps={a:{...nm,text:(bh?bh.text+'\n\n':'')+lv.t,choices:agAns(lv,{people:[{id:'partner',bond:6}]}).map(c=>({...c,win:{...c.win,next:'name'}}))},name:{...nm,text:`"A ${girl?'girl':'boy'}," says Oddveig. "And everything is where it should be." Somebody brings a small bowl of water. It's time to give the child a name.${oth}`}}}return bs}
 152:  return firstDays()}
 153: /* a woman may believe it, doubt it or refuse to see it */
 154: function pregSelf(x,cast,again){if(nthAll(x)>1){const s=signMore(x,cast);if(s)return s}const a=x.by,n=first(a),kn={knows:a,flags:['ho_exp'],xp:10};return again?mk('sign_again','Your Aunt Has Something to Say',cast,`Your aunt has not said anything for three days. That is a record. Now she puts a bowl of porridge in front of you, and sits down on the other side of the table with her arms crossed.
@@ -143,7 +143,5 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 157: 
 158: "It was a very small duck," you say.
 159: 
-160: "I have seen this in eleven women and forty cows," says your aunt. "Do you have anything that you want to tell me? Or do you want me to tell you?"`,[ch('Say it out loud for the first time',`"I think that I am going to have a child," you say. It sounds quite different out loud. Your aunt nods. Her chin is trembling. "I think so, too," she says. "I have made something. By chance. Two years ago." She takes hold of your shoulders. "Go and tell ${n}. And eat something first."`,{...kn,people:[{id:'bergny',bond:10}]}),ch('Say that you have only eaten too much',`"Too much?" says your aunt. "Too much onion," you say firmly. She looks at you for a long time. Then she gets up, and starts to let out the seams in your dress. "In case of more onion," says Bergny.`,{})]):mk('sign_self','It Must Be the Fish',cast,pfText('carry_sign',pfNo(x),{})+`
-161: 
 
 === END OF FILE code-7.txt

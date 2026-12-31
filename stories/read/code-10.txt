@@ -1,4 +1,9 @@
 WYRDSAGA: STORIES. The game code, file 10 of 12
+200: function goOn(){const g=W.go;S=null;if(goId){g.seen.push(goId);if(goTitle)g.ev.push(goTitle);goId=goTitle=''}W.part=W.late=0;W.food=Math.max(W.food,3);H.hp=maxhp();W.rests=0;W.sleep=null;W.here='home';
+201:  let st=null;while(!g.stop&&g.i<g.n&&!st){g.i++;st=dayOn(g)||villageDay(g)}
+202:  if(!st)return goEnd();const gone=W.day-(g.card||g.d0),s0=g.sea||g.s0;g.card=W.day;g.sea=W.season;if(st.nx)g.last=W.day;saveW();
+203:  const more=g.i<g.n,line=`${dur(gone).replace(/^./,x=>x.toUpperCase())} went by.`+(s0!==W.season?' '+{spring:'The snow has gone, and it is spring.',summer:'The nights are light, and it is summer.',autumn:'The leaves are yellow, and it is autumn.',winter:'There is ice in the bucket, and it is winter.'}[W.season]:'');
+204:  const show_=()=>{goId=st.nx.id;goTitle=st.nx.title||'';if(st.part!=null)W.part=st.part;return st.nx},home_={t:'Stay here today',k:'adv',go:()=>{g.stop=1;return goOn()}};
 205:  return{id:'timecard',title:`Day ${yday()%90+1} of ${cap(W.season)}`,where:['farm'],needs:{},cast:[],time_:1,start:'a',steps:{a:{pic:{winter:'p6_3',summer:'p1_4',autumn:'p5_1'}[W.season]||'p1_2',day:true,text:line+(st.tip?'\n\n'+st.tip:''),choices:st.nx?[{t:st.nx.title||st.l,k:'adv',go:show_},...(more&&!g.f?[{t:'See this, and then stop the clock',k:'exp',go:()=>{W.go.stop=1;return show_()}}]:[])]:[...(g.f?[]:[home_]),{t:more?'Let time go on':'Go on',k:'adv',go:()=>goOn()}]}}}}
 206: /* the player walked away from it: the rest of the days wait by the fire */
 207: function goOff(){const g=W.go;W.go=null;goId=goTitle='';W.left=!g.f&&g.n-g.i>=7?g.n-g.i:0}
@@ -140,13 +145,5 @@ WYRDSAGA: STORIES. The game code, file 10 of 12
 78:  ['Guess, as wildly as you can','"A horse," you say. "A sword. An island." {partner.name} shakes {partner.his} head and laughs more and more. It is a spoon. {partner.He} has carved it {partner.himself}, and it is a little crooked, and it fits your hand as if it had grown there.',{people:[{id:'partner',bond:9}],gear_add:['A crooked spoon, carved just for you'],xp:10}],
 79:  ['Say that you have something as well','You do not. You go out, and come back with the finest stone from the whole yard. {partner.name} receives it with both hands, very seriously. It has been lying beside the bed ever since, and nobody is allowed to move it.',{people:[{id:'partner',bond:8}],xp:15},'do']],'p1_1',1,'love']];
 80: /* one of them that fits the season and has not been seen for a year, or null */
-81: function meanwhile(){const id=other(),lv=id&&(W.spouse===id||loved(id))&&!apart(id)&&!(id==='toste'&&tosteAway())&&!isGod(id)?id:'',here=id2=>!(id2===lv&&lv);
-82:  const L=MW.filter(x=>(!x[2]||x[2]===W.season)&&!(W.did['mw_'+x[0]]>W.day-YEAR)&&(x[8]!=='love'||lv)&&!(x[0]==='pedlar'&&H.silver<4));if(!L.length)return null;const x=L[Math.floor(Math.random()*L.length)];
-83:  const cast=x[3].filter(k=>k!=='partner'?here(k)||!x[3].includes('partner'):lv).map(k=>k==='partner'?{...person(lv),id:'partner',real:lv,name:first(lv),img:pimg(lv),fixed:1}:person(k));
-84:  return mk('mw_'+x[0],x[1],cast,x[4].replace(/\{partner\.name\}/g,lv?first(lv):''),x[5].map(c=>{const f=t=>t&&t.replace(/\{partner\.name\}/g,lv?first(lv):'');const r=ch(f(c[0]),f(c[1]),c[2],c[3],c[4],f(c[5]));return r}),{pic:x[6],...(x[7]===0?{day:false,fx:x[6]==='p6_3'?undefined:'fire'}:{})})}
-85: 
-
-##### truelove.js
-1: /* ---- TRUE LOVE (Mawk): the golden wind, two who never grow old, and how their story ends ---- */
 
 === END OF FILE code-10.txt
