@@ -11,7 +11,10 @@ toste.belly.4.0 toste.belly.5.0 toste.belly.5.1 toste.kick.2.1 toste.kick.3.0 to
 toste.birth.5.0 toste.after.2.0 toste.after.3.0 toste.after.3.1 toste.after.4.0 toste.after.4.1 toste.after.5.0 toste.after.5.1
 rurik.tell.5.0 rurik.guesses.5.0 rurik.belly.5.0 rurik.kick.2.0 rurik.kick.3.0 rurik.kick.3.1 rurik.kick.4.0 rurik.kick.5.0 rurik.heavy.4.0 rurik.heavy.5.0 rurik.after.2.0 rurik.after.3.1 rurik.after.4.0 rurik.after.5.0
 yusuf.tell.4.0 yusuf.tell.5.0 yusuf.guesses.5.0 yusuf.belly.4.0 yusuf.belly.5.0 yusuf.kick.2.0 yusuf.kick.3.0 yusuf.kick.3.1 yusuf.kick.4.0 yusuf.kick.5.0 yusuf.heavy.3.0 yusuf.heavy.4.0 yusuf.heavy.5.0 yusuf.after.2.0 yusuf.after.3.0 yusuf.after.3.1 yusuf.after.4.0 yusuf.after.5.0
-aslak.tell.5.0 aslak.guesses.5.0 aslak.belly.3.0 aslak.belly.5.0 aslak.kick.2.0 aslak.kick.3.0 aslak.kick.3.1 aslak.kick.4.0 aslak.kick.5.0 aslak.heavy.5.0 aslak.birth.4.0 aslak.birth.5.0 aslak.after.2.0 aslak.after.3.0 aslak.after.3.1 aslak.after.4.0 aslak.after.5.0'''.split()
+aslak.tell.5.0 aslak.guesses.5.0 aslak.belly.3.0 aslak.belly.5.0 aslak.kick.2.0 aslak.kick.3.0 aslak.kick.3.1 aslak.kick.4.0 aslak.kick.5.0 aslak.heavy.5.0 aslak.birth.4.0 aslak.birth.5.0 aslak.after.2.0 aslak.after.3.0 aslak.after.3.1 aslak.after.4.0 aslak.after.5.0
+ylva.she.5.0 ylva.belly.4.0 ylva.belly.5.0 ylva.kick.2.0 ylva.kick.3.0 ylva.kick.3.1 ylva.kick.4.0 ylva.kick.5.0 ylva.heavy.5.0 ylva.birth.5.0 ylva.after.2.0 ylva.after.3.1 ylva.after.5.0
+vigdis.she.5.0 vigdis.belly.3.1 vigdis.belly.4.0 vigdis.belly.5.0 vigdis.kick.2.0 vigdis.kick.3.0 vigdis.kick.3.1 vigdis.kick.4.0 vigdis.kick.5.0 vigdis.heavy.4.0 vigdis.heavy.5.0 vigdis.after.2.0 vigdis.after.3.1 vigdis.after.4.0 vigdis.after.5.0
+alva.she.5.0 alva.belly.3.1 alva.belly.5.0 alva.kick.2.0 alva.kick.3.0 alva.kick.3.1 alva.kick.4.0 alva.kick.5.0 alva.heavy.5.0 alva.after.2.0 alva.after.3.0 alva.after.3.1 alva.after.4.0 alva.after.5.0'''.split()
 TOK={'n','child','nth','num','had','p.he','p.him','p.his','p.He','p.Him','p.His','k.he','k.him','k.his','k.He','k.Him','k.His'}
 out={};cnt=0;used=set();seen=set();ids=set()
 for f in sorted(glob.glob('liv*_raw.json')):
