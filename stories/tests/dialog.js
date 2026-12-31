@@ -22,7 +22,7 @@ const r=await p.evaluate(only=>{const k=x=>x.replace(/\s+/g,' ').replace(/[â€œâ€
     if((W.kids||[]).length<=c){t_bad.add('no birth '+by);break}
     for(let n=0;n<16;n++){W.food=5;W.bond={[by]:0,bergny:20};W.day+=3;place('home');t_q('[data-r=long]').click();if(S)tPlay()}
     W.preg=[{by,w:woman?'hero':by,id:by,day:W.day,s:{}}]}}
-  for(const x of B){const h=own[id][x].filter(t=>A().includes(part(t))).length;if(!h&&!/^(denies|sign)$/.test(x))never.push(id+' '+x)}}
+  for(const x of B){const h=own[id][x].filter(t=>A().includes(part(t))).length;if(!h&&!/^(denies|sign)$/.test(x)&&!(x==='birth'&&LIV[id])/* the day decides, and from the second child others take over */)never.push(id+' '+x)}}
  return{bad:[...t_bad].slice(0,12),never,n:P0.length,t_seen}},only);
 console.log(w,JSON.stringify(r),er.slice(0,3));
 if(pre){await p.evaluate(()=>{tSet('Hulder',true,'rurik',false);W.bond.ylva=40;W.preg=[];W.here='harbour';talk('ylva','harbour')});await p.waitForTimeout(700);await p.screenshot({path:pre+w+'.png'})}

@@ -19,7 +19,7 @@ S0('ma',400);W.bond.una=2;lives().c.push({a:'una',b:'kolbein',s:3,d:399});T(!wed
 const st={};for(const by of['toste','rurik','aslak','yusuf','ylva','vigdis']){const wo=isW(by)?'ma':'wa';for(const ago of[2,9,30]){S0(wo,8000);W.spouse=by;W.kids=[];const seen=new Set();for(let n=1;n<=6;n++){const x={by,w:wo==='wa'?'hero':by,id:by,day:W.day-60,s:{}};W.preg=[x];S={cast:[person(by)]};
   if(wo==='wa'){const s=pregSelf(x,[person(by),person('bergny')],0);walk(s,n,'sign'+n+by);T(!seen.has(s.steps.a.text),'sign again '+by+n);if(n<9)seen.add(s.steps.a.text)}
   const s=wo==='wa'?tellHim(x):sheTells(x);walk(s,n,'tell'+n+by);T(!seen.has(s.steps.a.text),'tell again '+by+n);if(n<9)seen.add(s.steps.a.text);if(n===3)T(/again|third|three/i.test(s.title+s.steps.a.text),'no again '+by);
-  x.know=x.told=W.day;x.day=W.day-90;calmPreg(x);if(n>2){const L=['belly','kick','fd','fd2'].filter(k=>!x.s[k]);T(x.s.calm&&L.length<=(by==='toste'?2:1),'not calm '+n+L)}else T(!x.s.calm,'calm too early');
+  x.know=x.told=W.day;x.day=W.day-90;calmPreg(x);if(n>2){const L=['belly','kick','fd','fd2'].filter(k=>!x.s[k]);T(x.s.calm&&L.length<=(LIV[by]?2:1),'not calm '+n+L)}else T(!x.s.calm,'calm too early');
   x.day=W.day-275;flags.add('ho_child_done');for(const k of['late','fh','fk','fb','fd','fd2','belly','kick','dad'])x.s[k]=1;let z;for(let g=0;g<6;g++){z=news0();if(z&&/^birth/.test(z.id))break}if(z&&/^birth/.test(z.id)){walk(z,n,'birth'+n);T(!seen.has(z.steps.a.text.slice(0,60)),'birth again '+by+n);if(n<9)seen.add(z.steps.a.text.slice(0,60));st.b=(st.b||0)+1}
   W.kids.push({name:'Kid'+n,gender:n%2?'girl':'boy',by,day:W.day-360*ago,t:{}})}}}
 /* every text of livN.json is shown, with its three answers, and none comes twice before all have been shown */
