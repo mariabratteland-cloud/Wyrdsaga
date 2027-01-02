@@ -25,7 +25,7 @@ const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
 function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
 const anyOf=L=>L[Math.floor(Math.random()*L.length)];
 /* one day in the lives of the others */
-function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();tlDay();ownDay();bgDay();bfDay();
+function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();tlDay();ownDay();wishDay();bgDay();bfDay();
  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'glance');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
  for(const c of [...L.c]){/* a quarrel that the hero has heard about, is made up again after a while */if(c.mu&&d>=c.mu){delete c.mu;if(!(L.n[c.a]||[]).length&&!(L.n[c.b]||[]).length)bothTell(c.a,c.b,'made_up')}if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;

@@ -1,4 +1,5 @@
 WYRDSAGA: STORIES. The game code, file 5 of 12
+44: const count_=n=>n===1?'1 save':n+' saves',face_=x=>x.o.hero?`<img class="fc" src="${esc(heroFace(x.o.hero))}" alt="">`:'<img src="img/rot/i_hero.webp" alt="">',nowDir=()=>W&&railOK()?jidOf({W,hero:heroNow()}):'';
 45: const dir_=([k,L])=>{const x=L[0];return`<button class="wood dir" data-dir="${esc(k)}">${face_(x)}<span>${esc(x.o.hero&&x.o.hero.name||'Your hero')}<small>${esc(x.o.hero?x.o.hero.folk+' · ':'')}${esc(storyName(x.slot))}</small><small>${count_(L.length)}, the last one ${esc(whenTxt(x.at))}</small>${k===nowDir()?'<small class="now_">You are playing this one</small>':''}</span></button>`};
 46: const card_=(x,inGame,i)=>`<div class="sv" data-s="${esc(x.id)}"><b>${esc(labelOf(x))}</b>${i===0?'<em class="new_">Newest</em>':''}<div>${esc(whereTxt(x.o))}</div><div class="dt">${x.auto?'Saved by itself':'Saved by you'}, ${esc(whenTxt(x.at))}</div><div class="row"><button class="wood${i===0?' go':''}" data-do="load">Load</button><button class="wood" data-more aria-expanded="false">More</button></div><div class="row" hidden>${inGame&&!x.auto&&x.slot===slot()&&jidOf(x.o,x.slot)===nowDir()?'<button class="wood" data-do="over">Save over</button>':''}<button class="wood" data-do="del">Delete</button></div></div>`;
 47: function saveList(inGame){const D=dirs(),d=openDir&&D.find(x=>x[0]===openDir);if(!d)openDir='';
@@ -72,7 +73,7 @@ WYRDSAGA: STORIES. The game code, file 5 of 12
 34:  p.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const k=b.dataset.cg,a=k==='warm'?$('#cw').value:$('#cp').value,t=gift_(k,a),y=p.scrollTop;panel('Cheats');$('#panel').scrollTop=y;$('#cm').textContent=t;const e=$(`#panel [data-cg=${k}]`);if(e)e.focus({preventScroll:true});if(a&&k==='warm')$('#cw').value=a})}
 35: /* when the page of cheats is closed, the choices behind it are written again */
 36: function fresh(){if(!stale)return;stale=0;if(S){if(at===hist.length-1&&after&&!$('#x')&&$('#ch')){$('#b').style.display='';after()}const b=$('#hu');if(b)b.querySelectorAll('span').forEach((s,i)=>s.lastChild.textContent=i?H.silver:H.hp);const c=hist[at];if(c){c.hp=H.hp;c.sv=H.silver}return}
-37:  const v=[...m.querySelectorAll('[data-v]')].find(x=>!x.hidden);if(v&&W.here){const y=scrollY;place(W.here,v.dataset.v);scrollTo(0,y)}else if(m.querySelector('[data-at]')&&!$('#nw')){const y=scrollY;town();scrollTo(0,y)}}
+37:  const v=[...m.querySelectorAll('[data-v]')].find(x=>!x.hidden);if(v&&W.here){const y=scrollY;place(W.here,v.dataset.v);scrollTo(0,y)}else if(m.querySelector('[data-bet]')){const y=scrollY;taflPage(TG.at);scrollTo(0,y)}else if(m.querySelector('[data-f]')){const y=scrollY;farmPage();scrollTo(0,y)}else if(m.querySelector('[data-at]')&&!$('#nw')){const y=scrollY;town();scrollTo(0,y)}}
 38: 
 
 ##### party.js
