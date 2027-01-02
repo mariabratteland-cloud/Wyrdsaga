@@ -1,4 +1,4 @@
-WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 48 of 48
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 48 of 56
 
 ======================================================================
 SCENE an_owl_trust: Somebody to Keep Watch
@@ -259,73 +259,52 @@ You swing the gate. "That one?"
       -> effects: log: Kveldrun will meet you for evening walks and sleep elsewhere., flags: [ho_an_owl_visits; ho_an_owl_farm_done]
 
 ======================================================================
-SCENE an_road_forest: The Toll Road
-label: There is a tree across the path that was not there yesterday, k: adv, at: forest, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
-People: 
+SCENE an_fox_meet: The Other Side of Breakfast
+label: See why the cheese is knocking, k: exp, at: well, repeat: False, adult: False, where: [village], time: [morning; midday], start: knock, who: an_fox, needs: flags: [ho_start_done], not_flags: [ho_an_fox_meet_done], day: 10
+People: id: an_fox, name: Rask, gender: man, age: ancient, role: A grown red fox with golden eyes and one white ear tip. He can draw doors with his tail.
 
-[step a] pic: p5_1, day: False
-There is a birch across the path. It wasn't there yesterday. When you bend down to look at it, two men step out from behind the spruces. One of them has an axe.
-"Good evening," he says. "This is a toll road."
-"Since when?" you ask.
-He looks at the birch. "Since we got that thing down. It took us all day, so it isn't going to be cheap."
-  * Lift the birch, and swing it round   (roll: stat: STR, dc: 12)
-    goes well: You get your shoulder under the top end and push. The whole tree turns, slowly and with great dignity, and sweeps both men into a ditch. "It took us all DAY," says a voice from down there. They pay you two pieces of silver to go away.
-      -> effects: xp: 15, silver: 2
-    goes wrong: You get the tree halfway up. It comes down again on your own foot. The two men wait politely until you have finished saying what you have to say, and then they take your toll.
-      -> effects: hp: -2, silver: -2, xp: 5
-  * Ask what the jarl gets of the toll   (roll: stat: CHA, dc: 12)
-    goes well: "The jarl?" says the man with the axe. You ask who keeps the tally for him, and what he said when he gave them leave. They look at each other for a long time. "We were only resting," says the other one. When you walk on, they are trying to put the birch back up.
-      -> effects: xp: 15
-    goes wrong: "Half," says the man at once. You hadn't thought that he would have an answer. He holds out his hand. "And the other half is for the tree."
-      -> effects: silver: -3, xp: 5
-  * Pay two silver, and climb over
-    then: They help you across, and one of them holds your cloak so that it won't get caught. "Mind the branch," he says. As robberies go, it is very well done.
-      -> effects: silver: -2
-
-======================================================================
-SCENE an_road_harbour: The Wrong Boat
-label: Somebody is loading a boat without a proper light, k: adv, at: harbour, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
-People: 
-
-[step a] pic: p4_3, day: False
-Somebody is loading a boat by the light of a very small lamp. You know the sacks. They belong to your neighbours.
-A man with a spear comes towards you along the pier. "You haven't seen anything," he says.
-"Yes, I have," you say. You hadn't planned to say it aloud. Behind him a second man puts down a sack, and picks up an axe.
-  * Cut the rope, and let the boat drift   (roll: stat: DEX, dc: 12)
-    goes well: You are past the spear before he has turned it round. One cut, one good push with your foot, and the boat slides out without anybody in it. The two men look at you. Then they look at the boat, and jump in after it. The sacks are still on the pier. Your neighbours pay you with a ham and two pieces of silver.
-      -> effects: xp: 15, silver: 2, food: 1
-    goes wrong: The rope is thicker than it looked. You are still sawing when the shaft of the spear finds your ribs, and you sit down in cold water with a splash that wakes the harbour. The men get away with half the sacks. The other half they drop.
-      -> effects: hp: -3, xp: 5
-  * Wake the whole harbour   (roll: stat: CHA, dc: 11)
-    goes well: "FREE ALE!" you shout. It is the one thing that always works. Doors open all along the shore. Twenty people in their shirts come out onto the pier, and the two men suddenly find that they are holding somebody else's barley.
-      -> effects: xp: 15, renown: 1
-    goes wrong: You shout, and one single window opens. "Do you know how late it is?" says a voice, and shuts it again. When you turn round, the boat is already rowing, and your purse is lighter.
-      -> effects: silver: -2, xp: 5
-  * Step aside, and remember their faces
-    then: You step aside. You also count the oars, the patches on the sail and the teeth of the man with the spear. The law speaker is very pleased with you in the morning. Three days later the grain comes home in the same boat, rowed by two men who don't want to talk about it.
-      -> effects: xp: 10
+[step knock] pic: p1_2, day: True
+You are helping a woman lift a great round cheese onto her stall when somebody knocks from inside it.
+"Would you mind laying it flat? I'm having some difficulty with the stairs."
+A little square opens in the rind. A red fox looks out. He has golden eyes, one white ear tip and a good deal of cheese on his whiskers.
+"My name is Rask. I drew a door with my tail to get into the dairy. I'm afraid I was thinking rather too hard about one particular cheese."
+The woman looks at you. "What do I charge him?"
+  * Ask him to earn his breakfast   (mark: 1, th: people)
+    then: The woman needs a way of getting her other cheeses up the hill. Rask draws a door in the side of her stall. You can see right into the dairy. She steps through and passes you the cheeses one by one.
+      "All square?" asks Rask.
+      "Almost," she says. "There's still the matter of the hole in my cheese."
+      -> effects: people: [id: an_fox, bond: 8], xp: 10, log: You helped Rask pay for breakfast by bringing cheese to market., flags: [ho_an_fox_meet_done]
+  * Find out how much room is left inside   (mark: 0)
+    then: Rask ducks out of sight. "Plenty. Come and see." You put one eye to the opening. A dozen steps go down to a little room with a seat carved out of the wall.
+      The woman bends down to look. "Where's the rest of the seat?"
+      "I was waiting for somebody to answer the door."
+      -> effects: people: [id: an_fox, bond: 6], log: You met Rask and saw the room he had eaten inside a cheese., flags: [ho_an_fox_meet_done]
+  * Help the seller show exactly what she's selling   (mark: 1, th: word)
+    then: You prop the little door open with a twig. The first customer takes a long look and offers the full price for a cheese with a staircase. A second wants one with a loft.
+      Rask steps out onto the stall. "I can start right away. Would you prefer a large loft or a very large one?"
+      -> effects: people: [id: an_fox, bond: 8], xp: 10, log: You helped the seller find a buyer who wanted a cheese with stairs., flags: [ho_an_fox_meet_done]
 
 ======================================================================
-SCENE an_road_pasture: Three Sheep Too Many
-label: Two strangers are driving sheep over the hill, k: adv, at: pasture, repeat: True, adult: False, where: [village], time: [morning; midday], start: a, needs: flags: [ho_start_done]
-People: 
+SCENE an_fox_trust: The Honest Way In
+label: Find out why Rask is outside a locked shed, k: talk, at: pasture, repeat: False, adult: False, where: [village], time: [morning; midday], start: shed, who: an_fox, needs: flags: [ho_an_fox_meet_done], not_flags: [ho_an_fox_trust_done], after: an_fox_meet: 3
+People: id: an_fox, name: Rask, gender: man, age: ancient, role: A grown red fox with golden eyes and one white ear tip. He can draw doors with his tail.
 
-[step a] pic: p1_4, day: True
-Two strangers are driving three sheep over the hill. They are in a hurry. The sheep aren't. One of them stops when she sees you, and you know her by the notch in her ear.
-"Those are ours," you say.
-"Prove it," says the bigger man, and lifts his shield. The other one draws a long knife. The ewe looks from him to you, and goes on chewing.
-  * Run straight at the shield   (roll: stat: STR, dc: 12)
-    goes well: You run. He had expected talk. The shield hits him on his own nose, and he rolls a good way down the hill inside it, like a cheese. The man with the knife goes after him to see how it ends. He has dropped two pieces of silver.
-      -> effects: xp: 15, silver: 2
-    goes wrong: You run, and the shield is made of oak. You lie on your back for a while and look at a cloud. When you get up, the men are gone. So is one of the sheep, but she comes home by herself in the evening, very pleased with her day.
-      -> effects: hp: -3, xp: 5
-  * Call the sheep by name   (roll: stat: WIS, dc: 12)
-    goes well: "Come, Butter," you say. "Come, Cloud. Come, Trouble." All three of them walk over to you and stand behind your legs. The big man lets his shield sink. "She's really called Trouble?" he asks. You tell him to come closer and find out.
-      -> effects: xp: 15
-    goes wrong: You call them by the names of the wrong three sheep. They are deeply offended. By the time you have remembered, the men have driven them over the ridge, and you spend the whole day getting them back.
-      -> effects: hp: -1, xp: 5
-  * Offer them bread to leave the sheep
-    then: They haven't eaten since yesterday. It turns out that this is the whole story. They sit down in the heather with your bread, and the smaller one cries a little. "We'd never have known how to cook one," he says.
-      -> effects: food: -1, xp: 10
+[step shed] pic: p1_4, day: True
+Rask is sitting in front of a shed with a stout lock on the door. From inside comes a steady drip.
+"A woman paid me in curds to keep the rain off her fleeces while she's away. I said I'd stay here. I went to look at a pie."
+He shows you the hole in the thatch. "I could draw us a door. But if anybody sees me coming out of a locked shed, I know what they'll think. Will you stay and tell them what happened? Including the pie?"
+  * Stand witness while he moves the fleeces   (mark: 2, th: word)
+    then: You watch Rask draw an opening and carry out each fleece by the corner. When the owner returns you tell her everything. Rask supplies the kind of pie and how long it took to cool.
+      "And who asked you to tell me all this?"
+      "I did," says Rask. "I wanted a friend here in case I left a little bit out."
+      -> effects: people: [id: an_fox, bond: 16], xp: 15, log: You stood by Rask while he told the truth about his absence., flags: [ho_an_fox_trust_done; ho_an_fox_friend]
+  * Patch the roof while Rask fetches the owner   (mark: 1, th: home)
+    then: You borrow a ladder and work a bundle of fresh straw into the gap. Below you Rask is already returning with the woman. "Tell it again," she says. "I liked the part where you came back to check on the pie."
+      He looks up at you. "I've told the truth twice today. Would you mind being my friend while I get used to it?"
+      -> effects: people: [id: an_fox, bond: 17], xp: 10, log: You mended the roof while Rask fetched the owner and told her about the pie., flags: [ho_an_fox_trust_done; ho_an_fox_friend]
+  * Move the wool yourself while Rask keeps watch   (mark: 1, th: people)
+    then: Rask draws the doorway. You shift the wool to the dry end of the shed while he keeps watch. When the woman comes back, you hear him explain everything right down to the last crumb.
+      "There's a friend of mine in there," he adds. "Would you open the lock? I'd quite like us to come out of this by an ordinary door."
+      -> effects: people: [id: an_fox, bond: 17], xp: 10, log: You saved the fleeces and Rask introduced you as his friend., flags: [ho_an_fox_trust_done; ho_an_fox_friend]
 
 === END OF FILE hearth-scenes-48.txt

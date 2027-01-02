@@ -1,0 +1,298 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 49 of 56
+
+======================================================================
+SCENE an_fox_quest: A Short Walk to Dinner
+label: Count the goats coming out of the storehouse, k: adv, at: pasture, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_fox, needs: flags: [ho_an_fox_trust_done], not_flags: [ho_an_fox_quest_done], after: an_fox_trust: 4
+People: id: an_fox, name: Rask, gender: man, age: ancient, role: A grown red fox with golden eyes and one white ear tip. He can draw doors with his tail.
+
+[step start] pic: p1_4, day: True
+You open the door of a storehouse to let Rask out. Eleven goats come out instead. From somewhere inside you hear a twelfth goat ringing a bell.
+"I made a shortcut from the pasture so the woman who milks them could get home for dinner," says Rask. "She gave me a cheese. The goats followed her. I've shut my door, but would you look up there?"
+The last goat is halfway up a ladder. Above her hang long strings of dried apples. She has the end of one in her mouth.
+  * Lift the strings clear of her teeth   (mark: 1, th: home)
+    then: You climb up the other side of the ladder. The goat looks you in the eye and chews faster. You give her the last slice and lift the rest over a beam. Before she can take another bite you've saved a whole row of apples.
+      "There goes my chance of blaming mice," says Rask.
+      -> effects: people: [id: an_fox, bond: 5], flags: [ho_an_fox_ahead], next: work
+  * Earn silver outside while the goat eats   (mark: -1, th: home, bad: 1)
+    then: A passing drover offers two pieces of silver for help with the goats outside. It's easy money. You get them all out of his way and into the pasture. When you come back, the goat on the ladder has pulled down a whole row of apples. Rask is trying to pick them out of the dirty straw.
+      -> effects: people: [id: an_fox, bond: -2], silver: 2, flags: [ho_an_fox_behind], next: work
+  * Ask Rask to offer her his cheese   (mark: 0)
+    then: Rask gives you a long look. "I should like you to remember what I'm about to do." He rolls his cloth-wrapped cheese across the floor. The goat comes down to investigate. A string breaks and apples rain down on both of them.
+      The goat sniffs the cheese and walks away. "I shall remember that too," says Rask.
+      -> effects: people: [id: an_fox, bond: 2], flags: [ho_an_fox_even], next: work
+
+[step work] pic: p1_4, day: True
+The goat has wandered into a corner with fewer apples and a much better view of the open door. Her bell rings whenever she turns her head. Outside, eleven heads turn to follow the sound.
+"I believe we've found the woman in charge," says Rask. "How do we get her home without inviting the others back to dinner?"
+(alt)
+  1:
+    flag: ho_an_fox_ahead
+    text: You can hear the eleven goats outside trying to get back in. The woman who owns the apples comes round the corner with two empty baskets. You hold the door against a good many horns while Rask begins to explain.
+      "Get them all back on the grass," she says. "And somebody please tell me if there's still a ladder under that goat."
+    choices:
+      1:
+        t: Take over so the owner can rest
+        k: talk
+        win:
+          text: You ask her what she'd like to do. "For once in my life I'd like to sit down and watch somebody else do it."
+            You find her a stool. It takes you and Rask six trips to bring the goats back to pasture in pairs. By the last trip she's calling out their names and cheering.
+          effects: people: [id: an_fox, bond: 6], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Blame the broken latch to save Rask's pride
+        k: talk
+        win:
+          text: You point to a split in the latch. "They must have pushed their way in here." The woman tries the door. It opens outwards. "Did they stand outside and pull?"
+            She says nothing while you lead the goats back to pasture. Rask walks close beside you. "I wish you'd let me finish telling her."
+          effects: people: [id: an_fox, bond: -2], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: even
+        mark: -1
+        th: word
+        bad: 1
+      3:
+        t: Let the lead goat choose her own route
+        k: do
+        win:
+          text: You open the door wide and stand aside. The goat with the bell steps out. She takes the others round the storehouse twice, through a patch of nettles and back into the pasture. You shut the gate.
+            "I could have saved her that whole walk," says Rask. The woman raises a finger. "Don't."
+          effects: people: [id: an_fox, bond: 2], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: strong
+        mark: 0
+    pic: p1_4
+    day: True
+  2:
+    flag: ho_an_fox_behind
+    text: The last goat has come down with a whole string of apples. Each time you reach for it she skips away, dragging good food through the dirt. The owner is coming up the path. Rask picks a piece of straw off his tongue.
+      "I know there's an explanation for this," he says. "I just wish I had a better one."
+    choices:
+      1:
+        t: Crawl under the shelves and cut the string
+        k: do
+        win:
+          text: You get down on your belly. You catch the loose end. The goat backs away until the string stretches tight above your head. One quick cut and Rask has the clean end in his teeth. The owner leads the goat back to pasture while you sort the apples. She brings you both water when she returns.
+          effects: people: [id: an_fox, bond: 5], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: even
+        mark: 1
+        th: home
+      2:
+        t: Say you only came in for water
+        k: talk
+        win:
+          text: You ask the owner for water and tell her you've just arrived. Then the drover calls through the door to ask if that last goat is still eating her apples. The woman sets down the cup and leads the goat away. You hear the gate slam. Rask pushes the cup towards you. "Try again when she comes back."
+          effects: people: [id: an_fox, bond: -3], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: weak
+        mark: -1
+        th: word
+        bad: 1
+      3:
+        t: Walk the goat back with her prize
+        k: do
+        win:
+          text: You take the loose end and set off for the pasture. The goat follows, eating a slice at every step. You have just enough apple left to get her through the gate. Rask has been measuring the distance with great care. "Thirty slices," he says. "I really must start charging more for that shortcut."
+          effects: drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even]
+          next: weak
+        mark: 0
+    pic: p1_4
+    day: True
+  * Make a narrow path with fence panels   (mark: 1, th: home)
+    then: You set up two rows of fence panels leading right into the pasture. As soon as the goat steps into the lane, Rask walks along the top calling out the turns. At the last one she gives him a little push and he lands in the hay. The other eleven trot in after her. You shut the gate while they gather round to look down at him.
+      -> effects: people: [id: an_fox, bond: 5], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even], next: strong
+  * Send her through the neighbour's open grain shed   (mark: -1, th: people, bad: 1)
+    then: It's the shortest way back. The whole herd follows her through the shed. You shut the pasture gate just as the neighbour comes out with an empty scoop. "They tipped my barley into the mud."
+      Rask looks down at the grains stuck to his feet. "I'll start picking it up. I may be some time."
+      -> effects: people: [id: an_fox, bond: -3], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even], next: weak
+  * Call the woman who milks them   (mark: 0)
+    then: The woman comes running. She takes one look at the goat and starts singing. The goat walks out at her heels and the others fall in behind her. You and Rask bring up the rear, collecting slices of apple all the way to the pasture.
+      "What was that song?" he asks.
+      "It's the one I sing when I want her to stand still."
+      -> effects: people: [id: an_fox, bond: 2], drop: [ho_an_fox_ahead; ho_an_fox_behind; ho_an_fox_even], next: even
+
+[step strong] pic: p1_4, day: True
+All twelve goats are back on the grass. You and Rask have saved enough clean apples to fill two baskets. The owner sets them side by side. "One for me and one for the neighbour who helped me dry them. Now what am I going to do about this?"
+A little carving of a goat marks the beam above a third, empty basket. "That's the share I promised the woman who milks them."
+  * Help Rask trade his cheese for more apples   (mark: 2, th: word)
+    then: You go from door to door with Rask. He unwraps his cheese and offers slices and you explain why you need the apples. By the time you get back the third basket is full. The woman who milks the goats takes it home on her hip.
+      "I should like to walk with you," Rask calls after her. "The long way, if you please."
+      -> effects: flags: [ho_good_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: 10], xp: 25, log: You and Rask filled the third basket and everyone got their promised share., qend: ho_an_fox_quest_done
+  * Call the missing share payment for the shortcut   (mark: -1, th: word, bad: 1)
+    then: The woman who milks the goats reminds you that she paid in cheese. Rask goes quite red inside his ears. He hands it back. She takes it and the owner gives her a few handfuls from her own basket.
+      "I'll be walking home alone from now on," she says, and steps round Rask on her way out.
+      -> effects: flags: [ho_okay_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: -2], log: You tried to charge twice for the shortcut. Rask gave back the cheese and the woman got a few apples., qend: ho_an_fox_quest_done
+  * Divide the apples into three equal shares   (mark: 0)
+    then: The owner agrees. You measure out the apples with a wooden cup. Everyone goes home with less than they expected, and Rask sits looking at the one slice left over.
+      "Who gets that?" he asks.
+      The woman holds it out to him. When he reaches for it, she slips it over his nose.
+      -> effects: flags: [ho_okay_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: 2], xp: 10, log: You divided the two baskets of apples fairly among three households., qend: ho_an_fox_quest_done
+
+[step even] pic: p1_4, day: True
+Back in the storehouse the owner has gathered the clean apples on a cloth. There's enough for a basket and a half. She shows you three empty baskets. "I owe two of these to the people who helped me. I was going to trade my share for wool."
+Rask noses a loose board back into place. "How much wool?"
+  * Offer your labour in exchange for wool   (mark: 2, th: people)
+    then: You spend the next few days washing fleeces for a neighbour. Rask carries wood to heat the water. You earn enough wool for the owner and a little more to trade for the missing half basket. When you deliver the last apples you find a small red fox worked into the edge of her weaving.
+      -> effects: flags: [ho_good_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: 9], xp: 25, log: You and Rask worked for wool and made up the missing apples., qend: ho_an_fox_quest_done
+  * Sell the good apples as your own   (mark: -2, th: word, bad: 1)
+    then: A buyer at the door has three pieces of silver ready. While the owner is fetching her helpers you take the silver and send him away with the clean fruit. She comes back to an empty cloth. One of the helpers has brought a little wooden cup to measure out the first portion. She puts it back in her bag.
+      -> effects: flags: [ho_bad_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: -4], silver: 3, log: You sold the clean apples behind the owner's back and kept the silver., qend: ho_an_fox_quest_done
+  * Ask the three households what they need most   (mark: 0)
+    then: The helpers want the fruit. The owner wants wool. After a little talk one helper offers some wool in return for a larger share of apples. You carry the smaller share to the other house. Rask takes the empty basket home between his teeth. You can hear him practising an apology all the way up the path.
+      -> effects: flags: [ho_okay_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: 1], xp: 10, log: The three households settled for smaller shares of fruit and wool., qend: ho_an_fox_quest_done
+
+[step weak] pic: p1_4, day: True
+With all twelve goats back in the pasture, you return to the storehouse. There are hoof marks in most of the apples. The owner has picked out a few good handfuls for the two neighbours who helped her dry the fruit. One of them is already here.
+"We put in nine days," the neighbour says. "I took time away from my own work to do it."
+Rask looks up at you. "I can give you nine days of my own."
+  * Give nine days of work alongside Rask   (mark: 2, th: people)
+    then: You make good on the offer. You patch walls and turn heavy ground while Rask digs out stones. Nobody gets a full basket of apples, but the neighbours get their work done. On the last day the owner turns up carrying a pot of stewed apples and two spoons. Rask studies his. "How do you hold it still?"
+      -> effects: flags: [ho_okay_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: 8], xp: 15, log: You and Rask gave nine days of work to the households that lost their apples., qend: ho_an_fox_quest_done
+  * Leave Rask to work off the whole debt   (mark: -1, th: people, bad: 1)
+    then: You have work of your own waiting. Rask offers to do all nine days himself. The neighbour puts a spade against the wall. "I need someone who can use this."
+      When you pass the storehouse later, the helpers are taking back their empty baskets. Rask is still trying to lift the spade by the handle.
+      -> effects: flags: [ho_bad_an_fox; ho_an_fox_quest_done], people: [id: an_fox, bond: -3], log: You left Rask with work he couldn't do alone. The helpers went home empty-handed., qend: ho_an_fox_quest_done
+  * Salvage what you can before dark   (mark: 0)
+    then: You pick over every slice. The owner washes the cleanest ones and puts them in a pot. By dark you have enough for one meal between the three households. When the neighbours leave, the owner takes down the long drying poles and lays them out for firewood. Rask puts a paw on the last one. "Could we keep this?"
+      -> effects: flags: [ho_bad_an_fox; ho_an_fox_quest_done], log: You saved one meal from the ruined stores. There was nothing left to put away., qend: ho_an_fox_quest_done
+
+======================================================================
+SCENE an_fox_farm: A Door of His Own
+label: See what Rask is measuring, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_fox, needs: flags: [ho_an_fox_quest_done], not_flags: [ho_an_fox_farm_done], after: an_fox_quest: 5
+People: id: an_fox, name: Rask, gender: man, age: ancient, role: A grown red fox with golden eyes and one white ear tip. He can draw doors with his tail.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+Rask has measured the distance from the shelf where Bergny keeps her cheese to a hollow under the big stone by the fence. Now he's measuring it again, taking much shorter steps.
+"If I came to live here," he asks you, "would you expect me to be a very long way from the cheese?"
+Bergny lifts a hen off the stone. "I'd expect you to ask before you took any."
+"In that case," he says, stretching his legs, "I think I can get it down to six."
+(alt)
+  1:
+    flag: ho_bad_an_fox
+    text: A long pole lies across two stools in your yard. Rask is trying to hang a single slice of dried apple on it. "It's a start," he says.
+      Bergny has brought the owner of the storehouse and both her helpers. Nobody has enough fruit to put away. Your aunt takes you aside. "I've got some stores to spare. If you two mean to put this right, I'll help. What do you want me to fetch?"
+    choices:
+      1:
+        t: Bring out your winter apples and share them
+        k: do
+        win:
+          text: You tell the three households exactly what you did. With their help you split the apples, dry them over a low fire and fill three bags. Your own shelf looks bare. Rask asks you to look again. In the very middle lies his single slice of apple. "I think we ought to go halves."
+          effects:
+            people: [id: an_fox, bond: 9]
+            log: You admitted your part in the loss and shared your own winter fruit with all three households.
+            flags: [ho_an_fox_repaired; ho_okay_an_fox]
+            drop: [ho_bad_an_fox]
+            qend: ho_an_fox_quest_done
+          next: welcome
+        mark: 2
+        th: home
+      2:
+        t: Ask for witnesses and pledge your next earnings
+        k: talk
+        win:
+          text: You give a full account before the neighbours and promise them the next goods you earn. Bergny brings out three lengths of woollen cloth as a pledge. You spend the next few days cutting turf for a farmer. When you bring the payment home, the neighbours insist on putting your aunt's wool back themselves.
+          effects:
+            people: [id: an_fox, bond: 10]
+            log: You told the neighbours the truth and paid them with the goods you earned cutting turf.
+            flags: [ho_an_fox_repaired; ho_okay_an_fox]
+            drop: [ho_bad_an_fox]
+            qend: ho_an_fox_quest_done
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Offer to carry their goods to market
+        k: do
+        win:
+          text: Bergny brings out the carrying baskets. You admit what happened and offer to take the long road to market for all three households until they've saved enough in cart hire to replace the fruit. It takes six trips. On the last one Rask walks backwards in front of you, telling you exactly how near you are to sitting down.
+          effects:
+            people: [id: an_fox, bond: 8]
+            log: You made up the loss by carrying goods to market for the three households.
+            flags: [ho_an_fox_repaired; ho_okay_an_fox]
+            drop: [ho_bad_an_fox]
+            qend: ho_an_fox_quest_done
+          next: welcome
+        mark: 1
+        th: people
+    pic: p1_2
+    day: True
+  * Invite him to live under the stone   (mark: 0)
+    then: You give him the good news. Rask starts digging at once. Earth flies over the fence. A hen hurries round to the other side to see what she's missing.
+      At supper you hear a polite knock. Rask is at the door with a little flat stone in his mouth. "Could you put my share on this? I've invited a guest."
+      -> effects: log: Rask came to live under the big stone by your fence., flags: [ho_an_fox_home; ho_an_fox_farm_done]
+  * Show him the empty space under the floor   (mark: 0)
+    then: You lift a board. Rask looks down into a fine dry space, sheltered from the wind. "I'll take it."
+      That evening Bergny drops a spoon. It falls through a crack. A moment later the handle comes up between two boards. "Thank you," she says.
+      "You might try dropping a little of what was on it."
+      -> effects: log: Rask chose a dry place under your floor for his home., flags: [ho_an_fox_home; ho_an_fox_farm_done]
+  * Ask him to keep coming as a guest   (mark: 0)
+    then: Rask listens while you explain that you'd rather have him visit. "How much warning would you like?"
+      You settle on enough time for Bergny to put away the cheese. He goes to the gate, gives a loud cough and waits. From inside the house you hear your aunt dragging a very heavy chest across the floor.
+      -> effects: log: Rask agreed to visit and give you fair warning., flags: [ho_an_fox_visits; ho_an_fox_farm_done]
+
+[step welcome] pic: p1_2, day: True
+Once the debt is paid, Rask puts a paw on the pole. "Could we put that across the gap under your hayloft? It would hold up a very nice roof of turf."
+You ask what he wants to keep dry.
+"Me," he says. "I like coming back here with you. I thought I might like waking up here too. Would there be room?"
+  * Help him put up his roof   (mark: 0)
+    then: Bergny lends you a spade. You lay the turf while Rask stands underneath calling out wherever he can see daylight. The last gap takes three tries to close. Then a white ear tip appears through it.
+      "I thought you wanted that shut."
+      "I've changed my mind. I'd like to know when the sun comes up."
+      -> effects: log: You helped Rask make a home under the hayloft., flags: [ho_an_fox_home; ho_an_fox_farm_done]
+  * Offer him the bank beside the house instead   (mark: 0)
+    then: Rask goes straight to the bank and listens with his ear against the earth. "There's an empty burrow here. It goes quite a long way."
+      You clear the nettles from the entrance. From the far side of the house, right under the bench where Bergny sits to peel turnips, a delighted voice calls, "I'm home!"
+      -> effects: log: Rask moved into a burrow beside your house., flags: [ho_an_fox_home; ho_an_fox_farm_done]
+  * Say you'd like him to visit instead   (mark: 0)
+    then: Rask considers the matter. "Could I still come here for breakfast now and then?"
+      You tell him he can. He lifts one end of the pole, and together you carry it back to the storehouse. Halfway there he sets it down. "I forgot to ask. How early is breakfast?"
+      -> effects: log: You and Rask agreed he would come for visits and the occasional breakfast., flags: [ho_an_fox_visits; ho_an_fox_farm_done]
+
+======================================================================
+SCENE an_wolf_meet: The Quietest Place in Alder Bay
+label: Step into the silence below the hill, k: exp, at: pasture, repeat: False, adult: False, where: [village], time: [evening], start: still, who: an_wolf, needs: flags: [ho_start_done], not_flags: [ho_an_wolf_meet_done], day: 14
+People: id: an_wolf, name: Grafeld, gender: man, age: ancient, role: An old wolf with a torn ear, a scar across his nose and a ring of silver in his neck fur.
+
+[step still] pic: p1_4, day: False
+A flock of starlings rises from the grass without a sound. You clap your hands. Nothing. Beyond the stone wall you can see two men yelling at one another, each with a hayfork in his hands.
+A huge old wolf stands between them. One ear is torn. A scar runs across his nose. The ring of silver in his neck fur trembles with every word the men can't hear.
+"I'm Grafeld," says a voice quite clearly inside your head. "Will you help me? If I let out all this shouting at once, you'll hear it in Denmark."
+  * Give the men a way to speak quietly   (mark: 2, th: people)
+    then: You draw two men in the dirt with a stick. You put the stick into the nearer man's hand and point at the space between the figures. One man draws a haystack. The other draws a roof over it. You point from one drawing to the other.
+      Both men look up at the dark clouds. One takes off at a run for a sail to cover the hay. A soft sigh escapes from the silver ring.
+      -> effects: people: [id: an_wolf, bond: 10], xp: 15, log: You helped two neighbours agree on shelter for their hay., flags: [ho_an_wolf_meet_done]
+  * Start bringing the hay in yourself   (mark: 1, th: home)
+    then: You lift an armful of hay and carry it to the open barn. By the third trip both men are working beside you. Grafeld lets their quarrel out a word at a time into the straw.
+      The last word is "turnip." Both men turn to stare at him. "That was yours," says the wolf to the bigger one.
+      -> effects: people: [id: an_wolf, bond: 8], xp: 10, log: You brought the men back to work and Grafeld released the noise into the hay., flags: [ho_an_wolf_meet_done]
+  * Ask Grafeld to let you hear both sides   (mark: 0)
+    then: You think the question as hard as you can. First one voice fills your head, then the other. You sit down rather suddenly.
+      "Well?" asks Grafeld.
+      "They're both afraid the hay will get wet. They both want the same man to go and get a sail."
+      "Which man?"
+      "The other one." Grafeld lets out a short, surprised bark. Both men lower their forks.
+      -> effects: people: [id: an_wolf, bond: 6], log: Grafeld let you hear a quarrel from inside his silver ring., flags: [ho_an_wolf_meet_done]
+
+======================================================================
+SCENE an_wolf_trust: The Long Way Round the Fire
+label: Walk beside Grafeld past a camp, k: talk, at: forest, repeat: False, adult: False, where: [village], time: [evening], start: camp, who: an_wolf, needs: flags: [ho_an_wolf_meet_done], not_flags: [ho_an_wolf_trust_done], after: an_wolf_meet: 3
+People: id: an_wolf, name: Grafeld, gender: man, age: ancient, role: An old wolf with a torn ear, a scar across his nose and a ring of silver in his neck fur.
+
+[step camp] pic: p5_1, day: False
+A few travellers have made camp across the path. Someone is knocking dents out of a bronze cooking pot with a stone. Each blow brings Grafeld to a stop.
+"There used to be a man who did that to his shield before we went into battle," he says. "I can take the sound away. Then the next time I hear it, I'll be back there again."
+He looks down the long slope to the stream. "I'd like to get past that fire on my own feet. Will you walk with me?"
+  * Let Grafeld choose the pace   (mark: 1, th: people)
+    then: You go three steps, then wait. A little further on you stand beside a young pine for so long that you come to know every drop of resin on it. Grafeld starts again. You follow.
+      Beyond the fire he turns. "You waited for me. I'd forgotten how it feels to walk with a friend."
+      -> effects: people: [id: an_wolf, bond: 18], xp: 10, log: You walked with Grafeld at his own pace until the camp was behind you., flags: [ho_an_wolf_trust_done; ho_an_wolf_friend]
+  * Ask the cook to show you the pot   (mark: 1, th: people)
+    then: The cook holds it up. You can see the fire through a tiny hole. "Will it hold soup?" you ask.
+      "Depends how thick you like it."
+      Grafeld steps closer to look. The cook tries one more tap. The old wolf stays where he is. "You have good taste in company, friend," he tells you. "And I like mine thick."
+      -> effects: people: [id: an_wolf, bond: 16], xp: 10, log: You and Grafeld met the cook behind the noise., flags: [ho_an_wolf_trust_done; ho_an_wolf_friend]
+  * Take the stream path together   (mark: 1, th: people)
+    then: You turn towards the stream and wait for him to join you. The blows grow faint under the rush of water. At the bend Grafeld wades right in.
+      "I thought you'd want me to be brave," he says.
+      You sit on a rock and take off your shoes. "I wanted to walk with you." He looks back. "Then come on, friend."
+      -> effects: people: [id: an_wolf, bond: 17], xp: 10, log: You and Grafeld found a quieter way round the camp., flags: [ho_an_wolf_trust_done; ho_an_wolf_friend]
+
+=== END OF FILE hearth-scenes-49.txt

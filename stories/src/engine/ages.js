@@ -1,6 +1,7 @@
 /* Children in all ages (Mawk 30.12): the base drawings img/mood/age_<baby|kid|teen>_<w|m>.webp get hair, skin, clothes and eyes of their own. age_masks.webp: red = hair, green = skin, blue = eyes above and clothes below. Made by design/mood_src/ages/bake.py.
    The hair is inherited in hair.js. The skin is half of each parent. The eyes come from one of them, and clothes and eyes are always the same for the same child */
 const SKINS=@@AGESKINS@@,AGEB=['baby_w','baby_m','kid_w','kid_m','teen_w','teen_m','trl_kid_w','trl_kid_m','dwarf_kid_w','dwarf_kid_m'],EARS=@@AGEEARS@@,EARK=[''].concat(Object.keys(EARS.ear)),COATS=[[72,92,116],[150,62,48],[98,104,62],[150,112,50],[92,66,104],[62,104,96],[116,80,54],[120,52,66]],EYES_=[[84,128,170],[112,124,132],[98,132,82],[112,76,44]];
+Object.assign(SKINS,{an_white_bear:'cf8f62',an_swan:'ecb080',an_spider:'f0b088'});
 const hash_=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h},rgb_=x=>[0,2,4].map(i=>parseInt(x.substr(i,2),16));
 const skinOf=id=>id==='hero'?SKINS[pre0(H.folk)+'_'+H.f]:SKINS[id];
 /* the folk a child takes after: ears like the hero, or like the other parent. Two different ones: it depends on the child */

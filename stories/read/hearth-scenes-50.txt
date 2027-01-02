@@ -1,0 +1,296 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 50 of 56
+
+======================================================================
+SCENE an_wolf_quest: The Third Note
+label: Listen to the horn in the fog, k: adv, at: harbour, repeat: False, adult: False, where: [village], time: [evening], start: start, who: an_wolf, needs: flags: [ho_an_wolf_trust_done], not_flags: [ho_an_wolf_quest_done], after: an_wolf_trust: 4
+People: id: an_wolf, name: Grafeld, gender: man, age: ancient, role: An old wolf with a torn ear, a scar across his nose and a ring of silver in his neck fur.
+
+[step start] pic: p4_3, day: False
+A horn sounds twice in the fog outside the harbour. You see men running for their shields. Grafeld leaps onto the landing stage and catches the third note in the silver round his neck.
+"Three notes used to call men to arms here," he says. "On the far shore they mean a boat has lost its steering oar. I fought on both sides of that water."
+A voice out in the fog calls for a line. The man beside you has a coil of rope under one foot and an axe in his hand.
+  * Ask him to throw while you hold fast   (mark: 1, th: people)
+    then: You wind the rope round a post and give him the end. "You can throw further than I can." He puts the axe down. The rope vanishes into the fog. Something pulls so hard the post creaks.
+      "Good throw," says Grafeld. The man stares out into the grey. "I know that voice out there."
+      -> effects: people: [id: an_wolf, bond: 5], flags: [ho_an_wolf_ahead], next: work
+  * Take pay to guard the sheds first   (mark: -1, th: people, bad: 1)
+    then: A trader gives you two pieces of silver to bar the sheds and stand guard. Nobody knows how many boats are coming. By the time you see a single low hull in the fog, it's past the landing stage. The man with the rope is running along the shore trying to catch up.
+      -> effects: people: [id: an_wolf, bond: -3], silver: 2, flags: [ho_an_wolf_behind], next: work
+  * Climb up for a better look   (mark: 0)
+    then: From the roof of a shed you can see a fishing boat just beyond the posts. A woman at the stern holds up the broken end of a steering oar. You call down what you see. The man takes his foot off the rope but keeps hold of his axe.
+      -> effects: people: [id: an_wolf, bond: 2], flags: [ho_an_wolf_even], next: work
+
+[step work] pic: p4_3, day: False
+The woman at the stern shouts again. The man with the axe steps back. "Last time she sailed in here she took our best net. Ask her if she remembers."
+Grafeld watches the gap between the boat and the rocks. "You'll have time to ask one question. I would ask it quickly."
+(alt)
+  1:
+    flag: ho_an_wolf_ahead
+    text: The rope pulls tight. You have the bow of the boat close enough to see the woman at the stern. "You took our net," the man beside you says. "I had to sell my cow to buy another."
+      "You kept my sail," she calls back.
+      He picks up his axe. Grafeld steps over the rope. "If he cuts this, the stern will swing onto the rocks."
+    choices:
+      1:
+        t: Give him a better use for his axe
+        k: do
+        win:
+          text: You show him a long pole tied to the side of a shed. He cuts the bindings with one blow. Together you push the stern away from the rocks. The woman takes the other end of the pole. For a moment the two of them are close enough to speak quietly. "Was it the brown cow?" she asks.
+          effects: people: [id: an_wolf, bond: 5], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Get a laugh at his expense
+        k: talk
+        win:
+          text: You ask how many men it takes to win a fight against a piece of rope. The onlookers roar. For a moment you have the whole landing stage on your side. Then the man steps back and folds his arms. So do his friends. The post begins to lean under the strain.
+          effects: people: [id: an_wolf, bond: -2], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: even
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Wind the loose end round another post
+        k: do
+        win:
+          text: You take two more turns round a second post. The pull comes off the first one. Grafeld stays between the man and the rope until he lowers his axe. "That wolf knows me," the man says. "Ask him whose sail carried us home." Grafeld keeps watching the stern.
+          effects: people: [id: an_wolf, bond: 1], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: strong
+        mark: 0
+    pic: p4_3
+    day: False
+  2:
+    flag: ho_an_wolf_behind
+    text: The boat scrapes over a low rock. A woman at the stern calls out to the man running with the rope. "Throw it here!"
+      He stops. "That's the woman who took our net."
+      "And that's the man who kept my sail," she shouts.
+      Grafeld is already in the shallows. The silver in his fur is beginning to hum. "I can't hold that note much longer."
+    choices:
+      1:
+        t: Wade out with the end of the rope
+        k: do
+        win:
+          text: You take the rope out as far as you can stand. Grafeld swims the last few strokes with it. A rower bends to pick it up. When you get back to shore you find the man has tied his end fast and left you a dry cloak. A wave lifts the boat clear of the rock.
+          effects: people: [id: an_wolf, bond: 6], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: even
+        mark: 1
+        th: home
+      2:
+        t: Stay ashore to speak against the woman
+        k: talk
+        win:
+          text: You tell the man you'll help him get his net back before the woman takes it any further. He claps you on the back and calls his friends to hear you. While they crowd round, Grafeld tries to move the coil alone. A long strip of wood comes loose from the side of the boat.
+          effects: people: [id: an_wolf, bond: -4], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: weak
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Light a torch to show the rocks
+        k: do
+        win:
+          text: You light a bundle of dry reeds at the fire on the beach. The woman can see enough to get the rowers pulling away from the worst of the rocks. A wave breaks over the stern. Two oars go sliding out of the boat. Grafeld shakes the spray from his good ear.
+          effects: drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even]
+          next: weak
+        mark: 0
+    pic: p4_3
+    day: False
+  * Ask where she needs the rope   (mark: 1, th: people)
+    then: She points to the bow. You climb down, take the coil and run down the landing stage. Your first throw falls short. On the second the man with the axe takes hold of your belt so you can lean further. A wet hand catches the end. You tie the line to a post. Grafeld follows you back, keeping an eye on that axe.
+      -> effects: people: [id: an_wolf, bond: 6], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even], next: strong
+  * Demand a promise of payment before throwing   (mark: -1, th: word, bad: 1)
+    then: You jump down onto the landing stage. She promises you a fine sheepskin if you get her in. While you settle the price her bow swings away. You throw as hard as you can. The rope slaps the water between you. Grafeld seizes the wet end in his teeth and races for the rocks.
+      -> effects: people: [id: an_wolf, bond: -3], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even], next: weak
+  * Ask what happened to the net   (mark: 0)
+    then: The woman shouts that she took it in payment for a sail. The man starts to argue. You climb down and get a rope out to a rower while they're busy. The rower has to drop an oar to catch it. You watch the blade bob away towards the open bay.
+      -> effects: people: [id: an_wolf, bond: 1], drop: [ho_an_wolf_ahead; ho_an_wolf_behind; ho_an_wolf_even], next: even
+
+[step strong] pic: p4_3, day: False
+The rope holds the bow steady. You have room to bring the boat in alongside the landing stage. The woman reaches under a bench and takes out a neatly folded net. "I came to give this back. I need my sail before the wind turns."
+The missing sail is stretched over a merchant's shed to keep his grain dry. Grafeld looks up at it. A low note escapes him. Every shield on the shore comes up.
+  * Find another cover and bring down the sail   (mark: 2, th: home)
+    then: You call for spare hides. A dozen shields go down as their owners scatter to fetch them. By the time the last of the horn call rolls out over the water, the grain is under cover and the boat is safely in. The man takes back his net. He shakes out the sail for the woman. "I mended the corner for you."
+      -> effects: flags: [ho_good_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: 10], xp: 25, log: You brought the boat in safely and helped both owners get their gear back., qend: ho_an_wolf_quest_done
+  * Promise the sail before asking the merchant   (mark: -1, th: word, bad: 1)
+    then: The woman hands over the net and you help her tie up. The grain merchant hears your promise and climbs onto the roof. "You can have it when I've got something else to cover my grain."
+      Grafeld lets the last note out into the water. You hear it bubbling under the boards while the woman holds out her empty hands.
+      -> effects: flags: [ho_okay_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: -2], log: You brought the boat in but promised a sail you couldn't deliver., qend: ho_an_wolf_quest_done
+  * Secure the stern and leave them to bargain   (mark: 0)
+    then: You tie up the stern. Grafeld walks out to the end of the landing stage and lets the horn call go out to sea. When you come back from helping the rowers ashore, the man is sitting on the net and the woman is sitting on the roof. Someone has brought them both supper.
+      -> effects: flags: [ho_okay_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: 2], xp: 10, log: You secured the boat and left the two owners to settle their claim., qend: ho_an_wolf_quest_done
+
+[step even] pic: p4_3, day: False
+The rowers get the boat close enough to step onto a low shelf of rock. You help the last one across. A wave lifts the empty boat and drops it hard. The woman points to a net under a bench. "I brought it back. I want my sail in return."
+The man with the axe looks up at the sail covering the grain shed. Grafeld opens his mouth and the third note begins to sound. Several men turn towards you with spears.
+  * Get everyone on shore to help the rowers   (mark: 2, th: people)
+    then: You shout for every free hand. The nearest man drives the butt of his spear into a crack and uses the shaft to lift the bow. More hands join yours. The boat slides up onto the beach with one cracked board. By the time you've helped fit a new one, the net is spread out to dry and the two of them are folding the sail together.
+      -> effects: flags: [ho_good_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: 10], xp: 25, log: You brought the rowers and the villagers together, saved the boat and helped settle the old dispute., qend: ho_an_wolf_quest_done
+  * Claim the empty boat and sell the timber   (mark: -2, th: word, bad: 1)
+    then: A builder offers three pieces of silver for the timber if the wreck belongs to you. You tell him it does and pocket the silver. The woman hears you. While you argue on the rocks the next wave breaks the boat in two. The builder starts counting the planks.
+      -> effects: flags: [ho_bad_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: -5], silver: 3, log: You claimed another person's boat for silver and let the waves break it apart., qend: ho_an_wolf_quest_done
+  * Take a line up the beach yourself   (mark: 0)
+    then: You take the bow rope to a boulder higher up the beach and pull until your palms sting. Grafeld sends the last of the sound into the sand. When the tide falls, the boat is still there. The bottom needs a good deal of work. The woman tests a board with the end of an oar. It goes straight through.
+      -> effects: flags: [ho_okay_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: 1], xp: 10, log: You kept the boat from breaking up but left the crew with a long repair., qend: ho_an_wolf_quest_done
+
+[step weak] pic: p4_3, day: False
+The crew scrambles onto the rocks. You count every head twice. Everyone is safe. Behind them the boat turns sideways to the waves. The man with the axe spots his old net under a bench and runs down to fetch it.
+Grafeld lets the third note go. A spear swings towards you. The wolf springs between you and the point, snarling so fiercely that the man holding the spear falls backwards into a pool.
+  * Get everyone pulling before the next wave   (mark: 2, th: people)
+    then: You drag the first length of rope out to the boat. The man abandons his search for the net and wades in beside you. All along the beach people take hold. The boat comes ashore in one piece, but the keel is cracked. As you catch your breath, the woman sits down beside you. "We'll need a good straight tree."
+      -> effects: flags: [ho_okay_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: 8], xp: 15, log: You rallied the people on shore and saved the boat. The crew will have to replace the cracked keel., qend: ho_an_wolf_quest_done
+  * Take a reward for saving the net first   (mark: -1, th: home, bad: 1)
+    then: The man offers two pieces of silver if you'll help him free the net. You pull it out from under the bench together. The silver is still wet in your hand when a wave rolls the boat over. The keel snaps and both sides come apart. Grafeld drags a single oar up the beach.
+      -> effects: flags: [ho_bad_an_wolf; ho_an_wolf_quest_done], people: [id: an_wolf, bond: -3], silver: 2, log: You took silver to save the net while the boat broke up on the rocks., qend: ho_an_wolf_quest_done
+  * Take the shaken crew up to the fire   (mark: 0)
+    then: You bring the rowers to the fire and find dry wraps for them. Nobody on shore goes back for the boat. The sound of splitting wood carries all the way up the beach. Beside you the woman spreads her hands to the heat. "I built that boat," she says. "It took me three summers."
+      -> effects: flags: [ho_bad_an_wolf; ho_an_wolf_quest_done], log: You got the crew warm and dry but the sea broke their boat to pieces., qend: ho_an_wolf_quest_done
+
+======================================================================
+SCENE an_wolf_farm: Somewhere to Sleep
+label: Find out why Grafeld is still awake, k: talk, at: home, repeat: False, adult: False, where: [village], time: [evening], start: yard, who: an_wolf, needs: flags: [ho_an_wolf_quest_done], not_flags: [ho_an_wolf_farm_done], after: an_wolf_quest: 5
+People: id: an_wolf, name: Grafeld, gender: man, age: ancient, role: An old wolf with a torn ear, a scar across his nose and a ring of silver in his neck fur.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: False
+You wake at dusk from a short nap on the bench. Grafeld is outside, walking round the house. A hen follows him, picking up beetles he turns over with his paws.
+"He's been round fourteen times," says Bergny. "He wants to ask you something."
+The old wolf stops. "There's a spot here where I can hear everyone in the house breathing. Could I live here for a while?"
+He glances at the path. "I can keep watch, if you need it."
+(alt)
+  1:
+    flag: ho_bad_an_wolf
+    text: Something scrapes across the stones outside. Grafeld is helping the woman from the far shore drag a broken steering oar into your yard. Behind them come the rowers, each carrying something saved from the water.
+      "She needs a way to earn her keep till she can build another boat," says Grafeld.
+      Bergny puts down her bucket. "There's a whole crew here. How about asking what they can do?"
+    choices:
+      1:
+        t: Help them fit out a borrowed fishing boat
+        k: do
+        win:
+          text: You tell the crew what you did on the beach. Then you go with them to ask for the use of a neighbour's old boat. The owner agrees to take part of the catch. You work beside the crew until the seams are tight. Grafeld wades out to meet them on their first trip home, a fish already jumping in the bow.
+          effects:
+            people: [id: an_wolf, bond: 9]
+            log: You helped the crew borrow and mend a fishing boat so they could earn their keep.
+            flags: [ho_an_wolf_repaired; ho_okay_an_wolf]
+            drop: [ho_bad_an_wolf]
+            qend: ho_an_wolf_quest_done
+          next: welcome
+        mark: 2
+        th: home
+      2:
+        t: Tell the village what happened and seek work
+        k: talk
+        win:
+          text: You give a full account in front of the people who were on the beach. The woman adds one thing you missed. "I can build a boat from the keel up."
+            By the following evening she's agreed to build two small boats with her crew. You spend the next few days carrying timber. Even Grafeld brings a mouthful of wooden pegs.
+          effects:
+            people: [id: an_wolf, bond: 10]
+            log: You spoke openly about the wreck and helped the crew find paid work building boats.
+            flags: [ho_an_wolf_repaired; ho_okay_an_wolf]
+            drop: [ho_bad_an_wolf]
+            qend: ho_an_wolf_quest_done
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Share your stores while the crew makes rope
+        k: do
+        win:
+          text: Several rowers know how to make rope. You stretch the first strands of hemp down the long path beside the house and feed everyone from your stores until the work begins to pay. When the first order comes from the harbour, Grafeld trots the length of the finished rope with the loose end in his teeth.
+          effects:
+            people: [id: an_wolf, bond: 7]
+            log: You fed the crew while they made rope and found buyers in the harbour.
+            flags: [ho_an_wolf_repaired; ho_okay_an_wolf]
+            drop: [ho_bad_an_wolf]
+            qend: ho_an_wolf_quest_done
+          next: welcome
+        mark: 1
+        th: people
+    pic: p1_2
+    day: False
+  * Welcome him and take the first watch   (mark: 0)
+    then: You tell him you'll sit up tonight. He turns round three times in the grass under the wall and settles down. You barely have time to fetch your cloak before he starts to snore.
+      Bergny comes out with a bowl of soup for you. "I came out to see who was sawing wood at this hour. Does he do that all night?"
+      -> effects: log: Grafeld made his home under your wall and you took the first watch., flags: [ho_an_wolf_home; ho_an_wolf_farm_done]
+  * Make room for him by the hearth   (mark: 0)
+    then: You shift the bench and lay down a hide. Grafeld steps in. "Where do I go when you have guests?"
+      Bergny sets a pot over the fire. "Where do you go when it rains?"
+      "Somewhere dry."
+      "Then stay there."
+      A little later you have to reach across four enormous paws to put another log on the fire.
+      -> effects: log: Grafeld took a place beside your hearth., flags: [ho_an_wolf_home; ho_an_wolf_farm_done]
+  * Offer regular walks instead of a home   (mark: 0)
+    then: You explain that there's little room to spare and ask him to come on walks with you instead. Grafeld looks out at the darkening path. "Would now be a good time?"
+      You fetch your cloak. At the gate he turns to the hen. "You've been very good company. We'll take it from here."
+      -> effects: log: Grafeld will keep his own home and come back for walks with you., flags: [ho_an_wolf_visits; ho_an_wolf_farm_done]
+
+[step welcome] pic: p1_2, day: False
+When the work is over, Grafeld lies down in the yard. You go out to shut the gate. "Wait," he says.
+Bergny looks up from her mending. The old wolf gets to his feet again. "Every time I leave here I get as far as the bend and turn round to look at the house. I'd like to stay. Would you have me?"
+  * Offer him his choice of sleeping places   (mark: 0)
+    then: Grafeld tries the warm stones beside the hearth, the grass by the gate and the straw in the shed. You ask which he likes best.
+      "The stones when it's cold. The grass when it's warm. The straw when your aunt wants me to move."
+      From the doorway Bergny calls, "Try the straw now. I need to sweep."
+      -> effects: log: Grafeld came to live with you and found three places to sleep., flags: [ho_an_wolf_home; ho_an_wolf_farm_done]
+  * Build a shelter together beside the gate   (mark: 0)
+    then: You set two forked posts in the ground and Grafeld helps you drag branches across the top. Bergny comes out to see how you're getting on. "Shouldn't there be another wall?"
+      "I'd like to see the bend," he says.
+      The next time you come home you see him rise to meet you the moment you turn the corner.
+      -> effects: log: You built Grafeld a shelter with a view of the path home., flags: [ho_an_wolf_home; ho_an_wolf_farm_done]
+  * Say no and walk with him to the bend   (mark: 0)
+    then: You tell him you'd like to keep meeting him out on the path. Together you walk to the bend. Grafeld turns round to look at the house and so do you.
+      "There's your aunt," he says. Bergny waves her spoon at you both.
+      "Will you be here tomorrow?" you ask.
+      "A little further up. There's a good view from there."
+      -> effects: log: Grafeld will come back to meet you on the path above the farm., flags: [ho_an_wolf_visits; ho_an_wolf_farm_done]
+
+======================================================================
+SCENE an_deer_meet: The First Witness
+label: Hear an axe give evidence, k: exp, at: forest, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_deer, needs: flags: [ho_start_done], not_flags: [ho_an_deer_meet_done], day: 18
+People: id: an_deer, name: Duri, gender: man, age: ancient, role: A grown stag with a rune on his brow. He guards the forest and is kin to the stags that feed on Yggdrasil.
+
+[step a] pic: p5_1, day: True
+"Please tell us where you grew."
+You turn round. A stag with a rune on his brow stands in a ring of pines. At his feet lies an axe.
+"I grew beside the ford," says a thin voice. "I was the straightest branch on the ash."
+The stag turns to you. "I am Duri. Somebody felled a birch without my leave." His rune blazes. A pine splits the rock under its roots. "The owner of this axe blames the wind."
+The handle gives a little shiver. "I was there."
+Duri steps aside. "Would you care to put a question to the witness?"
+  * Ask what the handle felt   (mark: 1, th: word)
+    then: It remembers a warm hand, a hard blow and a sharp jolt from one end of the handle to the other. You find a pale chip of birch pressed into the join below the iron.
+      "Thank you," says Duri. "You may go."
+      The axe lies still. "I shall have to ask somebody to carry me."
+      -> effects: flags: [ho_an_deer_meet_done], people: [id: an_deer, bond: 9], xp: 5, log: You helped Duri hear the axe handle's account of the felling.
+  * Fit the blade into the cut   (mark: 1, th: home)
+    then: You pick up the axe and take it to the stump. The blade has a nick in it. In the cut you find a little ridge of wood that fits it exactly.
+      Duri's rune flashes. Every pine in the circle bends towards you. "Steady," he says. "We shall give the owner a chance to explain."
+      -> effects: flags: [ho_an_deer_meet_done], people: [id: an_deer, bond: 8], xp: 5, log: You showed Duri where the nick in the blade matched the birch stump.
+  * Ask whether the wind has anything to add   (mark: 0)
+    then: The wind arrives in such a hurry that you have to sit down. It blows the axe head clean off its handle. Under the iron, a curl of fresh birch bark comes loose.
+      "I take it you deny the charge," says Duri.
+      A last gust lifts his tail straight up. "That was unnecessary."
+      -> effects: flags: [ho_an_deer_meet_done], people: [id: an_deer, bond: 6], log: You called the wind as a witness and it uncovered a curl of birch bark.
+
+======================================================================
+SCENE an_deer_trust: The Last Word
+label: Wait with Duri beside a rowan, k: talk, at: grove, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_deer, needs: flags: [ho_an_deer_meet_done], not_flags: [ho_an_deer_trust_done], after: an_deer_meet: 3
+People: id: an_deer, name: Duri, gender: man, age: ancient, role: A grown stag with a rune on his brow. He guards the forest and is kin to the stags that feed on Yggdrasil.
+
+[step a] pic: p2_2, day: True
+A rowan leans over a steep bank. A woman wants to cut it down for a loom before the next hard rain brings it down into the stream. Duri has asked the tree three times for an answer.
+"I am fond of this one," he tells you. "I might hear what I wish to hear. Would you listen in my place?"
+You press your ear to the bark. The rowan says very distinctly, "I would like to go indoors. I want to see how they make the cloth."
+  * Repeat every word to Duri   (mark: 2, th: word)
+    then: Duri shuts his eyes while you speak. "I thought that was what I heard." He tells the woman she may begin. As the rowan comes down he catches the smaller branches in his antlers and lowers them gently to the ground.
+      "Will you come with me to see the first cloth, my friend?"
+      -> effects: flags: [ho_an_deer_trust_done; ho_an_deer_friend], people: [id: an_deer, bond: 17], xp: 10, log: You gave Duri the rowan's answer in full and he asked you to visit the loom with him.
+  * Help the rowan speak to him directly   (mark: 1, th: people)
+    then: You ask Duri to rest one antler against the trunk and hold the other against a hollow log. You roll the log into place. The rowan's voice rings out clear enough for the woman to hear too.
+      "You shall stand by the door," she promises.
+      Duri looks at you. "I am glad I had a friend here to hear that."
+      -> effects: flags: [ho_an_deer_trust_done; ho_an_deer_friend], people: [id: an_deer, bond: 16], xp: 5, log: You helped Duri and the weaver hear the rowan choose a place indoors.
+  * Ask if a young shoot can stay behind   (mark: 1, th: home)
+    then: The rowan agrees. You tell Duri what it wants and show him where a low branch has already taken root. He holds it clear while the weaver cuts the trunk. You pack the loose soil round the new roots.
+      "We shall have to tell this one all about weaving," Duri says. "I hope you know something about it, my friend."
+      -> effects: flags: [ho_an_deer_trust_done; ho_an_deer_friend], people: [id: an_deer, bond: 16], xp: 5, log: You passed on the rowan's wish and helped Duri keep a young tree growing on the bank.
+
+=== END OF FILE hearth-scenes-50.txt

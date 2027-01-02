@@ -1,0 +1,296 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 53 of 56
+
+======================================================================
+SCENE an_white_bear_quest: When the Herring Turn
+label: Find out why the little boats came back empty, k: adv, at: harbour, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_white_bear, needs: flags: [ho_an_white_bear_trust_done], not_flags: [ho_an_white_bear_quest_done], after: an_white_bear_trust: 4
+People: id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.
+
+[step start] pic: p4_3, day: True
+The little boats have come back empty for the third day running. On shore a woman takes the last fish out of her salting tub and cuts it into six thin pieces.
+Snaebjorn brings you a round piece of ice. Through it you see thousands of herring held back by a net across the narrow mouth of the bay.
+"They're still trying to get in," he says. "When the tide turns they'll go back out to sea."
+The crew who set the net are eating on the headland. Their captain waves you over.
+  * Bring the woman and her tub with you   (mark: 1, th: people)
+    then: You help her carry the tub up the slope. The captain offers her a place at the meal. She turns the tub upside down and sits on it. "Thank you. I've come about tomorrow's dinner."
+      The crew put down their bowls. She gets up and Snaebjorn sets the ice on the upturned tub for everyone to see.
+      -> effects: flags: [ho_an_white_bear_ahead], people: [id: an_white_bear, bond: 6], xp: 5, next: work
+  * Advertise the sale without mentioning the net   (mark: -1, th: word, bad: 1)
+    then: The captain offers two pieces of silver if you'll tell the village there will be fish for sale. You take the money. You tell everyone about the fish and leave out the part about the net. People start bringing out their silver. The woman with the empty tub offers the captain a little bone comb.
+      -> effects: flags: [ho_an_white_bear_behind], people: [id: an_white_bear, bond: -2], silver: 2, next: work
+  * Go with Snaebjorn to inspect the net   (mark: 0)
+    then: You clamber down the rocks. Snaebjorn swims out to the floats, then dives. As you watch through the ice, a great white nose lifts a flap in the middle of the net. A few fish dart through. The flap falls shut again. On the rocks beside you a young member of the crew puts down a coil of rope.
+      -> effects: flags: [ho_an_white_bear_even], people: [id: an_white_bear, bond: 2], next: work
+
+[step work] pic: p4_3, day: True
+"That's the gate," the young man says. "Pull this rope and the fish can come through. We usually leave it open half the day. Now the captain wants enough silver for a new mast."
+Snaebjorn climbs out of the water. The floats are beginning to sink under the weight of fish.
+"I'd be glad to lift that gate again," he says. "It would help if somebody could keep it up."
+(alt)
+  1:
+    flag: ho_an_white_bear_ahead
+    text: The captain draws a line across the ice with a greasy finger. "There's a gate in the net here. We shut it because our mast split. If I don't earn enough to replace it, we're staying in Alder Bay."
+      "You could have asked," the woman says.
+      "Would you have given me a mast?"
+      "I'd have given you the name of the man who has one lying in his yard."
+      Below you the herring press hard against the net.
+    choices:
+      1:
+        t: Send a runner and help lift the gate
+        k: do
+        win:
+          text: A young rower runs to find the owner of the spare mast. The captain takes you to the rope that lifts the gate. You pull together. The first herring come racing through so fast that Snaebjorn turns the ice over to see whether they'll come out the other side.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 5], xp: 5
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Claim the first basket for arranging the trade
+        k: talk
+        win:
+          text: You ask for a full basket before you give the captain any more help. Two of his crew say they'd like their share first too. While you argue, the woman walks down to the water alone. She pulls the gate a little way up before the rope sticks.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: -3]
+          next: even
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Let the woman bargain for the village
+        k: do
+        win:
+          text: She reckons the crew could earn the price of a mast by helping the village salt the catch. The captain would rather go home sooner. They argue all the way down the slope. At the water's edge he hands her the rope. "Open it while I think." You give her a hand and the gate rises.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 2]
+          next: strong
+        mark: 0
+    pic: p4_3
+    day: True
+  2:
+    flag: ho_an_white_bear_behind
+    text: People have gathered to buy fish that usually swim straight into their own nets. The captain sets his price. He takes the comb to see what it might be worth.
+      "You might want to look again," Snaebjorn says to you. In the ice the herring are turning away from the net. The crew have begun to haul in the first catch. The gate in the middle is still shut.
+    choices:
+      1:
+        t: Show everyone what you left out
+        k: talk
+        win:
+          text: You hold up the ice and tell the crowd what you were paid to do. The woman snatches her comb back. She and two neighbours hurry down to the gate rope. They pull until the gate lifts a little and the nearest herring begin to pass through.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 6], xp: 5
+          next: even
+        mark: 1
+        th: word
+      2:
+        t: Take a basket ahead of the waiting families
+        k: do
+        win:
+          text: The captain offers you the first full basket for bringing him so many buyers. You accept. By the time you have carried it up the bank the line behind you has doubled back on itself. In the ice you can see the empty water opening up between the net and the shoal.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: -3]
+          next: weak
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Ask the captain to lower his price
+        k: talk
+        win:
+          text: You explain that most of the people here were expecting to catch their own supper. He agrees to take half as much for each basket. People start counting out their silver again. Snaebjorn sets his sheet of ice on the stones. Almost all the fish in it are facing out to sea.
+          effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 1]
+          next: weak
+        mark: 0
+    pic: p4_3
+    day: True
+  * Ask the young man to show you how   (mark: 1, th: home)
+    then: The two of you haul on the rope while Snaebjorn lifts from below. You tie it off round a rock. A wide stream of silver pours into the bay. The captain comes down the slope at a run. He stops when he sees how far the net has already sunk into the water.
+      -> effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 6], xp: 5, next: strong
+  * Let the young man face the captain alone   (mark: -1, th: people, bad: 1)
+    then: You take hold of the rope together. When the captain comes running down the hill, you step back and point at the young man. "You'd better ask him whose idea this was."
+      The young man lets go of the line. The rope runs through your hands into the water. Snaebjorn dives after it.
+      -> effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: -2], next: weak
+  * Ask why the crew needs a new mast   (mark: 0)
+    then: You call the captain down and ask him to show you the mast. The split runs right through the thick end. "We can't sail home like that," he says.
+      Behind you the young man manages to lift the gate a little. Snaebjorn gets his nose underneath and a thin stream of herring slips past.
+      -> effects: drop: [ho_an_white_bear_ahead; ho_an_white_bear_behind; ho_an_white_bear_even], people: [id: an_white_bear, bond: 2], next: even
+
+[step strong] pic: p4_3, day: True
+The gate is wide open. The little boats race out to meet the herring. There's enough of the shoal inside the bay now to fill every salting tub in the village.
+A man comes down the hill with a spare mast on a cart. "I'll trade it for ten days of work," he says. The captain glances at the wind stirring the water. "In ten days I could be halfway home."
+  * Share the work among everyone who caught fish   (mark: 2, th: people)
+    then: You take the first day yourself. Nine people from the boats agree to a day each. The captain spends the rest of the tide helping the smallest boats haul in their catch. When his crew raise the new mast, the woman with the tub hangs a single salted herring from the top. "That's for the journey."
+      -> effects: flags: [ho_good_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 10], xp: 10, log: You got the herring through and shared the work that paid for the crew's new mast.
+  * Promise ten workers before asking them   (mark: -1, th: word, bad: 1)
+    then: The captain pays you two pieces of silver and takes the mast. You have plenty of names in mind. When the owner of the mast comes looking for his workers, nobody remembers agreeing to anything. He sits down on your doorstep with enough bread for ten people. "Which one of you is going to start?"
+      -> effects: flags: [ho_okay_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: -3], silver: 2, log: The village got its fish and the crew got a mast. You promised other people's work without asking them.
+  * Leave the crew to settle their own debt   (mark: 0)
+    then: The captain agrees to stay. A few days later you find him knee deep in a ditch, digging out stones for the man who owned the mast. He asks how the fishing went. You tell him the tubs are full. "Good," he says. "I was getting rather tired of the sight of fish."
+      -> effects: flags: [ho_okay_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 1], log: The herring reached the village and the crew stayed to work off the cost of the mast.
+
+[step even] pic: p4_3, day: True
+The gate is barely open. Some herring have reached the little boats, but the rest are starting to turn. The captain looks at his split mast on the beach. "If I cut my net now, what have I got left to trade?"
+The woman with the tub points out to sea. Snaebjorn has swum round the shoal. Each time he dives, the fish turn back towards the gap. Each time fewer of them turn.
+  * Pledge your labour to mend the net   (mark: 2, th: home)
+    then: The captain gives you his knife. You cut the cords beside the gate. The net opens like a pair of arms. The little boats have to come back three times to carry home the catch.
+      It takes you six days to mend the net. On the seventh the captain lends it to the village in return for a sound mast.
+      -> effects: flags: [ho_good_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 10], xp: 10, log: You opened a way through for the shoal and mended the net so the crew could trade for a mast.
+  * Help close the gate for a paid share   (mark: -2, th: people, bad: 1)
+    then: You pull the gate down and help the crew gather the fish still inside their net. The captain counts three pieces of silver into your palm. The rest of the shoal turns as one and vanishes into deep water. On the beach the people from the little boats empty their catch into a single tub. A woman kneels and picks out the fish one by one, saying a household's name with each. She runs out of fish first.
+      -> effects: flags: [ho_bad_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: -5], silver: 3, log: You closed the gate for silver. The shoal left the bay and the village had almost nothing to put away.
+  * Ask both sides to pull the gate together   (mark: 0)
+    then: You call for hands. The villagers pull the rope that opens the gate. Across the channel the crew pull the one that closes it. Snaebjorn surfaces between them. "If it wouldn't be too much trouble, could you all stand on the same side?"
+      The gate finally rises. Half the herring have gone. The families share out the rest, two households to a tub.
+      -> effects: flags: [ho_okay_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 1], log: You opened the gate together in time to save half the catch.
+
+[step weak] pic: p4_3, day: True
+The last of the shoal swings out past the headland. You can see clear to the bottom through Snaebjorn's ice. A single loose scale turns over and over in the light.
+The crew pull their loaded net onto the sand. There are enough fish for a few days. The captain points to his broken mast. "We can't sail home without a new one." He offers the catch to a trader in exchange for a spare mast. People on the beach fall silent.
+  * Offer to earn half the mast's price   (mark: 2, th: people)
+    then: You agree to unload the trader's next two ships. He takes half the fish in the net and hands over the mast. The captain gives the rest to the village. There's nothing to put away for later. That evening, though, the woman with the salting tub brings you a dish of hot herring. "I saved the ones with the soft bones for you."
+      -> effects: flags: [ho_okay_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 8], xp: 10, log: You earned a share of the catch for the village by promising to unload two ships.
+  * Take the trader's fee to speed the sale   (mark: -1, th: people, bad: 1)
+    then: The trader wants the catch loaded before anyone else makes an offer. You take two pieces of silver to clear the landing stage. The crew get their mast and the trader sails with the fish. The woman with the tub asks if it's worth getting the nets out again tomorrow. Snaebjorn turns his ice towards her. She folds up her net.
+      -> effects: flags: [ho_bad_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: -3], silver: 2, log: You helped the trader leave with the catch. The village had no herring left to store.
+  * Go out with Snaebjorn to look for stragglers   (mark: 0)
+    then: You take a little boat out beyond the headland. Snaebjorn swims alongside, stopping every so often to look below. You find three small fish. By the time you get back the crew have traded their catch for a mast. You put the three herring in the big salting tub. They slide down the sides and lie in a little heap at the bottom.
+      -> effects: flags: [ho_bad_an_white_bear; ho_an_white_bear_quest_done], qend: ho_an_white_bear_quest_done, people: [id: an_white_bear, bond: 1], log: You searched for more herring while the crew sold their catch. The village lost its chance to fill the tubs.
+
+======================================================================
+SCENE an_white_bear_farm: The Longest Way Home
+label: Follow the wet tracks round the house, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_white_bear, needs: flags: [ho_an_white_bear_quest_done], not_flags: [ho_an_white_bear_farm_done], after: an_white_bear_quest: 5
+People: id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+You follow a line of wet paw prints from the gate round the back of the house, past the barn, over the stone wall and back to the gate. Snaebjorn is about to set off again.
+"He wants to live here," Bergny tells you. "He's working out how to get from his bed to the sea without getting in anybody's way."
+The white bear looks up. "I think I can manage it if I go through the turnips."
+"I think you can ask first," says Bergny.
+(alt)
+  1:
+    flag: ho_bad_an_white_bear
+    text: Somebody has set an empty salting tub on your doorstep. Another arrives while you're looking at it. Snaebjorn pulls a third up the path by its leather strap.
+      "I said I'd bring them here," he says. "The herring have gone round to the next bay. I've seen where the boats come in there. Those people have more fish than they can salt."
+      Bergny puts her hand into the first tub. It comes out white. "Well, we have more salt than we have fish."
+    choices:
+      1:
+        t: Carry salt across the headland for a share
+        k: do
+        win:
+          text: You take the first load on your back. Snaebjorn swims round the point pushing a tub of salt ahead of him. By the time you reach the next bay he has found three crews willing to trade. It takes many trips to fill the tubs back home. On the last one he races you to the point and lets you win by a nose.
+          effects:
+            flags: [ho_an_white_bear_repaired; ho_okay_an_white_bear]
+            drop: [ho_bad_an_white_bear]
+            qend: ho_an_white_bear_quest_done
+            people: [id: an_white_bear, bond: 10]
+            xp: 10
+            log: You took salt to the next bay and brought back enough herring for the village to put away.
+          next: welcome
+        mark: 2
+        th: home
+      2:
+        t: Tell the truth and ask for rowers
+        k: talk
+        win:
+          text: You stand beside the empty tubs and give a full account of what you did. Then you ask who will row with you. For a long while nobody speaks. The woman who cut one fish into six pieces brings out two oars.
+            You spend the next few days rowing salt round the point and fish back. On the last trip she lets you steer.
+          effects:
+            flags: [ho_an_white_bear_repaired; ho_okay_an_white_bear]
+            drop: [ho_bad_an_white_bear]
+            qend: ho_an_white_bear_quest_done
+            people: [id: an_white_bear, bond: 10]
+            xp: 10
+            log: You told the village what happened and helped row home a share of the catch from the next bay.
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Bring the other crews here to work together
+        k: do
+        win:
+          text: You walk over the headland and offer the crews a place to land their catch, salt it and sleep under a roof. They agree to leave a share in each tub. Snaebjorn guides them round the rocks. Bergny puts you to work making beds. "You can have yours back when the last boat leaves."
+          effects:
+            flags: [ho_an_white_bear_repaired; ho_okay_an_white_bear]
+            drop: [ho_bad_an_white_bear]
+            qend: ho_an_white_bear_quest_done
+            people: [id: an_white_bear, bond: 8]
+            xp: 5
+            log: You shared shelter and salt with the crews from the next bay in exchange for fish for the village.
+          next: welcome
+        mark: 1
+        th: people
+    pic: p1_2
+    day: True
+  * Give him a short path of his own   (mark: 0)
+    then: You take down a short length of fence by the bank and show Snaebjorn the straight path from there to the water. He accepts the place at once. By supper Bergny has found the goat halfway down the path and put up a gate. "You'll have to shut that behind you," she tells him.
+      He tries it with his nose. "I can do that."
+      -> effects: flags: [ho_an_white_bear_home; ho_an_white_bear_farm_done], log: You welcomed Snaebjorn to the farm and made him a path to the sea.
+  * Tell him he can use the front gate   (mark: 0)
+    then: You tell him that everyone who lives here uses the front gate, and that includes him now. He walks through it. A hen looks up from the dirt, gives a single cluck and goes on scratching.
+      "I thought she'd mind," he says.
+      Bergny sets down the feed. "She minds if you're late with this. Would you like to feed her tomorrow?" He nods.
+      -> effects: flags: [ho_an_white_bear_home; ho_an_white_bear_farm_done], log: Snaebjorn joined your household and agreed to feed the hens in the morning.
+  * Invite him to visit instead of moving in   (mark: 0)
+    then: You'd like to keep the yard as it is. Snaebjorn asks if he may still come up to see you. You say yes and show him a good spot to dry his paws in the sun.
+      "Will you tell your aunt something for me?" he asks on his way out. "I only thought about going through the turnips."
+      -> effects: flags: [ho_an_white_bear_visits; ho_an_white_bear_farm_done], log: Snaebjorn will visit the farm and keep his home by the water.
+
+[step welcome] pic: p1_2, day: True
+The last full tub has gone down the hill. You find Snaebjorn lying on the worn grass beside the path. Bergny has put a bowl of water within reach of his nose.
+"I like knowing where I'm going when I come out of the sea," he says. "Lately it's always been here. Could I make my home on the farm?"
+He looks at the flattened grass. "I'm afraid you can see how much of it I'd need."
+  * Offer him the whole slope above the path   (mark: 0)
+    then: He takes you at your word. Before you've gone ten paces he's stretched out to his full length, hind feet pointing up the slope, nose downhill. The bowl is just out of reach. He inches forward. The rest of him follows at speed.
+      You fetch the bowl. "I think I'll sleep across the slope," he says.
+      -> effects: flags: [ho_an_white_bear_home; ho_an_white_bear_farm_done], log: Snaebjorn settled on the grassy slope above the path.
+  * Show him the old shelter beside the spring   (mark: 0)
+    then: You lead him to a low stone shelter with a little stream running past it. He tries the doorway and fits. You hear him moving about inside. Then a voice comes out through the opening in the roof. "You can hear the water from in here."
+      He comes out to make room for you. "Listen. It sounds just like the beach."
+      -> effects: flags: [ho_an_white_bear_home; ho_an_white_bear_farm_done], log: Snaebjorn made a home in the stone shelter by the spring.
+  * Say no and keep a place for visits   (mark: 0)
+    then: You explain that you can't offer him a permanent home. You'd still like him to come and rest here whenever he's passing. He asks you to set the bowl upside down so it won't fill with leaves while he's away.
+      "When shall I turn it over?" you ask.
+      "I was thinking of passing this way tomorrow."
+      -> effects: flags: [ho_an_white_bear_visits; ho_an_white_bear_farm_done], log: Snaebjorn kept his own home and will come back to rest by the path.
+
+======================================================================
+SCENE an_white_bear_change: The Man on the Other Side
+label: Meet Snaebjorn as the sun goes down, k: exp, at: harbour, repeat: False, adult: False, where: [village], time: [evening], start: a, who: an_white_bear, needs: flags: [ho_an_white_bear_trust_done], not_flags: [ho_an_white_bear_change_done], after: an_white_bear_trust: 3
+People: id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.
+
+[step a] pic: p3_2, day: False
+Snaebjorn asks you to hold a small piece of ice flat on your palm. "I'd rather you saw it coming."
+In the ice a man looks up at you. He seems about thirty-five. His hair is white as snow. He has sad, dark blue eyes and a little gold mark on his brow.
+The last edge of the sun slips below the water. You see the bear's front paws turn into hands. His white coat draws in close and becomes a woollen tunic and trousers. The man you saw in the ice stands up on the beach.
+"It's still me," he says.
+  * Ask if the change hurts   (mark: 0)
+    then: He flexes his fingers one at a time. "Only if I forget to put down what I'm carrying. Once I was bringing a tree trunk up the beach."
+      You ask what happened. He points to a long hollow in the sand. "That's where the tree went. I went a good deal further."
+      -> effects: flags: [ho_an_white_bear_change_done], people: [id: an_white_bear, bond: 6], log: You saw Snaebjorn become a man and heard what happened to a tree he carried at sunset.
+  * Offer him a place beside the fire   (mark: 1, th: people)
+    then: He sits down, leaving a great space between you and the fire. You ask him who else is coming. He looks at the empty sand. "Oh. That's how much room I need in the daytime."
+      He shifts nearer and holds his hands out to the warmth. "I forget how good this feels until I have fingers again."
+      -> effects: flags: [ho_an_white_bear_change_done], people: [id: an_white_bear, bond: 9], xp: 5, log: You shared the fire with Snaebjorn after seeing him become a man.
+  * Ask who else may know   (mark: 1, th: word)
+    then: He looks relieved. "You can tell anyone who asks you straight out. I'd rather people didn't come down here to watch."
+      You give him your word. The ice melts in your palm. For a moment there's a tiny white bear swimming in the water. Snaebjorn laughs. "I wondered where I went at night."
+      -> effects: flags: [ho_an_white_bear_change_done], people: [id: an_white_bear, bond: 8], xp: 5, log: You agreed to respect Snaebjorn's privacy at sunset.
+
+======================================================================
+SCENE an_swan_meet: The Wind on a String
+label: Find out what has lifted the well bucket, k: exp, at: well, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_swan, needs: flags: [ho_start_done], not_flags: [ho_an_swan_meet_done], day: 30
+People: id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.
+
+[step a] pic: p1_2, day: True
+A full bucket hangs in the air above the well. The rope dangles underneath it. A woman has both hands round the loose end and her feet are slowly leaving the ground.
+"Let go," says a white swan. "I can bring it down."
+The woman lets go. The swan gives a sharp whistle. The wind sets the bucket down at your feet without spilling a drop.
+"I am Svanlaug. I came here to catch a wind escaping from a knot. Will you step on that long green rush?"
+The last loop opens. The rush slips between your feet.
+  * Follow the rush and pin it down   (mark: 1, th: home)
+    then: You chase it past the well and put your foot down just as the rush starts wriggling under a door. Svanlaug ties a knot in it with her bill. The wind stops. From inside the house a man calls, "Whatever you did, do it again. I've nearly got the fire going."
+      -> effects: flags: [ho_an_swan_meet_done], people: [id: an_swan, bond: 9], xp: 5, log: You helped Svanlaug catch a runaway wind at the well.
+  * Ask the woman to bring her bucket   (mark: 1, th: people)
+    then: You ask her to turn the empty bucket over the end of the rush. She pours the water into a trough and does as you ask. Svanlaug catches the other end and ties it tight. When you lift the bucket the wind gives a little sigh. "It likes going up wells," says Svanlaug. "It likes coming out even better."
+      -> effects: flags: [ho_an_swan_meet_done], people: [id: an_swan, bond: 9], xp: 5, log: You and a neighbour helped Svanlaug put the wind back in its knot.
+  * Hold out your cloak to catch the wind   (mark: 0)
+    then: The wind fills your cloak and carries you backwards into a pile of empty baskets. The rush lands across your knees. Svanlaug walks up to you at her own pace and knots it neatly.
+      "Are you quite comfortable?"
+      You tell her you are. She picks up the rush. "Then I shall leave you there."
+      -> effects: flags: [ho_an_swan_meet_done], people: [id: an_swan, bond: 6], log: You caught Svanlaug's wind in your cloak and landed in a pile of baskets.
+
+=== END OF FILE hearth-scenes-53.txt

@@ -1,0 +1,294 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 51 of 56
+
+======================================================================
+SCENE an_deer_quest: The Cloak That Grew a Forest
+label: Follow a shadow moving uphill, k: adv, at: grove, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_deer, needs: flags: [ho_an_deer_trust_done], not_flags: [ho_an_deer_quest_done], after: an_deer_trust: 4
+People: id: an_deer, name: Duri, gender: man, age: ancient, role: A grown stag with a rune on his brow. He guards the forest and is kin to the stags that feed on Yggdrasil.
+
+[step start] pic: p2_2, day: True
+Your shadow runs up the hill ahead of you. Duri steps on its heel and it slips back under your feet.
+"A weaver borrowed the shadow of one pine to make a pattern for a cloak. She promised to return it at dawn. Now the cloak is drawing in every shadow it touches."
+At the top of the hill a woman is trying to fold a cloak that grows wider every time she turns it. A buyer stands by with a purse. Behind you the grove is as bright as bare rock.
+  * Help her spread it in the open   (mark: 1, th: home)
+    then: You run to the woman and each of you takes a corner. Together you spread the cloth on a flat stone in full sunlight. Duri steps well back. The last fold opens to show a whole forest of black trees on blue wool. A little wind blows through their branches.
+      -> effects: flags: [ho_an_deer_ahead], people: [id: an_deer, bond: 5], xp: 5, next: work
+  * Keep the buyer interested for a fee   (mark: -1, th: word, bad: 1)
+    then: The weaver whispers that she'll pay you to keep him here. You show him how the trees move and let him think it's all part of the pattern. She slips you two pieces of silver. When you look down again, a black stag has appeared among the pines. Duri turns round in search of his shadow.
+      -> effects: flags: [ho_an_deer_behind], people: [id: an_deer, bond: -2], silver: 2, next: work
+  * Get everyone to stand clear of the cloth   (mark: 0)
+    then: You call out a warning. Everyone moves back at once. The cloak stops growing, but it has caught the shadow of the buyer's cart. A small black wheel goes rolling through the trees on the wool. "That was a good wheel," the buyer says. He goes to see if the real one is still there.
+      -> effects: flags: [ho_an_deer_even], people: [id: an_deer, bond: 1], next: work
+
+[step work] pic: p2_2, day: True
+The buyer comes back from his cart. "I need a cloak for a long journey. I'd rather have one that leaves my belongings alone."
+The weaver shows you a silver needle. "I can pick out the stitches, but I can't tell which tree I sewed in first."
+Duri studies the cloth. "The pine you asked has a fork near the top. The others followed it in."
+(alt)
+  1:
+    flag: ho_an_deer_ahead
+    text: In the sunlight you can see where the weaver has fastened each shadow with a single loop. She gives you a silver needle. "If I take them all out, what will I sell? I need enough wool to keep my loom busy through the winter."
+      Duri's rune darkens. "You had leave to borrow one shadow for one night. The rest of this wood was never yours to give."
+    choices:
+      1:
+        t: Ask the buyer what he likes best
+        k: talk
+        win:
+          text: He likes the way the branches move. You ask the weaver to show him how she copied the needles of the pine in green wool. He rubs the fine stitches between his fingers. "Could you do a whole tree like that?"
+            She nods. With a steady hand she frees the shadows, leaving the first pine until last.
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 6], xp: 5
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Unpick the loops while she looks away
+        k: do
+        win:
+          text: You want to get the work over with before she can object. For a little while it goes well. Then she sees what you're doing and grabs the other end of the thread. Half the shadows fly free. The rest bunch together in a black knot between you.
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: -3]
+          next: even
+        mark: -1
+        th: word
+        bad: 1
+      3:
+        t: Lend her your hands and wait for instructions
+        k: do
+        win:
+          text: She has you hold the blue wool tight while she works. Duri keeps a careful count. At the seventh tree he stops and begins again. "Kindly ask that little birch to stand still. It has come out twice and run back in both times."
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 2]
+          next: strong
+        mark: 0
+    pic: p2_2
+    day: True
+  2:
+    flag: ho_an_deer_behind
+    text: Duri has no shadow. On the cloth a little black stag lowers its antlers. The real stag brings a hoof down so hard that a crack opens in the stone.
+      "I will have my shadow back. I will also have every tree she took without leave."
+      The weaver puts a silver needle in your hand. "Can you get him out before he tears the whole thing to pieces?"
+    choices:
+      1:
+        t: Tell the buyer the truth and ask for help
+        k: talk
+        win:
+          text: You tell him what the weaver paid you to hide. He makes you repeat it to her face. Then he holds down one edge of the cloak while you free the stag. Duri's shadow leaps over your shoulder, bringing half the forest with it. The ground stops shaking.
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 6], xp: 5
+          next: even
+        mark: 1
+        th: word
+      2:
+        t: Cut round the stag to settle Duri quickly
+        k: do
+        win:
+          text: You run your knife through the stitches around the stag. His shadow leaps back into place. The cut threads draw tight and drag the trees into a hard knot. Duri looks at the trees, then at you. "You heard the second part of my request."
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: -3]
+          next: weak
+        mark: -1
+        th: home
+        bad: 1
+      3:
+        t: Follow the stag with the needle
+        k: do
+        win:
+          text: It takes a long time to catch a moving shadow with the tip of a needle. When you finally lift the right stitch, the stag springs out. The trees have wound their branches round one another while you worked. The weaver tests the knot with a fingernail. "That's going to take some doing."
+          effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 1]
+          next: weak
+        mark: 0
+    pic: p2_2
+    day: True
+  * Turn the cloak over to find the fork   (mark: 1, th: home)
+    then: Underneath the cloak you can feel a thick line of stitches. It divides just below the collar. You slip the point of the needle underneath and lift. The shadow of the cart rolls free, followed by every tree but the forked pine. Duri steps aside as they sweep downhill.
+      -> effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 5], xp: 5, next: strong
+  * Let the buyer free his cart himself   (mark: -1, th: people, bad: 1)
+    then: He has a knife ready and you are glad to leave the fine work to him. One quick cut through the stitches frees the cart. A second goes right through a row of little black trunks. The loose threads pull tight. The weaver tries to get the needle under them until her fingers shake.
+      -> effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: -3], next: weak
+  * Try the trees one at a time   (mark: 0)
+    then: You start at the hem. Each time the weaver lifts a stitch, you wait to see what comes out. First a wheel, then a branch and then a whole tree slip past your knees. By the time you reach the collar, Duri has worn a little track round the stone.
+      -> effects: drop: [ho_an_deer_ahead; ho_an_deer_behind; ho_an_deer_even], people: [id: an_deer, bond: 1], next: even
+
+[step strong] pic: p2_2, day: True
+Only one shadow remains on the cloak. You can see the fork in its crown. Across the clearing the pine stands in a pool of bare light.
+"That one was lent freely," the buyer says. "Ask to keep it. I'll pay enough for two winters of wool."
+The weaver turns to Duri. He shakes his head. "It was the tree that lent it. You must ask the tree."
+  * Return it before asking for anything else   (mark: 2, th: word)
+    then: You lift the last loop. The shadow races down the slope and the pine gives a great shake. When the weaver asks if she may copy the pattern in wool, a branch dips into the sun. Its shadow falls across the blue cloth and stays quite still while she works. The buyer sits down beside her to wait.
+      -> effects: flags: [ho_good_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: 10], xp: 10, log: You returned every shadow and the pine helped the weaver copy its shape in wool.
+  * Say the loan lasts another night   (mark: -1, th: word, bad: 1)
+    then: The buyer gives you two pieces of silver for settling the matter. The weaver wraps up the cloak. When Duri asks the pine what it agreed to, the tree bends down and rips the bundle open. It takes its shadow back along with a long strip of blue wool. The buyer closes his purse.
+      -> effects: flags: [ho_okay_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: -2], silver: 2, log: You extended the loan without asking. The pine recovered its shadow and tore the cloak.
+  * Ask the buyer to take a plain cloak   (mark: 0)
+    then: He'll take it at half the price. The weaver works the last loop loose and the shadow settles under the pine. She measures out the wool she can buy with the money. "That will keep me busy for a month," she says. Duri quietly offers to walk her home.
+      -> effects: flags: [ho_okay_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: 1], log: You got all the shadows back. The weaver sold the plain cloak for half what she hoped.
+
+[step even] pic: p2_2, day: True
+Half the grove stands in full light. The rest of the shadows are twisted together in a thick patch of stitches. When you tug one end, a real pine bends so far its top brushes the ground.
+"We must undo the blue wool round them," says Duri. "Will you ask her? She has spent most of the year on this cloak."
+  * Offer to weave the lost length with her   (mark: 2, th: people)
+    then: You show the weaver what happens to the pine when the thread is pulled. She takes a deep breath and begins to unwind her work. The shadows slip away one by one. You keep your promise for many long days at the loom. When the buyer returns, a new border of green pines runs right round the cloak.
+      -> effects: flags: [ho_good_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: 9], xp: 10, log: You freed the trees and helped the weaver replace the work she gave up for them.
+  * Accept a fee to get the cloak away   (mark: -2, th: home, bad: 1)
+    then: The buyer offers three pieces of silver if you can get the cloak onto his cart before the weaver changes her mind. You tie up the bundle and load it. As the wheels turn, half the grove bends towards the road. Duri walks under the bowed trees, lifting their crowns one at a time with his antlers.
+      -> effects: flags: [ho_bad_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: -5], silver: 3, log: You sent the cloak away for silver with half the grove still bound to it.
+  * Let her cut out the whole tangled patch   (mark: 0)
+    then: She cuts well outside the knot and gives the piece to Duri. He carries it down the slope and lays it among the roots. Slowly the trees pull their own shadows out. The buyer holds the cloak against his shoulders. "If you can close this hole, I'll take it for my youngest brother."
+      -> effects: flags: [ho_okay_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: 2], log: You freed the grove. The weaver had just enough cloth left for a smaller cloak.
+
+[step weak] pic: p2_2, day: True
+The shadows are packed so tight that the middle of the cloak feels like a stone. In the grove the trees lean towards the cloth. Branches are breaking under the strain. Duri braces his antlers under the lowest trunk.
+"If the cloak goes over that hill, they will stay like this."
+The buyer holds up a roll of wool. "I'll take the cloak as it is. Is that enough for the winter?"
+  * Give up the cloak to save the grove   (mark: 2, th: home)
+    then: You show the weaver the splitting branches. She hands you her knife. Together you cut the cloth into narrow strips and lay one at the foot of each tree. By evening the trunks are straight again. The weaver sits among the blue scraps, winding what little yarn she can save around her hand.
+      -> effects: flags: [ho_okay_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: 8], xp: 10, log: You and the weaver saved the grove at the cost of her cloak.
+  * Urge her to take the winter's wool   (mark: -1, th: people, bad: 1)
+    then: The weaver looks at her worn sleeves and accepts the buyer's offer. You help her lift the wool down from the cart. By the time the cloak goes over the hill, the pines lean so low across the path that you have to crawl to reach Duri. He is still holding up the first tree.
+      -> effects: flags: [ho_bad_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, people: [id: an_deer, bond: -3], log: You helped the weaver secure her winter's work and left the forest bound to the cloak.
+  * Stay with Duri and shore up the trunks   (mark: 0)
+    then: You find stout poles and drive them into the earth at an angle. They hold the trunks up long enough for Duri to step clear. Behind you the buyer and the weaver finish their bargain. The cart vanishes over the hill. One by one your poles begin to crack.
+      -> effects: flags: [ho_bad_an_deer; ho_an_deer_quest_done], qend: ho_an_deer_quest_done, log: You helped Duri get clear but the buyer left with the shadows and the grove bent under the strain.
+
+======================================================================
+SCENE an_deer_farm: A Place at the Table
+label: See who has asked to dine with Bergny, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_deer, needs: flags: [ho_an_deer_quest_done], not_flags: [ho_an_deer_farm_done], after: an_deer_quest: 5
+People: id: an_deer, name: Duri, gender: man, age: ancient, role: A grown stag with a rune on his brow. He guards the forest and is kin to the stags that feed on Yggdrasil.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+Bergny is carrying a low table into the yard. Duri follows with a bunch of sweet herbs in his mouth. He lays them beside your bowl.
+"I wish to ask for a place in your household," he says. "Your aunt tells me that such matters are best settled over a meal."
+Bergny puts a second bowl down. "He wants to live here. Before you answer, ask him what he eats."
+Duri looks at the vegetable patch. "We have already had words about the cabbages."
+(alt)
+  1:
+    flag: ho_bad_an_deer
+    text: You wake to the sound of branches scraping the roof. A bent pine has dragged itself all the way from the grove. Duri stands behind it, carrying the blue cloak on his antlers.
+      "The buyer sent this back. Every time he put it on, his feet tried to take root. The shadows have been sewn in so long they no longer know their trees."
+      Bergny looks out. "Well, we've got one tree here. How do we get the others their shadows?"
+    choices:
+      1:
+        t: Carry the cloak from tree to tree
+        k: do
+        win:
+          text: You and Duri take the pine home. At each tree you stretch the cloth against the bark and feel for a shadow that fits. It takes days. At last the smallest shadow finds the tallest pine. Duri watches it stretch all the way across the path. "You have grown since we last measured you."
+          effects:
+            flags: [ho_an_deer_repaired; ho_okay_an_deer]
+            drop: [ho_bad_an_deer]
+            qend: ho_an_deer_quest_done
+            people: [id: an_deer, bond: 10]
+            xp: 10
+            log: You took the cloak through the grove and matched every shadow to its tree.
+          next: welcome
+        mark: 2
+        th: home
+      2:
+        t: Tell the weaver everything and seek her help
+        k: talk
+        win:
+          text: You go to the weaver and tell her exactly what you did. She agrees to help if you will take the whole cloak apart with her. As you wind up each thread she calls out the name of a tree. By the last name, the pine in your yard has straightened up and set off home.
+          effects:
+            flags: [ho_an_deer_repaired; ho_okay_an_deer]
+            drop: [ho_bad_an_deer]
+            qend: ho_an_deer_quest_done
+            people: [id: an_deer, bond: 9]
+            xp: 10
+            log: You admitted your part in the bargain and helped the weaver release the shadows by name.
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Ask the neighbours to bring branches for matching
+        k: do
+        win:
+          text: You ask each household to fetch a fallen branch from beneath a leaning tree. You walk the visiting pine home while they work. Duri lays them on the cloth. Each branch picks up its own tree's shadow like wool on a thorn. You carry them back together. As the last tree rises, the neighbours duck under a shower of pine cones.
+          effects:
+            flags: [ho_an_deer_repaired; ho_okay_an_deer]
+            drop: [ho_bad_an_deer]
+            qend: ho_an_deer_quest_done
+            people: [id: an_deer, bond: 8]
+            xp: 5
+            log: You brought the village together to carry the lost shadows back to the grove.
+          next: welcome
+        mark: 1
+        th: people
+    pic: p1_2
+    day: True
+  * Welcome him and let him choose a row   (mark: 0)
+    then: You walk the length of the patch with Duri and let him pick the last row. He asks for a marker at each end. Bergny drives two pegs into the ground.
+      The next morning you find him standing over one very broad cabbage. "The root is on my side. I should like a ruling on the outer leaves."
+      -> effects: flags: [ho_an_deer_home; ho_an_deer_farm_done], log: Duri came to live with you and got a row of his own in the garden.
+  * Make room for him beyond the bean poles   (mark: 0)
+    then: You show him a patch of clover where the bank shelters him from the wind. He accepts and goes to fetch his belongings. When he returns, he lays a single smooth acorn at the edge of the clover.
+      "Is that everything?" you ask.
+      "I have asked the rest to walk. They should arrive in a few years."
+      -> effects: flags: [ho_an_deer_home; ho_an_deer_farm_done], log: Duri chose the clover beyond the bean poles for his home.
+  * Keep him as a welcome dinner guest   (mark: 0)
+    then: You would rather have him come for meals. Duri asks if he may have a standing invitation. When you agree he eats the herbs, thanks your aunt and stands up.
+      "Where are you going?" asks Bergny.
+      "To find something to bring for the next meal. At what hour do you eat again?"
+      -> effects: flags: [ho_an_deer_visits; ho_an_deer_farm_done], log: Duri will visit you for meals and keep his home in the forest.
+
+[step welcome] pic: p1_2, day: True
+When the trees are standing straight again, Duri comes to your yard with a pine cone tucked behind one ear. "I brought this for the bare patch by your fence. In time I should like to rest in its shade."
+Bergny eyes the cone. "You'll have a long wait."
+"That is what I wished to ask you about," he says, turning to you. "May I spend the years here?"
+  * Plant the seeds and invite him to stay   (mark: 0)
+    then: You loosen the earth beside the fence. Duri shakes a few seeds from the cone and presses them down with his hoof. You ask where he'll rest until they grow.
+      He looks up at the sky and then at you. "For the moment, if you would be so kind as to stand a little further to the left, your shadow will do very nicely."
+      -> effects: flags: [ho_an_deer_home; ho_an_deer_farm_done], log: Duri planted a pine beside your fence and stayed to watch it grow.
+  * Offer him a home among the fruit trees   (mark: 0)
+    then: Duri accepts. You carry the cone to the fence while he introduces himself to the trees. By the time you come back he is deep in an argument with the oldest one.
+      "I merely asked whether I might sleep here," he says. An apple drops neatly between his ears. "I believe we have agreed on a place."
+      -> effects: flags: [ho_an_deer_home; ho_an_deer_farm_done], log: Duri settled among the fruit trees on your farm.
+  * Invite him back to tend the young pines   (mark: 0)
+    then: You explain that you would like to see him often but can't offer him a home. Duri plants the seeds and asks you to fetch a little water. While you pour he tells you when he'll visit.
+      "You needn't come all that way just to see the trees," you say.
+      "I had hoped you would be here too."
+      -> effects: flags: [ho_an_deer_visits; ho_an_deer_farm_done], log: Duri kept his home in the woods and will come back to tend the pines with you.
+
+======================================================================
+SCENE an_brown_bear_meet: The Woman Under the Boulder
+label: Find out why the ground is complaining, k: exp, at: pasture, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_brown_bear, needs: flags: [ho_start_done], not_flags: [ho_an_brown_bear_meet_done], day: 22
+People: id: an_brown_bear, name: Bersi, gender: man, age: ancient, role: A great old brown bear with a scar over one eye. He complains about everything, especially kindness.
+
+[step a] pic: p1_4, day: True
+A woman comes up the hill carrying a boulder over her head. "Where did he say to put it?" she asks you.
+"Anywhere!" roars a voice under your feet. "Put the wretched thing down!"
+You look over the bank. A huge brown bear with a scar over one eye has sunk up to his belly in soft earth. "I'm Bersi. I took the weight off that rock so she could get it out of her field. She's been choosing a spot for it since breakfast."
+The woman turns to you. "It would make a lovely seat. Where's the best view?"
+  * Sit down to show her the view   (mark: 1, th: people)
+    then: You sit on the bank and point out the islands. She puts the stone down beside you and Bersi gives the weight back. The whole bank sinks a hand's width.
+      "Can you see the sea?" he asks as he climbs out of the hollow.
+      "I could a moment ago," she says.
+      -> effects: flags: [ho_an_brown_bear_meet_done], people: [id: an_brown_bear, bond: 8], xp: 5, log: You found a seat for the woman and got the weight off Bersi.
+  * Ask Bersi where he'd put it   (mark: 0)
+    then: Bersi draws a deep breath. The woman waits. You wait. A clod of earth falls off his nose.
+      "I have thought of six places," he says at last. "The only one I can mention in company is that flat patch by the path."
+      She puts it there. Bersi steps out of a hole exactly his own size.
+      -> effects: flags: [ho_an_brown_bear_meet_done], people: [id: an_brown_bear, bond: 7], log: You met Bersi and heard the one answer he was willing to give in company.
+  * Show her the gap in the stone wall   (mark: 1, th: home)
+    then: You lead her to a gap where the cattle keep getting through. The boulder fits so well that a cow on the far side comes over to see what's happened to her way out.
+      Bersi shakes himself free of the earth. "Don't you start," he tells the cow. "You can go round."
+      -> effects: flags: [ho_an_brown_bear_meet_done], people: [id: an_brown_bear, bond: 9], xp: 5, log: You helped Bersi and a farmer close the gap in the pasture wall.
+
+======================================================================
+SCENE an_brown_bear_trust: A Very Poor Watchman
+label: See why Bersi needs a watchman, k: talk, at: forest, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_brown_bear, needs: flags: [ho_an_brown_bear_meet_done], not_flags: [ho_an_brown_bear_trust_done], after: an_brown_bear_meet: 3
+People: id: an_brown_bear, name: Bersi, gender: man, age: ancient, role: A great old brown bear with a scar over one eye. He complains about everything, especially kindness.
+
+[step a] pic: p5_1, day: True
+Bersi is asleep in a clearing. While you watch, a little heap of stones rises slowly off the ground beside him. He grunts in his sleep. The stones settle again.
+"You saw that," he says, opening one eye. "I dream I'm helping somebody move something. Last time I woke up under a pine with all the weight of its roots on my back."
+He looks away. "I could do with a bit of sleep. Would you wake me if anything bigger than my head starts to rise?"
+  * Stay awake and count the stones   (mark: 1, th: people)
+    then: You spend the morning watching seven small stones bob up and down. At last a great slab rises at the edge of the clearing. You call his name. It settles without a sound.
+      Bersi stretches. "That's the first good sleep I've had in days. You snore, by the way."
+      "I was awake."
+      "Then it must have been me. Keep that to yourself, friend."
+      -> effects: flags: [ho_an_brown_bear_trust_done; ho_an_brown_bear_friend], people: [id: an_brown_bear, bond: 16], xp: 5, log: You kept watch while Bersi slept and woke him when a slab began to rise.
+  * Make him a warning that works without you   (mark: 1, th: home)
+    then: You hang a wooden bowl upside down over a large stone, with two pebbles balanced on top. When the stone rises it tips the bowl and the pebbles clatter down. Bersi wakes at once.
+      "Too loud," he says. He goes off to find two smaller pebbles. "Stay and help me get it right, friend."
+      -> effects: flags: [ho_an_brown_bear_trust_done; ho_an_brown_bear_friend], people: [id: an_brown_bear, bond: 17], xp: 5, log: You made Bersi a warning he could use when he slept alone.
+  * Agree on a word to wake him   (mark: 2, th: word)
+    then: Bersi has slept through his own name many times. You settle on a word he says he never misses. When a fallen trunk lifts off the ground you lean towards him and whisper, "Seconds?"
+      His eyes fly open. "Yes, please." The trunk settles. He looks at you for a long moment. "Only a friend gets to know that word."
+      -> effects: flags: [ho_an_brown_bear_trust_done; ho_an_brown_bear_friend], people: [id: an_brown_bear, bond: 18], xp: 10, log: You learned the word that wakes Bersi even from his deepest sleep.
+
+=== END OF FILE hearth-scenes-51.txt

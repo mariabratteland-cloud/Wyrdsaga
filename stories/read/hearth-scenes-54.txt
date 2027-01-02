@@ -1,0 +1,301 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 54 of 56
+
+======================================================================
+SCENE an_swan_trust: The First Flight
+label: See why Svanlaug has called you to the meadow, k: talk, at: pasture, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_swan, needs: warm: 1, flags: [ho_an_swan_meet_done], not_flags: [ho_an_swan_trust_done], after: an_swan_meet: 3
+People: id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.
+
+[step a] pic: p1_4, day: True
+Svanlaug is walking up and down a stretch of grass. Each time she reaches the far end she opens her wings and turns back.
+"My old flight feathers fell out together. It happens every year. The new ones are ready."
+You ask what she needs from you.
+"I have flown across seas. I have led a hundred birds through a mountain pass in fog. And every year, for one ridiculous day, I am afraid I have forgotten how."
+She glances at the empty path. "I should like somebody here who won't tell the story at supper."
+  * Give your word and ask where to stand   (mark: 2, th: word)
+    then: She puts you at the far end of the meadow. "I shall fly over your head. Don't duck."
+      You give your word about supper. You promise nothing about ducking.
+      She runs. The grass bends. For one moment everything above you is white. When she lands she walks back to you. "You stood quite still, my friend."
+      -> effects: flags: [ho_an_swan_trust_done; ho_an_swan_friend], people: [id: an_swan, bond: 18], xp: 10, log: You kept Svanlaug's fear to yourself and stood beneath her first flight with new feathers.
+  * Run beside her for the first few strides   (mark: 1, th: people)
+    then: You ask if she'd like some company. She agrees on condition that you can keep up. For six strides you manage it. At seven you begin to fall behind.
+      At eight you hear her say, "You can stop now."
+      You look round. She is a long way above you. "I said you could stop, my friend!"
+      -> effects: flags: [ho_an_swan_trust_done; ho_an_swan_friend], people: [id: an_swan, bond: 17], xp: 5, log: You ran with Svanlaug until her new feathers carried her clear of the meadow.
+  * Sit facing away until she calls you   (mark: 1, th: people)
+    then: You sit with your back to the meadow and begin pulling burrs from your cloak. Twice you hear the rush of wings and then the soft patter of feet slowing down.
+      "Look up."
+      She is so high you have to shield your eyes. She comes down in a wide circle. "I chose my friend well," she says, picking a burr off the grass.
+      -> effects: flags: [ho_an_swan_trust_done; ho_an_swan_friend], people: [id: an_swan, bond: 17], xp: 5, log: You gave Svanlaug the chance to take off in her own time.
+
+======================================================================
+SCENE an_swan_quest: The Woman Who Ran
+label: Hear the new song about the watchwoman, k: adv, at: hall, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_swan, needs: flags: [ho_an_swan_trust_done], not_flags: [ho_an_swan_quest_done], after: an_swan_trust: 4
+People: id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.
+
+[step start] pic: p2_1, day: True
+A singer in the hall has made a song about the woman who keeps watch on the headland. He tucks her horn under his arm, lifts his knees and runs for the door. Everybody howls.
+"That's how fast she ran when she saw the raiders," he says. "She never blew a note."
+A white swan walks in through the open door. "She blew three times," Svanlaug tells you. "I was there."
+By the fire the watchwoman is taking off the silver arm ring she wears for her work. The elders who gave it to her are waiting.
+  * Earn two pieces of silver playing the watchwoman   (mark: -1, th: people, bad: 1)
+    then: The singer promises you two pieces of silver to run while he sings. You tuck up your clothes and take a great leap over a stool. You get a bigger laugh than he did. He pays you on the spot. By the fire the watchwoman puts her ring down and walks out.
+      -> effects: flags: [ho_an_swan_behind], people: [id: an_swan, bond: -3], silver: 2, next: work
+  * Bring the watchwoman into the middle of the hall   (mark: 1, th: people)
+    then: You ask the watchwoman if she wants to be heard. She nods. You walk beside her to the middle of the floor. She leaves the ring with the elders. The singer steps aside. From the back of the hall somebody calls for the part about her skirts. She turns towards the voice. "I can tell you exactly how high I had to lift them."
+      -> effects: flags: [ho_an_swan_ahead], people: [id: an_swan, bond: 5], xp: 5, next: work
+  * Ask Svanlaug what she saw from the air   (mark: 0)
+    then: "I saw her blow the horn on the headland. I saw her run up the hill and blow it again. By the time the boats reached the beach, our people were there with spears. The raiders turned back."
+      The woman hands over the ring. You ask why nobody heard the first call. Svanlaug looks towards the door. "Come outside with me."
+      -> effects: flags: [ho_an_swan_even], people: [id: an_swan, bond: 2], next: work
+
+[step work] pic: p2_1, day: True
+Outside the hall Svanlaug lays a knotted rush on the step. "I turned the wind out to sea to help my flock. It carried the sound of the horn away from the houses. I watched her run uphill until she could blow it above the wind."
+You ask if she'll say that in the hall.
+"Yes. I should have said it three days ago."
+Through the door you hear the singer starting another verse.
+(alt)
+  1:
+    flag: ho_an_swan_ahead
+    text: The watchwoman points up the hill beyond the houses. "I climbed that in a wet skirt with a horn in one hand. Ask the people up there who woke them."
+      A farmer stands. "I heard you at the top. Why didn't you blow from the headland?"
+      "I did."
+      Svanlaug steps forward. "I turned the wind out to sea that morning to help my flock. I carried her warning away."
+      The singer lays the horn down. Nobody laughs.
+    choices:
+      1:
+        t: Ask the farmer what happened after the call
+        k: talk
+        win:
+          text: He tells how the watchwoman sent him to fetch the people with spears while she ran from door to door. Others stand to say which houses she reached. Svanlaug asks the farmer to sound the horn by the door. She turns the wind. Outside, dogs bark at the call. Inside you hear only the fire.
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 6], xp: 5
+          next: strong
+        mark: 1
+        th: word
+      2:
+        t: Give them a joke about Svanlaug instead
+        k: talk
+        win:
+          text: You spread your arms and waddle across the floor, calling out orders to an imaginary wind. The laughter turns away from the watchwoman. For a moment she looks relieved. Then you hear somebody say that a bird who can be made to look such a fool is hardly worth listening to. Svanlaug folds her wings.
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: -2]
+          next: even
+        mark: -1
+        th: people
+        bad: 1
+      3:
+        t: Pass the horn down the benches
+        k: do
+        win:
+          text: You let people feel how heavy the horn is and try it for themselves. It takes both hands and a good deal of breath. At the door Svanlaug turns the wind and the man blowing the horn goes quite red. "I heard that in my own head," he says. "Did any of you hear it?"
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 1]
+          next: strong
+        mark: 0
+    pic: p2_1
+    day: True
+  2:
+    flag: ho_an_swan_behind
+    text: Outside you find the watchwoman scraping mud off her shoes. Svanlaug stands beside her. "I turned the wind to help my flock fly out to sea. Your horn sounded over the waves. I heard it all three times."
+      "And how many times did you tell them?" asks the woman.
+      "I told nobody. I was ashamed."
+      From inside comes the sound of feet stamping to the tune you helped make so popular.
+    choices:
+      1:
+        t: Ask them to wait until the song ends
+        k: talk
+        win:
+          text: You tell them the crowd will be easier to talk to once they've had their fun. Inside, the singer calls your name. You go in for one more bow. When you come out the woman is halfway up the path. Svanlaug flies after her. You can still hear the clapping.
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: -4]
+          next: weak
+        mark: -1
+        th: people
+        bad: 1
+      2:
+        t: Go in first and admit what you did
+        k: talk
+        win:
+          text: You hold up the two pieces of silver and tell everyone how little you knew when you took them. The stamping dies away. The watchwoman comes back in with Svanlaug. You listen while the swan tells them where the sound went and the woman explains why she ran up the hill to blow the horn again.
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 6], xp: 5
+          next: even
+        mark: 1
+        th: word
+      3:
+        t: Walk the watchwoman home in peace
+        k: do
+        win:
+          text: She would like to go home by the long way. You walk beside her. At the gate she tells you that the first men with spears came running when she sounded the horn from the hill. "I could hear them calling to each other," she says. "I thought I'd done well." She goes inside.
+          effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 1]
+          next: weak
+        mark: 0
+    pic: p2_1
+    day: True
+  * Let Svanlaug speak while you find a witness   (mark: 0)
+    then: You go looking for the first person to reach the beach with a spear. The farmer you find heard a horn high up the hill. He agrees to tell the others. By the time you get back Svanlaug has given her account. Half the hall is arguing about whether a bird can turn the wind.
+      -> effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 2], next: even
+  * Claim the discovery for yourself   (mark: -1, th: word, bad: 1)
+    then: You hurry in ahead of Svanlaug and announce that you have worked out why the horn went unheard. You tell them how she turned the wind, leaving out the part where she told you. The singer asks how you found out. A white head appears in the doorway. "I too would like to hear that," says Svanlaug.
+      -> effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: -3], next: weak
+  * Take the rush inside and show everyone   (mark: 1, th: word)
+    then: You carry the rush in with Svanlaug beside you. You ask the watchwoman to sound the horn from the doorway. Svanlaug loosens the knot. You see the woman's cheeks fill. Inside you hear nothing. Outside a flock of gulls rises screaming from the bay. Svanlaug ties the rush again and tells the hall what she did.
+      -> effects: drop: [ho_an_swan_ahead; ho_an_swan_behind; ho_an_swan_even], people: [id: an_swan, bond: 6], xp: 5, next: strong
+
+[step strong] pic: p2_1, day: True
+A farmer stands beside the watchwoman and tells the elders he heard the call from the hill. The people on the benches have seen the wind carry a horn call out of the hall. Now the singer has lowered his head. "I saw her running. I never thought to ask where."
+One of the elders holds out the silver ring. "Will you wear it again?"
+The woman keeps her hands behind her back. "How many people outside this hall have heard that song?"
+  * Go out with the singer to correct it   (mark: 2, th: word)
+    then: You take him to every place he sang the old verse. He begins the new one with the three calls Svanlaug heard over the water. You tell them who ran uphill and why. By the last house the watchwoman is walking beside you, her ring back on her arm. She makes the singer climb the hill at her pace before she'll let him sing about it again.
+      -> effects: flags: [ho_good_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 10], xp: 10, log: You and the singer took the true story through the village. The watchwoman put her ring back on.
+  * Urge her to take the ring quietly   (mark: -1, th: people, bad: 1)
+    then: You tell her how glad everyone would be to put the matter behind them before supper. She takes the ring. Later you hear a pair of travellers singing the old tune on their way down to the boats. The watchwoman pulls her sleeve down over the silver before she goes out to take her place on the headland.
+      -> effects: flags: [ho_okay_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: -2], log: The watchwoman kept her place but the old song travelled on with the sailors.
+  * Ask whether she wants the post back   (mark: 0)
+    then: She asks for a month away from the headland. The elders agree to keep her place. The singer offers to help. She hands him the horn. "You'll do the early watch tomorrow. I shall be at home in bed. If I can't hear you from there, I'll be up to show you how."
+      -> effects: flags: [ho_okay_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 2], log: The watchwoman took a month's rest and the singer agreed to stand the first watch.
+
+[step even] pic: p2_1, day: True
+Svanlaug steps up beside the watchwoman. "I turned the wind to help my flock. I heard her horn out over the waves. I give you my word."
+Some believe her. Others want to know why the woman left her post.
+"She could have stayed there blowing till her cheeks burst," says a farmer. "I heard her from the hill. That was what got me down to the shore."
+The elders set the ring beside the horn. They want to hear what you think.
+  * Claim you saw her flee before the raid   (mark: -2, th: word, bad: 1)
+    then: You say you saw her run before the first boat even came in sight. The singer works your words straight into the next verse. People stamp their feet. An elder slips the ring onto the arm of a new guard. The watchwoman holds out the horn to her replacement. "The mouthpiece comes loose," she says. "I'll show you how to fix it."
+      -> effects: flags: [ho_bad_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: -5], log: You invented a detail for the song. The watchwoman lost her place and someone else took her ring.
+  * Show the elders where the horn carried   (mark: 2, th: people)
+    then: The elders wait by the houses. Svanlaug turns the wind as she did that morning. The watchwoman sounds the horn three times on the shore and once at the top of the hill. The elders hear only the last call. One of them climbs up with the ring. He has to stop twice to catch his breath. "You ran all that way?" he asks. She holds out her arm.
+      -> effects: flags: [ho_good_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 10], xp: 10, log: You helped the watchwoman prove why she ran. The elders gave her back the ring.
+  * Suggest a second watch on the hill   (mark: 0)
+    then: The elders agree to try two posts. The woman takes the hill and a neighbour takes the shore. They split the pay. You go up with her to mark a place for a shelter. She looks down at the headland. "I could tell every boat in this bay by the way it came round that point," she says.
+      -> effects: flags: [ho_okay_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 1], log: You proposed a second watch. The woman kept half her pay and moved to the hill.
+
+[step weak] pic: p2_1, day: True
+By the time you stand before the elders the watchwoman has gone home. The singer is teaching his verse to a row of travellers. Svanlaug comes in alone and tells everyone how her wind carried the first three calls out to sea. She tells them why the woman had to run up the hill.
+An elder puts the silver ring away. "I wish we'd heard all this before we sent for somebody else."
+  * Try to stop the song leaving the hall   (mark: 0)
+    then: You ask the travellers to hear Svanlaug out before they sing another word. They agree. A man at the far end tells you he already taught it to a ship's crew this morning. Through the doorway you hear it rising and falling with the oars. The new guard arrives and puts on the ring.
+      -> effects: flags: [ho_bad_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 1], log: You tried to stop the song spreading but it left with a ship and the watchwoman lost her post.
+  * Take silver to deliver the horn at once   (mark: -1, th: people, bad: 1)
+    then: You take two pieces of silver to bring the horn to the new guard before the elders can change their minds. At the bend you pass the watchwoman carrying her stool down from the headland. She has worn a smooth place in the seat. At her gate she turns it upside down and sets a bucket on it.
+      -> effects: flags: [ho_bad_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: -3], silver: 2, log: You accepted silver to take the horn to the new guard. The watchwoman lost her post and her pay.
+  * Ask for a hearing at the next gathering   (mark: 2, th: word)
+    then: You give your own account, including the part about the silver. Svanlaug promises to show what the wind can do. The elders agree to hear the woman again. Until then the new guard will take the shore and she will keep her pay. You walk up to tell her. She opens the door just wide enough to listen.
+      -> effects: flags: [ho_okay_an_swan; ho_an_swan_quest_done], qend: ho_an_swan_quest_done, people: [id: an_swan, bond: 8], xp: 10, log: You won the watchwoman another hearing and kept her pay safe until then.
+
+======================================================================
+SCENE an_swan_farm: The Right to Come and Go
+label: Hear Svanlaug's terms for living at the farm, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_swan, needs: flags: [ho_an_swan_quest_done], not_flags: [ho_an_swan_farm_done], after: an_swan_quest: 5
+People: id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+Bergny has laid a line of white stones from the pond to the house. Svanlaug walks up it, turns, and walks down again.
+"The path is satisfactory," she says. "I have one question before I ask to live here. If I go away for a season, will I find my place waiting when I come back?"
+Bergny looks at you. "You'd better answer. I offered to share the yard and she asked which half was mine."
+(alt)
+  1:
+    flag: ho_bad_an_swan
+    text: A few days later you hear a horn at your gate. Svanlaug stands beside the new guard. The watchwoman is there too, carrying a stool under her arm.
+      "I believed that song," the guard tells you. "Then I stood on the headland with the wind blowing out to sea. A man ten paces behind me couldn't hear a thing."
+      Svanlaug lays a knotted rush at your feet. "We have both had time to think about what we did. Will you help me clear her name and get her work back?"
+    choices:
+      1:
+        t: Gather witnesses for a second watch at dawn
+        k: do
+        win:
+          text: You bring the elders down before dawn. Svanlaug turns the wind. The new guard sounds the horn on the shore. Nobody on the hill turns round. The guard hands her the horn. She runs up the hill and blows again. Every door opens.
+            After hearing your part in the story the elders restore her pay and her place. The other guard takes the evening watch. They carry the stool down between them.
+          effects:
+            flags: [ho_an_swan_repaired; ho_okay_an_swan]
+            drop: [ho_bad_an_swan]
+            qend: ho_an_swan_quest_done
+            people: [id: an_swan, bond: 10]
+            xp: 10
+            log: You proved what happened on the headland and helped the watchwoman regain her post and pay.
+          next: welcome
+        mark: 2
+        th: people
+      2:
+        t: Tell your part before the whole gathering
+        k: talk
+        win:
+          text: You stand before the village and tell them what you did and what you wish you'd done. Svanlaug speaks next. Then the new guard hands the horn back and asks the elders to pay the watchwoman for the days she lost. They agree. The woman puts the ring back on. "Now I have something to say." You sit down to listen.
+          effects:
+            flags: [ho_an_swan_repaired; ho_okay_an_swan]
+            drop: [ho_bad_an_swan]
+            qend: ho_an_swan_quest_done
+            people: [id: an_swan, bond: 10]
+            xp: 10
+            log: You and Svanlaug cleared the watchwoman's name. The elders restored her post and paid her for the days she lost.
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Build a second signal where everyone can see
+        k: do
+        win:
+          text: You ask the watchwoman to choose a place for a pole on the hill. You raise it with the new guard. When the woman pulls a rope, a red cloth flies above the houses. Even the elders at the well can see it.
+            They hear how the old warning failed and ask her to take charge again at full pay. She hands you the spade. "Now make the hole deeper."
+          effects:
+            flags: [ho_an_swan_repaired; ho_okay_an_swan]
+            drop: [ho_bad_an_swan]
+            qend: ho_an_swan_quest_done
+            people: [id: an_swan, bond: 8]
+            xp: 5
+            log: You helped clear the watchwoman's name and she took charge of a new warning signal at full pay.
+          next: welcome
+        mark: 1
+        th: home
+    pic: p1_2
+    day: True
+  * Offer her a place for every season   (mark: 0)
+    then: You tell her she's welcome to come and go as she pleases. She chooses a patch of reeds and asks you for a black stone. You fetch one. Svanlaug rolls it between the first two white stones.
+      "When I'm away I'll put that at the far end. You'll know I've gone even if you sleep through the noise of me leaving."
+      -> effects: flags: [ho_an_swan_home; ho_an_swan_farm_done], log: Svanlaug made a home beside the pond and chose a way to tell you when she was away.
+  * Offer her the orchard and the pond   (mark: 0)
+    then: You show her a hollow in the grass under the oldest fruit tree. "This is yours for as long as you want it." She accepts, then marches straight back to the water.
+      "Have you changed your mind?"
+      "I should like to try coming home." She goes up the white path and settles into the hollow. "Yes. That was very pleasant."
+      -> effects: flags: [ho_an_swan_home; ho_an_swan_farm_done], log: Svanlaug came to live beside the pond and chose a place under a tree.
+  * Invite her to visit without moving in   (mark: 0)
+    then: You explain that you can offer a welcome whenever she comes, but you can't promise to keep a place for her. "Then I'll come as a guest," she says. "How often do you have guests?"
+      Bergny looks at the path. "Since we laid that, twice a day. They all want to know where it goes."
+      -> effects: flags: [ho_an_swan_visits; ho_an_swan_farm_done], log: Svanlaug will come to visit and keep her home elsewhere.
+
+[step welcome] pic: p1_2, day: True
+After the watchwoman returns to work, Svanlaug visits your farm every morning. Today she arrives with a long rush in her bill. Bergny looks up from her mending. "Is there a wind in that?"
+"No. It's a very good rush. I'd like to bring quite a few more." She lays it down by the pond.
+You ask what she's building. "A place to sleep. If you would have me here, I'd like to stay."
+  * Offer her the little island in the pond   (mark: 0)
+    then: You walk round the pond together. At the far end there is a little island, just big enough for a swan. You offer to carry the rushes out to it. Svanlaug gives you the first one. "You may swim if you like," she says. "At this end the water comes halfway up your shins."
+      -> effects: flags: [ho_an_swan_home; ho_an_swan_farm_done], log: Svanlaug chose the little island in your pond for her new home.
+  * Invite her to live near the cookhouse door   (mark: 0)
+    then: You offer her the sheltered corner where the sun warms the wall. "It's close to the cookhouse," you warn her. "You'll hear everything."
+      "I know." Svanlaug lays down her rush. "I have been coming here every morning for nine days. I am waiting to hear how your aunt's story ends."
+      From inside Bergny calls, "So am I. I haven't made up my mind yet."
+      -> effects: flags: [ho_an_swan_home; ho_an_swan_farm_done], log: Svanlaug settled against the warm wall where she could hear Bergny tell stories.
+  * Say no and ask her to keep visiting   (mark: 0)
+    then: You tell her you'd like the mornings to go on as they are. She considers it. "Very well. I shall take this one home."
+      You offer to help her find more rushes. "Come along, then." She sets a brisk pace down the path. "If we hurry we can get back before your aunt starts on the next story."
+      -> effects: flags: [ho_an_swan_visits; ho_an_swan_farm_done], log: Svanlaug will live by the bay and go on visiting your farm.
+
+======================================================================
+SCENE an_swan_change: Two Feet on the Ground
+label: Accept Svanlaug's invitation to the shore, k: exp, at: harbour, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_swan, needs: flags: [ho_an_swan_trust_done], not_flags: [ho_an_swan_change_done], after: an_swan_trust: 3
+People: id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.
+
+[step a] pic: p4_3, day: True
+"Will you stay a moment?" Svanlaug asks. "I'd like you to meet the woman who goes about in my feathers."
+She walks across the wet sand. With her bill she frees a little gold clasp. The wings draw together into a cloak. Two hands slip out beneath it and lift it clear.
+A woman of about thirty stands before you in a grey woollen dress. Her eyes are grey and blue, each ringed with a fine line of gold. She folds the feather cloak over her arm.
+"There. Now we can look each other in the eye."
+  * Ask which name she uses on land   (mark: 0)
+    then: "Svanlaug," she says. "On land, on water and in the air. Try it."
+      You call her name. Half a dozen swans turn their heads out on the bay. She raises one hand to them. "They know my name too. Now they want to know why you need me."
+      -> effects: flags: [ho_an_swan_change_done], people: [id: an_swan, bond: 7], log: You met Svanlaug in human form and learnt that she keeps her name.
+  * Ask what you may tell other people   (mark: 1, th: word)
+    then: "Tell them I can change when I please. Tell them the cloak stays with me." She fastens it to her belt with the gold clasp. "And if they ask what I look like?"
+      You say they'll have to ask her to show them. She nods. "I was hoping you'd say that."
+      -> effects: flags: [ho_an_swan_change_done], people: [id: an_swan, bond: 9], xp: 5, log: You agreed to let Svanlaug decide who sees her in human form.
+  * Invite her to leave footprints beside yours   (mark: 1, th: people)
+    then: You point out a stretch of smooth wet sand. She gathers her skirts and walks beside you. At the end you both turn round. One set of tracks begins with the prints of two webbed feet.
+      Svanlaug studies the place where the tracks change. "How odd. I turn my left foot out either way."
+      -> effects: flags: [ho_an_swan_change_done], people: [id: an_swan, bond: 9], xp: 5, log: You walked with Svanlaug and saw where her tracks changed on the sand.
+
+=== END OF FILE hearth-scenes-54.txt

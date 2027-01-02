@@ -1,27 +1,27 @@
 WYRDSAGA: STORIES. The game code, file 8 of 12
-146:  const bh=birthHelp(x),lv=agBirth(x),bs=mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],bornOpen(nthAll(x))+`
-147: 
-148: ${bh?bh.text+'\n\n':''}${folkBirth(x)}
-149: 
-150: "A ${girl?'girl':'boy'}," says Oddveig. Your aunt has already started to cry.${oth}`,N3.map(k=>ch(`"Your name is ${k}"`,`You sprinkle a little water on the child's forehead and say the name aloud, as the custom is. "${k}," you say. The child sneezes.
-151: 
-152: "${k}," says ${n}, and tries it out. "${k}." {partner.He} strokes the tiny forehead with one finger. "Hello, ${k}. I have been looking forward to you."${sib?BIRTHEND[agBand(nthAll(x))]||BIRTHEND[2]:''}`,{child:{name:k,gender:girl?'girl':'boy'},by:id,flags:['ho_has_child'],people:[{id:'partner',bond:15},{id:'bergny',bond:10}],xp:40})),{fx:'fire',day:false});if(lv){const nm=bs.steps.a;bs.steps={a:{...nm,text:(bh?bh.text+'\n\n':'')+lv.t,choices:agAns(lv,{people:[{id:lv.elder||'partner',bond:6}]}).map(c=>({...c,win:{...c.win,next:'name'}}))},name:{...nm,text:`"A ${girl?'girl':'boy'}," says Oddveig. "And everything is where it should be." Somebody brings a small bowl of water. It's time to give the child a name.${oth}`}}}return bs}
-153:  return firstDays()}
-154: /* a woman may believe it, doubt it or refuse to see it */
-155: function pregSelf(x,cast,again){if(nthAll(x)>1){const s=signMore(x,cast);if(s)return s}const a=x.by,n=first(a),kn={knows:a,flags:['ho_exp'],xp:10};return again?mk('sign_again','Your Aunt Has Something to Say',cast,`Your aunt has not said anything for three days. That is a record. Now she puts a bowl of porridge in front of you, and sits down on the other side of the table with her arms crossed.
-156: 
-157: "You are sick in the mornings," says Bergny. "You have not bled for a long time. Yesterday you ate a raw onion as if it was an apple. And you cried because of a duck."
-158: 
-159: "It was a very small duck," you say.
-160: 
-161: "I have seen this in eleven women and forty cows," says your aunt. "Do you have anything that you want to tell me? Or do you want me to tell you?"`,[ch('Say it out loud for the first time',`"I think that I am going to have a child," you say. It sounds quite different out loud. Your aunt nods. Her chin is trembling. "I think so, too," she says. "I have made something. By chance. Two years ago." She takes hold of your shoulders. "Go and tell ${n}. And eat something first."`,{...kn,people:[{id:'bergny',bond:10}]}),ch('Say that you have only eaten too much',`"Too much?" says your aunt. "Too much onion," you say firmly. She looks at you for a long time. Then she gets up, and starts to let out the seams in your dress. "In case of more onion," says Bergny.`,{})]):mk('sign_self','It Must Be the Fish',cast,pfText('carry_sign',pfNo(x),{})+`
-162: 
-163: And that is not all. You have been sick three mornings in a row. The first day it was the smell of the herring. The second day it was the smell of the bread. Today it was the goat.
-164: 
-165: You are tired as well, all the way into your bones. Your breasts are sore, and it is a long time since you last bled.
-166: 
-167: It could be the fish. Everybody gets sick from fish now and then. Old Oddveig is sitting on her bench outside, and she has helped more children into the world than anybody can count. She is looking at you. She is looking at you in a very special way.`,[ch('Listen to your own body',`You sit down on the edge of the bed and are quite honest with yourself. It is not the fish. You put a hand on your belly. It feels the same as always. But you know it, just as you know that it is going to snow before the first flake falls. "Hello," you say, very quietly.`,kn,'exp',{stat:'WIS',dc:11},`You sit down on the edge of the bed and think hard. Sick, tired, sore. Then you understand it. "It is a cold," you say to the goat. The goat closes its eyes.`),ch('Ask Oddveig what she is staring at',`"Come here," says Oddveig. She looks at your tongue. She pulls down your eyelid. "What did you dream about last night?" "Eggs," you say. "Ha!" says Oddveig and hits the bench with her stick. "It will be here in the ${seasonOf(x.day+270)}. Do not lift anything heavy, and eat leeks." You have to sit down. She moves over a little to make room for you.`,{...kn,people:[{id:'oddveig',bond:8}]}),ch('Decide that it was the fish',`"It was the fish," you say to yourself. You say it to your aunt as well, and to Njal, who is so offended that he does not speak to you for the rest of the day. That evening you eat a whole jar of pickled turnips with honey. There is nothing strange about that. Lots of people do.`,{})])}
-168: 
+147:  const bh=birthHelp(x),lv=agBirth(x),bs=mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],bornOpen(nthAll(x))+`
+148: 
+149: ${bh?bh.text+'\n\n':''}${folkBirth(x)}
+150: 
+151: "A ${girl?'girl':'boy'}," says Oddveig. Your aunt has already started to cry.${oth}`,N3.map(k=>ch(`"Your name is ${k}"`,`You sprinkle a little water on the child's forehead and say the name aloud, as the custom is. "${k}," you say. The child sneezes.
+152: 
+153: "${k}," says ${n}, and tries it out. "${k}." {partner.He} strokes the tiny forehead with one finger. "Hello, ${k}. I have been looking forward to you."${sib?BIRTHEND[agBand(nthAll(x))]||BIRTHEND[2]:''}`,{child:{name:k,gender:girl?'girl':'boy'},by:id,flags:['ho_has_child'],people:[{id:'partner',bond:15},{id:'bergny',bond:10}],xp:40})),{fx:'fire',day:false});if(lv){const nm=bs.steps.a;bs.steps={a:{...nm,text:(bh?bh.text+'\n\n':'')+lv.t,choices:agAns(lv,{people:[{id:lv.elder||'partner',bond:6}]}).map(c=>({...c,win:{...c.win,next:'name'}}))},name:{...nm,text:`"A ${girl?'girl':'boy'}," says Oddveig. "And everything is where it should be." Somebody brings a small bowl of water. It's time to give the child a name.${oth}`}}}return bs}
+154:  return firstDays()}
+155: /* a woman may believe it, doubt it or refuse to see it */
+156: function pregSelf(x,cast,again){if(nthAll(x)>1){const s=signMore(x,cast);if(s)return s}const a=x.by,n=first(a),kn={knows:a,flags:['ho_exp'],xp:10};return again?mk('sign_again','Your Aunt Has Something to Say',cast,`Your aunt has not said anything for three days. That is a record. Now she puts a bowl of porridge in front of you, and sits down on the other side of the table with her arms crossed.
+157: 
+158: "You are sick in the mornings," says Bergny. "You have not bled for a long time. Yesterday you ate a raw onion as if it was an apple. And you cried because of a duck."
+159: 
+160: "It was a very small duck," you say.
+161: 
+162: "I have seen this in eleven women and forty cows," says your aunt. "Do you have anything that you want to tell me? Or do you want me to tell you?"`,[ch('Say it out loud for the first time',`"I think that I am going to have a child," you say. It sounds quite different out loud. Your aunt nods. Her chin is trembling. "I think so, too," she says. "I have made something. By chance. Two years ago." She takes hold of your shoulders. "Go and tell ${n}. And eat something first."`,{...kn,people:[{id:'bergny',bond:10}]}),ch('Say that you have only eaten too much',`"Too much?" says your aunt. "Too much onion," you say firmly. She looks at you for a long time. Then she gets up, and starts to let out the seams in your dress. "In case of more onion," says Bergny.`,{})]):mk('sign_self','It Must Be the Fish',cast,pfText('carry_sign',pfNo(x),{})+`
+163: 
+164: And that is not all. You have been sick three mornings in a row. The first day it was the smell of the herring. The second day it was the smell of the bread. Today it was the goat.
+165: 
+166: You are tired as well, all the way into your bones. Your breasts are sore, and it is a long time since you last bled.
+167: 
+168: It could be the fish. Everybody gets sick from fish now and then. Old Oddveig is sitting on her bench outside, and she has helped more children into the world than anybody can count. She is looking at you. She is looking at you in a very special way.`,[ch('Listen to your own body',`You sit down on the edge of the bed and are quite honest with yourself. It is not the fish. You put a hand on your belly. It feels the same as always. But you know it, just as you know that it is going to snow before the first flake falls. "Hello," you say, very quietly.`,kn,'exp',{stat:'WIS',dc:11},`You sit down on the edge of the bed and think hard. Sick, tired, sore. Then you understand it. "It is a cold," you say to the goat. The goat closes its eyes.`),ch('Ask Oddveig what she is staring at',`"Come here," says Oddveig. She looks at your tongue. She pulls down your eyelid. "What did you dream about last night?" "Eggs," you say. "Ha!" says Oddveig and hits the bench with her stick. "It will be here in the ${seasonOf(x.day+270)}. Do not lift anything heavy, and eat leeks." You have to sit down. She moves over a little to make room for you.`,{...kn,people:[{id:'oddveig',bond:8}]}),ch('Decide that it was the fish',`"It was the fish," you say to yourself. You say it to your aunt as well, and to Njal, who is so offended that he does not speak to you for the rest of the day. That evening you eat a whole jar of pickled turnips with honey. There is nothing strange about that. Lots of people do.`,{})])}
+169: 
 
 ##### time.js
 1: /* ---- the calendar, and "Let time pass" (Mawk): a long rest is ONE night. A year has 360 days, a season 90, and the moon is full every 30th day.

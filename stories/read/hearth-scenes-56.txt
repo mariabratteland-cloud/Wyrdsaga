@@ -1,0 +1,208 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 56 of 56
+
+======================================================================
+SCENE an_spider_change: The Last Stitch of Daylight
+label: Stay to see Vefrun finish her work, k: exp, at: hall, repeat: False, adult: False, where: [village], time: [evening], start: a, who: an_spider, needs: flags: [ho_an_spider_trust_done], not_flags: [ho_an_spider_change_done], after: an_spider_trust: 3
+People: id: an_spider, name: Vefrun, gender: woman, age: ancient, role: A large hairy spider by day, with thread that shines like silver. At night she is a woman of about thirty-five with two arms and long black braids.
+
+[step a] pic: p2_1, day: False
+It looks as if Vefrun is sewing up a tear in the evening sky. You can see the sunset through it, a narrow strip of red between two black clouds.
+"One more stitch," she says from the open shutters. "Would you hold the lamp?"
+She pulls her silver thread tight. The last red light goes out. Her eight feet draw together in pairs. Two shoes touch the floor. Two hands take the lamp from you.
+A woman of about thirty-five stands there in a dark woollen dress. Two long black braids hang over her shoulders.
+"Much better. Now I can have a bowl of my own."
+  * Ask what happens if she misses a stitch   (mark: 0)
+    then: Vefrun lifts the lamp to the shutters. "Then the sun comes up in the middle of the night and everybody gets up to feed the hens."
+      You look out at the clouds. She waits until you look back. "I'm mending a fishing net across the opening. The sky manages very well on its own."
+      -> effects: flags: [ho_an_spider_change_done], people: [id: an_spider, bond: 6], log: You saw Vefrun become a woman and learnt what she was really mending at sunset.
+  * Set a bowl for her at the table   (mark: 1, th: people)
+    then: You bring her some stew. She sits down and starts to eat. Halfway through the bowl she looks up at her empty corner. "So that's how high it is."
+      You ask what she expected. "I owe several people an apology. I have often wondered why they shout when I drop in to say good day."
+      -> effects: flags: [ho_an_spider_change_done], people: [id: an_spider, bond: 9], xp: 5, log: You shared supper with Vefrun after her change and she saw the hall from your place.
+  * Ask what she likes doing with two hands   (mark: 1, th: people)
+    then: She sets the lamp down, holds out her two hands and claps. The sound rings off the beams. At the far end of the hall a man stands up and bows.
+      "He finished singing a little while ago," she tells you. "I've been trying to do that for him since the second verse."
+      -> effects: flags: [ho_an_spider_change_done], people: [id: an_spider, bond: 8], xp: 5, log: You heard Vefrun applaud a singer for the first time that evening.
+
+======================================================================
+SCENE an_all_winter: The Trout in the Soup Pot
+label: Find out why the owl brought a trout, k: adv, at: home, repeat: False, adult: False, where: [village], season: [winter], time: [evening], start: a, who: bergny, needs: season: winter, flags: [ho_start_done; ho_an_raven_friend; ho_an_owl_friend; ho_an_fox_friend; ho_an_wolf_friend; ho_an_deer_friend; ho_an_brown_bear_friend; ho_an_white_bear_friend; ho_an_swan_friend; ho_an_spider_friend; ho_an_white_bear_change_done; ho_an_spider_change_done], not_flags: [ho_an_all_winter_done]
+People: id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.; id: an_raven, name: Skrafa, gender: woman, age: ancient, role: An adult raven who trades secrets.; id: an_owl, name: Kveldrun, gender: woman, age: ancient, role: An ancient eagle owl who hears more than you ask.; id: an_fox, name: Rask, gender: man, age: ancient, role: A grown red fox with golden eyes and one white ear tip. He can draw doors with his tail.; id: an_wolf, name: Grafeld, gender: man, age: ancient, role: An old wolf with a torn ear, a scar across his nose and a ring of silver in his neck fur.; id: an_deer, name: Duri, gender: man, age: ancient, role: A grown stag with a rune on his brow. He guards the forest and is kin to the stags that feed on Yggdrasil.; id: an_brown_bear, name: Bersi, gender: man, age: ancient, role: A great old brown bear with a scar over one eye. He complains about everything, especially kindness.; id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.; id: an_swan, name: Svanlaug, gender: woman, age: ancient, role: An adult swan who can take off her own feather cloak to become a woman of about thirty. Her grey-blue eyes have a fine rim of gold. The cloak stays with her.; id: an_spider, name: Vefrun, gender: woman, age: ancient, role: A large hairy spider by day, with thread that shines like silver. At night she is a woman of about thirty-five with two arms and long black braids.
+
+[step a] pic: p1_1, day: False
+A trout lands in Bergny's empty soup pot and flips straight back out. Kveldrun folds her wings on the open door.
+"Where did you get that?" you ask.
+"The people in the lower houses are still asleep," says the owl. "I caught it swimming past a bed."
+Behind her stands Snaebjorn, snow in his white hair. He holds up a sheet of ice he made before sunset. Through it you look up from the riverbed. Great slabs of ice have piled up across the mouth of the river, forcing the water back into the village.
+Skrafa lands on the door. "Whose voice will wake them?"
+  * Let Bergny call everyone to your farm   (mark: 2, th: people)
+    then: Bergny takes a deep breath. "Get up the hill to my house! If you can walk, take somebody who can't!"
+      Skrafa tries the words once, right down to the little whistle between your aunt's teeth. Down the hill a dozen Bergnys start shouting, one at each roof in turn.
+      The first man up the path has his old father on his back. The old man is still holding a wooden bowl of porridge.
+      -> effects: flags: [ho_an_all_winter_shelter], people: [id: bergny, bond: 2], next: b
+  * Claim the jarl will pay everyone who helps   (mark: -1, th: word, bad: 1)
+    then: You want every strong back in the village out there quickly. Skrafa flies from roof to roof in the lower village. "Get uphill! The jarl will pay everyone who helps!" she calls in your voice. Doors fly open all the way up the hill.
+      By the time the first families reach your yard, six men have come to ask how much the jarl is paying. You admit that you never asked him. One of them takes off his dry cloak and wraps it round a wet neighbour. "We'll talk about this later."
+      -> effects: flags: [ho_an_all_winter_promise], next: b
+  * Give Skrafa the sound of breaking ice   (mark: 1, th: home)
+    then: You take the sheet of ice from Snaebjorn and strike it against the doorpost. Skrafa flies low along the lane, making the noise of a river breaking up inside each house. You see faces at the doors.
+      Bergny goes out with a lamp and waves the people up to the farm. You hear a terrible crack almost under your feet. Skrafa is beside you now. Her beak is shut.
+      -> effects: flags: [ho_an_all_winter_crack], next: b
+
+[step b] pic: p6_3, day: False
+From the top of the lane you can see water pouring over the last doorstep. A woman counts the people coming up the hill, then starts over. "Where are the two who sleep above the dairy?"
+The wind is too loud to hear a shout. Grafeld shakes his neck. The silver in his fur swells and the sound of the gale disappears into it. You hear two fists beating on wood.
+Grafeld lets the roar out again. Rask dips his tail in a puddle. "I know the taste of every cheese in that loft. Give me a wall."
+  * Make a door through your best woven hanging   (mark: 2, th: people)
+    then: You fetch your best hanging and stretch it across the barn door. Rask draws a door up the middle of the red ship woven into the cloth. The cloth splits and there are two people on the other side, clinging to the loft beam.
+      You pull them through together as the water lifts the floorboards. You tear the cloth in two. You wrap one shivering neighbour in the sail and the other in the hull.
+      -> effects: flags: [ho_an_all_winter_cloth], people: [id: an_fox, bond: 2], next: c
+  * Ask for a cheese each before helping   (mark: -1, th: people, bad: 1)
+    then: Two faces appear in the door Rask draws on the barn wall. You say one cheese each would be fair payment for a way out. They pass you two good ones and scramble through.
+      Rask shuts the door with his tail. You offer him the larger cheese. For the first time since you met him, he turns his nose away. "I generally wait until people can afford to chase me."
+      -> effects: flags: [ho_an_all_winter_cheese], food: 2, next: c
+  * Use the barn wall and brace the opening   (mark: 1, th: people)
+    then: The fox draws three sides of a door on the barn wall. A loose board swings out of the dairy loft and nearly shuts it again. You put your shoulder under the board.
+      One neighbour crawls through. The other looks at Grafeld and freezes. The wolf steps out of sight behind you. "Tell me when I'm allowed to breathe again," he says. The second neighbour laughs and tumbles out beside the first.
+      -> effects: flags: [ho_an_all_winter_brace], people: [id: an_wolf, bond: 2], next: c
+
+[step c] pic: p6_3, day: False
+By midnight everyone from the flooded houses is safe at the farm. The river is still rising. Bergny draws a line in the snow. "There's an old ditch under the grass here. It runs to the split alder. If we can get the river into it, the water can run past the houses and out to sea."
+Out in the meadow, Duri lays his brow against the alder. The rune lights up. Roots lift a long strip of frozen turf. Svanlaug flies along the ditch, sweeping the snow aside with a turn of the wind. A heap of stones blocks the ditch beside the alder.
+  * Pull up your fence posts for levers   (mark: 2, th: home)
+    then: You tear down a stretch of your fence. The posts are long enough to reach under the biggest stones. Bersi snorts. "I suppose you expect me to do the heavy part."
+      The weight goes out of the stones and into his paws. You lift the stones clear, one after another. The river rushes down the ditch. Bersi tries to take a step. "Would you mind putting one of those posts under me?"
+      -> effects: flags: [ho_an_all_winter_fence], people: [id: an_brown_bear, bond: 2], next: d
+  * Cut across the neighbour's haystack to save time   (mark: -2, th: home, bad: 1)
+    then: The shortest way past the stones runs straight through a neighbour's winter hay. You tell the diggers to cut there. Bersi takes the weight of the frozen ground and the diggers tip it aside.
+      Water roars through the gap. The stack folds in half. Bersi lunges and catches the top in his paws. He can take the weight out of wet hay, but he can't take the water out of it. The bottom half washes away.
+      -> effects: flags: [ho_an_all_winter_hay], next: e
+  * Ask the alder to lift the stones   (mark: 1, th: home)
+    then: Duri repeats your request with a list of the alder's fine qualities. Its roots curl round the stones. "You might mention," growls Bersi, "that I'm taking the weight of every one of those."
+      The roots lift. The river pours through underneath. You and the diggers put stout posts under the stones until the roots can let go. Duri puts his ear to the bark. "It wants the bear to know that it noticed."
+      -> effects: flags: [ho_an_all_winter_roots], people: [id: an_deer, bond: 2], next: f
+
+[step d] pic: p6_3, day: False
+The water is falling, but now there's a black gap where your fence used to be. In the dark a man carrying a shovel walks straight off the path. You catch him by the belt.
+"I see we need the sun a little early," says Vefrun. The woman shakes snow from her long black braids. She stretches a silver thread across the gap and runs a bead of stored sunlight along it. For the first time you can see the whole bank. Three trails of paw prints lead up behind Bersi, who is still trying to pull his feet free.
+  * Light the whole way back for the diggers   (mark: 2, th: people)
+    then: Once Bersi is free, you walk backwards up the path, letting out Vefrun's shining thread. One by one the diggers come home along it. At dawn the last man stops outside your door. "I can't come in like this," he says, looking down at the black mud up to his knees.
+      Bergny steps out into the yard in her good shoes. She stamps in the mud twice. "Now come in and sit by me."
+      -> effects: flags: [ho_an_all_winter_lamps; ho_an_all_winter_done], xp: 10, log: You opened the old ditch and led the last diggers home by Vefrun's light.
+  * Find out who has been helping Bersi   (mark: 0)
+    then: In the first grey light you crouch beside the tracks. One trail belongs to Grafeld. The other two belong to the same fox, who ran back to the path for a second try.
+      "He told me to put my back into it," says Rask. "I was looking for the right place."
+      Bersi pulls himself free at last. He bends down to speak into one white-tipped ear. "You found it."
+      -> effects: flags: [ho_an_all_winter_tracks; ho_an_all_winter_done], xp: 10, log: You took down your fence to clear the ditch and found out who helped Bersi.
+  * Ask the neighbours to rebuild with you   (mark: 1, th: home)
+    then: You lever Bersi free. He carries the posts back for you. By the time the sky turns grey you have a fence again. There is even a little gate in it. You try the latch. It lifts by itself and the gate swings open towards the meadow.
+      "I made a few suggestions," Duri tells you. "You may wish to go through first."
+      You step aside. Behind him, in a very orderly line, stand seven deer.
+      -> effects: flags: [ho_an_all_winter_gate; ho_an_all_winter_done], xp: 10, log: The neighbours helped you put the fence back up after the flood.
+
+[step e] pic: p6_3, day: False
+The river drops below the doorsteps before dawn. Vefrun comes down from the farm with her black braids tucked into her belt. She sends beads of sunlight along a silver thread. In their light you can see where the current has caught the lost hay on the inside of a bend.
+"We can get it out," says the neighbour who owns it. "What I want to know is what my cows will eat while it's drying."
+Bersi puts down the half he saved. Water runs out between his toes.
+  * Offer half your hay and help salvage theirs   (mark: 2, th: people)
+    then: You open your barn and show your neighbour where to start. By sunrise the two of you have carried dry hay to the cows and spread the wet hay over every fence within reach.
+      Bersi is still standing in the ditch, watching for more. A single straw comes floating along. He lifts it out with one claw and hands it to you. "You missed a bit."
+      -> effects: flags: [ho_an_all_winter_shared; ho_an_all_winter_done], xp: 10, log: You replaced the lost winter feed from your own barn and helped recover the wet hay.
+  * Let the diggers take the blame   (mark: -1, th: word, bad: 1)
+    then: As the sun comes up, you keep quiet when your neighbour turns on the diggers. They look at you and wait. A little way off, Skrafa repeats your order to cut through the stack. She even gets the catch in your voice when you saw how high the water was.
+      Your neighbour hands a fork to the nearest digger. "Will you help me?" There is a second fork. When you reach for it, the neighbour passes it over your head.
+      -> effects: flags: [ho_an_all_winter_blame; ho_an_all_winter_done], xp: 10, log: The flood receded, but Skrafa exposed you when you let the diggers take the blame for the ruined hay.
+  * Bring the cows up to your own byre   (mark: 1, th: home)
+    then: You clear a place in the byre and spend the rest of the night carrying in fodder. The cows settle in as if they've always lived there. Your neighbour stays to help you pull the wet hay out of the ditch.
+      At first light you go back to check the animals. The goat has climbed into the manger and is keeping three large cows at bay with one small horn. You fetch another trough.
+      -> effects: flags: [ho_an_all_winter_byre; ho_an_all_winter_done], xp: 10, log: You gave the neighbour's cows shelter and feed while the wet hay dried.
+
+[step f] pic: p6_3, day: False
+Well before dawn, the river falls below the doors. Vefrun, her black braids white with frost, sends a bead of daylight down a silver thread to the foot of each post. The last light is swinging wildly.
+"That post has nothing under it," she says. "The water has carried the earth away."
+Duri presses his brow to the bark. The alder takes the strain again. "It can hold until sunrise," he tells you. "I should prefer to keep the promise I made about letting go."
+  * Build a stone footing under the post   (mark: 2, th: home)
+    then: You and the diggers work from the bank with long poles, rolling stones into the hole. Vefrun's light disappears under a flat stone just as the post settles on top.
+      Duri asks the alder to relax one root at a time. The stones hold. A great sigh goes through the branches and a whole night's snow slides down your neck.
+      "It has been wanting to do that for hours," says the stag.
+      -> effects: flags: [ho_an_all_winter_footing; ho_an_all_winter_done], xp: 10, log: You made the posts secure and freed the alder before sunrise.
+  * Pull the loose stones onto the bank   (mark: 0)
+    then: You fasten ropes round the stones while the alder holds them steady. Everyone takes a turn at pulling. By the time the sun comes up, the bank is a mess and the water has a clear run to the sea.
+      The roots slide back into the mud. One curls up again to give you the end of a rope you thought you'd lost.
+      -> effects: flags: [ho_an_all_winter_ropes; ho_an_all_winter_done], xp: 10, log: You cleared the loose stones away and the river ran freely through the ditch.
+  * Ask the boat crews to lend their oars   (mark: 1, th: people)
+    then: The crews lay their longest oars across the ditch and lash the sinking post to them. You pull the last knot tight. The alder lets go. You wait for the crack of wood, but all you hear is somebody calling the stroke.
+      In the first light, six very tired sailors sit on the bank pretending to row the whole meadow out to sea. You sit down in the last place and join in.
+      -> effects: flags: [ho_an_all_winter_oars; ho_an_all_winter_done], xp: 10, log: The boat crews lent their oars to hold the post up until the flood passed.
+
+======================================================================
+SCENE an_road_forest: The Toll Road
+label: There is a tree across the path that was not there yesterday, k: adv, at: forest, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p5_1, day: False
+There is a birch across the path. It wasn't there yesterday. When you bend down to look at it, two men step out from behind the spruces. One of them has an axe.
+"Good evening," he says. "This is a toll road."
+"Since when?" you ask.
+He looks at the birch. "Since we got that thing down. It took us all day, so it isn't going to be cheap."
+  * Lift the birch, and swing it round   (roll: stat: STR, dc: 12)
+    goes well: You get your shoulder under the top end and push. The whole tree turns, slowly and with great dignity, and sweeps both men into a ditch. "It took us all DAY," says a voice from down there. They pay you two pieces of silver to go away.
+      -> effects: xp: 15, silver: 2
+    goes wrong: You get the tree halfway up. It comes down again on your own foot. The two men wait politely until you have finished saying what you have to say, and then they take your toll.
+      -> effects: hp: -2, silver: -2, xp: 5
+  * Ask what the jarl gets of the toll   (roll: stat: CHA, dc: 12)
+    goes well: "The jarl?" says the man with the axe. You ask who keeps the tally for him, and what he said when he gave them leave. They look at each other for a long time. "We were only resting," says the other one. When you walk on, they are trying to put the birch back up.
+      -> effects: xp: 15
+    goes wrong: "Half," says the man at once. You hadn't thought that he would have an answer. He holds out his hand. "And the other half is for the tree."
+      -> effects: silver: -3, xp: 5
+  * Pay two silver, and climb over
+    then: They help you across, and one of them holds your cloak so that it won't get caught. "Mind the branch," he says. As robberies go, it is very well done.
+      -> effects: silver: -2
+
+======================================================================
+SCENE an_road_harbour: The Wrong Boat
+label: Somebody is loading a boat without a proper light, k: adv, at: harbour, repeat: True, adult: False, where: [village], time: [evening], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p4_3, day: False
+Somebody is loading a boat by the light of a very small lamp. You know the sacks. They belong to your neighbours.
+A man with a spear comes towards you along the pier. "You haven't seen anything," he says.
+"Yes, I have," you say. You hadn't planned to say it aloud. Behind him a second man puts down a sack, and picks up an axe.
+  * Cut the rope, and let the boat drift   (roll: stat: DEX, dc: 12)
+    goes well: You are past the spear before he has turned it round. One cut, one good push with your foot, and the boat slides out without anybody in it. The two men look at you. Then they look at the boat, and jump in after it. The sacks are still on the pier. Your neighbours pay you with a ham and two pieces of silver.
+      -> effects: xp: 15, silver: 2, food: 1
+    goes wrong: The rope is thicker than it looked. You are still sawing when the shaft of the spear finds your ribs, and you sit down in cold water with a splash that wakes the harbour. The men get away with half the sacks. The other half they drop.
+      -> effects: hp: -3, xp: 5
+  * Wake the whole harbour   (roll: stat: CHA, dc: 11)
+    goes well: "FREE ALE!" you shout. It is the one thing that always works. Doors open all along the shore. Twenty people in their shirts come out onto the pier, and the two men suddenly find that they are holding somebody else's barley.
+      -> effects: xp: 15, renown: 1
+    goes wrong: You shout, and one single window opens. "Do you know how late it is?" says a voice, and shuts it again. When you turn round, the boat is already rowing, and your purse is lighter.
+      -> effects: silver: -2, xp: 5
+  * Step aside, and remember their faces
+    then: You step aside. You also count the oars, the patches on the sail and the teeth of the man with the spear. The law speaker is very pleased with you in the morning. Three days later the grain comes home in the same boat, rowed by two men who don't want to talk about it.
+      -> effects: xp: 10
+
+======================================================================
+SCENE an_road_pasture: Three Sheep Too Many
+label: Two strangers are driving sheep over the hill, k: adv, at: pasture, repeat: True, adult: False, where: [village], time: [morning; midday], start: a, needs: flags: [ho_start_done]
+People: 
+
+[step a] pic: p1_4, day: True
+Two strangers are driving three sheep over the hill. They are in a hurry. The sheep aren't. One of them stops when she sees you, and you know her by the notch in her ear.
+"Those are ours," you say.
+"Prove it," says the bigger man, and lifts his shield. The other one draws a long knife. The ewe looks from him to you, and goes on chewing.
+  * Run straight at the shield   (roll: stat: STR, dc: 12)
+    goes well: You run. He had expected talk. The shield hits him on his own nose, and he rolls a good way down the hill inside it, like a cheese. The man with the knife goes after him to see how it ends. He has dropped two pieces of silver.
+      -> effects: xp: 15, silver: 2
+    goes wrong: You run, and the shield is made of oak. You lie on your back for a while and look at a cloud. When you get up, the men are gone. So is one of the sheep, but she comes home by herself in the evening, very pleased with her day.
+      -> effects: hp: -3, xp: 5
+  * Call the sheep by name   (roll: stat: WIS, dc: 12)
+    goes well: "Come, Butter," you say. "Come, Cloud. Come, Trouble." All three of them walk over to you and stand behind your legs. The big man lets his shield sink. "She's really called Trouble?" he asks. You tell him to come closer and find out.
+      -> effects: xp: 15
+    goes wrong: You call them by the names of the wrong three sheep. They are deeply offended. By the time you have remembered, the men have driven them over the ridge, and you spend the whole day getting them back.
+      -> effects: hp: -1, xp: 5
+  * Offer them bread to leave the sheep
+    then: They haven't eaten since yesterday. It turns out that this is the whole story. They sit down in the heather with your bread, and the smaller one cries a little. "We'd never have known how to cook one," he says.
+      -> effects: food: -1, xp: 10
+
+=== END OF FILE hearth-scenes-56.txt

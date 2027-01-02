@@ -53,6 +53,7 @@ SIB={'small':[],'child':[],'teen':[]};VIL={}
 out={};cnt=0;used=set();seen=set();ids=set()
 for f in sorted(glob.glob('liv*_raw.json')):
     raw=open(f).read()
+    if '"pairs": [' in raw: continue          # part 13 is about the animals: animals_src.py
     for a,b in FIX:
         a,b=json.dumps(a,ensure_ascii=False)[1:-1],json.dumps(b,ensure_ascii=False)[1:-1]
         if a in raw: raw=raw.replace(a,b);used.add(a)

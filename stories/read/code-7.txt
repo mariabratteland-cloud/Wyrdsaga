@@ -24,7 +24,7 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 37: /* the father hears it */
 38: function tellHim(x,late){{const n=nthWith(x),t=n>1&&(!freeTo(x.by)||CR[x.by])&&agText('tell',x,n);if(t)return agScene(x,t,n)}const id=x.by,n=first(id),p={...person(id),id:'partner',real:id,name:n,img:pimg(id),fixed:1},offer=freeTo(id)?{rurik:'\n\nThen he goes down on one knee in the mud. "I am not asking because I must," he says. "I am asking because I have wanted to for a long time, and now I have finally got a reason to dare. Will you marry me?"',yusuf:'\n\nHe takes the ring off his little finger. It is thin and old, and it has come a long way. "It was my mother\'s," he says. "A child ought to have a home with two names on the door. Will you marry me?"',aslak:'\n\nHe has got hold of both your hands. "I have made four songs about how I was going to ask you this," he says, "and I cannot remember one single line. Will you marry me? That is the whole song."'}[id]||'':id==='toste'&&!W.spouse?'\n\n"I want to do this properly," he says and wipes his face with his sleeve. "With a wedding, and benches, and far too much ale. Give me a little time. I want to ask you in a way that you will remember."':'',e=late?{fx:'fire'}:{};
 39:  const L=freeTo(id)?wedWords(id):[],T=hisAnswer(id);x.told=W.day;x.know=x.know||W.day;if(id===W.spouse)flags.add('ho_expecting');
-40:  return mk('tell_'+id,'Something to Tell',[p,person('bergny')],(late?`You cannot hide the belly any more, and people have begun to talk. ${n} is standing in the doorway. He has run the whole way. "They are saying something down there," he says, "and I did not want to hear it from them. I would like to hear it from you."
+40:  return mk('tell_'+id,'Something to Tell',[p,person('bergny')],(isAni(id)?'':late?`You cannot hide the belly any more, and people have begun to talk. ${n} is standing in the doorway. He has run the whole way. "They are saying something down there," he says, "and I did not want to hear it from them. I would like to hear it from you."
 41: 
 42: "It is true," you say. "I did not know how to tell you."
 43: 
@@ -80,55 +80,56 @@ WYRDSAGA: STORIES. The game code, file 7 of 12
 93: "What are you singing?" you ask.
 94: 
 95: "Nothing," says Aslak. "It is only a small thing. It does not have any words yet." He looks at you, and then quickly at your belly, and then at the sky again. "I notice things," he says. "It is my trade. You have stopped eating fish. You put your hand there when you think that nobody is looking. I have not told anybody, and that is the longest I have ever kept quiet in my life. It hurts a little."`,[{t:'Tell him that he can give the song some words',k:'talk',go:()=>tellHim(x)},ch('Ask him to keep humming for a while',`"I can do that," says Aslak. He holds on to his own mouth with one hand, to show you. All day long you hear a small tune from one end of the village or the other. By the evening half of Alder Bay is humming it, and nobody knows why.`,{people:[{id,bond:4}]})]);
-96:    if(CR[id])return mk('dad_blind','He Does Not See It',[p],`You run behind the nearest bush for the third time this morning. When you come back, wiping your mouth, ${n} is standing there with a cup of water and a worried face.
-97: 
-98: "You should see somebody about that," he says. "It has been like this for days. Is it the fish? I had the fish as well, and I feel fine." He puts a hand on your forehead.
-99: 
-100: Behind him old Oddveig is walking past. She looks at you. She looks at him. She shakes her head all the way down to the well.`,[{t:'Tell him that it is not the fish',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It must have been the fish," you say. ${n} nods, and decides never to give you fish again. He tells everybody he meets. By the evening nobody in Alder Bay dares to eat herring, and Njal is furious.`,{people:[{id,bond:3}]})]);return mk('dad_blind','He Does Not See It',[p],`You run out behind the hall for the third time this morning. When you come back, wiping your mouth, Yusuf is standing there, quite white in the face.
-101: 
-102: "It is the fish," he whispers. "I have poisoned you. Nineteen years as a cook and an innkeeper, and I have poisoned you." He has already thrown out the whole barrel. "Or was it the cream? Tell me that it was not my cream!"
-103: 
-104: Behind his back the cook is looking at you. She has seven children. She looks at your belly, and she looks at Yusuf, and then she lifts her eyes to the ceiling.`,[{t:'Tell him that it is not the cream',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It was perhaps the fish," you say. Yusuf nods sadly and goes in to make you chicken soup. The cook leans towards you. "You will have to tell him," she says in a low voice. "He will not work it out before it asks him for silver."`,{people:[{id,bond:3}]})])}
-105:   if(x.know&&!x.told&&m>=5&&once('late'))return tellHim(x,1)
-106:  }else{
-107:   if(!x.know&&!x.told&&m===2&&once('m2'))return mk('sign_'+id,'It Is Only the Fish',[p,au,od],herSign(id)||(CR[id]?`${n} sits down on a stone in the middle of a sentence. She has turned quite green.
-108: 
-109: "It is nothing," she says. "It is the fish." She has not had any fish. She has had four pickled turnips, a raw onion and half of your bread.
-110: 
-111: She yawns so that her jaw cracks. "And I am so tired," says ${n}. "I fell asleep standing up yesterday. Somebody hung a coat on me."`:id==='vigdis'?`Vigdis is standing in the yard with a piece of cloth tied over her nose. The pots of dye are steaming in front of her, and she is leaning away from them as far as she can without falling over.
-112: 
-113: "Woad has always smelled like this," she says through the cloth. "I know that. I have worked with it for twenty years. Why does it suddenly smell like something that has died inside something else?"
-114: 
-115: She goes behind the shed. She comes back, pale, and wipes her mouth. "And I dyed a whole load of wool the wrong colour yesterday, because I fell asleep standing up," says Vigdis. "It must be something I ate."`:id==='ylva'?`Ylva is hanging over the side of the pier. When she straightens up again, she is green in the face.
-116: 
-117: "The fish," she says. "It was off." She has said the same thing three days in a row. Old Njal, who sold her the fish, looks deeply hurt.
-118: 
-119: She picks up her hammer and puts it down again. "And I am tired. I fell asleep inside a barrel yesterday. It is the weather." She sees the way you look at her. "What?" says Ylva sharply. "People are tired sometimes!"`:`Alva has put down her cups. All nine of them. She is leaning against the wall and breathing through her mouth.
-120: 
-121: "Has Yusuf changed the ale?" she asks. "It smells like a wet dog. Everything smells like a wet dog. You smell like a wet dog. I am sorry." She takes a bite of a raw onion, chews it, and looks surprised at how good it is.
-122: 
-123: "I am probably only tired," says Alva. But she is thinking about something. You can see it.`),[...askDenies(id),ch('Think about what you are seeing',`Sick in the morning. Tired. Strange food. You have seen this before, on the farm next door, and that time there were twins. You say nothing. It is hers to say. But you start to look at cradles, in secret, and you think that nobody notices. Your aunt notices.`,{knows:id,xp:10},'exp',{stat:'WIS',dc:11},`You think hard. Sick in the morning. Tired. Strange food. "I know what it is," you say. "You have worms." You get an onion in the head.`),ch('Bring her some water, and carry what she was carrying',`She drinks it all, and then she leans her head against your shoulder for a moment. "Do not tell anybody that I was tired," says ${n}.`,{people:[{id,bond:8}]},'do'),ch('Ask old Oddveig what is wrong with her',`Oddveig does not even look up from her fish. "Sick in the morning, and wants strange food?" she says. "And you have been warming her bed?" She cuts the head off a herring. "Then I know what is wrong with her. It is you." You need to sit down. "Say nothing," says Oddveig. "Let her tell you herself."`,{knows:id,people:[{id:'oddveig',bond:4}],xp:10})],{pic:id==='ylva'?'p4_3':id==='vigdis'?'p1_2':'p2_1'});
-124:   if(!x.told&&m>=(id==='ylva'?4:3))return sheTells(x)}
-125:  const fam=agFamily(x);if(fam)return fam;
-126:  /* everybody can see it now */
-127:  if(x.told&&m===5&&once('belly'))return agMid('belly',x,{pic:'p1_2'})||mk('belly','Everybody Can See It',[p,au,od,person('grelod')],(ownT(id,'belly',pfNo(x))?ownT(id,'belly',pfNo(x))+'\n\n':'')+(me?'The belly cannot be hidden any more.':`${n} cannot hide the belly any more.`)+` It takes one single walk to the well before the whole of Alder Bay knows about it.
-128: 
-129: ${sp?`"Finally!" shouts Grelod across the square. She puts the biggest cabbage she has into your arms, and pats it. "For practice," she says.`:`Two women stop talking when you walk past. "And no wedding," one of them says, just loud enough. In Alder Bay a child whose parents are not married can lose its right to inherit, and people like to have opinions about that.`}
-130: 
-131: Old Oddveig gets up from her bench. It takes some time. She holds a ring on a thread in front of the belly. It swings back and forth, and then it goes round in a circle. "Hm," she says. "It is either a boy or a girl."`,[ch(sp?'Thank Grelod for the cabbage':'Look them straight in the eye',sp?`You carry the cabbage home. It weighs as much as a child, and it is much better behaved. ${n} makes a small hat for it. Your aunt cooks it the next day, and both of you feel a little strange about it.`:`"Yes," you say. "There is going to be a child. It will have a mother and a father, and it will have both our names in front of witnesses. And it will have an aunt with a frying pan." It becomes very quiet by the well. "Congratulations," says one of the women at last. She even seems to mean it.`,{people:[{id,bond:6}],renown:1,xp:15}),ch('Ask Oddveig what one has to be careful about',`"Do not step over a rope," says Oddveig, "or the cord will get tangled. Do not look at a hare. And have somebody untie all the knots in the house when the time comes." She thinks about it. "The first two are only something people say," she adds. "But the knots are true. And eat leeks."`,{people:[{id:'oddveig',bond:6}],xp:15})],{pic:'p1_2'});
-132:  if(x.told&&m===6&&once('kick'))return agMid('kick',x,{fx:'fire',day:false})||mk('kick','Somebody Is Dancing',[p,au],ownT(id,'kick',pfNo(x))||(me?`You are sitting by the fire with ${n} beside you, when you jump. "Give me your hand," you say. "Quick!"
-133: 
-134: You lay his hand on your belly, and hold it there. Nothing happens. "I cannot feel anything," he whispers. "Wait," you say.
-135: 
-136: And then there comes a kick, so hard that his hand is lifted up. ${n} looks at his hand. He looks at you. He looks as if he had been hit on the head with a plank.`:`You are sitting by the fire with ${n}, when {partner.he} jumps. "Give me your hand," {partner.he} says. "Quick!"
-137: 
-138: {partner.He} lays your hand on {partner.his} belly and holds it there. You feel nothing. "Wait," {partner.he} whispers.
-139: 
-140: And then there comes a kick, so hard that your hand is lifted up. You look at your hand. Somebody lives in there. You have known it for months, but it is only now that you understand it.`),[ch('Sing something for the child',`You sing the one about the goat on the roof. There is one kick for every beat. "It has a better sense of rhythm than you," says your aunt from her corner. ${n} laughs so much that the child gets hiccups.`,{people:[{id,bond:8}],xp:10}),ch('Tell the child about everybody who is waiting for it',`You tell it about the aunt with the frying pan, about the eight chairs, about the goat, and about the old man who once met a fish with eyes like two moons. When you have finished, it is quiet in there. "It has fallen asleep," whispers ${n}. "I think it felt safe."`,{people:[{id,bond:9}],xp:10})],{fx:'fire',day:false});
-141:  const tc=tosteCradle(x,p,au);if(tc)return tc;
-142:  const fo=folkPreg(x,p,au,m);if(fo)return fo;
-143:  if(m<9||!x.told)continue;
-144:  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
-145:  const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
+96:    if(isAni(id))return aniDad(x,p);
+97:    if(CR[id])return mk('dad_blind','He Does Not See It',[p],`You run behind the nearest bush for the third time this morning. When you come back, wiping your mouth, ${n} is standing there with a cup of water and a worried face.
+98: 
+99: "You should see somebody about that," he says. "It has been like this for days. Is it the fish? I had the fish as well, and I feel fine." He puts a hand on your forehead.
+100: 
+101: Behind him old Oddveig is walking past. She looks at you. She looks at him. She shakes her head all the way down to the well.`,[{t:'Tell him that it is not the fish',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It must have been the fish," you say. ${n} nods, and decides never to give you fish again. He tells everybody he meets. By the evening nobody in Alder Bay dares to eat herring, and Njal is furious.`,{people:[{id,bond:3}]})]);return mk('dad_blind','He Does Not See It',[p],`You run out behind the hall for the third time this morning. When you come back, wiping your mouth, Yusuf is standing there, quite white in the face.
+102: 
+103: "It is the fish," he whispers. "I have poisoned you. Nineteen years as a cook and an innkeeper, and I have poisoned you." He has already thrown out the whole barrel. "Or was it the cream? Tell me that it was not my cream!"
+104: 
+105: Behind his back the cook is looking at you. She has seven children. She looks at your belly, and she looks at Yusuf, and then she lifts her eyes to the ceiling.`,[{t:'Tell him that it is not the cream',k:'talk',go:()=>tellHim(x)},ch('Let him believe that it was the fish, for now',`"It was perhaps the fish," you say. Yusuf nods sadly and goes in to make you chicken soup. The cook leans towards you. "You will have to tell him," she says in a low voice. "He will not work it out before it asks him for silver."`,{people:[{id,bond:3}]})])}
+106:   if(x.know&&!x.told&&m>=5&&once('late'))return tellHim(x,1)
+107:  }else{
+108:   if(!x.know&&!x.told&&m===2&&once('m2'))return mk('sign_'+id,'It Is Only the Fish',[p,au,od],herSign(id)||(CR[id]?`${n} sits down on a stone in the middle of a sentence. She has turned quite green.
+109: 
+110: "It is nothing," she says. "It is the fish." She has not had any fish. She has had four pickled turnips, a raw onion and half of your bread.
+111: 
+112: She yawns so that her jaw cracks. "And I am so tired," says ${n}. "I fell asleep standing up yesterday. Somebody hung a coat on me."`:id==='vigdis'?`Vigdis is standing in the yard with a piece of cloth tied over her nose. The pots of dye are steaming in front of her, and she is leaning away from them as far as she can without falling over.
+113: 
+114: "Woad has always smelled like this," she says through the cloth. "I know that. I have worked with it for twenty years. Why does it suddenly smell like something that has died inside something else?"
+115: 
+116: She goes behind the shed. She comes back, pale, and wipes her mouth. "And I dyed a whole load of wool the wrong colour yesterday, because I fell asleep standing up," says Vigdis. "It must be something I ate."`:id==='ylva'?`Ylva is hanging over the side of the pier. When she straightens up again, she is green in the face.
+117: 
+118: "The fish," she says. "It was off." She has said the same thing three days in a row. Old Njal, who sold her the fish, looks deeply hurt.
+119: 
+120: She picks up her hammer and puts it down again. "And I am tired. I fell asleep inside a barrel yesterday. It is the weather." She sees the way you look at her. "What?" says Ylva sharply. "People are tired sometimes!"`:`Alva has put down her cups. All nine of them. She is leaning against the wall and breathing through her mouth.
+121: 
+122: "Has Yusuf changed the ale?" she asks. "It smells like a wet dog. Everything smells like a wet dog. You smell like a wet dog. I am sorry." She takes a bite of a raw onion, chews it, and looks surprised at how good it is.
+123: 
+124: "I am probably only tired," says Alva. But she is thinking about something. You can see it.`),[...askDenies(id),ch('Think about what you are seeing',`Sick in the morning. Tired. Strange food. You have seen this before, on the farm next door, and that time there were twins. You say nothing. It is hers to say. But you start to look at cradles, in secret, and you think that nobody notices. Your aunt notices.`,{knows:id,xp:10},'exp',{stat:'WIS',dc:11},`You think hard. Sick in the morning. Tired. Strange food. "I know what it is," you say. "You have worms." You get an onion in the head.`),ch('Bring her some water, and carry what she was carrying',`She drinks it all, and then she leans her head against your shoulder for a moment. "Do not tell anybody that I was tired," says ${n}.`,{people:[{id,bond:8}]},'do'),ch('Ask old Oddveig what is wrong with her',`Oddveig does not even look up from her fish. "Sick in the morning, and wants strange food?" she says. "And you have been warming her bed?" She cuts the head off a herring. "Then I know what is wrong with her. It is you." You need to sit down. "Say nothing," says Oddveig. "Let her tell you herself."`,{knows:id,people:[{id:'oddveig',bond:4}],xp:10})],{pic:id==='ylva'?'p4_3':id==='vigdis'?'p1_2':'p2_1'});
+125:   if(!x.told&&m>=(id==='ylva'?4:3))return sheTells(x)}
+126:  const fam=agFamily(x);if(fam)return fam;
+127:  /* everybody can see it now */
+128:  if(x.told&&m===5&&once('belly'))return agMid('belly',x,{pic:'p1_2'})||mk('belly','Everybody Can See It',[p,au,od,person('grelod')],(ownT(id,'belly',pfNo(x))?ownT(id,'belly',pfNo(x))+'\n\n':'')+(me?'The belly cannot be hidden any more.':`${n} cannot hide the belly any more.`)+` It takes one single walk to the well before the whole of Alder Bay knows about it.
+129: 
+130: ${sp?`"Finally!" shouts Grelod across the square. She puts the biggest cabbage she has into your arms, and pats it. "For practice," she says.`:`Two women stop talking when you walk past. "And no wedding," one of them says, just loud enough. In Alder Bay a child whose parents are not married can lose its right to inherit, and people like to have opinions about that.`}
+131: 
+132: Old Oddveig gets up from her bench. It takes some time. She holds a ring on a thread in front of the belly. It swings back and forth, and then it goes round in a circle. "Hm," she says. "It is either a boy or a girl."`,[ch(sp?'Thank Grelod for the cabbage':'Look them straight in the eye',sp?`You carry the cabbage home. It weighs as much as a child, and it is much better behaved. ${n} makes a small hat for it. Your aunt cooks it the next day, and both of you feel a little strange about it.`:`"Yes," you say. "There is going to be a child. It will have a mother and a father, and it will have both our names in front of witnesses. And it will have an aunt with a frying pan." It becomes very quiet by the well. "Congratulations," says one of the women at last. She even seems to mean it.`,{people:[{id,bond:6}],renown:1,xp:15}),ch('Ask Oddveig what one has to be careful about',`"Do not step over a rope," says Oddveig, "or the cord will get tangled. Do not look at a hare. And have somebody untie all the knots in the house when the time comes." She thinks about it. "The first two are only something people say," she adds. "But the knots are true. And eat leeks."`,{people:[{id:'oddveig',bond:6}],xp:15})],{pic:'p1_2'});
+133:  if(x.told&&m===6&&once('kick'))return agMid('kick',x,{fx:'fire',day:false})||mk('kick','Somebody Is Dancing',[p,au],ownT(id,'kick',pfNo(x))||(me?`You are sitting by the fire with ${n} beside you, when you jump. "Give me your hand," you say. "Quick!"
+134: 
+135: You lay his hand on your belly, and hold it there. Nothing happens. "I cannot feel anything," he whispers. "Wait," you say.
+136: 
+137: And then there comes a kick, so hard that his hand is lifted up. ${n} looks at his hand. He looks at you. He looks as if he had been hit on the head with a plank.`:`You are sitting by the fire with ${n}, when {partner.he} jumps. "Give me your hand," {partner.he} says. "Quick!"
+138: 
+139: {partner.He} lays your hand on {partner.his} belly and holds it there. You feel nothing. "Wait," {partner.he} whispers.
+140: 
+141: And then there comes a kick, so hard that your hand is lifted up. You look at your hand. Somebody lives in there. You have known it for months, but it is only now that you understand it.`),[ch('Sing something for the child',`You sing the one about the goat on the roof. There is one kick for every beat. "It has a better sense of rhythm than you," says your aunt from her corner. ${n} laughs so much that the child gets hiccups.`,{people:[{id,bond:8}],xp:10}),ch('Tell the child about everybody who is waiting for it',`You tell it about the aunt with the frying pan, about the eight chairs, about the goat, and about the old man who once met a fish with eyes like two moons. When you have finished, it is quiet in there. "It has fallen asleep," whispers ${n}. "I think it felt safe."`,{people:[{id,bond:9}],xp:10})],{fx:'fire',day:false});
+142:  const tc=tosteCradle(x,p,au);if(tc)return tc;
+143:  const fo=folkPreg(x,p,au,m);if(fo)return fo;
+144:  if(m<9||!x.told)continue;
+145:  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
+146:  const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
 
 === END OF FILE code-7.txt

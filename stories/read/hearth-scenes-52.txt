@@ -1,0 +1,290 @@
+WYRDSAGA: STORIES. A Hearth of Your Own, the scenes, file 52 of 56
+
+======================================================================
+SCENE an_brown_bear_quest: A Roof in a Hurry
+label: Find out why the bathhouse is growing taller, k: adv, at: well, repeat: False, adult: False, where: [village], time: [morning; midday], start: start, who: an_brown_bear, needs: flags: [ho_an_brown_bear_trust_done], not_flags: [ho_an_brown_bear_quest_done], after: an_brown_bear_trust: 4
+People: id: an_brown_bear, name: Bersi, gender: man, age: ancient, role: A great old brown bear with a scar over one eye. He complains about everything, especially kindness.
+
+[step start] pic: p1_2, day: True
+The roof of the bathhouse lifts a hand's width off the walls. You see daylight all the way through. Then it comes down with a bang.
+Bersi lies beside the well with his four legs spread wide. "They wanted to change a rotten post. I took the weight of the roof. Did anybody think to tell me about the wind?"
+The old post lies on the ground. Two young builders are trying to stand up the new one. A third is selling places on the bench to watch.
+  * Bring a rope to hold the roof down   (mark: 1, th: home)
+    then: You tie one end to a corner of the roof and pass the other to the people on the bench. At the next gust the whole row rises to its feet. They pull together and the roof comes down squarely on the walls. Bersi gives an enormous sigh. Dust blows out of the cracks between the stones.
+      -> effects: flags: [ho_an_brown_bear_ahead], people: [id: an_brown_bear, bond: 6], xp: 5, next: work
+  * Earn a share by drawing a bigger crowd   (mark: -1, th: people, bad: 1)
+    then: You call out that a bear is going to lift a whole house. People come running. The young builder pays you two pieces of silver. A gust tears a corner loose and the roof swings sideways. Bersi digs his claws into the path. "If you can spare a moment, I'd like a drink of water."
+      -> effects: flags: [ho_an_brown_bear_behind], people: [id: an_brown_bear, bond: -3], silver: 2, next: work
+  * Get the two builders out into the open   (mark: 0)
+    then: You wave them away from the swaying post. They leave it propped against the wall and join you by the well. "Nobody else inside?" you ask. One of them counts heads. The other reaches in through the doorway and pulls out a small wooden duck. "Now we're all out."
+      -> effects: flags: [ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 2], next: work
+
+[step work] pic: p1_2, day: True
+A gust lifts the roof again. It settles a little to one side. The builders show you the round hole in the beam where the new post has to fit. It's now a full arm's length from the top of the post.
+Bersi lifts his chin out of the dust. "Anybody got a bright idea? I'd offer one myself but I'm busy holding up half the village's dirt."
+(alt)
+  1:
+    flag: ho_an_brown_bear_ahead
+    text: The people on the rope hold the roof steady. One of the young builders wants to cut a little off the new post to slip it in more easily. The other wants to raise the roof again. They turn to Bersi.
+      "By all means have a good long talk about it," he growls. "I'm beginning to enjoy the taste of grit."
+    choices:
+      1:
+        t: Take the rope and let both builders work
+        k: do
+        win:
+          text: You take a place in the line. The builders call for a little slack. As the roof rises, they swing the post upright with their poles. You pull down together. The beam lands squarely on the post. Bersi spits out a pebble. "There. You can have that bit of the roof back too."
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 6], xp: 5
+          next: strong
+        mark: 1
+        th: people
+      2:
+        t: Save time by cutting the post shorter
+        k: do
+        win:
+          text: You take off a thumb's width. The builders slide the post under the beam and stand back. It fits beautifully until the people on the rope ease their grip. The beam sags in the middle. The youngest builder picks up the piece you cut off and holds it out to you.
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: -2]
+          next: even
+        mark: -1
+        th: home
+        bad: 1
+      3:
+        t: Let Bersi give the orders
+        k: talk
+        win:
+          text: Bersi makes everybody line up where he can see them. "When I sneeze, you push. When I stop, pull." You ask why he doesn't just say when. His nose wrinkles. The sneeze blows the hat off the nearest builder. The builders get the post into place with a moment to spare.
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 1]
+          next: strong
+        mark: 0
+    pic: p1_2
+    day: True
+  2:
+    flag: ho_an_brown_bear_behind
+    text: The crowd rushes after the swinging roof for a better look. One end of the main beam catches on a corner of the wall. You hear wood starting to split.
+      "I once held up a cliff for three days," Bersi says. "The cliff had the good sense to keep still."
+      A builder offers you a length of chain. "We could pull that end free if we had enough hands."
+    choices:
+      1:
+        t: Turn the people who paid into helpers
+        k: talk
+        win:
+          text: You get the loudest man in the crowd to call the pull. Everyone else takes the chain. One heave frees the beam. Another brings it over the new post. The builders get the post upright, but the wood round the hole has split. Bersi looks at the crowd. "Now do something useful with that bench."
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 6], xp: 5
+          next: even
+        mark: 1
+        th: people
+      2:
+        t: Hide the split before the master builder comes
+        k: do
+        win:
+          text: You slap a handful of wet clay over the crack so the young builders can keep their pay. One of them thanks you. Then the beam twists. The clay falls in a lump at the feet of the master builder. Bersi shuts his eyes as a second crack runs through the wood.
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: -4]
+          next: weak
+        mark: -1
+        th: word
+        bad: 1
+      3:
+        t: Clear the yard and give Bersi space
+        k: do
+        win:
+          text: You send everyone behind the wall by the well. Bersi gets a paw under him and shifts sideways. The beam comes free with a sharp crack. The bear settles back on his belly. "I hope that was the house," he says. He tries each leg in turn. "Good. It was."
+          effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 1]
+          next: weak
+        mark: 0
+    pic: p1_2
+    day: True
+  * Push the roof back with a long pole   (mark: 1, th: home)
+    then: You put the end of a pole against the beam and lean hard. One of the builders joins you. The roof slides back. The other builder uses a second pole to push the post upright from outside. The beam settles neatly onto the post. Bersi rolls one shoulder to see how it feels.
+      -> effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 5], xp: 5, next: strong
+  * Tell Bersi to shake it into place   (mark: -1, th: home, bad: 1)
+    then: The bear looks doubtful. You tell him it will save everyone a lot of lifting. He gives the roof a little of its weight back, then takes it away again. The roof jumps and the post slips flat. A long crack runs down the middle of the beam.
+      -> effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: -2], next: weak
+  * Ask the builders to move the post instead   (mark: 0)
+    then: They put a loop of rope round the post and you haul it across the floor. The top slips into the hole. The foot stands on bare earth beside the stone meant to hold it. Bersi peers in through the doorway. "Mind telling me what happens when that gets wet?"
+      -> effects: drop: [ho_an_brown_bear_ahead; ho_an_brown_bear_behind; ho_an_brown_bear_even], people: [id: an_brown_bear, bond: 1], next: even
+
+[step strong] pic: p1_2, day: True
+The new post stands straight on its stone. You hear a great rumble from Bersi. "That's my stomach. Now would somebody please fasten the roof before I have to eat the door?"
+The builders have four oak pegs ready. The wind has dropped. A line of people is already forming by the well with clean clothes under their arms.
+  * Drive in all four pegs before opening   (mark: 2, th: home)
+    then: You climb up and drive in the pegs while the builders check the post. Bersi lets the weight go a little at a time. Nothing moves. The first person through the door comes straight back out with a pot of honey for him. He looks at the pot. "I thought I'd earned the first bath." He takes the honey in with him.
+      -> effects: flags: [ho_good_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 10], xp: 10, log: You secured the bathhouse roof and the village opened the baths again that day.
+  * Sell the first turn before the work ends   (mark: -1, th: people, bad: 1)
+    then: A trader pays you two pieces of silver for the first turn. You wave the builders on. They hurry the last peg and split the corner of a board. Bersi gives the roof its weight back. A bucket of cold rainwater tips through the gap onto the trader's neatly folded clothes.
+      -> effects: flags: [ho_okay_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: -2], silver: 2, log: You sold the first turn too soon. The roof held but the builders had to mend a leak.
+  * Leave the fastening to the master builder   (mark: 0)
+    then: The master builder wants a second look at every joint before anyone goes inside. You help Bersi ease the weight back onto the post and send the waiting people home. When the bathhouse opens the following day, there's a new wooden sign beside the door. Somebody has carved a bear under a roof.
+      -> effects: flags: [ho_okay_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 1], log: You waited for the master builder to finish and the baths opened the next day.
+
+[step even] pic: p1_2, day: True
+The post is under the beam, but the builders dare not put the full weight on it. The master builder comes over with a length of sound oak. "I can make a second support. I'll need six people and that fine new bench for a crosspiece."
+Bersi tries to sit up. He gets halfway. "I could do with a second support myself."
+  * Take the bench apart and brace the beam   (mark: 2, th: people)
+    then: You pull the first peg from the bench. Five others join you. Together you brace the beam on both sides of the post. Bersi puts the weight back and gets up, very slowly. As soon as the baths open, the young builders carry out a new bench. It's twice as wide as the old one. "Try that for size."
+      -> effects: flags: [ho_good_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 10], xp: 10, log: You helped the builders brace the roof. They made Bersi a bench of his own.
+  * Hire out the bench and trust the post   (mark: -2, th: home, bad: 1)
+    then: A merchant needs a long bench for a gathering and offers three pieces of silver. You take them and tell Bersi the post will hold. He lets the weight go. The post punches through the beam. The empty bathhouse folds inwards with a wet thump. Out of the wreckage rolls a little wooden bucket, still perfectly round.
+      -> effects: flags: [ho_bad_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: -4], silver: 3, log: You took silver for the bench and the unsupported roof fell into the empty bathhouse.
+  * Strip off the turf to lighten the load   (mark: 0)
+    then: You help the builders peel away the heavy turf. Bersi can put the weight back once the bare boards show. The roof stays up, but nobody can get the room warm. A man comes out with his clean shirt still under his arm. "I can get just as cold for free in the bay."
+      -> effects: flags: [ho_okay_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 2], log: You saved the frame but the baths stayed cold until the builders could put the turf back.
+
+[step weak] pic: p1_2, day: True
+The main beam has split. The builders clear the yard. Bersi can barely lift his head, and the roof is starting to settle at one end.
+The master builder draws a line in the dirt. "We could slide the whole roof down this side into the yard. We'd lose the fence but we'd keep the walls."
+"Better hurry," Bersi says. "I can't carry this much longer."
+  * Lower the roof along two sloping poles   (mark: 2, th: home)
+    then: You and the builders set two long poles against the wall. Everyone takes a rope and stands well clear. Bersi sends the weight back as you pull. The roof slides down the poles and lands across the fence. Four walls stand open to the sky. Bersi sits in the doorway. "I like the new smoke hole."
+      -> effects: flags: [ho_okay_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 8], xp: 10, log: You brought the roof down safely and saved the walls. The bathhouse needs a new roof and fence.
+  * Accept payment to spare the neighbour's fence   (mark: -1, th: home, bad: 1)
+    then: The neighbour pays you two pieces of silver to keep the roof off the fence. You tell Bersi to set it straight down. He does. The broken beam gives way, the walls tip in and a great cloud of dust rolls across the yard. The neighbour opens the gate to let the builders through. Nobody looks at you.
+      -> effects: flags: [ho_bad_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: -3], silver: 2, log: You saved the fence for silver and the bathhouse collapsed under its own roof.
+  * Clear a way for Bersi to get free   (mark: 0)
+    then: You move the bench and call the old bear towards you at the well. He gives the weight back all at once. The bathhouse comes down behind him. You wait for the dust to settle. Bersi walks back and digs out the little step people used to climb onto the high bench. He sets it upright in the rubble.
+      -> effects: flags: [ho_bad_an_brown_bear; ho_an_brown_bear_quest_done], qend: ho_an_brown_bear_quest_done, people: [id: an_brown_bear, bond: 1], log: You got Bersi clear but the bathhouse collapsed and the village lost its baths.
+
+======================================================================
+SCENE an_brown_bear_farm: The Stone by the Door
+label: See what Bersi has brought to the farm, k: talk, at: home, repeat: False, adult: False, where: [village], time: [morning; midday], start: yard, who: an_brown_bear, needs: flags: [ho_an_brown_bear_quest_done], not_flags: [ho_an_brown_bear_farm_done], after: an_brown_bear_quest: 5
+People: id: an_brown_bear, name: Bersi, gender: man, age: ancient, role: A great old brown bear with a scar over one eye. He complains about everything, especially kindness.; id: bergny, name: Bergny, gender: woman, age: 57, role: Your aunt. Short on patience and never wrong about soup.
+
+[step yard] pic: p1_2, day: True
+A flat stone as long as your bench lies outside the door. Bergny is standing on it in her bare feet. "It's warm," she says. "He brought it down from a hot spring."
+Bersi stands in the yard looking everywhere except at you. "I was thinking of moving down here. If you have room. I snore, I get up hungry and I won't have anybody climbing on me to mend the roof."
+He pushes the stone a little closer to the door. "You can keep that either way."
+(alt)
+  1:
+    flag: ho_bad_an_brown_bear
+    text: Bersi is in your yard with the master builder. On the ground between them lies the bathhouse door. "We saved that much," says the builder.
+      Bergny tries the latch. It still works. "Good. Now find me somewhere I can get warm and wash the dirt off my back. I've been hauling the mess away for days."
+      The old bear looks at you. "I can help. You'll have to do the thinking. Last time I did both."
+    choices:
+      1:
+        t: Turn part of your shed into temporary baths
+        k: do
+        win:
+          text: You give up half your shed. The builder fits the door and sets flat stones over a low hearth. Bersi carries water in two great tubs, grumbling about every drop he spills. When the stones are hot, Bergny sends you both out and shuts the door. A moment later you hear a long sigh of pleasure.
+          effects:
+            flags: [ho_an_brown_bear_repaired; ho_okay_an_brown_bear]
+            drop: [ho_bad_an_brown_bear]
+            qend: ho_an_brown_bear_quest_done
+            people: [id: an_brown_bear, bond: 10]
+            xp: 10
+            log: You opened temporary baths in your shed while the village rebuilt the bathhouse.
+          next: welcome
+        mark: 2
+        th: home
+      2:
+        t: Own your part and ask the builders back
+        k: talk
+        win:
+          text: You stand beside the old door and tell the neighbours what you did. You offer to supply the timber if the builders will try again. This time you raise the beams one at a time. On the day the baths open, Bersi pushes the latch with his nose. "I wanted to see if we put it on the right way up."
+          effects:
+            flags: [ho_an_brown_bear_repaired; ho_okay_an_brown_bear]
+            drop: [ho_bad_an_brown_bear]
+            qend: ho_an_brown_bear_quest_done
+            people: [id: an_brown_bear, bond: 9]
+            xp: 10
+            log: You took responsibility for the wreck and provided timber to rebuild the bathhouse.
+          next: welcome
+        mark: 2
+        th: word
+      3:
+        t: Take turns helping everyone reach the hot spring
+        k: do
+        win:
+          text: You clear the rough path to the spring. Bersi takes the weight out of the water tubs so the neighbours can carry warm water back to anyone who finds the walk too far. While the builders work on the new baths, you make the trip every day. Bergny keeps the old door for a seat beside the spring.
+          effects:
+            flags: [ho_an_brown_bear_repaired; ho_okay_an_brown_bear]
+            drop: [ho_bad_an_brown_bear]
+            qend: ho_an_brown_bear_quest_done
+            people: [id: an_brown_bear, bond: 8]
+            xp: 5
+            log: You and Bersi helped everyone use water from the hot spring until the new bathhouse was ready.
+          next: welcome
+        mark: 1
+        th: people
+    pic: p1_2
+    day: True
+  * Clear a place for him beside the stone   (mark: 0)
+    then: You move the woodpile back and spread some dry rushes. Bersi turns round twice and lies down with his chin on the warm stone. Bergny comes out in her bare feet again.
+      "Is there room?" she asks.
+      "There was," says Bersi. He shifts his chin to the very edge.
+      -> effects: flags: [ho_an_brown_bear_home; ho_an_brown_bear_farm_done], log: Bersi came to live on the farm beside the warm stone he brought for Bergny.
+  * Offer him the old turf shed   (mark: 0)
+    then: Bersi puts his nose through the doorway. "It smells of earth." You ask him what he expected a turf shed to smell of. "I was going to say I liked it."
+      By supper he's moved in. The door stands against the wall outside. Bersi calls out, "I'll put that back when I've worked out how to get through it."
+      -> effects: flags: [ho_an_brown_bear_home; ho_an_brown_bear_farm_done], log: Bersi made a home in the old turf shed and took the door off its hinges.
+  * Ask him to visit when he wants company   (mark: 0)
+    then: You say you can't offer him a place to live. Bersi nods. "I'll come down when I get tired of talking to myself. I know all my own stories."
+      Bergny fetches a bowl of porridge. "You can tell us one before you go."
+      He settles down. "This one takes two bowls."
+      -> effects: flags: [ho_an_brown_bear_visits; ho_an_brown_bear_farm_done], log: Bersi kept his own place and agreed to visit whenever he wanted company.
+
+[step welcome] pic: p1_2, day: True
+Bersi has started turning up at the farm with something different every day. Yesterday he brought a fish. Today he has a bed of moss rolled up under one arm.
+"Is that for us too?" you ask.
+"It's for me. If I could leave it here it would save me the trouble of carrying it back."
+Bergny looks at him. "Would you be staying with it?"
+"I do generally sleep where my bed is."
+  * Unroll his bed in the sheltered yard   (mark: 0)
+    then: You spread the moss out against the south wall. Bersi complains about a lump in the middle. You turn back a corner and find a little pot of honey.
+      "I'd forgotten about that." He looks at the other end of the bed. "Would you mind seeing if there's a spoon down there?"
+      -> effects: flags: [ho_an_brown_bear_home; ho_an_brown_bear_farm_done], log: Bersi moved into the yard and found the honey he'd rolled up in his bed.
+  * Give him the whole bank behind the barn   (mark: 0)
+    then: You show him a good spot in the bank, well clear of the barn. By evening only his hind feet are in sight. Bergny asks you to find out how far he means to go.
+      From the other side of the bank comes a muffled answer. "Until I stop hearing people ask me questions."
+      -> effects: flags: [ho_an_brown_bear_home; ho_an_brown_bear_farm_done], log: Bersi dug a den in the bank behind your barn and stayed on the farm.
+  * Offer to store his bed for visits instead   (mark: 0)
+    then: Bersi agrees to come as a guest. You find a high dry shelf for the moss. As you're about to climb down, he asks you to read him the marks on the beam.
+      "They say this shelf belongs to Bergny."
+      "Then you'd better make a mark for me too. I know what happens to spare bedding round here."
+      -> effects: flags: [ho_an_brown_bear_visits; ho_an_brown_bear_farm_done], log: Bersi will visit and keep a bed ready on the farm.
+
+======================================================================
+SCENE an_white_bear_meet: The Other Side of the Sea
+label: Look up at the bottom of a boat, k: exp, at: harbour, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_white_bear, needs: flags: [ho_start_done], not_flags: [ho_an_white_bear_meet_done], day: 26
+People: id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.
+
+[step a] pic: p4_3, day: True
+A boat rocks gently over your head. You can count the nails in the bottom. A cod swims after it.
+At the end of the landing stage a white bear is holding up a great round sheet of ice. You are looking through it at the bay, from the bottom up.
+"Excuse me," says the bear. "My name is Snaebjorn. I've been trying to find the owner of that boat. If you know how to tell one from another, I'd be glad of your help."
+A crack opens beside the keel. You see a strip of loose wool being sucked through it.
+  * Match the patches on the sail   (mark: 1, th: home)
+    then: You ask him to show you the boat from just below the surface. A patched sail hangs over the side. You find the same three red patches on a boat tied to the outer post. The owner hauls it up the beach before the water reaches the benches. Snaebjorn lets the ice melt. "I can tell a hundred seals apart," he says. "I'll have to learn patches."
+      -> effects: flags: [ho_an_white_bear_meet_done], people: [id: an_white_bear, bond: 9], xp: 5, log: You matched the sail in Snaebjorn's ice to a boat and warned the owner about a leak.
+  * Ask the boat owners to look for themselves   (mark: 1, th: people)
+    then: Three people come to look. One recognises the boat by the careful line of nails. Another knows it by the crooked keel. The third comes running back with a bucket. "I know it by the leak."
+      You help her pull the boat ashore. Behind you the white bear asks the others how long a leak ought to last.
+      -> effects: flags: [ho_an_white_bear_meet_done], people: [id: an_white_bear, bond: 9], xp: 5, log: You brought the boat owners to the ice and helped the right one get the boat ashore.
+  * Look for your own feet above the water   (mark: 0)
+    then: You sit on the edge of the landing stage and dip your feet in the water. "Can you find me?" Two feet appear in the ice, with a little crab hanging from one heel. The leaking boat is tied up just behind you.
+      You call to the owner to start bailing. Snaebjorn lowers the ice. "Would you like me to take the crab back down with me?"
+      -> effects: flags: [ho_an_white_bear_meet_done], people: [id: an_white_bear, bond: 6], log: You used your position on the landing stage to find the boat and called the owner.
+
+======================================================================
+SCENE an_white_bear_trust: The Empty Place in the Sand
+label: Find out who has been sitting on the beach, k: talk, at: harbour, repeat: False, adult: False, where: [village], time: [morning; midday], start: a, who: an_white_bear, needs: flags: [ho_an_white_bear_meet_done], not_flags: [ho_an_white_bear_trust_done], after: an_white_bear_meet: 3
+People: id: an_white_bear, name: Snaebjorn, gender: man, age: ancient, role: An adult white bear by day. At night he is a man of about thirty-five with snow-white hair, sad dark blue eyes and a small gold mark on his forehead.
+
+[step a] pic: p4_3, day: True
+You find a deep hollow where Snaebjorn sits on the beach. Beside it are two small heaps of shells. A woman is standing there with a basket of flat bread.
+"I used to come here and tell him about my day," she says. "Have I tired him out?"
+Further down the beach a white head rises from behind a rock. "She asked me about my day," Snaebjorn whispers when you reach him. "I told her about the seals. Then I told her about the seals again. I can't think what else to tell her."
+  * Ask what the two heaps are for   (mark: 1, th: people)
+    then: Snaebjorn has been keeping count of the things that go well for her. One heap is for the boat she's building and the other for a troublesome patch of barley. You ask him to tell her that.
+      "You remembered the barley?" she asks him. She adds a little white shell to the smaller heap. "It came up at last."
+      Snaebjorn makes a hollow for you. "Will you stay, friend?"
+      -> effects: flags: [ho_an_white_bear_trust_done; ho_an_white_bear_friend], people: [id: an_white_bear, bond: 17], xp: 5, log: You helped Snaebjorn tell a neighbour how closely he listened to her.
+  * Draw his day in the sand together   (mark: 1, th: people)
+    then: You draw a seal. Snaebjorn adds a second one, then a line of tracks leading to a rock. By the time the woman comes over, the whole beach is covered in the story of two seals fighting over one flat stone.
+      "Who won?" she asks.
+      Snaebjorn glances at you. "Would you draw the end for me, my friend? You're better at gulls."
+      -> effects: flags: [ho_an_white_bear_trust_done; ho_an_white_bear_friend], people: [id: an_white_bear, bond: 17], xp: 5, log: You and Snaebjorn told the story of his day in pictures.
+  * Tell him what the woman asked you   (mark: 2, th: word)
+    then: You repeat her question. Snaebjorn gets up at once. "I beg your pardon," he calls. "I was afraid I'd bored you."
+      "I was afraid I'd bored you," she calls back.
+      They consider this while you divide the bread. When she leaves, Snaebjorn asks you to stay. "I should like to practise on a friend. How was your day?"
+      -> effects: flags: [ho_an_white_bear_trust_done; ho_an_white_bear_friend], people: [id: an_white_bear, bond: 18], xp: 10, log: You cleared up a misunderstanding and Snaebjorn asked to hear about your day.
+
+=== END OF FILE hearth-scenes-52.txt
