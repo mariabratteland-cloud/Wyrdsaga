@@ -32,8 +32,8 @@ addEventListener('click',()=>setTimeout(setTrap,0));addEventListener('popstate',
 /* out by mistake: whoever comes back within twelve hours goes straight on, and an open scene opens again from its beginning */
 const OPEN_='wt.open',mark=o=>{try{o?localStorage.setItem(OPEN_,JSON.stringify(o)):localStorage.removeItem(OPEN_)}catch(e){}},marked=()=>{try{return JSON.parse(localStorage.getItem(OPEN_))}catch(e){return null}};
 const markNow=()=>{if(railOK())mark({k:slot(),at:Date.now(),s:S&&!S.ev?S.id:'',t:S&&S.talk||''})};
-function resume(){const o=marked();mark(null);if(!o||Date.now()-o.at>432e5||!SLOTS.includes(o.k))return false;ADM=o.k==='wt.admired'?1:0;const a=autoGet(o.k);if(!a||!a.W||!a.at||!a.flags.includes('ho_start_done')){ADM=0;return false}
- try{tip='Welcome back. You are where you left off.';play(a);const g=P.find(p=>p.pack===HP.town.guest_pack.pack),s=o.s&&!S&&[...HP.scenes,...(g?g.scenes:[])].find(s=>s.id===o.s);
-  if(o.t&&!S&&W.here&&talkers(W.here).includes(o.t))talk(o.t,W.here);else if(s&&W.here&&doors(W.here).some(x=>x.s.id===s.id&&!x.why))scene(s);return true}catch(e){S=W=null;ADM=0;return false}}
+function resume(){const o=marked();mark(null);if(!o||Date.now()-o.at>432e5||!SLOTS.includes(o.k))return false;slotSet(o.k);const a=autoGet(o.k);if(!a||!a.W||!a.at||!a.flags.includes('ho_start_done')){slotSet('wt.world');return false}
+ try{tip='Welcome back. You are where you left off.';play(a);const s=o.s&&!S&&W.here&&(doors(W.here).find(x=>x.s.id===o.s&&!x.why)||{}).s;
+  if(o.t&&!S&&W.here&&talkers(W.here).includes(o.t))talk(o.t,W.here);else if(s)scene(s);return true}catch(e){S=W=null;slotSet('wt.world');return false}}
 
 const topBar=()=>document.body.classList.toggle('sc',scrollY>24);addEventListener('scroll',topBar,{passive:true});

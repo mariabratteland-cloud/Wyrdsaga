@@ -1,4 +1,8 @@
 WYRDSAGA: STORIES. The game code, file 5 of 12
+40: const labelOf=x=>x.auto&&x.label==='Morning at the farm'?'Long rest':x.label;
+41: /* the folders, the one with the newest save first: [mark, saves with the newest first] */
+42: const dirs=()=>{const D=new Map;for(const x of items()){const k=jidOf(x.o,x.slot);D.has(k)||D.set(k,[]);D.get(k).push(x)}return[...D]};
+43: let openDir='';
 44: const count_=n=>n===1?'1 save':n+' saves',face_=x=>x.o.hero?`<img class="fc" src="${esc(heroFace(x.o.hero))}" alt="">`:'<img src="img/rot/i_hero.webp" alt="">',nowDir=()=>W&&railOK()?jidOf({W,hero:heroNow()}):'';
 45: const dir_=([k,L])=>{const x=L[0];return`<button class="wood dir" data-dir="${esc(k)}">${face_(x)}<span>${esc(x.o.hero&&x.o.hero.name||'Your hero')}<small>${esc(x.o.hero?x.o.hero.folk+' · ':'')}${esc(storyName(x.slot))}</small><small>${count_(L.length)}, the last one ${esc(whenTxt(x.at))}</small>${k===nowDir()?'<small class="now_">You are playing this one</small>':''}</span></button>`};
 46: const card_=(x,inGame,i)=>`<div class="sv" data-s="${esc(x.id)}"><b>${esc(labelOf(x))}</b>${i===0?'<em class="new_">Newest</em>':''}<div>${esc(whereTxt(x.o))}</div><div class="dt">${x.auto?'Saved by itself':'Saved by you'}, ${esc(whenTxt(x.at))}</div><div class="row"><button class="wood${i===0?' go':''}" data-do="load">Load</button><button class="wood" data-more aria-expanded="false">More</button></div><div class="row" hidden>${inGame&&!x.auto&&x.slot===slot()&&jidOf(x.o,x.slot)===nowDir()?'<button class="wood" data-do="over">Save over</button>':''}<button class="wood" data-do="del">Delete</button></div></div>`;
