@@ -105,7 +105,7 @@ function moment(k){const a=kage(k),i=W.kids.indexOf(k),M=MOM.find(x=>x[0]<=a&&a<
 function momentScene(o){const{k,i,M,f}=o;return{ev:1,kid_:k.name,...mk('moment_'+M[0],M[1],[kidCast(k,i),person('bergny'),person('hroar')],f(M[3]),M[4].map(c=>ch(f(c[0]),f(c[1]),{kid:{i,t:c[2],h:c[3],m:M[0],away:c[5]},log:k.name+' '+f(c[4]).replace(new RegExp(`\\{kid${i}\\.(\\w+)\\}`,'g'),(z,w)=>({his:k.gender==='girl'?'her':'his',he:k.gender==='girl'?'she':'he',him:k.gender==='girl'?'her':'him'})[w]||w),xp:20})),{pic:M[2]})}}
 /* the big days of the children. They stop the clock, also when you live one day at a time, and they wait until you have answered */
 const gone=k=>!!k.back;
-function kidEvent(){for(const k of W.kids||[]){if(k.back){if(W.day>=k.back)return homeAgain(k);continue}const o=moment(k);if(o)return momentScene(o)}return null}
+function kidEvent(){for(const k of W.kids||[]){if(k.back){if(W.day>=k.back)return homeAgain(k);continue}const o=moment(k);if(o)return momentScene(o)}return ownEvent()}
 function homeAgain(k){const i=W.kids.indexOf(k),f=t=>at_(k,i,t),e=h=>({kid:{i,h,home:1},log:k.name+' came home from the farm in the south, a head taller.',xp:20});return{...mk('home_again','Somebody at the Gate',[kidCast(k,i),person('bergny')],f(`There is somebody at the gate who is a head taller than anybody you are waiting for. {k.He} has a new cloak, and a bundle, and a way of standing that you have never seen before.
 
 Then {k.he} sees you. {k.name} drops everything {k.he} is carrying, and runs. You had forgotten that {k.he} ran like that.`),[
@@ -113,7 +113,7 @@ Then {k.he} sees you. {k.name} drops everything {k.he} is carrying, and runs. Yo
 
 You ask about fences. It takes until supper.`),e(8),'do'),
  ch(f('Ask {k.him} to tell you everything, from the beginning'),f(`{k.name} talks with {k.his} mouth full, and your aunt fills the bowl again each time it is empty. There is a new family in the south now, with two brothers, a blind dog and a teacher who throws shoes. "But the porridge is better here," says {k.name}. Your aunt looks the other way, and stirs.`),e(8),'talk')],{pic:'p1_1'}),ev:1,kid_:k.name}}
-function kidGrow(e){const k=(W.kids||[])[e.i];if(!k)return;if(e.m)(k.m=k.m||{})[e.m]=1;if(e.away)k.back=W.day+e.away;if(e.home)delete k.back;if(e.t)k.t[e.t]=(k.t[e.t]||0)+1;if(e.h)k.h=Math.max(0,Math.min(100,k.h+e.h))}
+function kidGrow(e){const k=(W.kids||[])[e.i];if(!k)return;if(e.m)(k.m=k.m||{})[e.m]=1;if(e.away)k.back=W.day+e.away;if(e.home)delete k.back;if(e.t)k.t[e.t]=(k.t[e.t]||0)+1;if(e.h)k.h=Math.max(0,Math.min(100,k.h+e.h));if(e.own)ownDo(e.i,e.own)}
 /* ---- the pieces of a summary ---- */
 const OPEN={spring:['The ice let go of the bay with a sound like a great door that opens. Then came the mud, and then the lambs, and then the first ship.','It became spring. Everything dripped, everything sprouted, and your aunt threw open the hatches and washed things that nobody knew you owned.'],
 summer:['The summer was light and long. People forgot to go to bed. There was hay on everything, also in the soup.','It was a dry summer with a blue sea. The children in the village lived in the water, and the nights never became quite dark.'],
@@ -247,7 +247,7 @@ const waiting=()=>{const L=[];for(const q of HP.town.quests){if(!flags.has(q.sta
 const holdLeft=q=>Math.max(0,q.hold.days-(W.day-((W.qday||{})[q.start]||W.day))),dropQ=q=>{flags.delete(q.start);flags.add(q.start+'_lost');logIt(q.hold.lost)};
 function tooLate(){const q=waiting().find(q=>q.hold&&q.hold.strict&&W.day-((W.qday||{})[q.start]||W.day)>q.hold.days);if(!q)return'';dropQ(q);return q.hold.lost}
 /* why the days cannot go by just now */
-function whyNot(n){if(flags.has('ho_engaged')&&!W.spouse&&n>30)return'You are getting married! The guests cannot wait that long';const q=waiting().find(q=>q.hold&&n>(q.hold.strict?holdLeft(q):q.hold.days));if(q)return q.hold.why;return W.day+n>lastDay()+1?'This story is written for '+(loveOn()?'fifty':'twenty')+' years, so far':''}
+function whyNot(n){if(flags.has('ho_engaged')&&!W.spouse&&n>30)return'You are getting married! The guests cannot wait that long';const q=waiting().find(q=>q.hold&&n>(q.hold.strict?holdLeft(q):q.hold.days));if(q)return q.hold.why;return W.day+n>lastDay()+1?'This story is written for '+({50:'fifty',35:'thirty-five'}[lastDay()/YEAR]||'twenty')+' years, so far':''}
 function timePage(){const Q=waiting(),id=other(),h=hope(),F=W.focus||'family',b=(d,t,sm,off,on)=>`<button class="wood${off?' off':''}${on?' go':''}" ${off?'disabled':d}><span>${esc(t)}${off||sm?`<small>${esc(off||sm)}</small>`:''}</span></button>`;
  const why=whyNot,hold=Q.filter(q=>q.hold);
  const till=n=>{const d=W.day+n;return`Until day ${yday(d)%90+1} of ${seasonOf(d)}, year ${yearNo(d)}`},nxt=90-yday()%90,spans=[...SPAN,[nxt,'Until '+seasonOf(W.day+nxt)]].sort((a,b)=>a[0]-b[0]);

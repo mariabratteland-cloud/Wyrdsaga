@@ -1,4 +1,10 @@
 WYRDSAGA: STORIES. The game code, file 11 of 12
+66: "It is not about you," he says quickly. "It is about somebody who looks like you. And has your name." Yusuf hides behind a barrel.`,[
+67:  ['Ask to hear it from the beginning','There are eleven verses. In the third one you wrestle a bear, which was in fact a cow. In the ninth one everybody is crying, Aslak as well. When it is over, the whole hall is looking at you. "The cow was very angry," you say, and they cheer until the dust falls from the roof.',{people:[{id:'aslak',bond:7}],renown:2,xp:10}],
+68:  ['Sing along, and make up a verse about him','You make up one about a man who is so fond of his own voice that he falls in the harbour with his mouth open. Aslak puts his hand on his heart. "That is the finest thing that anybody has ever stolen from me," he says. He has sung it every evening since.',{people:[{id:'aslak',bond:8},{id:'yusuf',bond:3}],xp:15},'do']],'p2_1',0],
+69: ['quiet','An Evening with Nothing to Do','',['partner'],`The work is done. The wood is in, the bread is baked, and nobody is ill, angry or missing. You and {partner.name} are sitting by the fire, and you look at each other.
+70: 
+71: "What do we do now?" asks {partner.name}. It has been so long since the last time that neither of you can remember.`,[
 72:  ['Play a board game, and cheat a little','You move a piece while {partner.he} is putting wood on the fire. {partner.He} moves two while you fetch the ale. Neither of you says anything. In the end there are four kings on the board, and you both insist that it has always been like that.',{people:[{id:'partner',bond:7}],xp:10},'do'],
 73:  ['Ask about something you have never asked before','"What were you afraid of when you were little?" you ask. {partner.name} has to think. Then {partner.he} tells you, and it is something that you would never have guessed. You tell {partner.him} yours. The fire burns down, and you do not notice.',{people:[{id:'partner',bond:9}],xp:10}],
 74:  ['Do nothing at all, together','You lean against each other. Somebody\'s stomach rumbles. The rain begins to fall on the roof, softly, and it is outside, and you are inside. That is all that happens. It is one of the best evenings of the whole year.',{people:[{id:'partner',bond:7}],xp:10},'exp']],'p1_1',0,'love'],
@@ -25,7 +31,7 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 8:  const draw=now=>{if(!c.isConnected)return;t0=t0==null?now:t0;const t=(now-t0)/1000,on=still?1:Math.min(1,t/1.2);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
 9:   for(const o of P_){let x,y,z=o.z,a=.45+.55*Math.sin(t*4*o.v+o.p);if(sw){const k=o.a+t*1.9*o.v;y=((o.y-t*.09*o.v)%1+1)%1;const r=o.r*(.24+.2*(1-Math.abs(y-.5)));x=w/2+Math.cos(k)*r*Math.min(w*1.15,h*1.3);y=h*(1.05-y*1.1)+Math.sin(k)*h*.07;const f=(Math.sin(k)+1)/2;z*=.55+f*.75;a*=.45+f*.55}else{x=((o.x+t*.06*o.v)%1.1-.05)*w;y=((o.y+Math.sin(t*.7*o.v+o.p)*.05-t*.012*o.v)%1+1)%1*h}g.globalAlpha=Math.max(0,a)*on;g.drawImage(s,x-z,y-z,z*2,z*2)}
 10:   if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
-11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:LAST;
+11: const loveOn=()=>W.spouse==='toste'&&flags.has('ho_true_love'),lastDay=()=>loveOn()?LAST*2.5:Math.max(LAST,kinYears());
 12: /* who grows up and makes them grandparents: their own (or adopted) children first, otherwise somebody they helped to raise */
 13: const oldest=()=>(W.kids||[]).map((k,i)=>[k,i]).sort((a,b)=>kage(b[0])-kage(a[0]))[0];
 14: const used=()=>new Set([...Object.keys(HP.town.talks).map(k=>first(k)),...(W.kids||[]).map(k=>k.name),...lives().k.map(k=>k.name),...HP.scenes.flatMap(s=>s.cast.map(c=>String(c.name||'').split(' ')[0]))]);
@@ -168,7 +174,7 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 25: function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
 26: const anyOf=L=>L[Math.floor(Math.random()*L.length)];
 27: /* one day in the lives of the others */
-28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();bgDay();bfDay();
+28: function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();tlDay();ownDay();bgDay();bfDay();
 29:  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
 30:  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'glance');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
 31:  for(const c of [...L.c]){/* a quarrel that the hero has heard about, is made up again after a while */if(c.mu&&d>=c.mu){delete c.mu;if(!(L.n[c.a]||[]).length&&!(L.n[c.b]||[]).length)bothTell(c.a,c.b,'made_up')}if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
@@ -182,10 +188,5 @@ WYRDSAGA: STORIES. The game code, file 11 of 12
 39:   /* the father: he senses it, he sees it (Rurik knows his ewes), she tells him, or the belly does */
 40:   if(!x.km&&(x.near&&sees(x.m)||x.m==='rurik'&&n>=60||x.kf&&d-x.kf>=x.w||n>=150))x.km=d;
 41:   if(n>=270)birth_(x)}}
-42: function birth_(x){const L=lives(),girl=Math.random()<.5,k={name:anyOf(babyNames(girl)),gender:girl?'girl':'boy',f:x.f,m:x.m,day:W.day,hk:0};hairInit(k,x.f,x.m);L.p=L.p.filter(y=>y!==x);L.k.push(k);bothTell(x.f,x.m,'newborn',{k:k.name});
-43:  if(!pairOf(x.f)&&!pairOf(x.m)&&[x.f,x.m].every(id=>single(id)&&lasting(id))&&Math.random()<.5){L.c.push({a:x.f,b:x.m,s:2,d:W.day});bothTell(x.f,x.m,'courting')}}
-44: /* Alva and Ubbe have their own story (ARC in time.js). It used to be told by the storyteller; now you hear it from them */
-45: function oldPair(){const L=lives();if(flags.has('ho_au1')&&!L.au){L.au=1;L.c=L.c.filter(c=>!['alva','ubbe'].some(id=>c.a===id||c.b===id));L.c.push({a:'alva',b:'ubbe',s:flags.has('ho_au2')?3:2,k:flags.has('ho_au2')?3:2,d:W.day,arc:1});if(flags.has('ho_au3'))L.k.push({name:'Thorir',gender:'boy',f:'alva',m:'ubbe',day:W.day-thorir()*YEAR,hk:1})}}
-46: const arcFree=()=>['alva','ubbe'].every(id=>{const c=pairOf(id);return !c||c.arc})&&!heroTie('alva')&&!heroTie('ubbe');
 
 === END OF FILE code-11.txt

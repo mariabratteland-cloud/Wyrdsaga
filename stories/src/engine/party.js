@@ -3,7 +3,7 @@ const PT=@@PARTYDATA@@,FK=HP&&HP.town.folk||{},myFolk=()=>FK[H.folk];
 const comp=()=>W&&W.comp&&W.comp.d===W.day&&!(W.comp.id==='toste'&&tosteAway())?W.comp.id:null,along=()=>S&&S.comp||null,oneOf=L=>L[W.n++%L.length];
 const compBon=k=>along()&&PT.who[along()].stats.includes(k)?2:0;
 /* can this person come into this scene? Not if they are already in it, and never into private moments */
-const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
+const joins=s=>{const id=comp();return id&&PT.kind[s.id]&&!s.talk&&!(s.adult&&isKid(id))&&!s.cast.some(c=>c.id===id||c.real===id)&&s.who!==id?id:null};
 /* adds the companion and the special choices to a scene. Works on a copy */
 function together(s){const id=joins(s),X=[];s={...s,steps:{...s.steps},cast:[...s.cast]};
  for(const x of PT.folk)if(x.s===s.id&&x.f.includes(H.folk))X.push([x,{req:{folk:x.f}}]);

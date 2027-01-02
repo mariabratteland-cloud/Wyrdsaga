@@ -25,7 +25,7 @@ const bothTell=(a,b,t,x)=>{tellLater(a,t,b,x);tellLater(b,t,a,x)};
 function part(c,quiet){const L=lives();L.c=L.c.filter(x=>x!==c);if(c.s>1&&!quiet)bothTell(c.a,c.b,'over');else for(const id of[c.a,c.b])if(L.n[id])L.n[id]=L.n[id].filter(y=>y.t!=='in_love')}
 const anyOf=L=>L[Math.floor(Math.random()*L.length)];
 /* one day in the lives of the others */
-function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();bgDay();bfDay();
+function liveDay(){if(!HP||!W||!flags.has('ho_start_done'))return;const L=lives(),R=Math.random,d=W.day;oldPair();farmDay();tlDay();ownDay();bgDay();bfDay();
  for(const c of [...L.c])if(taken()&&(taken()===c.a||taken()===c.b)||c.s<3&&(heroTie(c.a)||heroTie(c.b)))part(c);
  if(d>3&&R()<1/16){const night=R()<.35,ok_=night?single:id=>single(id)&&lasting(id);if(night||L.c.filter(c=>!c.god).length<9){const A=Object.keys(HP.town.talks).filter(ok_),a=anyOf(A),C=a?A.filter(b=>suits(a,b)):[];if(C.length){const b=anyOf(C);if(night){bothTell(a,b,'glance');if(R()<.2)begin(a,b,0)}else{L.c.push({a,b,s:1,d});tellLater(a,'in_love',b)}}}}
  for(const c of [...L.c]){/* a quarrel that the hero has heard about, is made up again after a while */if(c.mu&&d>=c.mu){delete c.mu;if(!(L.n[c.a]||[]).length&&!(L.n[c.b]||[]).length)bothTell(c.a,c.b,'made_up')}if(c.god)continue;const n=d-c.d,kids=L.k.filter(k=>same(k.f,k.m,c)).length;
@@ -82,6 +82,6 @@ function lifeAsk(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k>1),
 function compTells(){const id=comp();if(!id)return null;const z=snap(),t=lifeTalk(id);if(!t)return null;return[{id:'life_'+id,title:'By the Fire with '+first(id),at:'home',where:['farm'],needs:{},cast:[person(id),...(t.o?[person(t.o)]:[])],start:'a',steps:{a:{text:(t.seen?`You sit by the fire with ${first(id)}, and think of something that you saw a little while ago.\n\n`:'')+t.text,pic:'p1_1',day:W.part!==2,fx:'fire',choices:t.L.map(c=>({...c,win:{...c.win,next:undefined},...(c.lose?{lose:{...c.lose,next:undefined}}:{})}))}}},z]}
 /* only what the hero has been told, or has understood */
 function lifeTie(id){const L=lives(),c=L.c.find(c=>(c.a===id||c.b===id)&&c.k),x=L.p.find(x=>x.f===id&&x.hk),K=L.k.filter(k=>(k.f===id||k.m===id)&&k.hk);return[c&&(c.k===1?c.a===id?'in love with '+first(c.b):'':(c.k===3?'married to ':'together with ')+first(mateOf(c,id))),x&&'expecting a child',K.length&&(K[0].f===id?'mother of ':'father of ')+K.map(k=>k.name).join(', ').replace(/, ([^,]*)$/,' and $1')].filter(Boolean).join(', ')}
-const lifeHint=id=>lifeTalk(id,1)||/help|j|ask/.test(bygdTalk(id,1)||'')?'Has something to tell you':'';
+const lifeHint=id=>lifeTalk(id,1)||taleTalk(id,1)||/help|j|ask/.test(bygdTalk(id,1)||'')?'Has something to tell you':'';
 /* scenes and talks that lead to a love story with somebody who belongs with another */
 const COURT=new Map(),courtsOf=s=>{if(!COURT.has(s)){const O=s.steps?outs(s,1):[s],r=new Set();for(const o of O)if(o&&o.effects){for(const f of o.effects.flags||[]){const y=/^ho_with_(\w+)$/.exec(f)||/^ho_(\w+)_love$/.exec(f);if(y)r.add(y[1])}if(o.effects.intimacy)r.add(o.effects.intimacy)}COURT.set(s,[...r])}return COURT.get(s)},heldIn=s=>courtsOf(s).find(id=>HP.town.talks[id]&&held(id));

@@ -1,4 +1,10 @@
 WYRDSAGA: STORIES. The game code, file 8 of 12
+141: And then there comes a kick, so hard that your hand is lifted up. You look at your hand. Somebody lives in there. You have known it for months, but it is only now that you understand it.`),[ch('Sing something for the child',`You sing the one about the goat on the roof. There is one kick for every beat. "It has a better sense of rhythm than you," says your aunt from her corner. ${n} laughs so much that the child gets hiccups.`,{people:[{id,bond:8}],xp:10}),ch('Tell the child about everybody who is waiting for it',`You tell it about the aunt with the frying pan, about the eight chairs, about the goat, and about the old man who once met a fish with eyes like two moons. When you have finished, it is quiet in there. "It has fallen asleep," whispers ${n}. "I think it felt safe."`,{people:[{id,bond:9}],xp:10})],{fx:'fire',day:false});
+142:  const tc=tosteCradle(x,p,au);if(tc)return tc;
+143:  const fo=folkPreg(x,p,au,m);if(fo)return fo;
+144:  if(m<9||!x.told)continue;
+145:  if(sp&&!flags.has('ho_child_done')){const f=HP.scenes.find(s=>s.id==='ho_child');if(f&&!(W.kids||[]).some(k=>k.by===id)&&kind()!=='foster')return f}
+146:  const sib=(W.kids||[]).length,girl=(x.day+sib)%2,pool=babyNames(girl),N3=pool.slice(0,3),oth=W.spouse&&!sp?`\n\n${first(W.spouse)} is holding the door open. It is not a family like all the others. But it is yours, and there is enough soup.`:'';
 147:  const bh=birthHelp(x),lv=agBirth(x),bs=mk('birth_'+id,sib?'One More Chair':'A New Voice in the House',[p,au,od,...(bh?[person(bh.id)]:[])],bornOpen(nthAll(x))+`
 148: 
 149: ${bh?bh.text+'\n\n':''}${folkBirth(x)}
@@ -105,10 +111,5 @@ WYRDSAGA: STORIES. The game code, file 8 of 12
 79: ['Ask {k.him} to find a better answer than a fist','"You will meet more people like that," you say. "You cannot hit them all. Find something to say that is better." {k.name} goes away and thinks for three days. Then {k.he} walks up to the boy at the well, in front of everybody. "Leftovers are the best food," {k.he} says. "They have had time to taste of something." The whole well goes quiet, and then Grelod begins to clap.','clever',8,'answered an insult at the well so well that people still repeat it.']]],
 80: [12,'Somebody Has Come with an Offer','p1_1',`There is a guest at your table, a cousin of the smith, from a big farm two days to the south. She has come on an errand. She has watched {k.name} for some days, she says, and she likes what she has seen.
 81: 
-82: It is an old custom that a child of twelve can be fostered: live a year or two on another farm, learn another trade and get another family in addition to the one it has got. "We build, we trade, and we have a teacher of the law in the house," she says. "The child would come home with twice as many friends as before."
-83: 
-84: {k.name} is sitting quite still at the end of the table. You cannot see on {k.his} face what {k.he} wants. When you ask, {k.he} shrugs {k.his} shoulders. "What do you want?" asks {k.name}.`,[
-85: ['Say that you want {k.him} to go, and come home again','It is the hardest thing you have ever said, and you say it with a smile. {k.name} leaves on a grey morning with a bundle and a new knife. It is quiet in the house. There is one bowl too many on the table every evening, and nobody puts it away. In a year {k.he} is coming home. Your aunt cuts a mark in the doorpost for every full moon.','clever',5,'went to live for a year on a big farm in the south, to learn the law.',360],
-86: ['Say that you would miss {k.him} too much','"I want you here," you say. "I know that it is selfish." {k.name} lets out {k.his} breath, and all at once you see how frightened {k.he} has been. "Good," {k.he} says, "because I have already hidden my shoes." The guest laughs and is given more ale. She becomes a friend of the house, and she comes back every summer with cheese.','kind',10,'was asked to go and live on a big farm, and hid both shoes to be allowed to stay.'],
 
 === END OF FILE code-8.txt

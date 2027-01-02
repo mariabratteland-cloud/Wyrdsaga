@@ -1,4 +1,9 @@
 WYRDSAGA: STORIES. The game code, file 9 of 12
+82: It is an old custom that a child of twelve can be fostered: live a year or two on another farm, learn another trade and get another family in addition to the one it has got. "We build, we trade, and we have a teacher of the law in the house," she says. "The child would come home with twice as many friends as before."
+83: 
+84: {k.name} is sitting quite still at the end of the table. You cannot see on {k.his} face what {k.he} wants. When you ask, {k.he} shrugs {k.his} shoulders. "What do you want?" asks {k.name}.`,[
+85: ['Say that you want {k.him} to go, and come home again','It is the hardest thing you have ever said, and you say it with a smile. {k.name} leaves on a grey morning with a bundle and a new knife. It is quiet in the house. There is one bowl too many on the table every evening, and nobody puts it away. In a year {k.he} is coming home. Your aunt cuts a mark in the doorpost for every full moon.','clever',5,'went to live for a year on a big farm in the south, to learn the law.',360],
+86: ['Say that you would miss {k.him} too much','"I want you here," you say. "I know that it is selfish." {k.name} lets out {k.his} breath, and all at once you see how frightened {k.he} has been. "Good," {k.he} says, "because I have already hidden my shoes." The guest laughs and is given more ale. She becomes a friend of the house, and she comes back every summer with cheese.','kind',10,'was asked to go and live on a big farm, and hid both shoes to be allowed to stay.'],
 87: ['Say that it is {k.his} life, and that {k.he} must choose','"It is not my choice," you say. "It is yours." {k.name} walks around the village for a whole day. {k.He} asks Njal, and Hroar, and the goat. In the evening {k.he} comes in and sits down. "I will learn a trade," {k.he} says, "but here. I have made an agreement with the smith, the shipbuilder and Yusuf. One winter each." {k.He} holds out {k.his} hand to you, like a grown trader. You shake it.','stubborn',8,'made an agreement with three masters at the age of twelve, all alone.']]],
 88: [16,'The Light in the Boat Shed','p4_3',`It is the middle of the night, and {k.name}'s bed is empty. {k.He} is sixteen, and you tell yourself that it is nothing to worry about. Then you put on your cloak and go out to worry properly.
 89: 
@@ -20,7 +25,7 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 105: function momentScene(o){const{k,i,M,f}=o;return{ev:1,kid_:k.name,...mk('moment_'+M[0],M[1],[kidCast(k,i),person('bergny'),person('hroar')],f(M[3]),M[4].map(c=>ch(f(c[0]),f(c[1]),{kid:{i,t:c[2],h:c[3],m:M[0],away:c[5]},log:k.name+' '+f(c[4]).replace(new RegExp(`\\{kid${i}\\.(\\w+)\\}`,'g'),(z,w)=>({his:k.gender==='girl'?'her':'his',he:k.gender==='girl'?'she':'he',him:k.gender==='girl'?'her':'him'})[w]||w),xp:20})),{pic:M[2]})}}
 106: /* the big days of the children. They stop the clock, also when you live one day at a time, and they wait until you have answered */
 107: const gone=k=>!!k.back;
-108: function kidEvent(){for(const k of W.kids||[]){if(k.back){if(W.day>=k.back)return homeAgain(k);continue}const o=moment(k);if(o)return momentScene(o)}return null}
+108: function kidEvent(){for(const k of W.kids||[]){if(k.back){if(W.day>=k.back)return homeAgain(k);continue}const o=moment(k);if(o)return momentScene(o)}return ownEvent()}
 109: function homeAgain(k){const i=W.kids.indexOf(k),f=t=>at_(k,i,t),e=h=>({kid:{i,h,home:1},log:k.name+' came home from the farm in the south, a head taller.',xp:20});return{...mk('home_again','Somebody at the Gate',[kidCast(k,i),person('bergny')],f(`There is somebody at the gate who is a head taller than anybody you are waiting for. {k.He} has a new cloak, and a bundle, and a way of standing that you have never seen before.
 110: 
 111: Then {k.he} sees you. {k.name} drops everything {k.he} is carrying, and runs. You had forgotten that {k.he} ran like that.`),[
@@ -28,7 +33,7 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 113: 
 114: You ask about fences. It takes until supper.`),e(8),'do'),
 115:  ch(f('Ask {k.him} to tell you everything, from the beginning'),f(`{k.name} talks with {k.his} mouth full, and your aunt fills the bowl again each time it is empty. There is a new family in the south now, with two brothers, a blind dog and a teacher who throws shoes. "But the porridge is better here," says {k.name}. Your aunt looks the other way, and stirs.`),e(8),'talk')],{pic:'p1_1'}),ev:1,kid_:k.name}}
-116: function kidGrow(e){const k=(W.kids||[])[e.i];if(!k)return;if(e.m)(k.m=k.m||{})[e.m]=1;if(e.away)k.back=W.day+e.away;if(e.home)delete k.back;if(e.t)k.t[e.t]=(k.t[e.t]||0)+1;if(e.h)k.h=Math.max(0,Math.min(100,k.h+e.h))}
+116: function kidGrow(e){const k=(W.kids||[])[e.i];if(!k)return;if(e.m)(k.m=k.m||{})[e.m]=1;if(e.away)k.back=W.day+e.away;if(e.home)delete k.back;if(e.t)k.t[e.t]=(k.t[e.t]||0)+1;if(e.h)k.h=Math.max(0,Math.min(100,k.h+e.h));if(e.own)ownDo(e.i,e.own)}
 117: /* ---- the pieces of a summary ---- */
 118: const OPEN={spring:['The ice let go of the bay with a sound like a great door that opens. Then came the mud, and then the lambs, and then the first ship.','It became spring. Everything dripped, everything sprouted, and your aunt threw open the hatches and washed things that nobody knew you owned.'],
 119: summer:['The summer was light and long. People forgot to go to bed. There was hay on everything, also in the soup.','It was a dry summer with a blue sea. The children in the village lived in the water, and the nights never became quite dark.'],
@@ -90,11 +95,5 @@ WYRDSAGA: STORIES. The game code, file 9 of 12
 175: /* the chance for a child in one night while time goes by. With about two nights a week: hoping about every second month, fate about one month in five, careful one in forty */
 176: const HOPE={yes:['We hope for a child',.08],fate:['Let fate decide',.025],no:['We try to be careful',.003],wait:['We wait with nights together',0]},
 177:  /* nobody is taken for granted: two who have not spent a night together yet wait until the player says something else */
-178:  hope=()=>{const id=other();return W.hope&&(!W.hopeFor||W.hopeFor===id)?W.hope:id&&(W.spouse!==id&&!flags.has('ho_night_'+id)||id==='toste'&&flags.has('ta_kiss_waits'))?'wait':(flags.has('ho_want_child')&&!flags.has('ho_child_done')?'yes':flags.has('ho_later_child')&&!flags.has('ho_want_child')?'no':'fate')};
-179: /* who shares a bed with the hero while time goes by (Mawk 30.12): husband, wife, sweetheart and lovers, and those who have said yes to a night before. Grown people only, never behind the back of somebody the hero belongs with, never gods (they are asked every time), and nobody while the hero has chosen to wait */
-180: function mates(){if(hope()==='wait')return[];const tk=taken(),open=!tk||flags.has('ho_open_'+tk),L=[...new Set([other(),...(open?[...lovers(),...[...flags].filter(f=>f.startsWith('ho_night_')).map(f=>f.slice(9))]:[])])];
-181:  return L.filter(id=>{const p=id&&person(id);return p&&grown(p)&&!isGod(id)&&!(isAni(id)&&aniAway(id))&&!held(id)&&!apart(id)&&!(id==='toste'&&(tosteAway()||flags.has('ta_kiss_waits')))&&!(W.hurt&&W.hurt.id===id)&&(id===W.spouse||flags.has('ho_night_'+id)||id===tk&&W.hope&&W.hopeFor===id)})}
-182: /* nights together are counted (W.nc), not told. Each one can lead to a child */
-183: function nightsOn(){const N=W.nc||(W.nc={}),main=other();for(const id of mates()){if(heavyNow()||pregs().some(x=>x.by===id&&!carrier(x)&&mon(x)>=8)||W.born&&W.day<W.born+40||Math.random()>=(id===main?.29:.08))continue;N[id]=(N[id]||0)+1;
 
 === END OF FILE code-9.txt
