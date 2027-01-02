@@ -1,0 +1,27 @@
+/* the farm: everything can be built, bought, grown and used, and the page fits. node farm.js [prefix for pictures] */
+const {chromium}=require('playwright'),O=process.argv[2]||'';(async()=>{const b=await chromium.launch();let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'ok  ':'BAD ')+t)};
+await Promise.all([[390,844],[840,900]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}}),E=[];p.on('pageerror',e=>E.push(e.message));await p.goto('file:///tmp/tcopy/index.html');await p.waitForTimeout(300);
+await p.evaluate(()=>{openTown(HP);document.querySelector('#nw').click();flags.add('ho_start_done');W.day=5;W.food=5;W.part=0;H.silver=50;S=null;place('home')});
+const r=await p.evaluate(()=>{const bad=[],q=x=>document.querySelector(x),T=(o,t)=>{if(!o&&bad.length<20)bad.push(t)},chk=w=>{const t=q('#m').innerText;if(/undefined|NaN|\{|\}|null/.test(t))T(0,'text '+w+t.slice(0,200));if(document.documentElement.scrollWidth>innerWidth)T(0,'wide '+w)};
+ const next=w=>{for(let i=0;i<50;i++){chk(w);if(!q('#n'))break;q('#n').click()}},btn_=f=>q(`[data-f="${f}"]:not([disabled])`),end=w=>{next(w);const x=q('#x')||[...document.querySelectorAll('.nav button,#b')].find(b=>/Go on|Leave|Done/.test(b.innerText));if(!x)return T(0,'no way out '+w+q('#m').innerText.slice(-120));x.click();T(/Your farm/.test(q('#m').innerText.slice(0,400)),'back to the farm '+w+q('#m').innerText.slice(0,80))},
+ pick_=(f,i,w)=>{const a=btn_(f);if(!a)return T(0,'no button '+f);a.click();next(f);const o=document.querySelectorAll('[data-i]')[i];if(o)o.click();end(f+i+(w||''))},st={};
+ T(q('[data-farm]'),'menu');q('[data-farm]').click();chk('page');T(!btn_('build_feast')&&!btn_('buy_cow'),'too soon');
+ let n=0;for(const b of FM.b){H.silver=60;W.food=6;farmPage();const s0=H.silver;pick_('build_'+b.id,n%3);T(H.silver===s0-b.c,'price '+b.id);T(fmNow()===b&&!fmHas(b.id)&&!btn_('first'),'begun '+b.id);const o=FM.b.find(x=>!farm().b[x.id]);if(o)T(!btn_('build_'+o.id),'two at once');W.day=farm().b[b.id].r;place('home');T(/is finished/.test(q('[data-farm]').innerText),'news '+q('[data-farm]').innerText);farmPage();pick_('first',n%2);T(fmHas(b.id),'not seen '+b.id);n++}
+ T(farmHp()===2&&partyFood()===1,'gains');pick_('whole',0);T(flags.has('ho_farm_whole')&&!btn_('whole'),'whole');
+ for(const a of FM.an){H.silver=30;farmPage();pick_('buy_'+a.id,n++%3);T(farm().a[a.id]&&!/\{/.test(farm().a[a.id].n),'bought '+a.id)}
+ const seen=new Set();W.kids=[{name:'Asta',gender:'girl',day:W.day-360*6,t:{bold:1,kind:0},by:'ylva'}];flags.add('ho_with_ylva');for(let i=0;i<90;i++){W.day++;W.season=seasonOf();farmDay();W.part=0;farmPage();const f0=W.food,s0=H.silver,fw=Math.floor(farm().f+1e-6);if(i%15===0||i<3){const a=btn_('chore');T(a,'chore');a.click();end('chore');T(W.food===f0+fw,'food '+W.food+' '+f0+' '+fw);T(!btn_('chore'),'chore twice')}else{const s=chores();seen.add(s.steps.a.text);farmDo(s.steps.a.auto.farm)}}st.texts=seen.size;
+ W.day+=400;for(let i=0;i<60;i++)farmDay();st.full=[farm().f,farm().s];T(farm().f===12&&farm().s<=24,'caps');
+ // the garden, all crops; too late in autumn
+ for(const c of FM.crop){W.day=Math.ceil(W.day/360)*360+10;W.season=seasonOf();W.part=0;farmPage();pick_('sow_'+c[0],0);T(farm().g,'sown');T(!btn_('reap'),'early');W.day=farm().g.r;farmPage();pick_('reap',0);T(!farm().g,'reaped')}
+ W.day=Math.floor(W.day/360)*360+280;W.season=seasonOf();farmPage();T(!q('[data-f^=sow]')&&/asleep/.test(q('#m').innerText),'winter garden');
+ for(const k of['work_smithy','work_weave','work_boat'])for(const l of[.99,.01]){W.day++;farmPage();const R=Math.random;Math.random=()=>l;const a=btn_(k);T(a,k);a.click();next(k);q('[data-i="0"]').click();Math.random=R;end(k);T(!btn_(k),'twice '+k)}
+ H.hp=2;farmPage();pick_('bath',0);T(H.hp===maxhp(),'bath '+H.hp);T(!btn_('bath'),'bath twice');W.food=3;farmPage();pick_('brew',0);T(!btn_('brew'),'brew twice');
+ // leaving in the middle costs nothing
+ delete farm().b.boat;H.silver=40;farmPage();btn_('build_boat').click();next('l');const C=document.querySelectorAll('[data-i]');C[C.length-1].click();T(H.silver===40&&!farm().b.boat&&/Your farm/.test(q('#m').innerText),'wait with it');farm().b.boat={d:1,r:2,ok:3};
+ // the six scenes
+ const L=HP.scenes.filter(s=>/^ho_fm_/.test(s.id));W.season='summer';for(const s of L){W.part=s.time[0]==='evening'?2:0;T(block(s)==='','not open '+s.id+block(s));for(let i=0;i<3;i++){flags.delete(s.id+'_done');W.did={};scene(s);next(s.id);if(s.who&&!cur[s.who])T(0,'who '+s.id);q(`[data-i="${i}"]`).click();next(s.id+i);T(flags.has(s.id+'_done'),'done '+s.id+i)}}st.sc=L.length;
+ // saved and loaded
+ S=null;W.here='home';saveW();const k=JSON.stringify(W.farm);play(autoGet());T(JSON.stringify(W.farm)===k,'saved');W.part=2;W.late=1;farmPage();chk('night');W.part=0;W.late=0;farmPage();const h_=document.documentElement.scrollHeight;st.h=h_;return{...st,bad}});
+ok(!r.bad.length&&r.sc===6,w+' '+JSON.stringify(r));
+if(O){await p.evaluate(()=>{delete W.farm.b.feast;delete W.farm.b.boat;delete W.farm.a.cow;H.silver=18;farmPage()});await p.waitForTimeout(500);await p.screenshot({path:`${O}farm_${w}.png`,fullPage:true});await p.evaluate(()=>{farmPage();H.silver=90;scene(fmFirst(fmB('smithy')));for(let i=0;i<30&&document.querySelector('#n');i++)document.querySelector('#n').click()});await p.waitForTimeout(700);await p.screenshot({path:`${O}smithy_${w}.png`})}
+ok(!E.length,w+' no errors '+E.slice(0,3))}));await b.close();console.log(bad?bad+' BAD':'all ok');process.exit(bad?1:0)})();

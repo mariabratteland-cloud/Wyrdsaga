@@ -1,0 +1,698 @@
+{
+ "pack": "hearth15",
+ "scenes": [
+  {
+   "id": "ho_fm_hens_altar",
+   "title": "The Gods Have Got a Hen",
+   "label": "Thorolf is asking for you, with feathers in his beard",
+   "k": "talk",
+   "at": "grove",
+   "who": "thorolf",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fa_hens"
+    ],
+    "not_flags": [
+     "ho_fm_hens_altar_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "thorolf",
+     "name": "Thorolf Greycloak",
+     "gender": "man",
+     "age": 70,
+     "being": "human",
+     "role": "The goði. Leads the offerings to the gods in the grove.",
+     "wish": "Understand one single sign before he dies.",
+     "flaw": "Falls asleep during his own speeches.",
+     "pic": "a3_2"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Your hens are sitting on the offering stone in the grove, all six of them, in a row. Thorolf is standing in front of them with his arms half raised.\n\n\"I had begun,\" he whispers. \"I said, 'Show us that you hear us.' And then THEY came.\" Behind him nine people are on their knees. One of the hens lays an egg. A sigh goes through them all. \"I can't very well chase them off now,\" says Thorolf.",
+     "pic": "p2_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Say quite honestly that they are your hens",
+       "k": "talk",
+       "mark": 1,
+       "win": {
+        "text": "\"They're mine,\" you say. \"They got out. I'm sorry.\" It is quiet. Then an old woman gets to her feet, with some trouble. \"I asked for food for the winter,\" she says. \"And then a neighbour comes with a basket of hens.\" She looks at you. \"Is that not an answer?\"\n\nThorolf lowers his arms. You have to admit that it is. She gets the egg, and one of the brown hens to go with it. The next day you have to buy a new one. It costs less than you had thought.",
+        "effects": {
+         "silver": -1,
+         "people": [
+          {
+           "id": "thorolf",
+           "bond": 7
+          }
+         ],
+         "flags": [
+          "ho_fm_hens_altar_done"
+         ]
+        }
+       },
+       "th": "word"
+      },
+      {
+       "t": "Step back quietly, and let the gods have the honour",
+       "k": "do",
+       "mark": 0,
+       "win": {
+        "text": "You hide behind a birch. The hens sit there until the sun goes down. People have come from as far away as Reed Lake. Somebody has laid a cloak under them.\n\nYou fetch them after dark. They are heavy, warm and full of offering bread. The next morning they walk to the grove by themselves, in a row, at a dignified pace. \"They expect it now,\" says Thorolf.",
+        "effects": {
+         "food": 1,
+         "people": [
+          {
+           "id": "thorolf",
+           "bond": 3
+          }
+         ],
+         "flags": [
+          "ho_fm_hens_altar_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Sell the egg as a holy egg",
+       "k": "talk",
+       "mark": -1,
+       "win": {
+        "text": "You get three pieces of silver for it. The man carries it home in both hands. Two days later he comes back. He has been sitting on it with his wife, in turns, and nothing has happened.\n\n\"What ought we to do?\" he asks. He has straw in his hair. He looks so tired and so full of hope that you feel it in your stomach. Thorolf is standing a little way off, and he has heard everything.",
+        "effects": {
+         "silver": 3,
+         "people": [
+          {
+           "id": "thorolf",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_fm_hens_altar_done"
+         ]
+        }
+       },
+       "th": "word",
+       "bad": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_fm_pig_hall",
+   "title": "A Guest of Honour",
+   "label": "There is a noise from the hall, and your pig is gone",
+   "k": "talk",
+   "at": "hall",
+   "who": "yusuf",
+   "time": [
+    "evening"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fa_pig"
+    ],
+    "not_flags": [
+     "ho_fm_pig_hall_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "yusuf",
+     "name": "Yusuf Longroad",
+     "gender": "man",
+     "age": 41,
+     "being": "human",
+     "role": "Innkeeper. Came north with a load of spices from the lands beyond Miklagard, and stayed because of the cook.",
+     "wish": "Run the best alehouse north of the sea.",
+     "flaw": "Counts everything twice.",
+     "pic": "a5_4"
+    },
+    {
+     "id": "ubbe",
+     "name": "Ubbe",
+     "gender": "man",
+     "age": 20,
+     "being": "human",
+     "role": "The smith's son. Strong, kind and terribly clumsy.",
+     "wish": "Do one thing right while somebody is looking.",
+     "flaw": "Runs away when he blushes.",
+     "pic": "a4_4"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "The whole hall is standing on the benches. Your pig is standing on the table. She has an apple in her mouth, and she is looking round at all of them, kindly, from the middle of a big dish with onions round the edge.\n\n\"She climbed up by herself,\" says Yusuf weakly. \"We had just put out the dish. My friend, nobody here can eat anything now. She is LOOKING at us.\"",
+     "pic": "p2_1",
+     "day": false,
+     "choices": [
+      {
+       "t": "Serve everybody pea soup, and let her stay",
+       "k": "do",
+       "mark": 1,
+       "win": {
+        "text": "There is soup for everybody, and the pig gets a place at the end of the table, on two stools. She has better manners than some. An old sailor tells her about his life. She listens to all of it.\n\nAfter that evening it is the custom in the hall that nobody eats pork when she is there. She comes every week. \"I have had worse guests,\" says Yusuf. \"And she always finishes.\"",
+        "effects": {
+         "food": -1,
+         "people": [
+          {
+           "id": "yusuf",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_fm_pig_hall_done"
+         ]
+        }
+       },
+       "th": "people"
+      },
+      {
+       "t": "Lift her down, and take her home",
+       "k": "do",
+       "mark": 0,
+       "win": {
+        "text": "It takes four men and a good deal of persuasion. She doesn't struggle. She just becomes heavier. On the way home she walks beside you with the apple in her mouth and sighs now and then.\n\nAt the gate she gives it to you. You didn't deserve that, and both of you know it. You share it.",
+        "effects": {
+         "xp": 10,
+         "people": [],
+         "flags": [
+          "ho_fm_pig_hall_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Let people pay to dance with her",
+       "k": "talk",
+       "mark": 0,
+       "win": {
+        "text": "You get two pieces of silver. She dances with everybody, first on two legs and then on four, and steps on all of them. She seems to have no favourites until Ubbe comes in.\n\nThey are about equally light on their feet. People make room. Neither of them falls. \"I think,\" says Ubbe afterwards, quite red, \"that she let me lead.\"",
+        "effects": {
+         "silver": 2,
+         "people": [
+          {
+           "id": "ubbe",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_fm_pig_hall_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_fm_loft_guest",
+   "title": "Somebody in the Third Bed",
+   "label": "There is a guest in the loft who has not asked",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fb_loft"
+    ],
+    "not_flags": [
+     "ho_fm_loft_guest_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "There is a boy's cap on the ladder, and it is far too big for a boy. In the third bed there is a man asleep with his boots on. He has one hand round a sack. Something in the sack is clinking.\n\n\"He came at night,\" whispers Bergny. \"He asked if this was the house where nobody asks.\" She has got soup on a tray. \"I said that it was. Now I very much want to ask.\"",
+     "pic": "p1_1",
+     "day": true,
+     "choices": [
+      {
+       "t": "Sit down on the next bed, and wait until he wakes up",
+       "k": "talk",
+       "mark": 1,
+       "win": {
+        "text": "He wakes up and reaches for the sack. You have moved it. It is standing right beside his hand, and it is still tied. He looks at it for a long time.\n\nIt is spoons. Forty of them, of wood and horn, and he has carved them himself. He had been chased from a market because people thought that he had stolen them. Nobody had asked. \"It's good soup,\" he says, with his voice not quite steady. Your aunt gives him more, and eats it with him. She uses one of his spoons.",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 7
+          }
+         ],
+         "flags": [
+          "ho_fm_loft_guest_done"
+         ]
+        }
+       },
+       "th": "people"
+      },
+      {
+       "t": "Look in the sack while he is asleep",
+       "k": "do",
+       "mark": -1,
+       "win": {
+        "text": "Spoons. Wonderful ones, with fish and birds on the handles. You are still holding one of them when you notice that he is looking at you.\n\n\"They always look,\" he says. He isn't angry. He takes the sack and folds the blanket so neatly that you can't see that anybody has slept there. On the ladder he puts down a spoon, for the soup. Your aunt doesn't use it. She hangs it up on the wall, where you can see it.",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_fm_loft_guest_done"
+         ]
+        }
+       },
+       "th": "word",
+       "bad": 1
+      },
+      {
+       "t": "Let him sleep, and ask nothing",
+       "k": "do",
+       "mark": 0,
+       "win": {
+        "text": "He sleeps for a day and a half. Then he eats four bowls of soup, says thank you for each of them, and goes off up the road. Your aunt stands in the doorway with her hand over her mouth.\n\n\"I didn't ask,\" she says. \"Did you see? I didn't ask at all.\" She is so proud that she doesn't sleep that night. She lies there and wonders about the sack.",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_fm_loft_guest_done"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_fm_bath_queue",
+   "title": "Everybody Is Dirty",
+   "label": "There is a queue outside your bathhouse",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fb_bath"
+    ],
+    "not_flags": [
+     "ho_fm_bath_queue_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "It reaches from the bathhouse, past the byre and down to the road. They have brought towels. Somebody has brought a cushion. \"We just happened to be passing,\" says a man with a birch branch under his arm.\n\nAt the back stand the two families from the tar pits. They are black to the ears. The people in front of them have left a gap. \"Not before us,\" says somebody. \"You wouldn't be able to see the bench afterwards.\"",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Let the ones from the tar pits go in first",
+       "k": "talk",
+       "mark": 1,
+       "win": {
+        "text": "It becomes very quiet in the queue. They go in black and come out pink. One of the children looks at her own hands and begins to laugh. \"I've got SPOTS,\" she says. They are freckles.\n\nThe bench is black afterwards. The man with the birch branch looks at it. Then he takes off his fine belt, gets down on his knees and begins to scrub. \"Well, come on,\" he says to the others. They are done before the water is hot again.",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_fm_bath_queue_done"
+         ]
+        }
+       },
+       "th": "people"
+      },
+      {
+       "t": "Take a piece of silver from everybody who can pay",
+       "k": "talk",
+       "mark": 0,
+       "win": {
+        "text": "You get four pieces of silver, a jar of honey and a hen that walks home by itself. Those who have nothing go in for free, and you say loudly that they have already paid.\n\nYour aunt looks at you when you say it. \"Your grandfather lied in just the same way,\" she says, and goes to fetch more wood.",
+        "effects": {
+         "silver": 4,
+         "people": [],
+         "flags": [
+          "ho_fm_bath_queue_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Say that it is yours, and shut the door",
+       "k": "do",
+       "mark": -1,
+       "win": {
+        "text": "They go. They are polite about it. The child from the tar pits walks last, and turns round at the gate.\n\nYou have the whole bathhouse to yourself. It is hot, quiet and clean. You lie there on the bench and look at the ceiling. You had looked forward to it. After a while you discover that you are listening for voices.",
+        "effects": {
+         "hp": 1,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -5
+          }
+         ],
+         "flags": [
+          "ho_fm_bath_queue_done"
+         ]
+        }
+       },
+       "th": "home",
+       "bad": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_fm_store_thief",
+   "title": "The Smallest Thief",
+   "label": "Something has been eating in the storehouse",
+   "k": "talk",
+   "at": "home",
+   "who": "bergny",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fb_store"
+    ],
+    "not_flags": [
+     "ho_fm_store_thief_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "bergny",
+     "name": "Bergny",
+     "gender": "woman",
+     "age": 57,
+     "being": "human",
+     "role": "Your aunt. Short on patience and never wrong about soup.",
+     "wish": "See you happy before she dies.",
+     "flaw": "Says out loud what others only think.",
+     "pic": "a7_3",
+     "aka": [
+      "your aunt=Bergny",
+      "Your aunt=Bergny"
+     ]
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Every night a cheese gets a little smaller. It isn't mice. Mice don't use a knife, and they don't put the cloth back on. You sit up one night behind the barley, and when the moon is high, the door opens.\n\nIt's a girl of perhaps nine. She cuts off one thin slice, exactly as thin as the last one. She puts something on the shelf: a shell. There is a whole row of them there already. You had thought that they were your aunt's.",
+     "pic": "p1_2",
+     "day": true,
+     "choices": [
+      {
+       "t": "Ask who the cheese is for",
+       "k": "talk",
+       "mark": 1,
+       "win": {
+        "text": "She nearly drops the knife. It is for her grandfather. He can't go out with the boat any more, and he says each evening that he has already eaten. \"I can count,\" says the girl. \"He hasn't.\"\n\nYou walk down there with her, with the whole cheese. The old man says that they have plenty. You say that it is a pity, because your aunt needs somebody who can mend nets, and she pays in food. He looks at his hands for a while. \"I can mend nets,\" he says. Your aunt has no nets. You buy some the next day.",
+        "effects": {
+         "silver": -1,
+         "food": -1,
+         "log": "You found out who was eating the cheese. Now her grandfather mends nets for your aunt, who had none.",
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 8
+          }
+         ],
+         "flags": [
+          "ho_fm_store_thief_done"
+         ]
+        }
+       },
+       "th": "people"
+      },
+      {
+       "t": "Stay hidden, and put out more food the next night",
+       "k": "do",
+       "mark": 1,
+       "win": {
+        "text": "The next night there is bread beside the cheese, and a pot of butter, and a small pair of mittens. You lie behind the barley and hold your breath. She stands there for a long time.\n\nIn the morning there is no single shell on the shelf. There is a whole mussel, a big one, and inside it lies a pearl, as small as a grain of barley. Your aunt looks at it. \"We can't use that,\" she says. \"That one we shall have to keep.\"",
+        "effects": {
+         "food": -1,
+         "people": [
+          {
+           "id": "bergny",
+           "bond": 5
+          }
+         ],
+         "flags": [
+          "ho_fm_store_thief_done"
+         ]
+        }
+       },
+       "th": "home"
+      },
+      {
+       "t": "Put a lock on the door",
+       "k": "do",
+       "mark": -1,
+       "win": {
+        "text": "It is a good lock. You hear the handle move that night, once, quite carefully. Then you hear feet, walking away on the gravel.\n\nThe cheese stays as it was. After a few days you see that your aunt has moved the shells to the window hole, in a row, where the light falls on them. \"Somebody paid for that cheese,\" says Bergny. \"Every time.\"",
+        "effects": {
+         "people": [
+          {
+           "id": "bergny",
+           "bond": -7
+          }
+         ],
+         "flags": [
+          "ho_fm_store_thief_done"
+         ]
+        }
+       },
+       "th": "people",
+       "bad": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ho_fm_horse_rurik",
+   "title": "Somebody Your Horse Used to Know",
+   "label": "Your horse has stopped in the middle of the road",
+   "k": "talk",
+   "at": "pasture",
+   "who": "rurik",
+   "time": [
+    "morning",
+    "midday"
+   ],
+   "repeat": false,
+   "adult": false,
+   "where": [
+    "village"
+   ],
+   "season": [],
+   "needs": {
+    "flags": [
+     "ho_fa_horse"
+    ],
+    "not_flags": [
+     "ho_fm_horse_rurik_done"
+    ],
+    "state": [],
+    "min_age": 18
+   },
+   "cast": [
+    {
+     "id": "rurik",
+     "name": "Rurik Ashmane",
+     "gender": "man",
+     "age": 34,
+     "being": "human",
+     "role": "Shepherd with a raider's scars. A widower with a small daughter.",
+     "wish": "Give his daughter a quiet life.",
+     "flaw": "Thinks he does not deserve a good one.",
+     "pic": "a4_1"
+    }
+   ],
+   "start": "a",
+   "steps": {
+    "a": {
+     "text": "Your horse has stopped. He won't go forward, and he won't go back. He has his ears straight up and is looking at a cottage higher up on the slope.\n\n\"He can smell something,\" says Rurik. A woman comes out of the door with a basket. It is the one who sold him to you. She drops the basket. She puts both hands behind her back, as if to stop them. \"I only came up to help my sister,\" she says. \"I wasn't going to go past your farm. I promised myself.\"",
+     "pic": "p1_4",
+     "day": true,
+     "choices": [
+      {
+       "t": "Give her the reins, and go and look at the view with Rurik",
+       "k": "do",
+       "mark": 1,
+       "win": {
+        "text": "You look at the view for a long time. Rurik tells you about each of the hills. Behind you somebody is talking, low and fast, and somebody is breathing through a big, soft nose.\n\n\"I had to sell him to pay for the boat that took my husband,\" she says when you come back. Her hair has been chewed. You agree that he has two homes from now on: yours, and hers on the last day of every week. It was Rurik who thought of it. He has hay in his beard, and has to look at the view again.",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "rurik",
+           "bond": 7
+          }
+         ],
+         "flags": [
+          "ho_fm_horse_rurik_done"
+         ]
+        }
+       },
+       "th": "people"
+      },
+      {
+       "t": "Ask her what he likes best",
+       "k": "talk",
+       "mark": 0,
+       "win": {
+        "text": "She knows all of it. He wants to have his left ear scratched, but not the right one. He is afraid of geese. He likes it when people sing, but it has to be something sad.\n\nYou remember each word. She stands there and watches until you are down by the stream. Then you begin on the saddest song you know, and your horse lifts his feet like a colt.",
+        "effects": {
+         "xp": 10,
+         "people": [
+          {
+           "id": "rurik",
+           "bond": 4
+          }
+         ],
+         "flags": [
+          "ho_fm_horse_rurik_done"
+         ]
+        }
+       }
+      },
+      {
+       "t": "Pull at the reins. You have a load to deliver",
+       "k": "do",
+       "mark": -1,
+       "win": {
+        "text": "He comes with you in the end. He walks with his head turned back the whole way, so that you have to steer for both of you.\n\nThe load is delivered on time. In the evening he stands with his rump to the door and doesn't touch his oats. Rurik comes by with an apple and gives it to him without saying anything to you.",
+        "effects": {
+         "people": [
+          {
+           "id": "rurik",
+           "bond": -6
+          }
+         ],
+         "flags": [
+          "ho_fm_horse_rurik_done"
+         ]
+        }
+       },
+       "th": "people",
+       "bad": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
